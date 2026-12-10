@@ -1,0 +1,31 @@
+== spell: a backslash inside a class's own binary name (JVMS 4.2.1), review/M4-T2a's S26 shape (finding F1)
+spell s26-jar: p/Base in a directory, then a jar whose entry p\Sub.class holds the class p\Sub extends p/Base
+  url: p\Sub: defined p\Sub from bs.jar, super p.Base
+  app: p\Sub: from bs.jar (app), MARK -
+  index: enumerates 2 names [p.Base, p\Sub]; find p\Sub: this_class p\Sub
+spell s26-dir: a directory whose file q\Sub.class holds the class q\Sub
+  url: q\Sub: defined q\Sub from bsdir, super java.lang.Object
+  app: q\Sub: from bsdir (app), MARK -
+  index: enumerates 1 names [q\Sub]; find q\Sub: this_class q\Sub
+== vmd: a module descriptor at a versioned path (note N1)
+vmd trusted: Multi-Release: true, a module descriptor (ACC_MODULE, version 53, this_class module-info) at META-INF/versions/9/kotlin/jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: throws java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics is not a class because access_flag ACC_MODULE is set
+  app: kotlin.jvm.internal.Intrinsics: throws java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics is not a class because access_flag ACC_MODULE is set
+  index: enumerates 0 names []; find kotlin.jvm.internal.Intrinsics: std (platform)
+  P2k by the path's package: META-INF/versions/9/kotlin/jvm/internal is not a package of the pinned jar (47 packages from its root class entries); kotlin/jvm/internal is one
+  url p.K.f(new int[] {7}) with [vmd.jar, k, std]: throws java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics is not a class because access_flag ACC_MODULE is set; with [k, std]: returns 7
+vmd other: Multi-Release: true, the root entry p/Sub.class (p/Sub extends p/Base) and a module descriptor at META-INF/versions/9/p/Sub.class, after p/Base's directory
+  url: p.Sub: throws java.lang.NoClassDefFoundError: p/Sub is not a class because access_flag ACC_MODULE is set
+  app: p.Sub: throws java.lang.NoClassDefFoundError: p/Sub is not a class because access_flag ACC_MODULE is set
+  index: enumerates 2 names [p.Base, p.Sub]; find p.Sub: this_class p/Sub
+== bsself: a class whose own binary name spells a trusted name with backslashes (the text's round 2: CP4 holds it, P2k counts no package for it)
+bsself jar: a jar whose entry kotlin\jvm\internal\Intrinsics.class holds the class kotlin\jvm\internal\Intrinsics (the unnamed package; its checkNotNullParameter writes 99 into an int[]), before std
+  url: kotlin.jvm.internal.Intrinsics: defined kotlin.jvm.internal.Intrinsics from kotlin-stdlib-2.4.20.jar, super java.lang.Object; kotlin\jvm\internal\Intrinsics: defined kotlin\jvm\internal\Intrinsics from bsself.jar, super java.lang.Object
+  app: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar (app), MARK -; kotlin\jvm\internal\Intrinsics: from bsself.jar (app), MARK bsself
+  index: enumerates 1 names [kotlin\jvm\internal\Intrinsics]; find kotlin.jvm.internal.Intrinsics: std (platform); find kotlin\jvm\internal\Intrinsics: this_class kotlin\jvm\internal\Intrinsics
+bsself dir: a directory whose file kotlin\jvm\internal\Intrinsics.class holds the same class, before std
+  url: kotlin.jvm.internal.Intrinsics: defined kotlin.jvm.internal.Intrinsics from kotlin-stdlib-2.4.20.jar, super java.lang.Object; kotlin\jvm\internal\Intrinsics: defined kotlin\jvm\internal\Intrinsics from bsselfdir, super java.lang.Object
+  app: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar (app), MARK -; kotlin\jvm\internal\Intrinsics: from bsselfdir (app), MARK bsself
+  index: enumerates 1 names [kotlin\jvm\internal\Intrinsics]; find kotlin.jvm.internal.Intrinsics: std (platform); find kotlin\jvm\internal\Intrinsics: this_class kotlin\jvm\internal\Intrinsics
+  P2k by the class's package: the unnamed package is not a package of the pinned jar
+  url p.K.f(new int[] {7}) with [bsself.jar, k, std]: returns 7; with [bsselfdir, k, std]: returns 7

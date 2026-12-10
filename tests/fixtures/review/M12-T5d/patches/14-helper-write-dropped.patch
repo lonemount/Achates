@@ -1,0 +1,12 @@
+# M12-T5d review plant: a marker helper's row of Ir.helpers drops its written positions (a marker callee's written parameter dropped).
+--- a/frontend/emit/src/main/java/achates/emit/TvEmitter.java
++++ b/frontend/emit/src/main/java/achates/emit/TvEmitter.java
+@@ -66,7 +66,7 @@
+             if (!(record instanceof Ir.Lifted m) || m.marker().isEmpty()) continue;
+             Checked.Callable helper = checked.callable().get(m.id());
+             if (helper == null) continue;
+-            rows.add(row(m, helper.writes(), helper.assumes()));
++            rows.add(row(m, List.of(), helper.assumes()));
+         }
+         return rows.isEmpty() ? "" : metadata("helpers", rows);
+     }

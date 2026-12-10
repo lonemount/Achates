@@ -1,0 +1,13 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..6630266d2 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -169,7 +169,7 @@ def checkMethod (l : Layout) (types imported : Environment) (m : Method) (fn : N
+     toExpr m.id, inst, mkConst fn,
+     listExpr (mkConst ``Nat) (m.writes.map natExpr),
+     listExpr (mkConst ``Sem.Word) (m.words.map wordExpr)]
+-  unless Expr.equal ci.type expected do
++  unless Expr.equal ci.type expected || Lean.Kernel.isDefEqGuarded imported {} ci.type expected do
+     let actualArgs := ci.type.getAppArgs
+     let expectedArgs := expected.getAppArgs
+     let different := (List.range (min actualArgs.size expectedArgs.size)).filter fun i =>

@@ -1,0 +1,23 @@
+# M6-T1e reviewer step: the parts whose verdict docs/ownership.md, as M6-T1a's text gives it (sections 4, 5.0 and 5.1; KN4 (g)),
+# moves from the v1 text's. The prototype of docs/notes/ownership-v1 stays the v1 text's literal reading: tools/Probe.java requires
+# it to give the line's first reading still (so its planted faults are seen there as before), and the header to give the second,
+# the M6 reading, derived by hand (docs/reviews/M6-T1e.md, "Step before round 1"). The product's manifests are judged against the
+# headers by `achates evidence` in the gate. Fields: method id, v1 reading, M6 reading, why (TAB-separated).
+review.AllocAgain#keepNull(I)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: u is M((A(s))) at the head; the test refines it to the last run's array, before event 3
+review.Closure#bad(I)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines t, M((A(s)))
+review.Closure#badRet(I)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the check.nonnull before the alen refines t
+review.Closure#cycB(I)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines t, M((A(s)))
+review.Closure#twoDead(I)I	REJECT UNKNOWN_EXTERNAL:review.Closure#bad(I)I, UNKNOWN_EXTERNAL:review.Closure#badRet(I)I	ACCEPT	section 8: both callees in S*
+review.Closure#cycA(I)I	REJECT UNKNOWN_EXTERNAL:review.Closure#cycB(I)I	ACCEPT	section 8: the cycle in S*
+review.Closure#nullArmCall(I)I	REJECT UNKNOWN_EXTERNAL:review.Closure#bad(I)I	ACCEPT	section 8: the callee (in a dead arm) in S*
+review.Closure#callerOfNullArm(I)I	REJECT UNKNOWN_EXTERNAL:review.Closure#nullArmCall(I)I	ACCEPT	section 8: the callee in S*
+review.DeadArm#nullAfterAssign([II)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines a, M((P(0)))
+review.DeadCall#bad(I)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines t, M((A(s)))
+review.DeadCall#deadArmCall([II)I	REJECT UNKNOWN_EXTERNAL:review.DeadCall#bad(I)I	ACCEPT	section 8: the callee in S*
+review.DeadCall#afterNpe(I)I	REJECT UNKNOWN_EXTERNAL:review.DeadCall#bad(I)I	ACCEPT	section 8: the callee (after a certain NPE) in S*
+review.DeadCall#callerOfDead(I)I	REJECT UNKNOWN_EXTERNAL:review.DeadCall#afterNpe(I)I	ACCEPT	section 8: the callee in S*
+review.NullFlow#maybeNullTested([II)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines t, M((P(0)))
+review.NullFlow#loopNull([II)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the check.nonnull before the alen refines t, M((P(0)))
+review.NullFlow#nullRowRead([[II)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the check.nonnull before the read refines t, M((P(0), [0]))
+review.IntrinsicsKt#pick([II)I	REJECT NULL_ELEMENTS	ACCEPT	section 4 and L29: the !! is a check.nonnull, which refines t, M((P(0)))
+review.IntrinsicsKt#pickTested([II)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines t, M((P(0)))

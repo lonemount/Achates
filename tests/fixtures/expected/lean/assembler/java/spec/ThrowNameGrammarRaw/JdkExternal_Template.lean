@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: spec.1Err#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.ThrowNameGrammarRaw#throwDigit(I)I at=4 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: spec.9p.Err#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.ThrowNameGrammarRaw#throwPkgDigit(I)I at=4 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: spec.Err-X#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.ThrowNameGrammarRaw#throwHyphen(I)I at=4 line=-
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "e7c0c024d65dc20ea6d9d8e02a3497bca1134c8029116ad32abb97a7a9275bac",
+  "methods": [
+    {
+      "id": "ownership.Box#<init>(II)V",
+      "lean": "ownership.Box.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveField#reset(I)V",
+      "lean": "ownership.OwnFreshMoveField.reset",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveFieldKt#make(I)Lownership/Box;",
+      "lean": "ownership.OwnFreshMoveFieldKt.make",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Box#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveFieldKt#makeStore(Lownership/Cell;I)V",
+      "lean": "ownership.OwnFreshMoveFieldKt.makeStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["c"],
+      "returns": {"kind":"void","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Box#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveFieldKt#setNew(Lownership/Box;I)V",
+      "lean": "ownership.OwnFreshMoveFieldKt.setNew",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

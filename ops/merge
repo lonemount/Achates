@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Merge a finished task into main. In order: bring main into the branch, check the role paths against main's rules,
+# check the review and promise-package rules, run the gate, merge, remove the worktree. One merge runs at a time.
+#
+# Usage: ops/merge <task-id>
+source "$(dirname "$0")/lib.sh"
+
+[ $# -eq 1 ] || { sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+task="$1"; valid_task "$task"
+wt="$(wt_path "$task")"
+[ -d "$wt" ] || die "no worktree wt/$task"
+[ "$(git -C "$REPO" symbolic-ref --short HEAD)" = main ] || die "the main checkout is not on branch main"
+[ -z "$(git -C "$REPO" status --porcelain --untracked-files=no)" ] || die "the main checkout has uncommitted changes"
+[ -z "$(session_on "$task")" ] || die "something is still running on $task"
+[ -z "$(git -C "$wt" status --porcelain)" ] || die "wt/$task has uncommitted changes"
+
+remove_worktree() {
+  git -C "$REPO" worktree remove --force "$wt"
+  git -C "$REPO" branch -d "$task" >/dev/null 2>&1 || note "branch $task kept (not fully merged)"
+  note "removed wt/$task"
+}
+
+exec 9>"$LOCK_FILE"
+flock 9
+
+if [ "$(git -C "$REPO" rev-list --count "main..$task")" = 0 ]; then
+  note "$task has nothing main lacks"
+  remove_worktree
+  exit 0
+fi
+
+# 1. Bring main into the branch, so the gate tests what will land.
+if ! git -C "$wt" merge --quiet --no-edit main >/dev/null 2>&1; then
+  git -C "$wt" merge --abort 2>/dev/null || true
+  die "main does not merge cleanly into $task. Let its role resolve it:
+  ops/agent <role> $task \"Merge main into this branch (git merge main), resolve the conflicts within your paths, run make gate, commit.\""
+fi
+changed="$(git -C "$REPO" diff --name-only "main...$task")"
+
+# 1b. One milestone line. STATUS.md merges by union (.gitattributes), so a branch that edited near the line keeps both sides' copies.
+n_ms="$(grep -c -E '^\*\*Milestone:\*\*' "$wt/STATUS.md" || true)"
+[ "$n_ms" = 1 ] || die "wt/$task/STATUS.md has $n_ms '**Milestone:**' lines after main was merged in; keep only main's:
+  ops/agent <role> $task \"STATUS.md must keep one '**Milestone:**' line, main's; remove the other, run make t0, commit.\""
+
+# 2. Role paths, checked with main's script and rules (a branch cannot loosen its own check).
+rules="$(mktemp)"; trap 'rm -f "$rules"' EXIT
+git -C "$REPO" show main:agents/paths.toml >"$rules"
+(cd "$wt" && ROLE_PATHS_FILE="$rules" bash <(git -C "$REPO" show main:scripts/check-role-paths.sh) main) \
+  || die "$task has commits outside their role's paths (above); fix them on the branch before merging"
+
+# 3. Review rule.
+if grep -Eq "$REVIEW_RE" <<<"$changed" || git -C "$REPO" cat-file -e "$task:docs/reviews/$task.md" 2>/dev/null; then
+  st="$(git -C "$REPO" show "$task:docs/reviews/$task.md" 2>/dev/null | grep -m1 -E '^status:' | sed 's/^status:[[:space:]]*//' || true)"
+  [[ "$st" == approved* ]] || die "$task needs an approved review (docs/reviews/$task.md: ${st:-no status}); run ops/finish $task"
+  by="$(git -C "$REPO" log -1 --format=%B "$task" -- "docs/reviews/$task.md" | sed -n 's/^Role:[[:space:]]*//p' | tail -1)"
+  [ "$by" = reviewer ] || die "the last change to docs/reviews/$task.md is not the reviewer's (Role: ${by:-none})"
+fi
+
+# 4. Promise-package rule: a changed promise file needs both reviews on the branch.
+if grep -Eq '^docs/promise/[^/]+\.md$' <<<"$changed"; then
+  grep -Eq '^docs/reviews/promise-[a-z0-9]+\.md$' <<<"$changed" \
+    && grep -Eq '^docs/reviews/promise-[a-z0-9]+-second\.md$' <<<"$changed" \
+    || die "$task changes docs/promise/ but lacks docs/reviews/promise-<v>.md (reviewer) and docs/reviews/promise-<v>-second.md (second opinion)"
+fi
+
+if ! (cd "$wt" && bash <(git -C "$REPO" show main:scripts/check-promise.sh) >/dev/null); then
+  die "$task changes the approved promise package. After reading it and both reviews, approve it on the branch:
+  cd $wt && scripts/approve-promise.sh && git add docs/promise/APPROVED.lock && git commit -m \"$(milestone_of "$task"): promise: approve\" --trailer \"Role: human\"
+then run ops/finish $task again."
+fi
+
+# 5. Gate. A gate red only over its budget (every step finished and ok, no set over its cap, nothing ended by the
+# wall-clock limit) counts, as make gate's does (the person, 2026-10-25); its log keeps the table.
+if ! "$OPS_DIR/gate" "$task"; then
+  log="$(ls -t "$LOG_ROOT/$task"/*-gate.log | head -1)"
+  grep -q '^total FAILED, over budget' "$log" \
+    && awk '/^tier gate: step /{on=1} on && /^total /{exit} on && /  (FAILED|ended|cancel)|OVER (CAP|LIMIT)|limit ended/{bad=1} END{exit bad}' "$log" \
+    || die "the gate is red for $task; triage it: ops/agent triage $task triage"
+  note "gate over its budget only, every step finished and ok: counted (log: $log)"
+fi
+
+# 6. Merge, then make sure the approved promise package is intact.
+git -C "$REPO" merge --quiet --no-ff --no-edit -m "Merge $task" "$task"
+if ! (cd "$REPO" && bash scripts/check-promise.sh >/dev/null); then
+  git -C "$REPO" reset --quiet --hard ORIG_HEAD
+  die "merging $task would change the approved promise package; a person approves it on the branch first (RUNBOOK M8, Day 83)"
+fi
+note "merged $task into main"
+remove_worktree

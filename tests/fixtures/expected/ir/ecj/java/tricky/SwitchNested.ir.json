@@ -1,0 +1,220 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "tricky.SwitchNested#denseInSparse(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"r","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"0"},"line":58},
+        {
+          "k": "switch",
+          "selector": {"k":"binop","op":"ishl","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"20"}},
+          "cases": [
+            {
+              "keys": ["-2097152"],
+              "body": [
+                {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"77"},"line":69}
+              ]
+            },
+            {
+              "keys": ["1048576"],
+              "body": [
+                {
+                  "k": "switch",
+                  "selector": {"k":"load","place":{"k":"local","name":"b"}},
+                  "cases": [
+                    {
+                      "keys": ["0"],
+                      "body": [
+                        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"1"},"line":62}
+                      ]
+                    },
+                    {
+                      "keys": ["1"],
+                      "body": [
+                        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"2"},"line":63}
+                      ]
+                    },
+                    {
+                      "keys": ["2"],
+                      "body": [
+                        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"4"},"line":64}
+                      ]
+                    },
+                    {
+                      "keys": ["3"],
+                      "body": [
+                        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"8"},"line":65}
+                      ]
+                    }
+                  ],
+                  "default": [],
+                  "line": 61
+                }
+              ]
+            },
+            {
+              "keys": ["3145728"],
+              "body": [
+                {"k":"assign","local":"r","value":{"k":"load","place":{"k":"local","name":"b"}},"line":72}
+              ]
+            }
+          ],
+          "default": [],
+          "line": 59
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"r"}},"line":74}
+      ]
+    },
+    {
+      "id": "tricky.SwitchNested#nestedAssign(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"r","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"0"},"line":35},
+        {
+          "k": "switch",
+          "selector": {"k":"load","place":{"k":"local","name":"a"}},
+          "cases": [
+            {
+              "keys": ["1"],
+              "body": [
+                {
+                  "k": "switch",
+                  "selector": {"k":"load","place":{"k":"local","name":"b"}},
+                  "cases": [
+                    {
+                      "keys": ["1"],
+                      "body": [
+                        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"11"},"line":39}
+                      ]
+                    },
+                    {
+                      "keys": ["2"],
+                      "body": [
+                        {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"12"},"line":40}
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"10"},"line":41}
+                  ],
+                  "line": 38
+                },
+                {"k":"assign","local":"r","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"r"}},"right":{"k":"const","type":"I","value":"100"}},"line":43}
+              ]
+            },
+            {
+              "keys": ["2"],
+              "body": [
+                {
+                  "k": "block",
+                  "id": 0,
+                  "body": [
+                    {
+                      "k": "switch",
+                      "selector": {"k":"load","place":{"k":"local","name":"b"}},
+                      "cases": [
+                        {
+                          "keys": ["0"],
+                          "body": [
+                            {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"20"},"line":47}
+                          ]
+                        },
+                        {
+                          "keys": ["1"],
+                          "body": []
+                        }
+                      ],
+                      "default": [
+                        {"k":"break","target":0}
+                      ],
+                      "line": 46
+                    },
+                    {"k":"assign","local":"r","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"r"}},"right":{"k":"const","type":"I","value":"21"}},"line":48}
+                  ]
+                },
+                {"k":"assign","local":"r","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"r"}},"right":{"k":"const","type":"I","value":"200"}},"line":50}
+              ]
+            }
+          ],
+          "default": [
+            {"k":"assign","local":"r","value":{"k":"const","type":"I","value":"-1"},"line":53}
+          ],
+          "line": 36
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"r"}},"line":55}
+      ]
+    },
+    {
+      "id": "tricky.SwitchNested#nestedReturn(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "switch",
+          "selector": {"k":"load","place":{"k":"local","name":"a"}},
+          "cases": [
+            {
+              "keys": ["0"],
+              "body": [
+                {
+                  "k": "switch",
+                  "selector": {"k":"load","place":{"k":"local","name":"b"}},
+                  "cases": [
+                    {
+                      "keys": ["0"],
+                      "body": [
+                        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":25}
+                      ]
+                    },
+                    {
+                      "keys": ["1"],
+                      "body": [
+                        {"k":"return","value":{"k":"const","type":"I","value":"2"},"line":26}
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {"k":"return","value":{"k":"const","type":"I","value":"3"},"line":27}
+                  ],
+                  "line": 24
+                }
+              ]
+            },
+            {
+              "keys": ["1"],
+              "body": [
+                {"k":"return","value":{"k":"const","type":"I","value":"4"},"line":29}
+              ]
+            }
+          ],
+          "default": [
+            {"k":"return","value":{"k":"const","type":"I","value":"5"},"line":32}
+          ],
+          "line": 22
+        }
+      ]
+    }
+  ]
+}

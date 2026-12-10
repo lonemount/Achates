@@ -1,0 +1,95 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "0492bb4c9e96637cb9c63e3708d65955ac14e66147ec74573e7a2a92de6b7560",
+  "methods": [
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenBool(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":8,"line":60}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenBoth(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":14,"line":65}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenByte(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":8,"line":56}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenByteMsg(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":4,"line":69},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V","at":7,"line":69}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#modeledDropThenBool(I)I",
+      "lean": "spec.CallNarrowExnCtorDrop.modeledDropThenBool",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallNarrowExnCtorDrop#takeBool(Z)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#modeledDropThenByte(I)I",
+      "lean": "spec.CallNarrowExnCtorDrop.modeledDropThenByte",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallNarrowExnCtorDrop#takeByte(B)I"],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#plainByte(I)I",
+      "lean": "spec.CallNarrowExnCtorDrop.plainByte",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallNarrowExnCtorDrop#takeByte(B)I"],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#takeBool(Z)I",
+      "lean": "spec.CallNarrowExnCtorDrop.takeBool",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(z)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#takeByte(B)I",
+      "lean": "spec.CallNarrowExnCtorDrop.takeByte",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

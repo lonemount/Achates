@@ -1,0 +1,56 @@
+== Step 2, F1: Link(T)'s form when T's class-path hierarchy declares getClass()Ljava/lang/Class; (L12, L31, L32; G5)
+s2.Own (T declares public static getClass()Ljava/lang/Class;)
+  JVM: links and initializes s2.Own; s() = 2; U.newOwn = 1, U.getOwn = 0, U.putOwn returns, then x = 5
+  JVM, round 1's form: ends with IllegalAccessException over IncompatibleClassChangeError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.Own, so Link(T) is linked and each entry is lifted
+s2.OwnPriv (T declares private static getClass()Ljava/lang/Class;)
+  JVM: links and initializes s2.OwnPriv; s() = 3; U.newOwnPriv = 1, U.getOwnPriv = 0, U.putOwnPriv returns, then x = 5
+  JVM, round 1's form: ends with IllegalAccessException over IncompatibleClassChangeError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.OwnPriv, so Link(T) is linked and each entry is lifted
+s2.SubPs (T's superclass BasePs declares private static getClass()Ljava/lang/Class;)
+  JVM: links and initializes s2.SubPs; s() = 4; U.newSubPs = 1, U.getSubPs = 0, U.putSubPs returns, then x = 5
+  JVM, round 1's form: ends with IllegalAccessException over IllegalAccessError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.SubPs, so Link(T) is linked and each entry is lifted
+s2.SubPi (T's superclass BasePi declares private (instance) getClass()Ljava/lang/Class;)
+  JVM: links and initializes s2.SubPi; s() = 5; U.newSubPi = 1, U.getSubPi = 0, U.putSubPi returns, then x = 5
+  JVM, round 1's form: ends with IllegalAccessException over IllegalAccessError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.SubPi, so Link(T) is linked and each entry is lifted
+s2.SubProt (T's superclass BaseProt declares protected static getClass()Ljava/lang/Class;)
+  JVM: links and initializes s2.SubProt; s() = 6; U.newSubProt = 1, U.getSubProt = 0, U.putSubProt returns, then x = 5
+  JVM, round 1's form: ends with IllegalAccessException over IncompatibleClassChangeError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.SubProt, so Link(T) is linked and each entry is lifted
+s2.q.SubPkg (T's superclass BasePkg, in another package, declares static getClass()Ljava/lang/Class; (package access))
+  JVM: links and initializes s2.q.SubPkg; s() = 7; U.newSubPkg = 1, U.getSubPkg = 0, U.putSubPkg returns, then x = 5
+  JVM, round 1's form: ends with IllegalAccessException over IllegalAccessError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.q.SubPkg, so Link(T) is linked and each entry is lifted
+s2.Ifc (T is an interface that declares public static getClass()Ljava/lang/Class;)
+  JVM: links and initializes s2.Ifc; s() = 8
+  JVM, round 1's form: ends with IllegalAccessException over IncompatibleClassChangeError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.Ifc, so Link(T) is linked and each entry is lifted
+s2.Plain (control: no getClass anywhere)
+  JVM: links and initializes s2.Plain; s() = 9; U.newPlain = 1, U.getPlain = 0, U.putPlain returns, then x = 5
+  JVM, round 1's form: returns (linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.Plain, so Link(T) is linked and each entry is lifted
+s2.OwnPi (control: T declares private (instance) getClass()Ljava/lang/Class;)
+  JVM: links and initializes s2.OwnPi; s() = 10; U.newOwnPi = 1, U.getOwnPi = 0, U.putOwnPi returns, then x = 5
+  JVM, round 1's form: returns (linked)
+  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)
+  the text: the JVM links s2.OwnPi, so Link(T) is linked and each entry is lifted
+s2.OwnBad (control: T declares public static getClass()Ljava/lang/Class; and a method that does not verify)
+  JVM: fails: VerifyError
+  JVM, round 1's form: ends with IllegalAccessException over VerifyError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with IllegalAccessException over VerifyError (read by G5 as not linked)
+  the text: the JVM does not link s2.OwnBad (VerifyError), so Link(T) is not linked: L31 and L32 refuse with UNSUPPORTED_INSN, L12 is a failure of the tool
+s2.OwnPiBad (control: T declares private (instance) getClass()Ljava/lang/Class; and a method that does not verify)
+  JVM: fails: VerifyError
+  JVM, round 1's form: ends with IllegalAccessException over VerifyError (read by G5 as not linked)
+  JVM, the form since step 2a: ends with IllegalAccessException over VerifyError (read by G5 as not linked)
+  the text: the JVM does not link s2.OwnPiBad (VerifyError), so Link(T) is not linked: L31 and L32 refuse with UNSUPPORTED_INSN, L12 is a failure of the tool

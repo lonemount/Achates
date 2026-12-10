@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.jvm.internal.Ref$IntRef#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtLocalFunKt#viaVar([I)I at=10 line=42
+-- model: user supplies receiver, types, reads and writes

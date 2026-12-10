@@ -1,0 +1,37 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "234e65b146c7215350568ad6579c6a9a4d4dfe2b810c1e5dc202470fa96b5b5f",
+  "methods": [
+    {
+      "id": "ownership.OwnMaybeNullEscapeKt#first([I)I",
+      "lean": "ownership.OwnMaybeNullEscapeKt.first",
+      "status": "ACCEPTED",
+      "reads": ["x"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(x)","unshared(x)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscapeKt#sameGroup([IZ)I",
+      "lean": "ownership.OwnMaybeNullEscapeKt.sameGroup",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnMaybeNullEscapeKt#first([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscapeKt#storeMaybe([[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":39}
+      ]
+    }
+  ]
+}

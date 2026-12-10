@@ -1,0 +1,33 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "p.A#d$default(ILjava/lang/Object;)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"marker","type":"Ljava/lang/Object;","nullable":false,"unsigned":false,"kind":"marker"}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}}}
+      ]
+    },
+    {
+      "id": "p.A#use(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"p.A#d$default(ILjava/lang/Object;)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    }
+  ]
+}

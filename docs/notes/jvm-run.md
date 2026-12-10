@@ -1,0 +1,10 @@
+# jvm-run (M1-T7a)
+
+- `achates.jvmrun.JvmRunner` is the API for M1-T7b: `run(classpath, methodId, inputLines, timeoutMs)` gives one canonical outcome line per input line. The CLI command `achates jvm-run` is a thin layer over it (exit 0 ok, 1 an input line does not read (nothing runs), 2 the method cannot be run).
+- **Worker:** one child JVM per classpath content hash per runner (`-Xmx512m -Xss1m -XX:+UseSerialGC -XX:TieredStopAtLevel=1`), one `URLClassLoader` over the classpath with the platform loader as parent. Line protocol on stdin/stdout (`prepare`, `call`); `System.out/err/in` of the tested code go nowhere. Warm means warm within one runner (one process); `achates jvm-run` itself is one run, so its second call in a new process starts a new worker and relies on the memo cache.
+- **D13:** a call that passes its timeout is reported `{"timeout":true}`, the worker is killed (`destroyForcibly`) and the next call starts a new one. Loading and initializing a class has its own 60 s budget (`prepare`), so the first call's JVM start does not count against the 2 s.
+- **Fail lines:** `StackOverflowError` -> `stack-overflow`, `OutOfMemoryError` -> `out-of-memory`, an exception class with a name the format cannot spell -> `bad-class-name` (value-format section 7). The worker survives a stack overflow.
+- **Cache (PLAN 10.3 item 2):** key = tool tag, format version, JDK (`Runtime.version`, VM name and version), classpath content hash (files under a directory by relative path and bytes; a jar by bytes), method id, canonical input lines, timeout. A result with a `timeout` or `fail` line is not stored: the machine can cause both.
+- Instance methods: "from M3-M4" error. `--heap-check` (M3-T5): every call under the heap-shape monitor, `docs/notes/heap-monitor.md`.
+- `Worker.alive()` must not trust `Process.isAlive()` right after `destroyForcibly()` (the process is not yet reaped): a `killed` flag is set first. A test found it.
+- Longs are quoted decimal strings in the value format (`"args":["4"]`), also in `ok`.

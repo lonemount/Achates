@@ -1,0 +1,46 @@
+{
+  "proofs": {
+    "command": "make proofs",
+    "log": "build/m12-t7a-gate-session-proofs.log",
+    "bytes": 100936,
+    "sha256": "1a143dc21fb6e86aa4ecdc1208afec5a5226b07d08160096757b43aba1584538"
+  },
+  "gate_initial": {
+    "command": "make gate",
+    "log": "build/m12-t7a-gate-session-gate.log",
+    "bytes": 378174,
+    "sha256": "f6b51a9ccc82a74e42deedb1ca9327bafb0c0220d2e62bfd069967323c8e607c"
+  },
+  "repair_test": {
+    "command": "./gradlew -q :frontend:emit:gateTest --tests achates.emit.TvEmitterTest",
+    "log": "build/m12-t7a-gate-session-repair-test.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gate_after_warning_repair": {
+    "command": "make gate",
+    "log": "build/m12-t7a-gate-session-gate-repaired.log",
+    "bytes": 3197699,
+    "sha256": "76452a6d44bbb56a9ad46d9b143a02b267af41f6672a77cc8bd9b294fd1c9c51"
+  },
+  "census_repair": {
+    "command": "bash scripts/lake.sh build AchatesProof.ScanTest",
+    "log": "build/m12-t7a-gate-session-census-repair.log",
+    "bytes": 90380,
+    "sha256": "5d40fe46c9fed89d3c1b0ec23df0b22f797817ee8e9b92b6317f8227c3badf4a"
+  },
+  "gate_final": {
+    "command": "make gate",
+    "log": "build/m12-t7a-gate-session-gate-final.log",
+    "bytes": 3555599,
+    "sha256": "42b97f941bb86909f2b7d2b1a467abf1822ce4e1f02084ec57afe8ab407aa503",
+    "result": "real failure in reviewer-owned M12-T3/F3Decide: four stale positive empty-word sigOk controls"
+  },
+  "t0": {
+    "command": "make t0",
+    "log": "build/m12-t7a-gate-session-t0.log",
+    "bytes": 2583,
+    "sha256": "fa4351178b2452536db4600316acfbf59e64cf58cce287806c3047ca033e3def",
+    "result": "ok; wall=65.8 C=111.4 f=1.16 judged=95.7/240 CPU seconds"
+  }
+}

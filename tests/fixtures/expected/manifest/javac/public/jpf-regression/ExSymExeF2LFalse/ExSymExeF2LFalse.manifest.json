@@ -1,0 +1,49 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "3fe3031a782d2b7e56260c754298e29793af1e961fe8e4b6a23eb0e3d02579a2",
+  "methods": [
+    {
+      "id": "jpf_regression.ExSymExeF2LFalse#<init>()V",
+      "lean": "jpf_regression.ExSymExeF2LFalse.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.ExSymExeF2LFalse#entry(F)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"F"},
+        {"code":"FLOAT","detail":"fload","at":0,"line":51},
+        {"code":"FLOAT","detail":"fstore","at":1,"line":51},
+        {"code":"FLOAT","detail":"fload","at":2,"line":52},
+        {"code":"FLOAT","detail":"fconst_0","at":3,"line":52},
+        {"code":"FLOAT","detail":"fcmpl","at":4,"line":52},
+        {"code":"FLOAT","detail":"fload","at":17,"line":54},
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExSymExeF2LFalse#test(F)V","at":18,"line":54}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeF2LFalse#test(F)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"F"},
+        {"code":"FLOAT","detail":"fload","at":0,"line":60},
+        {"code":"FLOAT","detail":"fconst_1","at":1,"line":60},
+        {"code":"FLOAT","detail":"fadd","at":2,"line":60},
+        {"code":"FLOAT","detail":"fstore","at":4,"line":60},
+        {"code":"FLOAT","detail":"f2l","at":5,"line":60},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":13,"line":62},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":17,"line":62},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":21,"line":64},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":24,"line":64},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":26,"line":64}
+      ]
+    }
+  ]
+}

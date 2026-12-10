@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtPairKt#bounds([I)Lkotlin/Pair; at=13 line=23
+-- site: caller=ownership.OwnKtPairKt#bounds([I)Lkotlin/Pair; at=22 line=23
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.Pair#<init>(Ljava/lang/Object;Ljava/lang/Object;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtPairKt#bounds([I)Lkotlin/Pair; at=25 line=23
+-- model: user supplies receiver, types, reads and writes

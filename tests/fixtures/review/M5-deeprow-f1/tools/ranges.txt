@@ -1,0 +1,41 @@
+# The reviewer's reading of the probes' headers (docs/fixture-format.md 9.2, plan/M5-tasks.md "M5-deeprow-f1" E1 and E2), written by hand:
+# <method id> then, for each bounded position of the method's inputs, <k>=<lo>..<hi> ("-": none). An instance method's receiver is input 0,
+# a constructor has none; `#<i>` counts a long as one parameter; two parts that select one method take the hull, or none when one of them
+# leaves the position unbounded; a len(p) bound puts no range on the elements.
+review.Elems#ints([I)I              0=-2..40
+review.Elems#grid([[II)I           0=-3..3
+review.Elems#chars([C)I            0=65..90
+review.Elems#bytes([B)I            0=-128..-120
+review.Elems#shorts([[[S)I         0=32700..32767
+review.Elems#longs([J)J            0=-5..5
+review.Elems#longFull([J)J         0=-9223372036854775808..9223372036854775807
+review.Elems#longNonNeg([J)J       0=0..9223372036854775807
+review.Elems#longNeg([J)J          0=-9223372036854775808..-1
+review.Elems#afterLong(J[I)I       0=-3..3 1=1..2
+review.Elems#oneOfTwo([I[I)I       1=7..9
+review.Elems#lenAndElem([II)I      0=100..101
+review.Elems#withScalar([II)I      0=0..1 1=5..6
+review.Elems#hull([I)I             0=0..30
+review.Elems#half([I)I             -
+review.Elems#halfLen([I)I          -
+review.Elems#inst([II)I            1=3..4
+review.Elems#<init>([II)V          0=-1..1 1=0..2
+review.Elems#unbounded([I)I        -
+review.Elems#longScalar(J)J        0=0..9223372036854775807
+review.KElemsKt#ints([I)I          0=-2..40
+review.KElemsKt#ext([I)I           0=1..3
+review.KElemsKt#varargs([J)J       0=-1..1
+review.KElemsKt#digits([[C)I       0=48..57
+review.AsmElems#f([J[[BI)I         0=-5..5 1=0..9 2=0..3
+review.AsmElems#g([C)I             0=97..122
+# Round 2 (probes/Wide.java): long ranges of more than 2^63 values, the repair of F1. r3=deep: lo, lo + 1, hi - 1 and hi are judged at
+# deep only (note N5 of the round-2 verdict: those that are not type edges come after the type's edges inside the range, about 370 of them).
+review.Wide#crossZero([J)J         0=-1..9223372036854775807 r3=deep
+review.Wide#negZero([J)J           0=-9223372036854775808..0 r3=deep
+review.Wide#shifted([J)J           0=-1..9223372036854775806 r3=deep
+review.Wide#nearFullLo([J)J        0=-9223372036854775808..9223372036854775806 r3=deep
+review.Wide#nearFullHi([[J)J       0=-9223372036854775807..9223372036854775807 r3=deep
+review.Wide#threeQuarters([[[J)J   0=-4611686018427387904..9223372036854775807 r3=deep
+review.Wide#belowEdge([J)J         0=0..9223372036854775806 r3=deep
+review.Wide#scalars(JJ)J           0=-1..9223372036854775807 1=-9223372036854775808..9223372036854775806 r3=deep
+review.Wide#mixed(J[J)J            0=-9223372036854775807..9223372036854775807 1=-9223372036854775808..4611686018427387903 r3=deep

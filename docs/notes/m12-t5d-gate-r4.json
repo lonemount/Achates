@@ -1,0 +1,267 @@
+{
+  "task": "M12-T5d",
+  "round_requested": 4,
+  "opened_clean": "ff9f201d7",
+  "main": "2ad08ab92f1faeee46a9af7cc5c11f721507dc7b",
+  "tested_base": "077b2616d2de96698b98ee447b400c6661fddf5b",
+  "lane": "T",
+  "cores": "0,2,4,6",
+  "memory_gb": 16,
+  "source_repair": {
+    "path": "lean/AchatesProof/Tv/ClassFacts.lean",
+    "sha256": "98aaffe765d66e0747c00c6500730ccd58eaf22f93f42b606dd0607567298440",
+    "replacements": {
+      "if_pos": "ite_eq_left",
+      "if_neg": "ite_eq_right"
+    },
+    "statements_changed": false,
+    "tests_changed": false
+  },
+  "proofs": {
+    "command": [
+      "taskset",
+      "-c",
+      "0,2,4,6",
+      "make",
+      "proofs"
+    ],
+    "started": "2026-11-11T14:14:19.939274+00:00",
+    "ended": "2026-11-11T14:14:41.325637+00:00",
+    "wall_seconds": 21.386361895129085,
+    "child_user_seconds": 24.644257,
+    "child_system_seconds": 5.598321,
+    "exit": 0
+  },
+  "emit_regression": {
+    "command": [
+      "taskset",
+      "-c",
+      "0,2,4,6",
+      "./gradlew",
+      ":frontend:emit:gateTest",
+      "--tests",
+      "achates.emit.TvEmitterTest"
+    ],
+    "started": "2026-11-11T14:53:39.523081+00:00",
+    "ended": "2026-11-11T14:54:48.856857+00:00",
+    "wall_seconds": 69.33377577830106,
+    "child_user_seconds": 0.91516,
+    "child_system_seconds": 0.103325,
+    "exit": 0,
+    "tests": 4,
+    "failures": 0
+  },
+  "gates": [
+    {
+      "label": "gate-1",
+      "command": [
+        "taskset",
+        "-c",
+        "0,2,4,6",
+        "make",
+        "gate"
+      ],
+      "started": "2026-11-11T14:46:14.114658+00:00",
+      "ended": "2026-11-11T14:52:23.906653+00:00",
+      "wall_seconds": 369.79199509322643,
+      "child_user_seconds": 1043.390869,
+      "child_system_seconds": 202.424159,
+      "exit": 2,
+      "load_start": "4.12 7.27 8.12 2/1226 2951",
+      "load_end": "7.83 7.54 7.99 1/1148 144392",
+      "status_counts": {
+        "ok": 25,
+        "FAILED (1)": 1,
+        "cancelled": 3,
+        "accounting": 2
+      },
+      "total": "total FAILED wall=369.2 budget=600 limit=1800.0 C=1239.7 f=1.00 judged=1239.7 Q=4/1 S=2400.0",
+      "log_bytes": 370843,
+      "log_sha256": "34dd7b893bc1647f8843a82ada111338422920901ba61053a98a9824d1ade83d",
+      "quiet_samples": [
+        {
+          "utc": "2026-11-11T14:46:04.112143+00:00",
+          "load": "4.86 7.52 8.21 1/1251 2951",
+          "idle_percent": {
+            "cpu": 96.89,
+            "cpu0": 100.0,
+            "cpu2": 99.8,
+            "cpu4": 99.6,
+            "cpu6": 100.0
+          },
+          "consecutive_quiet_samples": 1
+        },
+        {
+          "utc": "2026-11-11T14:46:09.113267+00:00",
+          "load": "4.47 7.39 8.17 2/1229 2951",
+          "idle_percent": {
+            "cpu": 96.31,
+            "cpu0": 100.0,
+            "cpu2": 99.8,
+            "cpu4": 100.0,
+            "cpu6": 99.4
+          },
+          "consecutive_quiet_samples": 2
+        },
+        {
+          "utc": "2026-11-11T14:46:14.114466+00:00",
+          "load": "4.12 7.27 8.12 2/1226 2951",
+          "idle_percent": {
+            "cpu": 99.28,
+            "cpu0": 99.6,
+            "cpu2": 99.8,
+            "cpu4": 99.2,
+            "cpu6": 100.0
+          },
+          "consecutive_quiet_samples": 3
+        }
+      ]
+    },
+    {
+      "label": "gate-2",
+      "command": [
+        "taskset",
+        "-c",
+        "0,2,4,6",
+        "make",
+        "gate"
+      ],
+      "started": "2026-11-11T14:55:27.519927+00:00",
+      "ended": "2026-11-11T15:20:47.684999+00:00",
+      "wall_seconds": 1520.1650084750727,
+      "child_user_seconds": 2795.3670020000004,
+      "child_system_seconds": 762.873229,
+      "exit": 2,
+      "load_start": "3.04 5.19 6.97 1/1239 146155",
+      "load_end": "3.21 6.80 7.93 1/1150 757240",
+      "quiet_samples": [
+        {
+          "utc": "2026-11-11T14:55:17.517235+00:00",
+          "load": "3.59 5.37 7.04 2/1241 146153",
+          "idle_percent": {
+            "cpu": 99.17,
+            "cpu0": 98.59,
+            "cpu2": 98.59,
+            "cpu4": 95.77,
+            "cpu6": 98.6
+          },
+          "consecutive_quiet_samples": 1
+        },
+        {
+          "utc": "2026-11-11T14:55:22.518591+00:00",
+          "load": "3.31 5.28 7.01 1/1240 146154",
+          "idle_percent": {
+            "cpu": 99.21,
+            "cpu0": 98.39,
+            "cpu2": 98.19,
+            "cpu4": 98.79,
+            "cpu6": 98.79
+          },
+          "consecutive_quiet_samples": 2
+        },
+        {
+          "utc": "2026-11-11T14:55:27.519692+00:00",
+          "load": "3.04 5.19 6.97 1/1239 146155",
+          "idle_percent": {
+            "cpu": 99.12,
+            "cpu0": 95.97,
+            "cpu2": 98.2,
+            "cpu4": 97.79,
+            "cpu6": 99.2
+          },
+          "consecutive_quiet_samples": 3
+        }
+      ],
+      "status_counts": {
+        "ok": 133,
+        "ok (memoized)": 69,
+        "accounting": 2
+      },
+      "total": "total FAILED, over budget wall=1518.9 budget=600 limit=1800.0 C=4669.4 f=1.00 judged=4669.4 Q=4/1 S=2400.0 (wall over the budget)",
+      "log_bytes": 3740069,
+      "log_sha256": "fa01777a7a84973a3351c836de5f5c2517ec4d4fb04bd70b8c68e18df4c2f161"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/proofs.log",
+      "bytes": 98754,
+      "sha256": "6b506c1071a8350ddf8932df34f98ad06e2270cdefdb4fd39e67ad7d5d20ac13"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/emit-regression.log",
+      "bytes": 6750,
+      "sha256": "726181823577c897ed95db13dec9f6316e8dabae227c39f6b38281183199b184"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/gate-1.log",
+      "bytes": 370843,
+      "sha256": "34dd7b893bc1647f8843a82ada111338422920901ba61053a98a9824d1ade83d"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/gate-2.log",
+      "bytes": 3740069,
+      "sha256": "fa01777a7a84973a3351c836de5f5c2517ec4d4fb04bd70b8c68e18df4c2f161"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/TvEmitterTest-first.xml",
+      "bytes": 4094,
+      "sha256": "f031d0c0d138ac40aeb4a6c5d15caa7660bf9a6be74732ec88fc49ac2188391e"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/quiet-wait.jsonl",
+      "bytes": 5012,
+      "sha256": "785fbd57aa510b45bdc830fe3469474d6cd867dae17a08a3533071a4d0420d72"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/quiet-cpu-wait.jsonl",
+      "bytes": 4267,
+      "sha256": "0185d617b6e21d63eb1155bac48fd398d1147819ea22e22216e612f6f32daf40"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/gate-2-quiet.jsonl",
+      "bytes": 621,
+      "sha256": "2e919efb1bd018f760b8c1260654a0ed1945de63821ceb97756ab6861512e96b"
+    },
+    {
+      "path": "/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-gate-r4/gate-2-progress.jsonl",
+      "bytes": 12631,
+      "sha256": "c431d6766b6bf43a97a07dd7711cdc21037058a8a0db0b252f2e7e589cdcab2d"
+    },
+    {
+      "path": "build/m12-t5d-gate-r4/t0.log",
+      "bytes": 2559,
+      "sha256": "01d321df8212d24d54affc28f50b9605f61da71191ce077a8376c863e097967e"
+    }
+  ],
+  "whole_acceptance": {
+    "source": "e6f48eb4a",
+    "packages": 2192,
+    "accepted_methods": 12622,
+    "audited_theorems": 12571,
+    "failures": 0,
+    "memoized": 0,
+    "precedes_alias_name_repair": true,
+    "cost_comparison_run": false
+  },
+  "m6_flake3_occurrences": 0,
+  "t0": {
+    "command": [
+      "taskset",
+      "-c",
+      "0,2,4,6",
+      "make",
+      "t0"
+    ],
+    "started": "2026-11-11T15:24:13.723878+00:00",
+    "ended": "2026-11-11T15:24:55.548656+00:00",
+    "wall_seconds": 41.82475484861061,
+    "child_user_seconds": 15.544671999999998,
+    "child_system_seconds": 30.910584,
+    "exit": 0,
+    "load_start": "0.28 3.50 6.39 1/1152 757335",
+    "load_end": "0.71 3.20 6.16 1/1176 771752",
+    "quiet_samples": [],
+    "total": "total ok wall=41.3 budget=60 limit=180.0 C=45.9 f=1.00 judged=45.9 Q=4/1 S=240.0"
+  }
+}

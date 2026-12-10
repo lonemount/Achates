@@ -1,0 +1,74 @@
+# M6-F7 review: the product's records of the near misses (tools/listings7.py near), written from the texts before the run, never
+# rewritten by run.sh. A variant n is the fixture's all-static class with one of Object's eleven names made an instance method (All:
+# none). The JVM does not define a class that declares an instance method overriding one of Object's final methods (getClass, notify,
+# notifyAll, wait()V, wait(J)V, wait(JI)V: JVMS 5.4.5, HotSpot's IncompatibleClassChangeError at definition; tools/Link7.java check 5),
+# so Link(T) of docs/ir-spec.md L12 is not linked for those six, and linked for All and the five others. Then:
+#   L31: `new` of a class whose Link is not linked is UNSUPPORTED_INSN:new at the instruction (offset 0); 7.1: the call of the
+#        constructor, whose callee is refused, is UNKNOWN_EXTERNAL:<callee id> at the instruction (offset 5: new, dup, iload_0 before it);
+#   L32: a getfield or putfield whose owner's Link is not linked is UNSUPPORTED_INSN:getfield (offset 1) or :putfield (offset 6: aload_0,
+#        invokespecial Object.<init>, aload_0, iload_1 before it); a method that a row refuses stays refused whether its class links or not;
+#   L12: an entry whose own class cannot be linked and that no row refuses stops the run (a failure of the tool, A6): `stop`.
+# The accepted ones have the words of the fixtures' manifests (docs/ownership.md 8): a leaf class named lists closed_world.
+# Form: <run>\t<id>\t<status>\t<reasons, code[:detail]@at, comma-separated>\t<assumes>; a `stop` line names the entry of a run of its own.
+new	spec.NearNew#make_All(I)I	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNew#make_getClass(I)I	REJECTED	UNSUPPORTED_INSN:new@0,UNKNOWN_EXTERNAL:spec.NearNewT_getClass#<init>(I)V@5	
+new	spec.NearNew#make_hashCode(I)I	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNew#make_equals(I)I	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNew#make_clone(I)I	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNew#make_toString(I)I	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNew#make_notify(I)I	REJECTED	UNSUPPORTED_INSN:new@0,UNKNOWN_EXTERNAL:spec.NearNewT_notify#<init>(I)V@5	
+new	spec.NearNew#make_notifyAll(I)I	REJECTED	UNSUPPORTED_INSN:new@0,UNKNOWN_EXTERNAL:spec.NearNewT_notifyAll#<init>(I)V@5	
+new	spec.NearNew#make_wait0(I)I	REJECTED	UNSUPPORTED_INSN:new@0,UNKNOWN_EXTERNAL:spec.NearNewT_wait0#<init>(I)V@5	
+new	spec.NearNew#make_waitJ(I)I	REJECTED	UNSUPPORTED_INSN:new@0,UNKNOWN_EXTERNAL:spec.NearNewT_waitJ#<init>(I)V@5	
+new	spec.NearNew#make_waitJI(I)I	REJECTED	UNSUPPORTED_INSN:new@0,UNKNOWN_EXTERNAL:spec.NearNewT_waitJI#<init>(I)V@5	
+new	spec.NearNew#make_finalize(I)I	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNewT_All#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNewT_getClass#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+new	spec.NearNewT_hashCode#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNewT_equals#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNewT_clone#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNewT_toString#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+new	spec.NearNewT_notify#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+new	spec.NearNewT_notifyAll#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+new	spec.NearNewT_wait0#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+new	spec.NearNewT_waitJ#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+new	spec.NearNewT_waitJI#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+new	spec.NearNewT_finalize#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearField#read_All(Lspec/NearFieldT_All;)I	ACCEPTED		nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearField#read_getClass(Lspec/NearFieldT_getClass;)I	REJECTED	UNSUPPORTED_INSN:getfield@1	
+field	spec.NearField#read_hashCode(Lspec/NearFieldT_hashCode;)I	ACCEPTED		nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearField#read_equals(Lspec/NearFieldT_equals;)I	ACCEPTED		nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearField#read_clone(Lspec/NearFieldT_clone;)I	ACCEPTED		nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearField#read_toString(Lspec/NearFieldT_toString;)I	ACCEPTED		nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearField#read_notify(Lspec/NearFieldT_notify;)I	REJECTED	UNSUPPORTED_INSN:getfield@1	
+field	spec.NearField#read_notifyAll(Lspec/NearFieldT_notifyAll;)I	REJECTED	UNSUPPORTED_INSN:getfield@1	
+field	spec.NearField#read_wait0(Lspec/NearFieldT_wait0;)I	REJECTED	UNSUPPORTED_INSN:getfield@1	
+field	spec.NearField#read_waitJ(Lspec/NearFieldT_waitJ;)I	REJECTED	UNSUPPORTED_INSN:getfield@1	
+field	spec.NearField#read_waitJI(Lspec/NearFieldT_waitJI;)I	REJECTED	UNSUPPORTED_INSN:getfield@1	
+field	spec.NearField#read_finalize(Lspec/NearFieldT_finalize;)I	ACCEPTED		nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearFieldT_All#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearFieldT_getClass#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+field	spec.NearFieldT_hashCode#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearFieldT_equals#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearFieldT_clone#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearFieldT_toString#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+field	spec.NearFieldT_notify#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+field	spec.NearFieldT_notifyAll#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+field	spec.NearFieldT_wait0#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+field	spec.NearFieldT_waitJ#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+field	spec.NearFieldT_waitJI#<init>(I)V	REJECTED	UNSUPPORTED_INSN:putfield@6	
+field	spec.NearFieldT_finalize#<init>(I)V	ACCEPTED		clinit_ok,closed_world,no_stack_overflow,no_oom
+link	spec.NearLink#hashCode()I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+link	spec.NearLink#inc(I)I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+link	spec.NearLink_All#inc(I)I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+link	spec.NearLink_hashCode#inc(I)I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+link	spec.NearLink_equals#inc(I)I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+link	spec.NearLink_clone#inc(I)I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+link	spec.NearLink_toString#inc(I)I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+link	spec.NearLink_finalize#inc(I)I	ACCEPTED		clinit_ok,no_stack_overflow,no_oom
+stop	spec.NearLink_getClass#inc(I)I	stop	the class spec.NearLink_getClass cannot be linked	
+stop	spec.NearLink_notify#inc(I)I	stop	the class spec.NearLink_notify cannot be linked	
+stop	spec.NearLink_notifyAll#inc(I)I	stop	the class spec.NearLink_notifyAll cannot be linked	
+stop	spec.NearLink_wait0#inc(I)I	stop	the class spec.NearLink_wait0 cannot be linked	
+stop	spec.NearLink_waitJ#inc(I)I	stop	the class spec.NearLink_waitJ cannot be linked	
+stop	spec.NearLink_waitJI#inc(I)I	stop	the class spec.NearLink_waitJI cannot be linked	

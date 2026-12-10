@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "baf39ca089d06195d9d83b3d98fc944e474586e1e439f146beeb57e93c4642ed",
+  "methods": [
+    {
+      "id": "ownership.Ctr#<init>(I)V",
+      "lean": "ownership.Ctr.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Ctr#bumpTwice()I",
+      "lean": "ownership.Ctr.bumpTwice",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"value","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#next()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Ctr#next()I",
+      "lean": "ownership.Ctr.next",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"value","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnDispatchLeafKt#run(I)I",
+      "lean": "ownership.OwnDispatchLeafKt.run",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#<init>(I)V","ownership.Ctr#next()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnDispatchLeafKt#tick(Lownership/Ctr;)I",
+      "lean": "ownership.OwnDispatchLeafKt.tick",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#next()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnDispatchLeafKt#twice(Lownership/Ctr;)I",
+      "lean": "ownership.OwnDispatchLeafKt.twice",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#next()I"],
+      "hazards": []
+    }
+  ]
+}

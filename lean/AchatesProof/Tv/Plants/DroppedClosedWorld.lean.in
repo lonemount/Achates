@@ -1,0 +1,12 @@
+import AchatesProof.Tv.Tactic
+open Sem Sem.Ir
+theorem tv_without_closedWorld {F : Type} [Fn F] (d : Doc) (id : String) (f : F) (w : List Nat) (l : List Word) :
+    Sem.tv d id f w (Word.closedWorld :: l) → Sem.tv d id f w l := by
+  intro h
+  refine ⟨?_, fun en hA hc ht => h.2 en (fun x hx => ?_) hc ht⟩
+  · have h1 := h.1
+    simp only [sigOk, sigOkMethod, List.all_cons, wordOk, Bool.true_and] at h1 ⊢
+    exact h1
+  · cases hx with
+    | head => exact True.intro
+    | tail _ hm => exact hA x hm

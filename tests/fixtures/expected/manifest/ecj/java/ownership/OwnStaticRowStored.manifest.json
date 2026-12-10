@@ -1,0 +1,34 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "638032d4360db24ad384f63be58cd288f842d3dd923f6d5f677afa8fdf80246b",
+  "methods": [
+    {
+      "id": "ownership.OwnStaticRowStored#copyRow(I)[[I",
+      "lean": "ownership.OwnStaticRowStored.copyRow",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticRowStored#installTwice([[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":48},
+        {"code":"ALIAS_STORE","line":49}
+      ]
+    },
+    {
+      "id": "ownership.OwnStaticRowStored#wrapTwice(I)[[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":42},
+        {"code":"ALIAS_STORE","line":43}
+      ]
+    }
+  ]
+}

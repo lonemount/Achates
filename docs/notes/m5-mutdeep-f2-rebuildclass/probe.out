@@ -1,0 +1,49 @@
+openjdk version "21.0.12.1" 2026-08-18 LTS
+
+== A: Gradle's javac words
+-bootclasspath -classpath -d -deprecation -encoding -extdirs -g -g: -g:none -h -J -J-Xms -J-Xmx --module-path --module-source-path --module-version -nowarn --processor-path -processorpath -proc:none --release -s -source --source-path -sourcepath -target -verbose -XDuseUnsharedTable=true 
+
+== B: unpatched rebuilds against the install
+lift	typed	installed 116	same 5	differ 111	only-installed 0	only-rebuilt 0	1.6s	differs achates/lift/BlockForm$Block.class
+lift	typed+-g	installed 116	same 116	differ 0	only-installed 0	only-rebuilt 0	0.7s	
+lift	gradle	installed 116	same 116	differ 0	only-installed 0	only-rebuilt 0	0.8s	
+lift	typed+-g+-parameters	installed 116	same 6	differ 110	only-installed 0	only-rebuilt 0	0.6s	differs achates/lift/BlockForm$Block.class
+structure	typed	installed 11	same 0	differ 11	only-installed 0	only-rebuilt 0	0.1s	differs achates/structure/Build$Arr$Node.class
+structure	typed+-g	installed 11	same 11	differ 0	only-installed 0	only-rebuilt 0	0.1s	
+structure	gradle	installed 11	same 11	differ 0	only-installed 0	only-rebuilt 0	0.1s	
+structure	typed+-g+-parameters	installed 11	same 0	differ 11	only-installed 0	only-rebuilt 0	0.1s	differs achates/structure/Build$Arr$Node.class
+own	typed	installed 48	same 4	differ 44	only-installed 0	only-rebuilt 0	0.3s	differs achates/own/Binding.class
+own	typed+-g	installed 48	same 48	differ 0	only-installed 0	only-rebuilt 0	0.3s	
+own	gradle	installed 48	same 48	differ 0	only-installed 0	only-rebuilt 0	0.3s	
+own	typed+-g+-parameters	installed 48	same 6	differ 42	only-installed 0	only-rebuilt 0	0.3s	differs achates/own/Binding.class
+emit	typed	installed 58	same 5	differ 53	only-installed 0	only-rebuilt 0	0.3s	differs achates/emit/ConstantEmitter$1.class
+emit	typed+-g	installed 58	same 58	differ 0	only-installed 0	only-rebuilt 0	0.3s	
+emit	gradle	installed 58	same 58	differ 0	only-installed 0	only-rebuilt 0	0.3s	
+emit	typed+-g+-parameters	installed 58	same 7	differ 51	only-installed 0	only-rebuilt 0	0.3s	differs achates/emit/ConstantEmitter.class
+kotlin	no module
+ir	typed	installed 111	same 9	differ 102	only-installed 0	only-rebuilt 0	0.3s	differs achates/ir/ConstantValidation$1.class
+ir	typed+-g	installed 111	same 111	differ 0	only-installed 0	only-rebuilt 0	0.3s	
+ir	gradle	installed 111	same 111	differ 0	only-installed 0	only-rebuilt 0	0.3s	
+ir	typed+-g+-parameters	installed 111	same 11	differ 100	only-installed 0	only-rebuilt 0	0.3s	differs achates/ir/ConstantValidation.class
+B 8.5 s
+
+== C: every java patch, typed list and -g
+applied 103
+patches 103; same compile status under both lists 103; with -g, entries differing only in classes of the patched files 103 (of which none differ 0)
+entries moved 1: 75 patches
+entries moved 2: 10 patches
+entries moved 3: 4 patches
+entries moved 4: 10 patches
+entries moved 5: 2 patches
+entries moved 6: 1 patches
+entries moved 9: 1 patches
+emit 12 ir 6 lift 48 own 37 
+C 46.4 s
+
+== D: fixtures build at two roots, no memo
+checkout root: exit 0, 72.3 s
+copy's root: exit 0, 67.8 s
+1884 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+1884 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+diff -r exit 0 (0 lines)
+files 3591, class files 3138; store entries 0

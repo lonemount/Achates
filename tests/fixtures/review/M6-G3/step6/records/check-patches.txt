@@ -1,0 +1,26 @@
+# M6-G3 reviewer step on the sets: review/M3-T18's --deep form on the eight entries alone (2026-10-20, lane L2, alone):
+#   ACHATES_CACHE=<new> bin/achates mutate --check-patches --with-waiting --keep --targets lift --only <the eight> --scratch <mktemp -d>/scratch --root .
+#   exit 1, TIME 251.922 343.005 27.627 (wall user sys); standard output:
+lift-cf1-compare-decoded-only            applies, compiles, changed 32 (15 s)
+lift-cf1-unused-entries-skipped          applies, compiles, changed 26 (14 s)
+lift-cf2-off                             applies, compiles, changed 19 (14 s)
+lift-cf2-name-only                       harness error: assembler/java/spec/ArrStoreNarrow.error:1: internal-failure: assembler: spec.ArrStoreNarrow#boolStore(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link (4 s)
+lift-cf4-off                             applies, compiles, changed 36 (14 s)
+lift-cf4-nesthost-threshold-56           applies, compiles, changed 1 (16 s)
+lift-cf4-code-attributes-unchecked       applies, compiles, changed 5 (18 s)
+lift-cf3-checks-used-classes-only        applies, compiles, changed 70 (20 s)
+# standard error:
+mutation-snapshot	ba8c31973f55764834a046909a4a32efd5b7ed9e1d5d2a25e3926e098e0c5bdf
+# tools/checkpatches.py <out> <err> 1 . <set> <jp view> --only <the eight>, with this step's expected/check-patches.tsv:
+ok   lift-cf2-name-only: the pinned harness error; in its dump 1442 of 1796 error part(s) hold 1442 internal-failure line(s), each with the pinned message (first assembler/java/spec/ArrStoreNarrow, spec.ArrStoreNarrow#boolStore(I)I)
+checkpatches: 8 of 8 entries printed, 1 fail the check (0 not applicable, 1 other), exit 1, 1 snapshot line(s) on standard error; 0 failure(s)
+# the same with the pins before this step (git show ba56aac37:tests/fixtures/review/M3-T18/expected/check-patches.tsv):
+FAIL lift-cf1-compare-decoded-only: pinned `applies, compiles, changed 0 (no fixture part is changed)` (not applicable on the record), printed `applies, compiles, changed 32`
+FAIL lift-cf1-unused-entries-skipped: pinned `applies, compiles, changed 0 (no fixture part is changed)` (not applicable on the record), printed `applies, compiles, changed 26`
+FAIL lift-cf2-off: pinned `applies, compiles, changed 0 (no fixture part is changed)` (not applicable on the record), printed `applies, compiles, changed 19`
+ok   lift-cf2-name-only: the pinned harness error; in its dump 1442 of 1796 error part(s) hold 1442 internal-failure line(s), each with the pinned message (first assembler/java/spec/ArrStoreNarrow, spec.ArrStoreNarrow#boolStore(I)I)
+FAIL lift-cf4-off: pinned `applies, compiles, changed 0 (no fixture part is changed)` (not applicable on the record), printed `applies, compiles, changed 36`
+FAIL lift-cf4-nesthost-threshold-56: pinned `applies, compiles, changed 0 (no fixture part is changed)` (not applicable on the record), printed `applies, compiles, changed 1`
+FAIL lift-cf4-code-attributes-unchecked: pinned `applies, compiles, changed 0 (no fixture part is changed)` (not applicable on the record), printed `applies, compiles, changed 5`
+FAIL lift-cf3-checks-used-classes-only: pinned `applies, compiles, changed 0 (no fixture part is changed)` (not applicable on the record), printed `applies, compiles, changed 70`
+checkpatches: 8 of 8 entries printed, 1 fail the check (0 not applicable, 1 other), exit 1, 1 snapshot line(s) on standard error; 7 failure(s)

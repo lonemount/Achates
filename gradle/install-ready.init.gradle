@@ -1,0 +1,17 @@
+// M6-S1-f4: keeps Gradle's installDist out of the gate's builds of the prepared checkout, and out of no other build.
+//
+// ./gradlew passes this file (-I) ahead of the caller's arguments while ACHATES_INSTALL_READY_ROOT names the checkout whose
+// wrapper it is (install_step in scripts/gate.sh exports it once the install is prepared). The wrapper does not look for the
+// project. Gradle says which build it selected, by whatever chose it (the working directory or a subproject's, -p/--project-dir
+// in any spelling, a file: URI, a link followed by "..", -b, -c), and this script reads that choice once the settings are
+// evaluated: the task is excluded only when their root directory is the prepared checkout, compared as canonical files.
+//
+// This file is under gradle/, not scripts/, on purpose: the memo keys of the steps that run ./gradlew in the prepared checkout (the
+// gate's gradle build, through gradle_tree, and the sets that declare "path gradle") hold gradle/ and leave scripts/ out.
+def ready = System.getenv('ACHATES_INSTALL_READY_ROOT')
+settingsEvaluated { settings ->
+    if (ready != null && !ready.isEmpty() && settings.rootDir.canonicalFile == new File(ready).canonicalFile) {
+        def start = gradle.startParameter
+        start.excludedTaskNames = start.excludedTaskNames + ':frontend:cli:installDist'
+    }
+}

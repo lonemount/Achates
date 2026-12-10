@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.util.function.IntBinaryOperator#applyAsInt(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupLambdaKt#twoArgs(II)I at=9 line=35
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.function.IntUnaryOperator#applyAsInt(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupLambdaKt#addOne(I)I at=8 line=27
+-- site: caller=spec.UnsupLambdaKt#capture(II)I at=9 line=31
+-- model: user supplies receiver, types, reads and writes

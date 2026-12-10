@@ -1,0 +1,154 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitNullFirstObject#localNull(Lpitfall/Box;)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lpitfall/Box;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":32}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":32}
+          ],
+          "line": 32
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":32}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstObject#nullFirst(Lpitfall/Pt;)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"p","type":"Lpitfall/Pt;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"p"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":26}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":26}
+          ],
+          "line": 26
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":26}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstObject#nullFirstNe(Lpitfall/Box;)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lpitfall/Box;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":28}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":28}
+          ],
+          "line": 28
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":28}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstObject#nullLast(Lpitfall/Pt;)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"p","type":"Lpitfall/Pt;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"p"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":35}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":35}
+          ],
+          "line": 35
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":35}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstObject#pick(Lpitfall/Box;I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lpitfall/Box;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":37},
+            {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"pitfall.Box","name":"x"}},"line":37},
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":37}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"d"}},"line":37}
+          ],
+          "line": 37
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":37}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "pitfall.Box",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":false,"nullable":false,"unsigned":false},
+        {"name":"w","type":"[I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "pitfall.Pt",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":true,"nullable":false,"unsigned":false},
+        {"name":"y","type":"I","final":true,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

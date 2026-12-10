@@ -1,0 +1,216 @@
+name | the weave's hierarchy lookup | item 1 | platform loader alone | the run's loader | module layer
+missing/Owner | ClassNotFoundException | no token | ClassNotFoundException | ClassNotFoundException | -
+[Lmissing/Owner; | ClassNotFoundException | no token | ClassNotFoundException | ClassNotFoundException | -
+probe/Orphan | NoClassDefFoundError | no token | ClassNotFoundException | NoClassDefFoundError | -
+[Lprobe/Orphan; | NoClassDefFoundError | no token | ClassNotFoundException | NoClassDefFoundError | -
+java/lang/Absent | ClassNotFoundException | no token | ClassNotFoundException | ClassNotFoundException | -
+java/lang/Evil | SecurityException: Prohibited package name: java.lang | refuse | ClassNotFoundException | SecurityException | -
+javax/xml/Evil | javax.xml.Evil by URLClassLoader | no token (not boot/platform) | ClassNotFoundException | javax.xml.Evil by RunLoader | unnamed
+jdk/incubator/vector/IntVector | ClassNotFoundException | no token | ClassNotFoundException | ClassNotFoundException | -
+com/sun/tools/javac/Main | com.sun.tools.javac.Main by app | no token (not boot/platform) | com.sun.tools.javac.Main by app | com.sun.tools.javac.Main by app | boot layer
+achates/evidence/Probe | ClassNotFoundException | no token | ClassNotFoundException | achates.evidence.Probe by app | -
+[I | [I by boot | token | [I by boot | [I by boot | boot layer
+java/lang/Object | java.lang.Object by boot | token | java.lang.Object by boot | java.lang.Object by boot | boot layer
+java/sql/DriverManager | java.sql.DriverManager by platform | token | java.sql.DriverManager by platform | java.sql.DriverManager by platform | boot layer
+java/util/List | java.util.List by boot | token | java.util.List by boot | java.util.List by boot | boot layer
+jdk/proxy1/$Proxy0 | ClassNotFoundException | no token | ClassNotFoundException | ClassNotFoundException | -
+jdk/proxy2/$Proxy1 | ClassNotFoundException | no token | ClassNotFoundException | ClassNotFoundException | -
+-- this JVM made jdk.proxy1.$Proxy0 by boot and jdk.proxy2.$Proxy1 by platform; public: true, package exported: true
+jdk/proxy1/$Proxy0 | jdk.proxy1.$Proxy0 by boot | token | jdk.proxy1.$Proxy0 by boot | jdk.proxy1.$Proxy0 by boot | not the boot layer (jdk.proxy1)
+jdk/proxy2/$Proxy1 | jdk.proxy2.$Proxy1 by platform | token | jdk.proxy2.$Proxy1 by platform | jdk.proxy2.$Proxy1 by platform | not the boot layer (jdk.proxy2)
+== L0 main
+  run A: failure=threw java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=threw java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L0 branch
+  run A: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== L0 item1
+  run A: failure=threw java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=threw java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L0 layer
+  run A: failure=threw java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=threw java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L1 main
+  run A: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: yes (jdk.proxy1.$Proxy0 by boot); by the platform loader: yes (jdk.proxy1.$Proxy0 by boot)
+  run B: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L1 branch
+  run A: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== L1 item1
+  run A: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: yes (jdk.proxy1.$Proxy0 by boot); by the platform loader: yes (jdk.proxy1.$Proxy0 by boot)
+  run B: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [5], findings [rule 5: arg1[1] changed in an object shared by call arguments]
+== L1 layer
+  run A: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: yes (jdk.proxy1.$Proxy0 by boot); by the platform loader: yes (jdk.proxy1.$Proxy0 by boot)
+  run B: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L2 main
+  run A: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: yes (jdk.proxy1.$Proxy0 by platform)
+  run B: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L2 branch
+  run A: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== L2 item1
+  run A: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: yes (jdk.proxy1.$Proxy0 by platform)
+  run B: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [5], findings [rule 5: arg1[1] changed in an object shared by call arguments]
+== L2 layer
+  run A: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: yes (jdk.proxy1.$Proxy0 by platform)
+  run B: failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L3 main
+  part t (run 1, its own key): failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  part u (run 2, its own key): failure=none
+    probe.Late#u(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L3 branch
+  part t (run 1, its own key): failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  part u (run 2, its own key): failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#u(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== L3 item1
+  part t (run 1, its own key): failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  part u (run 2, its own key): failure=none
+    probe.Late#u(Ljava/lang/Object;[[III)V: 1 activation(s), rules [5], findings [rule 5: arg1[1] changed in an object shared by call arguments]
+== L3 layer
+  part t (run 1, its own key): failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  part u (run 2, its own key): failure=none
+    probe.Late#u(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L3r main
+  part u (run 1, its own key): failure=none
+    probe.Late#u(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  part t (run 2, its own key): failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== L3r branch
+  part u (run 1, its own key): failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#u(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  part t (run 2, its own key): failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== L3r item1
+  part u (run 1, its own key): failure=none
+    probe.Late#u(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  part t (run 2, its own key): failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [5], findings [rule 5: arg1[1] changed in an object shared by call arguments]
+== L3r layer
+  part u (run 1, its own key): failure=none
+    probe.Late#u(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+  part t (run 2, its own key): failure=none
+    probe.Late#t(Ljava/lang/Object;[[III)V: 1 activation(s), rules [], findings []
+== V main
+  run A: failure=could not run: java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== V branch
+  run A: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== V item1
+  run A: failure=could not run: java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== V layer
+  run A: failure=could not run: java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.NoClassDefFoundError: jdk/proxy1/$Proxy0
+    probe.Late#t(Ljava/lang/Object;[[III)V: 0 activation(s), rules [], findings []
+== P main
+  run A: failure=none
+    probe.Forge#f([I)V: 1 activation(s), rules [5], findings [rule 5: arg0[0] changed in an object shared by call arguments]
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=none
+    probe.Forge#f([I)V: 1 activation(s), rules [5], findings [rule 5: arg0[0] changed in an object shared by call arguments]
+== P branch
+  run A: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: achates/evidence/Probe
+    probe.Forge#f([I)V: 0 activation(s), rules [], findings []
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: achates/evidence/Probe
+    probe.Forge#f([I)V: 0 activation(s), rules [], findings []
+== P item1
+  run A: failure=none
+    probe.Forge#f([I)V: 1 activation(s), rules [5], findings [rule 5: arg0[0] changed in an object shared by call arguments]
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=none
+    probe.Forge#f([I)V: 1 activation(s), rules [5], findings [rule 5: arg0[0] changed in an object shared by call arguments]
+== P layer
+  run A: failure=none
+    probe.Forge#f([I)V: 1 activation(s), rules [5], findings [rule 5: arg0[0] changed in an object shared by call arguments]
+  after run A: jdk/proxy1/$Proxy0 by the boot loader: no (ClassNotFoundException); by the platform loader: no (ClassNotFoundException)
+  run B: failure=none
+    probe.Forge#f([I)V: 1 activation(s), rules [5], findings [rule 5: arg0[0] changed in an object shared by call arguments]
+== M0 main
+  run: failure=none
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [], findings []
+== M0 branch
+  run: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: missing/Owner
+    probe.Mixed#run([[IIII)V: 0 activation(s), rules [], findings []
+== M0 item1
+  run: failure=none
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [5], findings [rule 5: arg0[1] changed in an object shared by call arguments]
+== M0 layer
+  run: failure=none
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [5], findings [rule 5: arg0[1] changed in an object shared by call arguments]
+== M1 main
+  run: failure=none
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [], findings []
+== M1 branch
+  run: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: missing/Owner
+    probe.Mixed#run([[IIII)V: 0 activation(s), rules [], findings []
+== M1 item1
+  run: failure=none
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [5], findings [rule 5: arg0[1] changed in an object shared by call arguments]
+== M1 layer
+  run: failure=none
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [5], findings [rule 5: arg0[1] changed in an object shared by call arguments]
+== M2 main
+  run: failure=threw java.lang.NoClassDefFoundError: missing/Owner
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [], findings []
+== M2 branch
+  run: failure=could not run: java.lang.IllegalArgumentException: cannot resolve call owner: missing/Owner
+    probe.Mixed#run([[IIII)V: 0 activation(s), rules [], findings []
+== M2 item1
+  run: failure=threw java.lang.NoClassDefFoundError: missing/Owner
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [], findings []
+== M2 layer
+  run: failure=threw java.lang.NoClassDefFoundError: missing/Owner
+    probe.Mixed#run([[IIII)V: 1 activation(s), rules [], findings []

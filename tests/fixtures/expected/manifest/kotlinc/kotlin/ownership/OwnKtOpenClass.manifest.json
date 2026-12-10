@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "cf1c25d824113ca55dc770e27fca434b926e874e4ba6e1c47af976299508a269",
+  "methods": [
+    {
+      "id": "ownership.Dial#<init>()V",
+      "lean": "ownership.Dial.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Dial#getLevel()I",
+      "lean": "ownership.Dial.getLevel",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Dial#getStep()I",
+      "lean": "ownership.Dial.getStep",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Dial#setLevel(I)V",
+      "lean": "ownership.Dial.setLevel",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtOpenClassKt#bump(Lownership/Dial;I)V",
+      "lean": "ownership.OwnKtOpenClassKt.bump",
+      "status": "ACCEPTED",
+      "reads": ["d"],
+      "writes": ["d"],
+      "returns": {"kind":"void","updated":["d"]},
+      "assumes": ["nonnull(d)","unshared(d)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Dial#getLevel()I","ownership.Dial#setLevel(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtOpenClassKt#peek(Lownership/Dial;)I",
+      "lean": "ownership.OwnKtOpenClassKt.peek",
+      "status": "ACCEPTED",
+      "reads": ["d"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(d)","unshared(d)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Dial#getLevel()I","ownership.Dial#getStep()I"],
+      "hazards": []
+    }
+  ]
+}

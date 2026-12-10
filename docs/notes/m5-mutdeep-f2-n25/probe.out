@@ -1,0 +1,32 @@
+head 294db1d2
+== --targets runtime --tier quick --only rt-ishl-mask6,rt-ishl-nomask,rt-ishl-mask4
+  row 0	control	conformance	<cli> conformance --root <root> --cases <cases> --ops all --profile quick --mutation-rows
+  seeds	0
+== --targets structure,own --tier quick --only ir-break-outer,own-off-alias-store-params-borrowed
+  row 0	shared	fixtures build	<cli> fixtures build --root <root> --out <built>
+  row 1	control	diff:quick	<cli> diff --root <root> --built <built> --method all --profile quick --mutation-rows
+  row 2	control	diff:smoke	<cli> diff --root <root> --built <built> --method all --profile smoke --mutation-rows
+  row 3	control	evidence	<cli> evidence --all --profile quick --show 2147483647 --mutation-rows --root <root> --built <built>
+  row 4	shared	fixtures dump	<cli> fixtures dump --root <root> --built <built> --out <out>
+  not seeded	diff:quick	a whole-tree gate line runs --profile quick
+  seeded	diff:smoke	no whole-tree gate line runs --profile smoke
+  seed reads	<built>	written by row 0 (shared fixtures build), which the pass runs after the seed
+  seeds	1
+== --targets lift --tier quick --only lift-icmp-operands-swapped,lift-iushr-as-ishr
+  row 0	shared	fixtures build	<cli> fixtures build --root <root> --out <built>
+  row 1	control	diff:quick	<cli> diff --root <root> --built <built> --method all --profile quick --mutation-rows
+  row 2	control	diff:smoke	<cli> diff --root <root> --built <built> --method all --profile smoke --mutation-rows
+  row 3	control	evidence	<cli> evidence --all --profile quick --show 2147483647 --mutation-rows --root <root> --built <built>
+  row 4	shared	fixtures dump	<cli> fixtures dump --root <root> --built <built> --out <out>
+  not seeded	diff:quick	a whole-tree gate line runs --profile quick
+  seeded	diff:smoke	no whole-tree gate line runs --profile smoke
+  seed reads	<built>	written by row 0 (shared fixtures build), which the pass runs after the seed
+  seeds	1
+== --targets runtime,structure,lift --tier deep --only rt-ishl-mask6,ir-swap-arms,lift-icmp-operands-swapped
+  row 0	shared	fixtures build	<cli> fixtures build --root <root> --out <built>
+  row 1	control	conformance	<cli> conformance --root <root> --cases <cases> --ops all --profile deep --mutation-rows
+  row 2	control	diff:deep	<cli> diff --root <root> --built <built> --method all --profile deep --mutation-rows
+  row 3	control	evidence	<cli> evidence --all --profile deep --show 2147483647 --mutation-rows --root <root> --built <built>
+  row 4	shared	fixtures dump	<cli> fixtures dump --root <root> --built <built> --out <out>
+  not seeded	diff:deep	a whole-tree gate line runs --profile deep
+  seeds	0

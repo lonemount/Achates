@@ -1,0 +1,13 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "java/spec/CallNarrowExnCtorRaw.asm",
+  "compiler": "assembler",
+  "methods": [
+    {"id": "spec.CallNarrowExnCtorRaw#takeByte(B)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "spec.CallNarrowExnCtorRaw#modeledDropThenInRange(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "spec.CallNarrowExnCtorRaw#dropThenInRange(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "spec.CallNarrowExnCtorRaw#dropThenRaw(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V", "UNKNOWN_EXTERNAL:spec.CallNarrowExnCtorRaw#takeByte(B)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "spec.CallNarrowExnCtorRaw#modeledDropThenRaw(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:spec.CallNarrowExnCtorRaw#takeByte(B)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "spec.CallNarrowExnCtorRaw#rawThenDrop(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:spec.CallNarrowExnCtorRaw#takeByte(B)I", "UNKNOWN_EXTERNAL:java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

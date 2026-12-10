@@ -1,0 +1,46 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "5609be73cfe87ee9bd85635d749fc0f68bdb31500b9763d04ba3cd0e5e7ebbbc",
+  "methods": [
+    {
+      "id": "review.Pt#<init>(Lreview/Pt;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD"}
+      ]
+    },
+    {
+      "id": "review.Pt#<init>(Lreview/Wrap;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD"}
+      ]
+    },
+    {
+      "id": "review.ValueCtorOther#g(Lreview/Wrap;Lreview/Pt;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Pt#<init>(Lreview/Pt;)V"}
+      ]
+    },
+    {
+      "id": "review.ValueCtorOther#h(Lreview/Wrap;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Pt#<init>(Lreview/Wrap;)V"}
+      ]
+    },
+    {
+      "id": "review.ValueCtorOther#shared(Lreview/Wrap;Lreview/Pt;)I",
+      "lean": "review.ValueCtorOther.shared",
+      "status": "ACCEPTED",
+      "reads": ["p0","p1"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","nonnull(p1)","unshared(p0)","unshared(p1)","disjoint(p0, p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

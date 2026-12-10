@@ -1,0 +1,19 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..007c8a270 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -255,7 +255,13 @@ def replayPackage (l : Layout) : IO (ReplayResult × ReplayInput) := do
+         if let .thmInfo t := decoded then input := { input with duplicates := input.duplicates.push t }
+         input := { input with constants := input.constants.erase name, origins := input.origins.erase name }
+       input := { input with constants := input.constants.insert name ci }
+-  let replayed ← replayChecked library.toKernelEnv input
++  -- Only the `Tv` module's declarations reach the kernel; the package's other modules are imported as compiled.
++  let tvModule := l.mod `Tv
++  searchPathRef.set (paths.entries ++ [packageEntry])
++  let others ← importModules (#[`AchatesProof] ++ roots.filter (· != tvModule) |>.map fun mod => { module := mod })
++    {} (loadExts := false)
++  let tvOnly := input.constants.filter fun n _ => input.origins[n]? == some tvModule
++  let replayed ← replayChecked others.toKernelEnv { input with constants := tvOnly }
+   return (replayed, input)
+ 
+ /-- Called only in stage 2's frontend environment: the check's library,

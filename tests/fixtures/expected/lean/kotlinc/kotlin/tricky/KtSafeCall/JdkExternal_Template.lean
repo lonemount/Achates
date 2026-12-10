@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtSafeCallKt#safeBoxed([I)Ljava/lang/Integer; at=6 line=89
+-- model: user supplies receiver, types, reads and writes

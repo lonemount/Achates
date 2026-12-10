@@ -1,0 +1,209 @@
+# M6-F2: tools/headers8.py, scan8.py, ir8.py and lean8.py read the seven group-none files' headers and their manifest, evidence, IR
+# and Lean goldens under every compiler of their headers, and javap of their class files (build/fixtures, which a declared fixture
+# brings into the proof's copy), with the CLI install's kotlin-stdlib jar for platform calls; tools/Share8.java loads the same
+# class files on the JVM; tools/catalog8.py reads tests/fixtures/CATALOG.md, STATUS.md's waiting entries, the headers of all 29
+# files of M6-F2 and of the M4 file java/ownership/OwnExnThrowNonFresh.java, and which of the 29 have goldens (the 10 of group D
+# have every golden from M6-T3b's activation on, and the 12 of group N from M6-T1c's; each activation removed its group's waiting
+# lines, so each of their 13 and 18 builds declares its IR, manifest, Lean and evidence result below, the reviewer's steps after
+# M6-T3b's and M6-T1c's dry runs); check 6 runs the
+# CLI (`fixtures build --root`, `extract --closure`, `check`) on probes/Probes8.kt in a scratch root that holds a copy of
+# versions.toml and lean/lean-toolchain. --deep runs `fixtures golden --no-cache` and `evidence` on the seven judged files.
+cli
+status waiting
+path versions.toml
+path lean/lean-toolchain
+path tests/fixtures/CATALOG.md
+fixture tests/fixtures/java/ownership/OwnKtCtorPropParam.java
+output ir javac tests/fixtures/java/ownership/OwnKtCtorPropParam.java
+output manifest javac tests/fixtures/java/ownership/OwnKtCtorPropParam.java
+output lean javac tests/fixtures/java/ownership/OwnKtCtorPropParam.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtCtorPropParam.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtCtorPropParam.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtCtorPropParam.java
+output lean ecj tests/fixtures/java/ownership/OwnKtCtorPropParam.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtCtorPropParam.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtCtorPropParam.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtCtorPropParam.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtCtorPropParam.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtCtorPropParam.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtCtorPropParam.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtGetterArray.java
+output ir javac tests/fixtures/java/ownership/OwnKtGetterArray.java
+output manifest javac tests/fixtures/java/ownership/OwnKtGetterArray.java
+output lean javac tests/fixtures/java/ownership/OwnKtGetterArray.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtGetterArray.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtGetterArray.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtGetterArray.java
+output lean ecj tests/fixtures/java/ownership/OwnKtGetterArray.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtGetterArray.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtGetterArray.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtGetterArray.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtGetterArray.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtGetterArray.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtGetterArray.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtVarProperty.java
+output ir javac tests/fixtures/java/ownership/OwnKtVarProperty.java
+output manifest javac tests/fixtures/java/ownership/OwnKtVarProperty.java
+output lean javac tests/fixtures/java/ownership/OwnKtVarProperty.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtVarProperty.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtVarProperty.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtVarProperty.java
+output lean ecj tests/fixtures/java/ownership/OwnKtVarProperty.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtVarProperty.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtVarProperty.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtVarProperty.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtVarProperty.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtVarProperty.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtVarProperty.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnExnThrowNonFresh.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnExnThrowNonFresh.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnExnThrowNonFresh.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnExnThrowNonFresh.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnExnThrowNonFresh.evidence.json
+fixture tests/fixtures/java/ownership/OwnExnThrowNonFresh.java
+fixture tests/fixtures/java/ownership/OwnKtSafeCallField.java
+output ir javac tests/fixtures/java/ownership/OwnKtSafeCallField.java
+output manifest javac tests/fixtures/java/ownership/OwnKtSafeCallField.java
+output lean javac tests/fixtures/java/ownership/OwnKtSafeCallField.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtSafeCallField.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtSafeCallField.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtSafeCallField.java
+output lean ecj tests/fixtures/java/ownership/OwnKtSafeCallField.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtSafeCallField.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtSafeCallField.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtSafeCallField.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtSafeCallField.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtSafeCallField.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtSafeCallField.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtNonNullTypes.java
+output ir javac tests/fixtures/java/ownership/OwnKtNonNullTypes.java
+output manifest javac tests/fixtures/java/ownership/OwnKtNonNullTypes.java
+output lean javac tests/fixtures/java/ownership/OwnKtNonNullTypes.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtNonNullTypes.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtNonNullTypes.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtNonNullTypes.java
+output lean ecj tests/fixtures/java/ownership/OwnKtNonNullTypes.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtNonNullTypes.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtNonNullTypes.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtNonNullTypes.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtNonNullTypes.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtNonNullTypes.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtNonNullTypes.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtValFields.java
+output ir javac tests/fixtures/java/ownership/OwnKtValFields.java
+output manifest javac tests/fixtures/java/ownership/OwnKtValFields.java
+output lean javac tests/fixtures/java/ownership/OwnKtValFields.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtValFields.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtValFields.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtValFields.java
+output lean ecj tests/fixtures/java/ownership/OwnKtValFields.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtValFields.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtValFields.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtValFields.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtValFields.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtValFields.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtValFields.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtLateinitRead.java
+output ir javac tests/fixtures/java/ownership/OwnKtLateinitRead.java
+output manifest javac tests/fixtures/java/ownership/OwnKtLateinitRead.java
+output lean javac tests/fixtures/java/ownership/OwnKtLateinitRead.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtLateinitRead.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtLateinitRead.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtLateinitRead.java
+output lean ecj tests/fixtures/java/ownership/OwnKtLateinitRead.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtLateinitRead.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtLateinitRead.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtLateinitRead.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtLateinitRead.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtLateinitRead.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtLateinitRead.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtPlatformJdk.java
+output ir javac tests/fixtures/java/ownership/OwnKtPlatformJdk.java
+output manifest javac tests/fixtures/java/ownership/OwnKtPlatformJdk.java
+output lean javac tests/fixtures/java/ownership/OwnKtPlatformJdk.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtPlatformJdk.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtPlatformJdk.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtPlatformJdk.java
+output lean ecj tests/fixtures/java/ownership/OwnKtPlatformJdk.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtPlatformJdk.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtPlatformJdk.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtPlatformJdk.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtPlatformJdk.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtPlatformJdk.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtPlatformJdk.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtInteropField.java
+output ir javac tests/fixtures/java/ownership/OwnKtInteropField.java
+output manifest javac tests/fixtures/java/ownership/OwnKtInteropField.java
+output lean javac tests/fixtures/java/ownership/OwnKtInteropField.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtInteropField.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtInteropField.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtInteropField.java
+output lean ecj tests/fixtures/java/ownership/OwnKtInteropField.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtInteropField.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtInteropField.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtInteropField.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtInteropField.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtInteropField.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtInteropField.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtDataClassCopy.java
+output ir javac tests/fixtures/java/ownership/OwnKtDataClassCopy.java
+output manifest javac tests/fixtures/java/ownership/OwnKtDataClassCopy.java
+output lean javac tests/fixtures/java/ownership/OwnKtDataClassCopy.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtDataClassCopy.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtDataClassCopy.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtDataClassCopy.java
+output lean ecj tests/fixtures/java/ownership/OwnKtDataClassCopy.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtDataClassCopy.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtDataClassCopy.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtDataClassCopy.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtDataClassCopy.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtDataClassCopy.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtDataClassCopy.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtDataClassEquals.java
+output ir javac tests/fixtures/java/ownership/OwnKtDataClassEquals.java
+output manifest javac tests/fixtures/java/ownership/OwnKtDataClassEquals.java
+output lean javac tests/fixtures/java/ownership/OwnKtDataClassEquals.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtDataClassEquals.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtDataClassEquals.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtDataClassEquals.java
+output lean ecj tests/fixtures/java/ownership/OwnKtDataClassEquals.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtDataClassEquals.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtDataClassEquals.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtDataClassEquals.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtDataClassEquals.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtDataClassEquals.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtDataClassEquals.evidence.json
+fixture tests/fixtures/java/ownership/OwnKtDataCopyArray.java
+output ir javac tests/fixtures/java/ownership/OwnKtDataCopyArray.java
+output manifest javac tests/fixtures/java/ownership/OwnKtDataCopyArray.java
+output lean javac tests/fixtures/java/ownership/OwnKtDataCopyArray.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnKtDataCopyArray.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnKtDataCopyArray.java
+output manifest ecj tests/fixtures/java/ownership/OwnKtDataCopyArray.java
+output lean ecj tests/fixtures/java/ownership/OwnKtDataCopyArray.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnKtDataCopyArray.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtDataCopyArray.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtDataCopyArray.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtDataCopyArray.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtDataCopyArray.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtDataCopyArray.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnRecordValue.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnRecordValue.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnRecordValue.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnRecordValue.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnRecordValue.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnRecordEquals.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnRecordEquals.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnRecordEquals.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnRecordEquals.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnRecordEquals.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnRecordHashCode.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnRecordHashCode.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnRecordHashCode.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnRecordHashCode.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnRecordHashCode.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnRecordToString.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnRecordToString.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnRecordToString.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnRecordToString.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnRecordToString.evidence.json

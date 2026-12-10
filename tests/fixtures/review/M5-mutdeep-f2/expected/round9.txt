@@ -1,0 +1,109 @@
+# probes9r.sh, all sections, 2026-10-12T00:29:34Z, HEAD 8d3b23be, install of b759dfc0's code (built 2026-10-11 23:24 UTC), load 1.54 1.56 2.31
+== p23: java --class-path 'frontend/cli/build/install/achates/lib/*' docs/notes/m5-mutdeep-f2-r9/LayeredProbe.java <new empty dir>
+   ok   diff/: a key kept below is read, its bytes
+   ok   extract/: a key kept below is read, its bytes
+   ok   extract/: another sub-store's key is a miss (the relative path is kept)
+   ok   diff/: a key kept nowhere is a miss
+   ok   diff/: put of a new key creates the entry
+   ok   diff/: the new entry is read
+   ok   diff/: put of a key kept below: an entry exists, nothing written
+   ok   diff/: getOrCompute of a key kept below reads it, computes nothing
+   ok   compile/: CompileCache.restore of an entry kept below copies its files
+   ok   compile/: CompileCache.store writes above
+   ok   compile/: CompileCache.store of a key kept below writes nothing
+   ok   below: every name, kind, size, time and byte unchanged
+   ok   above: the new diff/ entry
+   ok   above: a hit below is not copied
+   ok   below: a delete of an entry kept only below fails (NoSuchFileException)
+   ok   a walk of the store sees the entries of both layers
+   ok   below: still unchanged after the delete and the walk
+   ok   Sides.close[] is forwarded
+   ok   Sides.jvm[interface java.util.List, java.lang.String, interface java.util.List, interface java.util.List, long] is forwarded
+   ok   Sides.jvm[interface java.util.List, java.lang.String, java.lang.String, interface java.util.List, interface java.util.List, long, achates.jvmrun.RunShape] (default) is forwarded
+   ok   Sides.jvm[interface java.util.List, java.lang.String, java.lang.String, interface java.util.List, interface java.util.List, long] (default) is forwarded
+   ok   Sides.objectInput[interface java.util.List, java.lang.String, achates.jvmrun.RunShape, achates.value.ValueType$Obj, int] (default) is forwarded
+   ok   Sides.model[interface java.nio.file.Path, java.lang.String, interface java.util.List, long, long] is forwarded
+   ok   Sides.endUnit[] (default) is forwarded
+   ok   Sides has 7 methods, all forwarded
+   ok   Harness.runOperation and runVectors are public
+   ALL OK
+   ok   P23 exit: 0
+   ok   P23 checks ok: 26
+== p24: java docs/notes/m5-mutdeep-f2-r9/KeyCode.java <A lib> <B lib> <checkout>, A = this checkout's install
+-- B = A (links to A's jars)
+nest-hashed CLI classes, by rule: [DocumentDerivation, ExtractionMemo, GoldenIr, Lifting, NearMissCommand, NodeFailures, PackagePlan]
+K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   B = A: 0
+Plant9 append achates/verify/MemoCache.class: 1 replaced
+-- B1: one byte added to verify's MemoCache.class
+nest-hashed CLI classes, by rule: [DocumentDerivation, ExtractionMemo, GoldenIr, Lifting, NearMissCommand, NodeFailures, PackagePlan]
+DIFF verify-0.1.0.jar!achates/verify/MemoCache.class: bytes
+DIFF verify-0.1.0.jar (10 entries)
+K: 1 differences
+   KeyCode exit 1
+   ok   B1: 1
+Plant9 append achates/cli/DiffCommand.class: 1 replaced
+-- B2: one byte added to the CLI's DiffCommand.class
+nest-hashed CLI classes, by rule: [DocumentDerivation, ExtractionMemo, GoldenIr, Lifting, NearMissCommand, NodeFailures, PackagePlan]
+K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   B2: 0
+Plant9 append achates/cli/GoldenIr.class: 1 replaced
+-- B3: one byte added to the CLI's GoldenIr.class
+nest-hashed CLI classes, by rule: [DocumentDerivation, ExtractionMemo, GoldenIr, Lifting, NearMissCommand, NodeFailures, PackagePlan]
+DIFF cli-0.1.0.jar!achates/cli/GoldenIr.class: bytes
+DIFF cli-0.1.0.jar (the nest-hashed classes: 18 entries)
+K: 1 differences
+   KeyCode exit 1
+   ok   B3: 1
+-- K (b) on this branch: git diff --name-only main...HEAD -- . ':!mutation' ':!frontend/cli/src' ':!docs' ':!plan' ':!STATUS.md' ':!tests/fixtures/review/M5-mutdeep-f2'
+   ok   K (b) paths: 0
+== k: a key's fields built by CLI classes that no key hashes (F17)
+Plant9 ldc achates/cli/EvidenceJudge.class: 1 replaced
+-- B4: EvidenceJudge's key kind evidence-witness/2 -> evidence-witness/3 (EvidenceJudge.java:312)
+nest-hashed CLI classes, by rule: [DocumentDerivation, ExtractionMemo, GoldenIr, Lifting, NearMissCommand, NodeFailures, PackagePlan]
+K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   KeyCode A B4: 0
+Plant9 long achates/cli/DiffCommand.class: 1 replaced
+Plant9 long achates/cli/DiffUnits.class: 1 replaced
+-- B5: the differential's startup-ms 10_000 -> 10_001 (DiffCommand.java:227, DiffUnits.java:105; Diff.java:169 puts it in diff-result/5)
+nest-hashed CLI classes, by rule: [DocumentDerivation, ExtractionMemo, GoldenIr, Lifting, NearMissCommand, NodeFailures, PackagePlan]
+K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   KeyCode A B5: 0
+-- achates evidence --root <checkout> --cache <store> --built <checkout>/build/fixtures tests/fixtures/java/ownership/OwnMoveTwice.java (REJECT only: no unit, no Lean)
+   run 1 (IA): exit 0; store: evidence/ 6 entries, extract/ 2; evidence: 6 method(s) judged, 6 pass, 0 pending, 0 fail, milestone M5, 0 differential result(s) read
+   run 2 (IA): exit 0; store: evidence/ 6 entries, extract/ 2; evidence: 6 method(s) judged, 6 pass, 0 pending, 0 fail, milestone M5, 0 differential result(s) read
+   run 3 (IB4): exit 0; store: evidence/ 12 entries, extract/ 2; evidence: 6 method(s) judged, 6 pass, 0 pending, 0 fail, milestone M5, 0 differential result(s) read
+   run 4 (IA): exit 0; store: evidence/ 12 entries, extract/ 2; evidence: 6 method(s) judged, 6 pass, 0 pending, 0 fail, milestone M5, 0 differential result(s) read
+   ok   run 2 (A again) keeps every witness: 6
+   ok   run 3 (B4) adds one entry per witness run: keys moved: 12
+   ok   run 3 (B4) moves no extraction key: 2
+   ok   run 4 (A again) adds nothing: 12
+== status: STATUS.md, which K (b) leaves open, moves an extraction key (F17)
+   R1's STATUS.md is the checkout's; R2's has one line more, above line 270: > **Milestone:** M4 (an old header line, brought back by a merge)
+   run 1 (R1): exit 1 (golden IR: 1 document(s), 0 equal, 0 missing (listed), 1 failure(s); milestone M5); extract/ 1 entries; first milestone token: **Milestone:** M5
+   run 2 (R1): exit 1 (golden IR: 1 document(s), 0 equal, 0 missing (listed), 1 failure(s); milestone M5); extract/ 1 entries; first milestone token: **Milestone:** M5
+   run 3 (R2): exit 1 (golden IR: 1 document(s), 0 equal, 0 missing (listed), 1 failure(s); milestone M4); extract/ 2 entries; first milestone token: **Milestone:** M4
+   ok   run 2 (R1 again) keeps the extraction: 1
+   ok   run 3 (R2) computes and keeps a new extraction: the key moved (1 -> 2)
+-- K (b) on a branch that changed only STATUS.md (scratch repository)
+   changed: STATUS.md 
+   ok   K (b) paths for a STATUS.md-only change: 0
+== order: MC4's conformance pool as item 5 words it, "an operation's --mutation-rows line ... as each returns" (F18)
+   ops (submitted in this order): jdk_arraycopy_i,iadd,iand,imul,ineg,ior,ishl,isub,ixor; jobs 4 (ConformanceCommand's default: min(4, processors) = 4 here); profile smoke
+   run 1 (computed, as a stand-in): 0 of 9 kept, 0 not passed
+     results, in the order given:  [jdk_arraycopy_i, iadd, iand, imul, ineg, ior, ishl, isub, ixor]
+     lines, as each returns:       [imul, iand, iadd, jdk_arraycopy_i, ineg, ior, ishl, isub, ixor]
+     the lines' order is the results' order: false
+   run 2 (kept, as the control): 9 of 9 kept, 0 not passed
+     results, in the order given:  [jdk_arraycopy_i, iadd, iand, imul, ineg, ior, ishl, isub, ixor]
+     lines, as each returns:       [imul, iadd, iand, ior, ishl, isub, jdk_arraycopy_i, ixor, ineg]
+     the lines' order is the results' order: false
+   the two runs' line orders are the same: false
+   ok   Order9 exit: 0
+   ok   in at least one run, the lines as each returns are not in the results' order
+== 0 unexpected
+exit 0

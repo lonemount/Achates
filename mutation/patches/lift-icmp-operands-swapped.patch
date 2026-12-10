@@ -1,0 +1,16 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+index 1e6bcab..6bf5281 100644
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -429,8 +429,9 @@ final class Translator {
+         if (op >= Opcodes.IF_ICMPEQ && op <= Opcodes.IF_ICMPLE) {
+             Entry right = pop(i, Ir.Type.I);
+             Entry left = pop(i, Ir.Type.I);
+-            operands.add(left);
+-            operands.add(right);
++            boolean ordered = op >= Opcodes.IF_ICMPLT;
++            operands.add(ordered ? right : left);
++            operands.add(ordered ? left : right);
+         } else {
+             operands.add(pop(i, Ir.Type.I));
+             operands.add(Entry.constant(Ir.Type.I, "0"));

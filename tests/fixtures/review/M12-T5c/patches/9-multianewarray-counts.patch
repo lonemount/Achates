@@ -1,0 +1,12 @@
+# M12-T5c review plant: a multidimensional allocation takes its last count as the first (the sizes).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -700,7 +700,7 @@
+                 String made = scope.fresh("arr");
+                 // The type is written: the result type is `JArray (JArrayRefN T rest.length)`, which Lean unfolds but instance search does not see through.
+                 step(steps, "let " + made + " : " + LeanNames.ROOT + "JArray " + paren(elementType((Ir.ArrayType) n.type())) + " ← " + java("multianewarray" + leaf((Ir.ArrayType) n.type()))
+-                        + " " + counts.get(0).arg() + " [" + String.join(", ", rest) + "]", line);
++                        + " " + counts.get(counts.size() - 1).arg() + " [" + String.join(", ", rest) + "]", line);
+                 born(a, x, made, steps, line);
+             }
+             default -> {

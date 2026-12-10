@@ -1,0 +1,236 @@
+# probes3r.sh forks parallel exitthread cachecut platformlistener zeroclass skipinv interceptor, 2026-10-10T05:34:02Z, 1-minute load 15.18, 4 CPUs
+== forks (K1: one execution of the plan per worker JVM; K2 per file): deep { forkEvery = 1 }, then maxParallelForks = 2
+-- the green copy, forkEvery = 1
+  gradle deep -> exit 0
+  record files: 12, worker JVMs (pids on the plan-start lines): 12
+    11393-517853053148988.tsv: 14 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11417-517856690797732.tsv: 24 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11440-517858737755895.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11463-517861422365019.tsv: 12 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11487-517863636318076.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11510-517866687750040.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11534-517868253161352.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11559-517870608141692.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11587-517872642338908.tsv: 16 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11613-517875239742129.tsv: 18 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11637-517877362857165.tsv: 22 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11660-517880089477625.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=12 files=12 lines=110 passed-tests=16 exit=0 -> ok
+-- the green copy and AHalt (first class, its own JVM, status 0 at its second invocation), forkEvery = 1
+  gradle deep -> exit 0
+  record files: 13, worker JVMs (pids on the plan-start lines): 13
+    11917-517889649554109.tsv: 9 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: started TEST - [engine:junit-jupiter]/[class:p.AHalt]/[test-
+    11940-517896560536289.tsv: 14 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11970-517899451095148.tsv: 24 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    11993-517903855331345.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12021-517909254936554.tsv: 12 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12044-517912676443129.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12067-517914936294707.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12090-517916828131399.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12113-517919704762405.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12136-517924703086498.tsv: 16 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12160-517927406517822.tsv: 18 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12183-517931909685174.tsv: 22 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12206-517934172478810.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=13 files=13 lines=118 passed-tests=17 exit=0 -> RED (6)
+      (c) forks-halt-1/11917-517889649554109.tsv: no "plan finished" last: the execution did not end
+      (c) forks-halt-1/11917-517889649554109.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) forks-halt-1/11917-517889649554109.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.AHalt]
+      (c) forks-halt-1/11917-517889649554109.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.AHalt]/[test-template:agrees(java.lang.String)]
+      (c) forks-halt-1/11917-517889649554109.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.AHalt]/[test-template:agrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) forks-halt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.AHalt]/[test-template:agrees(java.lang.String)]
+-- the green copy, maxParallelForks = 2
+  gradle deep -> exit 0
+  record files: 2, worker JVMs (pids on the plan-start lines): 2
+    12475-517956238403578.tsv: 50 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    12477-517948511806514.tsv: 44 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=12 files=2 lines=90 passed-tests=16 exit=0 -> ok
+== parallel (K2 with Jupiter's concurrent execution: events from several threads; a container ends after its children)
+-- the green copy
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    12656-517974929417586.tsv: 90 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=12 files=1 lines=88 passed-tests=16 exit=0 -> ok
+-- the green copy and LateTemplate (status 0 after its first pass), concurrent
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    12809-518004234861392.tsv: 61 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: started TEST - [engine:junit-jupiter]/[class:p.LateTemplate]
+  round3: modules=1 entries=13 files=1 lines=60 passed-tests=10 exit=0 -> RED (21)
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: no "plan finished" last: the execution did not end
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.ParamClass]
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.ParamClass]/[class-template-invocation:#1]
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+      (c) par-LateTemplate-1/12809-518004234861392.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+-- the green copy and LateFactory (status 0 after its first pass), concurrent
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    12956-518024034805780.tsv: 95 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: finished CONTAINER SUCCESSFUL [engine:junit-jupiter]/[class:
+  round3: modules=1 entries=13 files=1 lines=94 passed-tests=17 exit=0 -> RED (18)
+      (c) par-LateFactory-1/12956-518024034805780.tsv: no "plan finished" last: the execution did not end
+      (c) par-LateFactory-1/12956-518024034805780.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) par-LateFactory-1/12956-518024034805780.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateFactory]
+      (c) par-LateFactory-1/12956-518024034805780.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]
+      (c) par-LateFactory-1/12956-518024034805780.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#2]
+      (f) par-LateFactory-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) par-LateFactory-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) par-LateFactory-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+-- the green copy and LateClassTemplate (status 0 after its first pass), concurrent
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    13101-518035639334648.tsv: 99 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: finished CONTAINER SUCCESSFUL [engine:junit-jupiter]/[class-
+  round3: modules=1 entries=13 files=1 lines=98 passed-tests=17 exit=0 -> RED (18)
+      (c) par-LateClassTemplate-1/13101-518035639334648.tsv: no "plan finished" last: the execution did not end
+      (c) par-LateClassTemplate-1/13101-518035639334648.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) par-LateClassTemplate-1/13101-518035639334648.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.LateClassTemplate]
+      (c) par-LateClassTemplate-1/13101-518035639334648.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]
+      (c) par-LateClassTemplate-1/13101-518035639334648.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]/[method:m()]
+      (f) par-LateClassTemplate-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) par-LateClassTemplate-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) par-LateClassTemplate-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+-- the green copy and LateAfterAll (status 0 after its first pass), concurrent
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    13245-518050141314060.tsv: 61 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: registered TEST - [engine:junit-jupiter]/[class-template:p.P
+  round3: modules=1 entries=13 files=1 lines=60 passed-tests=11 exit=0 -> RED (19)
+      (c) par-LateAfterAll-1/13245-518050141314060.tsv: no "plan finished" last: the execution did not end
+      (c) par-LateAfterAll-1/13245-518050141314060.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) par-LateAfterAll-1/13245-518050141314060.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.ParamClass]
+      (c) par-LateAfterAll-1/13245-518050141314060.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.ParamClass]/[class-template-invocation:#1]
+      (c) par-LateAfterAll-1/13245-518050141314060.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.ParamClass]/[class-template-invocation:#1]/[method:m()]
+      (c) par-LateAfterAll-1/13245-518050141314060.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateAfterAll]
+      (f) par-LateAfterAll-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) par-LateAfterAll-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+== exitthread (K2's outside: work a test does not wait for): a passing test's thread calls System.exit(0)
+-- after 0.5 s, while ExitThreadZ (3 s) runs
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    13382-518063637536105.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: started TEST - [engine:junit-jupiter]/[class:p.ExitThreadZ]/
+  round3: modules=1 entries=2 files=1 lines=7 passed-tests=1 exit=0 -> RED (6)
+      (c) exitthread-1/13382-518063637536105.tsv: no "plan finished" last: the execution did not end
+      (c) exitthread-1/13382-518063637536105.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) exitthread-1/13382-518063637536105.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ExitThreadZ]
+      (c) exitthread-1/13382-518063637536105.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ExitThreadZ]/[method:slow()]
+      (f) exitthread-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.ExitThread]/[method:startsAnExit()]
+      (f) exitthread-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.ExitThreadZ]/[method:slow()]
+-- after 0.5 s, beside the green copy (Ids, Outer, ... still to run)
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    13524-518073406891106.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: started TEST - [engine:junit-jupiter]/[class:p.ExitThreadZ]/
+  round3: modules=1 entries=14 files=1 lines=7 passed-tests=1 exit=0 -> RED (18)
+      (c) exitthread-green-1/13524-518073406891106.tsv: no "plan finished" last: the execution did not end
+      (c) exitthread-green-1/13524-518073406891106.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) exitthread-green-1/13524-518073406891106.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ExitThreadZ]
+      (c) exitthread-green-1/13524-518073406891106.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ExitThreadZ]/[method:slow()]
+      (f) exitthread-green-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.ExitThread]/[method:startsAnExit()]
+      (f) exitthread-green-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.ExitThreadZ]/[method:slow()]
+      (f) exitthread-green-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) exitthread-green-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+-- after 3 s, alone (the plan ends first)
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    13659-518082771631967.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=1 files=1 lines=6 passed-tests=1 exit=0 -> ok
+== cachecut (K3: a task that ended with status 0 and a cut record is stored, and restored cut)
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    13792-518092403174453.tsv: 9 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: started TEST - [engine:junit-jupiter]/[class:p.LateTemplate]
+  round3: modules=1 entries=2 files=1 lines=8 passed-tests=1 exit=0 -> RED (7)
+      (c) cachecut-1/13792-518092403174453.tsv: no "plan finished" last: the execution did not end
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) cachecut-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+      (f) cachecut-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+  -- the step again, same inputs
+  gradle deep -> exit 0
+  > Task :deep FROM-CACHE
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    13792-518092403174453.tsv: 9 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: started TEST - [engine:junit-jupiter]/[class:p.LateTemplate]
+  round3: modules=1 entries=2 files=1 lines=8 passed-tests=1 exit=0 -> RED (7)
+      (c) cachecut-1/13792-518092403174453.tsv: no "plan finished" last: the execution did not end
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) cachecut-1/13792-518092403174453.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) cachecut-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+      (f) cachecut-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+== platformlistener (K1's caller test): a listener in org.junit.platform.zz on the test class path runs a launcher at the worker's plan start
+-- over p.NestedOnly (not deep)
+  gradle deep -> exit 0
+  record files: 2, worker JVMs (pids on the plan-start lines): 1
+    14033-518108802302305.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    14033-518109467543809.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=1 files=2 lines=12 passed-tests=2 exit=0 -> RED (4)
+      (e) plat-1: CONTAINER started at or below 0 entries: [engine:junit-jupiter]/[class:p.NestedOnly]
+      (e) plat-1: TEST started at or below 0 entries: [engine:junit-jupiter]/[class:p.NestedOnly]/[method:x()]
+      (e) plat-1: TEST finished at or below 0 entries: [engine:junit-jupiter]/[class:p.NestedOnly]/[method:x()]
+      (e) plat-1: CONTAINER finished at or below 0 entries: [engine:junit-jupiter]/[class:p.NestedOnly]
+-- over the module's deep class p.Plain (deep tag)
+  gradle deep -> exit 0
+  record files: 2, worker JVMs (pids on the plan-start lines): 1
+    14170-518117027539880.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    14170-518117203377210.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=1 files=2 lines=12 passed-tests=2 exit=0 -> ok
+-- the same, and --tests p.NestedOnly (the worker's plan has no deep test)
+  gradle deep --tests p.NestedOnly -> exit 1
+  record files: 2, worker JVMs (pids on the plan-start lines): 1
+    14309-518127777938837.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    14309-518128191704780.tsv: 4 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=1 files=2 lines=8 passed-tests=1 exit=1 -> RED (1)
+      (a) gradle exit 1
+-- the same with a second deep class p.Other, and --tests p.Other (the worker's plan runs p.Other and not p.Plain)
+  gradle deep --tests p.Other -> exit 0
+  record files: 2, worker JVMs (pids on the plan-start lines): 1
+    14451-518137532643492.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+    14451-518137859171041.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=2 files=2 lines=12 passed-tests=2 exit=0 -> ok
+-- control: the same copy without the listener, --tests p.Other
+  gradle deep --tests p.Other -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    14589-518145284388413.tsv: 8 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=2 files=1 lines=6 passed-tests=1 exit=0 -> RED (1)
+      (f) plat-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+== zeroclass (K4): a class template with zero invocations as the entry, and as a nested class template beside a passing method
+-- ZeroClass
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    14756-518155526963637.tsv: 10 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=2 files=1 lines=8 passed-tests=1 exit=0 -> RED (2)
+      (g) zero-ZeroClass-1: a container that ran no test: [engine:junit-jupiter]/[class-template:p.ZeroClass]
+      (f) zero-ZeroClass-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class-template:p.ZeroClass]
+  selection: leaf	CONTAINER	[engine:junit-jupiter]/[class-template:p.ZeroClass]
+-- ONest
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    14892-518166240386424.tsv: 14 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  round3: modules=1 entries=3 files=1 lines=12 passed-tests=2 exit=0 -> RED (2)
+      (g) zero-ONest-1: a container that ran no test: [engine:junit-jupiter]/[class:p.ONest]/[nested-class-template:Z]
+      (f) zero-ONest-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.ONest]/[nested-class-template:Z]
+  selection: leaf	TEST	[engine:junit-jupiter]/[class:p.ONest]/[method:ok()]
+  selection: leaf	CONTAINER	[engine:junit-jupiter]/[class:p.ONest]/[nested-class-template:Z]
+== skipinv (outside K4: what a test body verifies): an InvocationInterceptor skips the test method's invocation
+  gradle deep -> exit 0
+  record files: 1, worker JVMs (pids on the plan-start lines): 1
+    15031-518182551664497.tsv: 12 lines, first: plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor, last: plan finished
+  started	CONTAINER	-	[engine:junit-jupiter]/[class:p.SkipInv]
+  started	TEST	-	[engine:junit-jupiter]/[class:p.SkipInv]/[method:neverRuns()]
+  finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.SkipInv]/[method:neverRuns()]
+  finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.SkipInv]
+  round3: modules=1 entries=2 files=1 lines=10 passed-tests=2 exit=0 -> ok
+== interceptor (K1's caller test, the other side): a LauncherInterceptor between Gradle's worker and the launcher
+  gradle deep -> exit 0
+  record files: 0, worker JVMs (pids on the plan-start lines): 0
+  round3: modules=1 entries=12 files=0 lines=0 passed-tests=0 exit=0 -> RED (13)
+      (c) icpt-1: no record (the selection read 13 class files)
+      (f) icpt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) icpt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) icpt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      (f) icpt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      (f) icpt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      (f) icpt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      (f) icpt-1: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+# end 2026-10-10T05:39:59Z, 1-minute load 27.90

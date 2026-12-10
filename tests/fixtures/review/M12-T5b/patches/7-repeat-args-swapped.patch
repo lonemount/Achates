@@ -1,0 +1,12 @@
+# M12-T5b review plant: a loop's repeat (its continue and the end of its body) passes its last two arguments swapped.
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -239,7 +239,7 @@
+     private record LoopCall(Fn fn) implements Dest {
+         @Override
+         public Doc go() {
+-            return new Doc.Done(Doc.Piece.call("", fn, fn.argsText()), Optional.empty());
++            return new Doc.Done(Doc.Piece.call("", fn, fn.argsText().replaceFirst(" (\\S+) (\\S+)$", " $2 $1")), Optional.empty());
+         }
+     }
+ 

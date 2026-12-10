@@ -1,0 +1,81 @@
+# The attribution the probes must get from `achates evidence --verbose` (docs/fixture-format.md 6.2): one line per judged method,
+#   <file>  <method id>  <compilers>  <the line after "<id>: " must start with this>  [# comment]
+# separated by two or more spaces; <compilers> is `all` (javac and ecj; kotlinc for .kt files) or a list `javac,ecj`. A line of the
+# run that starts with `review/probe/<file> [<compiler>] <id>: ` and continues with the text is a match; every expectation needs one.
+Recurse.java   probe.Recurse#deep([[II)[I            all  monitor pass: witness probe.RecurseDriver#run: 1 activation(s), checks [1]      # 6 nested calls, one activation; the store in the innermost belongs to it
+Helper.java    probe.Helper#rowAlias([[I)V           all  monitor pass: witness probe.HelperDriver#run: 1 activation(s), checks [1]       # called from a helper class the witness calls
+Helper.java    probe.Helper#twice([[I)V              all  monitor pass: witness probe.HelperDriver#run: 2 activation(s), checks [1]       # two calls, two activations
+Nested.java    probe.Nested#outer([[I)V              all  monitor pass: witness probe.NestedDriver#run: 1 activation(s), checks [1]       # the store of its callee inner is attributed to outer too
+Nested.java    probe.Nested#inner([[I)V              all  monitor pass: witness probe.NestedDriver#run: 1 activation(s), checks [1]       # a judged method called inside another's activation has its own
+Throws.java    probe.Throws#storeThrow([[I)V         all  monitor pass: witness probe.ThrowsDriver#run: 1 activation(s), checks [1]       # a throw ends the activation; the arguments are judged
+Wide.java      probe.Wide#mix(J[[ID[[IBZCSF[I)J      all  monitor pass: witness probe.WideDriver#run: 1 activation(s), checks [1]         # long/double/byte/boolean/char/short/float through the wrapper; the witness checks the result
+Overflow.java  probe.Overflow#over([[II)[I           all  monitor pass: witness probe.OverflowDriver#run: 2 activation(s), checks [1]     # a StackOverflowError unwinds every frame; the next call is an activation again
+Statics.java   probe.Statics#id([I)[I                all  monitor pass: witness probe.StaticsDriver#run: 1 activation(s), checks [1, 3]   # the argument returned: checks 3 and 1
+Statics.java   probe.Statics#keep([I)V               all  monitor fail: no violation of check [3, 1] (ALIAS_RETURN) in 1 activation(s) of the method by probe.StaticsDriver#run; the monitor reported checks [2]   # a store into the class's static is check 2, not evidence for ALIAS_RETURN
+Statics.java   probe.Statics#fresh(I)[I              all  monitor fail: no violation of check [3, 1] (ALIAS_RETURN) in 1 activation(s) of the method by probe.StaticsDriver#run; the monitor reported nothing      # a fresh array: nothing
+Uncalled.java  probe.Uncalled#called([[I)V           all  monitor pass: witness probe.UncalledDriver#run: 1 activation(s), checks [1]
+Uncalled.java  probe.Uncalled#never([[I)V            all  monitor fail: the witness probe.UncalledDriver#run ran no activation of the method   # a part's witness must exercise every judged method
+Threaded.java  probe.Threaded#rowAlias([[I)V         all  monitor fail: the witness probe.ThreadedDriver#run ran no activation of the method   # a call from another thread is not an activation of the witness's run
+Fresh.java     probe.Fresh#keep([I)V                 all  monitor pass: witness probe.FreshDriver#one: 1 activation(s), checks [2]        # 6.3: each witness runs in a fresh loader; the other's static state is not there
+Fresh.java     probe.Fresh#keep2([I)V                all  monitor pass: witness probe.FreshDriver#two: 1 activation(s), checks [2]
+Shapes.java    probe.Shapes#f([[I)V                  all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]           # the witness in the primary class; an overload beside it
+Shapes.java    probe.Shapes#f([[II)V                 all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]
+Shapes.java    probe.Shapes#sync([[I)V               all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]           # static synchronized
+Shapes.java    probe.Shapes#thrower([[I)V            all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]           # a throws clause
+Shapes.java    probe.Shapes#hidden([[I)V             all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]           # private static, reached through a package method
+Shapes.java    probe.Shapes#noop()V                  all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s) of the method by probe.Shapes#drive; the monitor reported nothing   # no parameters, void
+Shapes.java    probe.Shapes#len(Ljava/lang/String;[[I)I  all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]      # an object parameter beside the arrays
+Shapes.java    probe.Shapes#flag([[I)Z               all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]           # boolean return
+Shapes.java    probe.Shapes#real([[I)D               all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]           # double return
+Shapes.java    probe.Shapes$Inner#f([[I)V            all  monitor pass: witness probe.Shapes#drive: 1 activation(s), checks [1]           # a nested class, the same method name as the outer's
+Clinit.java    probe.Clinit#mk([[I)[[I               all  monitor pass: witness probe.ClinitDriver#run: 1 activation(s), checks [1, 3]    # observed, not from the text: a call made by <clinit> while the witness touches the class counts as an activation (verdict, N1)
+# F1: a violation that was there before the activation is not the method's (6.2: "attributed to M if it happens during an activation of M").
+# The witness aliases the rows (reads), passes one array for two parameters (two) or aliases in a helper that then calls the method (viaPre):
+# an innocent method must get no check 1 from it. Round 1: the branch reports checks [1] for all three (the monitor judges the shape after the call alone).
+Innocent.java  probe.Innocent#reads([[I)I            all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)
+Innocent.java  probe.Innocent#two([[I[[I)I           all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)
+Innocent.java  probe.Innocent#viaPre([[I)I           all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)
+# Round 2 (the fix discounts the findings whose text the entry already had): what that does to a sharing made on top of a pre-existing one.
+# fill stores one fresh row into m[0] and m[1], which the witness had aliased: the sharing is the method's by 6.2, but it has the entry's
+# text and is discounted; the evidence fails, never passes wrongly, and the witness has to give a forest (fillF) to show it. Pinned as the
+# conservative reading both fixes the round-1 verdict named give (a refusal of the non-forest entry fails this witness too).
+Discount.java  probe.Discount#fill([[I)V             all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)
+Discount.java  probe.Discount#fillF([[I)V            all  monitor pass: witness probe.DiscountDriver#run: 1 activation(s), checks [1]
+# F2: swap permutes rows 0 and 1 of an m whose rows 0 and 2 the witness aliased: the same row is shared twice before and after, nothing
+# happened during the activation, only the finding's path changed (arg0[2] "already reached as" arg0[1], not arg0[0]). Round 2: the branch
+# reports checks [1]. addAlias stores m[0] into m[2] as well (a third reach of the witness's shared row): the method's own, credited.
+Discount.java  probe.Discount#swap([[I)V             all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)
+Discount.java  probe.Discount#addAlias([[I)V         all  monitor pass: witness probe.DiscountDriver#run: 1 activation(s), checks [1]
+Reach.java     probe.Reach#moveShare([[I)V   all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)   # round 3: two sharings moved between rows, each array reached as often as at entry: hidden (conservative)
+Reach.java     probe.Reach#crossArgs([[I[[I)V   all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)   # a sharing across two parameters moved: counts unchanged, hidden
+Reach.java     probe.Reach#swapRet([[I)[[I   all  monitor pass: witness probe.ReachDriver#run: 1 activation(s), checks [1, 3]   # the swap of F2 followed by `return m`: the return alias is the method's
+Reach.java     probe.Reach#retRow([[I)[I   all  monitor pass: witness probe.ReachDriver#run: 1 activation(s), checks [1, 3]   # a pre-aliased row returned: the method's
+Reach.java     probe.Reach#wrapRow([[I)[[I   all  monitor pass: witness probe.ReachDriver#run: 1 activation(s), checks [1, 3]   # a pre-aliased row stored into a fresh returned array: a third reach, the method's
+Reach.java     probe.Reach#unshare([[I)V   all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)   # the method nulls one of three reaches: what remains is the entry's
+Reach.java     probe.Reach#moveThrow([[I)V   all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)   # moveShare that throws after the move: the same judgement in exitThrown
+Reach.java     probe.Reach#deepMove([[[I)V   all  monitor fail: no violation of check [1, 2] (ALIAS_STORE) in 1 activation(s)   # int[][][]: the shared row moved between two middle arrays, 2 to 2: hidden
+Reach.java     probe.Reach#deepAdd([[[I)V   all  monitor pass: witness probe.ReachDriver#run: 1 activation(s), checks [1]   # int[][][]: a third reach of the shared row: credited
+# Since M4-T6 (12.1, revised): no kind is pending. An instance method's diff+monitor reads the differential like a static one's.
+# Since M4-T2a (the merge of main's M4-T6 reading with this branch's) the M4 lifter lifts Instance#inc and the checker accepts it (a final
+# owned class, ownership section 3), so its header agrees with the manifest and no contradiction line is left (Wrong.java has those); its
+# differential still fails on this M3 scratch root, which has no Lean runtime (the pin is the kind's status, not the cause). static-write
+# passes: put stores a fresh array into the null static c during its activation. shared-vs-copied passes: same gives true with one array
+# twice and false with a copy, in two fresh loaders.
+Instance.java  probe.Instance#inc(I)I                all  diff+monitor fail: the differential: 
+Pending.java   probe.Pending#put([I)V                all  static-write pass: witness probe.PendingDriver#run: 1 activation(s), static value changed
+Pending.java   probe.Pending#same([I[I)Z             all  shared-vs-copied pass: witness probe.PendingDriver#shared: 1 activation(s), shared and copied results differ
+# The verdict and the reasons against the manifest (3.2), javac (ECJ compiles the catch without the astore). Since M3-T1c the lifter translates
+# astore, so a try/catch gives EXCEPTION_HANDLER alone: partial is synchronized (MONITOR left out), wrongDetail calls Integer.sum (the detail of
+# its UNKNOWN_EXTERNAL is wrong; Math.abs until M5-T2c, whose E2 links it), detailOnBare lists the one code with a detail (M3-T4b review):
+Wrong.java     probe.Wrong#plain(II)I                javac  the header says REJECT ([FLOAT]), the manifest says ACCEPTED
+Wrong.java     probe.Wrong#wrongCode(II)I            javac  the header lists FLOAT, the manifest does not (it has EXCEPTION_HANDLER); the manifest has EXCEPTION_HANDLER (EXCEPTION_HANDLER), the header does not list it
+Wrong.java     probe.Wrong#partial(II)I              javac  the manifest has MONITOR (MONITOR), the header does not list it
+Wrong.java     probe.Wrong#missing(D)D               javac  the manifest has FLOAT:dreturn, which the header does not list
+Wrong.java     probe.Wrong#invented(D)D              javac  the header lists FLOAT:dadd, the manifest has no such reason (its FLOAT reasons: FLOAT:D, FLOAT:dload, FLOAT:dreturn)
+Wrong.java     probe.Wrong#detailOnBare(II)I         javac  the header lists EXCEPTION_HANDLER:x, the manifest has no such reason (its EXCEPTION_HANDLER reasons: EXCEPTION_HANDLER); the manifest has EXCEPTION_HANDLER with no detail, which the header does not list
+Wrong.java     probe.Wrong#wrongDetail(II)I          javac  the header lists UNKNOWN_EXTERNAL:java.lang.Math#max(II)I, the manifest has no such reason (its UNKNOWN_EXTERNAL reasons: UNKNOWN_EXTERNAL:java.lang.Integer#sum(II)I); the manifest has UNKNOWN_EXTERNAL:java.lang.Integer#sum(II)I, which the header does not list
+Native.java    probe.Native#nat(I)I                  javac  the manifest has no entry for it (no judged method of the fixture has code, so there is no document)
+# --deep, kotlinc:
+KtAlias.kt     probe.KtAlias#rowAlias([[I)V          kotlinc  monitor pass: witness probe.KtAliasDriver#run: 1 activation(s), checks [1]
+KtAlias.kt     probe.KtAlias#deep([[II)[I            kotlinc  monitor pass: witness probe.KtAliasDriver#run: 1 activation(s), checks [1]
+KtTop.kt       probe.KtTopKt#returnRow([[I)[I        kotlinc  monitor pass: witness probe.KtTopKt#run: 1 activation(s), checks [1, 3]

@@ -1,0 +1,12 @@
+# M12-T5d review plant: a negative scalar constant loses its sign (a static slot's value).
+--- a/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
++++ b/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
+@@ -75,7 +75,7 @@
+             case J -> 64;
+             case Z, V -> throw new IllegalStateException("internal: unsupported constant vector type " + type);
+         };
+-        return value.startsWith("-") ? "(-" + value.substring(1) + "#" + width + ")" : value + "#" + width;
++        return value.startsWith("-") ? value.substring(1) + "#" + width : value + "#" + width;
+     }
+ 
+     /** A total getstatic of the extracted value, widened like the existing field-read table. */

@@ -1,0 +1,64 @@
+probe: /home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2, kernel 6.14.0-37-generic, 4 CPUs, load 0.60, Yama 1
+
+Part A: the kernel, no tracer
+A1: pidfd_getfd(pidfd, 50) from the parent, while the child holds 50 = marker, after it closes 50, and after it dup2s /etc/hostname onto 50; and kcmp(KCMP_FILES) of the two processes
+  pidfd_open: 6
+  held: pidfd_getfd refused EPERM
+  kcmp(parent, child, KCMP_FILES): refused EPERM
+  kcmp(self, self, KCMP_FILES): refused EPERM
+  closed: pidfd_getfd refused EPERM
+  reused: pidfd_getfd refused EPERM
+A2: PTRACE_INTERRUPT on a tracee attached by PTRACE_TRACEME (as NativeTrace attaches), and on one attached by PTRACE_SEIZE
+  TRACEME tracee, running: PTRACE_INTERRUPT refused EIO
+  PTRACE_SEIZE of a running child: 0
+  seized tracee: PTRACE_INTERRUPT 0, then a stop with event 128
+A3: a seized thread waiting in vfork for a child that the same tracer holds at a stop: PTRACE_INTERRUPT and how long its stop takes to come
+  the spawning thread stops with event 2 (2 = vfork); the new process 4542
+  the new process reports a stop (event 128) and is held there
+  PTRACE_INTERRUPT of the vfork parent: 0; its stop within 0.5 s while the new process is held: no
+  after the new process is resumed, the vfork parent stops (event 128) 0.001 s later
+A4: Landlock with READ_FILE handled and no rule, restricted by the main thread of a process that already has a second thread
+  ruleset 3, landlock_restrict_self 0; the restricting thread opens /etc/hostname: EACCES; a thread started before it: opened
+
+compiled: the head's NativeDomain, NativeTrace, TraceRecord and TraceKinds; the prototype (psi1-prototype.diff, 63 lines)
+
+Part B: the head's NativeTrace on plant.py (200 opens a run; the marker beneath the scratch)
+  B1 gone, run 0: exit 2, end row no, stopped at stat /proc/4609/fd/6 errno=2 fd-owner=1000; marker rows {}; 0.4 s
+  B1 gone, run 1: exit 2, end row no, stopped at stat /proc/4648/fd/6 errno=2 fd-owner=1000; marker rows {}; 0.4 s
+  B1 gone, run 2: exit 2, end row no, stopped at stat /proc/4687/fd/6 errno=2 fd-owner=1000; marker rows {}; 0.4 s
+  B1 gone, run 3: exit 2, end row no, stopped at stat /proc/4729/fd/6 errno=2 fd-owner=1000; marker rows {}; 0.4 s
+  B1 gone, run 4: exit 2, end row no, stopped at stat /proc/4768/fd/6 errno=2 fd-owner=1000; marker rows {}; 0.4 s
+  B1: 5 of 5 runs stop
+  B2 file: exit 0, end row yes, no stop; rows of the marker's opens by real path and type: {'/etc/hostname regular-file': 188, 'the marker regular-file': 12}; plant says: plant file: 200 opens of descriptor 7; the second thread acted before the open returned in 193; 0.5 s
+    the head's TraceKinds on it, table system,directories: 12 of the marker's 200 open rows red {'scratch': 12}
+  B2 pipe: exit 0, end row yes, no stop; rows of the marker's opens by real path and type: {'/proc/4865/fd/8 endpoint': 186, 'the marker regular-file': 13, '/proc/4865/fd/8 unnamed': 1}; plant says: plant pipe: 200 opens of descriptor 8; the second thread acted before the open returned in 190; 0.5 s
+    the head's TraceKinds on it, table system,directories: 14 of the marker's 200 open rows red {'scratch': 13, 'unnamed': 1}
+
+Part C: the prototype of Psi1 (psi1-prototype.diff) on plant.py, each 200 opens
+  C1 gone, run 0: exit 0, end row yes, no stop; marker rows {'the marker unknown': 191, 'the marker regular-file': 9}; Psi1 rows 191 (gone); 0.5 s
+  C1 gone, run 1: exit 0, end row yes, no stop; marker rows {'the marker unknown': 191, 'the marker regular-file': 9}; Psi1 rows 191 (gone); 0.5 s
+  C1 file, run 0: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 188, 'the marker regular-file': 12}; Psi1 rows 188 (other); 0.5 s
+  C1 file, run 1: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 183, 'the marker regular-file': 16, '/proc/5047/fd/7 unnamed': 1}; Psi1 rows 183 (other); 0.5 s
+  C1 pipe, run 0: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 192, 'the marker regular-file': 8}; Psi1 rows 192 (other); 0.5 s
+  C1 pipe, run 1: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 190, 'the marker regular-file': 10}; Psi1 rows 190 (other); 0.5 s
+  C2: the head's TraceKinds on the first record of each mode (the marker's place: scratch)
+    gone, table scratch,system,directories: 0 of the marker's 200 open rows red {}
+    gone, table scratch,system: 191 of the marker's 200 open rows red {'scratch': 191}
+    gone, table system,directories: 200 of the marker's 200 open rows red {'scratch': 200}
+    file, table scratch,system,directories: 188 of the marker's 200 open rows red {'unnamed': 188}
+    file, table scratch,system: 188 of the marker's 200 open rows red {'unnamed': 188}
+    file, table system,directories: 200 of the marker's 200 open rows red {'unnamed': 188, 'scratch': 12}
+    pipe, table scratch,system,directories: 192 of the marker's 200 open rows red {'unnamed': 192}
+    pipe, table scratch,system: 192 of the marker's 200 open rows red {'unnamed': 192}
+    pipe, table system,directories: 200 of the marker's 200 open rows red {'unnamed': 192, 'scratch': 8}
+  C3: workloads with no plant, under the prototype: successful descriptor rows and Psi1 rows
+    java -version: exit 0, end row yes, 51 successful descriptor rows, Psi1 rows 0; 0.4 s
+    javac: exit 0, end row yes, 81 successful descriptor rows, Psi1 rows 0; 0.7 s
+    bash: exit 0, end row yes, 47 successful descriptor rows, Psi1 rows 0; 0.4 s
+    git status: exit 0, end row yes, 4375 successful descriptor rows, Psi1 rows 0; 2.2 s
+    ptmx: exit 0, end row yes, 24 successful descriptor rows, Psi1 rows 0; 0.4 s
+    domain helper, run 0: exit 0, end row yes, 105 successful descriptor rows, Psi1 rows 0; 0.6 s
+    domain helper, run 1: exit 0, end row yes, 105 successful descriptor rows, Psi1 rows 0; 0.6 s
+    domain helper, run 2: exit 0, end row yes, 105 successful descriptor rows, Psi1 rows 0; 0.6 s
+
+probe wall 16.7 s; scratch removed

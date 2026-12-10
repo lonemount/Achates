@@ -1,0 +1,49 @@
+# M6-G7 round 1 (reviewer, 2026-10-21, on 048624f28): how often the free form's observer acted in the race window ("changed", the
+# exceptional rows among 200 opens; counted, never a condition: the eighteenth note's Ξ1). A measurement for the architect, not a check.
+# Host: this container's cpuset 16-19 (nproc 4, cpu.max 400000 100000; the session was told lane T, cores 0,2,4,6). The host's 1-minute
+# load was 5.6 to 11.6 throughout (other lanes busy). Launch: review/C1-S5-f1's Psi5 (tracer and target -XX:TieredStopAtLevel=1
+# -XX:+UseSerialGC, target -Xint), unless "module" is named (MutationNativeTraceTest's launch: no C1/SerialGC, target -Xint).
+#
+# Variants, each compiled beside the probe's units in build/rv-g7r1/pw/<v>/ (not committed):
+#   fix   the branch's mutation/NativeTraceProbe.java (one i386 getdents64 of the kept /proc/self/fd per spin)
+#   main  git show main:mutation/NativeTraceProbe.java (the 64-link scan of C1-S5-f1 item 11)
+#   old   review/C1-S5-f1's plant old-free (tools/old/descriptorRace.txt: the predicted single link from before C1-S5-f1)
+#   x86   this set's plant x86-all (F1's form: the same observer with x86-64 getdents64, traced every spin)
+# Command, per run: java -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:-UsePerfData --enable-preview -cp <abs cp>:<abs units> \
+#   Psi5 <abs scratch> free|free-old <mode> ok 120      (Psi5 from tests/fixtures/review/C1-S5-f1/tools/)
+#
+# A. main against fix, interleaved (main, then fix, per mode), three rounds, load 8.5 -> 8.5
+gone: main 1 2 1    fix 1 2 7
+file: main 0 1 3    fix 1 3 2
+pipe: main 1 1 1    fix 4 11 2
+#
+# B. old against fix, interleaved, two rounds, load 8.3 -> 8.6
+gone: old 198 198   fix 2 4
+file: old 185 197   fix 3 1
+pipe: old 192 197   fix 3 1
+#
+# C. x86 (F1's form), fix and old, interleaved, one round, load 7.6 -> 7.4
+gone: x86 2   fix 7   old 197
+file: x86 1   fix 3   old 197
+pipe: x86 3   fix 2   old 196
+#
+# D. this set's runs (tools/Observer7.java), the branch, every check ok; the last two of each line are records/run.txt and run-deep.txt
+set launch:    gone 4 2 4 5 4 3 2   file 1 1 7 1 2 1 5   pipe 2 2 3 2 1 0 2
+module launch: gone 11 11           file 14 10           pipe 13 10
+#
+# E. review/C1-S5-f1 --deep on the head, load 6.5 -> 7.4: fix 4/7/2 and 3/6/3 (gone/file/pipe); old (main's methods before C1-S5-f1)
+#    196/196/193; after-free 0/0/0 (every check ok, the no-race rule).
+#
+# F. the builder's records (docs/notes/m6-g7.md, "F1 repair"; lane L1, two cores): set launch 40/44/45; module launch 85/70/90 and
+#    41-73/35-68/17-52 in the module tests.
+#
+# G. one spin's cost (tools/Spin7.java, 2000 spins, two rounds; 7 entries in the table, none outside the initial table):
+#    target -Xint: spin 40.9-42.0 us, one predicted readlinkat 6.2-7.8 us, the rewind and the i386 read alone 18.9-19.2 us
+#    JIT:          spin 5.3-14.1 us, one predicted readlinkat 1.7-2.7 us, the rewind and the i386 read alone 2.1-4.5 us
+#
+# Reading (O1 of round 1): on this host the branch's observer acts in the window in 0 to 11 of 200 opens, and the predicted link, measured
+# at the same time on the same launch, in 185 to 198. That is the deficit C1-S5-f1's O1 named (3 to 35 against 183 to 197). The repair
+# removed the tracer wait (F1), but here the form acts barely more often than F1's form (1 to 3) or main's 64-link scan (0 to 3). What
+# bounds it is the spin's cost under the target's -Xint: about 41 us, against about 7 us for one predicted readlinkat; the rewind and
+# the read alone take 19 us. The free case still races: one pipe run gave 0, and no run of the three modes gave 0 in all three. The
+# held forms (psi1h, psi2h) make the exceptional rows at a forced order, whatever this count is.

@@ -1,0 +1,128 @@
+# M6-flake3-f1 review set, round 1 (reviewer, 2026-10-20, lane L1: nproc 2, cpuset 8,10, cpu.max 200000 100000).
+# The set's output on the branch at 2afbd5ff (the probe of 51d67ab7), and on a root of main's files (git archive of main at 6c5698e0) for check 1.
+
+## run.sh . (gate form), branch: exit 1, wall 21.1 s, user 2.2 s, sys 0.1 s
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for trace-ready line (20 s)
+FAIL file, tracee after 60 traced sleeps: the probe ended the case (exit 2 after 20 s)
+M6-flake3-f1 review set: FAIL
+
+## run.sh --deep ., branch: exit 1, wall 71.8 s, user 15.0 s, sys 8.4 s
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for trace-ready line (20 s)
+FAIL file, tracee after 60 traced sleeps: the probe ended the case (exit 2 after 20 s)
+== 2. the same, two tracers
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for trace-ready line (20 s)
+FAIL gone-nested, tracee after 60 traced sleeps: the probe ended the case (exit 2 after 20 s)
+== 3. a held case that stalls is still named before the guard
+ok   stalled readiness: exit 2 after 20 s: STOP: trace probe: java.io.IOException: held probe deadline waiting for trace-ready line (20 s)
+== 4. the guard's report against descendants that exit while it lists them
+ok   stallReport: calls 40212 escaped 0 unlisted 315
+M6-flake3-f1 review set: FAIL
+
+## run.sh --deep <a copy holding only the nine declared files>, branch: the same outcome (wall 71.8 s)
+(checks 1 and 2 FAIL with the same stop, 3 and 4 ok; stallReport: calls 32327 escaped 0 unlisted 358)
+
+## run.sh <main's files> (gate form): exit 0, wall 32.1 s, user 2.8 s, sys 0.2 s
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+ok   file, tracee after 60 traced sleeps: complete in 31 s, descriptor 9 taker 8, one FIFO row, 60 sleep runs recorded before readiness
+M6-flake3-f1 review set: all ok
+
+## check 2's case on main's probe (build/rv-flake3/slow.sh, gone-nested, 60 sleeps): exit 0 after 31.7 s, its completion line
+
+# Before round 2 (reviewer, 2026-10-20, lane L1): check 3 brought to the repair (81f7d527, request 5bf2debe). The set on the branch.
+
+## run.sh --deep . (11:17:13 UTC, load 8.77 / 10.23): exit 0, wall 194.0 s, user 17.3 s, sys 8.5 s (before two message edits: `;;`)
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+ok   file, tracee after 60 traced sleeps: complete in 31 s, descriptor 9 taker 8, one FIFO row, 60 sleep runs recorded before readiness
+== 2. the same, two tracers
+ok   gone-nested, tracee after 60 traced sleeps: complete in 31 s, descriptor 10 taker 9, one FIFO row, 60 sleep runs recorded before readiness
+== 3. a held case that stalls is ended by the guard alone, which names its pending waits and keeps every task
+ok   stalled readiness: guard after 60071 ms, pending: pid=1485 thread=1 trace-ready line; cat in read(0), S; 3 processes, all gone after cleanup
+ok   stalled discovery: guard after 60055 ms, pending: pid=1639 thread=17 observer finding FIFO descriptor <link>;pid=1639 thread=1 FIFO openat;pid=1595 thread=1 psi-held-acted line;; opener 1658 t in its open; tracer held; 3 processes, all gone after cleanup
+== 4. the guard's report against descendants that exit while it lists them
+ok   stallReport: calls 30637 escaped 0 unlisted 224
+M6-flake3-f1 review set: all ok
+
+## run.sh . (gate form, 11:29:04 UTC, load 19.41): exit 0, wall 31.5 s, user 2.2 s, sys 0.2 s
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+ok   file, tracee after 60 traced sleeps: complete in 30 s, descriptor 9 taker 8, one FIFO row, 60 sleep runs recorded before readiness
+M6-flake3-f1 review set: all ok
+
+## run.sh --deep <a copy holding only the nine declared files> (11:37:04 UTC, load 1.91 / 3.19): exit 0, wall 192.9 s, user 17.1 s, sys 7.7 s
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+ok   file, tracee after 60 traced sleeps: complete in 30 s, descriptor 9 taker 8, one FIFO row, 60 sleep runs recorded before readiness
+== 2. the same, two tracers
+ok   gone-nested, tracee after 60 traced sleeps: complete in 31 s, descriptor 10 taker 9, one FIFO row, 60 sleep runs recorded before readiness
+== 3. a held case that stalls is ended by the guard alone, which names its pending waits and keeps every task
+ok   stalled readiness: guard after 60041 ms, pending: pid=72258 thread=1 trace-ready line; cat in read(0), S; 3 processes, all gone after cleanup
+ok   stalled discovery: guard after 60045 ms, pending: pid=72411 thread=17 observer finding FIFO descriptor <link>;pid=72411 thread=1 FIFO openat;pid=72367 thread=1 psi-held-acted line; opener 72430 t in its open; tracer held; 3 processes, all gone after cleanup
+== 4. the guard's report against descendants that exit while it lists them
+ok   stallReport: calls 45503 escaped 0 unlisted 176
+M6-flake3-f1 review set: all ok
+
+## check 3 alone (a copy of run.sh without checks 1, 2 and 4) against plants in private copies of the nine files: each red
+## round 1's probe (2afbd5ff): the probe ends both stalls itself at 20 s (run again after the message's edit)
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for trace-ready line (20 s)
+FAIL stalled readiness: not ended by the guard (the probe ended it itself, exit 2 after 20 s)
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for psi-held-acted line (20 s)
+FAIL stalled discovery: not ended by the guard (the probe ended it itself, exit 2 after 20 s)
+## the branch, HeldWait.Waiting.begin writing no record: no pending wait
+FAIL stalled readiness: 0 pending waits, not 1: 
+FAIL stalled discovery: 0 pending waits, not 3: 
+## the branch, the guard killing only its root: the held tracer (every task T) outlives it
+ok   stalled readiness: guard after 60044 ms, pending: pid=38758 thread=1 trace-ready line; cat in read(0), S; 3 processes, all gone after cleanup
+FAIL stalled discovery: process 38890 not gone after the guard's cleanup
+## the branch, the guard killing nothing
+FAIL stalled readiness: process 39029 not gone after the guard's cleanup
+FAIL stalled discovery: process 39134 not gone after the guard's cleanup
+
+# Round 2 (reviewer, 2026-10-20, lane T: nproc 4, cpuset 0,2,4,6, cpu.max 400000 100000), on d679e0f7 (the repair 81f7d527 with main
+# c57fc6be merged; the two code files unchanged since 786583fc). Check 3 gains (c): (b) in the gone-nested form.
+
+## run.sh . (gate form, 13:34:08 UTC, load 3.79): exit 0, wall 31.1 s, user 2.1 s, sys 0.2 s
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+ok   file, tracee after 60 traced sleeps: complete in 30 s, descriptor 9 taker 8, one FIFO row, 60 sleep runs recorded before readiness
+M6-flake3-f1 review set: all ok
+
+## run.sh --deep . (13:37:47 UTC, load 2.31 / 2.15): exit 0, wall 252.8 s, user 25.1 s, sys 11.2 s
+== 1. a held case that keeps making progress for 30 s ends as on main (F1)
+ok   file, tracee after 60 traced sleeps: complete in 30 s, descriptor 9 taker 8, one FIFO row, 60 sleep runs recorded before readiness
+== 2. the same, two tracers
+ok   gone-nested, tracee after 60 traced sleeps: complete in 30 s, descriptor 10 taker 9, one FIFO row, 60 sleep runs recorded before readiness
+== 3. a held case that stalls is ended by the guard alone, which names its pending waits and keeps every task
+ok   stalled readiness: guard after 60030 ms, pending: pid=1991 thread=1 trace-ready line; cat in read(0), S; 3 processes, all gone after cleanup
+ok   stalled discovery (file): guard after 60047 ms, pending: pid=2154 thread=16 observer finding FIFO descriptor <link>;pid=2154 thread=1 FIFO openat;pid=2109 thread=1 psi-held-acted line; opener 2173 t in its open; tracer held; 3 processes, all gone after cleanup
+ok   stalled discovery (gone-nested): guard after 60038 ms, pending: pid=2335 thread=16 observer finding FIFO descriptor <link>;pid=2335 thread=1 FIFO openat;pid=2255 thread=1 psi-held-acted line; opener 2357 t in its open; tracer held; 4 processes, all gone after cleanup
+== 4. the guard's report against descendants that exit while it lists them
+ok   stallReport: calls 65004 escaped 0 unlisted 1491
+M6-flake3-f1 review set: all ok
+
+## round 2: check 3 alone (a copy of run.sh without checks 1, 2 and 4) against plants in private copies of the nine files of d679e0f7: each red
+## round 1's probe and test (2afbd5ff): the probe ends all three stalls itself at 20 s
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for trace-ready line (20 s)
+FAIL stalled readiness: not ended by the guard (the probe ended it itself, exit 2 after 20 s)
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for psi-held-acted line (20 s)
+FAIL stalled discovery (file): not ended by the guard (the probe ended it itself, exit 2 after 20 s)
+   STOP: trace probe: java.io.IOException: held probe deadline waiting for psi-held-acted line (20 s)
+FAIL stalled discovery (gone-nested): not ended by the guard (the probe ended it itself, exit 2 after 20 s)
+## HeldWait.Waiting.begin writing no record: no pending wait
+FAIL stalled readiness: 0 pending waits, not 1: 
+FAIL stalled discovery (file): 0 pending waits, not 3: 
+FAIL stalled discovery (gone-nested): 0 pending waits, not 3: 
+## the guard killing only its root: the held tracer (every task T) outlives it, in (b) and (c)
+ok   stalled readiness: guard after 60029 ms, pending: pid=122283 thread=1 trace-ready line; cat in read(0), S; 3 processes, all gone after cleanup
+FAIL stalled discovery (file): process 122420 not gone after the guard's cleanup
+FAIL stalled discovery (gone-nested): process 122553 not gone after the guard's cleanup
+## the guard killing nothing
+FAIL stalled readiness: process 122754 not gone after the guard's cleanup
+FAIL stalled discovery (file): process 122868 not gone after the guard's cleanup
+FAIL stalled discovery (gone-nested): process 123007 not gone after the guard's cleanup
+## the guard listing and killing two levels of descendants only (process.children() and theirs, both sites): only (c) is deep enough
+ok   stalled readiness: guard after 60035 ms, pending: pid=123229 thread=1 trace-ready line; cat in read(0), S; 3 processes, all gone after cleanup
+ok   stalled discovery (file): guard after 60035 ms, pending: pid=123389 thread=16 observer finding FIFO descriptor <link>;pid=123389 thread=1 FIFO openat;pid=123345 thread=1 psi-held-acted line; opener 123408 t in its open; tracer held; 3 processes, all gone after cleanup
+FAIL stalled discovery (gone-nested): the opener 123596 is not listed at t in its FIFO open: 
+## MutationNativeTraceTest alone, fresh, on d679e0f7: ./gradlew -q -Pachates.t0=true --no-build-cache :frontend:cli:cleanTest :frontend:cli:test --tests achates.cli.MutationNativeTraceTest (13:57:05 UTC, load 0.57 / 1.06)
+exit 0, wall 46.2 s; report timestamp 2026-10-20T13:57:08: 60 tests, 0 failures, 0 errors, 0 skipped, class 42.04 s; held [1] gone 0.622 s, [2] gone-nested 0.86 s, [3] file 0.611 s
+## the same, cleanGateTest gateTest (13:58:01 UTC, load 1.05 / 1.84)
+exit 0, wall 121.7 s; 2 tests, 0 failures, class 120.729 s: stdinPlantReportsEmptyOutputAndLiveDescendantAtTheUnchangedGuard 60.498 s, heldProtocolNamesTheMissingReadyEventAtTheUnchangedGuard 60.231 s

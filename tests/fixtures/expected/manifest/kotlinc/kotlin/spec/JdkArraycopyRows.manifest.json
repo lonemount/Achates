@@ -1,0 +1,92 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "1dd8996e8d7a089bd79d69d5a2fd5192fca4878d371f4e8005232ae8f2bdf18b",
+  "methods": [
+    {
+      "id": "spec.JdkArraycopyRowsKt#copyRefs([[I[[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":68}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyRowsKt#freshToRow([[II)V",
+      "lean": "spec.JdkArraycopyRowsKt.freshToRow",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.JdkArraycopyRowsKt#rowToFresh([[II)V",
+      "lean": "spec.JdkArraycopyRowsKt.rowToFresh",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.JdkArraycopyRowsKt#rowToRow([[II)V",
+      "lean": "spec.JdkArraycopyRowsKt.rowToRow",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.JdkArraycopyRowsKt#rowToRowTwice([[II)V",
+      "lean": "spec.JdkArraycopyRowsKt.rowToRowTwice",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.JdkArraycopyRowsKt#shiftInto([I[II)V",
+      "lean": "spec.JdkArraycopyRowsKt.shiftInto",
+      "status": "ACCEPTED",
+      "reads": ["s","d"],
+      "writes": ["d"],
+      "returns": {"kind":"void","updated":["d"]},
+      "assumes": ["nonnull(s)","nonnull(d)","unshared(s)","unshared(d)","disjoint(s, d)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.JdkArraycopyRowsKt#viaWrapperConstRows([[II)V",
+      "lean": "spec.JdkArraycopyRowsKt.viaWrapperConstRows",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": ["spec.JdkArraycopyRowsKt#shiftInto([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.JdkArraycopyRowsKt#viaWrapperRowsOfParams([[IIII)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":64}
+      ]
+    }
+  ]
+}

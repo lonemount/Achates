@@ -1,0 +1,724 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "01ff1eb596e5ae3da7c7e56bcb5c6f43dcdf388da1385953a805152917b55c0f",
+  "methods": [
+    {
+      "id": "spec.Cell#<init>(IJ)V",
+      "lean": "spec.Cell.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#component1()I",
+      "lean": "spec.Cell.component1",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#component2()J",
+      "lean": "spec.Cell.component2",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#copy$default(Lspec/Cell;IJILjava/lang/Object;)Lspec/Cell;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "spec.Cell#copy(IJ)Lspec/Cell;",
+      "lean": "spec.Cell.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Cell#<init>(IJ)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#equals(Ljava/lang/Object;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":8}
+      ]
+    },
+    {
+      "id": "spec.Cell#getV()I",
+      "lean": "spec.Cell.getV",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#getW()J",
+      "lean": "spec.Cell.getW",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#hashCode()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#hashCode(I)I","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Long#hashCode(J)I","at":16}
+      ]
+    },
+    {
+      "id": "spec.Cell#setV(I)V",
+      "lean": "spec.Cell.setV",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#setW(J)V",
+      "lean": "spec.Cell.setW",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Cell#toString()Ljava/lang/String;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"},
+        {"code":"INVOKEDYNAMIC","at":8}
+      ]
+    },
+    {
+      "id": "spec.KtDataClassKt#bump(Lspec/Cell;)I",
+      "lean": "spec.KtDataClassKt.bump",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Cell#getV()I","spec.Cell#getW()J","spec.Cell#setV(I)V","spec.Cell#setW(J)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.KtDataClassKt#hashOf(Lspec/Pt;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.Pt#hashCode()I","at":7,"line":250}
+      ]
+    },
+    {
+      "id": "spec.KtDataClassKt#mid(Lspec/Seg;)I",
+      "lean": "spec.KtDataClassKt.mid",
+      "status": "ACCEPTED",
+      "reads": ["s"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(s)","unshared(s)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Pt#getX()I","spec.Seg#getA()Lspec/Pt;","spec.Seg#getB()Lspec/Pt;"],
+      "hazards": ["division"]
+    },
+    {
+      "id": "spec.KtDataClassKt#mkPt(II)Lspec/Pt;",
+      "lean": "spec.KtDataClassKt.mkPt",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Pt#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.KtDataClassKt#mkWide(I)Lspec/Wide;",
+      "lean": "spec.KtDataClassKt.mkWide",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Wide#<init>(IJZBSC)V"],
+      "hazards": ["shift","narrowing"]
+    },
+    {
+      "id": "spec.KtDataClassKt#same(Lspec/Pt;Lspec/Pt;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z","at":14,"line":248}
+      ]
+    },
+    {
+      "id": "spec.KtDataClassKt#shown(Lspec/Pt;)Ljava/lang/String;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.Pt#toString()Ljava/lang/String;","at":7,"line":252}
+      ]
+    },
+    {
+      "id": "spec.KtDataClassKt#span(Lspec/Seg;)Lspec/Pt;",
+      "lean": "spec.KtDataClassKt.span",
+      "status": "ACCEPTED",
+      "reads": ["s"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(s)","unshared(s)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Pt#<init>(II)V","spec.Pt#getX()I","spec.Pt#getY()I","spec.Seg#getA()Lspec/Pt;","spec.Seg#getB()Lspec/Pt;"],
+      "hazards": []
+    },
+    {
+      "id": "spec.KtDataClassKt#sumPt(Lspec/Pt;)I",
+      "lean": "spec.KtDataClassKt.sumPt",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Pt#getX()I","spec.Pt#getY()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.KtDataClassKt#tagHash(Lspec/Tagged;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.Tagged#hashCode()I","line":254}
+      ]
+    },
+    {
+      "id": "spec.Pt#<init>(II)V",
+      "lean": "spec.Pt.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Pt#component1()I",
+      "lean": "spec.Pt.component1",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Pt#component2()I",
+      "lean": "spec.Pt.component2",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Pt#copy$default(Lspec/Pt;IIILjava/lang/Object;)Lspec/Pt;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "spec.Pt#copy(II)Lspec/Pt;",
+      "lean": "spec.Pt.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Pt#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Pt#equals(Ljava/lang/Object;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":8}
+      ]
+    },
+    {
+      "id": "spec.Pt#getX()I",
+      "lean": "spec.Pt.getX",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Pt#getY()I",
+      "lean": "spec.Pt.getY",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Pt#hashCode()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#hashCode(I)I","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#hashCode(I)I","at":16}
+      ]
+    },
+    {
+      "id": "spec.Pt#toString()Ljava/lang/String;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"},
+        {"code":"INVOKEDYNAMIC","at":8}
+      ]
+    },
+    {
+      "id": "spec.Seg#<init>(Lspec/Pt;Lspec/Pt;)V",
+      "lean": "spec.Seg.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Seg#component1()Lspec/Pt;",
+      "lean": "spec.Seg.component1",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Seg#component2()Lspec/Pt;",
+      "lean": "spec.Seg.component2",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Seg#copy$default(Lspec/Seg;Lspec/Pt;Lspec/Pt;ILjava/lang/Object;)Lspec/Seg;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH"},
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "spec.Seg#copy(Lspec/Pt;Lspec/Pt;)Lspec/Seg;",
+      "lean": "spec.Seg.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","nonnull(a)","nonnull(b)","unshared(this)","unshared(a)","unshared(b)","disjoint(this, a)","disjoint(this, b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Seg#<init>(Lspec/Pt;Lspec/Pt;)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Seg#equals(Ljava/lang/Object;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":8},
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z","at":29},
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z","at":45}
+      ]
+    },
+    {
+      "id": "spec.Seg#getA()Lspec/Pt;",
+      "lean": "spec.Seg.getA",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Seg#getB()Lspec/Pt;",
+      "lean": "spec.Seg.getB",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Seg#hashCode()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.Pt#hashCode()I","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.Pt#hashCode()I","at":16}
+      ]
+    },
+    {
+      "id": "spec.Seg#toString()Ljava/lang/String;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"},
+        {"code":"INVOKEDYNAMIC","at":8}
+      ]
+    },
+    {
+      "id": "spec.Tagged#<init>(I)V",
+      "lean": "spec.Tagged.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Tagged#component1()I",
+      "lean": "spec.Tagged.component1",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Tagged#copy$default(Lspec/Tagged;IILjava/lang/Object;)Lspec/Tagged;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "spec.Tagged#copy(I)Lspec/Tagged;",
+      "lean": "spec.Tagged.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Tagged#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Tagged#equals(Ljava/lang/Object;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":8}
+      ]
+    },
+    {
+      "id": "spec.Tagged#getTag()I",
+      "lean": "spec.Tagged.getTag",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Tagged#hashCode()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"OBJECT_METHOD"}
+      ]
+    },
+    {
+      "id": "spec.Tagged#toString()Ljava/lang/String;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"},
+        {"code":"INVOKEDYNAMIC","at":4}
+      ]
+    },
+    {
+      "id": "spec.Wide#<init>(IJZBSC)V",
+      "lean": "spec.Wide.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["in_range(ok)","in_range(b)","in_range(s)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.Wide#component1()I",
+      "lean": "spec.Wide.component1",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Wide#component2()J",
+      "lean": "spec.Wide.component2",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Wide#component3()Z",
+      "lean": "spec.Wide.component3",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.Wide#component4()B",
+      "lean": "spec.Wide.component4",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.Wide#component5()S",
+      "lean": "spec.Wide.component5",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.Wide#component6()C",
+      "lean": "spec.Wide.component6",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.Wide#copy$default(Lspec/Wide;IJZBSCILjava/lang/Object;)Lspec/Wide;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "spec.Wide#copy(IJZBSC)Lspec/Wide;",
+      "lean": "spec.Wide.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","in_range(ok)","in_range(b)","in_range(s)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Wide#<init>(IJZBSC)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Wide#equals(Ljava/lang/Object;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":8}
+      ]
+    },
+    {
+      "id": "spec.Wide#getB()B",
+      "lean": "spec.Wide.getB",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.Wide#getC()C",
+      "lean": "spec.Wide.getC",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.Wide#getF()J",
+      "lean": "spec.Wide.getF",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Wide#getN()I",
+      "lean": "spec.Wide.getN",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Wide#getOk()Z",
+      "lean": "spec.Wide.getOk",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.Wide#getS()S",
+      "lean": "spec.Wide.getS",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.Wide#hashCode()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#hashCode(I)I","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Long#hashCode(J)I","at":16},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Boolean#hashCode(Z)I","at":29},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Byte#hashCode(B)I","at":42},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Short#hashCode(S)I","at":55},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Character#hashCode(C)I","at":68}
+      ]
+    },
+    {
+      "id": "spec.Wide#toString()Ljava/lang/String;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"},
+        {"code":"INVOKEDYNAMIC","at":24}
+      ]
+    }
+  ]
+}

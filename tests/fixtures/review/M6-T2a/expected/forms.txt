@@ -1,0 +1,179 @@
+== form: the forms of a class-path element (the r2 note's section 1, then the forms it did not plant), read by the harness's loader (url) and today's index (index)
+form dir: a directory element: p/A.class
+  url: p.A: from d1, MARK dir
+  index: enumerates 1 names [p.A]; find p.A: MARK dir
+form two-elements: p/A in two jars
+  url: p.A: from two1.jar, MARK two1
+  index: enumerates 1 names [p.A]; find p.A: MARK two1
+form mr-v9: Multi-Release: true, p/A at the root and at META-INF/versions/9/
+  url: p.A: from mr.jar, MARK v9
+  index: throws IndexStop: class path: CP1: <scratch>/mr.jar!/META-INF/versions/9/p/A.class: versioned class file
+form plain-v9: no Multi-Release attribute, the same two entries
+  url: p.A: from plain-v9.jar, MARK root
+  index: throws IndexStop: class path: CP1: <scratch>/plain-v9.jar!/META-INF/versions/9/p/A.class: versioned class file
+form mr-v22: Multi-Release: true, p/A at the root and at META-INF/versions/22/ (above the pinned 21)
+  url: p.A: from mr-v22.jar, MARK root
+  index: throws IndexStop: class path: CP1: <scratch>/mr-v22.jar!/META-INF/versions/22/p/A.class: versioned class file
+form mr-f3: F3's member: Multi-Release: true, the shadow Intrinsics at META-INF/versions/9/ only, before std
+  url: kotlin.jvm.internal.Intrinsics: from mr-f3.jar, MARK shadow
+  index: throws IndexStop: class path: CP1: <scratch>/mr-f3.jar!/META-INF/versions/9/kotlin/jvm/internal/Intrinsics.class: versioned class file
+form mr-module-info-class: Multi-Release: true, a class (no ACC_MODULE) called module-info at META-INF/versions/9/ only
+  url: module-info: from mr-mi.jar, MARK versioned-class-module-info
+  index: throws IndexStop: class path: CP1: <scratch>/mr-mi.jar!/META-INF/versions/9/module-info.class: versioned class file
+form mr-module-descriptor: Multi-Release: true, a module descriptor at META-INF/versions/9/module-info.class
+  url: module-info: throws java.lang.NoClassDefFoundError: module-info is not a class because access_flag ACC_MODULE is set
+  index: enumerates 0 names []; find module-info: none
+form mr-n5: Multi-Release: true, META-INF/versions/9/p/Sub.class that says META-INF/versions/9/p/Sub (M4-T2a's N5)
+  url: META-INF.versions.9.p.Sub: from mr-n5.jar, MARK n5
+  index: throws IndexStop: class path: CP1: <scratch>/mr-n5.jar!/META-INF/versions/9/p/Sub.class: versioned class file
+form plain-s27: no attribute, the same entry (M4-T2a's S27)
+  url: META-INF.versions.9.p.Sub: from plain-n5.jar, MARK s27
+  index: throws IndexStop: class path: CP1: <scratch>/plain-n5.jar!/META-INF/versions/9/p/Sub.class: versioned class file
+form mr-metainf: Multi-Release: true, META-INF/x/Y.class that says META-INF/x/Y
+  url: META-INF.x.Y: from mr-metainf.jar, MARK metainf
+  index: enumerates 1 names [META-INF.x.Y]; find META-INF.x.Y: MARK metainf
+form class-path: u.jar with Class-Path: s.jar (beside it, not on the class path; the shadow Intrinsics and q/Hidden), before std
+  url: kotlin.jvm.internal.Intrinsics: from s.jar, MARK shadow; q.Hidden: from s.jar, MARK class-path
+  index: throws IndexStop: class path: CP2: <scratch>/cp/u.jar!/META-INF/MANIFEST.MF: manifest main attributes contain Class-Path
+form index-list: u.jar with META-INF/INDEX.LIST naming s2.jar (beside it, not on the class path) for kotlin/jvm/internal and q, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -; q.Hidden: throws java.lang.ClassNotFoundException: q.Hidden
+  index: enumerates 1 names [p.A]; find kotlin.jvm.internal.Intrinsics: std (platform); find q.Hidden: none
+form nested: a jar holding lib/s.jar (the shadow Intrinsics and q/Hidden), before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -; q.Hidden: throws java.lang.ClassNotFoundException: q.Hidden
+  index: enumerates 1 names [p.A]; find kotlin.jvm.internal.Intrinsics: std (platform); find q.Hidden: none
+form dir-manifest: a directory with META-INF/MANIFEST.MF (Multi-Release, Class-Path: s.jar) and META-INF/versions/9/kotlin/jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -; q.Hidden: throws java.lang.ClassNotFoundException: q.Hidden
+  index: throws IndexStop: class path: CP1: <scratch>/dirmf!/META-INF/versions/9/kotlin/jvm/internal/Intrinsics.class: versioned class file
+form wrong-name: kotlin/jvm/internal/Intrinsics.class that says q/Other, before std
+  url: kotlin.jvm.internal.Intrinsics: throws java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics (wrong name: q/Other); q.Other: throws java.lang.ClassNotFoundException: q.Other
+  index: throws IndexStop: class path: CP4: <scratch>/wrong-name.jar!/kotlin/jvm/internal/Intrinsics.class: class file says q/Other, not its path name
+form wrong-name2: q/Fake.class that says kotlin/jvm/internal/Intrinsics, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -; q.Fake: throws java.lang.NoClassDefFoundError: q/Fake (wrong name: kotlin/jvm/internal/Intrinsics)
+  index: throws IndexStop: class path: CP4: <scratch>/wrong-name2.jar!/q/Fake.class: class file says kotlin/jvm/internal/Intrinsics, not its path name
+form duplicate: one jar with the entry p/A.class twice (MARK first, then secnd)
+  url: p.A: from dup.jar, MARK secnd
+  index: throws IndexStop: class path: CP3: <scratch>/dup.jar!/p/A.class: duplicate zip entry
+form after-std: the shadow Intrinsics in a directory after std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -
+  index: throws IndexStop: class path: P2k: <scratch>/after!/kotlin/jvm/internal/Intrinsics.class: class file in a package of the pinned Kotlin standard library
+form signed: a signed jar with p/A (a key made here)
+  url: p.A: from signed.jar, MARK signed
+  index: enumerates 1 names [p.A]; find p.A: MARK signed
+form signed-changed: the same jar, p/A.class's bytes changed after signing
+  url: p.A: throws java.lang.SecurityException: SHA-384 digest error for p/A.class
+  index: enumerates 1 names [p.A]; find p.A: MARK chang
+form sealed: sealed.jar (Sealed: true) with p/A, a directory with p/B
+  url: p.A: from sealed.jar, MARK sealed; p.B: throws java.lang.SecurityException: sealing violation: package p is sealed
+  index: enumerates 2 names [p.A, p.B]; find p.A: MARK sealed; find p.B: MARK dir
+form bang: an element at <scratch>/bang!/u.jar (p/A, MARK bang-inner) beside a jar called <scratch>/bang (p/A, MARK bang-file)
+  url: p.A: from u.jar, MARK bang-inner
+  index: enumerates 1 names [p.A]; find p.A: MARK bang-inner
+form hash: an element at <scratch>/h#x %20/u.jar
+  url: p.A: from u.jar, MARK hash
+  index: enumerates 1 names [p.A]; find p.A: MARK hash
+form not-a-zip: a file that is no zip, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -
+  index: throws IOException: the class path element cannot be read: <scratch>/junk.jar: zip END header not found
+form missing: an element that does not exist, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -
+  index: throws NoSuchFileException: <scratch>/missing.jar: class path element does not exist
+form bootclasspath: -Xbootclasspath/a:boot.jar (the shadow Intrinsics), class path std
+  app: kotlin.jvm.internal.Intrinsics: from no code source (boot), MARK shadow
+-- forms the r2 note did not plant
+form dir-entry-class: a jar whose only entry under the trusted name is a directory entry kotlin/jvm/internal/Intrinsics.class/, before std
+  url: kotlin.jvm.internal.Intrinsics: throws java.lang.ClassFormatError: Truncated class file
+  index: enumerates 1 names [p.A]; find kotlin.jvm.internal.Intrinsics: std (platform)
+form empty-class-entry: a zero-byte entry kotlin/jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: throws java.lang.ClassFormatError: Truncated class file
+  index: enumerates 1 names [kotlin.jvm.internal.Intrinsics], in kotlin packages [kotlin.jvm.internal.Intrinsics]; find kotlin.jvm.internal.Intrinsics: 0 bytes
+form truncated-class-entry: the shadow's first 40 bytes (the magic and part of the constant pool) as kotlin/jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: throws java.lang.ClassFormatError: Truncated class file
+  index: throws IndexStop: kotlin.jvm.internal.Intrinsics: the class file cannot be read: a structure is cut short or its lengths are inconsistent
+form md-under-name: a module descriptor (ACC_MODULE, version 53, this_class module-info) at the root path kotlin/jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: throws java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics is not a class because access_flag ACC_MODULE is set
+  index: throws IndexStop: class path: P2k: <scratch>/md-under-name.jar!/kotlin/jvm/internal/Intrinsics.class: class file in a package of the pinned Kotlin standard library
+form md-under-name-dir: the same descriptor as a directory's kotlin/jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: throws java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics is not a class because access_flag ACC_MODULE is set
+  index: throws IndexStop: class path: P2k: <scratch>/md-dir!/kotlin/jvm/internal/Intrinsics.class: class file in a package of the pinned Kotlin standard library
+form acc-module-52: the shadow Intrinsics with ACC_MODULE (0x8000) set at class-file version 52, before std
+  url: kotlin.jvm.internal.Intrinsics: from acc-module-52.jar, MARK acc52
+  index: throws IndexStop: class path: P2k: <scratch>/acc-module-52.jar!/kotlin/jvm/internal/Intrinsics.class: class file in a package of the pinned Kotlin standard library
+form module-info-52: p/module-info.class with ACC_MODULE set at version 52 (no Module attribute), a class by the JVMS of 52
+  url: p.module-info: from module-info-52.jar, MARK mi52
+  index: enumerates 1 names [p.module-info]; find p.module-info: MARK mi52
+form symlink-dir: a directory element whose p/ is a symbolic link to another directory holding A.class
+  url: p.A: from sl, MARK linked-dir
+  index: enumerates 1 names [p.A]; find p.A: MARK linked-dir
+form elem-symlink: an element that is a symbolic link to a directory
+  url: p.A: from sl-elem, MARK linked-dir
+  index: enumerates 1 names [p.A]; find p.A: MARK linked-dir
+form dangling: a directory element whose p/B.class is a dangling symbolic link (p/A.class a file)
+  url: p.A: from sl-dangling, MARK beside-dangling; p.B: throws java.lang.ClassNotFoundException: p.B
+  index: enumerates 1 names [p.A]; find p.A: MARK beside-dangling; find p.B: none
+form symlink-loop: a directory element holding p/A.class and a symbolic link q -> the element itself
+  url: p.A: from sl-loop, MARK loop; q.p.A: throws java.lang.NoClassDefFoundError: q/p/A (wrong name: p/A)
+  index: throws FileSystemLoopException: <scratch>/sl-loop/q
+form mf-lower-name: u.jar whose manifest entry is called meta-inf/manifest.mf (lowercase) and says Class-Path: s.jar, before std
+  url: kotlin.jvm.internal.Intrinsics: from s.jar, MARK shadow; q.Hidden: from s.jar, MARK via-class-path
+  index: throws IndexStop: class path: CP2: <scratch>/mf/mf-lower.jar!/meta-inf/manifest.mf: manifest main attributes contain Class-Path
+form mf-attr-case: u.jar whose manifest says CLASS-PATH: s.jar (uppercase attribute name), before std
+  url: kotlin.jvm.internal.Intrinsics: from s.jar, MARK shadow; q.Hidden: from s.jar, MARK via-class-path
+  index: throws IndexStop: class path: CP2: <scratch>/mf/mf-attr.jar!/META-INF/MANIFEST.MF: manifest main attributes contain Class-Path
+form mf-continuation: u.jar whose manifest says Class-Path: s. then a continuation line ' jar', before std
+  url: kotlin.jvm.internal.Intrinsics: from s.jar, MARK shadow; q.Hidden: from s.jar, MARK via-class-path
+  index: throws IndexStop: class path: CP2: <scratch>/mf/mf-cont.jar!/META-INF/MANIFEST.MF: manifest main attributes contain Class-Path
+form mf-named-section: u.jar whose manifest holds Class-Path: s.jar in a named section only, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -; q.Hidden: throws java.lang.ClassNotFoundException: q.Hidden
+  index: enumerates 1 names [p.A]; find kotlin.jvm.internal.Intrinsics: std (platform); find q.Hidden: none
+form cp-dir-value: u.jar whose manifest says Class-Path: sdir/ (a directory beside it holding the shadow and q/Hidden), before std
+  url: kotlin.jvm.internal.Intrinsics: from sdir, MARK shadow; q.Hidden: from sdir, MARK via-class-path-dir
+  index: throws IndexStop: class path: CP2: <scratch>/mf/mf-dir.jar!/META-INF/MANIFEST.MF: manifest main attributes contain Class-Path
+form mf-two-names: u.jar with META-INF/MANIFEST.MF (no Class-Path) and meta-inf/manifest.mf (Class-Path: s.jar), before std
+  url: kotlin.jvm.internal.Intrinsics: from s.jar, MARK shadow; q.Hidden: from s.jar, MARK via-class-path
+  index: throws IndexStop: class path: CP2: <scratch>/mf/mf-two.jar!/META-INF/MANIFEST.MF, meta-inf/manifest.mf: manifest main attributes contain Class-Path
+form class-ext-case: the shadow at kotlin/jvm/internal/Intrinsics.CLASS (uppercase extension), before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -
+  index: throws IndexStop: class path: CP4: <scratch>/ext-case.jar!/kotlin/jvm/internal/Intrinsics.CLASS: class file says kotlin/jvm/internal/Intrinsics, not its path name
+form backslash: the shadow at the entry name kotlin\jvm\internal\Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -
+  index: throws IndexStop: class path: CP4: <scratch>/backslash.jar!/kotlin\jvm\internal\Intrinsics.class: class file says kotlin/jvm/internal/Intrinsics, not its path name
+form leading-slash: the shadow at the entry name /kotlin/jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -
+  index: throws IndexStop: class path: CP4: <scratch>/leading-slash.jar!//kotlin/jvm/internal/Intrinsics.class: class file says kotlin/jvm/internal/Intrinsics, not its path name
+form dot-segment: the shadow at the entry name kotlin/./jvm/internal/Intrinsics.class, before std
+  url: kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar, MARK -
+  index: throws IndexStop: class path: CP4: <scratch>/dot-segment.jar!/kotlin/./jvm/internal/Intrinsics.class: class file says kotlin/jvm/internal/Intrinsics, not its path name
+form empty-element: java -cp <who>:<lib/*>::<std> run in a directory holding q/Empty.class and the shadow Intrinsics (an empty element in the middle); the index asked of Path.of("") there
+  app: Path.of(""): exists true, isDirectory true; index over [""]: enumerates [kotlin.jvm.internal.Intrinsics, q.Empty]; find q.Empty: found; q.Empty: from empty-cwd (app), MARK cwd; kotlin.jvm.internal.Intrinsics: from kotlin-stdlib-2.4.20.jar (app), MARK -
+== inject: F1's class, part (b): the program's own code defines the shadow with Lookup.defineClass, then g (kt/Side3a.kt) runs
+inject without the shadow (the pinned Intrinsics): g(new int[0]) = 7, g(null) throws java.lang.NullPointerException, T[0] after = 7; Intrinsics from kotlin-stdlib-2.4.20.jar, MARK -
+inject with the shadow: defined kotlin.jvm.internal.Intrinsics by Lookup.defineClass in the harness's loader (true); g(new int[0]) = 99, g(null) throws java.lang.NullPointerException, T[0] after = 99; Intrinsics from kotlin-stdlib-2.4.20.jar, MARK side-effect
+inject achates extract g: LIFTED check.nonnull assign check.nonnull check.index assign return; consts
+inject achates check g: {"id":"review.Side3aKt#g([I)I","lean":"review.Side3aKt.g","status":"ACCEPTED","reads":[],"writes":[],"returns":{"kind":"value","updated":[]},"assumes":["nonnull(x)","unshared(x)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],"externals":[],"callees":[],"hazards":[]}
+== cli: bin/achates extract --classpath '<unit>::' (an empty element after the unit)
+cli empty element: exit 2, 1 line: achates extract: --classpath has an empty class-path element at position 2 (positions are 1-based); a document written: false
+== cli: the empty element in the middle, as the JVM's form empty-element has it ('<unit>::<std>'), for the lifter and for the harness; and before the unit (':<unit>')
+cli empty element, extract, middle: exit 2, 1 line: achates extract: --classpath has an empty class-path element at position 2 (positions are 1-based); a document written: false
+cli empty element, extract, first: exit 2, 1 line: achates extract: --classpath has an empty class-path element at position 1 (positions are 1-based); a document written: false
+cli empty element, jvm-run, middle: exit 2, 1 line: achates jvm-run: --classpath has an empty class-path element at position 2 (positions are 1-based)
+== ranges3a: the platform calls of kt/Extra3a.kt (kotlinc 2.4.20, flags [-jvm-target, 21, -no-stdlib, -no-reflect, -nowarn, -module-name, fixture]), grouped by the set of calls
+ranges3a {invokestatic kotlin/UByte.constructor-impl(B)B}: compoundB-YVftJsw
+ranges3a {invokestatic kotlin/UnsignedKt.uintCompare(II)I}: rangeToName-feOb9K0 untilName-feOb9K0 inOpenParen-feOb9K0 negIn-feOb9K0 inAsValue-feOb9K0
+ranges3a {invokestatic kotlin/UnsignedKt.ulongCompare(JJ)I}: forLongIdx-2TYgG_w
+ranges3a {invokestatic kotlin/UInt.box-impl(I)Lkotlin/UInt;, invokestatic kotlin/UInt.constructor-impl(I)I}: forCapturedVar_WZ4Q5Ns$lambda$0
+ranges3a {invokestatic kotlin/UInt.constructor-impl(I)I, invokestatic kotlin/UnsignedKt.uintCompare(II)I}: forRangeToName-WZ4Q5Ns forTyped-WZ4Q5Ns whileIn-WZ4Q5Ns inShortsB-VmMimTE forParen-WZ4Q5Ns whenMulti-feOb9K0 forBreak-WZ4Q5Ns forLabeled-WZ4Q5Ns forMax downToStep-WZ4Q5Ns
+ranges3a {invokestatic kotlin/ULong.constructor-impl(J)J, invokestatic kotlin/UnsignedKt.ulongCompare(JJ)I}: inBytesL-wWGeZ44
+ranges3a {invokestatic java/lang/Integer.divideUnsigned(II)I, invokestatic java/lang/Integer.remainderUnsigned(II)I, invokestatic kotlin/UInt.constructor-impl(I)I}: compound-feOb9K0
+ranges3a {invokestatic java/lang/Long.divideUnsigned(JJ)J, invokestatic java/lang/Long.remainderUnsigned(JJ)J, invokestatic kotlin/ULong.constructor-impl(J)J}: compoundL-PWzV0Is
+ranges3a {invokestatic kotlin/UInt.box-impl(I)Lkotlin/UInt;, invokestatic kotlin/collections/CollectionsKt.contains(Ljava/lang/Iterable;Ljava/lang/Object;)Z, invokestatic kotlin/ranges/URangesKt.downTo-J1ME1BU(II)Lkotlin/ranges/UIntProgression;}: inDownTo-feOb9K0
+ranges3a {invokestatic kotlin/UInt.constructor-impl(I)I, invokestatic kotlin/UnsignedKt.uintCompare(II)I, invokevirtual kotlin/UInt.unbox-impl()I}: elvisBound-ExVfyTY
+ranges3a {invokeinterface kotlin/jvm/functions/Function0.invoke()Ljava/lang/Object;, invokestatic kotlin/UInt.constructor-impl(I)I, invokestatic kotlin/UnsignedKt.uintCompare(II)I, invokevirtual kotlin/UInt.unbox-impl()I}: forCapturedVar-WZ4Q5Ns
+ranges3a {invokestatic kotlin/UInt.constructor-impl(I)I, invokestatic kotlin/UnsignedKt.uintCompare(II)I, invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull(Ljava/lang/Object;)V, invokevirtual kotlin/UInt.unbox-impl()I}: forBang-ExVfyTY
+ranges3a {invokeinterface java/lang/Iterable.iterator()Ljava/util/Iterator;, invokeinterface java/util/Iterator.hasNext()Z, invokestatic kotlin/UInt.constructor-impl(I)I, invokestatic kotlin/UnsignedKt.uintCompare(II)I, invokestatic kotlin/ranges/RangesKt.until(II)Lkotlin/ranges/IntRange;, invokevirtual kotlin/collections/IntIterator.nextInt()I}: inlinedForEach-WZ4Q5Ns
+ranges3a: platform invokestatic descriptors outside KU1's fourteen: 6
+ranges3a outside kotlin/UInt.box-impl(I)Lkotlin/UInt; <- forCapturedVar_WZ4Q5Ns$lambda$0
+ranges3a outside kotlin/UInt.box-impl(I)Lkotlin/UInt; <- inDownTo-feOb9K0
+ranges3a outside kotlin/collections/CollectionsKt.contains(Ljava/lang/Iterable;Ljava/lang/Object;)Z <- inDownTo-feOb9K0
+ranges3a outside kotlin/jvm/internal/Intrinsics.checkNotNull(Ljava/lang/Object;)V <- forBang-ExVfyTY
+ranges3a outside kotlin/ranges/RangesKt.until(II)Lkotlin/ranges/IntRange; <- inlinedForEach-WZ4Q5Ns
+ranges3a outside kotlin/ranges/URangesKt.downTo-J1ME1BU(II)Lkotlin/ranges/UIntProgression; <- inDownTo-feOb9K0

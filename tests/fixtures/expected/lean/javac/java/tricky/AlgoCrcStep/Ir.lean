@@ -1,0 +1,56 @@
+import AchatesExec.Sem
+
+-- Generated from IR achates-ir/0.1; design m12-t1 sections 1 and 7.
+set_option maxRecDepth 16384
+
+namespace Ir
+
+def «#method0» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "tricky.AlgoCrcStep#crc16([B)I", params := [{ name := "d", ty := (.arr .B), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "crc", ty := .I }, { name := "i", ty := .I }, { name := "t1", ty := .I }, { name := "k", ty := .I }], body := [(.assign "crc" (.const .I "65535") false), (.assign "i" (.const .I "0") false), (.loop 0 [(.checkNonnull (.local "d")), (.ite (.cmp "icmpge" (.load (.local "i")) (.alen (.local "d"))) [(.brk 0)] []), (.checkNonnull (.local "d")), (.checkIndex (.local "d") (.load (.local "i"))), (.assign "t1" (.load (.elem (.local "d") (.load (.local "i")))) false), (.assign "crc" (.binop "ixor" (.load (.local "crc")) (.binop "ishl" (.binop "iand" (.load (.local "t1")) (.const .I "255")) (.const .I "8"))) false), (.assign "k" (.const .I "0") false), (.loop 1 [(.ite (.cmp "icmpge" (.load (.local "k")) (.const .I "8")) [(.brk 1)] []), (.ite (.cmp "icmpeq" (.binop "iand" (.load (.local "crc")) (.const .I "32768")) (.const .I "0")) [(.assign "crc" (.binop "iand" (.binop "ishl" (.load (.local "crc")) (.const .I "1")) (.const .I "65535")) false)] [(.assign "crc" (.binop "iand" (.binop "ixor" (.binop "ishl" (.load (.local "crc")) (.const .I "1")) (.const .I "4129")) (.const .I "65535")) false)]), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.ret (some (.load (.local "crc"))))], outlines := [] })
+
+def «#method1» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "tricky.AlgoCrcStep#crc32([B)I", params := [{ name := "d", ty := (.arr .B), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "crc", ty := .I }, { name := "i", ty := .I }, { name := "t1", ty := .I }, { name := "k", ty := .I }], body := [(.assign "crc" (.const .I "-1") false), (.assign "i" (.const .I "0") false), (.loop 0 [(.checkNonnull (.local "d")), (.ite (.cmp "icmpge" (.load (.local "i")) (.alen (.local "d"))) [(.brk 0)] []), (.checkNonnull (.local "d")), (.checkIndex (.local "d") (.load (.local "i"))), (.assign "t1" (.load (.elem (.local "d") (.load (.local "i")))) false), (.assign "crc" (.binop "ixor" (.load (.local "crc")) (.binop "iand" (.load (.local "t1")) (.const .I "255"))) false), (.assign "k" (.const .I "0") false), (.loop 1 [(.ite (.cmp "icmpge" (.load (.local "k")) (.const .I "8")) [(.brk 1)] []), (.assign "crc" (.binop "ixor" (.binop "iushr" (.load (.local "crc")) (.const .I "1")) (.binop "iand" (.const .I "-306674912") (.unop "ineg" (.binop "iand" (.load (.local "crc")) (.const .I "1"))))) false), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.ret (some (.binop "ixor" (.load (.local "crc")) (.const .I "-1"))))], outlines := [] })
+
+def «#method2» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "tricky.AlgoCrcStep#crc32Branch([B)I", params := [{ name := "d", ty := (.arr .B), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "crc", ty := .I }, { name := "i", ty := .I }, { name := "t1", ty := .I }, { name := "k", ty := .I }], body := [(.assign "crc" (.const .I "-1") false), (.assign "i" (.const .I "0") false), (.loop 0 [(.checkNonnull (.local "d")), (.ite (.cmp "icmpge" (.load (.local "i")) (.alen (.local "d"))) [(.brk 0)] []), (.checkNonnull (.local "d")), (.checkIndex (.local "d") (.load (.local "i"))), (.assign "t1" (.load (.elem (.local "d") (.load (.local "i")))) false), (.assign "crc" (.binop "ixor" (.load (.local "crc")) (.binop "iand" (.load (.local "t1")) (.const .I "255"))) false), (.assign "k" (.const .I "0") false), (.loop 1 [(.ite (.cmp "icmpge" (.load (.local "k")) (.const .I "8")) [(.brk 1)] []), (.ite (.cmp "icmpeq" (.binop "iand" (.load (.local "crc")) (.const .I "1")) (.const .I "0")) [(.assign "crc" (.binop "iushr" (.load (.local "crc")) (.const .I "1")) false)] [(.assign "crc" (.binop "ixor" (.binop "iushr" (.load (.local "crc")) (.const .I "1")) (.const .I "-306674912")) false)]), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.ret (some (.binop "ixor" (.load (.local "crc")) (.const .I "-1"))))], outlines := [] })
+
+def «#method3» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "tricky.AlgoCrcStep#crc32Signed([B)I", params := [{ name := "d", ty := (.arr .B), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "crc", ty := .I }, { name := "i", ty := .I }, { name := "t1", ty := .I }, { name := "k", ty := .I }], body := [(.assign "crc" (.const .I "-1") false), (.assign "i" (.const .I "0") false), (.loop 0 [(.checkNonnull (.local "d")), (.ite (.cmp "icmpge" (.load (.local "i")) (.alen (.local "d"))) [(.brk 0)] []), (.checkNonnull (.local "d")), (.checkIndex (.local "d") (.load (.local "i"))), (.assign "t1" (.load (.elem (.local "d") (.load (.local "i")))) false), (.assign "crc" (.binop "ixor" (.load (.local "crc")) (.load (.local "t1"))) false), (.assign "k" (.const .I "0") false), (.loop 1 [(.ite (.cmp "icmpge" (.load (.local "k")) (.const .I "8")) [(.brk 1)] []), (.assign "crc" (.binop "ixor" (.binop "iushr" (.load (.local "crc")) (.const .I "1")) (.binop "iand" (.const .I "-306674912") (.unop "ineg" (.binop "iand" (.load (.local "crc")) (.const .I "1"))))) false), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.ret (some (.binop "ixor" (.load (.local "crc")) (.const .I "-1"))))], outlines := [] })
+
+def «#method4» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "tricky.AlgoCrcStep#crc32Step(IB)I", params := [{ name := "crc", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "x", ty := .B, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "x_1", ty := .I }, { name := "k", ty := .I }], body := [(.assign "x_1" (.conv "ofByte" (.load (.local "x"))) false), (.assign "crc" (.binop "ixor" (.load (.local "crc")) (.binop "iand" (.load (.local "x_1")) (.const .I "255"))) false), (.assign "k" (.const .I "0") false), (.loop 0 [(.ite (.cmp "icmpge" (.load (.local "k")) (.const .I "8")) [(.brk 0)] []), (.assign "crc" (.binop "ixor" (.binop "iushr" (.load (.local "crc")) (.const .I "1")) (.binop "iand" (.const .I "-306674912") (.unop "ineg" (.binop "iand" (.load (.local "crc")) (.const .I "1"))))) false), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.ret (some (.load (.local "crc"))))], outlines := [] })
+
+def «#method5» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "tricky.AlgoCrcStep#crc64([B)J", params := [{ name := "d", ty := (.arr .B), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .J, nullable := false, unsigned := false }, locals := [{ name := "crc", ty := .J }, { name := "i", ty := .I }, { name := "t1", ty := .I }, { name := "k", ty := .I }], body := [(.assign "crc" (.const .J "-1") false), (.assign "i" (.const .I "0") false), (.loop 0 [(.checkNonnull (.local "d")), (.ite (.cmp "icmpge" (.load (.local "i")) (.alen (.local "d"))) [(.brk 0)] []), (.checkNonnull (.local "d")), (.checkIndex (.local "d") (.load (.local "i"))), (.assign "t1" (.load (.elem (.local "d") (.load (.local "i")))) false), (.assign "crc" (.binop "lxor" (.load (.local "crc")) (.binop "land" (.conv "i2l" (.load (.local "t1"))) (.const .J "255"))) false), (.assign "k" (.const .I "0") false), (.loop 1 [(.ite (.cmp "icmpge" (.load (.local "k")) (.const .I "8")) [(.brk 1)] []), (.assign "crc" (.binop "lxor" (.binop "lushr" (.load (.local "crc")) (.const .I "1")) (.binop "land" (.const .J "-3932672073523589310") (.unop "lneg" (.binop "land" (.load (.local "crc")) (.const .J "1"))))) false), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.ret (some (.binop "lxor" (.load (.local "crc")) (.const .J "-1"))))], outlines := [] })
+
+def «#method6» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "tricky.AlgoCrcStep#crc8([B)B", params := [{ name := "d", ty := (.arr .B), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .B, nullable := false, unsigned := false }, locals := [{ name := "crc", ty := .I }, { name := "i", ty := .I }, { name := "t1", ty := .I }, { name := "k", ty := .I }], body := [(.assign "crc" (.const .I "0") false), (.assign "i" (.const .I "0") false), (.loop 0 [(.checkNonnull (.local "d")), (.ite (.cmp "icmpge" (.load (.local "i")) (.alen (.local "d"))) [(.brk 0)] []), (.checkNonnull (.local "d")), (.checkIndex (.local "d") (.load (.local "i"))), (.assign "t1" (.load (.elem (.local "d") (.load (.local "i")))) false), (.assign "crc" (.conv "i2b" (.binop "ixor" (.load (.local "crc")) (.load (.local "t1")))) false), (.assign "k" (.const .I "0") false), (.loop 1 [(.ite (.cmp "icmpge" (.load (.local "k")) (.const .I "8")) [(.brk 1)] []), (.ite (.cmp "icmpeq" (.binop "iand" (.load (.local "crc")) (.const .I "128")) (.const .I "0")) [(.assign "crc" (.conv "i2b" (.binop "ishl" (.load (.local "crc")) (.const .I "1"))) false)] [(.assign "crc" (.conv "i2b" (.binop "ixor" (.binop "ishl" (.load (.local "crc")) (.const .I "1")) (.const .I "7"))) false)]), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.ret (some (.conv "toByte" (.load (.local "crc")))))], outlines := [] })
+
+def doc : _root_.Sem.Ir.Doc := {
+  methods := [«#method0», «#method1», «#method2», «#method3», «#method4», «#method5», «#method6»]
+  classes := []
+  constants := []
+}
+
+def sha256 : _root_.String := "24d5049a59d7429bc40a410d16dc47034ce0d33e98fcd7c6fc3bbab83d59b9ae"
+
+def entries : _root_.List (_root_.String × _root_.List _root_.Nat × _root_.List _root_.Sem.Word) :=
+  _root_.List.flatten [ []
+
+  , [("tricky.AlgoCrcStep#crc16([B)I", [], [(.nonnull 0), (.unshared 0), .clinitOk, .noStackOverflow, .noOom])]
+
+  , [("tricky.AlgoCrcStep#crc32([B)I", [], [(.nonnull 0), (.unshared 0), .clinitOk, .noStackOverflow, .noOom])]
+
+  , [("tricky.AlgoCrcStep#crc32Branch([B)I", [], [(.nonnull 0), (.unshared 0), .clinitOk, .noStackOverflow, .noOom])]
+
+  , [("tricky.AlgoCrcStep#crc32Signed([B)I", [], [(.nonnull 0), (.unshared 0), .clinitOk, .noStackOverflow, .noOom])]
+
+  , [("tricky.AlgoCrcStep#crc32Step(IB)I", [], [(.inRange 1), .clinitOk, .noStackOverflow, .noOom])]
+
+  , [("tricky.AlgoCrcStep#crc64([B)J", [], [(.nonnull 0), (.unshared 0), .clinitOk, .noStackOverflow, .noOom])]
+
+  , [("tricky.AlgoCrcStep#crc8([B)B", [], [(.nonnull 0), (.unshared 0), .clinitOk, .noStackOverflow, .noOom])]
+
+  ]
+
+end Ir

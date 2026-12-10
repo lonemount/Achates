@@ -1,0 +1,12 @@
+# The prototype's differences from the product (tools/judge2b.py, step 4), pinned line by line: every difference that the judge finds
+# must be a line here, and every line here must be found. A line is `<group> <probe> <method id> | product <its line cut to reads,
+# writes, ret, assumes; a REJECT with its reasons sorted> | prototype <its line>`. The prototype is not under review. Written by hand.
+#
+# standing: what docs/reviews/M4-T2b.md records ("Notes, no fixture fails"). N2: the product rejects a constructor's call on `null`
+#   with NULL_ELEMENTS (n02, a document that the lifter does not write: L33), the prototype accepts it.
+#
+# The group `until-M4-T16d` (M4-T16c's leaf rule, which the prototype had before the checker) held e06's three methods (callOpen, openA,
+#   openB) from M4-T2b's merge of main; at M4-T16d's review each became an agreement (all three accepted with closed_world), e06's
+#   expectations were read again from the text, e06b keeps the cycle with an open class, and the group was removed (the judge knows
+#   `standing` alone). docs/reviews/M4-T2b.md, "Since M4-T16c", and docs/reviews/M4-T16d.md.
+standing n02_constructor_on_null_rests_on_L33_nomodel p.G#nullReceiver()V | product REJECT [NULL_ELEMENTS@1338] | prototype ACCEPT reads=[] writes=[] ret=void assumes=[clinit_ok, no_stack_overflow, no_oom]

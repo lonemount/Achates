@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# What is running, what is waiting for you, and what STATUS.md on main asks of you.
+# Usage: ops/status
+source "$(dirname "$0")/lib.sh"
+
+printf '== Running\n'
+docker ps --filter 'name=^achates-' --format '  {{.Names}}  · up {{.RunningFor}}' | sed 's/ ago$//' || true
+
+printf '\n== Worktrees  (task · state · commits ahead of main · review · last log line)\n'
+printf '   state: RUNNING · finishing · done · part way · not done · failed · stopped · timed out · ended · idle (RUNBOOK §2)\n'
+shopt -s nullglob
+for d in "$REPO"/wt/*/; do
+  t="$(basename "$d")"
+  ahead="$(git -C "$REPO" rev-list --count "main..$t" 2>/dev/null || echo '?')"
+  b="$(busy_on "$t")"
+  if [ -z "$b" ]; then state="$(task_state "$t")"
+  elif [ "$b" = "ops/finish" ]; then state=finishing
+  else state=RUNNING; fi
+  dirty="$(git -C "$d" status --porcelain 2>/dev/null | wc -l | tr -d ' ')"
+  [ "$dirty" = 0 ] || state="$state, $dirty uncommitted"
+  st="$(review_status "$t")"
+  lf="$(latest_log "$t")"
+  last=""; [ -z "$lf" ] || last="$(grep -v -e '^[[:space:]]*$' -e '^== exit ' "$lf" | tail -1 | cut -c1-100)"
+  printf '  %-13s %-15s +%-3s %s%s\n' "$t" "$state" "$ahead" "${st:+review: $st · }" "$last"
+done
+
+printf '\n== STATUS.md on main: what needs you\n'
+git -C "$REPO" show main:STATUS.md 2>/dev/null | awk '
+  /^\*\*(Milestone|Last gate|Promise package):\*\*/ { print "  " $0; next }
+  /^## / { sec = $0; show = (sec ~ /Needs a human|Blockers|Findings|Failures under triage/); next }
+  show && NF && $0 !~ /^<!--/ { if (!seen[sec]++) print "  " sec; print "    " $0 }'

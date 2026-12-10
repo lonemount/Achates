@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: review.Sub#base(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Nestmate#viaSub(I)I at=1 line=41
+-- model: user supplies receiver, types, reads and writes

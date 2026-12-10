@@ -1,0 +1,156 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitByteCast#const128()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"-128"},"line":19}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#const200()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"-56"},"line":16}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#const256()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":18}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#constFF()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":17}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#constMinus129()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"127"},"line":20}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#fromInt(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":21}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#fromIntRet(I)B",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"B","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"toByte","arg":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":22}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#fromLong(J)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"v","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"v"}}}},"line":25}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#roundTrips(I)Z",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}},"right":{"k":"load","place":{"k":"local","name":"x"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":23}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":23}
+          ],
+          "line": 23
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":23}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#signOfLowByte(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":24}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"-1"},"line":24}
+          ],
+          "line": 24
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":24}
+      ]
+    },
+    {
+      "id": "pitfall.PitByteCast#widenAgain(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b","value":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":26},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"I","value":"1000"}},"line":26}
+      ]
+    }
+  ]
+}

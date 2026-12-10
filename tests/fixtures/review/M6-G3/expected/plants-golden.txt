@@ -1,0 +1,31 @@
+== plant cf1-off: golden exit 1
+tests/fixtures/java/spec/StopCf1CalledClass.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.Bad#f()I: the class spec.Bad cannot be linked on this JVM (JVM; linked in a scratch class loader, not 
+tests/fixtures/java/spec/StopCf1CutTwoByteLeadAlone.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got a document of 1 method(s)
+tests/fixtures/java/spec/StopCf1EntryClass.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.Bad#f()I: the class spec.Bad cannot be linked on this JVM (JVM; linked in a scratch class loader, not i
+tests/fixtures/java/spec/StopCf1PlaceUnused.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got a document of 1 method(s)
+== plant cf1-rule: golden exit 1
+tests/fixtures/java/spec/StopCf1CalledClass.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.Bad: the class file cannot be read: CF-1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+tests/fixtures/java/spec/StopCf1CutTwoByteLeadAlone.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.Bad: the class file cannot be read: CF-1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+tests/fixtures/java/spec/StopCf1EntryClass.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.Bad#f()I: the class file cannot be read: CF-1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+tests/fixtures/java/spec/StopCf1PlaceUnused.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.Bad: the class file cannot be read: CF-1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+== plant cf1-internal: golden exit 1
+tests/fixtures/java/spec/StopCf1CalledClass.asm:1: internal-failure: assembler: spec.Bad: the class file cannot be read: CF1 planted: #5
+tests/fixtures/java/spec/StopCf1CutTwoByteLeadAlone.asm:1: internal-failure: assembler: spec.Bad: the class file cannot be read: CF1 planted: #5
+tests/fixtures/java/spec/StopCf1EntryClass.asm:1: internal-failure: assembler: spec.Bad#f()I: the class file cannot be read: CF1 planted: #5
+tests/fixtures/java/spec/StopCf1PlaceUnused.asm:1: internal-failure: assembler: spec.Bad: the class file cannot be read: CF1 planted: #5
+== plant cf1-oom: golden exit 1
+java.lang.IllegalStateException: pipeline aborted
+== plant cf2-as-cf1: golden exit 1
+tests/fixtures/java/spec/StopCf2FieldTwice.asm:1: stop-mismatch: assembler: expected the stop spec.StopCf2FieldTwice CF2; got spec.StopCf2FieldTwice#f()I: the class file cannot be read: CF1: duplicate field x:I
+tests/fixtures/java/spec/StopCf2FieldTwiceNewline.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF2; got spec.Bad: the class file cannot be read: CF1: duplicate field a b:I
+tests/fixtures/java/spec/StopCf2RawMethodTwice.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF2; got spec.Bad#f()I: the class file cannot be read: CF1: duplicate method f:()I
+== plant wrong-class: golden exit 1
+tests/fixtures/java/spec/StopCf1CalledClass.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.BadX: the class file cannot be read: CF1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+tests/fixtures/java/spec/StopCf1CutTwoByteLeadAlone.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.BadX: the class file cannot be read: CF1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+tests/fixtures/java/spec/StopCf1EntryClass.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.Bad#f()IX: the class file cannot be read: CF1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+tests/fixtures/java/spec/StopCf1PlaceUnused.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF1; got spec.BadX: the class file cannot be read: CF1: CONSTANT_Utf8 #5 is not standard modified UTF-8
+tests/fixtures/java/spec/StopCf2FieldTwice.asm:1: stop-mismatch: assembler: expected the stop spec.StopCf2FieldTwice CF2; got spec.StopCf2FieldTwice#f()IX: the class file cannot be read: CF2: duplicate field x:I
+tests/fixtures/java/spec/StopCf2FieldTwiceNewline.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF2; got spec.BadX: the class file cannot be read: CF2: duplicate field a b:I
+tests/fixtures/java/spec/StopCf2RawMethodTwice.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF2; got spec.Bad#f()IX: the class file cannot be read: CF2: duplicate method f:()I
+tests/fixtures/java/spec/StopCf4EntryClass.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF4; got spec.Bad#f()IX: the class file cannot be read: CF4: attribute Signature in CLASS at 48.0 predates 49.0
+tests/fixtures/java/spec/StopCf4StackMapTableCode49.asm:1: stop-mismatch: assembler: expected the stop spec.Bad CF4; got spec.BadX: the class file cannot be read: CF4: attribute StackMapTable in CODE at 49.0 predates 50.

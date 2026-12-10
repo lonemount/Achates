@@ -1,0 +1,242 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.NopOutside#exceptionEntryAtNopBlock(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"ifeq","at":5},
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":8},
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":9},
+        {"code":"UNSUPPORTED_INSN","detail":"athrow","at":13}
+      ]
+    },
+    {
+      "id": "review.NopOutside#floatAtNopBlock(II)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.NopOutside#g()F","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.NopOutside#g()F","at":10},
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":13}
+      ]
+    },
+    {
+      "id": "review.NopOutside#g()F",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"FLOAT","detail":"F"},
+        {"code":"FLOAT","detail":"fconst_0","at":0},
+        {"code":"FLOAT","detail":"freturn","at":1}
+      ]
+    },
+    {
+      "id": "review.NopOutside#handlerRangeWithNop(II)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"EXCEPTION_HANDLER","at":5}
+      ]
+    },
+    {
+      "id": "review.NopOutside#lvtLocalAfterNop(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"l1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"l1","value":{"k":"const","type":"I","value":"5"}},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"l1"}},"right":{"k":"load","place":{"k":"local","name":"p0"}}}}
+      ]
+    },
+    {
+      "id": "review.NopOutside#lvtLocalNamedTemp(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t1_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.NopOutside#lvtLocalAfterNop(I)I","args":[{"k":"load","place":{"k":"local","name":"p0"}}]}},
+        {"k":"assign","local":"t1_1","value":{"k":"const","type":"I","value":"5"}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1_1"}}}
+      ]
+    },
+    {
+      "id": "review.NopOutside#lvtParamAfterNop(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}},"line":30}
+      ]
+    },
+    {
+      "id": "review.NopOutside#nullEntryNopBlock(II)[I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false},
+        {"name":"p1","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"s0","type":"[I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"check.newsize","length":{"k":"const","type":"I","value":"1"},"line":14},
+            {"k":"assign","local":"t1","value":{"k":"newarray","type":"[I","length":{"k":"const","type":"I","value":"1"}},"line":14},
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":14}
+          ],
+          "else": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"p1"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [],
+              "else": [],
+              "line": 11
+            },
+            {"k":"assign","local":"s0","value":{"k":"const","type":"[I","value":"null"},"line":15}
+          ],
+          "line": 10
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":16}
+      ]
+    },
+    {
+      "id": "review.NopOutside#nullEntryRefusedWithout(II)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false},
+        {"name":"p1","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[J"},
+        {"name":"s0","type":"[J"},
+        {"name":"s0_1","type":"[I"},
+        {"name":"l3","type":"[J"},
+        {"name":"t2","type":"[I"},
+        {"name":"l2","type":"[I"}
+      ],
+      "body": [
+        {
+          "k": "block",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"p1"}},"right":{"k":"const","type":"I","value":"0"}},
+                  "then": [
+                    {"k":"check.newsize","length":{"k":"const","type":"I","value":"1"}},
+                    {"k":"assign","local":"t1","value":{"k":"newarray","type":"[J","length":{"k":"const","type":"I","value":"1"}}},
+                    {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+                  ],
+                  "else": [
+                    {"k":"assign","local":"s0","value":{"k":"const","type":"[J","value":"null"}},
+                    {
+                      "k": "if",
+                      "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"p1"}},"right":{"k":"const","type":"I","value":"0"}},
+                      "then": [
+                        {"k":"assign","local":"s0_1","value":{"k":"const","type":"[I","value":"null"}},
+                        {"k":"break","target":0}
+                      ],
+                      "else": []
+                    }
+                  ]
+                },
+                {"k":"assign","local":"l3","value":{"k":"load","place":{"k":"local","name":"s0"}}},
+                {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+              ],
+              "else": []
+            },
+            {"k":"check.newsize","length":{"k":"const","type":"I","value":"1"}},
+            {"k":"assign","local":"t2","value":{"k":"newarray","type":"[I","length":{"k":"const","type":"I","value":"1"}}},
+            {"k":"assign","local":"s0_1","value":{"k":"load","place":{"k":"local","name":"t2"}}}
+          ]
+        },
+        {"k":"assign","local":"l2","value":{"k":"load","place":{"k":"local","name":"s0_1"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p1"}}}
+      ]
+    },
+    {
+      "id": "review.NopOutside#nullStoreReadsNopFrame(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":10}
+      ]
+    },
+    {
+      "id": "review.NopOutside#refAwayFromNops(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"check.newsize","length":{"k":"const","type":"I","value":"2"}},
+            {"k":"assign","local":"t1","value":{"k":"newarray","type":"[I","length":{"k":"const","type":"I","value":"2"}}},
+            {"k":"check.nonnull","place":{"k":"local","name":"t1"}},
+            {"k":"assign","local":"p0","value":{"k":"alen","array":{"k":"local","name":"t1"}}}
+          ],
+          "else": []
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    },
+    {
+      "id": "review.NopOutside#selfCallOnce(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+          ],
+          "else": []
+        },
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.NopOutside#selfCallOnce(I)I","args":[{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"1"}}]}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "review.NopOutside#typeRowNamesNop(II)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":13}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.Late#<init>()V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lpitfall/Late;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","line":89}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#first(Lpitfall/Holder;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"h","type":"Lpitfall/Holder;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"h"},"line":51},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"h"},"class":"pitfall.Holder","name":"data"}},"line":51},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":51},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"const","type":"I","value":"0"},"line":51},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"const","type":"I","value":"0"}}},"line":51},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":51}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#guarded(Lpitfall/Holder;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"h","type":"Lpitfall/Holder;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"[I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"h"},"line":54},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"h"},"class":"pitfall.Holder","name":"data"}},"line":54},
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"t1"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":54}
+          ],
+          "else": [],
+          "line": 54
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"h"},"line":55},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"h"},"class":"pitfall.Holder","name":"data"}},"line":55},
+        {"k":"check.nonnull","place":{"k":"local","name":"t2"},"line":55},
+        {"k":"check.index","array":{"k":"local","name":"t2"},"index":{"k":"const","type":"I","value":"0"},"line":55},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t2"},"index":{"k":"const","type":"I","value":"0"}}},"line":55},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t3"}},"line":55}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#lazy(Lpitfall/Holder;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"h","type":"Lpitfall/Holder;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"[I"},
+        {"name":"t3","type":"[I"},
+        {"name":"t4","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"h"},"line":64},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"h"},"class":"pitfall.Holder","name":"data"}},"line":64},
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"t1"}}},
+          "then": [
+            {"k":"check.newsize","length":{"k":"const","type":"I","value":"4"},"line":64},
+            {"k":"assign","local":"t2","value":{"k":"newarray","type":"[I","length":{"k":"const","type":"I","value":"4"}},"line":64},
+            {"k":"check.nonnull","place":{"k":"local","name":"h"},"line":64},
+            {"k":"store","place":{"k":"field","base":{"k":"local","name":"h"},"class":"pitfall.Holder","name":"data"},"value":{"k":"load","place":{"k":"local","name":"t2"}},"line":64}
+          ],
+          "else": [],
+          "line": 64
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"h"},"line":65},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"h"},"class":"pitfall.Holder","name":"data"}},"line":65},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":65},
+        {"k":"check.index","array":{"k":"local","name":"t3"},"index":{"k":"const","type":"I","value":"0"},"line":65},
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t3"},"index":{"k":"const","type":"I","value":"0"}}},"line":65},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t4"}},"line":65}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#lengthOrZero(Lpitfall/Holder;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"h","type":"Lpitfall/Holder;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"d","type":"[I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"h"},"line":59},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"h"},"class":"pitfall.Holder","name":"data"}},"line":59},
+        {"k":"assign","local":"d","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":59},
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"d"}}},
+          "then": [
+            {"k":"check.nonnull","place":{"k":"local","name":"d"},"line":60},
+            {"k":"assign","local":"s0","value":{"k":"alen","array":{"k":"local","name":"d"}},"line":60}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":60}
+          ],
+          "line": 60
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":60}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#readUnset()I",
+      "compiler": "ecj",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lpitfall/Late;"},
+        {"name":"l","type":"Lpitfall/Late;"},
+        {"name":"t2","type":"[I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"pitfall.Late"},"line":69},
+        {"k":"call","target":"pitfall.Late#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact","line":69},
+        {"k":"assign","local":"l","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":69},
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":70},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"pitfall.Late","name":"data"}},"line":70},
+        {"k":"check.nonnull","place":{"k":"local","name":"t2"},"line":70},
+        {"k":"check.index","array":{"k":"local","name":"t2"},"index":{"k":"const","type":"I","value":"0"},"line":70},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t2"},"index":{"k":"const","type":"I","value":"0"}}},"line":70},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t3"}},"line":70}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "pitfall.Holder",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"data","type":"[I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "pitfall.Late",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"data","type":"[I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

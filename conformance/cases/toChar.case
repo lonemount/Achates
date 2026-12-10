@@ -1,0 +1,33 @@
+# toChar: ireturn from a method that returns char narrows the int to the low 16 bits, unsigned (JVMS 6.5 ireturn), as toBool keeps the low bit.
+# Corners: the boundary values of each width, MIN, MAX, and values with nonzero high halves. The domain is every short and every char plus the ends of int.
+format: achates-conformance/0.1
+op: toChar
+operands: int
+edge.0: 0 1 -1 -2147483648 2147483647 2 -2 -2147483647 2147483646 127 128 -128 -129 255 256 32767 32768 -32768 -32769 65535 65536 65537 -65536 -65537 1073741824 -1073741824 300 -300 31 32 33 63 64 3 4 5 7 8 16 12345 -12345 46341 -46341 1431655765 -1431655766
+domain.0: -32768..65535,-2147483648,-2147483647,-65537,-65538,65536,65537,2147483647,2147483646
+row: 0
+row: 1
+row: -1
+row: 127
+row: 128
+row: -128
+row: -129
+row: 255
+row: 256
+row: 32767
+row: 32768
+row: -32768
+row: -32769
+row: 65535
+row: 65536
+row: -65536
+row: -2147483648
+row: 2147483647
+row: -2147483647
+row: 2147483646
+row: 300
+row: 70000
+row: -70000
+row: 305419896
+row: 32639
+row: 32896

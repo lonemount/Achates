@@ -1,0 +1,44 @@
+import org.gradle.api.tasks.JavaExec
+import org.gradle.api.tasks.testing.Test
+import org.gradle.process.ProcessForkOptions
+
+// Read Gradle's completed model, without executing tasks or changing their inputs.
+gradle.taskGraph.whenReady { graph ->
+    def root = gradle.rootProject.projectDir.toPath().toAbsolutePath().normalize()
+    def ignored = gradle.rootProject.allprojects.collect {
+        it.layout.buildDirectory.get().asFile.toPath().toAbsolutePath().normalize()
+    } + [root.resolve('.gradle'), root.resolve('.gradle-user')]
+    def rows = new TreeSet<String>()
+    def pathRow = { task, kind, value ->
+        // JVM properties and environment entries may hold a platform path list.
+        value.toString().split(java.util.regex.Pattern.quote(File.pathSeparator)).each { part ->
+            def file = new File(part)
+            if (file.isAbsolute()) {
+                def path = file.toPath().normalize()
+                if (path.startsWith(root) && !ignored.any { path.startsWith(it) }) {
+                    def relative = root.relativize(path).toString() ?: '.'
+                    rows.add("${task.path}\t${kind}\t${relative}".toString())
+                }
+            }
+        }
+    }
+    graph.allTasks.each { task ->
+        task.inputs.files.files.each { pathRow(task, 'input', it.absolutePath) }
+        if (task instanceof Test || task instanceof JavaExec) {
+            task.allJvmArgs.each { arg ->
+                if (arg.startsWith('-D') && arg.contains('=')) {
+                    int equals = arg.indexOf('=')
+                    pathRow(task, arg.substring(2, equals), arg.substring(equals + 1))
+                }
+            }
+        }
+        if (task instanceof ProcessForkOptions) {
+            task.environment.each { name, value ->
+                if (value.toString() != System.getenv(name.toString())) {
+                    pathRow(task, name, value)
+                }
+            }
+        }
+    }
+    rows.each { println "ACHATES_GRADLE_READ\t${it}" }
+}

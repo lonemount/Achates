@@ -1,0 +1,65 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d8af55c9ea0ae2185d9f294e95dc87fb5cf8c0865a21eb5e1a19e76d10c0772c",
+  "methods": [
+    {
+      "id": "ownership.OwnMaybeNullEscape#first([I)I",
+      "lean": "ownership.OwnMaybeNullEscape.first",
+      "status": "ACCEPTED",
+      "reads": ["x"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(x)","unshared(x)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscape#passMaybe([IZ)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":57}
+      ]
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscape#returnMaybe(I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":79}
+      ]
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscape#sameGroup([IZ)I",
+      "lean": "ownership.OwnMaybeNullEscape.sameGroup",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnMaybeNullEscape#first([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscape#storeMaybe([[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":74}
+      ]
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscape#testWrongOne([IZ)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":68}
+      ]
+    },
+    {
+      "id": "ownership.OwnMaybeNullEscape#twoLocals([IZ)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":61}
+      ]
+    }
+  ]
+}

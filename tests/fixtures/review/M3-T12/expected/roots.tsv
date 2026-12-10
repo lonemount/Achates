@@ -1,0 +1,55 @@
+# The declared inputs of the Test tasks of frontend/{emit,lift,structure} (build.gradle.kts of each, after M3-T12; M3-T1c adds the directory of the M3-T1a review to structure's tasks), as the
+# review request lists them: <task> TAB <root relative to the checkout>; a root ending in / is a directory (every regular file
+# under it is in the key by its relative path), any other is one file (in the key by its name). tools/keys.py check requires
+# exactly these in the key, each RELATIVE_PATH. emit's and structure's tasks are configured with tasks.withType<Test>, so
+# their gateTest (M5-t0warm: the non-deep tests tagged `gate`, which `test` depends on unless -Pachates.t0=true) and deepTest
+# declare the same roots (structure's deepTest three more); lift's test has its three by tasks.test. Since the census of the crash
+# form (2026-10-12) every Test task of the three modules also declares its module's src/main/java/ (tasks.withType<Test>), the
+# source tree the census test parses; so lift's gateTest and deepTest declare that one root and are judged too.
+# Since M12-T4c (2026-11-03) emit's gateTest alone declares two more (tasks.named<Test>("gateTest")): tests/fixtures/expected/ir/
+# and tests/fixtures/expected/lean/, the golden IR documents and generated Types.lean its ClassDeclarationsTest reads (through the
+# checkout root it takes from achates.spec; no new property, no new "achates.*" literal).
+:frontend:emit:test	docs/ir-spec.md
+:frontend:emit:test	lean/AchatesExec/
+:frontend:emit:test	lean/AchatesExec.lean
+:frontend:emit:test	lean/lakefile.toml
+:frontend:emit:test	lean/lean-toolchain
+:frontend:emit:test	frontend/emit/src/test/resources/m2/
+:frontend:emit:test	frontend/emit/src/main/java/
+:frontend:emit:gateTest	docs/ir-spec.md
+:frontend:emit:gateTest	lean/AchatesExec/
+:frontend:emit:gateTest	lean/AchatesExec.lean
+:frontend:emit:gateTest	lean/lakefile.toml
+:frontend:emit:gateTest	lean/lean-toolchain
+:frontend:emit:gateTest	frontend/emit/src/test/resources/m2/
+:frontend:emit:gateTest	frontend/emit/src/main/java/
+:frontend:emit:gateTest	tests/fixtures/expected/ir/
+:frontend:emit:gateTest	tests/fixtures/expected/lean/
+:frontend:emit:deepTest	docs/ir-spec.md
+:frontend:emit:deepTest	lean/AchatesExec/
+:frontend:emit:deepTest	lean/AchatesExec.lean
+:frontend:emit:deepTest	lean/lakefile.toml
+:frontend:emit:deepTest	lean/lean-toolchain
+:frontend:emit:deepTest	frontend/emit/src/test/resources/m2/
+:frontend:emit:deepTest	frontend/emit/src/main/java/
+:frontend:lift:test	docs/ir-spec.md
+:frontend:lift:test	tests/fixtures/review/M1-T1a/
+:frontend:lift:test	tests/fixtures/review/M2-T1a/
+:frontend:lift:test	frontend/lift/src/main/java/
+:frontend:lift:gateTest	frontend/lift/src/main/java/
+:frontend:lift:deepTest	frontend/lift/src/main/java/
+:frontend:structure:test	docs/ir-spec.md
+:frontend:structure:test	tests/fixtures/review/M2-T1a/
+:frontend:structure:test	tests/fixtures/review/M3-T1a/
+:frontend:structure:test	frontend/structure/src/main/java/
+:frontend:structure:gateTest	docs/ir-spec.md
+:frontend:structure:gateTest	tests/fixtures/review/M2-T1a/
+:frontend:structure:gateTest	tests/fixtures/review/M3-T1a/
+:frontend:structure:gateTest	frontend/structure/src/main/java/
+:frontend:structure:deepTest	docs/ir-spec.md
+:frontend:structure:deepTest	tests/fixtures/review/M2-T1a/
+:frontend:structure:deepTest	tests/fixtures/review/M3-T1a/
+:frontend:structure:deepTest	tests/fixtures/java/
+:frontend:structure:deepTest	tests/fixtures/kotlin/
+:frontend:structure:deepTest	STATUS.md
+:frontend:structure:deepTest	frontend/structure/src/main/java/

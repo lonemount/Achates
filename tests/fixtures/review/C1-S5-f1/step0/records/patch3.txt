@@ -1,0 +1,35 @@
+git version 2.43.0
+== redirect
+Checking patch outside/x.json...
+error: outside/x.json: No such file or directory
+exit 1
+  A.java: class A {} | outside/x.json: {"a":1}| outside/new.json: (none)| tree now holds: ./frontend/own/src/main/java/achates/own/A.java 
+== plain
+Checking patch ../outside/x.json...
+error: invalid path '../outside/x.json'
+exit 128
+  A.java: class A {} | outside/x.json: {"a":1}| outside/new.json: (none)| tree now holds: ./frontend/own/src/main/java/achates/own/A.java 
+== dotdot
+Checking patch frontend/own/src/main/java/../../../../../outside/x.json...
+error: frontend/own/src/main/java/../../../../../outside/x.json: No such file or directory
+exit 1
+  A.java: class A {} | outside/x.json: {"a":1}| outside/new.json: (none)| tree now holds: ./frontend/own/src/main/java/achates/own/A.java 
+== combo
+Checking patch frontend/own/src/main/java/achates/own/A.java...
+Checking patch ../outside/x.json...
+error: invalid path '../outside/x.json'
+exit 128
+  A.java: class A {} | outside/x.json: {"a":1}| outside/new.json: (none)| tree now holds: ./frontend/own/src/main/java/achates/own/A.java 
+== create
+Checking patch frontend/own/src/main/java/achates/own/A.java...
+Checking patch ../outside/new.json...
+error: invalid path '../outside/new.json'
+exit 128
+  A.java: class A {} | outside/x.json: {"a":1}| outside/new.json: (none)| tree now holds: ./frontend/own/src/main/java/achates/own/A.java 
+== readonly
+Checking patch frontend/own/src/main/java/achates/own/A.java...
+Checking patch ../outside/x.json...
+error: invalid path '../outside/x.json'
+exit 128
+  A.java: class A {} | outside/x.json: {"a":1}
+  CapEff: CapEff:	0000000000000000

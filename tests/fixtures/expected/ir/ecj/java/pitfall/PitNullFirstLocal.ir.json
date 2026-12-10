@@ -1,0 +1,110 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitNullFirstLocal#eqLocal([I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":46}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":46}
+          ],
+          "line": 46
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":46}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstLocal#maybeLocal([I[IZ)I",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"IDENTITY","at":12,"line":67}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstLocal#neLocal([I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":51}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":51}
+          ],
+          "line": 51
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":51}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstLocal#rowsLocal([[I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"m"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":56}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":56}
+          ],
+          "line": 56
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":56}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFirstLocal#twoLocals()I",
+      "compiler": "ecj",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"const","type":"[I","value":"null"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":62}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":62}
+          ],
+          "line": 62
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":62}
+      ]
+    }
+  ]
+}

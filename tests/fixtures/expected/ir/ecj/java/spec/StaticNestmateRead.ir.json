@@ -1,0 +1,51 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.StaticNestmateRead#own(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.StaticNestmateRead","name":"SECRET","type":"[I"}},"line":29},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":29},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":29},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":29},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":29}
+      ]
+    },
+    {
+      "id": "spec.StaticNestmateRead$Open#read(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.StaticNestmateRead","name":"SHARED","type":"[I"}},"line":34},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":34},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":34},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":34},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":34}
+      ]
+    },
+    {
+      "id": "spec.StaticNestmateRead$Peer#read(I)I",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":0,"line":40}
+      ]
+    }
+  ],
+  "constants": [{"class":"spec.StaticNestmateRead","name":"SECRET","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["2","4","6"]}]},{"class":"spec.StaticNestmateRead","name":"SHARED","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1","3","5"]}]}]
+}

@@ -1,0 +1,58 @@
+# <method id>	<args>	<outcome the JVM gives>
+r.Names#f(II)I	[7,2]	ok 2
+r.Names#f(II)I	[7,0]	throw
+r.Names#f(II)I	[-7,2]	ok -6
+r.Names#g(ZZ)Z	[true,false]	ok true
+r.Names#g(ZZ)Z	[true,true]	ok false
+r.Names#g(ZZ)Z	[false,false]	ok false
+r.Names#h(III)I	[10,2,3]	ok 4
+r.Names#u(II)I	[9,4]	ok 5
+Bridge#foo(I)I	[1]	ok 2
+Java#foo(I)I	[1]	ok 3
+sorry#unsafe(I)I	[1]	ok 6
+p.Outer$In#f(I)I	[1]	ok 7
+p.Ünïcödé#f(I)I	[1]	ok 8
+end.fun#def(I)I	[1]	ok 9
+r.Ov#f(I)I	[1]	ok 2
+r.Ov#f(J)J	["1"]	ok "0"
+r.Ov#f(Z)Z	[true]	ok false
+r.Ov#f(Z)Z	[false]	ok true
+r.Consts#c(J)J	["8589934592"]	ok "1"
+r.Consts#c(J)J	["0"]	ok "-1"
+r.Consts#c(J)J	["-8589934592"]	ok "-3"
+r.Consts#d(I)I	[5]	ok -2147483643
+r.Consts#d(I)I	[-1]	ok 2147483647
+r.Consts#d(I)I	[0]	ok -2147483648
+r.Consts#z(I)I	[5]	throw
+r.Consts#z(I)I	[0]	throw
+r.Consts#w(J)I	["4294967297"]	ok 0
+r.Consts#w(J)I	["-4294967297"]	ok -1
+r.Consts#w(J)I	["6"]	ok 3
+r.Order#dd(III)I	[7,2,9]	ok 6
+r.Order#dd(III)I	[1,2,9]	throw
+r.Order#dd(III)I	[7,0,9]	throw
+r.Order#dd(III)I	[-7,2,9]	ok -6
+r.Order#late(II)I	[7,2]	ok 3
+r.Order#late(II)I	[7,0]	throw
+r.Order#chain(II)I	[100,3]	ok 2
+r.Order#chain(II)I	[100,0]	throw
+r.Order#chain(II)I	[-100,3]	ok -2
+r.Order#wide(JJ)J	["8589934592","1"]	ok "2"
+r.Order#wide(JJ)J	["8589934592","4294967296"]	throw
+r.Order#wide(JJ)J	["8589934592","0"]	throw
+r.Order#wide(JJ)J	["8589934592","-1"]	ok "-2"
+r.Shadow#inc(I)I	[5]	ok 11
+r.Shadow#inc(I)I	[2147483647]	ok -1
+r.Shadow#twice(I)I	[3]	ok 12
+r.Shadow#twice(I)I	[1073741824]	ok 0
+r.Shadow#self(I)I	[5]	ok 1
+r.Shadow#self(I)I	[0]	throw
+r.Shadow#self(I)I	[-2147483648]	ok 1
+r.Shadow#xr(II)I	[5,3]	ok 10
+r.Big#sum(IIIIIIII)I	[1,2,3,4,5,6,7,8]	ok 204
+r.Big#sum(IIIIIIII)I	[8,7,6,5,4,3,2,1]	ok 120
+r.Big#mix(IJZ)J	[1,"10",true]	ok "12"
+r.Big#mix(IJZ)J	[-1,"10",false]	ok "9"
+r.Big#k()J	[]	ok "-9223372036854775808"
+r.Ops#all(IIJ)J	[3,5,"100"]	ok "-21100"
+r.Ops#all(IIJ)J	[-1,-1,"-1"]	ok "-3"

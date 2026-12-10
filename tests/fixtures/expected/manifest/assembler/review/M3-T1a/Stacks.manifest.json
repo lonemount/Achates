@@ -1,0 +1,92 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "c71cedda919489dba6e9077628e7380ed9a4620c2d89494059007436ef5542fc",
+  "methods": [
+    {
+      "id": "review.Stacks#aaloadNull(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"aaload","at":2}
+      ]
+    },
+    {
+      "id": "review.Stacks#aastoreMismatch([[J[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"aastore","at":3}
+      ]
+    },
+    {
+      "id": "review.Stacks#deepByte(I)B",
+      "lean": "review.Stacks.deepByte",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.Stacks#dup2x1Ref(I[II)I",
+      "lean": "review.Stacks.dup2x1Ref",
+      "status": "ACCEPTED",
+      "reads": ["p1"],
+      "writes": ["p1"],
+      "returns": {"kind":"value","updated":["p1"]},
+      "assumes": ["nonnull(p1)","unshared(p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stacks#dup2x2Form3(J[JI)J",
+      "lean": "review.Stacks.dup2x2Form3",
+      "status": "ACCEPTED",
+      "reads": ["p1"],
+      "writes": ["p1"],
+      "returns": {"kind":"value","updated":["p1"]},
+      "assumes": ["nonnull(p1)","unshared(p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stacks#dup2x2Form4([JIJJ)J",
+      "lean": "review.Stacks.dup2x2Form4",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stacks#dupx1Ref([I[I)I",
+      "lean": "review.Stacks.dupx1Ref",
+      "status": "ACCEPTED",
+      "reads": ["p0","p1"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","nonnull(p1)","unshared(p0)","unshared(p1)","disjoint(p0, p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stacks#swapRefs([I[I)I",
+      "lean": "review.Stacks.swapRefs",
+      "status": "ACCEPTED",
+      "reads": ["p0","p1"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","nonnull(p1)","unshared(p0)","unshared(p1)","disjoint(p0, p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

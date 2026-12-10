@@ -1,0 +1,19 @@
+kernel: 6.14.0-37-generic; Landlock ABI read by the helper is the kernel's (landlock_create_ruleset(NULL,0,VERSION))
+a. baseline, --tmp (K's form)	exit 0	domain: abi 6, {read=42, withheld=1, write=2, write-file=1}; no TCP; abstract UNIX/signal scopes
+    independent count	read=42	withheld=1
+b. baseline, no --tmp (K0's listing form)	exit 0	domain: abi 6, {read=42, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+    independent count	read=42	withheld=1
+c. a directory made beside the denied path	exit 0	domain: abi 6, {read=43, withheld=1, write=2, write-file=1}; no TCP; abstract UNIX/signal scopes
+    independent count	read=43	withheld=1
+d. a link beside it into the denied path	exit 0	domain: abi 6, {read=43, withheld=2, write=2, write-file=1}; no TCP; abstract UNIX/signal scopes
+    independent count	read=43	withheld=2
+e. a dangling link beside it	exit 2	STOP: domain helper failed: java.nio.file.NoSuchFileException: <scratch>/probe/parent/dangling
+    independent count stops as the helper would: FileNotFoundError(2, 'No such file or directory')
+f. a looping link beside it	exit 2	STOP: domain helper failed: java.nio.file.FileSystemException: <scratch>/probe/parent/loop: Too many levels of symbolic links or unable to access attributes of symbolic link
+    independent count stops as the helper would: OSError(40, 'Too many levels of symbolic links')
+K (d)'s configuration (denied = /cache/achates, the session store), counted only:
+    independent count	read=28	withheld=1
+    listed	/	23 entries	.dockerenv __cacert_entrypoint.sh achates-run bin boot cache dev etc home lib lib64 media mnt opt proc root run sbin srv sys tmp usr var
+    listed	/cache	7 entries	achates achates-lean achates-tier c1-logs elan entry-test.EFR3HA gradle
+the builder's record (K-d-m5-f2-n24-K-first.MbmtvKfb), K1 line 0's masked stderr:
+    domain: abi 6, {read=28, withheld=1, write=2, write-file=1}; no TCP; abstract UNIX/signal scopes

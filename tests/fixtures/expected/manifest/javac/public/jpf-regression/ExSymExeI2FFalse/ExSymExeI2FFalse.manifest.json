@@ -1,0 +1,41 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "09a2d9e2fac824b2b2d88497f754d2ab11d49fd421198968b3eaad660c3af85c",
+  "methods": [
+    {
+      "id": "jpf_regression.ExSymExeI2FFalse#<init>()V",
+      "lean": "jpf_regression.ExSymExeI2FFalse.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.ExSymExeI2FFalse#entry()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExSymExeI2FFalse#test(I)V","at":12,"line":53}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeI2FFalse#test(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"i2f","at":4,"line":57},
+        {"code":"FLOAT","detail":"fstore","at":5,"line":57},
+        {"code":"FLOAT","detail":"fload","at":6,"line":58},
+        {"code":"FLOAT","detail":"fconst_0","at":7,"line":58},
+        {"code":"FLOAT","detail":"fcmpl","at":8,"line":58},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":12,"line":59},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":16,"line":59},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":20,"line":61},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":23,"line":61},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":25,"line":61}
+      ]
+    }
+  ]
+}

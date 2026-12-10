@@ -1,0 +1,43 @@
+    static void descriptorRace(Path root,String mode) throws Throwable {
+        Path marker=Files.writeString(root.resolve("marker"),"marker"), other=Files.writeString(root.resolve("other"),"other");
+        long replacement=-1,write=-1;
+        if(mode.equals("file")) replacement=open(other.toString(),0);
+        else if(mode.equals("pipe")) {
+            var pair=NativeDomain.MEMORY.allocate(8,4); NativeDomain.require(NativeDomain.call(22,pair.address()),"race pipe");
+            replacement=pair.get(ValueLayout.JAVA_INT,0); write=pair.get(ValueLayout.JAVA_INT,4);
+        } else if(!mode.equals("gone")) throw new IOException("unknown descriptor race mode");
+        var armed=new java.util.concurrent.Semaphore(0); var acted=new java.util.concurrent.Semaphore(0);
+        var ready=new java.util.concurrent.CountDownLatch(1);
+        var failure=new java.util.concurrent.atomic.AtomicReference<Throwable>();
+        long fd=open("/dev/null",0), source=replacement;
+        long link=NativeDomain.string("/proc/self/fd/"+fd).address(), path=NativeDomain.path(marker).address();
+        byte[] expected=marker.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        Thread observer=Thread.ofPlatform().start(() -> {
+            try(var arena=Arena.ofConfined()) {
+                var buffer=arena.allocate(65536,1);
+                NativeDomain.call(267,-100,link,buffer.address(),buffer.byteSize());
+                Arrays.equals(expected,buffer.asSlice(0,expected.length).toArray(ValueLayout.JAVA_BYTE));
+                ready.countDown();
+                for(int i=0;i<200;i++) {
+                    armed.acquire();
+                    for(;;) {
+                        long n=NativeDomain.call(267,-100,link,buffer.address(),buffer.byteSize());
+                        if(n==expected.length && Arrays.equals(expected,buffer.asSlice(0,n).toArray(ValueLayout.JAVA_BYTE))) break;
+                        Thread.onSpinWait();
+                    }
+                    NativeDomain.require(source<0 ? NativeDomain.call(3,fd) : NativeDomain.call(33,source,fd),"race action");
+                    acted.release();
+                }
+            } catch(Throwable e) { failure.set(e); ready.countDown(); acted.release(); }
+        });
+        ready.await(); if(failure.get()!=null) throw failure.get(); NativeDomain.close(fd);
+        for(int i=0;i<200;i++) {
+            armed.release();
+            long result=NativeDomain.require(NativeDomain.call(2,path,0,0),"race marker open");
+            if(result!=fd) throw new IOException("race open got "+result+", expected "+fd);
+            acted.acquire(); if(failure.get()!=null) throw failure.get();
+            if(source>=0) NativeDomain.close(fd);
+        }
+        observer.join(); if(source>=0) NativeDomain.close(source); if(write>=0) NativeDomain.close(write);
+        System.out.println("psi-race "+mode+" descriptor "+fd+" opens 200");
+    }

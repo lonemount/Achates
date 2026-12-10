@@ -1,0 +1,53 @@
+# M6-F1: tools/headers6.py reads the seven files' headers and their manifest, evidence, IR and Lean goldens, and javap of the
+# class files of the 8 builds (build/fixtures, which a declared fixture brings into the proof's copy); tools/scan6.py the same
+# class files and goldens against expected/records.tsv and expected/calls.txt; tools/facts6.py the class files; tools/catalog6.py
+# tests/fixtures/CATALOG.md, STATUS.md's waiting entries, plan/coverage.toml and which of the 8 builds have goldens (KtBangBang's
+# from M6-T1c's activation on, which removed its waiting line, so they are declared below: the reviewer's step after M6-T1c's dry
+# run); check 5 runs the CLI (`fixtures build --root`, `extract --closure`, `check`) on probes/Probes6.kt in a scratch root that
+# holds a copy of versions.toml and lean/lean-toolchain.
+# --deep runs `fixtures golden --no-cache` and `evidence` on the six judged files.
+cli
+status waiting
+path versions.toml
+path lean/lean-toolchain
+path tests/fixtures/CATALOG.md
+path plan/coverage.toml
+fixture tests/fixtures/kotlin/tricky/KtBangBang.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtBangBang.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtBangBang.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtBangBang.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtBangBang.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtLetApplyAlso.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtLetApplyAlso.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtLetApplyAlso.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtLetApplyAlso.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtLetApplyAlso.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtNamedArgs.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtNamedArgs.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtNamedArgs.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtNamedArgs.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtNamedArgs.evidence.json
+fixture tests/fixtures/kotlin/spec/UnsupCoroutine.kt
+output ir kotlinc tests/fixtures/kotlin/spec/UnsupCoroutine.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/UnsupCoroutine.kt
+output lean kotlinc tests/fixtures/kotlin/spec/UnsupCoroutine.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupCoroutine.evidence.json
+fixture tests/fixtures/kotlin/spec/UnsupKotlinLambda.kt
+output ir kotlinc tests/fixtures/kotlin/spec/UnsupKotlinLambda.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/UnsupKotlinLambda.kt
+output lean kotlinc tests/fixtures/kotlin/spec/UnsupKotlinLambda.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupKotlinLambda.evidence.json
+fixture tests/fixtures/kotlin/spec/UnsupKotlinStringTemplate.kt
+output ir kotlinc tests/fixtures/kotlin/spec/UnsupKotlinStringTemplate.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/UnsupKotlinStringTemplate.kt
+output lean kotlinc tests/fixtures/kotlin/spec/UnsupKotlinStringTemplate.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupKotlinStringTemplate.evidence.json
+fixture tests/fixtures/java/spec/UnsupSwitchPattern.java
+output ir javac tests/fixtures/java/spec/UnsupSwitchPattern.java
+output manifest javac tests/fixtures/java/spec/UnsupSwitchPattern.java
+output lean javac tests/fixtures/java/spec/UnsupSwitchPattern.java
+path tests/fixtures/expected/evidence/javac/java/spec/UnsupSwitchPattern.evidence.json
+output ir ecj tests/fixtures/java/spec/UnsupSwitchPattern.java
+output manifest ecj tests/fixtures/java/spec/UnsupSwitchPattern.java
+output lean ecj tests/fixtures/java/spec/UnsupSwitchPattern.java
+path tests/fixtures/expected/evidence/ecj/java/spec/UnsupSwitchPattern.evidence.json

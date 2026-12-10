@@ -1,0 +1,200 @@
+=== kotlin/ownership/OwnCalleeAfterNpe
+  set: ownership.OwnCalleeAfterNpeKt#dead([II)I a nullable
+  IR golden lines that flip (1): 60
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnCalleeAfterNpe/flagged.ir.json: valid, 5 method(s), 0 refused
+  manifest ir_sha256 moves: dc79170920fb -> cc882559f1f0
+=== kotlin/ownership/OwnExnAppClass
+  not in the document: ownership.AppFailure#<init>(Ljava/lang/String;)V p0:nullable
+=== kotlin/ownership/OwnIdentityNullTest
+  set: ownership.OwnIdentityNullTestKt#isNull([I)I a nullable
+  set: ownership.OwnIdentityNullTestKt#isSet([I)I a nullable
+  set: ownership.OwnIdentityNullTestKt#guard([I)I a nullable
+  set: ownership.OwnIdentityNullTestKt#boxNull(Lownership/Box;)Z b nullable
+  set: ownership.OwnIdentityNullTestKt#boxSet(Lownership/Box;)Z b nullable
+  IR golden lines that flip (5): 8 33 58 80 101
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnIdentityNullTest/flagged.ir.json: valid, 5 method(s), 0 refused
+  manifest ir_sha256 moves: fb9d701e6e8e -> 69a9b506fd72
+=== kotlin/ownership/OwnKtDataClassCopy
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnKtDataClassCopy.ir.json): ownership/Seg#equals(Ljava/lang/Object;)Z
+=== kotlin/ownership/OwnKtDataClassEquals
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnKtDataClassEquals.ir.json): ownership/Tag#equals(Ljava/lang/Object;)Z
+=== kotlin/ownership/OwnKtDataCopyArray
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnKtDataCopyArray.ir.json): ownership/OwnKtDataCopyArray#equals(Ljava/lang/Object;)Z
+=== kotlin/ownership/OwnKtNullableField
+  set: ownership.OwnKtNullableField.w field nullable
+  IR golden lines that flip (1): 23
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnKtNullableField/flagged.ir.json: valid, 1 method(s), 0 refused
+  manifest moves: ownership.OwnKtNullableField#<init>()V
+     today: REJECTED NULLABLE_FIELD@18
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh assumes=[]
+  manifest ir_sha256 moves: f82f8f771237 -> 842e80fb8dd9
+  lean Bridge.lean: 4 changed lines, e.g. + / +-- ownership.OwnKtNullableField#<init>()V: one input line to one output line. / +def ownership.OwnKtNullableField.new.«#call» : _root_.Bridge.Entry := / +  fun «#l» => _root_.Bridge.respondF [] (_root_.Option.some _root_.ownership.OwnKtNullableField.«#fmt») [] (fun (_ : _root_.Bridge.ArgsF []) 
+  lean Funs.lean: 5 changed lines, e.g. + / +-- ownership.OwnKtNullableField#<init>()V (kotlinc) / +def ownership.OwnKtNullableField.new («this» : _root_.Option _root_.ownership.OwnKtNullableField.«#T») : _root_.JResult (_root_.Option _root_.ownership.OwnKtNullableField.«#T») := do / +  let «#P0» := «this»
+  lean Main.lean: 3 changed lines, e.g. -  [] / +  [ ("ownership.OwnKtNullableField#<init>()V", _root_.ownership.OwnKtNullableField.new.«#call») / +  ]
+=== kotlin/ownership/OwnKtSafeCallField
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnKtSafeCallField.ir.json): ownership/Holder.w:[I, ownership/OwnKtSafeCallFieldKt#lenParam([I)I
+=== kotlin/ownership/OwnNullCheckThenUse
+  set: ownership.OwnNullCheckThenUseKt#nt([I)I a nullable
+  set: ownership.OwnNullCheckThenUseKt#ntElse([I)I a nullable
+  set: ownership.OwnNullCheckThenUseKt#guardedWrite([II)V a nullable
+  IR golden lines that flip (3): 8 32 58
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnNullCheckThenUse/flagged.ir.json: valid, 3 method(s), 0 refused
+  manifest ir_sha256 moves: 483557589cd8 -> dad9189685e8
+=== kotlin/ownership/OwnNullFieldSetter
+  set: ownership.OwnNullFieldSetter.w field nullable
+  IR golden lines that flip (1): 45
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnNullFieldSetter/flagged.ir.json: valid, 1 method(s), 0 refused
+  manifest moves: ownership.OwnNullFieldSetter#set([IZ)V
+     today: REJECTED NULLABLE_FIELD@21
+     flagged: REJECTED ALIAS_STORE@21
+  manifest ir_sha256 moves: ebc3c549a78b -> 3cf11f887715
+  lean Funs.lean: 1 changed lines, e.g. +--   ownership.OwnNullFieldSetter#set([IZ)V: ALIAS_STORE line 21;
+=== kotlin/ownership/OwnNullGuardAssign
+  set: ownership.OwnNullGuardAssignKt#guardAssign([I)I a nullable
+  IR golden lines that flip (1): 8
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnNullGuardAssign/flagged.ir.json: valid, 1 method(s), 0 refused
+  manifest ir_sha256 moves: 9ef095947e2a -> 91f03c111476
+=== kotlin/ownership/OwnNullReturn
+  set: ownership.OwnNullReturnKt#nothing()[I ret nullable
+  set: ownership.OwnNullReturnKt#maybe(I)[I ret nullable
+  IR golden lines that flip (2): 10 35
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnNullReturn/flagged.ir.json: valid, 2 method(s), 0 refused
+  manifest moves: ownership.OwnNullReturnKt#maybe(I)[I
+     today: REJECTED NULL_ELEMENTS@21
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh assumes=[]
+  manifest moves: ownership.OwnNullReturnKt#nothing()[I
+     today: REJECTED NULL_ELEMENTS@14
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh assumes=[]
+  manifest ir_sha256 moves: d45aaab7568f -> b06e71fdf57b
+  lean Bridge.lean: 8 changed lines, e.g. + / +-- ownership.OwnNullReturnKt#maybe(I)[I: one input line to one output line. / +def ownership.OwnNullReturnKt.maybe.«#call» : _root_.Bridge.Entry := / +  fun «#l» => _root_.Bridge.respondOn [_root_.Bridge.Ty.int] (_root_.Option.some (_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)) [] (fun («#a» : _r
+  lean Funs.lean: 21 changed lines, e.g. + / +-- ownership.OwnNullReturnKt#maybe(I)[I (kotlinc) / +def ownership.OwnNullReturnKt.maybe (n : _root_.JInt) : _root_.JResult (_root_.JArrayRef _root_.JInt) := do / +  let «#A0» := (_root_.Option.none : _root_.JArrayRef _root_.JInt)
+  lean Main.lean: 4 changed lines, e.g. -  [] / +  [ ("ownership.OwnNullReturnKt#maybe(I)[I", _root_.ownership.OwnNullReturnKt.maybe.«#call») / +  , ("ownership.OwnNullReturnKt#nothing()[I", _root_.ownership.OwnNullReturnKt.nothing.«#call») / +  ]
+=== kotlin/ownership/OwnRecordEquals
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnRecordEquals.ir.json): ownership/Pnt#equals(Ljava/lang/Object;)Z
+=== kotlin/ownership/OwnRecordHashCode
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnRecordHashCode.ir.json): ownership/Pnt#equals(Ljava/lang/Object;)Z
+=== kotlin/ownership/OwnRecordToString
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnRecordToString.ir.json): ownership/Pnt#equals(Ljava/lang/Object;)Z
+=== kotlin/ownership/OwnRecordValue
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/ownership/OwnRecordValue.ir.json): ownership/Pnt#equals(Ljava/lang/Object;)Z
+=== kotlin/ownership/OwnTypeBoxed
+  refused by the lifter, no slot: ownership.OwnTypeBoxedKt#param(Ljava/lang/Integer;)I p0:nullable [UNSUPPORTED_TYPE]
+  set: ownership.Slot.boxed field nullable
+  IR golden lines that flip (1): 36
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnTypeBoxed/flagged.ir.json: valid, 2 method(s), 1 refused
+  manifest ir_sha256 moves: 2f6fe3bb8049 -> 96b1a258e99c
+=== kotlin/ownership/OwnTypeFinalFieldMutableObj
+  set: ownership.Holder.sb field nullable
+  IR golden lines that flip (1): 29
+  validate-ir: rc=0 build/rv1c/dry/kotlin_ownership_OwnTypeFinalFieldMutableObj/flagged.ir.json: valid, 1 method(s), 0 refused
+  manifest ir_sha256 moves: d89fe7013be8 -> 1992cfd341fe
+=== kotlin/pitfall/PitObjEqualsLike
+  set: pitfall.PitObjEqualsLikeKt#sameValueOrNull(Lpitfall/Pt;Lpitfall/Pt;)Z b nullable
+  IR golden lines that flip (1): 128
+  validate-ir: rc=0 build/rv1c/dry/kotlin_pitfall_PitObjEqualsLike/flagged.ir.json: valid, 4 method(s), 1 refused
+  manifest ir_sha256 moves: 6ec461936f17 -> cb4e3ed1afbc
+=== kotlin/spec/FieldDefaults
+  set: spec.NullArray.w field nullable
+  set: spec.NullObject.d field nullable
+  IR golden lines that flip (2): 324 332
+  validate-ir: rc=0 build/rv1c/dry/kotlin_spec_FieldDefaults/flagged.ir.json: valid, 13 method(s), 0 refused
+  manifest moves: spec.FieldDefaultsKt#nullArrayRead()I
+     today: REJECTED UNKNOWN_EXTERNAL@66:spec.NullArray#<init>()V
+     flagged: ACCEPTED reads=[] writes=[] ret=value assumes=[]
+  manifest moves: spec.FieldDefaultsKt#nullObjectRead()I
+     today: REJECTED UNKNOWN_EXTERNAL@71:spec.NullObject#<init>()V
+     flagged: ACCEPTED reads=[] writes=[] ret=value assumes=[]
+  manifest moves: spec.NullArray#<init>()V
+     today: REJECTED NULLABLE_FIELD@84
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh assumes=[]
+  manifest moves: spec.NullObject#<init>()V
+     today: REJECTED NULLABLE_FIELD@88
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh assumes=[]
+  manifest ir_sha256 moves: 567fad6e9a75 -> a1ae8d30d8c0
+  lean Bridge.lean: 16 changed lines, e.g. + / +-- spec.FieldDefaultsKt#nullArrayRead()I: one input line to one output line. / +def spec.FieldDefaultsKt.nullArrayRead.«#call» : _root_.Bridge.Entry := / +  fun «#l» => _root_.Bridge.respond (fun (_ : _root_.Unit) => _root_.spec.FieldDefaultsKt.nullArrayRead ()) «#l»
+  lean Funs.lean: 48 changed lines, e.g. + / +-- spec.NullArray#<init>()V (kotlinc) / +def spec.NullArray.new («this» : _root_.Option _root_.spec.NullArray.«#T») : _root_.JResult (_root_.Option _root_.spec.NullArray.«#T») := do / +  let «#P0» := «this»
+  lean Main.lean: 4 changed lines, e.g. +  , ("spec.FieldDefaultsKt#nullArrayRead()I", _root_.spec.FieldDefaultsKt.nullArrayRead.«#call») / +  , ("spec.FieldDefaultsKt#nullObjectRead()I", _root_.spec.FieldDefaultsKt.nullObjectRead.«#call») / +  , ("spec.NullArray#<init>()V", _root_.spec.NullArray.new.«#call») / +  , ("spec.NullObject#<ini
+=== kotlin/spec/KtIntrinsicsCheckNotNull
+  set: spec.KtIntrinsicsCheckNotNullKt#bangIndex([II)I a nullable
+  set: spec.KtIntrinsicsCheckNotNullKt#bangSize([I)I a nullable
+  set: spec.KtIntrinsicsCheckNotNullKt#bangStore([III)V a nullable
+  set: spec.KtIntrinsicsCheckNotNullKt#bangTwice([II)I a nullable
+  set: spec.KtIntrinsicsCheckNotNullKt#bangLong([JI)J a nullable
+  set: spec.KtIntrinsicsCheckNotNullKt#bangByte([BI)I a nullable
+  set: spec.KtIntrinsicsCheckNotNullKt#bangRow([[III)I m nullable
+  set: spec.KtIntrinsicsCheckNotNullKt#bangLocal([II)I a nullable
+  IR golden lines that flip (8): 8 27 46 74 93 117 131 149
+  validate-ir: rc=0 build/rv1c/dry/kotlin_spec_KtIntrinsicsCheckNotNull/flagged.ir.json: valid, 9 method(s), 0 refused
+  manifest ir_sha256 moves: ba1d560bd6fe -> f0410a5a0c11
+=== kotlin/spec/ThrowAppExn
+  not in the document: spec.AppExn#<init>(Ljava/lang/String;)V p0:nullable
+  not in the document: spec.Base#<init>(Ljava/lang/String;)V p0:nullable
+  not in the document: spec.Leaf#<init>(Ljava/lang/String;)V p0:nullable
+=== kotlin/spec/ThrowNameGrammar
+  not in the document: spec._Under#<init>(Ljava/lang/String;)V p0:nullable
+=== kotlin/spec/UnsupBoxing
+  refused by the lifter, no slot: spec.UnsupBoxingKt#box(I)Ljava/lang/Integer; ret:nullable [UNSUPPORTED_TYPE,UNKNOWN_EXTERNAL]
+  refused by the lifter, no slot: spec.UnsupBoxingKt#unbox(Ljava/lang/Integer;)I p0:nullable [UNSUPPORTED_TYPE,UNKNOWN_EXTERNAL]
+=== kotlin/spec/UnsupCollection
+  refused by the lifter, no slot: spec.UnsupCollectionKt#noList(I)Ljava/util/List; ret:nullable [UNSUPPORTED_TYPE]
+=== kotlin/spec/UnsupStringParam
+  refused by the lifter, no slot: spec.UnsupStringParamKt#none(I)Ljava/lang/String; ret:nullable [UNSUPPORTED_TYPE]
+=== kotlin/tricky/KtBangBang
+  no IR golden (tests/fixtures/expected/ir/kotlinc/kotlin/tricky/KtBangBang.ir.json): tricky/KtBangBangKt#bangLen([I)I, tricky/KtBangBangKt#bangSumLoop([II)I, tricky/KtBangBangKt#bangTwoParams([I[II)I, tricky/KtBangBangKt#bangStoreThenRead([III)I, tricky/KtBangBangKt#bangLongElem([JI)J, tricky/KtBangBangKt#bangRowLen([[II)I, tricky/KtBangBangKt#bangCellValue(Ltricky/Cell;)I, tricky/KtBangBangKt#bangCellSet(Ltricky/Cell;I)V
+=== review/M3-T1a/Intrinsics
+  set: review.IntrinsicsKt#size([I)I a nullable
+  set: review.IntrinsicsKt#maybe([I)I a nullable
+  set: review.IntrinsicsKt#firstOrNull([I)I a nullable
+  set: review.IntrinsicsKt#whenNull([I)I a nullable
+  set: review.IntrinsicsKt#letSize([I)I a nullable
+  IR golden lines that flip (5): 166 319 395 601 707
+  validate-ir: rc=0 build/rv1c/dry/review_M3-T1a_Intrinsics/flagged.ir.json: valid, 29 method(s), 5 refused
+  manifest ir_sha256 moves: c22182133e96 -> e471e3d07f1e
+=== review/M3-T1c/Kt
+  set: KtKt#firstOrNeg([I)I a nullable
+  set: KtKt#lenOrZero([I)I a nullable
+  set: KtKt#bang([I)I a nullable
+  set: KtKt#elvisChain([I[I)I a nullable
+  set: KtKt#elvisChain([I[I)I b nullable
+  set: KtKt#whenNull([I)I a nullable
+  IR golden lines that flip (6): 8 121 122 213 263 440
+  validate-ir: rc=0 build/rv1c/dry/review_M3-T1c_Kt/flagged.ir.json: valid, 15 method(s), 0 refused
+  manifest ir_sha256 moves: 9b0803f4a32c -> 70b2f74b3b61
+=== review/M3-T4b/Arrs
+  set: review.ArrsKt#sizeOrNeg([I)I a nullable
+  IR golden lines that flip (1): 225
+  validate-ir: rc=0 build/rv1c/dry/review_M3-T4b_Arrs/flagged.ir.json: valid, 9 method(s), 0 refused
+  manifest ir_sha256 moves: d2cc4e8e6fc9 -> 83b6cd755dc5
+=== review/M4-T3a/ValueInitLeak
+  set: review.Wrap.pt field nullable
+  IR golden lines that flip (1): 37
+  validate-ir: rc=0 build/rv1c/dry/review_M4-T3a_ValueInitLeak/flagged.ir.json: valid, 1 method(s), 0 refused
+  manifest ir_sha256 moves: 7d91e1254f29 -> 3cff50f70a41
+=== review/M4-T3a/ValueInitOrder
+  set: review.Wrap.pt field nullable
+  set: review.Wrap.late field nullable
+  IR golden lines that flip (2): 77 78
+  validate-ir: rc=0 build/rv1c/dry/review_M4-T3a_ValueInitOrder/flagged.ir.json: valid, 3 method(s), 0 refused
+  manifest ir_sha256 moves: 9110e768bf8e -> ad63102bc380
+=== review/M4/KAccepts
+  not in the document: review.KAPt#equals(Ljava/lang/Object;)Z p0:nullable
+  set: review.KAcceptsKt#safeCall(Lreview/KABox;)I b nullable
+  set: review.KAcceptsKt#bang(Lreview/KABox;)I b nullable
+  IR golden lines that flip (2): 275 422
+  validate-ir: rc=0 build/rv1c/dry/review_M4_KAccepts/flagged.ir.json: valid, 26 method(s), 0 refused
+  manifest ir_sha256 moves: a39e691260d6 -> c5f512d6bb92
+=== review/M4/KRejects
+  not in the document: review.KRHold#getP()Lreview/KRPt; ret:nullable
+  not in the document: review.KRPair#equals(Ljava/lang/Object;)Z p0:nullable
+  set: review.KRHold#setP(Lreview/KRPt;)V _set___ nullable
+  set: review.KRHold.p field nullable
+  set: review.KRejectsKt#elvis(Lreview/KRBox;)I b nullable
+  IR golden lines that flip (3): 87 270 406
+  validate-ir: rc=0 build/rv1c/dry/review_M4_KRejects/flagged.ir.json: valid, 24 method(s), 3 refused
+  manifest moves: review.KRHold#<init>()V
+     today: REJECTED NULLABLE_FIELD@38
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh assumes=[]
+  manifest ir_sha256 moves: 96f24993e0e0 -> 6ef13a5d9452
+  lean Bridge.lean: 4 changed lines, e.g. +-- review.KRHold#<init>()V: one input line to one output line. / +def review.KRHold.new.«#call» : _root_.Bridge.Entry := / +  fun «#l» => _root_.Bridge.respondF [] (_root_.Option.some _root_.review.KRHold.«#fmt») [] (fun (_ : _root_.Bridge.ArgsF []) => _root_.review.KRHold.new (_root_.Option.some _
+  lean Funs.lean: 8 changed lines, e.g. +-- review.KRHold#<init>()V (kotlinc) / +def review.KRHold.new («this» : _root_.Option _root_.review.KRHold.«#T») : _root_.JResult (_root_.Option _root_.review.KRHold.«#T») := do / +  let «#P0» := «this» / +  .ok «#P0»  -- line 38
+  lean Main.lean: 1 changed lines, e.g. +  , ("review.KRHold#<init>()V", _root_.review.KRHold.new.«#call»)

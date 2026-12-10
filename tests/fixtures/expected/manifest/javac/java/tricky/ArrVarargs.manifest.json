@@ -1,0 +1,123 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "566fc576982c2c3b3e69068bdf900781907742adb3f76734e6b8a77123562f2a",
+  "methods": [
+    {
+      "id": "tricky.ArrVarargs#add([I[I)V",
+      "lean": "tricky.ArrVarargs.add",
+      "status": "ACCEPTED",
+      "reads": ["dst","src"],
+      "writes": ["dst"],
+      "returns": {"kind":"void","updated":["dst"]},
+      "assumes": ["nonnull(dst)","nonnull(src)","unshared(dst)","unshared(src)","disjoint(dst, src)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ArrVarargs#addFresh([II)V",
+      "lean": "tricky.ArrVarargs.addFresh",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ArrVarargs#add([I[I)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ArrVarargs#addSame([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":99}
+      ]
+    },
+    {
+      "id": "tricky.ArrVarargs#bump(I[I)I",
+      "lean": "tricky.ArrVarargs.bump",
+      "status": "ACCEPTED",
+      "reads": ["xs"],
+      "writes": ["xs"],
+      "returns": {"kind":"value","updated":["xs"]},
+      "assumes": ["nonnull(xs)","unshared(xs)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ArrVarargs#callBump(III)I",
+      "lean": "tricky.ArrVarargs.callBump",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ArrVarargs#bump(I[I)I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ArrVarargs#callKeep(II)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"tricky.ArrVarargs#keep([I)[I","line":103}
+      ]
+    },
+    {
+      "id": "tricky.ArrVarargs#callNone()I",
+      "lean": "tricky.ArrVarargs.callNone",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ArrVarargs#sum([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ArrVarargs#callPassArray([I)I",
+      "lean": "tricky.ArrVarargs.callPassArray",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ArrVarargs#sum([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ArrVarargs#callThree(III)I",
+      "lean": "tricky.ArrVarargs.callThree",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ArrVarargs#sum([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ArrVarargs#keep([I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":101}
+      ]
+    },
+    {
+      "id": "tricky.ArrVarargs#sum([I)I",
+      "lean": "tricky.ArrVarargs.sum",
+      "status": "ACCEPTED",
+      "reads": ["xs"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(xs)","unshared(xs)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

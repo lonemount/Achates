@@ -1,0 +1,11 @@
+# The set builds AchatesExec and elaborates terms through scripts/lake.sh (run.sh checks the route's configuration first).
+path lean
+path scripts/lake.sh
+# GOLDENS and CANON read the goldens: IR, manifests and the Lean packages.
+path tests/fixtures/expected/ir
+path tests/fixtures/expected/manifest
+path tests/fixtures/expected/lean
+# GOLDENS (tools/goldens4.py, covered_set) reads the emitter's covered set: the stages and kinds each Tv.lean record is judged by.
+path frontend/emit/src/main/resources/achates/emit/tv-covered.txt
+# F1, F2, F3 and SEM drive the CLI on the set's own programs and documents; INIT loads the install's jars.
+cli

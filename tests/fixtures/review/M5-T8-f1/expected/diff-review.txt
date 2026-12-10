@@ -1,0 +1,309 @@
+# M5-T8-f1, reviewer step on the diff (303ee896): this session's record. A record, not a pin: pids, instants and paths vary.
+# 1. probes4.sh, first executions (10:51 to 10:58 UTC). forks1/forks2 in the third block were restored FROM-CACHE (forkEvery and
+#    maxParallelForks are @Internal to Gradle's Test task), so the fourth block runs them again with --no-build-cache.
+
+# probes4.sh green, 303ee896, 2026-10-10T10:51:50Z, 1-minute load 5.93, 4 CPUs
+== green: the green copy of rounds 2 and 3 (12 entries: templates, a class template, a nested class, overloads, factories, ids with %5B)
+  step: deep-verdict.sh :a -- --offline  -> exit 0
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 15s
+  deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+  record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 90 lines, last: plan finished
+# end 2026-10-10T10:52:08Z, 1-minute load 6.99
+
+# probes4.sh plat1 plat2 plat3 plat4 plat5, 303ee896, 2026-10-10T10:52:12Z, 1-minute load 6.51, 4 CPUs
+== plat1: Nesting (org.junit.platform.zz) runs a launcher over p.NestedOnly (not deep) at the worker's plan start
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 4s
+  deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (e) a: identifier outside selection: [engine:junit-jupiter]/[class:p.NestedOnly]
+  record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== plat2: the same over the module's deep class p.Plain (round 3: two whole green files from one JVM, ok)
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 3s
+  deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1071 2026-10-10T10:52:21.510Z
+  record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== plat3: the same, --tests p.NestedOnly (the worker's plan has no deep test)
+  step: deep-verdict.sh :a -- --offline --tests p.NestedOnly -> exit 1
+  gradle: > Task :a:deepTest FAILED
+  gradle: BUILD FAILED in 5s
+  deep verdict: modules=1 entries=1 files=2 passing-tests=1 exit=1 -> RED (a) Gradle exited 1
+  record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+== plat4: a second deep class p.Other, --tests p.Other: the worker runs p.Other, the nested plan p.Plain (round 3: ok, R3-N1)
+  step: deep-verdict.sh :a -- --offline --tests p.Other -> exit 1
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 5s
+  deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1425 2026-10-10T10:52:39.570Z
+  record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== plat5: control, plat4 without the listener: --tests p.Other, then the whole run
+  step: deep-verdict.sh :a -- --offline --tests p.Other -> exit 1
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 9s
+  deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+  record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+  step: deep-verdict.sh :a -- --offline  -> exit 0
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 7s
+  deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+  record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 12 lines, last: plan finished
+# end 2026-10-10T10:53:31Z, 1-minute load 21.47
+
+# probes4.sh forks1 forks2 forkhalt icpt, 303ee896, 2026-10-10T10:53:38Z, 1-minute load 22.31, 4 CPUs
+== forks1: the green copy, forkEvery = 1 (one JVM and one file per class file; the one-file-per-JVM rule must not be red)
+  step: deep-verdict.sh :a -- --offline  -> exit 0
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 11s
+  deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+  record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 90 lines, last: plan finished
+== forks2: the green copy, maxParallelForks = 2
+  step: deep-verdict.sh :a -- --offline  -> exit 0
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 6s
+  deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+  record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 90 lines, last: plan finished
+== forkhalt: the green copy and AHalt (status 0 at its second invocation, in its own JVM), forkEvery = 1
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 1m 24s
+  deep verdict: modules=1 entries=13 files=13 passing-tests=16 exit=0 -> RED (c) a: 2244-537081502964052.tsv: no plan end
+  record files: 13, worker JVMs (pid and start instant on the plan-start lines): 13
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 9 lines, last: started TEST - [engine:junit-jupiter]/[class:p.AHa
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 14 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 24 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 12 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 16 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 18 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 22 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== icpt: a LauncherInterceptor between Gradle's worker and the launcher (no worker file: red)
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 21s
+  deep verdict: modules=1 entries=12 files=0 passing-tests=0 exit=0 -> RED (c) a: no worker record
+  record files: 0, worker JVMs (pid and start instant on the plan-start lines): 0
+# end 2026-10-10T10:56:21Z, 1-minute load 26.57
+
+# probes4.sh forks1 forks2, 303ee896, 2026-10-10T10:56:36Z, 1-minute load 25.14, 4 CPUs
+== forks1: the green copy, forkEvery = 1 (one JVM and one file per class file; the one-file-per-JVM rule must not be red)
+  step: deep-verdict.sh :a -- --offline --no-build-cache -> exit 0
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 1m 21s
+  deep verdict: modules=1 entries=12 files=12 passing-tests=16 exit=0 -> ok
+  record files: 12, worker JVMs (pid and start instant on the plan-start lines): 12
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 14 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 24 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 12 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 16 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 18 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 22 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== forks2: the green copy, maxParallelForks = 2
+  step: deep-verdict.sh :a -- --offline --no-build-cache -> exit 0
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 26s
+  deep verdict: modules=1 entries=12 files=2 passing-tests=16 exit=0 -> ok
+  record files: 2, worker JVMs (pid and start instant on the plan-start lines): 2
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 44 lines, last: plan finished
+    plan started org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 50 lines, last: plan finished
+# end 2026-10-10T10:58:51Z, 1-minute load 30.54
+
+# 2. probes4.sh with the final script (modules a and b), PROBES4_PIN=build/rv8f1d/pins-final: the source of expected/pins/.
+#    Runs whose inputs equal a first execution's are restored FROM-CACHE (K3: the same declared inputs); their records are those executions'.
+
+# probes4.sh green plat1 plat2 plat3 plat4 plat5 two, 303ee896, 2026-10-10T11:02:33Z, 1-minute load 24.45, 4 CPUs
+== green: the green copy of rounds 2 and 3 (12 entries: templates, a class template, a nested class, overloads, factories, ids with %5B)
+  step: deep-verdict.sh :a -- --offline  -> exit 0
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 6s
+  deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+  a: record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 714 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 90 lines, last: plan finished
+== plat1: Nesting (org.junit.platform.zz) runs a launcher over p.NestedOnly (not deep) at the worker's plan start
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 5s
+  deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (e) a: identifier outside selection: [engine:junit-jupiter]/[class:p.NestedOnly]
+  a: record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 916 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started 916 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== plat2: the same over the module's deep class p.Plain (round 3: two whole green files from one JVM, ok)
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 6s
+  deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1071 2026-10-10T10:52:21.510Z
+  a: record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 1071 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started 1071 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== plat3: the same, --tests p.NestedOnly (the worker's plan has no deep test)
+  step: deep-verdict.sh :a -- --offline --tests p.NestedOnly -> exit 1
+  gradle: > Task :a:deepTest FAILED
+  gradle: BUILD FAILED in 8s
+  deep verdict: modules=1 entries=1 files=2 passing-tests=1 exit=1 -> RED (a) Gradle exited 1
+  a: record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 4283 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started 4283 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+== plat4: a second deep class p.Other, --tests p.Other: the worker runs p.Other, the nested plan p.Plain (round 3: ok, R3-N1)
+  step: deep-verdict.sh :a -- --offline --tests p.Other -> exit 1
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 7s
+  deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1425 2026-10-10T10:52:39.570Z
+  a: record files: 2, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 1425 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+    plan started 1425 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== plat5: control, plat4 without the listener: --tests p.Other, then the whole run
+  step: deep-verdict.sh :a -- --offline --tests p.Other -> exit 1
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 8s
+  deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+  a: record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 1620 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+  step: deep-verdict.sh :a -- --offline  -> exit 0
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 4s
+  deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+  a: record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 1760 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 12 lines, last: plan finished
+== two: one step over two modules, p.Plain in a and p.Other in b (the judge's set of JVMs spans the modules)
+  step: deep-verdict.sh :a :b -- --offline  -> exit 0
+  gradle: > Task :a:deepTest
+  gradle: > Task :b:deepTest
+  gradle: BUILD SUCCESSFUL in 14s
+  deep verdict: modules=2 entries=2 files=2 passing-tests=2 exit=0 -> ok
+  a: record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 4914 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+  b: record files: 1, worker JVMs (pid and start instant on the plan-start lines): 1
+    plan started 4973 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+# end 2026-10-10T11:04:45Z, 1-minute load 23.65
+
+# probes4.sh forks1 forks2, 303ee896, 2026-10-10T11:04:52Z, 1-minute load 22.56, 4 CPUs
+== forks1: the green copy, forkEvery = 1 (one JVM and one file per class file; the one-file-per-JVM rule must not be red)
+  step: deep-verdict.sh :a -- --offline --no-build-cache -> exit 0
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 49s
+  deep verdict: modules=1 entries=12 files=12 passing-tests=16 exit=0 -> ok
+  a: record files: 12, worker JVMs (pid and start instant on the plan-start lines): 12
+    plan started 5216 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 14 lines, last: plan finished
+    plan started 5239 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 24 lines, last: plan finished
+    plan started 5262 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 5285 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 12 lines, last: plan finished
+    plan started 5308 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 5331 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 5354 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 5377 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 5400 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 16 lines, last: plan finished
+    plan started 5424 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 18 lines, last: plan finished
+    plan started 5448 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 22 lines, last: plan finished
+    plan started 5472 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== forks2: the green copy, maxParallelForks = 2
+  step: deep-verdict.sh :a -- --offline --no-build-cache -> exit 0
+  gradle: > Task :a:deepTest
+  gradle: BUILD SUCCESSFUL in 8s
+  deep verdict: modules=1 entries=12 files=2 passing-tests=16 exit=0 -> ok
+  a: record files: 2, worker JVMs (pid and start instant on the plan-start lines): 2
+    plan started 5765 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 50 lines, last: plan finished
+    plan started 5768 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 44 lines, last: plan finished
+# end 2026-10-10T11:06:07Z, 1-minute load 21.12
+
+# probes4.sh forkhalt icpt, 303ee896, 2026-10-10T11:06:10Z, 1-minute load 20.15, 4 CPUs
+== forkhalt: the green copy and AHalt (status 0 at its second invocation, in its own JVM), forkEvery = 1
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 3s
+  deep verdict: modules=1 entries=13 files=13 passing-tests=16 exit=0 -> RED (c) a: 2244-537081502964052.tsv: no plan end
+  a: record files: 13, worker JVMs (pid and start instant on the plan-start lines): 13
+    plan started 2244 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 9 lines, last: started TEST - [engine:junit-jupiter]/[class:p.AHa
+    plan started 2266 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 14 lines, last: plan finished
+    plan started 2289 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 24 lines, last: plan finished
+    plan started 2313 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 2337 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 12 lines, last: plan finished
+    plan started 2360 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 2383 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 2406 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 2429 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 4 lines, last: plan finished
+    plan started 2452 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 16 lines, last: plan finished
+    plan started 2477 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 18 lines, last: plan finished
+    plan started 2500 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 22 lines, last: plan finished
+    plan started 2523 org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor: 8 lines, last: plan finished
+== icpt: a LauncherInterceptor between Gradle's worker and the launcher (no worker file: red)
+  step: deep-verdict.sh :a -- --offline  -> exit 1
+  gradle: > Task :a:deepTest FROM-CACHE
+  gradle: BUILD SUCCESSFUL in 4s
+  deep verdict: modules=1 entries=12 files=0 passing-tests=0 exit=0 -> RED (c) a: no worker record
+  a: record files: 0, worker JVMs (pid and start instant on the plan-start lines): 0
+# end 2026-10-10T11:06:28Z, 1-minute load 20.35
+
+# 3. bash tests/fixtures/review/M5-T8-f1/run.sh .
+
+ok   pin forkhalt: deep verdict: modules=1 entries=13 files=13 passing-tests=16 exit=0 -> RED (c) a: 2244-537081502964052.tsv: no plan end
+ok   pin forks1: deep verdict: modules=1 entries=12 files=12 passing-tests=16 exit=0 -> ok
+ok   pin forks2: deep verdict: modules=1 entries=12 files=2 passing-tests=16 exit=0 -> ok
+ok   pin green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   pin icpt: deep verdict: modules=1 entries=12 files=0 passing-tests=0 exit=0 -> RED (c) a: no worker record
+ok   pin plat1: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (e) a: identifier outside selection: [engine:junit-jupiter]/[class:p.NestedOnly]
+ok   pin plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1071 2026-10-10T10:52:21.510Z
+ok   pin plat3: deep verdict: modules=1 entries=1 files=2 passing-tests=1 exit=1 -> RED (a) Gradle exited 1
+ok   pin plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1425 2026-10-10T10:52:39.570Z
+ok   pin plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   pin plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+ok   pin two: deep verdict: modules=2 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   harness green: Select on the case's classes equals deepSelection's in probes4.sh: 14 lines
+ok   harness green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   harness plat2: Select on the case's classes equals deepSelection's in probes4.sh: 3 lines
+ok   harness plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 6742 2026-10-10T11:09:32.690Z
+ok   harness plat4: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 6742 2026-10-10T11:09:32.690Z
+ok   harness plat5-filter: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   harness plat5-whole: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+drive4: 22 checks, 0 failed
+
+# 4. bash tests/fixtures/review/M5-T8-f1/run.sh . --power (the branch's Judge.java without its one-file-per-JVM line)
+
+ok   pin forkhalt: deep verdict: modules=1 entries=13 files=13 passing-tests=16 exit=0 -> RED (c) a: 2244-537081502964052.tsv: no plan end
+ok   pin forks1: deep verdict: modules=1 entries=12 files=12 passing-tests=16 exit=0 -> ok
+ok   pin forks2: deep verdict: modules=1 entries=12 files=2 passing-tests=16 exit=0 -> ok
+ok   pin green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   pin icpt: deep verdict: modules=1 entries=12 files=0 passing-tests=0 exit=0 -> RED (c) a: no worker record
+ok   pin plat1: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (e) a: identifier outside selection: [engine:junit-jupiter]/[class:p.NestedOnly]
+ok   pin plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> ok
+ok   pin plat3: deep verdict: modules=1 entries=1 files=2 passing-tests=1 exit=1 -> RED (a) Gradle exited 1
+ok   pin plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   pin plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   pin plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+ok   pin two: deep verdict: modules=2 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   harness green: Select on the case's classes equals deepSelection's in probes4.sh: 14 lines
+ok   harness green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   harness plat2: Select on the case's classes equals deepSelection's in probes4.sh: 3 lines
+ok   harness plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> ok
+ok   harness plat4: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   harness plat5-filter: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   harness plat5-whole: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+drive4: 22 checks, 0 failed (--power: the Judge without the one-file-per-JVM rule)

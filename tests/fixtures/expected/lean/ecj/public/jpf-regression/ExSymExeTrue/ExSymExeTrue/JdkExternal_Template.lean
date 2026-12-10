@@ -1,0 +1,55 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.io.PrintStream#println(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeTrue#test(II)V at=14 line=146
+-- site: caller=jpf_regression.ExSymExeTrue#test(II)V at=37 line=149
+-- site: caller=jpf_regression.ExSymExeTrue#test(II)V at=48 line=150
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=5 line=128
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=32 line=130
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=50 line=131
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=62 line=133
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=73 line=136
+-- site: caller=jpf_regression.ExSymExeTrue#test2(II)V at=10 line=155
+-- site: caller=jpf_regression.ExSymExeTrue#test2(II)V at=27 line=160
+-- site: caller=jpf_regression.ExSymExeTrue#test2(II)V at=38 line=161
+-- site: caller=jpf_regression.ExSymExeTrue#test2(II)V at=50 line=162
+-- site: caller=jpf_regression.ExSymExeTrue#test2(II)V at=61 line=163
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=19 line=109
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=30 line=110
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=54 line=112
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=78 line=113
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=102 line=114
+-- site: caller=jpf_regression.ExSymExeTrue#test4(II)I at=13 line=119
+-- site: caller=jpf_regression.ExSymExeTrue#test4(II)I at=25 line=122
+-- site: caller=jpf_regression.ExSymExeTrue#test5(DD)V at=17 line=103
+-- site: caller=jpf_regression.ExSymExeTrue#testa(I[Z)V at=14 line=92
+-- site: caller=jpf_regression.ExSymExeTrue#testa(I[Z)V at=28 line=93
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeTrue#test(II)V at=21 line=147
+-- site: caller=jpf_regression.ExSymExeTrue#test5(DD)V at=24 line=104
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#<init>(I)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=13 line=129
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#intValue()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=18 line=130
+-- site: caller=jpf_regression.ExSymExeTrue#test1(IZ)V at=36 line=131
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#cos(D)D
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=5 line=109
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=45 line=112
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=69 line=113
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=93 line=114
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#sin(D)D
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=1 line=109
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=39 line=112
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=63 line=113
+-- site: caller=jpf_regression.ExSymExeTrue#test3(DD)V at=87 line=114
+-- model: user supplies receiver, types, reads and writes

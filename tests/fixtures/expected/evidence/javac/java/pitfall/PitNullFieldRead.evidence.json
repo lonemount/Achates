@@ -1,0 +1,13 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "java/pitfall/PitNullFieldRead.java",
+  "compiler": "javac",
+  "methods": [
+    {"id": "pitfall.PitNullFieldRead#first(Lpitfall/Holder;)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "pitfall.PitNullFieldRead#guarded(Lpitfall/Holder;)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "pitfall.PitNullFieldRead#lengthOrZero(Lpitfall/Holder;)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "pitfall.PitNullFieldRead#lazy(Lpitfall/Holder;)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "pitfall.Late#<init>()V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULLABLE_FIELD"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "pitfall.PitNullFieldRead#readUnset()I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:pitfall.Late#<init>()V"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

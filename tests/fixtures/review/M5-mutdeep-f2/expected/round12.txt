@@ -1,0 +1,64 @@
+# probes12r.sh, all sections, 2026-10-12 on 73f3c956 (the branch's install as found: cli jar of 05:44, beside 49ede9dc of 05:47; F24 rests on Harness, main's), exit 0, wall 244 s,
+# 1-minute load 10.2 to 10.7; section top run again alone after its last two checks were added (exit 0, seconds)
+== searches: the decision's three, against what it reads from them
+   ok   /usr/bin/timeout outside self_test: the lines of step and bg_begin: 157 341
+   ok   search 1's hits (157, 341: the runners; 611, 641: comments; 2081, 2085: self_test): 157 341 611 641 2081 2085
+   ok   step is a function whose body starts /usr/bin/timeout: yes
+   ok   bg_begin is a function whose body starts /usr/bin/timeout: yes
+   ok   search 2's hits outside a step's command and the self-test: tree_versions, deep_generated_affected, tier_deep: 196 1212 1217
+   ok   review_begin runs reads_install_prepare (javac, the install's index) outside a step: yes
+   ok   commands with --cache-below: ConformanceCommand DiffCommand EvidenceCommand FixturesCommand
+== r11: P27 to P30 again (probes11r.sh p27 p28 p29 p30)
+   == p27: the gate's own lines, by P27's rule
+      ok   p27.sh exit: 0
+      ok   p27.out line for line: same
+   == p28: Kinds11 against this branch's RunCatalog.java
+      ok   Kinds11 exit: 0
+      ok   p28.out line for line: same
+   == p29: select11.py over the listing (into a private store)
+      ok   fixtures list exit: 0
+      ok   p29.out line for line, the per-kind lines of --check set aside: same
+      ok   the per-kind lines of --check that the record leaves out (round 10's F lacks them): 47
+      ok   the private store after the listing (it keeps nothing): 0
+   == p30: KeepCode11 on four pairs
+      ok   p30.sh exit: 0
+      ok   p30.out line for line: same
+   == 0 unexpected
+   ok   probes11r.sh p27 p28 p29 p30 exit: 0
+== selftest: the gate's memo step 'mutation runner self-test' into a new private store
+   ok   mutate --self-test exit, its last line: 0 RunCatalog self-test: all checks pass
+   ok   entries it keeps in the inherited store: 0
+== top: the top-level entry that affected --list units keeps, and the gate's memo in the same store
+   ok   fixtures build exit: 0
+   ok   affected --since main --list units --generated 1 exit, a gen/ unit listed: 0 yes
+   ok   the store's top level after it (directories and entries): compile/ extract/ one <aa>/ directory
+   ok   the top-level entry holds the generator's manifest (achates-gen/0.1): yes
+   ok   its writer: GenRun.run puts into the store it is given, DiffUnits gives the store's root: yes
+   ok   its key hashes the generator's code (GenRun.codeHash; the generator's jar is K (a)'s): yes
+   ok   the gate's memo_record (memo_step, bg_end) writes the same store, under gate/: gate
+   ok   the install's own launcher ($install_dir/bin/achates, which the copy's bin/achates stub does not replace) runs gen: exit: 0
+   ok   what it keeps: entries at the store's root, entries in any sub-store: 1 0
+== overlay (F24): results computed with no key pass the overlay pass
+   ok   (c) fixtures build exit: 0
+   ok   (c) evidence with an unreadable directory in the class-path root: exit, stopped by: 1 ExtractionMemo.classPathHash
+   ok   (d) conformance into the lower: exit, conformance/ entries kept (> 0): 0 yes
+   ok   (d) as is, above the lower: exit, entries in the upper, rows marked (memoized): 0 0 yes
+   ok   (d) no key, above the lower: exit, entries in the upper, rows marked (memoized): 0 0 no
+   ok   (d) no key: its counts (no failure, limit, crash or row not run): 1 operation(s) run, 0 failed|0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 JVM row(s) not run, 0 model row(s) not run; 0 JVM failure(s), 0 model failure(s) stopped batches
+   ok   (d) no key: the row, but for its model ms and mark, is the lower's (the JVM side read below, the model computed): same
+   ok   (d) the lower after both (it is only read): 2
+   (d) as is:  0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 JVM row(s) not run, 0 model row(s) not run; 0 JVM failure(s), 0 model failure(s) stopped batches
+   (d) no key: 0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 JVM row(s) not run, 0 model row(s) not run; 0 JVM failure(s), 0 model failure(s) stopped batches
+   the no-key paths, each 'computed, nothing stored', none in item 2 (b)'s list:
+      EvidenceJudge.java:360:            key = null;   // no key: the run is made and nothing is stored
+      Diff.java:156:    CacheKey key;   // a key that cannot be computed counts as a miss: the method runs and nothing i
+      frontend/conformance/src/main/java/achates/conformance/Harness.java:97:      read = null;   // the key cannot be computed: every resul
+      frontend/cli/src/main/java/achates/cli/DiffUnits.java:132:            runtime = null;   // the key cannot be computed: every result is
+== k5 (N58): one evidence line holds P3's failing and limit-ended witness runs
+   tests/fixtures/java/ownership/OwnMoveTwice.java: the tier's fixtures build: exit 1 (2 witness-run line(s))
+   tests/fixtures/java/ownership/OwnMoveTwice.java: the tier's evidence: exit 1; evidence/ entries it adds: 2; 1 'did not finish' line(s)
+   tests/fixtures/java/ownership/OwnMoveTwiceT.java: the tier's fixtures build: exit 1 (1 witness-run line(s))
+   tests/fixtures/java/ownership/OwnMoveTwiceT.java: the tier's evidence: exit 1; evidence/ entries it adds: 2; 0 'did not finish' line(s)
+   ok   entries that P3's one line adds (twice: throws; twiceThis: sleeps; makeTwice: the file's witness passes): 2
+   ok   entries that P3t's line adds (twice: throws; makeTwice: passes; no sleeping witness): 2
+== 0 BAD

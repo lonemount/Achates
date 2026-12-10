@@ -1,0 +1,162 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "80d4d40531c3d21ec0f33cc8a3da7d11fe7e9a42491fb571cd42717ecc0ce517",
+  "methods": [
+    {
+      "id": "spec.Counter#touch()I",
+      "lean": "spec.Counter.touch",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#argsRead(Lspec/Counter;)I",
+      "lean": "spec.TvEffectOrderKt.argsRead",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.TvEffectOrderKt#bump(Lspec/Counter;)I","spec.TvEffectOrderKt#sum(II)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#argsReadReversed(Lspec/Counter;)I",
+      "lean": "spec.TvEffectOrderKt.argsReadReversed",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.TvEffectOrderKt#bump(Lspec/Counter;)I","spec.TvEffectOrderKt#sum(II)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#argsTwice(Lspec/Counter;)I",
+      "lean": "spec.TvEffectOrderKt.argsTwice",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.TvEffectOrderKt#bump(Lspec/Counter;)I","spec.TvEffectOrderKt#sum(II)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#bump(Lspec/Counter;)I",
+      "lean": "spec.TvEffectOrderKt.bump",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#divInArg(Lspec/Counter;II)I",
+      "lean": "spec.TvEffectOrderKt.divInArg",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.TvEffectOrderKt#bump(Lspec/Counter;)I","spec.TvEffectOrderKt#sum(II)I"],
+      "hazards": ["division"]
+    },
+    {
+      "id": "spec.TvEffectOrderKt#divThenIndex([III)I",
+      "lean": "spec.TvEffectOrderKt.divThenIndex",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["division"]
+    },
+    {
+      "id": "spec.TvEffectOrderKt#indexThenDiv([III)I",
+      "lean": "spec.TvEffectOrderKt.indexThenDiv",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["division"]
+    },
+    {
+      "id": "spec.TvEffectOrderKt#nullThenIndex([IIZ)I",
+      "lean": "spec.TvEffectOrderKt.nullThenIndex",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","in_range(z)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#storeThenIndex(Lspec/Counter;[II)I",
+      "lean": "spec.TvEffectOrderKt.storeThenIndex",
+      "status": "ACCEPTED",
+      "reads": ["c","a"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","nonnull(a)","unshared(c)","unshared(a)","disjoint(c, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#storeThenThrow(Lspec/Counter;I)I",
+      "lean": "spec.TvEffectOrderKt.storeThenThrow",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["division"]
+    },
+    {
+      "id": "spec.TvEffectOrderKt#sum(II)I",
+      "lean": "spec.TvEffectOrderKt.sum",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvEffectOrderKt#thisCheck(Lspec/Counter;)V",
+      "lean": "spec.TvEffectOrderKt.thisCheck",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Counter#touch()I"],
+      "hazards": []
+    }
+  ]
+}

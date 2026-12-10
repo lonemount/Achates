@@ -1,0 +1,12 @@
+# M12-T5c review plant: a store into the field x writes the field y (a field's name).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -762,7 +762,7 @@
+                     value = new Text(converted, false);
+                 }
+             }
+-            operation = java(fieldOp("putfield", objects.fieldType(f.className(), f.name()))) + " " + d.array().arg() + " " + update(f.name()) + " " + value.arg();
++            operation = java(fieldOp("putfield", objects.fieldType(f.className(), f.name()))) + " " + d.array().arg() + " " + update(f.name().equals("x") ? "y" : f.name()) + " " + value.arg();
+             prefix = "obj";
+         } else {
+             operation = java(storeOp(arrayTypeOf(base))) + " " + d.array().arg() + " " + index.arg() + " " + value.arg();

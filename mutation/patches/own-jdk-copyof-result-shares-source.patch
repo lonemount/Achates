@@ -1,0 +1,20 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -403,8 +403,14 @@ final class MethodAnalysis {
+                 Ir.Type result = callResult(x.call());
+                 flow(types.get(x.local()), result, x.line());
+                 if (isRef(x.local())) {
+-                    Ir.Lifted callee = callees.get(x.call().target());
+-                    out = allocate(x.local(), List.of(), x.line(), a, out, SlotFlags.nullable(callee == null ? null : callee.ret()));
++                    var row = achates.ir.JdkModels.lookup(x.call().target());
++                    if (row != null && row.ret().isReference() && row.writes().isEmpty()) {
++                        String source = ((Ir.LocalPlace) ((Ir.Load) x.call().args().get(0)).place()).name();
++                        out = out.copy(x.local(), source);
++                    } else {
++                        Ir.Lifted callee = callees.get(x.call().target());
++                        out = allocate(x.local(), List.of(), x.line(), a, out, SlotFlags.nullable(callee == null ? null : callee.ret()));
++                    }
+                 }
+                 yield killAfterAssign(out, x.local());
+             }

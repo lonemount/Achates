@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.JdkRefusedRaw#deadAfter([I[II)I at=5 line=-
+-- model: user supplies receiver, types, reads and writes

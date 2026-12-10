@@ -1,0 +1,85 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "a80272fcd970198f455f1f4095b4c4892617691c7a81821faaffd90be185d1ff",
+  "methods": [
+    {
+      "id": "review.RefJoin#joinJdk(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.String#valueOf(I)Ljava/lang/String;","at":12,"line":41},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.RefJoin#use(Ljava/lang/Object;)V","at":15,"line":41},
+        {"code":"UNSUPPORTED_INSN","detail":"invokestatic","at":15,"line":41}
+      ]
+    },
+    {
+      "id": "review.RefJoin#joinJdkOnly(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#valueOf(I)Ljava/lang/Integer;","at":5,"line":43},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.String#valueOf(I)Ljava/lang/String;","at":12,"line":43},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.RefJoin#use(Ljava/lang/Object;)V","at":15,"line":43},
+        {"code":"UNSUPPORTED_INSN","detail":"invokestatic","at":15,"line":43}
+      ]
+    },
+    {
+      "id": "review.RefJoin#joinSame(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":42}
+      ]
+    },
+    {
+      "id": "review.RefJoin#joinTwo(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.RefJoin#use(Ljava/lang/Object;)V","at":15,"line":40},
+        {"code":"UNSUPPORTED_INSN","detail":"invokestatic","at":15,"line":40}
+      ]
+    },
+    {
+      "id": "review.RefJoin#make(I)Lreview/RefJoin$Thing;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":36}
+      ]
+    },
+    {
+      "id": "review.RefJoin#makeOther(I)Lreview/RefJoin$Other;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":37}
+      ]
+    },
+    {
+      "id": "review.RefJoin#plain(I)I",
+      "lean": "review.RefJoin.plain",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.RefJoin#use(Ljava/lang/Object;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "review.RefJoin#useThing(Lreview/RefJoin$Thing;)V",
+      "lean": "review.RefJoin.useThing",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["nonnull(t)","unshared(t)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

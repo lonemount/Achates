@@ -1,0 +1,108 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "5484525cfe8486b5bfb8582f7986b7e6fdb3d821fca2d66cde26b197393b8c80",
+  "methods": [
+    {
+      "id": "review.KSBox#fill([I)V",
+      "lean": "review.KSBox.fill",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["this","a"],
+      "returns": {"kind":"void","updated":["this","a"]},
+      "assumes": ["nonnull(this)","nonnull(a)","unshared(this)","unshared(a)","disjoint(this, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KSBox#getV()[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":44}
+      ]
+    },
+    {
+      "id": "review.KSBox#setW2([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":45}
+      ]
+    },
+    {
+      "id": "review.KSCell#<init>(Lreview/KSBox;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":49}
+      ]
+    },
+    {
+      "id": "review.KSCell#getB()Lreview/KSBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":49}
+      ]
+    },
+    {
+      "id": "review.KSCtr#addFrom(Lreview/KSCtr;)I",
+      "lean": "review.KSCtr.addFrom",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["o"],
+      "returns": {"kind":"value","updated":["o"]},
+      "assumes": ["nonnull(this)","nonnull(o)","unshared(this)","unshared(o)","disjoint(this, o)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KSCtr#getW()[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":53}
+      ]
+    },
+    {
+      "id": "review.KSCtr#setW([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":53}
+      ]
+    },
+    {
+      "id": "review.KShareKt#alsoStore(Lreview/KSBox;[I)Lreview/KSBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":58},
+        {"code":"ALIAS_STORE","line":58}
+      ]
+    },
+    {
+      "id": "review.KShareKt#applyBuilder(Lreview/KSBox;)Lreview/KSBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":59}
+      ]
+    },
+    {
+      "id": "review.KShareKt#selfFill(Lreview/KSBox;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":60}
+      ]
+    },
+    {
+      "id": "review.KShareKt#shareField(Lreview/KSBox;Lreview/KSBox;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":57}
+      ]
+    },
+    {
+      "id": "review.KShareKt#tickSame(Lreview/KSCtr;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":61}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: review.Nowhere#f(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Link#absent(I)I at=1 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: review.Other#inst(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Link#instanceAsStatic(I)I at=1 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: review.Sub#base(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Link#inherited(I)I at=1 line=-
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "25ecb0eadd898103d2582bad985163d8ab9e52be2dd757f0ac035163c00c6642",
+  "methods": [
+    {
+      "id": "ownership.Ctr#<init>(I)V",
+      "lean": "ownership.Ctr.new_I_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Ctr#<init>(II)V",
+      "lean": "ownership.Ctr.new_II_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Ctr#<init>(IZ)V",
+      "lean": "ownership.Ctr.new_IZ_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["in_range(flag)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafCtor#callsInside(I)I",
+      "lean": "ownership.OwnTypeLeafCtor.callsInside",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnTypeLeafCtor#ctrSumNew(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafCtor#ctrSumNew(I)I",
+      "lean": "ownership.OwnTypeLeafCtor.ctrSumNew",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafCtor#makeCtr(I)Lownership/Ctr;",
+      "lean": "ownership.OwnTypeLeafCtor.makeCtr",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#<init>(I)V"],
+      "hazards": []
+    }
+  ]
+}

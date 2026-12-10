@@ -1,0 +1,61 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.Refusals#afterReturnTarget(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"unop","op":"ineg","arg":{"k":"load","place":{"k":"local","name":"p0"}}}}
+          ],
+          "else": []
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    },
+    {
+      "id": "review.Refusals#deadAfterGoto(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"iload","at":4}
+      ]
+    },
+    {
+      "id": "review.Refusals#deadNotReported(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"aconst_null","at":6},
+        {"code":"UNSUPPORTED_INSN","detail":"athrow","at":7}
+      ]
+    },
+    {
+      "id": "review.Refusals#deadSwitchArm(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_m1","at":30}
+      ]
+    },
+    {
+      "id": "review.Refusals#innerIrreducible(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    },
+    {
+      "id": "review.Refusals#lowestBlock(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    }
+  ]
+}

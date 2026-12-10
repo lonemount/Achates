@@ -1,0 +1,299 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "tricky.RecursionArray#copyRec([I[II)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"dst","type":"[I","nullable":false,"unsigned":false},
+        {"name":"src","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"dst"},"line":112},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"dst"}}},
+          "then": [
+            {"k":"check.nonnull","place":{"k":"local","name":"src"},"line":112},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"src"}}},
+              "then": [
+                {"k":"check.nonnull","place":{"k":"local","name":"src"},"line":113},
+                {"k":"check.index","array":{"k":"local","name":"src"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":113},
+                {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"src"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":113},
+                {"k":"check.nonnull","place":{"k":"local","name":"dst"},"line":113},
+                {"k":"check.index","array":{"k":"local","name":"dst"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":113},
+                {"k":"store","place":{"k":"elem","array":{"k":"local","name":"dst"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}},"line":113},
+                {"k":"call","target":"tricky.RecursionArray#copyRec([I[II)V","args":[{"k":"load","place":{"k":"local","name":"dst"}},{"k":"load","place":{"k":"local","name":"src"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}}],"line":114},
+                {"k":"return","line":115}
+              ],
+              "else": [],
+              "line": 112
+            }
+          ],
+          "else": [],
+          "line": 112
+        },
+        {"k":"return","line":112}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#fill([III)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":74},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"return","line":74}
+          ],
+          "else": [],
+          "line": 74
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":75},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":75},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"v"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},"line":75},
+        {"k":"call","target":"tricky.RecursionArray#fill([III)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},{"k":"load","place":{"k":"local","name":"v"}}],"line":76},
+        {"k":"return","line":77}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#ping([II)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":100},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"return","line":100}
+          ],
+          "else": [],
+          "line": 100
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":101},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":101},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":101},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":101},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":101},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}},"line":101},
+        {"k":"call","target":"tricky.RecursionArray#pong([II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}}],"line":102},
+        {"k":"return","line":103}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#pong([II)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":106},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"return","line":106}
+          ],
+          "else": [],
+          "line": 106
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":107},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":107},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":107},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":107},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":107},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"2"}},"line":107},
+        {"k":"call","target":"tricky.RecursionArray#ping([II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}}],"line":108},
+        {"k":"return","line":109}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#reverse([III)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"lo","type":"I","nullable":false,"unsigned":false},
+        {"name":"hi","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"lo"}},"right":{"k":"load","place":{"k":"local","name":"hi"}}},
+          "then": [
+            {"k":"return","line":85}
+          ],
+          "else": [],
+          "line": 85
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":86},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"lo"}},"line":86},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"lo"}}}},"line":86},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":86},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":87},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"hi"}},"line":87},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"hi"}}}},"line":87},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":87},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"lo"}},"line":87},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"lo"}}},"value":{"k":"load","place":{"k":"local","name":"t2"}},"line":87},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":88},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"hi"}},"line":88},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"hi"}}},"value":{"k":"load","place":{"k":"local","name":"t"}},"line":88},
+        {"k":"call","target":"tricky.RecursionArray#reverse([III)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"lo"}},"right":{"k":"const","type":"I","value":"1"}},{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"hi"}},"right":{"k":"const","type":"I","value":"1"}}],"line":89},
+        {"k":"return","line":90}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#selfCopyRec([I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"tricky.RecursionArray#copyRec([I[II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"}],"line":117},
+        {"k":"return","line":117}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#spreadRec([[II)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":120},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"binop","op":"isub","left":{"k":"alen","array":{"k":"local","name":"m"}},"right":{"k":"const","type":"I","value":"1"}}},
+          "then": [
+            {"k":"return","line":120}
+          ],
+          "else": [],
+          "line": 120
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":121},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":121},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":121},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":121},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":121},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}}},"value":{"k":"load","place":{"k":"local","name":"t1"}},"line":121},
+        {"k":"call","target":"tricky.RecursionArray#spreadRec([[II)V","args":[{"k":"load","place":{"k":"local","name":"m"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}}],"line":122},
+        {"k":"return","line":123}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#sumFrom([II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":80},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":80}
+          ],
+          "else": [],
+          "line": 80
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":81},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":81},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":81},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"tricky.RecursionArray#sumFrom([II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}}]},"line":81},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":81}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArray#sumRange([III)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"lo","type":"I","nullable":false,"unsigned":false},
+        {"name":"hi","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"mid","type":"I"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"lo"}},"right":{"k":"load","place":{"k":"local","name":"hi"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":93}
+          ],
+          "else": [],
+          "line": 93
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"hi"}},"right":{"k":"load","place":{"k":"local","name":"lo"}}},"right":{"k":"const","type":"I","value":"1"}},
+          "then": [
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":94},
+            {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"lo"}},"line":94},
+            {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"lo"}}}},"line":94},
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":94}
+          ],
+          "else": [],
+          "line": 94
+        },
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"2"},"line":95},
+        {"k":"assign","local":"mid","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"lo"}},"right":{"k":"binop","op":"idiv","left":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"hi"}},"right":{"k":"load","place":{"k":"local","name":"lo"}}},"right":{"k":"const","type":"I","value":"2"}}},"line":95},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"tricky.RecursionArray#sumRange([III)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"lo"}},{"k":"load","place":{"k":"local","name":"mid"}}]},"line":96},
+        {"k":"assign","local":"t3","value":{"k":"call","target":"tricky.RecursionArray#sumRange([III)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"mid"}},{"k":"load","place":{"k":"local","name":"hi"}}]},"line":96},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t3"}}},"line":96}
+      ]
+    }
+  ]
+}

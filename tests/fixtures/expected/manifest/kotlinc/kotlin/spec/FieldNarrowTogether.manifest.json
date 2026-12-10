@@ -1,0 +1,54 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "5d594456ee11d88db614f8e5e2809952663edf1c949476aec0ab6f8f73e31296",
+  "methods": [
+    {
+      "id": "spec.FieldNarrowTogetherKt#load(Lspec/Narrow;)I",
+      "lean": "spec.FieldNarrowTogetherKt.load",
+      "status": "ACCEPTED",
+      "reads": ["n"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(n)","unshared(n)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.FieldNarrowTogetherKt#roundTrip(Lspec/Narrow;I)I",
+      "lean": "spec.FieldNarrowTogetherKt.roundTrip",
+      "status": "ACCEPTED",
+      "reads": ["n"],
+      "writes": ["n"],
+      "returns": {"kind":"value","updated":["n"]},
+      "assumes": ["nonnull(n)","unshared(n)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.FieldNarrowTogetherKt#load(Lspec/Narrow;)I","spec.FieldNarrowTogetherKt#store65535(Lspec/Narrow;)V","spec.FieldNarrowTogetherKt#storeAny(Lspec/Narrow;I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldNarrowTogetherKt#store65535(Lspec/Narrow;)V",
+      "lean": "spec.FieldNarrowTogetherKt.store65535",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["n"],
+      "returns": {"kind":"void","updated":["n"]},
+      "assumes": ["nonnull(n)","unshared(n)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.FieldNarrowTogetherKt#storeAny(Lspec/Narrow;I)V",
+      "lean": "spec.FieldNarrowTogetherKt.storeAny",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["n"],
+      "returns": {"kind":"void","updated":["n"]},
+      "assumes": ["nonnull(n)","unshared(n)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-field"]
+    }
+  ]
+}

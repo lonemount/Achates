@@ -1,0 +1,12 @@
+# M12-T5d review plant: an injection into a node tags the value as the next variant (a variant's arm swapped at the injection).
+--- a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
++++ b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+@@ -337,7 +337,7 @@
+ 
+     private String wrap(String destination, String variant, String payload) throws EmitException {
+         if (!trees.isNode(destination)) return SOME + " " + payload;
+-        int i = trees.variants(destination).indexOf(variant);
++        int i = (trees.variants(destination).indexOf(variant) + 1) % trees.variants(destination).size();
+         if (i < 0) throw new IllegalStateException("a checked tree conversion lost its variant");
+         return SOME + " (" + tag(destination, i) + " " + payload + ")";
+     }

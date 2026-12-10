@@ -1,0 +1,73 @@
+# M6-F4: tools/headers7.py reads the eleven files' headers and their manifest, evidence, IR and Lean goldens, and javap of the class
+# files of the 11 builds (build/fixtures, which a declared fixture brings into the proof's copy); tools/scan7.py the same class files
+# and goldens against expected/records.tsv and expected/checker.tsv, with the CLI install's kotlin-stdlib jar for platform calls;
+# tools/catalog7.py tests/fixtures/CATALOG.md, STATUS.md's waiting entries and which of the twelve files have goldens
+# (OwnKtLateinitIs's from M6-T1c's activation on, which removed its waiting line, so they are declared below: the reviewer's step
+# after M6-T1c's dry run); check 4 runs the CLI (`fixtures build --root`, `extract --closure`, `check`) on probes/Probes7.kt in a
+# scratch root that holds a copy of versions.toml and lean/lean-toolchain.
+# --deep runs `fixtures golden --no-cache` and `evidence` on the eleven judged files.
+cli
+status waiting
+path versions.toml
+path lean/lean-toolchain
+path tests/fixtures/CATALOG.md
+fixture tests/fixtures/kotlin/ownership/OwnKtRequire.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtRequire.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtRequire.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtRequire.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtRequire.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtStdlibCall.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtStdlibCall.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtStdlibCall.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtStdlibCall.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtStdlibCall.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtEqualsOp.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtEqualsOp.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtEqualsOp.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtEqualsOp.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtEqualsOp.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtLocalFun.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtLocalFun.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtLocalFun.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtLocalFun.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtLocalFun.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtSpread.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtSpread.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtSpread.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtSpread.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtSpread.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtPair.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtPair.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtPair.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtPair.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtPair.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtTopLevelVar.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtTopLevelVar.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtTopLevelVar.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtTopLevelVar.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtTopLevelVar.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtInner.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtInner.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtInner.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtInner.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtInner.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtInitOrder.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtInitOrder.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtInitOrder.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtInitOrder.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtInitOrder.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtNothing.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtNothing.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtNothing.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtNothing.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtNothing.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtDelegation.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtDelegation.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtDelegation.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtDelegation.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtDelegation.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnKtLateinitIs.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnKtLateinitIs.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnKtLateinitIs.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnKtLateinitIs.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnKtLateinitIs.evidence.json

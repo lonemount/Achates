@@ -1,0 +1,61 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Boolean#hashCode(Z)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#hashBool(Z)I at=1 line=78
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#compare(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#compare(II)I at=2 line=83
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#hashCode(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#hashInt(I)I at=1 line=77
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#highestOneBit(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#highestBit(I)I at=1 line=85
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#max(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#integerMax(II)I at=2 line=86
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#reverse(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#reverse(I)I at=1 line=84
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#signum(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#signum(I)I at=1 line=82
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#sum(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#sum(II)I at=2 line=76
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Long#hashCode(J)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#hashLong(J)I at=1 line=79
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#absExact(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#absExact(I)I at=1 line=81
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#floorMod(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#floorMod(II)I at=2 line=87
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#multiplyHigh(JJ)J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#mulHigh(JJ)J at=2 line=88
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.StrictMath#abs(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#strictAbs(I)I at=1 line=80
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#copyOfRange([III)[I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#copyRange([III)[I at=3 line=89
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#equals([I[I)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkUnlisted#equalArrays([I[I)Z at=2 line=90
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,20 @@
+== dims (the default compiler, -Xmx32m): checkcast [^n I then [^n J on one path (L36 asks arrayAssignable, n levels), [^n I on the other, merged at the join (mergeTypes, n levels)
+Dims 65534 (the default compiler, -Xmx32m): refused UNSUPPORTED_INSN, UNSUPPORTED_INSN, UNSUPPORTED_INSN
+== dims (-Xint, -Xmx32m): checkcast [^n I then [^n J on one path (L36 asks arrayAssignable, n levels), [^n I on the other, merged at the join (mergeTypes, n levels)
+Dims 65534 (-Xint, -Xmx32m): refused UNSUPPORTED_INSN, UNSUPPORTED_INSN, UNSUPPORTED_INSN
+== aaloads (the default compiler, -Xmx24m): newarray int, then checkcast [^16384 I and 2048 aaloads (each a new value, one dimension shorter, one per frame)
+Aaloads 16384 x 2048 (the default compiler, -Xmx24m): a failure of the tool (OutOfMemoryError)
+== aaloads (-Xint, -Xmx24m): newarray int, then checkcast [^16384 I and 2048 aaloads (each a new value, one dimension shorter, one per frame)
+Aaloads 16384 x 2048 (-Xint, -Xmx24m): a failure of the tool (OutOfMemoryError)
+== aaloads (the default compiler, -Xmx256m): newarray int, then checkcast [^16384 I and 2048 aaloads (each a new value, one dimension shorter, one per frame)
+Aaloads 16384 x 2048 (the default compiler, -Xmx256m): refused UNSUPPORTED_INSN
+== casts (the default compiler, -Xmx24m): newarray int, then 2048 checkcasts alternating [^16384 I and [^16384 J (each a new value of the analysis, one per frame)
+Casts 16384 x 2048 (the default compiler, -Xmx24m): a failure of the tool (OutOfMemoryError)
+== casts (the default compiler, -Xmx256m): newarray int, then 2048 checkcasts alternating [^16384 I and [^16384 J (each a new value of the analysis, one per frame)
+Casts 16384 x 2048 (the default compiler, -Xmx256m): refused UNSUPPORTED_INSN x2048
+== descend (the default compiler, -Xmx32m): newarray int; checkcast [^1024 I; astore_1; L: aload_1; iconst_0; aaload; astore_1; iload_0; ifne L; return 1
+Descend 1024 (the default compiler, -Xmx32m): a failure of the tool (L12: the analysis threw AssertionError)
+== descend (-Xint, -Xmx32m): newarray int; checkcast [^1024 I; astore_1; L: aload_1; iconst_0; aaload; astore_1; iload_0; ifne L; return 1
+Descend 1024 (-Xint, -Xmx32m): a failure of the tool (L12: the analysis threw AssertionError)
+small dimensions (85 types): castCannotThrow 13770 pairs, 1453 cannot throw, 0 disagreements; mergeTypes 7225 pairs, 4236 arrays, 0 disagreements
+large dimensions (52 types): castCannotThrow 5408 pairs, 581 cannot throw, 0 disagreements; mergeTypes 2704 pairs, 2703 arrays, 0 disagreements

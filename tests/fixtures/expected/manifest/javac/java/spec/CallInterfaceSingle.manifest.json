@@ -1,0 +1,97 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "dbd2eefcdde9a575402a1d4bbb487542b28e2d25bfa14652bbd177753502926d",
+  "methods": [
+    {
+      "id": "spec.CallInterfaceSingle#bumpIt(Lspec/Impl;I)I",
+      "lean": "spec.CallInterfaceSingle.bumpIt",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"value","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Impl#bump(I)V","spec.Impl#size()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallInterfaceSingle#ignoreIface(Lspec/Sized;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lspec/Sized;"}
+      ]
+    },
+    {
+      "id": "spec.CallInterfaceSingle#sizeOf(Lspec/Impl;)I",
+      "lean": "spec.CallInterfaceSingle.sizeOf",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Impl#size()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallInterfaceSingle#sumSizes(Lspec/Impl;Lspec/Impl;)I",
+      "lean": "spec.CallInterfaceSingle.sumSizes",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Impl#size()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallInterfaceSingle#viaNew(I)I",
+      "lean": "spec.CallInterfaceSingle.viaNew",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Impl#<init>(I)V","spec.Impl#size()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Impl#<init>(I)V",
+      "lean": "spec.Impl.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Impl#bump(I)V",
+      "lean": "spec.Impl.bump",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Impl#size()I",
+      "lean": "spec.Impl.size",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

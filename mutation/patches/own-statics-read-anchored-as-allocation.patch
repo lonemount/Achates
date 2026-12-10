@@ -1,0 +1,25 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -124,6 +124,7 @@ final class MethodAnalysis {
+     private final SortedSet<Shape> reads = new TreeSet<>();
+     private final SortedSet<Shape> writes = new TreeSet<>();
+     private final SortedMap<StmtAddr, Facts> facts = new TreeMap<>();
++    private final Map<StmtAddr, Integer> constantAllocations = new java.util.HashMap<>();
+ 
+     private MethodAnalysis(Ir.Lifted method, Map<String, Ir.Type> types, Map<StmtAddr, Integer> allocations, TypeClasses classes,
+             Map<String, Ir.Lifted> callees, Map<String, Summary> summaries, Budget budget, int maxDepth, boolean classFlowsOnly) {
+@@ -832,7 +833,12 @@ final class MethodAnalysis {
+                 return st.read(x, nb);
+             }
+             case Ir.StaticPlace s -> {
+-                return s.key().type().isArray() ? st.with(x, Binding.ref(new Path(Root.frozen(s.key()), List.of()))) : st;
++                if (!s.key().type().isArray()) return st;
++                int index = constantAllocations.computeIfAbsent(a, address ->
++                        allocations.values().stream().mapToInt(Integer::intValue).max().orElse(-1) + 1 + constantAllocations.size());
++                Root root = Root.alloc(index);
++                if (report) facts(a).allocates = root;
++                return st.read(x, Binding.ref(new Path(root, List.of())));
+             }
+             case Ir.FieldPlace f -> {
+                 return loadField(x, f, line, a, st);

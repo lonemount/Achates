@@ -1,0 +1,80 @@
+# jdk_arraycopy_i: System.arraycopy(src, srcPos, dst, dstPos, length) on two int[] operands (the flag chooses two arrays or one). The result is the destination after the call, or the exception class.
+# Operands: src, srcPos, dst, dstPos, length, same-array flag. Order of tests: a null src or dst first (NullPointerException, before any position or length), then every range test (ArrayIndexOutOfBoundsException on the pinned JDK, for a negative position or length, a position or position + length past an array, and an overflowing position + length); a length of 0 still tests both positions.
+# Same-array rows: the sixth operand is the same-array flag (docs/conformance-format.md, section 3). With false the destination token is its own array; with true the destination is the source array and the destination token is type-checked but its value is ignored by both runners. Every row above the same-array block has flag false; the block holds overlapping copies forwards and backwards, equal positions, a copy onto itself, and the range and null rows with one array.
+# Edges: null, the empty array, one, three and five elements; positions -2..5 and the ends of int; lengths -2..6 and the ends. Rows add 15-, 17-, 33- and 40-element arrays, copies that fill the destination exactly, and the overflow pairs (MAX with 1, 1 with MAX, MAX with MAX).
+# The domain is the cross product of the five arrays of each side, positions -1..3 on each side, lengths -1..4, and both values of the flag (the ends of int are in the rows).
+format: achates-conformance/0.1
+op: jdk_arraycopy_i
+operands: int[] int int[] int int boolean
+edge.0: null [] [0] [2147483647,2,-2] [7,-7,10,-10,31]
+edge.1: 0 1 2 -1 3 4 5 2147483647 -2147483648 -2 6 7 2147483646 -2147483647 16 17
+edge.2: null [] [31] [64,65,127] [-128,-129,255,256,1000]
+edge.3: 0 2 1 -1 4 3 5 2147483647 -2147483648 -2 6 7 2147483646 -2147483647 16 17
+edge.4: 0 1 3 5 2 4 -1 2147483647 -2147483648 -2 6 7 2147483646 -2147483647 16 17
+edge.5: false true
+domain.0: edge
+domain.1: -1..3
+domain.2: edge
+domain.3: -1..3
+domain.4: -1..4
+domain.5: bool
+row: null 0 [31] 0 0 false
+row: [0] 0 null 0 0 false
+row: null 0 null 0 0 false
+row: null -1 [31] 0 0 false
+row: [0] 0 null -1 -1 false
+row: null -1 null -1 -1 false
+row: null 2147483647 [64,65,127] -2147483648 2147483647 false
+row: null 0 [-128,-129,255,256,1000] 0 3 false
+row: [7,-7,10,-10,31] 5 [-128,-129,255,256,1000] 5 0 false
+row: [7,-7,10,-10,31] 6 [-128,-129,255,256,1000] 0 0 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 6 0 false
+row: [7,-7,10,-10,31] -1 [-128,-129,255,256,1000] 0 0 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] -1 0 false
+row: [] 0 [-128,-129,255,256,1000] 0 0 false
+row: [7,-7,10,-10,31] 0 [] 0 0 false
+row: [] 0 [] 0 0 false
+row: [] 1 [] 0 0 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 0 5 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 0 6 false
+row: [7,-7,10,-10,31] 2 [-128,-129,255,256,1000] 0 3 false
+row: [7,-7,10,-10,31] 2 [-128,-129,255,256,1000] 0 4 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 2 3 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 2 4 false
+row: [7,-7,10,-10,31] 0 [64,65,127] 0 4 false
+row: [2147483647,2,-2] 0 [-128,-129,255,256,1000] 1 3 false
+row: [2147483647,2,-2] 0 [-128,-129,255,256,1000] 3 3 false
+row: [2147483647,2,-2] 1 [-128,-129,255,256,1000] 0 3 false
+row: [0] 0 [31] 0 1 false
+row: [0] 1 [31] 0 1 false
+row: [0] 0 [31] 1 1 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 0 -1 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 0 -2147483648 false
+row: [7,-7,10,-10,31] 1 [-128,-129,255,256,1000] 0 2147483647 false
+row: [7,-7,10,-10,31] 2147483647 [-128,-129,255,256,1000] 0 1 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] 2147483647 1 false
+row: [7,-7,10,-10,31] 2147483647 [-128,-129,255,256,1000] 2147483647 2147483647 false
+row: [7,-7,10,-10,31] 2 [-128,-129,255,256,1000] 2 2147483646 false
+row: [7,-7,10,-10,31] -2147483648 [-128,-129,255,256,1000] 0 0 false
+row: [7,-7,10,-10,31] 0 [-128,-129,255,256,1000] -2147483648 0 false
+row: [7,-7,10,-10,31] 2147483647 [-128,-129,255,256,1000] 0 2147483647 false
+row: [1,-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63,64,65,127,128,-128,-129,255,256,1000,-1000,32767,32768,-32768,-32769,65535,65536,100000] 0 [1000,-1000,32767,32768,-32768,-32769,65535,65536,100000,-100000,-2147483647,2147483646,12345,-12345,54321,1073741824,-1073741824,1073741823,16777216,-16777216,305419896,-559038737,1431655765,0,1,-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63] 7 33 false
+row: [1,-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63,64,65,127,128,-128,-129,255,256,1000,-1000,32767,32768,-32768,-32769,65535,65536,100000] 1 [1000,-1000,32767,32768,-32768,-32769,65535,65536,100000,-100000,-2147483647,2147483646,12345,-12345,54321,1073741824,-1073741824,1073741823,16777216,-16777216,305419896,-559038737,1431655765,0,1,-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63] 0 32 false
+row: [1,-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63,64,65,127,128,-128,-129,255,256,1000,-1000,32767,32768,-32768,-32769,65535,65536,100000] 16 [1000,-1000,32767,32768,-32768,-32769,65535,65536,100000,-100000,-2147483647,2147483646,12345,-12345,54321,1073741824,-1073741824,1073741823,16777216,-16777216,305419896,-559038737,1431655765,0,1,-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63] 16 17 false
+row: [-2,3,-3,7,-7,10,-10,31,32,33,63,64,65,127,128,-128,-129] 0 [128,-128,-129,255,256,1000,-1000,32767,32768,-32768,-32769,65535,65536,100000,-100000,-2147483647,2147483646] 0 17 false
+row: [-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63] 0 [128,-128,-129,255,256,1000,-1000,32767,32768,-32768,-32769,65535,65536,100000,-100000,-2147483647,2147483646] 1 15 false
+row: [1,-1,-2147483648,2147483647,2,-2,3,-3,7,-7,10,-10,31,32,33,63,64,65,127,128,-128,-129,255,256,1000,-1000,32767,32768,-32768,-32769,65535,65536,100000] 0 [32,33,63,64,65,127,128,-128,-129,255,256,1000,-1000,32767,32768,-32768,-32769,65535,65536,100000,-100000,-2147483647,2147483646,12345,-12345,54321,1073741824,-1073741824,1073741823,16777216,-16777216,305419896,-559038737] 0 34 false
+row: [11,22,33,44,55] 0 [] 1 4 true
+row: [11,22,33,44,55] 1 [] 0 4 true
+row: [11,22,33,44,55] 0 [] 2 3 true
+row: [11,22,33,44,55] 2 [] 0 3 true
+row: [11,22,33,44,55] 2 [] 2 3 true
+row: [11,22,33,44,55] 0 [] 0 5 true
+row: [11,22,33,44,55] 0 null 1 4 true
+row: [11,22,33,44,55] 1 [11] 0 4 true
+row: [11,22,33,44,55] 0 [] 1 5 true
+row: [11,22,33,44,55] 0 [] 0 -1 true
+row: [11,22,33,44,55] 5 [] 5 0 true
+row: [11,22,33,44,55] 2147483647 [] 0 1 true
+row: null 0 [11,22,33,44,55] 0 0 true
+row: [11,22,33,44,55] -1 [] 0 1 true

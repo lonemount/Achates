@@ -1,0 +1,345 @@
+== head fd6d132d; decided = head + Phi1 (diff below)
+34a35
+>         if (Set.of("open","openat").contains(row.call()) && (row.flags()&2097152)!=0) return "directories";
+== plants: handles.py under NativeTrace
+P0	handle only	/.dockerenv
+P0	handle only	/__cacert_entrypoint.sh
+P1	handle, then /proc/self/fd reopen (1 byte)	<checkout>/docs/testing.md
+P2	handle, then /proc/self/fd reopen (1 byte)	<checkout>/mutation/brackets.tsv
+P3	directory handle, then openat beneath it (1 byte)	<checkout>/mutation/nests.txt
+P4	handle, then /proc/self/fd reopen (1 byte)	<probe>/scratch/store/gate/ab/ab00000000000000000000000000000000000000000000000000000000000000
+P5	handle, then /proc/self/fd reopen (1 byte)	<probe>/scratch/shared/entry
+P6	handle, then /proc/self/fd reopen (1 byte)	<probe>/traces/evidence
+P7	handle, then fexecve (status 0)	/usr/bin/true
+   traced in 0.40 s
+-- head: handle rows, and every row beneath the plants' prefixes (count, call, flags, result, real path, type, kind)
+1	execveat	-1	ok	/usr/bin/true	regular-file	system
+1	openat	2621440	ok	/.dockerenv	regular-file	other
+1	openat	2621440	ok	/__cacert_entrypoint.sh	regular-file	other
+1	openat	2621440	ok	<probe>/scratch/shared/entry	regular-file	shared-cache
+1	openat	2621440	ok	<probe>/scratch/store/gate/ab/ab00000000000000000000000000000000000000000000000000000000000000	regular-file	store
+1	openat	2621440	ok	<probe>/traces/evidence	regular-file	trace-evidence
+1	openat	2621440	ok	<checkout>/docs/testing.md	regular-file	source-text
+1	openat	2621440	ok	<checkout>/mutation/brackets.tsv	regular-file	checkout-other
+1	openat	2621440	ok	/usr/bin/true	regular-file	system
+1	openat	2686976	ok	<checkout>/mutation	directory	directories
+1	openat	524288	ok	<probe>/scratch/shared/entry	regular-file	shared-cache
+1	openat	524288	ok	<probe>/scratch/store/gate/ab/ab00000000000000000000000000000000000000000000000000000000000000	regular-file	store
+1	openat	524288	ok	<probe>/traces/evidence	regular-file	trace-evidence
+1	openat	524288	ok	<checkout>/docs/testing.md	regular-file	source-text
+1	openat	524288	ok	<checkout>/mutation/brackets.tsv	regular-file	checkout-other
+1	openat	524288	ok	<checkout>/mutation/nests.txt	regular-file	checkout-other
+-- head: TraceKinds, K0's table
+kind	checkout-other	3
+kind	directories	4
+kind	other	2
+kind	own-code	1
+kind	shared-cache	2
+kind	source-text	2
+kind	store	2
+kind	system	17
+kind	trace-evidence	2
+refused	system	6
+STOP: trace row other	openat	2621440	6	file:///.dockerenv	<command>
+STOP: trace row other	openat	2621440	6	file:///__cacert_entrypoint.sh	<command>
+STOP: trace row source-text	openat	2621440	6	file://<checkout>/docs/testing.md	<command>
+STOP: trace row source-text	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	2621440	6	file://<checkout>/mutation/brackets.tsv	<command>
+STOP: trace row checkout-other	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	524288	7	file://<checkout>/mutation/nests.txt	<command>
+STOP: trace row shared-cache	openat	2621440	6	file://<probe>/scratch/shared/entry	<command>
+STOP: trace row shared-cache	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row trace-evidence	openat	2621440	6	file://<probe>/traces/evidence	<command>
+STOP: trace row trace-evidence	openat	524288	7	file:///proc/self/fd/6	<command>
+trace kinds: 11 differences; nest reader=false
+-- head: TraceKinds, ClassFiles' table
+kind	checkout-other	3
+kind	directories	4
+kind	other	2
+kind	own-code	1
+kind	shared-cache	2
+kind	source-text	2
+kind	store	2
+kind	system	17
+kind	trace-evidence	2
+refused	system	6
+STOP: trace row other	openat	2621440	6	file:///.dockerenv	<command>
+STOP: trace row other	openat	2621440	6	file:///__cacert_entrypoint.sh	<command>
+STOP: trace row source-text	openat	2621440	6	file://<checkout>/docs/testing.md	<command>
+STOP: trace row source-text	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	2621440	6	file://<checkout>/mutation/brackets.tsv	<command>
+STOP: trace row checkout-other	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	524288	7	file://<checkout>/mutation/nests.txt	<command>
+STOP: trace row store	openat	2621440	6	file://<probe>/scratch/store/gate/ab/ab00000000000000000000000000000000000000000000000000000000000000	<command>
+STOP: trace row store	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row shared-cache	openat	2621440	6	file://<probe>/scratch/shared/entry	<command>
+STOP: trace row shared-cache	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row trace-evidence	openat	2621440	6	file://<probe>/traces/evidence	<command>
+STOP: trace row trace-evidence	openat	524288	7	file:///proc/self/fd/6	<command>
+trace kinds: 13 differences; nest reader=false
+-- decided: handle rows, and every row beneath the plants' prefixes (count, call, flags, result, real path, type, kind)
+1	execveat	-1	ok	/usr/bin/true	regular-file	system
+1	openat	2621440	ok	/.dockerenv	regular-file	directories
+1	openat	2621440	ok	/__cacert_entrypoint.sh	regular-file	directories
+1	openat	2621440	ok	<probe>/scratch/shared/entry	regular-file	shared-cache
+1	openat	2621440	ok	<probe>/scratch/store/gate/ab/ab00000000000000000000000000000000000000000000000000000000000000	regular-file	directories
+1	openat	2621440	ok	<probe>/traces/evidence	regular-file	trace-evidence
+1	openat	2621440	ok	<checkout>/docs/testing.md	regular-file	directories
+1	openat	2621440	ok	<checkout>/mutation/brackets.tsv	regular-file	directories
+1	openat	2621440	ok	/usr/bin/true	regular-file	directories
+1	openat	2686976	ok	<checkout>/mutation	directory	directories
+1	openat	524288	ok	<probe>/scratch/shared/entry	regular-file	shared-cache
+1	openat	524288	ok	<probe>/scratch/store/gate/ab/ab00000000000000000000000000000000000000000000000000000000000000	regular-file	store
+1	openat	524288	ok	<probe>/traces/evidence	regular-file	trace-evidence
+1	openat	524288	ok	<checkout>/docs/testing.md	regular-file	source-text
+1	openat	524288	ok	<checkout>/mutation/brackets.tsv	regular-file	checkout-other
+1	openat	524288	ok	<checkout>/mutation/nests.txt	regular-file	checkout-other
+-- decided: TraceKinds, K0's table
+kind	checkout-other	2
+kind	directories	10
+kind	own-code	1
+kind	shared-cache	2
+kind	source-text	1
+kind	store	1
+kind	system	17
+kind	trace-evidence	2
+refused	system	6
+STOP: trace row directories	openat	2621440	6	file://<checkout>/docs/testing.md	<command>
+STOP: trace row source-text	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	524288	7	file://<checkout>/mutation/nests.txt	<command>
+STOP: trace row shared-cache	openat	2621440	6	file://<probe>/scratch/shared/entry	<command>
+STOP: trace row shared-cache	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row trace-evidence	openat	2621440	6	file://<probe>/traces/evidence	<command>
+STOP: trace row trace-evidence	openat	524288	7	file:///proc/self/fd/6	<command>
+trace kinds: 8 differences; nest reader=false
+-- decided: TraceKinds, ClassFiles' table
+kind	checkout-other	2
+kind	directories	10
+kind	own-code	1
+kind	shared-cache	2
+kind	source-text	1
+kind	store	1
+kind	system	17
+kind	trace-evidence	2
+refused	system	6
+STOP: trace row directories	openat	2621440	6	file://<checkout>/docs/testing.md	<command>
+STOP: trace row source-text	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row checkout-other	openat	524288	7	file://<checkout>/mutation/nests.txt	<command>
+STOP: trace row store	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row shared-cache	openat	2621440	6	file://<probe>/scratch/shared/entry	<command>
+STOP: trace row shared-cache	openat	524288	7	file:///proc/self/fd/6	<command>
+STOP: trace row trace-evidence	openat	2621440	6	file://<probe>/traces/evidence	<command>
+STOP: trace row trace-evidence	openat	524288	7	file:///proc/self/fd/6	<command>
+trace kinds: 9 differences; nest reader=false
+== domain, K (d)'s form: the session store denied; NativeDomain on /usr/bin/true under NativeTrace
+domain: abi 6, {read=28, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+-- head: the grants' handle rows (count, call, flags, result, real path, type, kind)
+1	openat	2621440	ok	/.dockerenv	regular-file	other
+1	openat	2621440	ok	/__cacert_entrypoint.sh	regular-file	other
+1	openat	2621440	ok	/achates-run	directory	directories
+1	openat	2621440	ok	/boot	directory	directories
+1	openat	2621440	ok	/cache/achates-lean	directory	directories
+1	openat	2621440	ok	/cache/achates-tier	directory	directories
+1	openat	2621440	ok	/cache/c1-logs	directory	directories
+1	openat	2621440	ok	<toolchain-home>	directory	directories
+1	openat	2621440	ok	/cache/entry-test.EFR3HA	directory	directories
+1	openat	2621440	ok	/cache/gradle	directory	directories
+1	openat	2621440	ok	/dev	directory	directories
+1	openat	2621440	ok	/dev/null	other	system
+1	openat	2621440	ok	/etc	directory	directories
+1	openat	2621440	ok	/home	directory	directories
+1	openat	2621440	ok	<probe>/scratch/d-kd	directory	directories
+1	openat	2621440	ok	/media	directory	directories
+1	openat	2621440	ok	/mnt	directory	directories
+1	openat	2621440	ok	/opt	directory	directories
+1	openat	2621440	ok	/proc	directory	directories
+1	openat	2621440	ok	/root	directory	directories
+1	openat	2621440	ok	/run	directory	directories
+1	openat	2621440	ok	/srv	directory	directories
+1	openat	2621440	ok	/sys	directory	directories
+1	openat	2621440	ok	/tmp	directory	directories
+1	openat	2621440	ok	/usr	directory	directories
+1	openat	2621440	ok	/usr/bin	directory	directories
+1	openat	2621440	ok	/usr/lib	directory	directories
+1	openat	2621440	ok	/usr/lib64	directory	directories
+1	openat	2621440	ok	/usr/sbin	directory	directories
+1	openat	2621440	ok	/var	directory	directories
+-- head: TraceKinds, K0's table
+kind	directories	30
+kind	jdk	13
+kind	other	2
+kind	own-code	1
+kind	system	26
+refused	jdk	19
+STOP: trace row other	openat	2621440	8	file:///.dockerenv	<command>
+STOP: trace row other	openat	2621440	8	file:///__cacert_entrypoint.sh	<command>
+trace kinds: 2 differences; nest reader=false
+-- decided: the grants' handle rows (count, call, flags, result, real path, type, kind)
+1	openat	2621440	ok	/.dockerenv	regular-file	directories
+1	openat	2621440	ok	/__cacert_entrypoint.sh	regular-file	directories
+1	openat	2621440	ok	/achates-run	directory	directories
+1	openat	2621440	ok	/boot	directory	directories
+1	openat	2621440	ok	/cache/achates-lean	directory	directories
+1	openat	2621440	ok	/cache/achates-tier	directory	directories
+1	openat	2621440	ok	/cache/c1-logs	directory	directories
+1	openat	2621440	ok	<toolchain-home>	directory	directories
+1	openat	2621440	ok	/cache/entry-test.EFR3HA	directory	directories
+1	openat	2621440	ok	/cache/gradle	directory	directories
+1	openat	2621440	ok	/dev	directory	directories
+1	openat	2621440	ok	/dev/null	other	directories
+1	openat	2621440	ok	/etc	directory	directories
+1	openat	2621440	ok	/home	directory	directories
+1	openat	2621440	ok	<probe>/scratch/d-kd	directory	directories
+1	openat	2621440	ok	/media	directory	directories
+1	openat	2621440	ok	/mnt	directory	directories
+1	openat	2621440	ok	/opt	directory	directories
+1	openat	2621440	ok	/proc	directory	directories
+1	openat	2621440	ok	/root	directory	directories
+1	openat	2621440	ok	/run	directory	directories
+1	openat	2621440	ok	/srv	directory	directories
+1	openat	2621440	ok	/sys	directory	directories
+1	openat	2621440	ok	/tmp	directory	directories
+1	openat	2621440	ok	/usr	directory	directories
+1	openat	2621440	ok	/usr/bin	directory	directories
+1	openat	2621440	ok	/usr/lib	directory	directories
+1	openat	2621440	ok	/usr/lib64	directory	directories
+1	openat	2621440	ok	/usr/sbin	directory	directories
+1	openat	2621440	ok	/var	directory	directories
+-- decided: TraceKinds, K0's table
+kind	directories	33
+kind	jdk	13
+kind	own-code	1
+kind	system	25
+refused	jdk	19
+trace kinds: 0 differences; nest reader=false
+== domain, the pass's form: nothing denied, /tmp granted; NativeDomain on /usr/bin/true under NativeTrace
+domain: abi 6, {read=23, write=2, write-file=1}; no TCP; abstract UNIX/signal scopes
+-- head: the grants' handle rows (count, call, flags, result, real path, type, kind)
+1	openat	2621440	ok	/.dockerenv	regular-file	other
+1	openat	2621440	ok	/__cacert_entrypoint.sh	regular-file	other
+1	openat	2621440	ok	/achates-run	directory	directories
+1	openat	2621440	ok	/boot	directory	directories
+1	openat	2621440	ok	/cache	directory	directories
+1	openat	2621440	ok	/dev	directory	directories
+1	openat	2621440	ok	/dev/null	other	system
+1	openat	2621440	ok	/etc	directory	directories
+1	openat	2621440	ok	/home	directory	directories
+1	openat	2621440	ok	<probe>/scratch/d-pass	directory	directories
+1	openat	2621440	ok	/media	directory	directories
+1	openat	2621440	ok	/mnt	directory	directories
+1	openat	2621440	ok	/opt	directory	directories
+1	openat	2621440	ok	/proc	directory	directories
+1	openat	2621440	ok	/root	directory	directories
+1	openat	2621440	ok	/run	directory	directories
+1	openat	2621440	ok	/srv	directory	directories
+1	openat	2621440	ok	/sys	directory	directories
+2	openat	2621440	ok	/tmp	directory	directories
+1	openat	2621440	ok	/usr	directory	directories
+1	openat	2621440	ok	/usr/bin	directory	directories
+1	openat	2621440	ok	/usr/lib	directory	directories
+1	openat	2621440	ok	/usr/lib64	directory	directories
+1	openat	2621440	ok	/usr/sbin	directory	directories
+1	openat	2621440	ok	/var	directory	directories
+-- head: TraceKinds, K0's table
+kind	directories	24
+kind	jdk	13
+kind	other	2
+kind	own-code	1
+kind	system	26
+refused	jdk	19
+STOP: trace row other	openat	2621440	8	file:///.dockerenv	<command>
+STOP: trace row other	openat	2621440	8	file:///__cacert_entrypoint.sh	<command>
+trace kinds: 2 differences; nest reader=false
+-- decided: the grants' handle rows (count, call, flags, result, real path, type, kind)
+1	openat	2621440	ok	/.dockerenv	regular-file	directories
+1	openat	2621440	ok	/__cacert_entrypoint.sh	regular-file	directories
+1	openat	2621440	ok	/achates-run	directory	directories
+1	openat	2621440	ok	/boot	directory	directories
+1	openat	2621440	ok	/cache	directory	directories
+1	openat	2621440	ok	/dev	directory	directories
+1	openat	2621440	ok	/dev/null	other	directories
+1	openat	2621440	ok	/etc	directory	directories
+1	openat	2621440	ok	/home	directory	directories
+1	openat	2621440	ok	<probe>/scratch/d-pass	directory	directories
+1	openat	2621440	ok	/media	directory	directories
+1	openat	2621440	ok	/mnt	directory	directories
+1	openat	2621440	ok	/opt	directory	directories
+1	openat	2621440	ok	/proc	directory	directories
+1	openat	2621440	ok	/root	directory	directories
+1	openat	2621440	ok	/run	directory	directories
+1	openat	2621440	ok	/srv	directory	directories
+1	openat	2621440	ok	/sys	directory	directories
+2	openat	2621440	ok	/tmp	directory	directories
+1	openat	2621440	ok	/usr	directory	directories
+1	openat	2621440	ok	/usr/bin	directory	directories
+1	openat	2621440	ok	/usr/lib	directory	directories
+1	openat	2621440	ok	/usr/lib64	directory	directories
+1	openat	2621440	ok	/usr/sbin	directory	directories
+1	openat	2621440	ok	/var	directory	directories
+-- decided: TraceKinds, K0's table
+kind	directories	27
+kind	jdk	13
+kind	own-code	1
+kind	system	25
+refused	jdk	19
+trace kinds: 0 differences; nest reader=false
+== calls outside the filter's six that would open a file or make a handle (python3, ctypes; nothing traced)
+io_uring_setup (425), the ring that would carry IORING_OP_OPENAT: Operation not permitted
+open_tree (428) of /etc, no clone: an O_PATH descriptor: Operation not permitted
+open_by_handle_at (304): Operation not permitted
+an O_PATH descriptor: fdinfo flags: 012000000; read: Bad file descriptor
+== k0: the builder's retained A/t0 trace, streamed (xz -dc), judged as K0.judgeTrace configures it
+-- head
+kind	copy-git	3
+kind	copy-other	7919
+kind	copy-scripts	251
+kind	copy-source-text	13162
+kind	directories	4144
+kind	endpoint	1
+kind	jdk	14
+kind	other	2
+kind	own-code	2
+kind	scratch	15
+kind	store	2
+kind	system	61
+kind	toolchain	6
+refused	copy-other	768
+refused	copy-scripts	2
+refused	jdk	22
+refused	scratch	1
+refused	system	39
+refused	toolchain	22
+STOP: trace row other	openat	2621440	8	file:///.dockerenv	<command>
+STOP: trace row other	openat	2621440	8	file:///__cacert_entrypoint.sh	<command>
+trace kinds: 2 differences; nest reader=false
+   judged in 10.12 s
+-- decided
+kind	copy-git	3
+kind	copy-other	7919
+kind	copy-scripts	251
+kind	copy-source-text	13162
+kind	directories	4147
+kind	endpoint	1
+kind	jdk	14
+kind	own-code	2
+kind	scratch	15
+kind	store	2
+kind	system	61
+kind	toolchain	6
+refused	copy-other	768
+refused	copy-scripts	2
+refused	directories	1
+refused	jdk	22
+refused	system	39
+refused	toolchain	22
+trace kinds: 0 differences; nest reader=false
+   judged in 9.99 s
+-- the record's volume (one streaming pass)
+bytes 3655710602, rows 54112, processes 839, mean row 67558, longest row 349606, the two argv columns 0.9962 of all bytes
+openat2 rows 0
+O_PATH rows: 1, type absent, process word 7: /var/tmp/m5-f2-k0-integration-20261014b/A-t0-none-1700000000/control/pool/2f9acf15982e1986.end
+O_PATH rows: 27, type directory, process word 7: NativeDomain
+O_PATH rows: 1, type other, process word 7: NativeDomain
+O_PATH rows: 2, type regular-file, process word 7: NativeDomain

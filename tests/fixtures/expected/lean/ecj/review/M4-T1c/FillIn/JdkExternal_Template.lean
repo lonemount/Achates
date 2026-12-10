@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: review.Leaf#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.FillIn#mid()V at=4 line=34
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: review.Stackless#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.FillIn#f()V at=4 line=30
+-- model: user supplies receiver, types, reads and writes

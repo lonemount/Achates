@@ -1,0 +1,19 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "review/M4-T3a/ValueFinalWrites.asm",
+  "compiler": "assembler",
+  "methods": [
+    {"id": "review.ValueFinalWrites#chainOk(Lreview/Wrap;I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Pt#<init>(I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Pt#<init>(ILreview/Wrap;B)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Seg#<init>(Lreview/Pt;Lreview/Pt;)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Pt#<init>(ILreview/Wrap;)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULLABLE_FIELD"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Pt#<init>(ILreview/Wrap;S)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULLABLE_FIELD"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Pt#<init>(ILreview/Wrap;C)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULLABLE_FIELD"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Seg#<init>(Lreview/Pt;Lreview/Seg;)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULLABLE_FIELD"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.ValueFinalWrites#chainLeak(Lreview/Wrap;I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Pt#<init>(ILreview/Wrap;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.ValueFinalWrites#freshShared(Lreview/Wrap;I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Pt#<init>(ILreview/Wrap;S)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.ValueFinalWrites#loopWrite(Lreview/Wrap;I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Pt#<init>(ILreview/Wrap;C)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.ValueFinalWrites#otherSeg(Lreview/Hold;Lreview/Seg;Lreview/Pt;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Seg#<init>(Lreview/Pt;Lreview/Seg;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

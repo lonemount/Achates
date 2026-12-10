@@ -1,0 +1,12 @@
+# M12-T5c review plant: a constructor returns its receiver as it was at entry (the stale receiver).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -252,7 +252,7 @@
+                 parts.add(value.s());
+             }
+             for (Heap.RootVar w : heap.returned) {
+-                parts.add(scope.get(w.name()));
++                parts.add(method.params().get(0).name().equals("this") ? "«this»" : scope.get(w.name()));
+             }
+             String tuple = switch (parts.size()) {
+                 case 0 -> "()";

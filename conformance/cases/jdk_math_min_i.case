@@ -1,0 +1,49 @@
+# jdk_math_min_i: Math.min(int, int): the smaller by signed comparison; equal operands give that value.
+# Operands: a, b. Corners: MIN against MAX both ways, MIN and MAX against 0 and -1, equal operands, neighbours across the byte, short and char boundaries.
+# The domain is -16..16 against -16..16, with the ends of int added to both axes.
+format: achates-conformance/0.1
+op: jdk_math_min_i
+operands: int int
+edge.0: -2147483648 2147483647 0 1 -1 -2147483647 2147483646 2 -2 5 -5 100 -100 127 128 -128 -129 255 256 32767 32768 -32768 65535 65536 1000000 -1000000
+edge.1: 2147483647 -2147483648 0 -1 1 2147483646 -2147483647 -2 2 -5 5 128 -129 127 -128 256 255 -32768 32768 65536 65535 -1000000 1000000 100 -100 3
+domain.0: -16..16,-2147483648,-2147483647,2147483647,2147483646
+domain.1: -16..16,-2147483648,-2147483647,2147483647,2147483646
+row: -2147483648 2147483647
+row: 2147483647 -2147483648
+row: -2147483648 -2147483648
+row: 2147483647 2147483647
+row: -2147483648 0
+row: 0 -2147483648
+row: -2147483648 -1
+row: -1 -2147483648
+row: 2147483647 0
+row: 0 2147483647
+row: 2147483647 -1
+row: -1 2147483647
+row: 0 0
+row: 1 -1
+row: -1 1
+row: -1 0
+row: 0 -1
+row: -2147483648 -2147483647
+row: -2147483647 -2147483648
+row: 2147483647 2147483646
+row: 2147483646 2147483647
+row: -2147483648 1
+row: 1 -2147483648
+row: 2147483647 1
+row: 1 2147483647
+row: 5 5
+row: -5 -5
+row: 5 -5
+row: -5 5
+row: 127 128
+row: 128 127
+row: -128 -129
+row: -129 -128
+row: 255 256
+row: 256 255
+row: 32767 32768
+row: 32768 32767
+row: 65535 65536
+row: 65536 65535

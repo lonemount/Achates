@@ -1,0 +1,12 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -251,7 +251,7 @@
+                 sites.forEach(s -> byOffset.put(s.at(), s));
+                 List<Closure.Link> checked = new ArrayList<>();
+                 for (Closure.Link link : candidate.links()) {
+-                    boolean linked = link.linked() && ranges.linked(byOffset.get(link.at()), calls.get(link.at()));
++                    boolean linked = link.linked() && (link.external() || ranges.linked(byOffset.get(link.at()), calls.get(link.at())));
+                     checked.add(new Closure.Link(link.callee(), link.at(), link.line(), linked, link.external()));
+                 }
+                 return List.copyOf(checked);

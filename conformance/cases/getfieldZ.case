@@ -1,0 +1,14 @@
+# getfieldZ: getfield of a boolean field (JVMS 6.5): a boolean field reads as 0 or 1.
+# Operands: the presence of the receiver (true: a fresh holder with one field; false: null), the value the field starts with. These are setup axes: the instruction pops only the reference. A null receiver is a NullPointerException on both sides.
+# Edges: both presences; the field's extremes, zero, one and minus one, and the powers of two around the sign bits. The domain is both presences against every curated field value.
+format: achates-conformance/0.1
+op: getfieldZ
+operands: boolean boolean
+edge.0: true false
+edge.1: false true
+domain.0: bool
+domain.1: bool
+row: false false
+row: false true
+row: true false
+row: true true

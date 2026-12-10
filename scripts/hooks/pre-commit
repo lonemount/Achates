@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Enabled on Day 0 with: git config core.hooksPath "$PWD/scripts/hooks"   (RUNBOOK.md)
+# 1. An agent commits only the paths its role owns (agents/paths.toml).  2. The inner loop, make t0, passes.
+set -euo pipefail
+top="$(git rev-parse --show-toplevel)"
+case "${GIT_AUTHOR_NAME:-}" in
+  agent-*) bash "$top/scripts/check-role-paths.sh" --staged "${GIT_AUTHOR_NAME#agent-}" ;;
+esac
+# t0 must not inherit git's hook variables: a test that runs git in a scratch repository would act on this one.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+if [ -n "${ACHATES_IN_CONTAINER:-}" ]; then exec make -C "$top" --no-print-directory t0; fi
+exec "$top/ops/sh" -C "$top" make --no-print-directory t0      # on the host: run it in the agent image

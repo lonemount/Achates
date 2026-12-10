@@ -1,0 +1,12 @@
+# M12-T5d review plant: a JDK row's mapped function: the unsigned division rows call the remainder rows.
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1225,7 +1225,7 @@
+             }
+         } else {
+             String binder = target == null ? "_" : scope.get(target);
+-            step(steps, "let " + binder + " ← " + LeanNames.ROOT + row.model() + args, line);
++            step(steps, "let " + binder + " ← " + LeanNames.ROOT + row.model().replace("divideUnsigned", "remainderUnsigned") + args, line);
+             if (target != null) heap.allocated(s).ifPresent(r -> step(steps, "let " + scope.get(r.name()) + " := " + binder, line));
+         }
+     }

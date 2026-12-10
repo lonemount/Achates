@@ -1,0 +1,138 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "440a32cab60293652510aeeb1fa87391209989bb078f9e7fc396c577bcdfa35a",
+  "methods": [
+    {
+      "id": "review.Calls#byteArg(B)I",
+      "lean": "review.Calls.byteArg",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#caller1([I)I",
+      "lean": "review.Calls.caller1",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"value","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#fill([II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#caller2(I)I",
+      "lean": "review.Calls.caller2",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#mk(I)[I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#caller3(I)I",
+      "lean": "review.Calls.caller3",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#byteArg(B)I"],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.Calls#caller4(I)I",
+      "lean": "review.Calls.caller4",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#flag(Z)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#caller5([I)I",
+      "lean": "review.Calls.caller5",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#plain(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#caller6([I)I",
+      "lean": "review.Calls.caller6",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#caller5([I)I","review.Calls#plain(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#fill([II)V",
+      "lean": "review.Calls.fill",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#flag(Z)I",
+      "lean": "review.Calls.flag",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(z)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#mk(I)[I",
+      "lean": "review.Calls.mk",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#plain(I)I",
+      "lean": "review.Calls.plain",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

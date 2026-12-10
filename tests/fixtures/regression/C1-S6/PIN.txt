@@ -1,0 +1,30 @@
+source: promoted:gen-20261018 (triage, 2026-10-18; shrunk from docs/runs/C1-deep-affected.log, the generator at scale of C1-S6's affected deep run, seed 20261018, 9999 programs, chunk 25)
+class: environmental stall of the host during the generator step (PLAN 9.6 has no row for it); not a lifter, structurer or emitter difference. No product code is at fault on the evidence below.
+owner: none for product code. A decision on the generator step's timeouts and priority is the architect's (docs/runs/C1.md, "Step 6 — the affected deep run since T2", the findings); the machine is the person's.
+
+What the run printed
+  846588 method(s) in 1200 unit(s): 846553 pass, 3 fail, 0 not modeled, 32 error(s); 151242420 row(s), 3 mismatch(es)
+  3 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 model row(s) not run; 0 failure(s) stopped batches
+
+The 3 mismatches (all JVM timeouts against a model result, all kotlinc; D13: a timeout is never a pass):
+  G4026-jdkCopyNegative.ndjson   gen.G4026#jdkCopyNegative([B)[B   gen/kotlinc/s20261018/c0161  row 128   model: throw NegativeArraySizeException
+  G4576-jdkMoveDown.ndjson       gen.G4576#jdkMoveDown([I)V        gen/kotlinc/s20261018/c0183  row 29    model: ok, post [-8191,-2048,...]
+  G9143-pa.ndjson                gen.G9143#pa(II)I                 gen/kotlinc/s20261018/c0365  row 87    model: ok -32769
+Each file is the one input line of the row, in docs/value-format.md's form.
+
+The 32 errors, "preparing class layouts timed out" (Worker.PREPARE_TIMEOUT_MS, 60 s): layout-timeouts.txt, one line each
+(19 ecj, 13 kotlinc; one method per unit, the first request of the unit).
+
+Why environmental
+  - The same method ids, with the same rows, passed under javac and ecj in the same run (c0161, c0183, c0365: 708/708, 696/696, 706/706).
+  - Each of the three rows, run on a JVM alone (javac-compiled classes of the same sources, build/gen/s20261018-n9999/src/gen/G4026.java,
+    G4576.java, G9143.java; `achates jvm-run --no-cache --method <id> --inputs <file>`, with --writes=0 for jdkMoveDown), answers in about
+    0.2 s, equal to the model's outcome. kotlinc is not installed in the triage shell, so the Kotlin-compiled classes were not run.
+  - The JVM time of a unit in that run is bimodal: 1002 of 1200 units under 20 s (about 4 s), 198 over 20 s (29 s to 133 s). The slow
+    javac and ecj units fill whole aligned blocks of four units, the four that run at the same time (--jobs default 4): 19 blocks of
+    javac (units 4-7, 32-35, ...) and 14 of ecj (28-31, 52-55, ...). The kotlinc ones come in runs of one to four (27 runs, 5 whole).
+    Each of the 34 units with an error or a timeout has a JVM time of 29 s or more.
+  - Step 2's run of this step (seed 20261013, tree T2, on OLD) printed 0 timeouts of any kind.
+
+To repeat the check on the JVM side: javac -d <dir> build/gen/<run>/src/gen/G4026.java ... ; achates jvm-run --no-cache --classpath=<dir> --method='gen.G4026#jdkCopyNegative([B)[B' --inputs=G4026-jdkCopyNegative.ndjson
+Not a regression test of the tool: nothing here runs in a gate. It is the record of the shrunk case, for whoever decides on the stall.

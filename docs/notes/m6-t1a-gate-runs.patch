@@ -1,0 +1,51 @@
+--- /dev/null
++++ b/docs/runs/M6.md
+@@ -0,0 +1,48 @@
++# M6 run log
++
++## M6-T1a — lane-T text gate checkpoint (2026-10-13)
++
++Command: foreground `make gate` on `fdb3881c`, branch/worktree M6-T1a,
++cpuset 0,2,4,6, cpu.max 400000/100000. **FAILED, make exit 2**;
++not budget-only, not depth-test-only; no gate rerun.
++The sole failed check is review/M1-T1a: six non-patch code spans in
++section 10 V-FLAG-1's Violation column are parsed as executable patches.
++Owner: builder-trusted for the text formatting; reviewer for the independent
++set. The original concrete violation patch passes. Gradle passes, with
++DepthTest 22/22; no trusted source, fixture, golden or promise edit.
++The gate stops early, with two cancelled rows and remaining steps unstarted.
++M6-T1a remains in progress; completion and text review request withheld.
++Details and complete stdout: `docs/notes/m6-t1a-gate.md` and
++`docs/notes/m6-t1a-gate.log`. Full unchanged table/probe readings:
++
++```text
++tier gate: step                              result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  0.6        -        -
++install the achates command                  ok                  0.4   1797.7      0.1
++achates fixtures lint                        ok                  1.1   1794.5      0.4
++achates fixtures build                       ok                  2.9   1793.3      1.7
++achates fixtures list                        ok                  0.6   1790.3      0.5
++no forbidden keyword in AchatesExec          ok                  0.0   1789.6      0.0
++mutation runner self-test                    ok                  8.6   1789.6     13.1
++deep verdict judge self-test                 ok                  0.6   1780.9      1.1
++make check-promise                           ok                  0.0   1780.2      0.0
++lake build AchatesExec AchatesProof conformance ok                  9.0   1798.7     25.1
++review fixtures: M1-T1a                      FAILED (1)         15.3   1740.3     12.3
++gradle build                                 ok                 57.2   1794.5      2.2
++review fixtures: M1-T1d                      ok                  0.2   1740.8      0.0
++review fixtures: M2-T1a                      cancelled             -        -        -
++review fixtures: M2-T1d                      ok                 19.4   1744.3     18.2
++review fixtures: M2-T1e                      ok                  0.1   1744.6      0.0
++build of generated code                      cancelled             -        -        -
++conformance --profile quick                  ok                  3.5   1744.5      3.7
++coverage rule (achates coverage)             ok                  1.0   1789.6      0.7
++licenses of the public fixtures (achates licenses check) ok                  3.5   1789.6      2.2
++gradle daemons                               accounting            -        -     58.3
++the gate's own shell                         accounting            -        -     60.0
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   0.5  cpu   0.8  factor 1.00
++  at     55.3  took   1.5  cpu   0.9  factor 1.00
++total FAILED wall=77.8 budget=600 limit=1800.0 C=200.6 f=1.00 judged=200.6 Q=4/1 S=2400.0
++make: *** [Makefile:22: gate] Error 1
++```

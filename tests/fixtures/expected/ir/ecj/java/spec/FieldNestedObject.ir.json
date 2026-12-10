@@ -1,0 +1,269 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.FieldNestedObject#build(I)Lspec/Outer;",
+      "compiler": "ecj",
+      "params": [
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Lspec/Outer;","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Outer;"},
+        {"name":"o","type":"Lspec/Outer;"},
+        {"name":"t2","type":"Lspec/Inner;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Outer"},"line":31},
+        {"k":"call","target":"spec.Outer#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact","line":31},
+        {"k":"assign","local":"o","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":31},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":31},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"inner"}},"line":31},
+        {"k":"check.nonnull","place":{"k":"local","name":"t2"},"line":31},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t2"},"class":"spec.Inner","name":"x"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":31},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":31},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"k"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"v"}},"right":{"k":"const","type":"I","value":"1"}},"line":31},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"o"}},"line":31}
+      ]
+    },
+    {
+      "id": "spec.FieldNestedObject#bump(Lspec/Outer;)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"o","type":"Lspec/Outer;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":28},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"inner"}},"line":28},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":28},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Inner","name":"x"}},"line":28},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":28},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Inner","name":"x"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"1"}},"line":28},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":28},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"k"}},"line":28},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":28},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"k"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t3"}},"right":{"k":"const","type":"I","value":"1"}},"line":28},
+        {"k":"return","line":28}
+      ]
+    },
+    {
+      "id": "spec.FieldNestedObject#moveThenWrite(Lspec/Outer;I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"o","type":"Lspec/Outer;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"},
+        {"name":"t","type":"Lspec/Inner;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Inner"},"line":30},
+        {"k":"call","target":"spec.Inner#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact","line":30},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":30},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":30},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"inner"},"value":{"k":"load","place":{"k":"local","name":"t"}},"line":30},
+        {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":30},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t"},"class":"spec.Inner","name":"x"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":30},
+        {"k":"return","line":30}
+      ]
+    },
+    {
+      "id": "spec.FieldNestedObject#readNested(Lspec/Outer;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"o","type":"Lspec/Outer;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":26},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"inner"}},"line":26},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":26},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Inner","name":"x"}},"line":26},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":26}
+      ]
+    },
+    {
+      "id": "spec.FieldNestedObject#replaceInner(Lspec/Outer;I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"o","type":"Lspec/Outer;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"},
+        {"name":"t","type":"Lspec/Inner;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Inner"},"line":29},
+        {"k":"call","target":"spec.Inner#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact","line":29},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":29},
+        {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":29},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t"},"class":"spec.Inner","name":"x"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":29},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":29},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"inner"},"value":{"k":"load","place":{"k":"local","name":"t"}},"line":29},
+        {"k":"return","line":29}
+      ]
+    },
+    {
+      "id": "spec.FieldNestedObject#sumBoth(Lspec/Outer;Lspec/Outer;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"Lspec/Outer;","nullable":false,"unsigned":false},
+        {"name":"b","type":"Lspec/Outer;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"Lspec/Inner;"},
+        {"name":"t4","type":"I"},
+        {"name":"t5","type":"I"},
+        {"name":"t6","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":32},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"a"},"class":"spec.Outer","name":"inner"}},"line":32},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":32},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Inner","name":"x"}},"line":32},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":32},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.Outer","name":"inner"}},"line":32},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":32},
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t3"},"class":"spec.Inner","name":"x"}},"line":32},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":32},
+        {"k":"assign","local":"t5","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"a"},"class":"spec.Outer","name":"k"}},"line":32},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":32},
+        {"k":"assign","local":"t6","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.Outer","name":"k"}},"line":32},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"binop","op":"iadd","left":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t4"}}},"right":{"k":"load","place":{"k":"local","name":"t5"}}},"right":{"k":"load","place":{"k":"local","name":"t6"}}},"line":32}
+      ]
+    },
+    {
+      "id": "spec.FieldNestedObject#writeNested(Lspec/Outer;I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"o","type":"Lspec/Outer;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":27},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"o"},"class":"spec.Outer","name":"inner"}},"line":27},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":27},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Inner","name":"x"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":27},
+        {"k":"return","line":27}
+      ]
+    },
+    {
+      "id": "spec.Inner#<init>()V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Inner;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","line":35}
+      ]
+    },
+    {
+      "id": "spec.Outer#<init>()V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Outer;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Inner"},"line":42},
+        {"k":"call","target":"spec.Inner#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact","line":42},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":42},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Outer","name":"inner"},"value":{"k":"load","place":{"k":"local","name":"t1"}},"line":42},
+        {"k":"return","line":42}
+      ]
+    },
+    {
+      "id": "spec.Outer#<init>(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Outer;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"},
+        {"name":"t2","type":"Lspec/Inner;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Inner"},"line":43},
+        {"k":"call","target":"spec.Inner#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact","line":43},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":43},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Outer","name":"inner"},"value":{"k":"load","place":{"k":"local","name":"t1"}},"line":43},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":43},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Outer","name":"inner"}},"line":43},
+        {"k":"check.nonnull","place":{"k":"local","name":"t2"},"line":43},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t2"},"class":"spec.Inner","name":"x"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":43},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":43},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Outer","name":"k"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":43},
+        {"k":"return","line":43}
+      ]
+    },
+    {
+      "id": "spec.Outer#depth()I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Outer;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Inner;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":44},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Outer","name":"inner"}},"line":44},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":44},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Inner","name":"x"}},"line":44},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":44},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Outer","name":"k"}},"line":44},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t3"}}},"line":44}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.Inner",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Outer",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"inner","type":"Lspec/Inner;","final":false,"nullable":false,"unsigned":false},
+        {"name":"k","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

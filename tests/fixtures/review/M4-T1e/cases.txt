@@ -1,0 +1,847 @@
+# Review M4-T1e: the cases both tools/Probe.java (the pinned JVM, hand-made bytecode) and tools/Runtime.lean (lean/AchatesExec) answer.
+# <probe> <int args...>: one answer; sum <probe> <lo> <hi>: acc = acc * 31 + probe(v) over lo..hi, wrapping (the exhaustive narrowings);
+# chain <class>: the superclass chain; encode <class>: a runner's line for a throw of the class; fx <method> <ints>: the assembled fixture.
+# rt<K><V>: putfield then getfield of a field of type K on a class of class-file major version V (the value goes in as an int, as it is).
+rtZ49 0
+rtZ49 1
+rtZ49 2
+rtZ49 3
+rtZ49 -1
+rtZ49 -2
+rtZ49 127
+rtZ49 128
+rtZ49 129
+rtZ49 254
+rtZ49 255
+rtZ49 256
+rtZ49 300
+rtZ49 32767
+rtZ49 32768
+rtZ49 65535
+rtZ49 65536
+rtZ49 65537
+rtZ49 -128
+rtZ49 -129
+rtZ49 -32768
+rtZ49 -32769
+rtZ49 2147483647
+rtZ49 -2147483648
+rtZ49 65407
+rtZ49 -56
+rtZ49 200
+rtZ49 1000000007
+rtB49 0
+rtB49 1
+rtB49 2
+rtB49 3
+rtB49 -1
+rtB49 -2
+rtB49 127
+rtB49 128
+rtB49 129
+rtB49 254
+rtB49 255
+rtB49 256
+rtB49 300
+rtB49 32767
+rtB49 32768
+rtB49 65535
+rtB49 65536
+rtB49 65537
+rtB49 -128
+rtB49 -129
+rtB49 -32768
+rtB49 -32769
+rtB49 2147483647
+rtB49 -2147483648
+rtB49 65407
+rtB49 -56
+rtB49 200
+rtB49 1000000007
+rtS49 0
+rtS49 1
+rtS49 2
+rtS49 3
+rtS49 -1
+rtS49 -2
+rtS49 127
+rtS49 128
+rtS49 129
+rtS49 254
+rtS49 255
+rtS49 256
+rtS49 300
+rtS49 32767
+rtS49 32768
+rtS49 65535
+rtS49 65536
+rtS49 65537
+rtS49 -128
+rtS49 -129
+rtS49 -32768
+rtS49 -32769
+rtS49 2147483647
+rtS49 -2147483648
+rtS49 65407
+rtS49 -56
+rtS49 200
+rtS49 1000000007
+rtC49 0
+rtC49 1
+rtC49 2
+rtC49 3
+rtC49 -1
+rtC49 -2
+rtC49 127
+rtC49 128
+rtC49 129
+rtC49 254
+rtC49 255
+rtC49 256
+rtC49 300
+rtC49 32767
+rtC49 32768
+rtC49 65535
+rtC49 65536
+rtC49 65537
+rtC49 -128
+rtC49 -129
+rtC49 -32768
+rtC49 -32769
+rtC49 2147483647
+rtC49 -2147483648
+rtC49 65407
+rtC49 -56
+rtC49 200
+rtC49 1000000007
+rtI49 0
+rtI49 1
+rtI49 2
+rtI49 3
+rtI49 -1
+rtI49 -2
+rtI49 127
+rtI49 128
+rtI49 129
+rtI49 254
+rtI49 255
+rtI49 256
+rtI49 300
+rtI49 32767
+rtI49 32768
+rtI49 65535
+rtI49 65536
+rtI49 65537
+rtI49 -128
+rtI49 -129
+rtI49 -32768
+rtI49 -32769
+rtI49 2147483647
+rtI49 -2147483648
+rtI49 65407
+rtI49 -56
+rtI49 200
+rtI49 1000000007
+rtJ49 0
+rtJ49 1
+rtJ49 2
+rtJ49 3
+rtJ49 -1
+rtJ49 -2
+rtJ49 127
+rtJ49 128
+rtJ49 129
+rtJ49 254
+rtJ49 255
+rtJ49 256
+rtJ49 300
+rtJ49 32767
+rtJ49 32768
+rtJ49 65535
+rtJ49 65536
+rtJ49 65537
+rtJ49 -128
+rtJ49 -129
+rtJ49 -32768
+rtJ49 -32769
+rtJ49 2147483647
+rtJ49 -2147483648
+rtJ49 65407
+rtJ49 -56
+rtJ49 200
+rtJ49 1000000007
+rtZ50 0
+rtZ50 1
+rtZ50 2
+rtZ50 3
+rtZ50 -1
+rtZ50 -2
+rtZ50 127
+rtZ50 128
+rtZ50 129
+rtZ50 254
+rtZ50 255
+rtZ50 256
+rtZ50 300
+rtZ50 32767
+rtZ50 32768
+rtZ50 65535
+rtZ50 65536
+rtZ50 65537
+rtZ50 -128
+rtZ50 -129
+rtZ50 -32768
+rtZ50 -32769
+rtZ50 2147483647
+rtZ50 -2147483648
+rtZ50 65407
+rtZ50 -56
+rtZ50 200
+rtZ50 1000000007
+rtB50 0
+rtB50 1
+rtB50 2
+rtB50 3
+rtB50 -1
+rtB50 -2
+rtB50 127
+rtB50 128
+rtB50 129
+rtB50 254
+rtB50 255
+rtB50 256
+rtB50 300
+rtB50 32767
+rtB50 32768
+rtB50 65535
+rtB50 65536
+rtB50 65537
+rtB50 -128
+rtB50 -129
+rtB50 -32768
+rtB50 -32769
+rtB50 2147483647
+rtB50 -2147483648
+rtB50 65407
+rtB50 -56
+rtB50 200
+rtB50 1000000007
+rtS50 0
+rtS50 1
+rtS50 2
+rtS50 3
+rtS50 -1
+rtS50 -2
+rtS50 127
+rtS50 128
+rtS50 129
+rtS50 254
+rtS50 255
+rtS50 256
+rtS50 300
+rtS50 32767
+rtS50 32768
+rtS50 65535
+rtS50 65536
+rtS50 65537
+rtS50 -128
+rtS50 -129
+rtS50 -32768
+rtS50 -32769
+rtS50 2147483647
+rtS50 -2147483648
+rtS50 65407
+rtS50 -56
+rtS50 200
+rtS50 1000000007
+rtC50 0
+rtC50 1
+rtC50 2
+rtC50 3
+rtC50 -1
+rtC50 -2
+rtC50 127
+rtC50 128
+rtC50 129
+rtC50 254
+rtC50 255
+rtC50 256
+rtC50 300
+rtC50 32767
+rtC50 32768
+rtC50 65535
+rtC50 65536
+rtC50 65537
+rtC50 -128
+rtC50 -129
+rtC50 -32768
+rtC50 -32769
+rtC50 2147483647
+rtC50 -2147483648
+rtC50 65407
+rtC50 -56
+rtC50 200
+rtC50 1000000007
+rtI50 0
+rtI50 1
+rtI50 2
+rtI50 3
+rtI50 -1
+rtI50 -2
+rtI50 127
+rtI50 128
+rtI50 129
+rtI50 254
+rtI50 255
+rtI50 256
+rtI50 300
+rtI50 32767
+rtI50 32768
+rtI50 65535
+rtI50 65536
+rtI50 65537
+rtI50 -128
+rtI50 -129
+rtI50 -32768
+rtI50 -32769
+rtI50 2147483647
+rtI50 -2147483648
+rtI50 65407
+rtI50 -56
+rtI50 200
+rtI50 1000000007
+rtJ50 0
+rtJ50 1
+rtJ50 2
+rtJ50 3
+rtJ50 -1
+rtJ50 -2
+rtJ50 127
+rtJ50 128
+rtJ50 129
+rtJ50 254
+rtJ50 255
+rtJ50 256
+rtJ50 300
+rtJ50 32767
+rtJ50 32768
+rtJ50 65535
+rtJ50 65536
+rtJ50 65537
+rtJ50 -128
+rtJ50 -129
+rtJ50 -32768
+rtJ50 -32769
+rtJ50 2147483647
+rtJ50 -2147483648
+rtJ50 65407
+rtJ50 -56
+rtJ50 200
+rtJ50 1000000007
+rtZ52 0
+rtZ52 1
+rtZ52 2
+rtZ52 3
+rtZ52 -1
+rtZ52 -2
+rtZ52 127
+rtZ52 128
+rtZ52 129
+rtZ52 254
+rtZ52 255
+rtZ52 256
+rtZ52 300
+rtZ52 32767
+rtZ52 32768
+rtZ52 65535
+rtZ52 65536
+rtZ52 65537
+rtZ52 -128
+rtZ52 -129
+rtZ52 -32768
+rtZ52 -32769
+rtZ52 2147483647
+rtZ52 -2147483648
+rtZ52 65407
+rtZ52 -56
+rtZ52 200
+rtZ52 1000000007
+rtB52 0
+rtB52 1
+rtB52 2
+rtB52 3
+rtB52 -1
+rtB52 -2
+rtB52 127
+rtB52 128
+rtB52 129
+rtB52 254
+rtB52 255
+rtB52 256
+rtB52 300
+rtB52 32767
+rtB52 32768
+rtB52 65535
+rtB52 65536
+rtB52 65537
+rtB52 -128
+rtB52 -129
+rtB52 -32768
+rtB52 -32769
+rtB52 2147483647
+rtB52 -2147483648
+rtB52 65407
+rtB52 -56
+rtB52 200
+rtB52 1000000007
+rtS52 0
+rtS52 1
+rtS52 2
+rtS52 3
+rtS52 -1
+rtS52 -2
+rtS52 127
+rtS52 128
+rtS52 129
+rtS52 254
+rtS52 255
+rtS52 256
+rtS52 300
+rtS52 32767
+rtS52 32768
+rtS52 65535
+rtS52 65536
+rtS52 65537
+rtS52 -128
+rtS52 -129
+rtS52 -32768
+rtS52 -32769
+rtS52 2147483647
+rtS52 -2147483648
+rtS52 65407
+rtS52 -56
+rtS52 200
+rtS52 1000000007
+rtC52 0
+rtC52 1
+rtC52 2
+rtC52 3
+rtC52 -1
+rtC52 -2
+rtC52 127
+rtC52 128
+rtC52 129
+rtC52 254
+rtC52 255
+rtC52 256
+rtC52 300
+rtC52 32767
+rtC52 32768
+rtC52 65535
+rtC52 65536
+rtC52 65537
+rtC52 -128
+rtC52 -129
+rtC52 -32768
+rtC52 -32769
+rtC52 2147483647
+rtC52 -2147483648
+rtC52 65407
+rtC52 -56
+rtC52 200
+rtC52 1000000007
+rtI52 0
+rtI52 1
+rtI52 2
+rtI52 3
+rtI52 -1
+rtI52 -2
+rtI52 127
+rtI52 128
+rtI52 129
+rtI52 254
+rtI52 255
+rtI52 256
+rtI52 300
+rtI52 32767
+rtI52 32768
+rtI52 65535
+rtI52 65536
+rtI52 65537
+rtI52 -128
+rtI52 -129
+rtI52 -32768
+rtI52 -32769
+rtI52 2147483647
+rtI52 -2147483648
+rtI52 65407
+rtI52 -56
+rtI52 200
+rtI52 1000000007
+rtJ52 0
+rtJ52 1
+rtJ52 2
+rtJ52 3
+rtJ52 -1
+rtJ52 -2
+rtJ52 127
+rtJ52 128
+rtJ52 129
+rtJ52 254
+rtJ52 255
+rtJ52 256
+rtJ52 300
+rtJ52 32767
+rtJ52 32768
+rtJ52 65535
+rtJ52 65536
+rtJ52 65537
+rtJ52 -128
+rtJ52 -129
+rtJ52 -32768
+rtJ52 -32769
+rtJ52 2147483647
+rtJ52 -2147483648
+rtJ52 65407
+rtJ52 -56
+rtJ52 200
+rtJ52 1000000007
+rtZ 0
+rtZ 1
+rtZ 2
+rtZ 3
+rtZ -1
+rtZ -2
+rtZ 127
+rtZ 128
+rtZ 129
+rtZ 254
+rtZ 255
+rtZ 256
+rtZ 300
+rtZ 32767
+rtZ 32768
+rtZ 65535
+rtZ 65536
+rtZ 65537
+rtZ -128
+rtZ -129
+rtZ -32768
+rtZ -32769
+rtZ 2147483647
+rtZ -2147483648
+rtZ 65407
+rtZ -56
+rtZ 200
+rtZ 1000000007
+rtB 0
+rtB 1
+rtB 2
+rtB 3
+rtB -1
+rtB -2
+rtB 127
+rtB 128
+rtB 129
+rtB 254
+rtB 255
+rtB 256
+rtB 300
+rtB 32767
+rtB 32768
+rtB 65535
+rtB 65536
+rtB 65537
+rtB -128
+rtB -129
+rtB -32768
+rtB -32769
+rtB 2147483647
+rtB -2147483648
+rtB 65407
+rtB -56
+rtB 200
+rtB 1000000007
+rtS 0
+rtS 1
+rtS 2
+rtS 3
+rtS -1
+rtS -2
+rtS 127
+rtS 128
+rtS 129
+rtS 254
+rtS 255
+rtS 256
+rtS 300
+rtS 32767
+rtS 32768
+rtS 65535
+rtS 65536
+rtS 65537
+rtS -128
+rtS -129
+rtS -32768
+rtS -32769
+rtS 2147483647
+rtS -2147483648
+rtS 65407
+rtS -56
+rtS 200
+rtS 1000000007
+rtC 0
+rtC 1
+rtC 2
+rtC 3
+rtC -1
+rtC -2
+rtC 127
+rtC 128
+rtC 129
+rtC 254
+rtC 255
+rtC 256
+rtC 300
+rtC 32767
+rtC 32768
+rtC 65535
+rtC 65536
+rtC 65537
+rtC -128
+rtC -129
+rtC -32768
+rtC -32769
+rtC 2147483647
+rtC -2147483648
+rtC 65407
+rtC -56
+rtC 200
+rtC 1000000007
+rtI 0
+rtI 1
+rtI 2
+rtI 3
+rtI -1
+rtI -2
+rtI 127
+rtI 128
+rtI 129
+rtI 254
+rtI 255
+rtI 256
+rtI 300
+rtI 32767
+rtI 32768
+rtI 65535
+rtI 65536
+rtI 65537
+rtI -128
+rtI -129
+rtI -32768
+rtI -32769
+rtI 2147483647
+rtI -2147483648
+rtI 65407
+rtI -56
+rtI 200
+rtI 1000000007
+rtJ 0
+rtJ 1
+rtJ 2
+rtJ 3
+rtJ -1
+rtJ -2
+rtJ 127
+rtJ 128
+rtJ 129
+rtJ 254
+rtJ 255
+rtJ 256
+rtJ 300
+rtJ 32767
+rtJ 32768
+rtJ 65535
+rtJ 65536
+rtJ 65537
+rtJ -128
+rtJ -129
+rtJ -32768
+rtJ -32769
+rtJ 2147483647
+rtJ -2147483648
+rtJ 65407
+rtJ -56
+rtJ 200
+rtJ 1000000007
+sum rtZ49 -70000 70000
+sum rtB49 -70000 70000
+sum rtS49 -70000 70000
+sum rtC49 -70000 70000
+sum rtZ -70000 70000
+sum rtB -70000 70000
+sum rtS -70000 70000
+sum rtC -70000 70000
+# the zeros of a new object, the frame, two stores, a null receiver (with the IR's check.nonnull as a step, and bare: the operation's own test),
+# the value evaluated before the receiver is tested, an array field, an object field, a null field of a new object, an application exception
+fresh
+frame 0
+frame 126
+frame 65534
+frame -3
+frame 2147483646
+twice 300 -129
+twice 1 2
+getNull
+getNullBare
+putNull 0
+putNull 300
+putNullBare -1
+putOrder 0
+putOrder 1
+putOrder -7
+putOrderBare 0
+putOrderBare 2
+arrField 5
+arrField -2147483648
+arrNull
+nested 300
+nested -129
+nested 0
+nestedNull
+throwApp 0
+throwApp 1
+throwApp 2
+throwApp 3
+throwApp 4
+throwApp -1
+chain p.A$MyExn
+chain p.A$1
+chain p.E
+chain p.F
+chain java.lang.Throwable
+chain java.lang.Exception
+chain java.lang.RuntimeException
+chain java.lang.NullPointerException
+chain java.lang.ArithmeticException
+chain java.lang.IndexOutOfBoundsException
+chain java.lang.ArrayIndexOutOfBoundsException
+chain java.lang.NegativeArraySizeException
+chain java.lang.ArrayStoreException
+chain java.lang.IllegalArgumentException
+chain java.lang.IllegalStateException
+chain java.lang.UnsupportedOperationException
+encode p.A$MyExn
+encode p.A$1
+encode review.FieldOps$1
+encode java.lang.NullPointerException
+encode p.Ä
+encode p..A
+encode 1p.A
+encode p/A
+# the assembled fixture FieldOps.asm (run.sh builds it with achates fixtures build and passes its directory): the same shapes as the probes above
+fx byteRt 0
+fx byteRt 1
+fx byteRt 2
+fx byteRt 3
+fx byteRt -1
+fx byteRt 128
+fx byteRt 255
+fx byteRt 300
+fx byteRt 32768
+fx byteRt 65535
+fx byteRt 65536
+fx byteRt -129
+fx byteRt -32769
+fx byteRt 2147483647
+fx byteRt -2147483648
+fx shortRt 0
+fx shortRt 1
+fx shortRt 2
+fx shortRt 3
+fx shortRt -1
+fx shortRt 128
+fx shortRt 255
+fx shortRt 300
+fx shortRt 32768
+fx shortRt 65535
+fx shortRt 65536
+fx shortRt -129
+fx shortRt -32769
+fx shortRt 2147483647
+fx shortRt -2147483648
+fx charRt 0
+fx charRt 1
+fx charRt 2
+fx charRt 3
+fx charRt -1
+fx charRt 128
+fx charRt 255
+fx charRt 300
+fx charRt 32768
+fx charRt 65535
+fx charRt 65536
+fx charRt -129
+fx charRt -32769
+fx charRt 2147483647
+fx charRt -2147483648
+fx boolRt 0
+fx boolRt 1
+fx boolRt 2
+fx boolRt 3
+fx boolRt -1
+fx boolRt 128
+fx boolRt 255
+fx boolRt 300
+fx boolRt 32768
+fx boolRt 65535
+fx boolRt 65536
+fx boolRt -129
+fx boolRt -32769
+fx boolRt 2147483647
+fx boolRt -2147483648
+fx intRt 0
+fx intRt 1
+fx intRt 2
+fx intRt 3
+fx intRt -1
+fx intRt 128
+fx intRt 255
+fx intRt 300
+fx intRt 32768
+fx intRt 65535
+fx intRt 65536
+fx intRt -129
+fx intRt -32769
+fx intRt 2147483647
+fx intRt -2147483648
+fx longRt 0
+fx longRt 1
+fx longRt 2
+fx longRt 3
+fx longRt -1
+fx longRt 128
+fx longRt 255
+fx longRt 300
+fx longRt 32768
+fx longRt 65535
+fx longRt 65536
+fx longRt -129
+fx longRt -32769
+fx longRt 2147483647
+fx longRt -2147483648
+fx frame 0
+fx frame 126
+fx frame -3
+fx twice 300 -129
+fx fresh
+fx getNull
+fx putNull 300
+fx putOrder 0
+fx putOrder 5
+fx arrField 9
+fx throwIt -1
+fx throwIt 0
+fx throwIt 7
+fx throwAnon -3
+fx throwAnon 2

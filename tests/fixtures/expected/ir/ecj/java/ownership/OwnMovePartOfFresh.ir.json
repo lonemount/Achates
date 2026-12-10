@@ -1,0 +1,31 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnMovePartOfFresh#partOfFresh([[I)[[I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[[I"},
+        {"name":"g","type":"[[I"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.newsize","length":{"k":"const","type":"I","value":"2"},"line":19},
+        {"k":"check.newsize","length":{"k":"const","type":"I","value":"3"},"line":19},
+        {"k":"assign","local":"t1","value":{"k":"multianewarray","type":"[[I","lengths":[{"k":"const","type":"I","value":"2"},{"k":"const","type":"I","value":"3"}]},"line":19},
+        {"k":"assign","local":"g","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":19},
+        {"k":"check.nonnull","place":{"k":"local","name":"g"},"line":20},
+        {"k":"check.index","array":{"k":"local","name":"g"},"index":{"k":"const","type":"I","value":"0"},"line":20},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"g"},"index":{"k":"const","type":"I","value":"0"}}},"line":20},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":20},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"},"line":20},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"load","place":{"k":"local","name":"t2"}},"line":20},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"g"}},"line":21}
+      ]
+    }
+  ]
+}

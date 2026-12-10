@@ -1,0 +1,43 @@
+# K (d), the reviewer's own run 1 (mutation/key-check.sh a8f36156 /var/tmp/m5-f2-rv2-K.iPIaj1YS), stopped in K0 by F40
+## stdout
+F self-test: unknown fields stopped; missing len/elem refused; new bound covered; 56 kinds
+F self-test: unknown fields stopped; missing len/elem refused; new bound covered; 56 kinds
+K0 F	56 kinds	12 fixtures
+K0 case PASS	P27 missing runner deep_modules
+K0 case PASS	P27 missing runner deep_all_modules
+K0 case PASS	P37 same store's memo pattern
+K0 case PASS	P37 repeated listing omits exactly its own memo hits
+K0 P37 counts	8	6	8	8	hits=[gradle test (excluding deep, gate), lake build AchatesExec]
+K0 case PASS	P37 separate stores equal by name
+K0 case PASS	P37 store pattern same-first
+K0 case PASS	P37 store pattern same-second
+K0 case PASS	P37 store pattern separate-a
+K0 case PASS	P37 store pattern separate-b
+K0 case PASS	P37 route swallowed refusal
+K0 case PASS	P37 swallowed refusal stops the judge
+K0 case PASS	P37 planted real row found
+K0 first-step cases: all pass
+K0 listing	A-t0-none-1700000000	8 commands	9 rows	add6ae31ffd323f05137fb3fb414509854f9639911d22a292f0a05a24f7ccfe9
+K0 listing	A-t0-none-1700000001	8 commands	9 rows	0d6f6245b88263c08c02d1e362332e9ec08db2607bb8638ae642368ed6d764b3
+K0 listing	A-gate-none-1700000000	109 commands	110 rows	9dae3334c0b899b4179a2b0b779b15bac49a31cd88173ee3b159117dec3f15ea
+## stderr
+STOP: K(d): java.io.IOException: A-gate-none-1700000001 listing: exit 2
+## A-gate-none-1700000001/listing.err
+domain: abi 6, {read=28, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+STOP: store functions differ: bg_begin
+cost_file
+cost_record
+install_cli
+memo_entry
+memo_path
+memo_step
+reads_loaded_state
+step_cost
+## SHA256SUMS
+d7f6070a7f4d2fd04a1f0950532935d2f9e182ad6216a1d604fec99f483b7be9  case-same-first.listing
+7e4f5202522c1643b4e13efc81354c5d42523d61b3f34f681898dc1c9819c0cd  case-same-second.listing
+72b5e10f053254384a6a829a872e3e1dc2b675dbe07ff23acb503fefdfad0042  case-separate-a.listing
+704374bbe05cc357f6532c711f7c707c9343f925696e7e639381abf53e2ca61a  case-separate-b.listing
+add6ae31ffd323f05137fb3fb414509854f9639911d22a292f0a05a24f7ccfe9  A-t0-none-1700000000.listing
+0d6f6245b88263c08c02d1e362332e9ec08db2607bb8638ae642368ed6d764b3  A-t0-none-1700000001.listing
+9dae3334c0b899b4179a2b0b779b15bac49a31cd88173ee3b159117dec3f15ea  A-gate-none-1700000000.listing

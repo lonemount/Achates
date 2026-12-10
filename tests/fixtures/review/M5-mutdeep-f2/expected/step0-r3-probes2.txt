@@ -1,0 +1,77 @@
+== elan: elan 4.2.4 (227caca13 2026-08-25); the proxies in /cache/elan/bin are one binary: 1 inode(s)
+(i) one `lake --version` in a new project directory: exit 0; known-projects now has 1 line(s): <work>/p/one
+(ii) known-projects read only: exit 0; the new directory recorded: 0 (the failed write is ignored)
+(iii) ELAN_HOME read only, the file writable: exit 0; recorded: 1; inode before 29012315, after 29012315 (written in place, not by a rename)
+(iv) two loops of 100 calls each, at once, each call in a new directory: failed calls a=0 b=0; of the 200 new directories 76 not recorded; of the 20,000 lines before, 20000 lost; 0 line(s) that are no path written (torn)
+(v) the host's /cache/elan/known-projects (read only here): 3658 lines, 341620 bytes; lines under a RunCatalog scratch (achates-mutants-): 0; under a diff-root or jp-root: 1; a fixture pack or a generated chunk: 2847
+    lines that are empty or not one path (no leading /, or a second checkout or /tmp path inside): 2; the non-empty ones, cut at 160 bytes:
+      /home/wenye/projects/codetrans/achates/wt/M5-t0cost-f1/build/fixtures-lean/ecj/java/spec/ConvI2Lenye/projects/codetrans/achates/wt/M5-T10b/lean
+== jvm: HOME, TMPDIR, XDG_CACHE_HOME and -Djava.io.tmpdir in its own directory
+user.home=/home/agent java.io.tmpdir=<work>/jvm/tmp pid=5850
+while it ran: /tmp/hsperfdata_agent/<pid>: present; its own home, tmp and cache hold 0 file(s)
+== seed: A and B are two roots, each with its own lean/ (answer 1 in A, 2 in B); the package directory is made and built in A
+-- lake build in A/lean, output through a pipe (MC4's Lake job lines):
+info: Achates: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/3] Built AchatesExec (<t>)
+Build completed successfully (3 jobs).
+-- lake build of the package in A, through a pipe:
+info: gen: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [4/9] Built AchatesExec:c.o (<t>)
+✔ [5/9] Built Funs (<t>)
+✔ [6/9] Built Funs:c.o (<t>)
+✔ [7/9] Built Main (<t>)
+✔ [8/9] Built Main:c.o (<t>)
+✔ [9/9] Built main:exe (<t>)
+Build completed successfully (9 jobs).
+A's package runs: answer=1; its lake-manifest.json names: <work>/seed/A/lean
+-- the package directory copied to B (cp -a A/build B/build), its lakefile's path rewritten to B/lean, as LeanPackage.write does:
+path = "<work>/seed/B/lean"
+Build completed successfully (9 jobs).
+B's package runs: answer=1 (1 is A's lean/, 2 would be B's); its lake-manifest.json names: <work>/seed/A/lean
+-- a module of B's package changed (as a patched emitter writes it: answer + 10), and A's object of AchatesExec removed:
+✔ [4/9] Built AchatesExec:c.o (<t>)
+✔ [5/9] Built Funs (<t>)
+✔ [6/9] Built Funs:c.o (<t>)
+✔ [7/9] Built Main (<t>)
+✔ [8/9] Built Main:c.o (<t>)
+✔ [9/9] Built main:exe (<t>)
+Build completed successfully (9 jobs).
+B's package runs: answer=11 (11: built against A's lean/; 12 would be B's)
+A/lean/.lake objects before and after B's build (path inode mtime):
+    1,3c1,3
+    < build/ir/AchatesExec.c.o.export 29133187 1791736325.8856588750
+    < build/ir/AchatesExec.c.o.export.hash 29133188 1791736325.8905585390
+    < build/ir/AchatesExec.c.o.export.trace 29133189 1791736325.8906926590
+    ---
+    > build/ir/AchatesExec.c.o.export 29133187 1791736327.6496072780
+    > build/ir/AchatesExec.c.o.export.hash 29133188 1791736327.6539040380
+    > build/ir/AchatesExec.c.o.export.trace 29133189 1791736327.6540505470
+-- A's root removed (as a stand-in's directory is removed when it ends), B's package built again:
+error: Achates: package directory not found: <work>/seed/A/lean
+lake exit 1
+-- control: the same package written fresh in B (no copied .lake or manifest):
+B's fresh package runs: answer=2; its lake-manifest.json names: <work>/seed/B/lean
+-- C: a root whose lean/ is a copy of A's (same content); A's package directory copied in, lakefile rewritten, lake-manifest.json removed:
+info: gen: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Build completed successfully (9 jobs).
+C's package runs: answer=1; its lake-manifest.json names: <work>/seed/C/lean (the jobs it ran are listed above)
+== tripwire: a scratch checkout; the state is `git --no-optional-locks status --porcelain=v1 -uall`
+baseline: status e3b0c44298fc1c14, L.java 4f4adb6789fe8b57
+(a) L.java edited, before a commit:      status b9ef9ec39eeddad4, L.java 3c268822c1dfb03f
+    the same edit committed:              status e3b0c44298fc1c14, L.java 3c268822c1dfb03f
+(b) a merge of another branch:           status e3b0c44298fc1c14, L.java f7c70bc6d1cb595f
+(c) reset --hard to two commits back:    status e3b0c44298fc1c14, L.java 4f4adb6789fe8b57
+(d) an ignored file (lean/.lake/.../A.olean) written, then rewritten: status e3b0c44298fc1c14, then e3b0c44298fc1c14
+(e) a file of shared/ renamed away and back: (path size mtime inode) <work>/tripwire/shared/f 7 1791736331.337499612 29361886 / <work>/tripwire/shared/f 7 1791736331.337499612 29361886; a reader between the two saw it absent
+== cli: one `achates diff` (one generated program), HOME, TMPDIR, XDG_CACHE_HOME and java.io.tmpdir in its own directory, cwd its own
+tests/fixtures/review/M5-mutdeep-f2/probes2.sh: line 270: <repo>/build/rv2md2-4330-1791736311/cli/paused: No such file or directory
+stopped at: not reached
+new entries in /tmp/hsperfdata_agent while it ran (this command's JVMs among them): none
+its own home, tmp and cache: 
+under the passwd home /home/agent, newer than the start, outside .claude*: 
+under <repo> outside build/ and the root, newer than the start: 
+exit 1 (3: ended by Pause at prepare, before any Lean build)
+probes2: record in <work>/record.txt

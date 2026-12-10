@@ -1,0 +1,6 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtEqualsOpKt#eq([I[I)Z at=14 line=28
+-- site: caller=ownership.OwnKtEqualsOpKt#ne([I[I)Z at=14 line=30
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,84 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "aefe441d78657eede57ec25e139a25debb0eee8ed8a69bfa8f44727329053f59",
+  "methods": [
+    {
+      "id": "review.ExnShapes#error()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":0,"line":73},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Error#<init>(Ljava/lang/String;)V","at":6,"line":73}
+      ]
+    },
+    {
+      "id": "review.ExnShapes#io()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":0,"line":77},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.IOException#<init>()V","at":4,"line":77}
+      ]
+    },
+    {
+      "id": "review.ExnShapes#message(Z)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":8,"line":64},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":13,"line":64}
+      ]
+    },
+    {
+      "id": "review.ExnShapes#nested()V",
+      "lean": "review.ExnShapes.nested",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ExnShapes#statement()V",
+      "lean": "review.ExnShapes.statement",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ExnShapes#stored()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":7,"line":68},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":8,"line":69},
+        {"code":"UNSUPPORTED_INSN","detail":"athrow","at":9,"line":69}
+      ]
+    },
+    {
+      "id": "review.ExnShapes#ternary(Z)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"goto","at":11,"line":60},
+        {"code":"UNSUPPORTED_INSN","detail":"invokespecial","at":18,"line":60},
+        {"code":"UNSUPPORTED_INSN","detail":"athrow","at":21,"line":60}
+      ]
+    },
+    {
+      "id": "review.ExnShapes#twoArms(Z)V",
+      "lean": "review.ExnShapes.twoArms",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

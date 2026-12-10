@@ -1,0 +1,68 @@
+# M5-cpubudget, diff review round 3 (2026-10-09): run.sh on the branch at e7abad14 (check 5, round 3's guard, added), then the same
+# run.sh on a scratch root whose supervisor parses the stat from the first ')' (the plant: indexOf for lastIndexOf in the walk, every
+# other file the branch's, tests/ symlinked), then tools/fixed.py on the branch. A record, not a pin (pids, walls and loads change).
+# The CPU is the container's (cgroup usage_usec) over the run: the set's cost in the gate.
+$ cat /proc/loadavg
+9.43 15.70 21.29 12/1354 9477
+$ bash tests/fixtures/review/M5-cpubudget/run.sh .
+== 0. the supervisor compiles
+== 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+   (a) a helper that ignores TERM and reaps the children it forks; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=5.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 1 of 2)
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 2 of 2)
+   (c) the helper of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=7.0 limit=2 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+== 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+   orphaned when the tier's bash exits with no verdict (round 2: the walk must signal it, not try to reap it)
+   | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+== 3. guard: the same process with its main thread kept
+   | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+== 4. a process whose name is not UTF-8 (D3, round 2): the walk must not drop a process by its name
+   (a) sleep run by a name of 14 ASCII bytes and an e-acute, cut by the kernel to 15 bytes; processes_end ends it
+   (b) a process that names itself with a Latin-1 byte; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+   (c) the process of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=2.1 limit=2 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+== 5. guard (round 3): a name that imitates the stat's fields; the walk must read them after the last ')'
+   (a) a process named 'm5cb) Z 1 '; processes_end ends it
+   (b) the same process; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+M5-cpubudget review: all checks pass
+exit 0
+container CPU over the run: 18805 ms
+
+$ cat /proc/loadavg
+9.00 14.83 20.77 15/1348 26420
+$ bash tests/fixtures/review/M5-cpubudget/run.sh <scratch root>
+== 0. the supervisor compiles
+== 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+   (a) a helper that ignores TERM and reaps the children it forks; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=5.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 1 of 2)
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 2 of 2)
+   (c) the helper of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=7.0 limit=2 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+== 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+   orphaned when the tier's bash exits with no verdict (round 2: the walk must signal it, not try to reap it)
+   | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+== 3. guard: the same process with its main thread kept
+   | total FAILED, no verdict wall=0.4 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+== 4. a process whose name is not UTF-8 (D3, round 2): the walk must not drop a process by its name
+   (a) sleep run by a name of 14 ASCII bytes and an e-acute, cut by the kernel to 15 bytes; processes_end ends it
+   (b) a process that names itself with a Latin-1 byte; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=0.4 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+   (c) the process of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=2.0 limit=2 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+== 5. guard (round 3): a name that imitates the stat's fields; the walk must read them after the last ')'
+   (a) a process named 'm5cb) Z 1 '; processes_end ends it
+   FAIL paren name (a): at E, processes_end returned and the helper: '0 running' (wanted '0 ended')
+   FAIL paren name (a): the tier's helper (pid 40422) still runs after the supervisor exited
+   (b) the same process; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+   FAIL paren name (b): the tier's helper (pid 40449) still runs after the supervisor exited
+M5-cpubudget review: 3 check(s) FAILED
+exit 1
+
+$ python3 -I -S tools/fixed.py scripts/GateSupervisor.java <out>; cmp scripts/GateSupervisor.java <out>
+identical: round 3 has all three corrections, so --fixed runs the branch's supervisor

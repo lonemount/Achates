@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+index f6b164ed0..de812a210 100644
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1261,7 +1261,7 @@ final class Translator {
+                 yield new Text(scope.get(p.name()), true);
+             }
+             case Ir.Unop u -> app(java(u.op().name()), expr(u.arg(), steps, line));
+-            case Ir.Conv c -> app(java(c.op().name()), expr(c.arg(), steps, line));
++            case Ir.Conv c -> app(java(c.op() == Ir.ConvOp.i2b ? "i2s" : c.op().name()), expr(c.arg(), steps, line));
+             case Ir.Binop b -> {
+                 Text left = expr(b.left(), steps, line);
+                 Text right = expr(b.right(), steps, line);

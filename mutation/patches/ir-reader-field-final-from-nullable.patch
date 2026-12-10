@@ -1,0 +1,13 @@
+diff --git a/frontend/ir/src/main/java/achates/ir/IrReader.java b/frontend/ir/src/main/java/achates/ir/IrReader.java
+index 09845e4..8ff216e 100644
+--- a/frontend/ir/src/main/java/achates/ir/IrReader.java
++++ b/frontend/ir/src/main/java/achates/ir/IrReader.java
+@@ -88,7 +88,7 @@ public final class IrReader {
+         List<Ir.FieldRecord> fields = new ArrayList<>();
+         for (Node n : arr(o, "fields")) {
+             Obj f = (Obj) n;
+-            fields.add(new Ir.FieldRecord(str(f, "name"), str(f, "type"), bool(f, "final"), bool(f, "nullable"), bool(f, "unsigned")));
++            fields.add(new Ir.FieldRecord(str(f, "name"), str(f, "type"), bool(f, "nullable"), bool(f, "nullable"), bool(f, "unsigned")));
+         }
+         boolean marked = o.members().containsKey("sealed");
+         List<String> permitted = marked ? arr(o, "permitted").stream().map(n -> ((Str) n).value()).toList() : List.of();

@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+index f6b164ed0..166337a2d 100644
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -400,7 +400,7 @@ final class Translator {
+                 }
+                 case Ir.CheckDivisor c -> {
+                     Text d = expr(c.divisor(), steps, line);
+-                    step(steps, java("checkDivisor") + " " + d.arg(), line);
++                    if (!(c.divisor() instanceof Ir.Const)) step(steps, java("checkDivisor") + " " + d.arg(), line);
+                 }
+                 case Ir.CheckNonNull c -> step(steps, java("checkNonnull") + " " + scope.get(Heap.local(c.place())), line);
+                 case Ir.CheckIndex c -> {

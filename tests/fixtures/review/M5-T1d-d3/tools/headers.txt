@@ -1,0 +1,41 @@
+# Header cases of M5-T1d-d3's choice rule (docs/fixture-format.md 3, 6.1 and the sentence under its table, 6.2, 8), read from the text by
+# the reviewer: "<name> | <verdict> | <reason> | <evidence> | <witness, or -> | <ok, or the first lint code>". run.sh writes one .asm
+# fixture per line in a scratch root (header only; never built) and compares `achates fixtures lint --with-waiting` with the last column.
+# MUTABLE_STATIC alone: static-write (one plain witness) or static-read (no witness); none, neither, or both is evidence-mismatch.
+read          | REJECT | MUTABLE_STATIC | static-read | - | ok
+readWitness   | REJECT | MUTABLE_STATIC | static-read | H#run | witness-forbidden
+readKindWit   | REJECT | MUTABLE_STATIC | static-read | static-read=H#run | bad-witness
+write         | REJECT | MUTABLE_STATIC | static-write | H#run | ok
+writeNoWit    | REJECT | MUTABLE_STATIC | static-write | - | missing-field
+none          | REJECT | MUTABLE_STATIC | none | - | evidence-mismatch
+both          | REJECT | MUTABLE_STATIC | static-read, static-write | H#run | evidence-mismatch
+neither       | REJECT | MUTABLE_STATIC | monitor | H#run | evidence-mismatch
+readNone      | REJECT | MUTABLE_STATIC | static-read, none | - | bad-evidence
+twice         | REJECT | MUTABLE_STATIC | static-read, static-read | - | bad-evidence
+upper         | REJECT | MUTABLE_STATIC | Static-Read | - | bad-evidence
+# beside a `none` code the derived sets are the same two
+ext           | REJECT | MUTABLE_STATIC, UNKNOWN_EXTERNAL:review/H.f()V | static-read | - | ok
+extWrite      | REJECT | UNKNOWN_EXTERNAL:review/H.f()V, MUTABLE_STATIC | static-write | H#run | ok
+# beside STATIC_ARRAY_WRITE: static-write, or static-read and static-write, with one plain witness each time
+arr           | REJECT | MUTABLE_STATIC, STATIC_ARRAY_WRITE | static-write | H#run | ok
+arrBoth       | REJECT | MUTABLE_STATIC, STATIC_ARRAY_WRITE | static-read, static-write | H#run | ok
+arrBothNoWit  | REJECT | MUTABLE_STATIC, STATIC_ARRAY_WRITE | static-read, static-write | - | missing-field
+arrBothKinded | REJECT | MUTABLE_STATIC, STATIC_ARRAY_WRITE | static-read, static-write | static-write=H#run | witness-form
+arrRead       | REJECT | MUTABLE_STATIC, STATIC_ARRAY_WRITE | static-read | - | evidence-mismatch
+# STATIC_ARRAY_WRITE, and every other row, has no choice
+arrOnlyRead   | REJECT | STATIC_ARRAY_WRITE | static-read | - | evidence-mismatch
+arrOnlyBoth   | REJECT | STATIC_ARRAY_WRITE | static-read, static-write | H#run | evidence-mismatch
+aliasRead     | REJECT | ALIAS_STORE | static-read, monitor | H#run | evidence-mismatch
+floatRead     | REJECT | FLOAT | static-read | - | evidence-mismatch
+clinitRead    | REJECT | CLINIT_SIDE_EFFECT | static-read | - | evidence-mismatch
+identRead     | REJECT | IDENTITY | static-read, shared-vs-copied | H#run | evidence-mismatch
+accept        | ACCEPT | - | static-read | - | evidence-mismatch
+# beside a witness kind: one plain witness for the one kind that needs it, kind=witness pairs for two
+alias         | REJECT | MUTABLE_STATIC, ALIAS_STORE | static-read, monitor | H#run | ok
+aliasNoWit    | REJECT | MUTABLE_STATIC, ALIAS_STORE | static-read, monitor | - | missing-field
+aliasWrite    | REJECT | MUTABLE_STATIC, ALIAS_STORE | static-write, monitor | monitor=H#run, static-write=H#put | ok
+aliasOnlyRead | REJECT | MUTABLE_STATIC, ALIAS_STORE | static-read | - | evidence-mismatch
+ident         | REJECT | MUTABLE_STATIC, IDENTITY | static-read, shared-vs-copied | H#same | ok
+three         | REJECT | MUTABLE_STATIC, ALIAS_STORE, IDENTITY | static-read, monitor, shared-vs-copied | monitor=H#run, shared-vs-copied=H#same | ok
+threePlain    | REJECT | MUTABLE_STATIC, ALIAS_STORE, IDENTITY | static-read, monitor, shared-vs-copied | H#run | witness-form
+threeReadWit  | REJECT | MUTABLE_STATIC, ALIAS_STORE, IDENTITY | static-read, monitor, shared-vs-copied | monitor=H#run, shared-vs-copied=H#same, static-read=H#x | bad-witness

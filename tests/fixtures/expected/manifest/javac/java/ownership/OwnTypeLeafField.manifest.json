@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "ee7a58936840cb4001050944bf96d7aae55df85f9479dcfb404de7a414b1dda8",
+  "methods": [
+    {
+      "id": "ownership.Ctr#<init>(I)V",
+      "lean": "ownership.Ctr.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafField#frameK(Lownership/Frame;)I",
+      "lean": "ownership.OwnTypeLeafField.frameK",
+      "status": "ACCEPTED",
+      "reads": ["f"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(f)","unshared(f)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafField#outerZ(Lownership/Outer;)I",
+      "lean": "ownership.OwnTypeLeafField.outerZ",
+      "status": "ACCEPTED",
+      "reads": ["o"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(o)","unshared(o)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafField#setFieldCtr(Lownership/Frame;I)V",
+      "lean": "ownership.OwnTypeLeafField.setFieldCtr",
+      "status": "ACCEPTED",
+      "reads": ["f"],
+      "writes": ["f"],
+      "returns": {"kind":"void","updated":["f"]},
+      "assumes": ["nonnull(f)","unshared(f)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafField#storeCtr(Lownership/Frame;I)V",
+      "lean": "ownership.OwnTypeLeafField.storeCtr",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["f"],
+      "returns": {"kind":"void","updated":["f"]},
+      "assumes": ["nonnull(f)","unshared(f)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Ctr#<init>(I)V"],
+      "hazards": []
+    }
+  ]
+}

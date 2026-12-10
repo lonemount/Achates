@@ -1,0 +1,15 @@
+method review.WideSlots#f(IJ)I
+params p0:I p1:J
+ret I
+locals l300:I l301:J
+block 0 at 0
+  assign l300 := (load p0)
+  assign l301 := (load p1)
+  assign l300 := (iadd (load l300) (const I -30000))
+  branch (icmple (load l300) (const I 0)) taken 2 fall 1
+block 1 at 23
+  return (load l300)
+  exit
+block 2 at 28
+  return (iadd (ineg (load l300)) (l2i (load l301)))
+  exit

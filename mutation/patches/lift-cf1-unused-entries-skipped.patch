@@ -1,0 +1,64 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ClassFiles.java b/frontend/lift/src/main/java/achates/lift/ClassFiles.java
+--- a/frontend/lift/src/main/java/achates/lift/ClassFiles.java
++++ b/frontend/lift/src/main/java/achates/lift/ClassFiles.java
+@@ -52,6 +52,9 @@
+         private String[] utf;
+         private int major;
+         private int minor;
++        private final Set<Integer> nonstandard = new HashSet<>();
++        private final java.util.Map<Integer, Integer> classNames = new java.util.HashMap<>();
++        private boolean namesOnly;
+         /** CF6: each index's tag, 0 at index 0 and at the index after a CONSTANT_Long or CONSTANT_Double. */
+         private byte[] tags;
+         /** CF6: each CONSTANT_Dynamic entry's index and its bootstrap_method_attr_index, in pairs. */
+@@ -92,13 +95,20 @@
+                             throw malformed("long/double at the last constant-pool index");
+                         }
+                     }
+-                    case 7, 8, 16, 19, 20 -> c.skip(2);
++                    case 7 -> classNames.put(i, c.u2());
++                    case 8, 16, 19, 20 -> c.skip(2);
+                     case 15 -> c.skip(3);
+                     default -> throw malformed("unknown constant-pool tag " + tag);
+                 }
+             }
+-            c.skip(6); // access_flags, this_class, super_class
+-            c.skip(2L * c.u2()); // interfaces
++            c.skip(2); // access flags
++            namesOnly = true;
++            string(classNames.get(c.u2()));
++            int superclass = c.u2();
++            if (superclass != 0) string(classNames.get(superclass));
++            int interfaces = c.u2();
++            for (int i = 0; i < interfaces; i++) string(classNames.get(c.u2()));
++            namesOnly = false;
+             members(c, Location.FIELD);
+             members(c, Location.METHOD);
+             attributes(c, Location.CLASS);
+@@ -137,7 +147,7 @@
+             }
+             byte[] standard = encoded.toByteArray();
+             if (!Arrays.equals(bytes, start, payload.limit, standard, 0, standard.length)) {
+-                throw malformed("CF1: CONSTANT_Utf8 #" + index + " is not standard modified UTF-8");
++                nonstandard.add(index);
+             }
+             return new String(chars, 0, count);
+         }
+@@ -146,6 +156,7 @@
+             if (index == 0 || index >= utf.length || utf[index] == null) {
+                 throw malformed("expected CONSTANT_Utf8 at index " + index);
+             }
++            if (namesOnly && nonstandard.contains(index)) throw malformed("CF1: nonstandard name or descriptor");
+             return utf[index];
+         }
+
+@@ -154,7 +165,9 @@
+             Set<Member> seen = new HashSet<>();
+             for (int i = 0; i < count; i++) {
+                 c.skip(2); // access_flags: uniqueness includes both static and instance members
++                namesOnly = true;
+                 Member member = new Member(string(c.u2()), string(c.u2()));
++                namesOnly = false;
+                 if (!seen.add(member)) {
+                     throw malformed("CF2: duplicate " + (location == Location.FIELD ? "field " : "method ")
+                             + member.name() + ":" + member.descriptor());

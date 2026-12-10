@@ -1,0 +1,65 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.NopCallee#callsDeadNopCallee(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.NopCallee#deadNopCallee(I)I","at":2}
+      ]
+    },
+    {
+      "id": "review.NopCallee#callsNopCallee(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.NopCallee#nopCallee(I)I","args":[{"k":"load","place":{"k":"local","name":"p0"}}]}},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"p0"}}}}
+      ]
+    },
+    {
+      "id": "review.NopCallee#deadNopCallee(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":2}
+      ]
+    },
+    {
+      "id": "review.NopCallee#nopCallee(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"3"}}}
+      ]
+    },
+    {
+      "id": "review.NopCallee#nopHeadedShape(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":9}
+      ]
+    },
+    {
+      "id": "review.NopCallee#voidCallee(I)V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkArraycopyMixed#bothNull()V at=5 line=56
+-- site: caller=spec.JdkArraycopyMixed#byteToBoolean([B[ZI)V at=5 line=50
+-- site: caller=spec.JdkArraycopyMixed#charToInt([C[I)V at=5 line=52
+-- site: caller=spec.JdkArraycopyMixed#intToLong([I[JI)V at=5 line=48
+-- site: caller=spec.JdkArraycopyMixed#longToInt([J[II)V at=5 line=49
+-- site: caller=spec.JdkArraycopyMixed#shortToChar([S[CI)V at=5 line=51
+-- model: user supplies receiver, types, reads and writes

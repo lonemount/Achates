@@ -1,0 +1,9 @@
+# The checker's own reasons (docs/ownership.md sections 4 and 5, written in section 7's form: no `at`, the statement's line), derived
+# by hand from the source and javap; one line per lifted method that the checker refuses on its own. Every other lifted method of
+# the eleven documents has no own reason. The closure's UNKNOWN_EXTERNAL (section 8, "Callees") is derived by tools/scan7.py.
+# Early: `size()` takes `this` while `w` is not in DA (rule 2), at the call, line 37 (offset 7; LineNumberTable `line 37: 5`).
+ownership.Early#<init>()V	[{"code":"NULLABLE_FIELD","line":37}]
+# Left, a value class: `tag(this)` makes the receiver leave (L), then `putfield y` (rule 5), line 62 (offset 15; `line 62: 10`).
+ownership.Left#<init>()V	[{"code":"NULLABLE_FIELD","line":62}]
+# OwnKtInner$In, an owned class (its `this$0` is of the owned class OwnKtInner): the borrowed parameter stored into a field, line 40.
+ownership.OwnKtInner$In#<init>(Lownership/OwnKtInner;I)V	[{"code":"ALIAS_STORE","line":40}]

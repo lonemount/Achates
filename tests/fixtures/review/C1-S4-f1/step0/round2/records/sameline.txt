@@ -1,0 +1,52 @@
+== fixtures build
+built ecj review/probe/SameLine.java: 2 class file(s), 3 judged method(s)
+compile memo: 0 from the store, 2 compiled
+2 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+== fixtures dump: the ALIAS_ARGS reasons of the checker's manifests
+   ecj/review/probe/SameLine.manifest.json probe.SameLine#b([[IIII)V REJECTED [{"code":"ALIAS_ARGS","line":24}]
+   ecj/review/probe/SameLine.manifest.json probe.SameLine#c([[III)V ACCEPTED []
+   ecj/review/probe/SameLine.manifest.json probe.SameLine#two([[IIII)V REJECTED [{"code":"ALIAS_ARGS","line":22}]
+   javac/review/probe/SameLine.manifest.json probe.SameLine#b([[IIII)V REJECTED [{"code":"ALIAS_ARGS","line":24}]
+   javac/review/probe/SameLine.manifest.json probe.SameLine#c([[III)V ACCEPTED []
+   javac/review/probe/SameLine.manifest.json probe.SameLine#two([[IIII)V REJECTED [{"code":"ALIAS_ARGS","line":22}]
+== evidence --all --verbose (exit code follows)
+exit 1
+   review/probe/SameLine.java [javac] probe.SameLine#two([[IIII)V: monitor pass: witness probe.SameLineDriver#run: 1 activation(s), checks [5]
+   review/probe/SameLine.java [javac] probe.SameLine#b([[IIII)V: monitor pass: witness probe.SameLineDriver#run: 1 activation(s), checks [5]
+   review/probe/SameLine.java [javac] probe.SameLine#c([[III)V: monitor pass: witness probe.SameLineDriver#run: 1 activation(s), checks [5]
+   review/probe/SameLine.java [ecj] probe.SameLine#two([[IIII)V: monitor pass: witness probe.SameLineDriver#run: 1 activation(s), checks [5]
+   review/probe/SameLine.java [ecj] probe.SameLine#b([[IIII)V: monitor pass: witness probe.SameLineDriver#run: 1 activation(s), checks [5]
+   review/probe/SameLine.java [ecj] probe.SameLine#c([[III)V: monitor pass: witness probe.SameLineDriver#run: 1 activation(s), checks [5]
+   review/probe/SameLine.java [javac] probe.SameLine#c([[III)V: the header says REJECT ([ALIAS_ARGS]), the manifest says ACCEPTED
+   review/probe/SameLine.java [ecj] probe.SameLine#c([[III)V: the header says REJECT ([ALIAS_ARGS]), the manifest says ACCEPTED
+   evidence results: 0 equal to tests/fixtures/expected/evidence, 0 differ or are stale or missing, 0 missing (a fixture of M5, listed)
+   evidence: 6 method(s) judged, 4 pass, 0 pending, 2 fail, milestone M5, 0 differential result(s) read
+== javap: the line of each call site
+-- javac
+          1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         line 21: 0
+     static void two(int[][], int, int, int);
+          9: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         21: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         line 22: 0
+     static void b(int[][], int, int, int);
+          3: invokestatic  #13                 // Method c:([[III)V
+         15: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         line 24: 0
+     static void c(int[][], int, int);
+          9: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         line 24: 0
+-- ecj
+          1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         line 21: 0
+     static void two(int[][], int, int, int);
+          9: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         21: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         line 22: 0
+     static void b(int[][], int, int, int);
+          3: invokestatic  #29                 // Method c:([[III)V
+         15: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         line 24: 0
+     static void c(int[][], int, int);
+          9: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+         line 24: 0

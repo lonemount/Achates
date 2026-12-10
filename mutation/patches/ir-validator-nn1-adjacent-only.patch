@@ -1,0 +1,13 @@
+diff --git a/frontend/ir/src/main/java/achates/ir/IrValidator.java b/frontend/ir/src/main/java/achates/ir/IrValidator.java
+index 79cb764..683dabb 100644
+--- a/frontend/ir/src/main/java/achates/ir/IrValidator.java
++++ b/frontend/ir/src/main/java/achates/ir/IrValidator.java
+@@ -2059,7 +2059,7 @@ public final class IrValidator {
+          * no check in the array.
+          */
+         private void guard(String rule, Set<String> reads, java.util.function.Predicate<Node> isCheck, Ptr p, String what) {
+-            for (int j = index - 1; j >= 0; j--) {
++            for (int j = index - 1; j >= 0 && (!rule.equals("V-NN-1") || j == index - 1); j--) {
+                 Node s = siblings.get(j);
+                 if (isCheck.test(s)) {
+                     return;

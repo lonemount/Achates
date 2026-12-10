@@ -1,0 +1,357 @@
+== M5-T1-f1 step 0, round 2 (mixed mode); G0: the canary ok, arguments outside L38.4's list: none
+== G1: a run in every order and subset, with and without the memo; the contrast is M5-S2's loader per lifted class with W
+X1: W of its link 65340; design: links; JVM: links
+X2: W of its link 65340; design: links; JVM: links
+X3: W of its link 16470; design: links; JVM: links
+X4: W of its link 65340; design: links; JVM: links
+X5: W of its link 45450; design: links; JVM: links
+Tall: W of its link 45752; design: links; JVM: links
+Two run {a, b} under M5-S2's loader per lifted class with W (the contrast): Two#a()V lifted; Two#b()V refused UNSUPPORTED_INSN:new (X2: past W_L, T's own load)
+Two run {b} under the contrast: Two#b()V lifted
+Two in every order and subset ({a}, {b}, {a, b}, {b, a}), with and without the memo: one verdict per method: Two#a()V lifted; Two#b()V lifted; the memo made 3 links for 12 asks
+Share run {a, b} under M5-S2's loader per lifted class with W (the contrast): Share#a()V lifted; Share#b()V lifted
+Share run {b} under the contrast: Share#b()V lifted
+Share in every order and subset ({a}, {b}, {a, b}, {b, a}), with and without the memo: one verdict per method: Share#a()V lifted; Share#b()V lifted; the memo made 3 links for 12 asks
+Tall run {a, b} under M5-S2's loader per lifted class with W (the contrast): Tall#a()V lifted; Tall#b()V refused UNSUPPORTED_INSN:new (X5: past W_L, T's own load)
+Tall run {b} under the contrast: Tall#b()V: a failure of the tool (L12: past W_L, T's own load), the run stops
+Tall in every order and subset ({a}, {b}, {a, b}, {b, a}), with and without the memo: one verdict per method: Tall#a()V lifted; Tall#b()V lifted; the memo made 2 links for 9 asks
+== G1: L12 links the class, not the method: Desc's methods name X, Missing, SubFinal (extends a final class) and BadV (does not verify)
+Desc as C (L12): design: links (one Link(Desc), the same for m1 to m4; the loader defined [Desc])
+Desc#m1(Lreview/f1/X;)I: main's L12 (the class row, then require): links; JVM: Call.c1() = Desc.m1(null): returns 1
+Desc#m2(Lreview/f1/Missing;)I: main's L12 (the class row, then require): links; JVM: Call.c2() = Desc.m2(null): returns 1
+Desc#m3(Lreview/f1/SubFinal;)I: main's L12 (the class row, then require): links; JVM: Call.c3() = Desc.m3(null): returns 1
+Desc#m4(Lreview/f1/BadV;)I: main's L12 (the class row, then require): links; JVM: Call.c4() = Desc.m4(null): returns 1
+SubFinal as a target (L31, L32): design: not linked (IncompatibleClassChangeError); JVM: IncompatibleClassChangeError
+BadV as a target (L31, L32): design: not linked (VerifyError); JVM: VerifyError
+Missing as a target (L31, L32): design: not linked (T's own load: ClassNotFoundException); JVM: ClassNotFoundException
+== G2: names the image has, names in a module's package, java/ names: the design, main and the program's JVM (a child JVM, -cp)
+javax/xml/parsers/FactoryConfigurationError (the image has the name: yes): design: as a target (L31, L32) links, the loader defined []; as C (L12) the tool's (L12: the image has C's name, the program runs the image's class); main: L31 links, L12 a failure of the tool (LiftFailure); the program's JVM, new javax/xml/parsers/FactoryConfigurationError(): returns 1
+com/sun/tools/javac/Main (the image has the name: yes): design: as a target (L31, L32) links, the loader defined []; as C (L12) the tool's (L12: the image has C's name, the program runs the image's class); main: L31 links, L12 a failure of the tool (LiftFailure); the program's JVM, new com/sun/tools/javac/Main(): returns 1
+jdk/incubator/vector/IntVector (the image has the name: no): design: as a target (L31, L32) links, the loader defined [jdk/incubator/vector/IntVector]; as C (L12) links; main: L31 links, L12 links; the program's JVM, new jdk/incubator/vector/IntVector(): returns 1
+javax/xml/parsers/Mine (the image has the name: no): design: as a target (L31, L32) links, the loader defined [javax/xml/parsers/Mine]; as C (L12) links; main: L31 links, L12 links; the program's JVM, new javax/xml/parsers/Mine(): throws java.lang.NoClassDefFoundError
+java/lang/Mine2 (the image has the name: no): design: as a target (L31, L32) not linked (T's own load: ClassNotFoundException), the loader defined []; as C (L12) not linked (T's own load: ClassNotFoundException); main: L31 refused (loadable is false), L12 a failure of the tool (ClassNotFoundException); the program's JVM, new java/lang/Mine2(): throws java.lang.NoClassDefFoundError
+== G6: version 50 as C, as C's superclass and superinterface, as a target of L31/L32 and its superclass, and loaded only for an assignability check
+Fm50 as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50 50.0); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Fm50F as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50F 50.0); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Fm50W as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50W 50.0); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Fm50W1 as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50W1 50.1); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Fm51 as C (L12): design: not linked (VerifyError); main: a failure of the tool (VerifyError); JVM: VerifyError
+Fm51W as C (L12): design: not linked (VerifyError); main: a failure of the tool (VerifyError); JVM: VerifyError
+SupW (supertypes Fm50W 50.0) as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50W 50.0); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+SupW1 (supertypes Fm50W1 50.1) as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50W1 50.1); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Sup50 (supertypes Fm50 50.0) as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50 50.0); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Far50 (supertypes Sup50 65.0, Fm50 50.0) as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50 50.0); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Ifc50 (supertypes Fm50I 50.0) as C (L12): design: refused VERIFIER_CHOICE, no at, by step 1's class row (V(T) holds Fm50I 50.0); L12's own link is not asked; main: refused VERIFIER_CHOICE, no at, by step 1's class row; JVM: links
+Ifc51 (supertypes Fm51I 51.0) as C (L12): design: not linked (VerifyError); main: a failure of the tool (VerifyError); JVM: VerifyError
+Fm50 as the target of new or of a field (L31, L32): design: VERIFIER_CHOICE at the instruction (V(T) holds Fm50 50.0); main: VERIFIER_CHOICE at the instruction; JVM: links
+Fm50W1 as the target of new or of a field (L31, L32): design: VERIFIER_CHOICE at the instruction (V(T) holds Fm50W1 50.1); main: VERIFIER_CHOICE at the instruction; JVM: links
+Fm51 as the target of new or of a field (L31, L32): design: not linked (VerifyError); main: refused (loadable is false); JVM: VerifyError
+SupW as the target of new or of a field (L31, L32): design: VERIFIER_CHOICE at the instruction (V(T) holds Fm50W 50.0); main: VERIFIER_CHOICE at the instruction; JVM: links
+Far50 as the target of new or of a field (L31, L32): design: VERIFIER_CHOICE at the instruction (V(T) holds Fm50 50.0); main: VERIFIER_CHOICE at the instruction; JVM: links
+Ifc50 as the target of new or of a field (L31, L32): design: VERIFIER_CHOICE at the instruction (V(T) holds Fm50I 50.0); main: VERIFIER_CHOICE at the instruction; JVM: links
+Asg50 as C (L12), g(Sub50) returns an Fm50: design: links; the link's loader defined [Asg50, Fm50, Sub50]
+Asg50: JVM: links; the JVM's loader defined [Asg50, Fm50, Sub50]
+== G6 as the person's code changed it (round 3): V(T) against the classes HotSpot verifies when it links T (a child JVM, -Xlog:class+init=info), the JVM's choice decided first
+V(T) for T50.0 (T at 50.0, a frame that type checking rejects): V(T) = [T 50.0]; design: the JVM's choice (V(T) holds v/T50_0/T 50.0); HotSpot: links, verified [T], failed over [T]; V(T) is what HotSpot verified
+V(T) for T50.1 (T at 50.1, a frame that type checking rejects): V(T) = [T 50.1]; design: the JVM's choice (V(T) holds v/T50_1/T 50.1); HotSpot: links, verified [T], failed over [T]; V(T) is what HotSpot verified
+V(T) for T50.65535 (T at 50.65535, a frame that type checking rejects): V(T) = [T 50.65535]; design: the JVM's choice (V(T) holds v/T50_65535/T 50.65535); HotSpot: links, verified [T], failed over [T]; V(T) is what HotSpot verified
+V(T) for T49 (T at 49.0, a frame that type checking rejects): V(T) = [T 49.0]; design: links; HotSpot: links, verified [T], failed over []; V(T) is what HotSpot verified
+V(T) for T51 (T at 51.0, a frame that type checking rejects): V(T) = [T 51.0]; design: not linked (VerifyError); HotSpot: VerifyError, verified [T], failed over []; V(T) is what HotSpot verified
+V(T) for T50ok (T at 50.0 that type checking accepts): V(T) = [T 50.0]; design: the JVM's choice (V(T) holds v/T50ok/T 50.0); HotSpot: links, verified [T], failed over []; V(T) is what HotSpot verified
+V(T) for Super50 (T at 65, its superclass S at 50): V(T) = [S 50.0, T 65.0]; design: the JVM's choice (V(T) holds v/Super50/S 50.0); HotSpot: links, verified [S, T], failed over [S]; V(T) is what HotSpot verified
+V(T) for Far50 (T, S1 at 65, S1's superclass S2 at 50): V(T) = [S1 65.0, S2 50.0, T 65.0]; design: the JVM's choice (V(T) holds v/Far50/S2 50.0); HotSpot: links, verified [S1, S2, T], failed over [S2]; V(T) is what HotSpot verified
+V(T) for Ifc50 (T at 65 implements I at 50): V(T) = [I 50.0, T 65.0]; design: the JVM's choice (V(T) holds v/Ifc50/I 50.0); HotSpot: links, verified [I, T], failed over [I]; V(T) is what HotSpot verified
+V(T) for IfcIfc50 (T implements J at 65, J extends I at 50 (an interface's superinterface)): V(T) = [I 50.0, J 65.0, T 65.0]; design: the JVM's choice (V(T) holds v/IfcIfc50/I 50.0); HotSpot: links, verified [I, J, T], failed over [I]; V(T) is what HotSpot verified
+V(T) for SuperIfc50 (T extends S at 65, S implements I at 50 (the superclass's superinterface)): V(T) = [I 50.0, S 65.0, T 65.0]; design: the JVM's choice (V(T) holds v/SuperIfc50/I 50.0); HotSpot: links, verified [I, S, T], failed over [I]; V(T) is what HotSpot verified
+V(T) for Diamond50 (T implements A and B at 65, both extend I at 50): V(T) = [A 65.0, B 65.0, I 50.0, T 65.0]; design: the JVM's choice (V(T) holds v/Diamond50/I 50.0); HotSpot: links, verified [A, B, I, T], failed over [I]; V(T) is what HotSpot verified
+V(T) for Asg50 (T's g(Sub) returns an F: the verifier loads Sub at 65 and its superclass F at 50): V(T) = [T 65.0]; design: links; HotSpot: links, verified [T], failed over []; V(T) is what HotSpot verified
+V(T) for Catch50 (T's handler catches X at 50 (the verifier loads X to check it is a Throwable)): V(T) = [T 65.0]; design: links; HotSpot: links, verified [T], failed over []; V(T) is what HotSpot verified
+V(T) for Named50 (T names X at 50 in a field, a descriptor, a new, an invokestatic, a getfield and a checkcast): V(T) = [T 65.0]; design: links; HotSpot: links, verified [T], failed over []; V(T) is what HotSpot verified
+V(T) for Image50 (T extends javax/xml/parsers/FactoryConfigurationError, which the image has and the class path has at 50): V(T) = [T 65.0]; design: links; HotSpot: links, verified [T], failed over []; V(T) is what HotSpot verified
+V(T) for Java50 (T extends java/lang/Mine50, which the class path has at 50): V(T) = [T 65.0]; design: not linked (NoClassDefFoundError); HotSpot: SecurityException, verified [], failed over []; V(T) is not what HotSpot verified (the link ended with SecurityException first)
+V(T) for OrdMissing (T extends Missing, which no class path has, and implements I at 50): V(T) = [I 50.0, T 65.0]; design: the JVM's choice (V(T) holds v/OrdMissing/I 50.0); HotSpot: NoClassDefFoundError, verified [], failed over []; V(T) is not what HotSpot verified (the link ended with NoClassDefFoundError first)
+V(T) for OrdCycle (T extends A, A and B extend each other, T implements I at 50): V(T) = [A 65.0, B 65.0, I 50.0, T 65.0]; design: the JVM's choice (V(T) holds v/OrdCycle/I 50.0); HotSpot: ClassCircularityError, verified [], failed over []; V(T) is not what HotSpot verified (the link ended with ClassCircularityError first)
+V(T) for OrdWide (T over a chain of 360 classes implements I at 50 (W past W_L)): V(T) = 362 classes, at 50: [v/OrdWide/I 50.0]; design: the JVM's choice (V(T) holds v/OrdWide/I 50.0); HotSpot: links, verified 362 classes, failed over [I]; V(T) is what HotSpot verified
+V(T) for OrdBad (T at 65 does not verify and implements I at 50): V(T) = [I 50.0, T 65.0]; design: the JVM's choice (V(T) holds v/OrdBad/I 50.0); HotSpot: VerifyError, verified [I, T], failed over [I]; V(T) is what HotSpot verified
+V(T) for OrdBad50 (T at 50 that neither verifier accepts): V(T) = [T 50.0]; design: the JVM's choice (V(T) holds v/OrdBad50/T 50.0); HotSpot: VerifyError, verified [T], failed over [T]; V(T) is what HotSpot verified
+== G6, round 3: step 1's class row, L31, L32 and D4 on programs that the two JVM choices at 50 may run differently; design (the model of section 7 with the class row and 7.1), main, the pinned JVM, a JVM that does not fail over (each class at 50 read at 51.0)
+Program new (m() makes an X): r/Use1#m()I: design refused VERIFIER_CHOICE at new, UNKNOWN_EXTERNAL:review.f1.r.X#<init>()V, main refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.r.X#<init>()V; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+  its callees: r/X#<init>()V design refused VERIFIER_CHOICE, main refused VERIFIER_CHOICE
+Program getfield (m() calls g(null), and g reads x.f when x is not null): r/Use2#m()I: design refused UNKNOWN_EXTERNAL:review.f1.r.Use2#g(Lreview/f1/r/X;)I, main refused UNKNOWN_EXTERNAL:review.f1.r.Use2#g(Lreview/f1/r/X;)I; Use.m() on the pinned JVM returns 0, on a JVM that does not fail over returns 0
+  its callees: r/Use2#g(Lreview/f1/r/X;)I design refused VERIFIER_CHOICE at getfield, main refused VERIFIER_CHOICE
+Program static call (m() calls X.f()): r/Use3#m()I: design refused UNKNOWN_EXTERNAL:review.f1.r.X#f()I, main refused UNKNOWN_EXTERNAL:review.f1.r.X#f()I; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+  its callees: r/X#f()I design refused VERIFIER_CHOICE, main refused VERIFIER_CHOICE
+Program subclass (m() calls Sub.k(), Sub at 65 extends X): r/Use4#m()I: design refused UNKNOWN_EXTERNAL:review.f1.r.Sub#k()I, main refused UNKNOWN_EXTERNAL:review.f1.r.Sub#k()I; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+  its callees: r/Sub#k()I design refused VERIFIER_CHOICE, main refused VERIFIER_CHOICE
+Program inherited static (m() calls Sub2.f(), declared by X): r/Use5#m()I: design refused UNKNOWN_EXTERNAL:review.f1.r.Sub2#f()I, main refused UNKNOWN_EXTERNAL:review.f1.r.Sub2#f()I; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+Program constant (m() returns D.T[0], D at 50): r/Use6#m()I: design refused VERIFIER_CHOICE at getstatic, main refused VERIFIER_CHOICE; Use.m() on the pinned JVM returns 7, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+Program virtual (m() makes an X2 and calls v(it), v calls b.g(); B abstract at 65, X2 at 50 its one concrete subclass): r/Use7#m()I: design refused VERIFIER_CHOICE at new, UNKNOWN_EXTERNAL:review.f1.r.X2#<init>()V, UNKNOWN_EXTERNAL:review.f1.r.Use7#v(Lreview/f1/r/B;)I, main refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.r.X2#<init>()V, UNKNOWN_EXTERNAL:review.f1.r.Use7#v(Lreview/f1/r/B;)I; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+  its callees: r/B#<init>()V design lifted, main lifted; r/Use7#v(Lreview/f1/r/B;)I design refused UNKNOWN_EXTERNAL:review.f1.r.X2#g()I, main refused UNKNOWN_EXTERNAL:review.f1.r.X2#g()I; r/X2#<init>()V design refused VERIFIER_CHOICE, main refused VERIFIER_CHOICE; r/X2#g()I design refused VERIFIER_CHOICE, main refused VERIFIER_CHOICE
+Program cycle (m() calls c(3), c calls X3.r, r calls c until 0): r/Use8#m()I: design refused UNKNOWN_EXTERNAL:review.f1.r.Use8#c(I)I, main refused UNKNOWN_EXTERNAL:review.f1.r.Use8#c(I)I; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+  its callees: r/Use8#c(I)I design refused UNKNOWN_EXTERNAL:review.f1.r.X3#r(I)I, main refused UNKNOWN_EXTERNAL:review.f1.r.X3#r(I)I; r/X3#r(I)I design refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.r.Use8#c(I)I, main refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.r.Use8#c(I)I
+Program initializer (m() calls C9.k(), C9's <clinit> makes an X): r/Use9#m()I: design lifted, main lifted; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError in r/C9.<clinit>: the choices differ in an initializer the activation runs, and the design lifts m (clinit_ok)
+  its callees: r/C9#k()I design lifted, main lifted
+Program the run goes on (the run's entries are X#f()I and Use10#m()I): r/X#f()I: design refused VERIFIER_CHOICE, main refused VERIFIER_CHOICE; r/Use10#m()I: design lifted, main lifted; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over returns 1
+Program new abstract (m() runs new Abs, Abs abstract at 50): r/Use11#m()I: design refused UNSUPPORTED_INSN:new, main refused UNSUPPORTED_INSN:new; Use.m() on the pinned JVM throws InstantiationError, on a JVM that does not fail over throws InstantiationError
+Program interface's superinterface (m() makes a K, K implements J, J extends I at 50): r/Use12#m()I: design refused VERIFIER_CHOICE at new, UNKNOWN_EXTERNAL:review.f1.r.K#<init>()V, main refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.r.K#<init>()V; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over throws VerifyError: the choices differ, and the design refuses m
+  its callees: r/K#<init>()V design refused VERIFIER_CHOICE, main refused VERIFIER_CHOICE
+Program near-miss at 51 (m() calls X51.m(), X51 at 51.0): r/Use13#m()I: design lifted, main lifted; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over returns 1
+  its callees: r/X51#m()I design lifted, main lifted
+Program near-miss at 49 (m() makes an X49, reads its f and calls X49.f(); X49 is X's bytes at 49.0): r/Use14#m()I: design lifted, main lifted; Use.m() on the pinned JVM returns 1, on a JVM that does not fail over returns 1
+  its callees: r/X49#<init>()V design lifted, main lifted; r/X49#f()I design lifted, main lifted
+Programs that the two choices at 50 run differently: 9; the design refuses the entry of 8; it lifts 1 where the difference is in an initializer (clinit_ok), and 0 otherwise
+== G4: W at the bound and one step past it, for each shape of the note (section 4), with the link's CPU time
+superclass chain, 360 classes (360 classes, P(T) 361, W 65340): design: links; CPU under 5 s
+superclass chain, 361 classes (361 classes, P(T) 362, W 65702): design: not linked (past W_L, T's own load), after defining 360 classes; CPU under 5 s
+360 classes and 49 marker interfaces (the edge) (409 classes, P(T) 459, W 65536): design: links; CPU under 5 s
+360 classes and 50 marker interfaces (410 classes, P(T) 461, W 65540): design: not linked (past W_L, T's own load), after defining 409 classes; CPU under 5 s
+interface chain of 254 (255 classes, P(T) 510, W 65280): design: links; CPU under 5 s
+interface chain of 255 (256 classes, P(T) 512, W 65792): design: not linked (past W_L, T's own load), after defining 255 classes; CPU under 5 s
+diamond ladder, n = 11 (25 classes, P(T) 16382, W 49094): design: links; CPU under 5 s
+diamond ladder, n = 12 (27 classes, P(T) 32766, W 98242): design: not linked (past W_L, T's own load), after defining 26 classes; CPU under 5 s
+every interface extends all earlier ones, n = 14 (15 classes, P(T) 32768, W 65534): design: links; CPU under 5 s
+every interface extends all earlier ones, n = 15 (16 classes, P(T) 65536, W 131070): design: not linked (past W_L, T's own load), after defining 15 classes; CPU under 5 s
+diamond ladder, n = 11, 1,000 abstract methods in A0 (25 classes, P(T) 16382, W 49094): design: links; CPU under 5 s
+diamond ladder, n = 12, 1,000 abstract methods in A0 (27 classes, P(T) 32766, W 98242): design: not linked (past W_L, T's own load), after defining 26 classes; CPU under 5 s
+superclass chain, 360 classes, 50 distinct methods each (the vtable's work; --deep has 200) (360 classes, P(T) 361, W 65340): design: links; CPU under 5 s
+== G2: supertype cycles among the class path's classes (ClassCircularityError before any class of the cycle is defined)
+OnCycA as a target (L31, L32): design: not linked (ClassCircularityError), the loader defined []; main: refused (loadable is false); JVM: ClassCircularityError
+OnCycS as a target (L31, L32): design: not linked (ClassCircularityError), the loader defined []; main: refused (loadable is false); JVM: ClassCircularityError
+OnCycI as a target (L31, L32): design: not linked (ClassCircularityError), the loader defined []; main: refused (loadable is false); JVM: ClassCircularityError
+OnCycL as a target (L31, L32): design: not linked (ClassCircularityError), the loader defined []; main: refused (loadable is false); JVM: ClassCircularityError
+AsgCyc as C (L12), g(OnCycA) returns a BaseC (the verifier loads OnCycA): design: not linked (ClassCircularityError), the loader defined [AsgCyc, BaseC]; JVM: ClassCircularityError
+== G5: the kinds that reach the top of a link's thread, one target per kind
+BadV (a method that does not verify): design (the cause of MethodHandles' exception read): not linked (VerifyError); at the top of the thread: IllegalAccessException, over VerifyError; G5 read at the top of the thread, as written: the tool's; JVM: VerifyError
+NoSuper (extends Missing): design (the cause of MethodHandles' exception read): not linked (NoClassDefFoundError); at the top of the thread: NoClassDefFoundError; G5 read at the top of the thread, as written: not linked; JVM: NoClassDefFoundError
+CycA (a cycle): design (the cause of MethodHandles' exception read): not linked (ClassCircularityError); at the top of the thread: ClassCircularityError; G5 read at the top of the thread, as written: not linked; JVM: ClassCircularityError
+Trunc (40 bytes of a class file): design (the cause of MethodHandles' exception read): not linked (ClassFormatError); at the top of the thread: ClassFormatError; G5 read at the top of the thread, as written: not linked; JVM: ClassFormatError
+V99 (major version 99): design (the cause of MethodHandles' exception read): not linked (UnsupportedClassVersionError); at the top of the thread: UnsupportedClassVersionError; G5 read at the top of the thread, as written: not linked; JVM: UnsupportedClassVersionError
+ExtIfc (extends an interface): design (the cause of MethodHandles' exception read): not linked (IncompatibleClassChangeError); at the top of the thread: IncompatibleClassChangeError; G5 read at the top of the thread, as written: not linked; JVM: IncompatibleClassChangeError
+ExtJdk (extends sun.security.util.Debug, not exported): design (the cause of MethodHandles' exception read): not linked (IllegalAccessError); at the top of the thread: IllegalAccessError; G5 read at the top of the thread, as written: not linked; JVM: IllegalAccessError
+ExtHidden (extends a package-private class of another package): design (the cause of MethodHandles' exception read): not linked (IllegalAccessError); at the top of the thread: IllegalAccessError; G5 read at the top of the thread, as written: not linked; JVM: IllegalAccessError
+Missing (on no class path): design (the cause of MethodHandles' exception read): not linked (T's own load: ClassNotFoundException); at the top of the thread: ClassNotFoundException; G5 read at the top of the thread, as written: not linked; JVM: ClassNotFoundException
+java/lang/Mine3 (a java/ name of the class path): design (the cause of MethodHandles' exception read): not linked (T's own load: ClassNotFoundException); at the top of the thread: ClassNotFoundException; G5 read at the top of the thread, as written: not linked; JVM: SecurityException
+Big (361 classes, past W_L at T's own load): design (the cause of MethodHandles' exception read): not linked (past W_L, T's own load); at the top of the thread: ClassNotFoundException; G5 read at the top of the thread, as written: not linked; JVM: links
+AsgBig as C, g(SubBig) returns a BaseB (the verifier's load of SubBig is past W_L): design (the cause of MethodHandles' exception read): not linked (past W_L, NoClassDefFoundError); at the top of the thread: IllegalAccessException, over NoClassDefFoundError; G5 read at the top of the thread, as written: the tool's; JVM: links
+BadIfc (an interface whose default method does not verify): design (the cause of MethodHandles' exception read): not linked (VerifyError); at the top of the thread: IllegalAccessException, over VerifyError; G5 read at the top of the thread, as written: the tool's; JVM: VerifyError
+GoodIfc (an interface with a static method) as C: design (the cause of MethodHandles' exception read): links; at the top of the thread: none; G5 read at the top of the thread, as written: links; JVM: links
+ImplBad (implements BadIfc): design (the cause of MethodHandles' exception read): not linked (VerifyError); at the top of the thread: IllegalAccessException, over VerifyError; G5 read at the top of the thread, as written: the tool's; JVM: VerifyError
+the kinds at the top of the thread over these targets: [ClassCircularityError, ClassFormatError, ClassNotFoundException, IllegalAccessError, IllegalAccessException over NoClassDefFoundError, IllegalAccessException over VerifyError, IncompatibleClassChangeError, NoClassDefFoundError, UnsupportedClassVersionError, none]
+== G7: field resolution's order (JVMS 5.4.3.2): World.lookup on main, the loop, and the JVM's getstatic
+(a) Sub extends S implements I; I.f = 1, S.f = 2: World.resolveField on main: ga/I; the loop: ga/I; the JVM: ga/I
+(b) Sub extends S implements I1, I2; I1 extends J; J.f = 1, I2.f = 2: World.resolveField on main: gb/J; the loop: gb/J; the JVM: gb/J
+(c) Sub extends S implements I; Sub.f = 3, I.f = 1, S.f = 2: World.resolveField on main: gc/Sub; the loop: gc/Sub; the JVM: gc/Sub
+(d) Sub extends S; S extends R implements K; K.f = 1, R.f = 2: World.resolveField on main: gd/K; the loop: gd/K; the JVM: gd/K
+(e) Sub extends S implements I; I.f = 1 (static), S.f an instance field; getfield Sub.f: World.resolveField on main: ge/I; the loop: ge/I; the JVM: throws IncompatibleClassChangeError; the product's L32 (with the closure): refused UNSUPPORTED_INSN:getfield
+60 random hierarchies of 24 classes and interfaces (seed 1f1): 1440 resolutions, 996 found a field; World.resolveField on main, the loop and the JVM agree on 1440 of 1440
+== F2 and G7: L32's field rows over 6,000 superclasses: World.lookup on main, the loop, the product lifter, and Link(W5999)
+World.resolveField(W5999, f:I), a chain of 6,000 superclasses, f declared in W0, on a thread of 1 MiB: found
+World.resolveField(W5999, f:I), a chain of 6,000 superclasses, f declared in W0, on a thread of 8 MiB: found
+the loop (G7, modelled here), the same question on a thread of 64 KiB: found in w/W0
+the product lifter, Get#g(Lreview/f1/w/W5999;)I (getfield W5999.f:I), on a thread of 1 MiB: refused UNSUPPORTED_INSN:getfield
+the product lifter, Get#g(Lreview/f1/w/W5999;)I (getfield W5999.f:I), on a thread of 8 MiB: refused UNSUPPORTED_INSN:getfield
+W5999 as the target of a field (L32): design: not linked (past W_L, T's own load), after defining 360 classes
+== The carry between classes (G1): main's scratch loader is the run's; the design's is the link's
+main, on a thread of 1 MiB: L12 of Q alone: Q links; L12 of P then of Q: P links, then Q links
+design: L12 of Q alone: links; L12 of P then of Q (one Linker, a loader per link): links, then links
+== the chains (-Xint); G0: the canary ok, arguments outside L38.4's list: none; the lines below read G1 to G7 alone
+Super300, first, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Super300, first, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, first, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, first, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+DeepSuper1000, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1000, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+Super300, after a warm-up, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Super300, after a warm-up, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, after a warm-up, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, after a warm-up, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+DeepSuper1000, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1000, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+Super300, main on a thread of 8 MiB, the caller 0 frames deep: L12 links; L31/L32 links
+DeepSuper1560, main on a thread of 8 MiB, the caller 0 frames deep: L12 a failure of the tool (NoClassDefFoundError); L31/L32 refused (loadable is false)
+DeepIface1420, main on a thread of 8 MiB, the caller 0 frames deep: L12 a failure of the tool (NoClassDefFoundError); L31/L32 refused (loadable is false)
+== the chains (-Xbatch); G0: the canary ok, arguments outside L38.4's list: [-Xbatch]; the lines below read G1 to G7 alone
+Super300, first, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Super300, first, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, first, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, first, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+DeepSuper1000, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1000, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, first, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, first, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+Super300, after a warm-up, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Super300, after a warm-up, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, after a warm-up, the caller 0 frames deep: design: as C (L12) links; as a target (L31, L32) links
+Iface200, after a warm-up, the caller 1000 frames deep: design: as C (L12) links; as a target (L31, L32) links
+DeepSuper1000, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1000, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1000, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepSuper1560, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, after a warm-up, the caller 0 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+DeepIface1420, after a warm-up, the caller 1000 frames deep: design: as C (L12) not linked (past W_L, T's own load); as a target (L31, L32) not linked (past W_L, T's own load)
+Super300, main on a thread of 8 MiB, the caller 0 frames deep: L12 a failure of the tool (MeasurementFailure); L31/L32 throws LiftFailure
+DeepSuper1560, main on a thread of 8 MiB, the caller 0 frames deep: L12 a failure of the tool (MeasurementFailure); L31/L32 throws LiftFailure
+DeepIface1420, main on a thread of 8 MiB, the caller 0 frames deep: L12 a failure of the tool (MeasurementFailure); L31/L32 throws LiftFailure
+== G5 (interpreted mode): a chain of 50 linked with the design's loader on a thread of 1 MiB, the caller deeper and deeper
+G5, as a target (L31, L32): 300 callers past the deepest that links: overflows inside the check, at 10 or more different frames; what they give: [the tool's: a StackOverflowError]
+G5, as C (L12): 300 callers past the deepest that links: overflows inside the check, at 10 or more different frames; what they give: [the tool's: a StackOverflowError]
+G5, as a target (L31, L32), its classes defined first: 300 callers past the deepest that links: overflows inside the check (the link: MethodHandles' resolution); what they give: [the tool's: a StackOverflowError]
+G5, as C (L12), its classes defined first: 300 callers past the deepest that links: overflows inside the check (the link: MethodHandles' resolution); what they give: [the tool's: a StackOverflowError]
+== G0 (plain): arguments outside L38.4's list: none; the canary: ok; under the design every link is read
+Impl as a target (L31): under the design: not linked (VerifyError); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: not linked (IllegalAccessError); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: not linked (NoClassDefFoundError); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (VerifyError); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (VerifyError)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (-Xbootclasspath/a): arguments outside L38.4's list: [-Xbootclasspath/a:<dir>/bcp]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: links; Use.u() run in the plain loader: returns 1
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (JAVA_TOOL_OPTIONS): arguments outside L38.4's list: [-javaagent:<jar>=<dir>/bcp-good/BadI.class]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: links; as C (L12), G1 to G7 alone: links
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: links; Use.u() run in the plain loader: returns 1
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (_JAVA_OPTIONS): arguments outside L38.4's list: [-Xbootclasspath/a:<dir>/bcp]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: links; Use.u() run in the plain loader: returns 1
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (JDK_JAVA_OPTIONS): arguments outside L38.4's list: [-Xverify:none]; the canary: a problem (the JVM links a class that does not verify); under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: the canary: the JVM links a class that does not verify); G1 to G7 alone: links; as C (L12), G1 to G7 alone: links
+Ext as a target (L31): under the design: the tool's (G0: the canary: the JVM links a class that does not verify); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: the canary: the JVM links a class that does not verify); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: links; Use.u() run in the plain loader: returns 1
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (@argfile): arguments outside L38.4's list: [-javaagent:<jar>=<dir>/bcp-good/BadI.class]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: links; as C (L12), G1 to G7 alone: links
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: links; Use.u() run in the plain loader: returns 1
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (-XX:VMOptionsFile): arguments outside L38.4's list: [-Xbootclasspath/a:<dir>/bcp]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: links; Use.u() run in the plain loader: returns 1
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (-XX:Flags): arguments outside L38.4's list: [+UseSerialGC, -XX:Flags=<dir>/flags.txt]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (--add-exports): arguments outside L38.4's list: [--add-exports=java.base/sun.security.util=ALL-UNNAMED]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: links; as C (L12), G1 to G7 alone: links
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (--patch-module): arguments outside L38.4's list: [--patch-module=java.base=<dir>/patch]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (-agentlib:jdwp): arguments outside L38.4's list: [-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=127.0.0.1:0,quiet=y]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (-Xrunjdwp): arguments outside L38.4's list: [-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=127.0.0.1:0,quiet=y]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (--add-modules): arguments outside L38.4's list: [--add-modules=jdk.incubator.vector]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (--enable-preview): arguments outside L38.4's list: [--enable-preview]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (ACHATES_variable): arguments outside L38.4's list: none; the canary: ok; under the design every link is read
+Impl as a target (L31): under the design: not linked (VerifyError); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: not linked (IllegalAccessError); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: not linked (NoClassDefFoundError); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (VerifyError); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (VerifyError)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (program argument): arguments outside L38.4's list: none; the canary: ok; under the design every link is read
+Impl as a target (L31): under the design: not linked (VerifyError); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: not linked (IllegalAccessError); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: not linked (NoClassDefFoundError); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (VerifyError); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (VerifyError)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (JAVA_TOOL_OPTIONS, an option of the list): arguments outside L38.4's list: none; the canary: ok; under the design every link is read
+Impl as a target (L31): under the design: not linked (VerifyError); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: not linked (IllegalAccessError); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: not linked (NoClassDefFoundError); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (VerifyError); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (VerifyError)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (-Dachates.deep.record): arguments outside L38.4's list: [-Dachates.deep.record=<dir>/record]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (-Dfuzz): arguments outside L38.4's list: [-Dfuzz=3]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V
+== G0 (source launcher): arguments outside L38.4's list: [--add-modules=ALL-DEFAULT]; the canary: ok; under the design every link is the tool's
+Impl as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (VerifyError); as C (L12), G1 to G7 alone: not linked (VerifyError)
+Ext as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (IllegalAccessError); as C (L12), G1 to G7 alone: not linked (IllegalAccessError)
+Pat as a target (L31): under the design: the tool's (G0: arguments outside L38.4's list); G1 to G7 alone: not linked (NoClassDefFoundError); as C (L12), G1 to G7 alone: not linked (NoClassDefFoundError)
+Impl implements BadI: main: L12 a failure of the tool (MeasurementFailure); the product lifter with the closure, Use#u()I (new Impl(); return 1): a failure of the tool (MeasurementFailure)
+Impl implements BadI: JVM: VerifyError; Use.u() run in the plain loader: throws VerifyError
+Cv50 (50.0): design: the JVM's choice (V(T) holds Cv50 50.0); main: L31 VERIFIER_CHOICE at the instruction, L12 refused VERIFIER_CHOICE, no at, by step 1's class row; the product lifter with the closure, UseCv50#u()I (new Cv50(); return 1): refused VERIFIER_CHOICE, UNKNOWN_EXTERNAL:review.f1.Cv50#<init>()V

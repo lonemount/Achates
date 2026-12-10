@@ -1,0 +1,58 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "0b2ebcaeb968633220cc698a42b4ebc3732f6c2cb8d4eb2a3b97e8f25b77859d",
+  "methods": [
+    {
+      "id": "review.SlotStale#stale(I)I",
+      "lean": "review.SlotStale.stale",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.SlotStale$V1#<init>(I)V","review.SlotStale$V2#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.SlotStale#staleCast(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":48,"line":55}
+      ]
+    },
+    {
+      "id": "review.SlotStale#staleCastMixed(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":61,"line":63},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":62,"line":64},
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":69,"line":65}
+      ]
+    },
+    {
+      "id": "review.SlotStale$V1#<init>(I)V",
+      "lean": "review.«SlotStale$V1».new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.SlotStale$V2#<init>(I)V",
+      "lean": "review.«SlotStale$V2».new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

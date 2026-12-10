@@ -1,0 +1,85 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "4e7407f525138122f6ed6c7cda8cd591f87640421d0dc22b6757a8e1cd4333c3",
+  "methods": [
+    {
+      "id": "spec.DispatchUnreferencedImpl#viaAbstractOnly(I)I",
+      "lean": "spec.DispatchUnreferencedImpl.viaAbstractOnly",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Sq2#<init>(I)V","spec.Sq2#area()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.DispatchUnreferencedImpl#viaClass(I)I",
+      "lean": "spec.DispatchUnreferencedImpl.viaClass",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Sq#<init>(I)V","spec.Sq#area()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.DispatchUnreferencedImpl#viaIface(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNRESOLVED_DISPATCH","at":10,"line":27}
+      ]
+    },
+    {
+      "id": "spec.Sq#<init>(I)V",
+      "lean": "spec.Sq.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Sq#area()I",
+      "lean": "spec.Sq.area",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Sq2#<init>(I)V",
+      "lean": "spec.Sq2.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Sq2#area()I",
+      "lean": "spec.Sq2.area",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

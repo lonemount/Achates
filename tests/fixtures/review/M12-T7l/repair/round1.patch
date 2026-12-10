@@ -1,0 +1,148 @@
+diff --git a/frontend/jvmrun/src/main/java/achates/jvmrun/RunShape.java b/frontend/jvmrun/src/main/java/achates/jvmrun/RunShape.java
+index e3aee2dd0..a1794acab 100644
+--- a/frontend/jvmrun/src/main/java/achates/jvmrun/RunShape.java
++++ b/frontend/jvmrun/src/main/java/achates/jvmrun/RunShape.java
+@@ -82,22 +82,62 @@ public final class RunShape {
+   }
+ 
+   /**
+-   * Link the classes belonging to one target owner, including Kotlin companion implementation classes, without initializing any of them. This is
+-   * preparation rather than a call: generated programs put first-use class linking behind otherwise trivial {@code getstatic} instructions, and that
+-   * linking must not consume the call's D13 allowance. Other programs in the same chunk stay untouched.
++   * Load and link, without initializing any of them, the classes that a method of {@code owner} can first use: the classes its class file names
++   * (JVMS 4.4.1) and the Kotlin companion implementation of each. This is preparation rather than a call: generated programs put first-use class
++   * loading and linking behind otherwise trivial {@code getstatic} instructions, and that must not consume the call's D13 allowance. It does not read
++   * the layouts: a scalar method runs under {@link #STATIC}, and a constants class is no layout. It never fails: a class that does not load or link
++   * here is left to the call, where the JVM reports it at its own point, or never when the call does not use it.
+    */
+-  void prepareClassFamily(String owner, ClassLoader loader) throws ReflectiveOperationException {
+-    for (var layout : layouts) {
+-      if (!layout.name().startsWith(owner)) continue;
+-      Class.forName(layout.name(), false, loader);
+-      String companion = layout.name() + "$Companion";
+-      if (loader.getResource(companion.replace('.', '/') + ".class") != null) {
+-        Class<?> implementation = Class.forName(companion, false, loader);
+-        // Resolving the signatures loads such Kotlin support types as DefaultConstructorMarker, still without running <clinit>.
+-        implementation.getDeclaredConstructors();
+-        implementation.getDeclaredMethods();
+-        implementation.getDeclaredFields();
++  void prepareClassFamily(String owner, ClassLoader loader) {
++    var family = new ArrayList<String>();
++    for (String name : referencedClasses(owner, loader)) {
++      family.add(name);
++      if (loader.getResource(name.replace('.', '/') + "$Companion.class") != null) family.add(name + "$Companion");
++    }
++    for (String name : family) {
++      try {
++        Class<?> used = Class.forName(name, false, loader);
++        ClassLoader definer = used.getClassLoader();
++        if (definer == null || definer == ClassLoader.getPlatformClassLoader()) continue;
++        // Reading the members links the class and loads the types of its signatures (Kotlin's DefaultConstructorMarker), still without <clinit>.
++        used.getDeclaredConstructors();
++        used.getDeclaredMethods();
++        used.getDeclaredFields();
++      } catch (ReflectiveOperationException | LinkageError e) {
++        // Left to the call.
++      }
++    }
++  }
++
++  /** The binary names of the classes that the class file of {@code owner} names in its constant pool, in pool order; empty when it cannot be read. */
++  private static List<String> referencedClasses(String owner, ClassLoader loader) {
++    var names = new ArrayList<String>();
++    try (InputStream stream = loader.getResourceAsStream(owner.replace('.', '/') + ".class")) {
++      if (stream == null) return names;
++      var in = new DataInputStream(new BufferedInputStream(stream));
++      if (in.readInt() != 0xCAFEBABE) return names;
++      in.readInt();   // minor and major version
++      int count = in.readUnsignedShort();
++      var text = new String[count];
++      var classes = new ArrayList<Integer>();
++      for (int k = 1; k < count; k++) {
++        switch (in.readUnsignedByte()) {
++          case 1 -> text[k] = in.readUTF();
++          case 7 -> classes.add(in.readUnsignedShort());
++          case 8, 16, 19, 20 -> in.skipNBytes(2);
++          case 15 -> in.skipNBytes(3);
++          case 3, 4, 9, 10, 11, 12, 17, 18 -> in.skipNBytes(4);
++          case 5, 6 -> { in.skipNBytes(8); k++; }
++          default -> { return List.of(); }
++        }
++      }
++      for (int index : classes) {
++        String name = index < count ? text[index] : null;
++        if (name != null && !name.startsWith("[")) names.add(name.replace('/', '.'));
+       }
++      return names;
++    } catch (IOException e) {
++      return List.of();
+     }
+   }
+ 
+diff --git a/frontend/jvmrun/src/main/java/achates/jvmrun/WorkerMain.java b/frontend/jvmrun/src/main/java/achates/jvmrun/WorkerMain.java
+index 93f297990..6cc19cfcf 100644
+--- a/frontend/jvmrun/src/main/java/achates/jvmrun/WorkerMain.java
++++ b/frontend/jvmrun/src/main/java/achates/jvmrun/WorkerMain.java
+@@ -85,7 +85,6 @@ public final class WorkerMain {
+             builders.put(parts[1], values);
+           }
+           targets.clear();
+-          preparedFamilies.clear();
+           yield "ok";
+         }
+         case "generate" -> {
+@@ -161,20 +160,28 @@ public final class WorkerMain {
+     throw new ReplyException("method not found: " + id);
+   }
+ 
+-  private Target remember(String key, Target target) throws ReplyException {
+-    String owner = target.owner().getName();
+-    if (!preparedFamilies.contains(owner)) {
+-      try {
+-        shape.prepareClassFamily(owner, loader);
+-      } catch (ReflectiveOperationException | LinkageError e) {
+-        throw new ReplyException("classes used by " + owner + " failed to link: " + e);
+-      }
+-      preparedFamilies.add(owner);
+-    }
++  private Target remember(String key, Target target) {
++    prepareFamily(target.owner());
++    for (Class<?> type : target.constructor() != null ? target.constructor().getParameterTypes() : target.method().getParameterTypes()) prepareFamily(type);
++    if (target.method() != null) prepareFamily(target.method().getReturnType());
+     targets.put(key, target);
+     return target;
+   }
+ 
++  /** Once for each class of this worker's class path: the family is read from the class file, never from the shape. */
++  private void prepareFamily(Class<?> type) {
++    while (type.isArray()) type = type.getComponentType();
++    if (type.isPrimitive() || type.getClassLoader() == null || type.getClassLoader() == ClassLoader.getPlatformClassLoader()) return;
++    if (!preparedFamilies.add(type.getName())) return;
++    shape.prepareClassFamily(type.getName(), loader);
++    try {
++      // What an input object of this class is made of: the harness builds it inside the call.
++      for (var field : type.getDeclaredFields()) if (!Modifier.isStatic(field.getModifiers())) prepareFamily(field.getType());
++    } catch (LinkageError e) {
++      // Left to the call.
++    }
++  }
++
+   private String call(Target t, String line, boolean heapCheck) throws Exception {
+     var args = ValueCodec.decodeInput(line, t.id().params(), shape.classes());
+     // Every array is built afresh from its value on each call (docs/promise/assumptions.md section 5): no two arguments share an object.
+diff --git a/frontend/jvmrun/src/test/java/achates/jvmrun/LazyShapeTest.java b/frontend/jvmrun/src/test/java/achates/jvmrun/LazyShapeTest.java
+index c4ab5a2e6..29f099bec 100644
+--- a/frontend/jvmrun/src/test/java/achates/jvmrun/LazyShapeTest.java
++++ b/frontend/jvmrun/src/test/java/achates/jvmrun/LazyShapeTest.java
+@@ -58,9 +58,9 @@ class LazyShapeTest {
+   void prepareLinksTheTargetFamilyWithoutRunningItsInitializers() {
+     initializations = 0;
+     var loader = new CountingLoader(getClass().getClassLoader());
+-    var constants = new ClassTable.Layout(WarmTargetConstants.class.getName(), ClassTable.Kind.FINAL, List.of());
+     var worker = new WorkerMain(loader);
+-    assertEquals("ok", worker.handle("shape\t" + new RunShape(false, List.of(constants), Set.of()).wire()));
++    // The shape the differential sends for a scalar method: no layout names the constants class (it is none in a generated chunk either).
++    assertEquals("ok", worker.handle("shape\t" + RunShape.STATIC.wire()));
+     String method = WarmTarget.class.getName() + "#value(I)I";
+     assertEquals("ok", worker.handle("prepare\t" + method + "\t-"));
+     assertTrue(loader.applicationLoads.contains(WarmTargetConstants.class.getName()));

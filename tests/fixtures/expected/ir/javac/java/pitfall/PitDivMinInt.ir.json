@@ -1,0 +1,58 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitDivMinInt#div(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":14},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":14}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivMinInt#divByNegOne(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"-1"},"line":15},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"-1"}},"line":15}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivMinInt#divThenNeg(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"-1"},"line":17},
+        {"k":"return","value":{"k":"unop","op":"ineg","arg":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"-1"}}},"line":17}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivMinInt#minDivBy(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":16},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"const","type":"I","value":"-2147483648"},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":16}
+      ]
+    }
+  ]
+}

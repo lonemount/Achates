@@ -1,0 +1,42 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "252e188c4899abadc52c79576491c732cd1eb45dff69cb8b55ce02ec19cdaa88",
+  "methods": [
+    {
+      "id": "ownership.MutualBoundCheckedLongAt#a(III[I)I",
+      "lean": "ownership.MutualBoundCheckedLongAt.a",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedLongAt#b(III[I)I"],
+      "hazards": ["division"]
+    },
+    {
+      "id": "ownership.MutualBoundCheckedLongAt#b(III[I)I",
+      "lean": "ownership.MutualBoundCheckedLongAt.b",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedLongAt#a(III[I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.MutualBoundCheckedLongAt#entry(III[I)I",
+      "lean": "ownership.MutualBoundCheckedLongAt.entry",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedLongAt#a(III[I)I"],
+      "hazards": []
+    }
+  ]
+}

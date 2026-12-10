@@ -1,0 +1,20 @@
+// The convention plugin `achates.java-module` is plain Java and this build is Groovy on purpose: the Kotlin DSL
+// (`kotlin-dsl`, a precompiled script plugin) cost about 5 s of a cold Gradle start, which a fresh checkout pays on every
+// first build (docs/notes/t0-budget.md). It needs no dependency beyond the Gradle API that java-gradle-plugin adds.
+plugins {
+    id 'java-gradle-plugin'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+gradlePlugin {
+    plugins {
+        javaModule {
+            id = 'achates.java-module'
+            implementationClass = 'achates.convention.JavaModulePlugin'
+        }
+    }
+}

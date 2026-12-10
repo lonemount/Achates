@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Show a task's latest log.  Usage: ops/logs <task-id> [-f | -a]   (-f follow, -a list all logs)
+source "$(dirname "$0")/lib.sh"
+
+t="${1:?usage: ops/logs <task-id> [-f | -a]}"
+[ -d "$LOG_ROOT/$t" ] || die "no logs for $t"
+latest="$(latest_log "$t")"
+[ -n "$latest" ] || die "no logs for $t"
+case "${2:-}" in
+  -f) exec tail -n 40 -f "$latest" ;;
+  -a) find "$LOG_ROOT/$t" -maxdepth 1 -name '*.log' -printf '%TY-%Tm-%Td %TH:%TM  %p\n' | sort ;;
+  *)  printf '== %s\n' "$latest"; tail -n 60 "$latest" ;;
+esac

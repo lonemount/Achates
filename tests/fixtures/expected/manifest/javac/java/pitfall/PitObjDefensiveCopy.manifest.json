@@ -1,0 +1,56 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "22cd5bc2dac53c402e2bbde185680a3d8d3e1969fc04bb5df028980a4cdd38fa",
+  "methods": [
+    {
+      "id": "pitfall.Copied#<init>([I)V",
+      "lean": "pitfall.Copied.new",
+      "status": "ACCEPTED",
+      "reads": ["src"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(src)","unshared(src)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.Copied#snapshot()[I",
+      "lean": "pitfall.Copied.snapshot",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.Kept#<init>([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":75}
+      ]
+    },
+    {
+      "id": "pitfall.Kept#expose()[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":77}
+      ]
+    },
+    {
+      "id": "pitfall.PitObjDefensiveCopy#make([I)Lpitfall/Copied;",
+      "lean": "pitfall.PitObjDefensiveCopy.make",
+      "status": "ACCEPTED",
+      "reads": ["src"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(src)","unshared(src)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["pitfall.Copied#<init>([I)V"],
+      "hazards": []
+    }
+  ]
+}

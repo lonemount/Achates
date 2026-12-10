@@ -1,0 +1,860 @@
+# Reviewer fixture (M3-T16b): lines of the M3 types with the verdict docs/value-format.md gives them, written by pins.py.
+# dir <TAB> sig <TAB> post <TAB> line (raw, or hex:<utf-8 hex>) <TAB> verdict; the Java codec and the bridge must each give it.
+# ---- Section 3: B, S and C are read as I is, in the range of the type; a char is a number, never a string.
+in	(B)V		{"v":"achates-value/0.1","args":[-128]}	OK {"v":"achates-value/0.1","args":[-128]}
+out	()B		{"v":"achates-value/0.1","ok":-128,"post":[]}	OK {"v":"achates-value/0.1","ok":-128,"post":[]}
+in	(B)V		{"v":"achates-value/0.1","args":[127]}	OK {"v":"achates-value/0.1","args":[127]}
+out	()B		{"v":"achates-value/0.1","ok":127,"post":[]}	OK {"v":"achates-value/0.1","ok":127,"post":[]}
+in	(B)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+out	()B		{"v":"achates-value/0.1","ok":0,"post":[]}	OK {"v":"achates-value/0.1","ok":0,"post":[]}
+in	(B)V		{"v":"achates-value/0.1","args":[1]}	OK {"v":"achates-value/0.1","args":[1]}
+out	()B		{"v":"achates-value/0.1","ok":1,"post":[]}	OK {"v":"achates-value/0.1","ok":1,"post":[]}
+in	(B)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+out	()B		{"v":"achates-value/0.1","ok":-1,"post":[]}	OK {"v":"achates-value/0.1","ok":-1,"post":[]}
+in	(B)V		{"v":"achates-value/0.1","args":[-129]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":-129,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[128]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":128,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[2147483648]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":2147483648,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[-2147483649]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":-2147483649,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[9223372036854775808]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":9223372036854775808,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[10000000000000000000]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":10000000000000000000,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[100000000000000000000]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":100000000000000000000,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[1000000000000000000000]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":1000000000000000000000,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[-1000000000000000000000]}	ERR range
+out	()B		{"v":"achates-value/0.1","ok":-1000000000000000000000,"post":[]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+in	(B)V		{"v":"achates-value/0.1","args":[-0]}	ERR number-format
+out	()B		{"v":"achates-value/0.1","ok":-0,"post":[]}	ERR number-format
+in	(B)V		{"v":"achates-value/0.1","args":[1.0]}	ERR number-format
+out	()B		{"v":"achates-value/0.1","ok":1.0,"post":[]}	ERR number-format
+in	(B)V		{"v":"achates-value/0.1","args":[1e1]}	ERR number-format
+out	()B		{"v":"achates-value/0.1","ok":1e1,"post":[]}	ERR number-format
+in	(B)V		{"v":"achates-value/0.1","args":[1E0]}	ERR number-format
+out	()B		{"v":"achates-value/0.1","ok":1E0,"post":[]}	ERR number-format
+in	(B)V		{"v":"achates-value/0.1","args":[0.0]}	ERR number-format
+out	()B		{"v":"achates-value/0.1","ok":0.0,"post":[]}	ERR number-format
+in	(B)V		{"v":"achates-value/0.1","args":[1e-1]}	ERR number-format
+out	()B		{"v":"achates-value/0.1","ok":1e-1,"post":[]}	ERR number-format
+in	(B)V		{"v":"achates-value/0.1","args":[01]}	ERR syntax
+out	()B		{"v":"achates-value/0.1","ok":01,"post":[]}	ERR syntax
+in	(B)V		{"v":"achates-value/0.1","args":[00]}	ERR syntax
+out	()B		{"v":"achates-value/0.1","ok":00,"post":[]}	ERR syntax
+in	(B)V		{"v":"achates-value/0.1","args":[+1]}	ERR syntax
+out	()B		{"v":"achates-value/0.1","ok":+1,"post":[]}	ERR syntax
+in	(B)V		{"v":"achates-value/0.1","args":[0x10]}	ERR syntax
+out	()B		{"v":"achates-value/0.1","ok":0x10,"post":[]}	ERR syntax
+in	(B)V		{"v":"achates-value/0.1","args":[1_0]}	ERR syntax
+out	()B		{"v":"achates-value/0.1","ok":1_0,"post":[]}	ERR syntax
+in	(B)V		{"v":"achates-value/0.1","args":["1"]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":"1","post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":["a"]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":"a","post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":["\u0041"]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":"\u0041","post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":true,"post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[false]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":false,"post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[null]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[[]]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":[],"post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":{},"post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[""]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":"","post":[]}	ERR type-mismatch
+in	(B)V		{"v":"achates-value/0.1","args":[ 7 ]}	OK {"v":"achates-value/0.1","args":[7]}
+in	(B)V		{"v":"achates-value/0.1","args":[\u0037]}	ERR syntax
+in	(BB)V		{"v":"achates-value/0.1","args":[1]}	ERR arity
+in	(BB)V		{"v":"achates-value/0.1","args":[1,2,3]}	ERR arity
+in	(BB)V		{"v":"achates-value/0.1","args":[128,128]}	ERR range
+in	(BB)V		{"v":"achates-value/0.1","args":["1",128]}	ERR type-mismatch
+in	(BB)V		{"v":"achates-value/0.1","args":[128,"1"]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[-32768]}	OK {"v":"achates-value/0.1","args":[-32768]}
+out	()S		{"v":"achates-value/0.1","ok":-32768,"post":[]}	OK {"v":"achates-value/0.1","ok":-32768,"post":[]}
+in	(S)V		{"v":"achates-value/0.1","args":[32767]}	OK {"v":"achates-value/0.1","args":[32767]}
+out	()S		{"v":"achates-value/0.1","ok":32767,"post":[]}	OK {"v":"achates-value/0.1","ok":32767,"post":[]}
+in	(S)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+out	()S		{"v":"achates-value/0.1","ok":0,"post":[]}	OK {"v":"achates-value/0.1","ok":0,"post":[]}
+in	(S)V		{"v":"achates-value/0.1","args":[1]}	OK {"v":"achates-value/0.1","args":[1]}
+out	()S		{"v":"achates-value/0.1","ok":1,"post":[]}	OK {"v":"achates-value/0.1","ok":1,"post":[]}
+in	(S)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+out	()S		{"v":"achates-value/0.1","ok":-1,"post":[]}	OK {"v":"achates-value/0.1","ok":-1,"post":[]}
+in	(S)V		{"v":"achates-value/0.1","args":[-32769]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":-32769,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[32768]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":32768,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[2147483648]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":2147483648,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[-2147483649]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":-2147483649,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[9223372036854775808]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":9223372036854775808,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[10000000000000000000]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":10000000000000000000,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[100000000000000000000]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":100000000000000000000,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[1000000000000000000000]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":1000000000000000000000,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[-1000000000000000000000]}	ERR range
+out	()S		{"v":"achates-value/0.1","ok":-1000000000000000000000,"post":[]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+in	(S)V		{"v":"achates-value/0.1","args":[-0]}	ERR number-format
+out	()S		{"v":"achates-value/0.1","ok":-0,"post":[]}	ERR number-format
+in	(S)V		{"v":"achates-value/0.1","args":[1.0]}	ERR number-format
+out	()S		{"v":"achates-value/0.1","ok":1.0,"post":[]}	ERR number-format
+in	(S)V		{"v":"achates-value/0.1","args":[1e1]}	ERR number-format
+out	()S		{"v":"achates-value/0.1","ok":1e1,"post":[]}	ERR number-format
+in	(S)V		{"v":"achates-value/0.1","args":[1E0]}	ERR number-format
+out	()S		{"v":"achates-value/0.1","ok":1E0,"post":[]}	ERR number-format
+in	(S)V		{"v":"achates-value/0.1","args":[0.0]}	ERR number-format
+out	()S		{"v":"achates-value/0.1","ok":0.0,"post":[]}	ERR number-format
+in	(S)V		{"v":"achates-value/0.1","args":[1e-1]}	ERR number-format
+out	()S		{"v":"achates-value/0.1","ok":1e-1,"post":[]}	ERR number-format
+in	(S)V		{"v":"achates-value/0.1","args":[01]}	ERR syntax
+out	()S		{"v":"achates-value/0.1","ok":01,"post":[]}	ERR syntax
+in	(S)V		{"v":"achates-value/0.1","args":[00]}	ERR syntax
+out	()S		{"v":"achates-value/0.1","ok":00,"post":[]}	ERR syntax
+in	(S)V		{"v":"achates-value/0.1","args":[+1]}	ERR syntax
+out	()S		{"v":"achates-value/0.1","ok":+1,"post":[]}	ERR syntax
+in	(S)V		{"v":"achates-value/0.1","args":[0x10]}	ERR syntax
+out	()S		{"v":"achates-value/0.1","ok":0x10,"post":[]}	ERR syntax
+in	(S)V		{"v":"achates-value/0.1","args":[1_0]}	ERR syntax
+out	()S		{"v":"achates-value/0.1","ok":1_0,"post":[]}	ERR syntax
+in	(S)V		{"v":"achates-value/0.1","args":["1"]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":"1","post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":["a"]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":"a","post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":["\u0041"]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":"\u0041","post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":true,"post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[false]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":false,"post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[null]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[[]]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":[],"post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":{},"post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[""]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":"","post":[]}	ERR type-mismatch
+in	(S)V		{"v":"achates-value/0.1","args":[ 7 ]}	OK {"v":"achates-value/0.1","args":[7]}
+in	(S)V		{"v":"achates-value/0.1","args":[\u0037]}	ERR syntax
+in	(SS)V		{"v":"achates-value/0.1","args":[1]}	ERR arity
+in	(SS)V		{"v":"achates-value/0.1","args":[1,2,3]}	ERR arity
+in	(SS)V		{"v":"achates-value/0.1","args":[32768,32768]}	ERR range
+in	(SS)V		{"v":"achates-value/0.1","args":["1",32768]}	ERR type-mismatch
+in	(SS)V		{"v":"achates-value/0.1","args":[32768,"1"]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+out	()C		{"v":"achates-value/0.1","ok":0,"post":[]}	OK {"v":"achates-value/0.1","ok":0,"post":[]}
+in	(C)V		{"v":"achates-value/0.1","args":[65535]}	OK {"v":"achates-value/0.1","args":[65535]}
+out	()C		{"v":"achates-value/0.1","ok":65535,"post":[]}	OK {"v":"achates-value/0.1","ok":65535,"post":[]}
+in	(C)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+out	()C		{"v":"achates-value/0.1","ok":0,"post":[]}	OK {"v":"achates-value/0.1","ok":0,"post":[]}
+in	(C)V		{"v":"achates-value/0.1","args":[1]}	OK {"v":"achates-value/0.1","args":[1]}
+out	()C		{"v":"achates-value/0.1","ok":1,"post":[]}	OK {"v":"achates-value/0.1","ok":1,"post":[]}
+in	(C)V		{"v":"achates-value/0.1","args":[32767]}	OK {"v":"achates-value/0.1","args":[32767]}
+out	()C		{"v":"achates-value/0.1","ok":32767,"post":[]}	OK {"v":"achates-value/0.1","ok":32767,"post":[]}
+in	(C)V		{"v":"achates-value/0.1","args":[-1]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":-1,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[65536]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":65536,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[2147483648]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":2147483648,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[-2147483649]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":-2147483649,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[9223372036854775808]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":9223372036854775808,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[10000000000000000000]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":10000000000000000000,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[100000000000000000000]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":100000000000000000000,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[1000000000000000000000]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":1000000000000000000000,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[-1000000000000000000000]}	ERR range
+out	()C		{"v":"achates-value/0.1","ok":-1000000000000000000000,"post":[]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[-1]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[-0]}	ERR number-format
+out	()C		{"v":"achates-value/0.1","ok":-0,"post":[]}	ERR number-format
+in	(C)V		{"v":"achates-value/0.1","args":[1.0]}	ERR number-format
+out	()C		{"v":"achates-value/0.1","ok":1.0,"post":[]}	ERR number-format
+in	(C)V		{"v":"achates-value/0.1","args":[1e1]}	ERR number-format
+out	()C		{"v":"achates-value/0.1","ok":1e1,"post":[]}	ERR number-format
+in	(C)V		{"v":"achates-value/0.1","args":[1E0]}	ERR number-format
+out	()C		{"v":"achates-value/0.1","ok":1E0,"post":[]}	ERR number-format
+in	(C)V		{"v":"achates-value/0.1","args":[0.0]}	ERR number-format
+out	()C		{"v":"achates-value/0.1","ok":0.0,"post":[]}	ERR number-format
+in	(C)V		{"v":"achates-value/0.1","args":[1e-1]}	ERR number-format
+out	()C		{"v":"achates-value/0.1","ok":1e-1,"post":[]}	ERR number-format
+in	(C)V		{"v":"achates-value/0.1","args":[01]}	ERR syntax
+out	()C		{"v":"achates-value/0.1","ok":01,"post":[]}	ERR syntax
+in	(C)V		{"v":"achates-value/0.1","args":[00]}	ERR syntax
+out	()C		{"v":"achates-value/0.1","ok":00,"post":[]}	ERR syntax
+in	(C)V		{"v":"achates-value/0.1","args":[+1]}	ERR syntax
+out	()C		{"v":"achates-value/0.1","ok":+1,"post":[]}	ERR syntax
+in	(C)V		{"v":"achates-value/0.1","args":[0x10]}	ERR syntax
+out	()C		{"v":"achates-value/0.1","ok":0x10,"post":[]}	ERR syntax
+in	(C)V		{"v":"achates-value/0.1","args":[1_0]}	ERR syntax
+out	()C		{"v":"achates-value/0.1","ok":1_0,"post":[]}	ERR syntax
+in	(C)V		{"v":"achates-value/0.1","args":["1"]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":"1","post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":["a"]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":"a","post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":["\u0041"]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":"\u0041","post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":true,"post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[false]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":false,"post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[null]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[[]]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":[],"post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":{},"post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[""]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":"","post":[]}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[ 7 ]}	OK {"v":"achates-value/0.1","args":[7]}
+in	(C)V		{"v":"achates-value/0.1","args":[\u0037]}	ERR syntax
+in	(CC)V		{"v":"achates-value/0.1","args":[1]}	ERR arity
+in	(CC)V		{"v":"achates-value/0.1","args":[1,2,3]}	ERR arity
+in	(CC)V		{"v":"achates-value/0.1","args":[65536,65536]}	ERR range
+in	(CC)V		{"v":"achates-value/0.1","args":["1",65536]}	ERR type-mismatch
+in	(CC)V		{"v":"achates-value/0.1","args":[65536,"1"]}	ERR range
+in	(B)V		{"v":"achates-value/0.1","args":[-129]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[-129]}	OK {"v":"achates-value/0.1","args":[-129]}
+in	(C)V		{"v":"achates-value/0.1","args":[-129]}	ERR range
+in	(I)V		{"v":"achates-value/0.1","args":[-129]}	OK {"v":"achates-value/0.1","args":[-129]}
+in	(B)V		{"v":"achates-value/0.1","args":[-128]}	OK {"v":"achates-value/0.1","args":[-128]}
+in	(S)V		{"v":"achates-value/0.1","args":[-128]}	OK {"v":"achates-value/0.1","args":[-128]}
+in	(C)V		{"v":"achates-value/0.1","args":[-128]}	ERR range
+in	(I)V		{"v":"achates-value/0.1","args":[-128]}	OK {"v":"achates-value/0.1","args":[-128]}
+in	(B)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+in	(S)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+in	(C)V		{"v":"achates-value/0.1","args":[-1]}	ERR range
+in	(I)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+in	(B)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+in	(S)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+in	(C)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+in	(I)V		{"v":"achates-value/0.1","args":[0]}	OK {"v":"achates-value/0.1","args":[0]}
+in	(B)V		{"v":"achates-value/0.1","args":[127]}	OK {"v":"achates-value/0.1","args":[127]}
+in	(S)V		{"v":"achates-value/0.1","args":[127]}	OK {"v":"achates-value/0.1","args":[127]}
+in	(C)V		{"v":"achates-value/0.1","args":[127]}	OK {"v":"achates-value/0.1","args":[127]}
+in	(I)V		{"v":"achates-value/0.1","args":[127]}	OK {"v":"achates-value/0.1","args":[127]}
+in	(B)V		{"v":"achates-value/0.1","args":[128]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[128]}	OK {"v":"achates-value/0.1","args":[128]}
+in	(C)V		{"v":"achates-value/0.1","args":[128]}	OK {"v":"achates-value/0.1","args":[128]}
+in	(I)V		{"v":"achates-value/0.1","args":[128]}	OK {"v":"achates-value/0.1","args":[128]}
+in	(B)V		{"v":"achates-value/0.1","args":[255]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[255]}	OK {"v":"achates-value/0.1","args":[255]}
+in	(C)V		{"v":"achates-value/0.1","args":[255]}	OK {"v":"achates-value/0.1","args":[255]}
+in	(I)V		{"v":"achates-value/0.1","args":[255]}	OK {"v":"achates-value/0.1","args":[255]}
+in	(B)V		{"v":"achates-value/0.1","args":[256]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[256]}	OK {"v":"achates-value/0.1","args":[256]}
+in	(C)V		{"v":"achates-value/0.1","args":[256]}	OK {"v":"achates-value/0.1","args":[256]}
+in	(I)V		{"v":"achates-value/0.1","args":[256]}	OK {"v":"achates-value/0.1","args":[256]}
+in	(B)V		{"v":"achates-value/0.1","args":[32767]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[32767]}	OK {"v":"achates-value/0.1","args":[32767]}
+in	(C)V		{"v":"achates-value/0.1","args":[32767]}	OK {"v":"achates-value/0.1","args":[32767]}
+in	(I)V		{"v":"achates-value/0.1","args":[32767]}	OK {"v":"achates-value/0.1","args":[32767]}
+in	(B)V		{"v":"achates-value/0.1","args":[32768]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[32768]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[32768]}	OK {"v":"achates-value/0.1","args":[32768]}
+in	(I)V		{"v":"achates-value/0.1","args":[32768]}	OK {"v":"achates-value/0.1","args":[32768]}
+in	(B)V		{"v":"achates-value/0.1","args":[65535]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[65535]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[65535]}	OK {"v":"achates-value/0.1","args":[65535]}
+in	(I)V		{"v":"achates-value/0.1","args":[65535]}	OK {"v":"achates-value/0.1","args":[65535]}
+in	(B)V		{"v":"achates-value/0.1","args":[65536]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[65536]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[65536]}	ERR range
+in	(I)V		{"v":"achates-value/0.1","args":[65536]}	OK {"v":"achates-value/0.1","args":[65536]}
+in	(B)V		{"v":"achates-value/0.1","args":[-32768]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[-32768]}	OK {"v":"achates-value/0.1","args":[-32768]}
+in	(C)V		{"v":"achates-value/0.1","args":[-32768]}	ERR range
+in	(I)V		{"v":"achates-value/0.1","args":[-32768]}	OK {"v":"achates-value/0.1","args":[-32768]}
+in	(B)V		{"v":"achates-value/0.1","args":[-32769]}	ERR range
+in	(S)V		{"v":"achates-value/0.1","args":[-32769]}	ERR range
+in	(C)V		{"v":"achates-value/0.1","args":[-32769]}	ERR range
+in	(I)V		{"v":"achates-value/0.1","args":[-32769]}	OK {"v":"achates-value/0.1","args":[-32769]}
+in	(ZBSCIJ)V		{"v":"achates-value/0.1","args":[true,-128,-32768,65535,-2147483648,"-9223372036854775808"]}	OK {"v":"achates-value/0.1","args":[true,-128,-32768,65535,-2147483648,"-9223372036854775808"]}
+in	(ZBSCIJ)V		{"v":"achates-value/0.1","args":[true,-128,-32768,65535,-2147483648,-9223372036854775808]}	ERR type-mismatch
+in	(ZBSCIJ)V		{"v":"achates-value/0.1","args":[1,-128,-32768,65535,-2147483648,"-9223372036854775808"]}	ERR type-mismatch
+in	(ZBSCIJ)V		{"v":"achates-value/0.1","args":[true,-128,-32768,65536,-2147483648,"-9223372036854775808"]}	ERR range
+# ---- Section 4: arrays. A JSON array of element values, or null; never null as an element of an array of primitives.
+in	([I)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([I)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([I)V		{"v":"achates-value/0.1","args":[[0,2147483647,-2147483648]]}	OK {"v":"achates-value/0.1","args":[[0,2147483647,-2147483648]]}
+in	([I)V		{"v":"achates-value/0.1","args":[[0,2147483647,-2147483648,0,2147483647,-2147483648]]}	OK {"v":"achates-value/0.1","args":[[0,2147483647,-2147483648,0,2147483647,-2147483648]]}
+in	([I)V		{"v":"achates-value/0.1","args":[[2147483648]]}	ERR range
+in	([I)V		{"v":"achates-value/0.1","args":[[0,2147483648]]}	ERR range
+in	([I)V		{"v":"achates-value/0.1","args":[[null]]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[[0,null]]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[[[0]]]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[[{}]]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[0]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":["[]"]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[1]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[[],[]]}	ERR arity
+in	([I)V		{"v":"achates-value/0.1","args":[]}	ERR arity
+in	([I)V		{"v":"achates-value/0.1","args":[ [ 0 , 2147483647 ] ]}	OK {"v":"achates-value/0.1","args":[[0,2147483647]]}
+in	([I)V		{"v":"achates-value/0.1","args":[[0,]]}	ERR syntax
+in	([I)V		{"v":"achates-value/0.1","args":[[,0]]}	ERR syntax
+in	([I)V		{"v":"achates-value/0.1","args":[[0 2147483647]]}	ERR syntax
+out	()[I		{"v":"achates-value/0.1","ok":[0,2147483647,-2147483648],"post":[]}	OK {"v":"achates-value/0.1","ok":[0,2147483647,-2147483648],"post":[]}
+out	()[I		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[I		{"v":"achates-value/0.1","ok":[],"post":[]}	OK {"v":"achates-value/0.1","ok":[],"post":[]}
+out	()[I		{"v":"achates-value/0.1","ok":0,"post":[]}	ERR type-mismatch
+out	()[I		{"v":"achates-value/0.1","ok":[2147483648],"post":[]}	ERR range
+out	()[I		{"v":"achates-value/0.1","ok":[null],"post":[]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([J)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([J)V		{"v":"achates-value/0.1","args":[["0","9223372036854775807","-9223372036854775808"]]}	OK {"v":"achates-value/0.1","args":[["0","9223372036854775807","-9223372036854775808"]]}
+in	([J)V		{"v":"achates-value/0.1","args":[["0","9223372036854775807","-9223372036854775808","0","9223372036854775807","-9223372036854775808"]]}	OK {"v":"achates-value/0.1","args":[["0","9223372036854775807","-9223372036854775808","0","9223372036854775807","-9223372036854775808"]]}
+in	([J)V		{"v":"achates-value/0.1","args":[["9223372036854775808"]]}	ERR range
+in	([J)V		{"v":"achates-value/0.1","args":[["0","9223372036854775808"]]}	ERR range
+in	([J)V		{"v":"achates-value/0.1","args":[[null]]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[["0",null]]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[[["0"]]]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[[{}]]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":["0"]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":["[]"]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[1]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[[],[]]}	ERR arity
+in	([J)V		{"v":"achates-value/0.1","args":[]}	ERR arity
+in	([J)V		{"v":"achates-value/0.1","args":[ [ "0" , "9223372036854775807" ] ]}	OK {"v":"achates-value/0.1","args":[["0","9223372036854775807"]]}
+in	([J)V		{"v":"achates-value/0.1","args":[["0",]]}	ERR syntax
+in	([J)V		{"v":"achates-value/0.1","args":[[,"0"]]}	ERR syntax
+in	([J)V		{"v":"achates-value/0.1","args":[["0" "9223372036854775807"]]}	ERR syntax
+out	()[J		{"v":"achates-value/0.1","ok":["0","9223372036854775807","-9223372036854775808"],"post":[]}	OK {"v":"achates-value/0.1","ok":["0","9223372036854775807","-9223372036854775808"],"post":[]}
+out	()[J		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[J		{"v":"achates-value/0.1","ok":[],"post":[]}	OK {"v":"achates-value/0.1","ok":[],"post":[]}
+out	()[J		{"v":"achates-value/0.1","ok":"0","post":[]}	ERR type-mismatch
+out	()[J		{"v":"achates-value/0.1","ok":["9223372036854775808"],"post":[]}	ERR range
+out	()[J		{"v":"achates-value/0.1","ok":[null],"post":[]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([Z)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([Z)V		{"v":"achates-value/0.1","args":[[true,false]]}	OK {"v":"achates-value/0.1","args":[[true,false]]}
+in	([Z)V		{"v":"achates-value/0.1","args":[[true,false,true,false]]}	OK {"v":"achates-value/0.1","args":[[true,false,true,false]]}
+in	([Z)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[[true,1]]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[[null]]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[[true,null]]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[[[true]]]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[[{}]]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":["[]"]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[1]}	ERR type-mismatch
+in	([Z)V		{"v":"achates-value/0.1","args":[[],[]]}	ERR arity
+in	([Z)V		{"v":"achates-value/0.1","args":[]}	ERR arity
+in	([Z)V		{"v":"achates-value/0.1","args":[ [ true , false ] ]}	OK {"v":"achates-value/0.1","args":[[true,false]]}
+in	([Z)V		{"v":"achates-value/0.1","args":[[true,]]}	ERR syntax
+in	([Z)V		{"v":"achates-value/0.1","args":[[,true]]}	ERR syntax
+in	([Z)V		{"v":"achates-value/0.1","args":[[true false]]}	ERR syntax
+out	()[Z		{"v":"achates-value/0.1","ok":[true,false],"post":[]}	OK {"v":"achates-value/0.1","ok":[true,false],"post":[]}
+out	()[Z		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[Z		{"v":"achates-value/0.1","ok":[],"post":[]}	OK {"v":"achates-value/0.1","ok":[],"post":[]}
+out	()[Z		{"v":"achates-value/0.1","ok":true,"post":[]}	ERR type-mismatch
+out	()[Z		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+out	()[Z		{"v":"achates-value/0.1","ok":[null],"post":[]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([B)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([B)V		{"v":"achates-value/0.1","args":[[-128,127]]}	OK {"v":"achates-value/0.1","args":[[-128,127]]}
+in	([B)V		{"v":"achates-value/0.1","args":[[-128,127,-128,127]]}	OK {"v":"achates-value/0.1","args":[[-128,127,-128,127]]}
+in	([B)V		{"v":"achates-value/0.1","args":[[128]]}	ERR range
+in	([B)V		{"v":"achates-value/0.1","args":[[-128,128]]}	ERR range
+in	([B)V		{"v":"achates-value/0.1","args":[[null]]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[[-128,null]]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[[[-128]]]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[[{}]]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[-128]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":["[]"]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[1]}	ERR type-mismatch
+in	([B)V		{"v":"achates-value/0.1","args":[[],[]]}	ERR arity
+in	([B)V		{"v":"achates-value/0.1","args":[]}	ERR arity
+in	([B)V		{"v":"achates-value/0.1","args":[ [ -128 , 127 ] ]}	OK {"v":"achates-value/0.1","args":[[-128,127]]}
+in	([B)V		{"v":"achates-value/0.1","args":[[-128,]]}	ERR syntax
+in	([B)V		{"v":"achates-value/0.1","args":[[,-128]]}	ERR syntax
+in	([B)V		{"v":"achates-value/0.1","args":[[-128 127]]}	ERR syntax
+out	()[B		{"v":"achates-value/0.1","ok":[-128,127],"post":[]}	OK {"v":"achates-value/0.1","ok":[-128,127],"post":[]}
+out	()[B		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[B		{"v":"achates-value/0.1","ok":[],"post":[]}	OK {"v":"achates-value/0.1","ok":[],"post":[]}
+out	()[B		{"v":"achates-value/0.1","ok":-128,"post":[]}	ERR type-mismatch
+out	()[B		{"v":"achates-value/0.1","ok":[128],"post":[]}	ERR range
+out	()[B		{"v":"achates-value/0.1","ok":[null],"post":[]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([S)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([S)V		{"v":"achates-value/0.1","args":[[-32768,32767]]}	OK {"v":"achates-value/0.1","args":[[-32768,32767]]}
+in	([S)V		{"v":"achates-value/0.1","args":[[-32768,32767,-32768,32767]]}	OK {"v":"achates-value/0.1","args":[[-32768,32767,-32768,32767]]}
+in	([S)V		{"v":"achates-value/0.1","args":[[32768]]}	ERR range
+in	([S)V		{"v":"achates-value/0.1","args":[[-32768,32768]]}	ERR range
+in	([S)V		{"v":"achates-value/0.1","args":[[null]]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[[-32768,null]]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[[[-32768]]]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[[{}]]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[-32768]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":["[]"]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[1]}	ERR type-mismatch
+in	([S)V		{"v":"achates-value/0.1","args":[[],[]]}	ERR arity
+in	([S)V		{"v":"achates-value/0.1","args":[]}	ERR arity
+in	([S)V		{"v":"achates-value/0.1","args":[ [ -32768 , 32767 ] ]}	OK {"v":"achates-value/0.1","args":[[-32768,32767]]}
+in	([S)V		{"v":"achates-value/0.1","args":[[-32768,]]}	ERR syntax
+in	([S)V		{"v":"achates-value/0.1","args":[[,-32768]]}	ERR syntax
+in	([S)V		{"v":"achates-value/0.1","args":[[-32768 32767]]}	ERR syntax
+out	()[S		{"v":"achates-value/0.1","ok":[-32768,32767],"post":[]}	OK {"v":"achates-value/0.1","ok":[-32768,32767],"post":[]}
+out	()[S		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[S		{"v":"achates-value/0.1","ok":[],"post":[]}	OK {"v":"achates-value/0.1","ok":[],"post":[]}
+out	()[S		{"v":"achates-value/0.1","ok":-32768,"post":[]}	ERR type-mismatch
+out	()[S		{"v":"achates-value/0.1","ok":[32768],"post":[]}	ERR range
+out	()[S		{"v":"achates-value/0.1","ok":[null],"post":[]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([C)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([C)V		{"v":"achates-value/0.1","args":[[0,65535]]}	OK {"v":"achates-value/0.1","args":[[0,65535]]}
+in	([C)V		{"v":"achates-value/0.1","args":[[0,65535,0,65535]]}	OK {"v":"achates-value/0.1","args":[[0,65535,0,65535]]}
+in	([C)V		{"v":"achates-value/0.1","args":[[65536]]}	ERR range
+in	([C)V		{"v":"achates-value/0.1","args":[[0,65536]]}	ERR range
+in	([C)V		{"v":"achates-value/0.1","args":[[null]]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[[0,null]]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[[[0]]]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[[{}]]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[0]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":["[]"]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[{}]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[true]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[1]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[[],[]]}	ERR arity
+in	([C)V		{"v":"achates-value/0.1","args":[]}	ERR arity
+in	([C)V		{"v":"achates-value/0.1","args":[ [ 0 , 65535 ] ]}	OK {"v":"achates-value/0.1","args":[[0,65535]]}
+in	([C)V		{"v":"achates-value/0.1","args":[[0,]]}	ERR syntax
+in	([C)V		{"v":"achates-value/0.1","args":[[,0]]}	ERR syntax
+in	([C)V		{"v":"achates-value/0.1","args":[[0 65535]]}	ERR syntax
+out	()[C		{"v":"achates-value/0.1","ok":[0,65535],"post":[]}	OK {"v":"achates-value/0.1","ok":[0,65535],"post":[]}
+out	()[C		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[C		{"v":"achates-value/0.1","ok":[],"post":[]}	OK {"v":"achates-value/0.1","ok":[],"post":[]}
+out	()[C		{"v":"achates-value/0.1","ok":0,"post":[]}	ERR type-mismatch
+out	()[C		{"v":"achates-value/0.1","ok":[65536],"post":[]}	ERR range
+out	()[C		{"v":"achates-value/0.1","ok":[null],"post":[]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[[1.5,2147483648]]}	ERR number-format
+in	([I)V		{"v":"achates-value/0.1","args":[[2147483648,1.5]]}	ERR range
+in	([I)V		{"v":"achates-value/0.1","args":[["1",2147483648]]}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":[[-0]]}	ERR number-format
+in	([I)V		{"v":"achates-value/0.1","args":[[01]]}	ERR syntax
+in	([J)V		{"v":"achates-value/0.1","args":[["01"]]}	ERR number-format
+in	([J)V		{"v":"achates-value/0.1","args":[["-0"]]}	ERR number-format
+in	([J)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+in	([J)V		{"v":"achates-value/0.1","args":[["\u0031"]]}	OK {"v":"achates-value/0.1","args":[["1"]]}
+in	([C)V		{"v":"achates-value/0.1","args":[["a"]]}	ERR type-mismatch
+in	([C)V		{"v":"achates-value/0.1","args":[[-1]]}	ERR range
+in	([C)V		{"v":"achates-value/0.1","args":[[6.5e4]]}	ERR number-format
+in	([B)V		{"v":"achates-value/0.1","args":[[-129]]}	ERR range
+in	([S)V		{"v":"achates-value/0.1","args":[[32768]]}	ERR range
+in	([I[J)V		{"v":"achates-value/0.1","args":[[1],["2"]]}	OK {"v":"achates-value/0.1","args":[[1],["2"]]}
+in	([I[J)V		{"v":"achates-value/0.1","args":[["2"],[1]]}	ERR type-mismatch
+in	([I[J)V		{"v":"achates-value/0.1","args":[null,null]}	OK {"v":"achates-value/0.1","args":[null,null]}
+in	([I[J)V		{"v":"achates-value/0.1","args":[[1]]}	ERR arity
+in	([I[J)V		{"v":"achates-value/0.1","args":[[1],["2"],[3]]}	ERR arity
+in	([II)V		{"v":"achates-value/0.1","args":[[1],2]}	OK {"v":"achates-value/0.1","args":[[1],2]}
+in	([II)V		{"v":"achates-value/0.1","args":[2,[1]]}	ERR type-mismatch
+in	(I[I)V		{"v":"achates-value/0.1","args":[2,[1]]}	OK {"v":"achates-value/0.1","args":[2,[1]]}
+in	(I[I)V		{"v":"achates-value/0.1","args":[2,null]}	OK {"v":"achates-value/0.1","args":[2,null]}
+in	(I[I)V		{"v":"achates-value/0.1","args":[null,[1]]}	ERR type-mismatch
+# nested arrays: rows of any length, null rows, never a scalar where a row is read or null where an element is
+in	([[I)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([[I)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([[I)V		{"v":"achates-value/0.1","args":[[[]]]}	OK {"v":"achates-value/0.1","args":[[[]]]}
+in	([[I)V		{"v":"achates-value/0.1","args":[[null]]}	OK {"v":"achates-value/0.1","args":[[null]]}
+in	([[I)V		{"v":"achates-value/0.1","args":[[null,null]]}	OK {"v":"achates-value/0.1","args":[[null,null]]}
+in	([[I)V		{"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}	OK {"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}
+in	([[I)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+in	([[I)V		{"v":"achates-value/0.1","args":[[[null]]]}	ERR type-mismatch
+in	([[I)V		{"v":"achates-value/0.1","args":[[[[1]]]]}	ERR type-mismatch
+in	([[I)V		{"v":"achates-value/0.1","args":[[[],1]]}	ERR type-mismatch
+in	([[I)V		{"v":"achates-value/0.1","args":[[[1],[1,null]]]}	ERR type-mismatch
+out	()[[I		{"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}	OK {"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}
+out	()[[I		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+in	([[J)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([[J)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([[J)V		{"v":"achates-value/0.1","args":[[[]]]}	OK {"v":"achates-value/0.1","args":[[[]]]}
+in	([[J)V		{"v":"achates-value/0.1","args":[[null]]}	OK {"v":"achates-value/0.1","args":[[null]]}
+in	([[J)V		{"v":"achates-value/0.1","args":[[null,null]]}	OK {"v":"achates-value/0.1","args":[[null,null]]}
+in	([[J)V		{"v":"achates-value/0.1","args":[[["1"],null,[],["1","1"]]]}	OK {"v":"achates-value/0.1","args":[[["1"],null,[],["1","1"]]]}
+in	([[J)V		{"v":"achates-value/0.1","args":[["1"]]}	ERR type-mismatch
+in	([[J)V		{"v":"achates-value/0.1","args":[[[null]]]}	ERR type-mismatch
+in	([[J)V		{"v":"achates-value/0.1","args":[[[["1"]]]]}	ERR type-mismatch
+in	([[J)V		{"v":"achates-value/0.1","args":[[[],"1"]]}	ERR type-mismatch
+in	([[J)V		{"v":"achates-value/0.1","args":[[["1"],["1",null]]]}	ERR type-mismatch
+out	()[[J		{"v":"achates-value/0.1","ok":[["1"],null,[]],"post":[]}	OK {"v":"achates-value/0.1","ok":[["1"],null,[]],"post":[]}
+out	()[[J		{"v":"achates-value/0.1","ok":["1"],"post":[]}	ERR type-mismatch
+in	([[Z)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([[Z)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([[Z)V		{"v":"achates-value/0.1","args":[[[]]]}	OK {"v":"achates-value/0.1","args":[[[]]]}
+in	([[Z)V		{"v":"achates-value/0.1","args":[[null]]}	OK {"v":"achates-value/0.1","args":[[null]]}
+in	([[Z)V		{"v":"achates-value/0.1","args":[[null,null]]}	OK {"v":"achates-value/0.1","args":[[null,null]]}
+in	([[Z)V		{"v":"achates-value/0.1","args":[[[true],null,[],[true,true]]]}	OK {"v":"achates-value/0.1","args":[[[true],null,[],[true,true]]]}
+in	([[Z)V		{"v":"achates-value/0.1","args":[[true]]}	ERR type-mismatch
+in	([[Z)V		{"v":"achates-value/0.1","args":[[[null]]]}	ERR type-mismatch
+in	([[Z)V		{"v":"achates-value/0.1","args":[[[[true]]]]}	ERR type-mismatch
+in	([[Z)V		{"v":"achates-value/0.1","args":[[[],true]]}	ERR type-mismatch
+in	([[Z)V		{"v":"achates-value/0.1","args":[[[true],[true,null]]]}	ERR type-mismatch
+out	()[[Z		{"v":"achates-value/0.1","ok":[[true],null,[]],"post":[]}	OK {"v":"achates-value/0.1","ok":[[true],null,[]],"post":[]}
+out	()[[Z		{"v":"achates-value/0.1","ok":[true],"post":[]}	ERR type-mismatch
+in	([[B)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([[B)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([[B)V		{"v":"achates-value/0.1","args":[[[]]]}	OK {"v":"achates-value/0.1","args":[[[]]]}
+in	([[B)V		{"v":"achates-value/0.1","args":[[null]]}	OK {"v":"achates-value/0.1","args":[[null]]}
+in	([[B)V		{"v":"achates-value/0.1","args":[[null,null]]}	OK {"v":"achates-value/0.1","args":[[null,null]]}
+in	([[B)V		{"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}	OK {"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}
+in	([[B)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+in	([[B)V		{"v":"achates-value/0.1","args":[[[null]]]}	ERR type-mismatch
+in	([[B)V		{"v":"achates-value/0.1","args":[[[[1]]]]}	ERR type-mismatch
+in	([[B)V		{"v":"achates-value/0.1","args":[[[],1]]}	ERR type-mismatch
+in	([[B)V		{"v":"achates-value/0.1","args":[[[1],[1,null]]]}	ERR type-mismatch
+out	()[[B		{"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}	OK {"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}
+out	()[[B		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+in	([[S)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([[S)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([[S)V		{"v":"achates-value/0.1","args":[[[]]]}	OK {"v":"achates-value/0.1","args":[[[]]]}
+in	([[S)V		{"v":"achates-value/0.1","args":[[null]]}	OK {"v":"achates-value/0.1","args":[[null]]}
+in	([[S)V		{"v":"achates-value/0.1","args":[[null,null]]}	OK {"v":"achates-value/0.1","args":[[null,null]]}
+in	([[S)V		{"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}	OK {"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}
+in	([[S)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+in	([[S)V		{"v":"achates-value/0.1","args":[[[null]]]}	ERR type-mismatch
+in	([[S)V		{"v":"achates-value/0.1","args":[[[[1]]]]}	ERR type-mismatch
+in	([[S)V		{"v":"achates-value/0.1","args":[[[],1]]}	ERR type-mismatch
+in	([[S)V		{"v":"achates-value/0.1","args":[[[1],[1,null]]]}	ERR type-mismatch
+out	()[[S		{"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}	OK {"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}
+out	()[[S		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+in	([[C)V		{"v":"achates-value/0.1","args":[[]]}	OK {"v":"achates-value/0.1","args":[[]]}
+in	([[C)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([[C)V		{"v":"achates-value/0.1","args":[[[]]]}	OK {"v":"achates-value/0.1","args":[[[]]]}
+in	([[C)V		{"v":"achates-value/0.1","args":[[null]]}	OK {"v":"achates-value/0.1","args":[[null]]}
+in	([[C)V		{"v":"achates-value/0.1","args":[[null,null]]}	OK {"v":"achates-value/0.1","args":[[null,null]]}
+in	([[C)V		{"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}	OK {"v":"achates-value/0.1","args":[[[1],null,[],[1,1]]]}
+in	([[C)V		{"v":"achates-value/0.1","args":[[1]]}	ERR type-mismatch
+in	([[C)V		{"v":"achates-value/0.1","args":[[[null]]]}	ERR type-mismatch
+in	([[C)V		{"v":"achates-value/0.1","args":[[[[1]]]]}	ERR type-mismatch
+in	([[C)V		{"v":"achates-value/0.1","args":[[[],1]]}	ERR type-mismatch
+in	([[C)V		{"v":"achates-value/0.1","args":[[[1],[1,null]]]}	ERR type-mismatch
+out	()[[C		{"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}	OK {"v":"achates-value/0.1","ok":[[1],null,[]],"post":[]}
+out	()[[C		{"v":"achates-value/0.1","ok":[1],"post":[]}	ERR type-mismatch
+in	([[[I)V		{"v":"achates-value/0.1","args":[[[[1,2],[]],null,[null,[3]]]]}	OK {"v":"achates-value/0.1","args":[[[[1,2],[]],null,[null,[3]]]]}
+in	([[[I)V		{"v":"achates-value/0.1","args":[[[1]]]}	ERR type-mismatch
+in	([[[I)V		{"v":"achates-value/0.1","args":[[[[[1]]]]]}	ERR type-mismatch
+in	([[[I)V		{"v":"achates-value/0.1","args":[[[[2147483648]]]]}	ERR range
+in	([[[I)V		{"v":"achates-value/0.1","args":[[[[1],[1.5]]]]}	ERR number-format
+in	([[[I)V		{"v":"achates-value/0.1","args":[[[[1],[2147483648]],[[1.5]]]]}	ERR range
+# ---- Sections 2 and 9: 30 dimensions are the deepest type; its value nests inside the 32 levels of a line, with a scalar at the bottom.
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[null]}	OK {"v":"achates-value/0.1","args":[null]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7,8]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7,8]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR type-mismatch
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR type-mismatch
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR syntax
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR syntax
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[2147483648]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR range
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1.5]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR number-format
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR type-mismatch
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[J)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[["7"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[["7"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[Z)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[true]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[true]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[C)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[65535]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[65535]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[C)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[65536]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR range
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+in	([I[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[[1],[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","args":[[1],[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","ok":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],"post":[]}	OK {"v":"achates-value/0.1","ok":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],"post":[]}
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","ok":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]],"post":[]}	ERR type-mismatch
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","ok":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],"post":[]}	ERR type-mismatch
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","ok":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],"post":[]}	ERR syntax
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","ok":null,"post":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","ok":null,"post":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR syntax
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","ok":null,"post":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	ERR type-mismatch
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","ok":null,"post":[null]}	OK {"v":"achates-value/0.1","ok":null,"post":[null]}
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V			ERR unsupported-type
+in	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	()[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I			ERR unsupported-type
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I)V			ERR unsupported-type
+in	(I[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[J)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	(I[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[J)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	(I[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[J)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	(I[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[J)V			ERR unsupported-type
+in	([)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([)V			ERR unsupported-type
+in	(I[)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	(I[)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	(I[)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	(I[)V			ERR unsupported-type
+in	([[)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([[)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([[)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([[)V			ERR unsupported-type
+in	()[		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	()[		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	()[		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	()[			ERR unsupported-type
+in	()[[		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	()[[		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	()[[		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	()[[			ERR unsupported-type
+in	([V)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([V)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([V)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([V)V			ERR unsupported-type
+in	()[V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	()[V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	()[V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	()[V			ERR unsupported-type
+in	([F)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([F)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([F)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([F)V			ERR unsupported-type
+in	()[D		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	()[D		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	()[D		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	()[D			ERR unsupported-type
+in	([Ljava/lang/Object;)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([Ljava/lang/Object;)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([Ljava/lang/Object;)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([Ljava/lang/Object;)V			ERR unsupported-type
+in	()[Ljava/lang/String;		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	()[Ljava/lang/String;		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	()[Ljava/lang/String;		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	()[Ljava/lang/String;			ERR unsupported-type
+in	([[Ljava/lang/Object;)I		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([[Ljava/lang/Object;)I		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([[Ljava/lang/Object;)I		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([[Ljava/lang/Object;)I			ERR unsupported-type
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[F)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[F)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[F)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[F)V			ERR unsupported-type
+in	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[)V		{"v":"achates-value/0.1","args":[null]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[)V		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[)V		{"v":"achates-value/0.1","timeout":true}	ERR unsupported-type
+out	([[[[[[[[[[[[[[[[[[[[[[[[[[[[[[)V			ERR unsupported-type
+out	([I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	[	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	[	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	[[	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	[[	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	x	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	x	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	V	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	V	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	[V	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	[V	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	F	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	F	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	D	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	D	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	L	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	L	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	Ljava/lang/Object;	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	Ljava/lang/Object;	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	[F	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	[F	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	I[	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	I[	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	[I[	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	[I[	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	 	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	 	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	i	{"v":"achates-value/0.1","ok":null,"post":[null]}	ERR unsupported-type
+out	([I)V	i	{"v":"achates-value/0.1","throw":"X"}	ERR unsupported-type
+out	([I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","ok":null,"post":[null]}	OK {"v":"achates-value/0.1","ok":null,"post":[null]}
+out	([I)V	[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I	{"v":"achates-value/0.1","ok":null,"post":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[7]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+# ---- Section 4: a void return and a null array return are both ok:null; the return type tells them apart.
+out	()V		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()V		{"v":"achates-value/0.1","ok":1,"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":0,"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":[],"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":[null],"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":"x","post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":"","post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":true,"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":false,"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":{},"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":-0,"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":1.0,"post":[]}	ERR type-mismatch
+out	()[I		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[[J		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()[Z		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()Z		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+out	()B		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+out	()S		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+out	()C		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+out	()I		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+out	()J		{"v":"achates-value/0.1","ok":null,"post":[]}	ERR type-mismatch
+out	()V		{"v":"achates-value/0.1","ok":null,"post":[ ]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()V		{"v":"achates-value/0.1","ok": null ,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	()V		{"v":"achates-value/0.1","ok":nul\u006c,"post":[]}	ERR syntax
+out	()V		{"v":"achates-value/0.1","ok":null}	ERR missing-member
+out	()[I		{"v":"achates-value/0.1","ok":null}	ERR missing-member
+out	()[I		{"v":"achates-value/0.1","ok":[1]}	ERR missing-member
+out	()V		{"v":"achates-value/0.1","post":[]}	ERR bad-outcome
+# ---- Section 6: post holds the updated arrays of the written parameters, in order, checked against their types.
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[1,2,3]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[1,2,3]]}
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[]]}
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[null]}	OK {"v":"achates-value/0.1","ok":null,"post":[null]}
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[]}	ERR arity
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[1],[2]]}	ERR arity
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[1]}	ERR type-mismatch
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[null]]}	ERR type-mismatch
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[["1"]]}	ERR type-mismatch
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[2147483648]]}	ERR range
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[1.5]]}	ERR number-format
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":null}	ERR type-mismatch
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":{}}	ERR type-mismatch
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":1}	ERR type-mismatch
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":"[]"}	ERR type-mismatch
+out	([I)V		{"v":"achates-value/0.1","ok":null,"post":[[1]]}	ERR arity
+out	([I)V		{"v":"achates-value/0.1","ok":null,"post":[]}	OK {"v":"achates-value/0.1","ok":null,"post":[]}
+out	([B)V	[B	{"v":"achates-value/0.1","ok":null,"post":[[300]]}	ERR range
+out	([B)V	[B	{"v":"achates-value/0.1","ok":null,"post":[[-128,127]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[-128,127]]}
+out	([C)V	[C	{"v":"achates-value/0.1","ok":null,"post":[[65535]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[65535]]}
+out	([C)V	[C	{"v":"achates-value/0.1","ok":null,"post":[[-1]]}	ERR range
+out	([S)V	[S	{"v":"achates-value/0.1","ok":null,"post":[[32768]]}	ERR range
+out	([Z)V	[Z	{"v":"achates-value/0.1","ok":null,"post":[[true,false]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[true,false]]}
+out	([Z)V	[Z	{"v":"achates-value/0.1","ok":null,"post":[[1]]}	ERR type-mismatch
+out	([J)V	[J	{"v":"achates-value/0.1","ok":null,"post":[["5"]]}	OK {"v":"achates-value/0.1","ok":null,"post":[["5"]]}
+out	([J)V	[J	{"v":"achates-value/0.1","ok":null,"post":[[5]]}	ERR type-mismatch
+out	([[B)V	[[B	{"v":"achates-value/0.1","ok":null,"post":[[[1],[2,3],null]]}	OK {"v":"achates-value/0.1","ok":null,"post":[[[1],[2,3],null]]}
+out	([[B)V	[[B	{"v":"achates-value/0.1","ok":null,"post":[[1]]}	ERR type-mismatch
+out	([[B)V	[[B	{"v":"achates-value/0.1","ok":null,"post":[[[null]]]}	ERR type-mismatch
+out	([I[J)I	[I[J	{"v":"achates-value/0.1","ok":5,"post":[[0],["7"]]}	OK {"v":"achates-value/0.1","ok":5,"post":[[0],["7"]]}
+out	([I[J)I	[I[J	{"v":"achates-value/0.1","ok":5,"post":[["7"],[0]]}	ERR type-mismatch
+out	([I[J)I	[I[J	{"v":"achates-value/0.1","ok":5,"post":[[0]]}	ERR arity
+out	([I[J)I	[J	{"v":"achates-value/0.1","ok":5,"post":[["7"]]}	OK {"v":"achates-value/0.1","ok":5,"post":[["7"]]}
+out	([I[J)I	[I	{"v":"achates-value/0.1","ok":5,"post":[[0]]}	OK {"v":"achates-value/0.1","ok":5,"post":[[0]]}
+out	([I[J)I	[I[J	{"v":"achates-value/0.1","ok":5,"post":[null,null]}	OK {"v":"achates-value/0.1","ok":5,"post":[null,null]}
+out	(IJ[I)I	[I	{"v":"achates-value/0.1","ok":1,"post":[[9]]}	OK {"v":"achates-value/0.1","ok":1,"post":[[9]]}
+out	([I[Z)Z	[I[Z	{"v":"achates-value/0.1","ok":true,"post":[[1],[false]]}	OK {"v":"achates-value/0.1","ok":true,"post":[[1],[false]]}
+out	([I[Z)Z	[I[Z	{"v":"achates-value/0.1","ok":true,"post":[[false],[1]]}	ERR type-mismatch
+out	([I)I	[I	{"v":"achates-value/0.1","ok":2147483648,"post":[[1]]}	ERR range
+out	([I)I	[I	{"v":"achates-value/0.1","ok":2147483648,"post":[]}	ERR range
+out	([I)I	[I	{"v":"achates-value/0.1","ok":2147483648,"post":[[1.5]]}	ERR range
+out	([I)I	[I	{"v":"achates-value/0.1","ok":1.5,"post":[[2147483648]]}	ERR number-format
+out	([I)I	[I	{"v":"achates-value/0.1","ok":"x","post":[]}	ERR type-mismatch
+out	([I)I	[I	{"v":"achates-value/0.1","ok":1,"post":[[1.5],[2147483648]]}	ERR arity
+out	([I)I	[I	{"v":"achates-value/0.1","ok":1,"post":[[1.5]]}	ERR number-format
+out	([I)I	[I	{"v":"achates-value/0.1","ok":1,"post":[[2147483648],[1.5]]}	ERR arity
+out	([I[I)I	[I[I	{"v":"achates-value/0.1","ok":1,"post":[[1.5],[2147483648]]}	ERR number-format
+out	([I[I)I	[I[I	{"v":"achates-value/0.1","ok":1,"post":[[2147483648],[1.5]]}	ERR range
+out	([I[I)I	[I[I	{"v":"achates-value/0.1","ok":1,"post":[[1,2147483648],[1.5]]}	ERR range
+out	([I)V	[I	{"v":"achates-value/0.1","throw":"X","post":[[1]]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","throw":"X","post":[]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"throw":"X"}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":1,"throw":"X"}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","timeout":true,"post":[[1]]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","timeout":true,"post":[]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"timeout":true}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":1,"timeout":true}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","div":true,"post":[[1]]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","div":true,"post":[]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"div":true}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":1,"div":true}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","fail":"crash","post":[[1]]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","fail":"crash","post":[]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"fail":"crash"}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":1,"fail":"crash"}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","throw":1,"post":[[1]]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","throw":1,"post":[]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"throw":1}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":1,"throw":1}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","timeout":false,"post":[[1]]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","timeout":false,"post":[]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"timeout":false}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":1,"timeout":false}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","fail":"boom","post":[[1]]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","fail":"boom","post":[]}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"fail":"boom"}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","post":1,"fail":"boom"}	ERR bad-outcome
+out	([I)V	[I	{"v":"achates-value/0.1","throw":"java.lang.ArrayIndexOutOfBoundsException"}	OK {"v":"achates-value/0.1","throw":"java.lang.ArrayIndexOutOfBoundsException"}
+out	([I)V	[I	{"v":"achates-value/0.1","timeout":true}	OK {"v":"achates-value/0.1","timeout":true}
+out	([I)V	[I	{"v":"achates-value/0.1","div":true}	OK {"v":"achates-value/0.1","div":true}
+out	([I)V	[I	{"v":"achates-value/0.1","fail":"crash"}	OK {"v":"achates-value/0.1","fail":"crash"}
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null}	ERR missing-member
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[1]],"post":[[1]]}	ERR duplicate-member
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[1]],"x":1}	ERR unknown-member
+out	([I)V	[I	{"v":"achates-value/0.1","ok":null,"post":[[1]],"args":[1]}	ERR unknown-member
+out	([I)V	[I	{"v":"achates-value/0.1","post":[[1]],"ok":null}	OK {"v":"achates-value/0.1","ok":null,"post":[[1]]}
+out	([I)V	[I	{"post":[[1]],"ok":null,"v":"achates-value/0.1"}	OK {"v":"achates-value/0.1","ok":null,"post":[[1]]}
+# ---- Section 9: readers accept whitespace, any member order and JSON escapes; writers are canonical.
+in	([I)V		{"v":"achates-value/0.1","args":[ [ 1 , 2 ] ]}	OK {"v":"achates-value/0.1","args":[[1,2]]}
+in	([I)V		hex:7b2276223a22616368617465732d76616c75652f302e31222c2261726773223a5b5b0931092c0d320d5d5d7d	OK {"v":"achates-value/0.1","args":[[1,2]]}
+in	([I)V		{"v":"achates-value/0.1","args":[[1,2] ]}	OK {"v":"achates-value/0.1","args":[[1,2]]}
+in	([[I)V		{"v":"achates-value/0.1","args":[[ [ ] , [ 1 ] , null ]]}	OK {"v":"achates-value/0.1","args":[[[],[1],null]]}
+in	([J)V		{"v":"achates-value/0.1","args":[["\u0031\u0032"]]}	OK {"v":"achates-value/0.1","args":[["12"]]}
+in	([J)V		{"v":"achates-value/0.1","args":[["-\u0031"]]}	OK {"v":"achates-value/0.1","args":[["-1"]]}
+in	([J)V		{"v":"achates-value/0.1","args":[["\u002d1"]]}	OK {"v":"achates-value/0.1","args":[["-1"]]}
+in	([J)V		{"v":"achates-value/0.1","args":[["1\u0020"]]}	ERR number-format
+in	([J)V		{"v":"achates-value/0.1","args":[["\u00301"]]}	ERR number-format
+in	([J)V		{"v":"achates-value/0.1","args":[[" 1"]]}	ERR number-format
+in	([J)V		{"v":"achates-value/0.1","args":[["+1"]]}	ERR number-format
+in	([J)V		{"v":"achates-value/0.1","args":[[""]]}	ERR number-format
+in	([I)V		{"args":[[1]],"v":"achates-value/0.1"}	OK {"v":"achates-value/0.1","args":[[1]]}
+in	([I)V		{ "args" : [ [ 1 ] ] , "v" : "achates-value/0.1" }	OK {"v":"achates-value/0.1","args":[[1]]}
+in	([I)V		{"v":"achates-value/0.1","\u0061rgs":[[1]]}	OK {"v":"achates-value/0.1","args":[[1]]}
+in	([I)V		{"v":"achates-value/0.1","args":[[1]],"args":[[2]]}	ERR duplicate-member
+in	([I)V		{"v":"achates-value/0.1","args":[[1]],"args":[[1]]}	ERR duplicate-member
+in	([I)V		{"v":"achates-value/0.1","args":[[1]],"args":x}	ERR syntax
+in	([I)V		{"v":"achates-value/0.1","args":[{"a":1,"a":2}]}	ERR duplicate-member
+in	([I)V		{"v":"achates-value/0.1","args":[[{"a":1,"a":2}]]}	ERR duplicate-member
+in	([I)V		{"v":"achates-value/0.1","args":[[1,]]}	ERR syntax
+in	([I)V		{"v":"achates-value/0.1","args":[[1]]}x	ERR syntax
+in	([I)V		{"v":"achates-value/0.1","args":[[1]]} 	OK {"v":"achates-value/0.1","args":[[1]]}
+in	([I)V		hex:7b2276223a22616368617465732d76616c75652f302e31222c2261726773223a5b5b315d5d7d0a	ERR syntax
+in	([I)V			ERR syntax
+in	([I)V		[[1]]	ERR syntax
+in	([I)V		{"v":"achates-value/0.2","args":[[1]]}	ERR version
+in	([I)V		{"args":[[1]]}	ERR version
+in	([I)V		{"v":"achates-value/0.1","args":[[1]],"post":[]}	ERR unknown-member
+in	([I)V		{"v":"achates-value/0.1","args":[[1]],"ok":1}	ERR unknown-member
+in	([I)V		{"v":"achates-value/0.1"}	ERR missing-member
+in	([I)V		{"v":"achates-value/0.1","args":null}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":{}}	ERR type-mismatch
+in	([I)V		{"v":"achates-value/0.1","args":"[[1]]"}	ERR type-mismatch
+in	(C)V		{"v":"achates-value/0.1","args":[65535]}	OK {"v":"achates-value/0.1","args":[65535]}
+in	(S)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+in	(B)V		{"v":"achates-value/0.1","args":[-1]}	OK {"v":"achates-value/0.1","args":[-1]}
+in	([J)V		{"v":"achates-value/0.1","args":[["-9223372036854775808"]]}	OK {"v":"achates-value/0.1","args":[["-9223372036854775808"]]}
+in	([[I)V		{"v":"achates-value/0.1","args":[[null,[],[0]]]}	OK {"v":"achates-value/0.1","args":[[null,[],[0]]]}
+out	()[C		{"v":"achates-value/0.1","ok":[ 65535 , 0 ],"post":[]}	OK {"v":"achates-value/0.1","ok":[65535,0],"post":[]}
+out	()[B		{"v":"achates-value/0.1","ok":[ -128 ],"post":[ ]}	OK {"v":"achates-value/0.1","ok":[-128],"post":[]}
+out	([S)V	[S	{"v":"achates-value/0.1","ok":null,"post":[ [ -32768 ] ]}	OK {"v":"achates-value/0.1","ok":null,"post":[[-32768]]}

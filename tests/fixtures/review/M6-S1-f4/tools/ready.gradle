@@ -1,0 +1,10 @@
+// Round 3's repair, planted by run.sh --deep (check 8); not the product's file. Gradle itself decides whether the build it
+// selected is the prepared checkout: after it has read the settings (whatever chose them: the working directory, -p in any
+// spelling, a file: URI, a link followed by "..", -b, -c), it excludes the install task only when the build's root directory
+// is RV_READY. run.sh passes `--no-configuration-cache -I <this file>` first, before any `--`, with the product's variable unset.
+def ready = System.getenv('RV_READY')
+settingsEvaluated { s ->
+  if (ready != null && s.rootDir.canonicalFile == new File(ready).canonicalFile) {
+    gradle.startParameter.excludedTaskNames.add(':frontend:cli:installDist')
+  }
+}

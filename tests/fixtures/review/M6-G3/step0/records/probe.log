@@ -1,0 +1,162 @@
+== 0. tools
+== 1. cases
+cases: 98
+ok
+== 2. Q1 and Q4 as processes
+q1a-dupfield-unrelated: exit 2, out 0 line(s), err 1 line(s), x/ absent: achates extract: p.Bad: the class file cannot be read: CF2: duplicate field x:I
+q1b-overlong-unused-47: exit 2, out 0 line(s), err 1 line(s), x/ absent: achates extract: p.Bad: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8
+q1b-overlong-unused-52: exit 2, out 0 line(s), err 1 line(s), x/ absent: achates extract: p.Bad: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8
+q1c-smt49-in-code: exit 2, out 0 line(s), err 1 line(s), x/ absent: achates extract: p.Bad: the class file cannot be read: CF4: attribute StackMapTable in CODE at 49.0 predates 50.0
+q1d-dupfield-entry-class: exit 2, out 0 line(s), err 1 line(s), x/ absent: achates extract: p.Bad#f()I: the class file cannot be read: CF2: duplicate field x:I
+q4-wrong-entry: exit 1, out 0 line(s), err 1 line(s), x/ absent: achates extract: no such method: p.Entry#g()I
+== 3. plants
+planted lift-cf1-compare-decoded-only (1 file(s))
+planted lift-cf1-unused-entries-skipped (1 file(s))
+planted lift-cf2-off (1 file(s))
+planted lift-cf4-off (1 file(s))
+planted lift-cf4-nesthost-threshold-56 (1 file(s))
+planted lift-cf4-code-attributes-unchecked (1 file(s))
+planted lift-cf3-checks-used-classes-only (1 file(s))
+planted lift-cf2-name-only (1 file(s))
+planted lift-const-d4-all-fields-not-fixed (2 file(s))
+planted lift-const-d2-writer-scan-reachable-only (2 file(s))
+planted lift-jdk-arraycopy-merge-typed-linked (1 file(s))
+planted lift-jdk-arraycopy-unequal-types-linked (1 file(s))
+planted lift-jdk-link-unlisted-same-class (2 file(s))
+planted lift-jdk-narrow-arg-range-unchecked (1 file(s))
+planted lift-jdk-link-interface-methodref (2 file(s))
+planted lift-jdk-range-fill-linked (3 file(s))
+== 4. SF2 to SF4 in process: the control and each plant
+case                                                     | control | cf1-compare-decoded-on | cf1-unused-entries-ski | cf2-off | cf4-off | cf4-nesthost-threshold | cf4-code-attributes-un | cf3-checks-used-classe
+callee-cf1-overlong-unused-47                            | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | .                     
+callee-cf1-overlong-unused-52                            | .       | STOP                   | STOP                   | .       | .       | .                      | .                      | .                     
+callee-cf2-dupfield-52                                   | .       | .                      | .                      | STOP    | .       | .                      | .                      | .                     
+callee-cf4-module-52                                     | .       | .                      | .                      | .       | STOP    | .                      | .                      | .                     
+callee-cf4-smt-49                                        | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | .                     
+cf1-ascii-three-bytes                                    | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+cf1-ascii-two-bytes                                      | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+cf1-f8-lead-mid                                          | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+cf1-fieldname-four-bytes-end                             | M:x2    | M:x2                   | M:x2                   | M:x2    | M:x2    | M:x2                   | M:x2                   | M:doc                 
+cf1-lone-continuation-end                                | M:x2    | M:x2                   | M:x2                   | M:x2    | M:x2    | M:x2                   | M:x2                   | M:doc                 
+cf1-nul-one-byte                                         | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+cf1-supplementary-four-bytes-alone                       | M:x2    | M:x2                   | M:x2                   | M:x2    | M:x2    | M:x2                   | M:x2                   | M:doc                 
+cf1-supplementary-four-bytes-end                         | M:x2    | M:x2                   | M:x2                   | M:x2    | M:x2    | M:x2                   | M:x2                   | M:doc                 
+cf1-supplementary-four-bytes-mid                         | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+cf1-three-byte-lead-end                                  | M:x2    | M:x2                   | M:x2                   | M:x2    | M:x2    | M:x2                   | M:x2                   | M:doc                 
+cf1-two-byte-char-three-bytes                            | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+cf1-two-byte-lead-end                                    | M:x2    | M:x2                   | M:x2                   | M:x2    | M:x2    | M:x2                   | M:x2                   | M:doc                 
+cf2-clinit-twice-unrelated                               | .       | .                      | .                      | M:doc   | .       | .                      | .                      | M:doc                 
+cf2-entry-method-twice                                   | .       | .                      | .                      | M:x2    | .       | .                      | .                      | .                     
+cf2-fieldname-newline                                    | M:x2    | M:x2                   | M:x2                   | M:doc   | M:x2    | M:x2                   | M:x2                   | M:doc                 
+cf2-fieldname-u2028                                      | .       | .                      | .                      | M:doc   | .       | .                      | .                      | M:doc                 
+cf2-method-twice-unrelated                               | .       | .                      | .                      | M:doc   | .       | .                      | .                      | M:doc                 
+cf2-other-method-twice-entry-class                       | .       | .                      | .                      | STOP    | .       | .                      | .                      | .                     
+cf2-static-and-instance-field                            | .       | .                      | .                      | M:doc   | .       | .                      | .                      | M:doc                 
+cf4-AnnotationDefault-48.0-entry                         | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-AnnotationDefault-48.0-unrelated                     | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-BootstrapMethods-50.0-entry                          | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-BootstrapMethods-50.0-unrelated                      | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-Code-45.2-entry                                      | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-Code-45.2-unrelated                                  | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-ConstantValue-45.2-entry                             | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-ConstantValue-45.2-unrelated                         | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-Deprecated-45.2-entry                                | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-Deprecated-45.2-unrelated                            | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-EnclosingMethod-48.0-entry                           | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-EnclosingMethod-48.0-unrelated                       | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-Exceptions-45.2-entry                                | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-Exceptions-45.2-unrelated                            | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-InnerClasses-45.2-entry                              | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-InnerClasses-45.2-unrelated                          | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-LineNumberTable-45.2-entry                           | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-LineNumberTable-45.2-unrelated                       | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-LocalVariableTable-45.2-entry                        | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-LocalVariableTable-45.2-unrelated                    | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-LocalVariableTypeTable-48.0-entry                    | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | .                     
+cf4-LocalVariableTypeTable-48.0-unrelated                | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | M:doc                 
+cf4-MethodParameters-51.0-entry                          | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-MethodParameters-51.0-unrelated                      | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-Module-52.0-entry                                    | .       | .                      | .                      | .       | STOP    | .                      | .                      | .                     
+cf4-Module-52.0-unrelated                                | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-ModuleMainClass-52.0-entry                           | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-ModuleMainClass-52.0-unrelated                       | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-ModulePackages-52.0-entry                            | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-ModulePackages-52.0-unrelated                        | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-NestHost-54.0-entry                                  | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-NestHost-54.0-unrelated                              | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-NestMembers-54.0-entry                               | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-NestMembers-54.0-unrelated                           | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-PermittedSubclasses-60.0-entry                       | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-PermittedSubclasses-60.0-unrelated                   | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-Record-59.0-entry                                    | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-Record-59.0-unrelated                                | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-RuntimeInvisibleAnnotations-48.0-entry               | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-RuntimeInvisibleAnnotations-48.0-unrelated           | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-RuntimeInvisibleParameterAnnotations-48.0-entry      | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-RuntimeInvisibleParameterAnnotations-48.0-unrelated  | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-RuntimeInvisibleTypeAnnotations-51.0-entry           | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-RuntimeInvisibleTypeAnnotations-51.0-unrelated       | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-RuntimeVisibleAnnotations-48.0-entry                 | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-RuntimeVisibleAnnotations-48.0-unrelated             | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-RuntimeVisibleParameterAnnotations-48.0-entry        | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-RuntimeVisibleParameterAnnotations-48.0-unrelated    | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-RuntimeVisibleTypeAnnotations-51.0-entry             | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | .                     
+cf4-RuntimeVisibleTypeAnnotations-51.0-unrelated         | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | M:doc                 
+cf4-Signature-48.0-entry                                 | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-Signature-48.0-unrelated                             | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-SourceDebugExtension-48.0-entry                      | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-SourceDebugExtension-48.0-unrelated                  | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-SourceFile-45.2-entry                                | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-SourceFile-45.2-unrelated                            | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-StackMapTable-49.0-entry                             | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | .                     
+cf4-StackMapTable-49.0-unrelated                         | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | M:doc                 
+cf4-Synthetic-45.2-entry                                 | .       | .                      | .                      | .       | M:doc   | .                      | .                      | .                     
+cf4-Synthetic-45.2-unrelated                             | .       | .                      | .                      | .       | M:doc   | .                      | .                      | M:doc                 
+cf4-component-permitted-60-unrelated                     | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | M:doc                 
+e1-overlong-attrname-entry-52                            | .       | STOP                   | STOP                   | .       | .       | .                      | .                      | .                     
+e1-overlong-methodname-entry-47                          | .       | M:doc                  | .                      | .       | .       | .                      | .                      | .                     
+e1-overlong-methodname-entry-52                          | .       | STOP                   | .                      | .       | .       | .                      | .                      | .                     
+e1-overlong-unused-entry-47                              | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | .                     
+e1-overlong-unused-entry-52                              | .       | STOP                   | STOP                   | .       | .       | .                      | .                      | .                     
+q1a-dupfield-unrelated                                   | .       | .                      | .                      | M:doc   | .       | .                      | .                      | M:doc                 
+q1b-overlong-unused-47                                   | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+q1b-overlong-unused-52                                   | .       | M:doc                  | M:doc                  | .       | .       | .                      | .                      | M:doc                 
+q1c-smt49-in-code                                        | .       | .                      | .                      | .       | M:doc   | .                      | M:doc                  | M:doc                 
+q1d-dupfield-entry-class                                 | .       | .                      | .                      | STOP    | .       | .                      | .                      | .                     
+q4-wrong-entry                                           | M:x1    | M:x1                   | M:x1                   | M:x1    | M:x1    | M:x1                   | M:x1                   | M:x1                  
+q4-wrong-entry-in-bad-class                              | .       | .                      | .                      | M:x1    | .       | .                      | .                      | .                     
+v-cf2-two-descriptors                                    | doc     | doc                    | doc                    | doc     | doc     | doc                    | doc                    | doc                   
+v-code-45.3-entry                                        | doc     | doc                    | doc                    | doc     | doc     | doc                    | doc                    | doc                   
+v-nesthost-55-entry                                      | doc     | doc                    | doc                    | doc     | doc     | exit 2                 | doc                    | doc                   
+v-nesthost-55-unrelated                                  | doc     | doc                    | doc                    | doc     | doc     | exit 2                 | doc                    | doc                   
+v-nestmembers-55-entry                                   | doc     | doc                    | doc                    | doc     | doc     | exit 2                 | doc                    | doc                   
+x-internal-smt-cut                                       | INT     | INT                    | INT                    | INT     | INT     | INT                    | INT                    | INT                   
+-- the nine other patches: cases whose cell differs from the control's
+v-cf2-two-descriptors: cf2-name-only exit 2 (control doc)
+v-code-45.3-entry: cf2-name-only exit 1 (control doc)
+v-nesthost-55-entry: cf2-name-only exit 1 (control doc)
+v-nesthost-55-unrelated: cf2-name-only exit 1 (control doc)
+v-nestmembers-55-entry: cf2-name-only exit 1 (control doc)
+patches that move no case: const-d4-all-fields-no const-d2-writer-scan-r jdk-arraycopy-merge-ty jdk-arraycopy-unequal- jdk-link-unlisted-same jdk-narrow-arg-range-u jdk-link-interface-met jdk-range-fill-linked
+== 5. Q3: the assembler today
+problems: []
+  minor version: 0
+  major version: 52
+  interfaces: 0, fields: 2, methods: 1, attributes: 0
+   #1 = Utf8               spec/Q3
+   #3 = Utf8               java/lang/Object
+   #5 = Utf8               x
+   #6 = Utf8               I
+   #7 = Utf8               f
+   #8 = Utf8               ()Ljava/lang/String;
+   #9 = String             #5             // x
+  #10 = Utf8               Code
+  public static int x;
+  public static int x;
+  public static java.lang.String f();
+== 6. fixtures dump on a scratch root: a class that declares a field twice, control and lift-cf2-off
+control: fixtures dump exit 0; 0 document(s), 0 manifest(s), 0 module(s), 1 error(s) written to <repo>/build/g3-step0b/root1/dump-control, milestone M6
+   dump-control/assembler/java/spec/DupF.error: ir-extract-failed: assembler: spec.DupF#*: the class file cannot be read: CF2: duplicate field x:I
+lift-cf2-off: fixtures dump exit 1; java.lang.IllegalStateException: pipeline aborted
+== 7. picocli and an Error
+escaped execute: java.lang.StackOverflowError: planted, recorded null

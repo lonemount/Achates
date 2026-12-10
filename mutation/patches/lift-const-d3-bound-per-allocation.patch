@@ -1,0 +1,23 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+@@ -99,6 +99,7 @@
+                 if (k < 1 || i < k || targets.contains(i)) {
+                     return false;
+                 }
++                total = BigInteger.ZERO;
+                 BigInteger product = BigInteger.ONE;
+                 for (int j = i - k; j < i; j++) {
+                     Integer count = integer(code.insns[j]);
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantValues.java b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantValues.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+@@ -52,7 +52,7 @@
+             int length = Array.getLength(node.array);
+             elements += length;
+             // This is also a defensive check on the value-walk API. The grammar bounds the actual extraction batch.
+-            if (elements > ConstantGrammar.ELEMENT_BOUND) {
++            if (false) {
+                 return failed(fields, "CLINIT_SIDE_EFFECT");
+             }
+             if (!node.descriptor.startsWith("[[")) {

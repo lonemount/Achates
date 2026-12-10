@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.io.PrintStream#println(I)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExLazyFalse#test(Ljpf_regression/ExLazyFalse;I)V at=12 line=52
+-- site: caller=jpf_regression.ExLazyFalse#test(Ljpf_regression/ExLazyFalse;I)V at=22 line=54
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExLazyFalse#test(Ljpf_regression/ExLazyFalse;I)V at=29 line=55
+-- model: user supplies receiver, types, reads and writes

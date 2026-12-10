@@ -1,0 +1,10 @@
+# The package's own `registry` and `main` are functions the emitter writes, and `registry.eq_1`, `main.eq_1`
+# (also `eq_def`, `eq_unfold`, `induct`, `mutual_induct`) are names under them that Lean reserves: the build
+# says `failed to declare registry because registry.eq_1 has already been declared`. The emitter sees both
+# names and does not refuse the document. The two plain methods (`main#registry`, `registry#main`) were in
+# `good` in round 1; they are here so that a cure that refuses every function under `registry` or `main`
+# passes as well as one that refuses only Lean's suffixes.
+main#eq_1(I)I	[7]	ok 8
+main#registry(I)I	[1]	ok 5
+registry#eq_1(I)I	[7]	ok 9
+registry#main(I)I	[1]	ok 4

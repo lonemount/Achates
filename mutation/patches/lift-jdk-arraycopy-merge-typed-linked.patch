@@ -1,0 +1,17 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -350,9 +350,11 @@
+                                 var dst = dstValue == null ? null : dstValue.getType();
+                                 boolean sn = src != null && src.equals(TypeAnalysis.NULL_TYPE);
+                                 boolean dn = dst != null && dst.equals(TypeAnalysis.NULL_TYPE);
+-                                var type = sn ? dst : src;
++                                boolean sm = src != null && src.equals(org.objectweb.asm.Type.getObjectType("java/lang/Object"));
++                                boolean dm = dst != null && dst.equals(org.objectweb.asm.Type.getObjectType("java/lang/Object"));
++                                var type = sn || sm ? dst : src;
+                                 // Match E2's six descriptors directly, without parsing an unsupported type into the IR.
+-                                external = type != null && (sn || dn || type.equals(dst)) && switch (type.getDescriptor()) {
++                                external = type != null && (sn || dn || sm || dm || type.equals(dst)) && switch (type.getDescriptor()) {
+                                     case "[I", "[J", "[B", "[S", "[C", "[Z" -> true;
+                                     default -> false;
+                                 };

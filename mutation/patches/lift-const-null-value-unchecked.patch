@@ -1,0 +1,25 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantValues.java b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantValues.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+@@ -34,6 +34,8 @@
+     }
+
+     static Map<Ir.FieldKey, Result> walk(List<Value> fields) {
++        fields = fields.stream().map(f -> f.value() == null && f.key().type() instanceof Ir.ArrayType
++                ? new Value(f.key(), empty(f.key().type().descriptor())) : f).toList();
+         IdentityHashMap<Object, Node> identities = new IdentityHashMap<>();
+         Deque<Node> todo = new ArrayDeque<>();
+         Map<Ir.FieldKey, Node> roots = new LinkedHashMap<>();
+@@ -166,6 +168,12 @@
+         return new Ir.ArrayConstant(key, ids.get(root), arrays);
+     }
+
++    private static Object empty(String descriptor) {
++        try {
++            return Array.newInstance(Class.forName(descriptor.replace('/', '.')).componentType(), 0);
++        } catch (ClassNotFoundException e) { throw new IllegalStateException(e); }
++    }
++
+     private static String scalar(String descriptor, Object value) {
+         return switch (descriptor) {
+             case "Z" -> value instanceof Boolean b ? b ? "1" : "0" : null;

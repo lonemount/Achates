@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Build the agent image with your UID/GID. Override the pinned CLI versions with, for example:
+#   CLAUDE_CODE_VERSION=latest CODEX_VERSION=latest ops/build-image
+source "$(dirname "$0")/lib.sh"
+
+args=(--build-arg "UID=$(id -u)" --build-arg "GID=$(id -g)")
+[ -z "${CLAUDE_CODE_VERSION:-}" ] || args+=(--build-arg "CLAUDE_CODE_VERSION=$CLAUDE_CODE_VERSION")
+[ -z "${CODEX_VERSION:-}" ] || args+=(--build-arg "CODEX_VERSION=$CODEX_VERSION")
+docker build "${args[@]}" -t "$IMAGE" "$OPS_DIR/image"
+docker run --rm "$IMAGE" bash -c 'java -version 2>&1 | head -1; echo "node $(node --version)"; echo "claude $(claude --version)"; codex --version'

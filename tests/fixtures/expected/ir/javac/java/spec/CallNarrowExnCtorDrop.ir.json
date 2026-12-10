@@ -1,0 +1,133 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenBool(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":8,"line":60}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenBoth(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":14,"line":65}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenByte(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":8,"line":56}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#dropThenByteMsg(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":4,"line":69},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V","at":7,"line":69}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#modeledDropThenBool(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":53}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":53}
+          ],
+          "line": 53
+        },
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallNarrowExnCtorDrop#takeBool(Z)I","args":[{"k":"load","place":{"k":"local","name":"s0"}}]},"line":53},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":53}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#modeledDropThenByte(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallNarrowExnCtorDrop#takeByte(B)I","args":[{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}]},"line":49},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":49}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#plainByte(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallNarrowExnCtorDrop#takeByte(B)I","args":[{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}]},"line":46},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":46}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#takeBool(Z)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"z","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"z_1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"z_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"z"}}}},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"z_1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":44}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":44}
+          ],
+          "line": 44
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":44}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDrop#takeByte(B)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"B","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"b_1"}},"line":43}
+      ]
+    }
+  ]
+}

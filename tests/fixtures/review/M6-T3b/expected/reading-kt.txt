@@ -1,0 +1,140 @@
+# Round 2: the reviewer's reading of the kotlinc probes (tools/Kt3b.kt, package r3k), from the texts alone (docs/ir-spec.md L38.1 to
+# L38.4, L40, 7.1, L29; docs/ownership.md 3, 5.0, 5.1, 6 `object-methods`, 8 as decision "M6-T3b-F2" words it), written after reading
+# the pinned kotlinc's bytes (javap) and before the product ran on them. Same form as reading.txt; a line `REJECTED <id>  >= <codes>`
+# says only that the entry is rejected and carries those reasons among others (a lifter refusal whose other rows this round does not
+# read). The shapes are the activated group D's, as kotlinc writes them: copy$default of data classes, top-level, member, extension and
+# constructor defaults, an open member's $default (no marker method: it tests the last slot), a defaulted reference slot (the caller's
+# null is an ordinary argument), the companion production in D's <clinit> with @JvmField reads, a named companion, a data class with a
+# companion, a companion getter (f read in lifted code), a Kotlin `object` (its production names D itself), and KD4 on an override.
+# Later lines: the activation's words through a marker callee (a static read, an admitted JDK row, a leaf class only in the
+# $default), an @JvmOverloads overload, a private function's $default, a constructor default after a long, and a marker call
+# inside a marker method (outer's default calls inner()).
+# Two readings were first written wrong and are corrected to the texts, not to the product: Q#copy$default has AMBIGUOUS_PATH
+# (ownership.md 4: every reference local has a binding, a value class's too; after `if (mask & 1) p1 = p0.s` the join of
+# Ref(P(1)) and Ref(P(0).s) is two paths, and p1 is then a call argument), and words-kt.txt's externals are method ids (5.2).
+IR lifted   r3k.Kt3bKt#cx(Lr3k/P;I)Lr3k/P;  marker=-
+IR lifted   r3k.Kt3bKt#cy(Lr3k/P;J)Lr3k/P;  marker=-
+IR lifted   r3k.Kt3bKt#c0(Lr3k/P;)Lr3k/P;  marker=-
+IR lifted   r3k.P#copy$default(Lr3k/P;IJILjava/lang/Object;)Lr3k/P;  marker=4
+IR lifted   r3k.P#copy(IJ)Lr3k/P;  marker=-
+IR lifted   r3k.P#<init>(IJ)V  marker=-
+IR lifted   r3k.Kt3bKt#area$default(IIILjava/lang/Object;)I  marker=3
+IR lifted   r3k.Kt3bKt#area(II)I  marker=-
+IR lifted   r3k.Kt3bKt#a1()I  marker=-
+IR lifted   r3k.Kt3bKt#a2(I)I  marker=-
+IR lifted   r3k.Kt3bKt#mk(I)Lr3k/Box;  marker=-
+IR lifted   r3k.Box#<init>(IIILkotlin/jvm/internal/DefaultConstructorMarker;)V  marker=4
+IR lifted   r3k.Box#<init>(II)V  marker=-
+IR lifted   r3k.Box#<init>()V  marker=-
+IR lifted   r3k.Kt3bKt#fm(Lr3k/F;)I  marker=-
+IR lifted   r3k.F#m$default(Lr3k/F;IILjava/lang/Object;)I  marker=3
+IR lifted   r3k.F#m(I)I  marker=-
+IR lifted   r3k.Kt3bKt#fe(Lr3k/P;)I  marker=-
+IR lifted   r3k.Kt3bKt#ext$default(Lr3k/P;IILjava/lang/Object;)I  marker=3
+IR lifted   r3k.Kt3bKt#ext(Lr3k/P;I)I  marker=-
+IR lifted   r3k.P#getX()I  marker=-
+IR refused  r3k.Kt3bKt#om(Lr3k/O;)I
+IR refused  r3k.O#m$default(Lr3k/O;IILjava/lang/Object;)I
+IR lifted   r3k.O#m(I)I  marker=-
+IR lifted   r3k.Kt3bKt#qk(Lr3k/Q;I)Lr3k/Q;  marker=-
+IR lifted   r3k.Q#copy$default(Lr3k/Q;Lr3k/P;IILjava/lang/Object;)Lr3k/Q;  marker=4
+IR lifted   r3k.Q#copy(Lr3k/P;I)Lr3k/Q;  marker=-
+IR lifted   r3k.Q#<init>(Lr3k/P;I)V  marker=-
+IR lifted   r3k.Kt3bKt#k1(I)I  marker=-
+IR lifted   r3k.Kt3bKt#k3(I)I  marker=-
+IR lifted   r3k.Kt3bKt#s2(Lr3k/S2;)J  marker=-
+IR lifted   r3k.S2#getA()I  marker=-
+IR refused  r3k.Kt3bKt#k2()I
+IR lifted   r3k.K2$Companion#getU()I  marker=-
+IR lifted   r3k.K2#access$getU$cp()I  marker=-
+IR refused  r3k.Kt3bKt#ob(I)I
+IR lifted   r3k.Kt3bKt#hh(Lr3k/H;)I  marker=-
+IR lifted   r3k.H#hashCode()I  marker=-
+ACCEPTED r3k.Kt3bKt#cx(Lr3k/P;I)Lr3k/P;
+ACCEPTED r3k.Kt3bKt#cy(Lr3k/P;J)Lr3k/P;
+ACCEPTED r3k.Kt3bKt#c0(Lr3k/P;)Lr3k/P;
+REJECTED r3k.P#copy$default(Lr3k/P;IJILjava/lang/Object;)Lr3k/P;  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.P#copy(IJ)Lr3k/P;
+ACCEPTED r3k.P#<init>(IJ)V
+REJECTED r3k.Kt3bKt#area$default(IIILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#area(II)I
+ACCEPTED r3k.Kt3bKt#a1()I
+ACCEPTED r3k.Kt3bKt#a2(I)I
+ACCEPTED r3k.Kt3bKt#mk(I)Lr3k/Box;
+REJECTED r3k.Box#<init>(IIILkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;
+ACCEPTED r3k.Box#<init>(II)V
+ACCEPTED r3k.Box#<init>()V
+ACCEPTED r3k.Kt3bKt#fm(Lr3k/F;)I
+REJECTED r3k.F#m$default(Lr3k/F;IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.F#m(I)I
+ACCEPTED r3k.Kt3bKt#fe(Lr3k/P;)I
+REJECTED r3k.Kt3bKt#ext$default(Lr3k/P;IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#ext(Lr3k/P;I)I
+ACCEPTED r3k.P#getX()I
+REJECTED r3k.Kt3bKt#om(Lr3k/O;)I  UNKNOWN_EXTERNAL:r3k.O#m$default(Lr3k/O;IILjava/lang/Object;)I
+REJECTED r3k.O#m$default(Lr3k/O;IILjava/lang/Object;)I  >= UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.O#m(I)I
+REJECTED r3k.Kt3bKt#qk(Lr3k/Q;I)Lr3k/Q;  NULL_ELEMENTS
+REJECTED r3k.Q#copy$default(Lr3k/Q;Lr3k/P;IILjava/lang/Object;)Lr3k/Q;  AMBIGUOUS_PATH; UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Q#copy(Lr3k/P;I)Lr3k/Q;
+ACCEPTED r3k.Q#<init>(Lr3k/P;I)V
+ACCEPTED r3k.Kt3bKt#k1(I)I
+ACCEPTED r3k.Kt3bKt#k3(I)I
+ACCEPTED r3k.Kt3bKt#s2(Lr3k/S2;)J
+ACCEPTED r3k.S2#getA()I
+REJECTED r3k.Kt3bKt#k2()I  UNSUPPORTED_TYPE:Lr3k/K2$Companion;
+ACCEPTED r3k.K2$Companion#getU()I
+ACCEPTED r3k.K2#access$getU$cp()I
+REJECTED r3k.Kt3bKt#ob(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3k.Kt3bKt#hh(Lr3k/H;)I  UNKNOWN_EXTERNAL:r3k.H#hashCode()I
+REJECTED r3k.H#hashCode()I  OBJECT_METHOD
+IR lifted   r3k.Kt3bKt#cdk()I  marker=-
+IR lifted   r3k.Kt3bKt#dk$default(IILjava/lang/Object;)I  marker=2
+IR lifted   r3k.Kt3bKt#dk(I)I  marker=-
+IR lifted   r3k.Kt3bKt#cdm()I  marker=-
+IR lifted   r3k.Kt3bKt#dm$default(IILjava/lang/Object;)I  marker=2
+IR lifted   r3k.Kt3bKt#dm(I)I  marker=-
+IR lifted   r3k.Kt3bKt#cln()I  marker=-
+IR lifted   r3k.Kt3bKt#ln$default(IILjava/lang/Object;)I  marker=2
+IR lifted   r3k.Kt3bKt#ln(I)I  marker=-
+IR lifted   r3k.O#<init>(I)V  marker=-
+IR lifted   r3k.O#getK()I  marker=-
+ACCEPTED r3k.Kt3bKt#cdk()I
+REJECTED r3k.Kt3bKt#dk$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#dk(I)I
+ACCEPTED r3k.Kt3bKt#cdm()I
+REJECTED r3k.Kt3bKt#dm$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#dm(I)I
+ACCEPTED r3k.Kt3bKt#cln()I
+REJECTED r3k.Kt3bKt#ln$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#ln(I)I
+ACCEPTED r3k.O#<init>(I)V
+ACCEPTED r3k.O#getK()I
+IR lifted   r3k.Kt3bKt#ov(I)I  marker=-
+IR lifted   r3k.Kt3bKt#ov$default(IIILjava/lang/Object;)I  marker=3
+IR lifted   r3k.Kt3bKt#ov(II)I  marker=-
+IR lifted   r3k.Kt3bKt#cpv()I  marker=-
+IR lifted   r3k.Kt3bKt#pv$default(IILjava/lang/Object;)I  marker=2
+IR lifted   r3k.Kt3bKt#pv(I)I  marker=-
+IR lifted   r3k.Kt3bKt#dd(J)Lr3k/DD;  marker=-
+IR lifted   r3k.DD#<init>(IJILkotlin/jvm/internal/DefaultConstructorMarker;)V  marker=4
+IR lifted   r3k.DD#<init>(IJ)V  marker=-
+ACCEPTED r3k.Kt3bKt#ov(I)I
+REJECTED r3k.Kt3bKt#ov$default(IIILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#ov(II)I
+ACCEPTED r3k.Kt3bKt#cpv()I
+REJECTED r3k.Kt3bKt#pv$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#pv(I)I
+ACCEPTED r3k.Kt3bKt#dd(J)Lr3k/DD;
+REJECTED r3k.DD#<init>(IJILkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;
+ACCEPTED r3k.DD#<init>(IJ)V
+IR lifted   r3k.Kt3bKt#co()I  marker=-
+IR lifted   r3k.Kt3bKt#outer$default(IILjava/lang/Object;)I  marker=2
+IR lifted   r3k.Kt3bKt#outer(I)I  marker=-
+IR lifted   r3k.Kt3bKt#inner$default(IILjava/lang/Object;)I  marker=2
+IR lifted   r3k.Kt3bKt#inner(I)I  marker=-
+ACCEPTED r3k.Kt3bKt#co()I
+REJECTED r3k.Kt3bKt#outer$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#outer(I)I
+REJECTED r3k.Kt3bKt#inner$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3k.Kt3bKt#inner(I)I

@@ -1,0 +1,41 @@
+# iastore: store of an int into an int[]: stored as it is.
+# Operands: int[] array, index, value; the result is the array after the store (the post-state of that parameter) or a throw. A store that throws leaves nothing to compare but the exception class.
+# Order of tests: the reference first (NullPointerException), then the index (ArrayIndexOutOfBoundsException): null with index -1 is NPE. A store does not widen the array: index = length throws.
+# Edges: empty array, one element, the extremes, null; the index list is -1, 0, length-1, length, MAX, MIN. The domain is every curated array, every index from -3 to 9 and the ends of int, and every curated value.
+format: achates-conformance/0.1
+op: iastore
+operands: int[] int int
+edge.0: [] [0] [-2147483648] [2147483647] [1,-1] [-2147483648,2147483647,0] [2147483647,-2147483648,-1,0] [1,2,3,4,5] [7,-7,128,-129,65535,65536,32768,-32769] null
+edge.1: 0 -1 1 2 3 4 5 8 9 6 7 -2 -3 2147483647 -2147483648 2147483646 -2147483647 16 255 256
+edge.2: 0 1 -1 -2147483648 2147483647 2 -2 -2147483647 2147483646 127 128 -129 65535 65536 32768 -32769 300 7
+domain.0: edge
+domain.1: -3..9,-2147483648,-2147483647,2147483647,2147483646
+domain.2: edge
+row: [1,-1] 0 0
+row: [1,-1] 0 1
+row: [1,-1] 0 -1
+row: [1,-1] 0 -2147483648
+row: [1,-1] 0 2147483647
+row: [1,-1] 0 128
+row: [1,-1] 0 -129
+row: [1,-1] 0 65536
+row: [1,-1] 0 32768
+row: [1,-1] 0 7
+row: [1,-1] 0 -7
+row: [1,-1] 0 300
+row: [1,-1] 1 0
+row: [1,-1] 1 1
+row: [1,-1] 1 -1
+row: [1,-1] 1 -2147483648
+row: [1,-1] 1 2147483647
+row: [1,-1] 1 128
+row: null 0 0
+row: null -1 0
+row: [1,-1] 2 0
+row: [1,-1] -1 0
+row: [1,-1] 2147483647 0
+row: [1,-1] -2147483648 0
+row: [1,-1] 3 0
+row: [] 0 0
+row: [] -1 0
+row: [0] 1 1

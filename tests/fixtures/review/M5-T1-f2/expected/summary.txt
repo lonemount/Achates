@@ -1,0 +1,28 @@
+cf1 45.3: 6280 entries, 674 standard, 5606 stopped, 817 defined by HotSpot, 143 overlong defined by HotSpot and stopped
+cf1 47.0: 6280 entries, 674 standard, 5606 stopped, 817 defined by HotSpot, 143 overlong defined by HotSpot and stopped
+cf1 48.0: 6280 entries, 674 standard, 5606 stopped, 674 defined by HotSpot, 0 overlong defined by HotSpot and stopped
+cf1 65.0: 6280 entries, 674 standard, 5606 stopped, 674 defined by HotSpot, 0 overlong defined by HotSpot and stopped
+twin 47: HotSpot loads 2 fields named [A, A]; product stops (CF1)
+twin 48: HotSpot: ClassFormatError: Illegal UTF8 string in constant pool; product stops (CF1)
+cf2: 52 classes, 32 with a member twice, 0 judged otherwise
+cf4: 392 class files, 242 stopped, 0 judged otherwise
+cf3: 324 runs, 270 stopped, 0 judged otherwise
+cf3 platform dup unrelated: the run does not stop
+cf3 platform dup callee: stops: p.Bad: the class file cannot be read: CF2: duplicate field x:I
+names java.lang.Math: the application loader: module java.base; the lifter stops: java.lang.Math: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names java.sql.Date: the application loader: module java.sql; the lifter stops: java.sql.Date: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names javax.swing.JButton: the application loader: module java.desktop; the lifter stops: javax.swing.JButton: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names jdk.incubator.vector.IntVector: the application loader: ClassFormatError: Duplicate field name "x" with signature "I" in class file jdk/incubator/vector/IntVector; the lifter stops: jdk.incubator.vector.IntVector: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names jdk.incubator.vector.Mine: the application loader: ClassFormatError: Duplicate field name "x" with signature "I" in class file jdk/incubator/vector/Mine; the lifter stops: jdk.incubator.vector.Mine: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names java.lang.Mine: the application loader: ClassNotFoundException: java.lang.Mine; the lifter stops: java.lang.Mine: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names javax.swing.Mine: the application loader: ClassNotFoundException: javax.swing.Mine; the lifter stops: javax.swing.Mine: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names jdk.internal.misc.Mine: the application loader: ClassNotFoundException: jdk.internal.misc.Mine; the lifter stops: jdk.internal.misc.Mine: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names org.objectweb.asm.ClassReader: the application loader: ClassFormatError: Duplicate field name "x" with signature "I" in class file org/objectweb/asm/ClassReader; the lifter stops: org.objectweb.asm.ClassReader: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+names p.Bad: the application loader: ClassFormatError: Duplicate field name "x" with signature "I" in class file p/Bad; the lifter stops: p.Bad: the class file cannot be read: CF2: duplicate field x:I (9 entrances)
+mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4173 parsed by both, 4092 stopped by both, 150 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+stackmap 52 [SMT]: HotSpot verifies it and k(0), k(1) are 1, 2; product lifted
+stackmap 52 [SMT, float]: HotSpot verifies it and k(0), k(1) are 1, 2; product stops: the StackMapTable says local 0 is float before list index 5 and the analysis says int
+stackmap 52 [float, SMT]: HotSpot verifies it and k(0), k(1) are 1, 2; product stops: the class file cannot be read: Index 164 out of bounds for length 164
+stackmap 52 [SMT, int]: HotSpot verifies it and k(0), k(1) are 1, 2; product lifted
+stackmap 49 [float]: HotSpot verifies it and k(0), k(1) are 1, 2; product stops: the StackMapTable says local 0 is float before list index 5 and the analysis says int
+stackmap 49 [int]: HotSpot verifies it and k(0), k(1) are 1, 2; product lifted

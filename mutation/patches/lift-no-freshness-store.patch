@@ -1,0 +1,24 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+index 1e6bcab..5483b9e 100644
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -954,11 +954,7 @@ final class Translator {
+     /** L3: entries that read the local are stored first; then the assignment. */
+     private void store(int i, int slot, Ir.Type type) throws LiftFailure {
+         Entry value = pop(i, type);
+-        boolean exists = variables.containsKey(new SlotKey(slot, type));
+         String name = variable(i, slot, type, "a store to slot " + slot + " as " + type);
+-        if (exists) {
+-            materializeReading(name);
+-        } // else a first use: no pending entry can read a local that does not exist yet
+         out.add(new Ir.Assign(name, value.expr, line()));
+     }
+
+@@ -966,7 +962,6 @@ final class Translator {
+     private void increment(int i, IincInsnNode insn, Frame<BasicValue> frame) throws LiftFailure {
+         String name = variable(i, insn.var, Ir.Type.I, "iinc of slot " + insn.var);
+         checkSlot(i, insn.var, Ir.Type.I, frame);
+-        materializeReading(name);
+         Ir.Expr sum = new Ir.Binop(Ir.BinOp.iadd, new Ir.Load(new Ir.LocalPlace(name)), new Ir.Const(Ir.Type.I, Integer.toString(insn.incr)));
+         out.add(new Ir.Assign(name, sum, line()));
+     }

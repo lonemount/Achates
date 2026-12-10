@@ -1,0 +1,82 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "9ec95b3f79fd275904ec9f1561ee387b0fbec7e806ce8f03c09911bd6dec9411",
+  "methods": [
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":61}
+      ]
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":62}
+      ]
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;J)V",
+      "lean": "review.Pt.«new_ILreview/Wrap;J_V»",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["w"],
+      "returns": {"kind":"fresh","updated":["w"]},
+      "assumes": ["nonnull(w)","unshared(w)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":63}
+      ]
+    },
+    {
+      "id": "review.ValueCtorLeak#id(Lreview/Pt;)Lreview/Pt;",
+      "lean": "review.ValueCtorLeak.id",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ValueCtorLeak#readAfter(Lreview/Wrap;I)I",
+      "lean": "review.ValueCtorLeak.readAfter",
+      "status": "ACCEPTED",
+      "reads": ["w"],
+      "writes": ["w"],
+      "returns": {"kind":"value","updated":["w"]},
+      "assumes": ["nonnull(w)","unshared(w)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Pt#<init>(ILreview/Wrap;J)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.ValueCtorLeak#readBack(Lreview/Wrap;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Pt#<init>(ILreview/Wrap;)V","line":55}
+      ]
+    },
+    {
+      "id": "review.ValueCtorLeak#setPt(Lreview/Wrap;Lreview/Pt;)V",
+      "lean": "review.ValueCtorLeak.setPt",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["w"],
+      "returns": {"kind":"void","updated":["w"]},
+      "assumes": ["nonnull(w)","nonnull(p)","unshared(w)","unshared(p)","disjoint(w, p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

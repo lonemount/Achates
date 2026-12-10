@@ -1,0 +1,159 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "fcd72718731c8a059f65d4433abe0f01e063a0d8a395c3f05eb83f296f409ade",
+  "methods": [
+    {
+      "id": "tricky.ObjectMethodCalls#addInto([II)V",
+      "lean": "tricky.ObjectMethodCalls.addInto",
+      "status": "ACCEPTED",
+      "reads": ["this","a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(this)","nonnull(a)","unshared(this)","unshared(a)","disjoint(this, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#addToCount([II)V",
+      "lean": "tricky.ObjectMethodCalls.addToCount",
+      "status": "ACCEPTED",
+      "reads": ["this","a"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","nonnull(a)","unshared(this)","unshared(a)","disjoint(this, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#at(I)I",
+      "lean": "tricky.ObjectMethodCalls.«at»",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#countOwn(I)I",
+      "lean": "tricky.ObjectMethodCalls.countOwn",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"value","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectMethodCalls#addToCount([II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#len()I",
+      "lean": "tricky.ObjectMethodCalls.len",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#push(I)V",
+      "lean": "tricky.ObjectMethodCalls.push",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectMethodCalls#put(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#pushPair(II)I",
+      "lean": "tricky.ObjectMethodCalls.pushPair",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"value","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectMethodCalls#push(I)V","tricky.ObjectMethodCalls#total()I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#put(II)V",
+      "lean": "tricky.ObjectMethodCalls.put",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#raw()[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":139}
+      ]
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#scaleAll(I)V",
+      "lean": "tricky.ObjectMethodCalls.scaleAll",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectMethodCalls#at(I)I","tricky.ObjectMethodCalls#len()I","tricky.ObjectMethodCalls#put(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#selfAdd(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":137}
+      ]
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#sumFrom(I)I",
+      "lean": "tricky.ObjectMethodCalls.sumFrom",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectMethodCalls#at(I)I","tricky.ObjectMethodCalls#len()I","tricky.ObjectMethodCalls#sumFrom(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#total()I",
+      "lean": "tricky.ObjectMethodCalls.total",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectMethodCalls#at(I)I","tricky.ObjectMethodCalls#len()I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectMethodCalls#viaRaw()[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"tricky.ObjectMethodCalls#raw()[I","line":141}
+      ]
+    }
+  ]
+}

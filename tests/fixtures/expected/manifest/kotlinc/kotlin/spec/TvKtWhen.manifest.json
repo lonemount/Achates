@@ -1,0 +1,80 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "964091dde6adb0b90d11ea309b7da05007fd3c42f3ded81feb4dde99b7e7bcfc",
+  "methods": [
+    {
+      "id": "spec.Circle#<init>(I)V",
+      "lean": "spec.Circle.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Rect#<init>(II)V",
+      "lean": "spec.Rect.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvKtWhenKt#isCircle(Lspec/Shape;)Z",
+      "lean": "spec.TvKtWhenKt.isCircle",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(s)","unshared(s)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvKtWhenKt#mkSquare(I)Lspec/Shape;",
+      "lean": "spec.TvKtWhenKt.mkSquare",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Rect#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvKtWhenKt#shapeArea(Lspec/Shape;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"INVOKEDYNAMIC","at":8,"line":60}
+      ]
+    },
+    {
+      "id": "spec.TvKtWhenKt#shapeAreaDefault(Lspec/Shape;)I",
+      "lean": "spec.TvKtWhenKt.shapeAreaDefault",
+      "status": "ACCEPTED",
+      "reads": ["s"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(s)","unshared(s)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvKtWhenKt#shapeKind(Lspec/Shape;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"INVOKEDYNAMIC","at":8,"line":54}
+      ]
+    }
+  ]
+}

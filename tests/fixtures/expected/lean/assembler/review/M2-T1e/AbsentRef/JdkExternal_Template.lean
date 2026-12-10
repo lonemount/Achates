@@ -1,0 +1,44 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: nowhere.Gone#a()Lnowhere/A;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#absentUnderBranch(I)I at=0 line=-
+-- site: caller=review.AbsentRef#dupX1Absent(I)I at=0 line=-
+-- site: caller=review.AbsentRef#dupX2Absent(I)I at=0 line=-
+-- site: caller=review.AbsentRef#swapAbsent(I)I at=0 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: nowhere.Gone#b()Lnowhere/B;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#dupX1Absent(I)I at=3 line=-
+-- site: caller=review.AbsentRef#dupX2Absent(I)I at=4 line=-
+-- site: caller=review.AbsentRef#swapAbsent(I)I at=3 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: nowhere.Gone#make(I)Lnowhere/Thing;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#absentBoth(I)I at=1 line=-
+-- site: caller=review.AbsentRef#absentInCycle(I)I at=12 line=-
+-- site: caller=review.AbsentRef#absentJoin(I)I at=5 line=-
+-- site: caller=review.AbsentRef#absentJoin(I)I at=13 line=-
+-- site: caller=review.AbsentRef#absentThrough(I)I at=1 line=-
+-- site: caller=review.AbsentRef#absentToInterface(I)I at=1 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: nowhere.Gone#take(Lnowhere/B;Lnowhere/A;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#swapAbsent(I)I at=7 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: nowhere.Gone#take3(Lnowhere/B;Lnowhere/A;Lnowhere/B;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#dupX1Absent(I)I at=7 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: nowhere.Gone#take4(Lnowhere/B;Lnowhere/A;ILnowhere/B;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#dupX2Absent(I)I at=8 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: nowhere.Gone#use(Ljava/lang/Object;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#absentBoth(I)I at=4 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: nowhere.Gone#useA(Lnowhere/A;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.AbsentRef#absentUnderBranch(I)I at=7 line=-
+-- site: caller=review.AbsentRef#absentUnderBranch(I)I at=12 line=-
+-- model: user supplies receiver, types, reads and writes

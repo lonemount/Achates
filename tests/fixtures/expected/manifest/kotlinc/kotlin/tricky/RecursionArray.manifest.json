@@ -1,0 +1,104 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d19b964f98f7b3e10a63f02bf1bf016e399ee8ae4872fa340e1be1ed9122c06e",
+  "methods": [
+    {
+      "id": "tricky.RecursionArrayKt#copyRec([I[II)V",
+      "lean": "tricky.RecursionArrayKt.copyRec",
+      "status": "ACCEPTED",
+      "reads": ["dst","src"],
+      "writes": ["dst"],
+      "returns": {"kind":"void","updated":["dst"]},
+      "assumes": ["nonnull(dst)","nonnull(src)","unshared(dst)","unshared(src)","disjoint(dst, src)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.RecursionArrayKt#copyRec([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.RecursionArrayKt#fill([III)V",
+      "lean": "tricky.RecursionArrayKt.fill",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.RecursionArrayKt#fill([III)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.RecursionArrayKt#ping([II)V",
+      "lean": "tricky.RecursionArrayKt.ping",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.RecursionArrayKt#pong([II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.RecursionArrayKt#pong([II)V",
+      "lean": "tricky.RecursionArrayKt.pong",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.RecursionArrayKt#ping([II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.RecursionArrayKt#reverse([III)V",
+      "lean": "tricky.RecursionArrayKt.reverse",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.RecursionArrayKt#reverse([III)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.RecursionArrayKt#selfCopyRec([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":106}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArrayKt#spreadRec([[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":111}
+      ]
+    },
+    {
+      "id": "tricky.RecursionArrayKt#sumFrom([II)I",
+      "lean": "tricky.RecursionArrayKt.sumFrom",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.RecursionArrayKt#sumFrom([II)I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.RecursionArrayKt#sumRange([III)I",
+      "lean": "tricky.RecursionArrayKt.sumRange",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.RecursionArrayKt#sumRange([III)I"],
+      "hazards": ["division"]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+package achates.verify;
+
+import achates.value.EvidenceFrames;
+import java.io.*;
+import java.net.*;
+import java.nio.*;
+import java.nio.channels.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.nio.file.attribute.PosixFilePermissions;
+import java.security.SecureRandom;
+import java.util.HexFormat;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicReference;
+
+/** One parent construction: a private authenticated socket, and diagnostic drains for both standard streams. */
+public record EvidenceChannel(Path directory, ServerSocketChannel listener, String secret,
+    AtomicReference<ByteChannel> connection, StringBuilder tail, java.util.List<Thread> drains) implements AutoCloseable {
+  public EvidenceChannel()throws IOException {
+    this(Files.createTempDirectory("achates-",PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------"))),
+        ServerSocketChannel.open(StandardProtocolFamily.UNIX),newSecret(),new AtomicReference<>(),new StringBuilder(),
+        new java.util.concurrent.CopyOnWriteArrayList<>());
+    try {listener.bind(UnixDomainSocketAddress.of(directory.resolve("reply")));listener.configureBlocking(false);}
+    catch(IOException e){close();throw e;}
+  }
+  private static String newSecret(){byte[] bytes=new byte[16];new SecureRandom().nextBytes(bytes);return HexFormat.of().formatHex(bytes);}
+  public EvidenceFrames connect(Process process,long timeoutMillis)throws IOException,InterruptedException {
+    drains.add(drainDiagnostics(process.getInputStream()));
+    drains.add(drainDiagnostics(process.getErrorStream()));
+    Path path=directory.resolve("reply");
+    process.getOutputStream().write((path+"\n"+secret+"\n").getBytes(StandardCharsets.US_ASCII));process.getOutputStream().flush();
+    long deadline=System.nanoTime()+TimeUnit.MILLISECONDS.toNanos(timeoutMillis);
+    try(var selector=Selector.open()) {
+      listener.register(selector,SelectionKey.OP_ACCEPT);
+      var accepted=listener.accept();
+      while(accepted==null){await(selector,deadline,"channel connection",process);accepted=listener.accept();}
+      connection.set(accepted);
+      accepted.configureBlocking(false); listener.close();
+      accepted.register(selector,SelectionKey.OP_READ);
+      ByteBuffer answer=ByteBuffer.allocate(33);
+      while(answer.hasRemaining()) {
+        int n=accepted.read(answer);if(n<0)throw new IOException("channel secret missing or cut");
+        if(n==0)await(selector,deadline,"channel secret",process);
+      }
+      if(!java.security.MessageDigest.isEqual(answer.array(),(secret+"\n").getBytes(StandardCharsets.US_ASCII)))
+        throw new IOException("channel secret mismatch");
+      accepted.keyFor(selector).cancel();selector.selectNow();accepted.configureBlocking(true);
+      Files.delete(path);Files.delete(directory);process.getOutputStream().close();
+      return new EvidenceFrames(accepted);
+    }catch(IOException|InterruptedException e){close();throw e;}
+  }
+  private static void await(Selector selector,long deadline,String what,Process process)throws IOException,InterruptedException {
+    if(Thread.currentThread().isInterrupted())throw new InterruptedException();
+    if(!process.isAlive())throw new IOException(what+" missing (child exited)");
+    long left=TimeUnit.NANOSECONDS.toMillis(deadline-System.nanoTime());
+    if(left<=0)throw new IOException(what+" timed out");selector.select(Math.max(1,Math.min(50,left)));selector.selectedKeys().clear();
+  }
+  private Thread drainDiagnostics(InputStream stream) {
+    return Thread.ofPlatform().daemon().start(()->{
+      try(stream){byte[] b=new byte[1024];for(int n;(n=stream.read(b))>=0;)synchronized(tail){
+        tail.append(new String(b,0,n,StandardCharsets.UTF_8));if(tail.length()>4000)tail.delete(0,tail.length()-4000);
+      }}catch(IOException e){ /* process ended */ }
+    });
+  }
+  public String diagnostics(){synchronized(tail){return tail.toString();}}
+  public void joinDrains()throws InterruptedException {for(var thread:drains)thread.join(1000);}
+  @Override public void close()throws IOException {
+    try {var open=connection.get();if(open!=null)open.close();}finally {
+      try{listener.close();}finally{Files.deleteIfExists(directory.resolve("reply"));Files.deleteIfExists(directory);}
+    }
+  }
+}

@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Take a finished task to main: review rounds when needed (at most three), then ops/merge.
+#
+# Usage: ops/finish [-d] [-r] [-y] [-f <fixer-role>] <task-id>
+#   -d   run in the background (log: ops/logs <task-id>); the checks below still answer at once
+#   -r   review only: stop once the review is approved, without merging
+#   -y   take the task although its agent has not reported it done (you checked the work yourself)
+#   -f   the role that answers a rejected review (default: builder-trusted; prover if the branch only changes proofs)
+# The task must be finished (ops/status shows it): nothing running, nothing uncommitted, and either "done" (its STATUS.md
+# lists it under "Done this milestone") or, for a one-off session, a last session that ended without an error.
+# A review is needed when the branch changes a reviewed path or has a docs/reviews/<task-id>.md.
+source "$(dirname "$0")/lib.sh"
+
+usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+detach=0 review_only=0 sure=0 fixer=""
+while getopts ":dryf:h" o; do
+  case "$o" in d) detach=1 ;; r) review_only=1 ;; y) sure=1 ;; f) fixer="$OPTARG" ;; *) usage ;; esac
+done
+shift $((OPTIND - 1))
+[ $# -eq 1 ] || usage
+task="$1"; valid_task "$task"
+wt="$(wt_path "$task")"
+[ -d "$wt" ] || die "no worktree wt/$task"
+
+# Refuse work its agent has not finished: "idle" only means nothing runs on it (lib.sh, task_state).
+check_finished() {
+  local state role again last ahead
+  [ -z "$(session_on "$task")" ] || die "something is still running on $task; wait for it (ops/wait $task), or ops/stop $task"
+  [ -z "$(git -C "$wt" status --porcelain)" ] || die "wt/$task has uncommitted changes; let its role finish: ops/agent <role> $task continue"
+  [ "$sure" = 0 ] || return 0
+  state="$(task_state "$task")"
+  case "$state" in "done"|ended|idle) return 0 ;; esac
+  role="$(task_role "$task")"; role="${role:-<role>}"
+  ahead="$(git -C "$REPO" rev-list --count "main..$task")"
+  if is_plan_task "$task"; then
+    if [ "$ahead" = 0 ]; then again="ops/agent -d $role $task start"
+    else again="ops/agent -d $role $task continue"; fi
+  else
+    last="$(own_logs "$task" | tail -1)"
+    again="run its instruction again (the top of ${last:-its log})"
+  fi
+  case "$state" in
+    "part way"|"not done")
+      [ "$ahead" = 0 ] || again="$again
+  If you checked the work yourself and it is done: ops/finish -y $task"
+      die "$task is $state: its agent has not moved it to \"Done this milestone\" in wt/$task/STATUS.md.
+  Read ops/logs $task, then: $again" ;;
+    *)
+      die "the last session on $task $state; read ops/logs $task, then: $again" ;;
+  esac
+}
+check_finished
+
+if [ "$detach" = 1 ]; then
+  log="$LOG_ROOT/$task/$(stamp)-finish.log"; mkdir -p "$(dirname "$log")"
+  args=(); [ "$review_only" = 0 ] || args+=(-r); [ "$sure" = 0 ] || args+=(-y); [ -z "$fixer" ] || args+=(-f "$fixer")
+  setsid nohup "$0" "${args[@]}" "$task" >"$log" 2>&1 </dev/null &
+  note "finishing $task in the background · ops/logs $task -f"
+  exit 0
+fi
+
+changed() { git -C "$REPO" diff --name-only "main...$task"; }
+needs_review() { changed | grep -Eq "$REVIEW_RE" || [ -f "$wt/docs/reviews/$task.md" ]; }
+
+if [ -z "$fixer" ]; then
+  if changed | grep -Eq '^(frontend/|lean/AchatesExec/|lean/AchatesExec\.lean$|tests/fixtures/expected/)'; then fixer=builder-trusted
+  elif changed | grep -Eq '^(lean/ProofRegression/|bridges/aeneas/)'; then fixer=prover
+  else fixer=builder-trusted; fi
+fi
+
+for _ in 1 2 3 4 5 6 7; do
+  [ -z "$(session_on "$task")" ] || die "something is still running on $task; wait for it (ops/wait $task), or ops/stop $task"
+  [ -z "$(git -C "$wt" status --porcelain)" ] || die "wt/$task has uncommitted changes; let its role finish: ops/agent <role> $task continue"
+  needs_review || break
+  st="$(review_status "$task")"
+  case "$st" in
+    approved*) break ;;
+    requested*)
+      note "== review of $task"
+      "$OPS_DIR/agent" reviewer "$task" review || die "the reviewer session on $task failed; see ops/logs $task" ;;
+    rejected*)
+      round="$(printf '%s' "$st" | sed -n 's/.*round \([0-9][0-9]*\).*/\1/p')"
+      if [[ "$st" == *"three rounds"* ]] || [ "${round:-0}" -ge 3 ]; then
+        die "$task: the review was rejected three times; read docs/reviews/$task.md and decide (RUNBOOK §6)"
+      fi
+      note "== fix round $(( ${round:-0} + 1 )) of $task by $fixer"
+      "$OPS_DIR/agent" "$fixer" "$task" fix || die "the $fixer session on $task failed; see ops/logs $task" ;;
+    "") die "$task needs a review, but docs/reviews/$task.md has no status line: the task is not finished (ops/agent <role> $task continue)" ;;
+    *) die "$task: unexpected review status '$st'" ;;
+  esac
+  [ "$(review_status "$task")" != "$st" ] || die "the last session on $task did not change the status in docs/reviews/$task.md; see ops/logs $task"
+done
+
+if needs_review; then
+  st="$(review_status "$task")"
+  [[ "$st" == approved* ]] || die "$task: review not approved (status: ${st:-none})"
+  note "review of $task approved"
+fi
+if [ "$review_only" = 1 ]; then note "$task: not merging (-r)"; exit 0; fi
+if [ "$sure" = 1 ] && [ "$(status_claim "$task")" != "done" ]; then
+  note "-y: STATUS.md does not list $task as done; after the merge, move it to \"Done this milestone\" on main yourself (Role: human)"
+fi
+exec "$OPS_DIR/merge" "$task"

@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.RefJoin#joinJdkOnly(I)I at=5 line=43
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.String#valueOf(I)Ljava/lang/String;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.RefJoin#joinJdk(I)I at=12 line=41
+-- site: caller=review.RefJoin#joinJdkOnly(I)I at=12 line=43
+-- model: user supplies receiver, types, reads and writes

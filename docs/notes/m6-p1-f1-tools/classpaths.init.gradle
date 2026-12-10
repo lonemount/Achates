@@ -1,0 +1,14 @@
+gradle.projectsEvaluated {
+  rootProject.allprojects { p ->
+    if (p.path in [':frontend:verify', ':frontend:jvmrun', ':frontend:conformance', ':frontend:fixture', ':frontend:cli', ':frontend:diff']) {
+      p.tasks.register('imagePlantClasspath') {
+        def cp = p.sourceSets.test.runtimeClasspath
+        doLast {
+          def file = rootProject.file('build/m6-p1-f1/' + p.name + '-test-classpath.txt')
+          file.parentFile.mkdirs()
+          file.text = cp.asPath
+        }
+      }
+    }
+  }
+}

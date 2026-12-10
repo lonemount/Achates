@@ -1,0 +1,133 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#dropThenBool(I)I",
+      "compiler": "kotlinc",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":5,"line":59}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#dropThenBoth(I)I",
+      "compiler": "kotlinc",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":11,"line":65}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#dropThenByte(I)I",
+      "compiler": "kotlinc",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":5,"line":54}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#dropThenByteMsg(I)I",
+      "compiler": "kotlinc",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":4,"line":70},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V","at":7,"line":70}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#modeledDropThenBool(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":50}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":50}
+          ],
+          "line": 50
+        },
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallNarrowExnCtorDropKt#takeBool(Z)I","args":[{"k":"load","place":{"k":"local","name":"s0"}}]},"line":50},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":50}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#modeledDropThenByte(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallNarrowExnCtorDropKt#takeByte(B)I","args":[{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}]},"line":45},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":45}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#plainByte(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallNarrowExnCtorDropKt#takeByte(B)I","args":[{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}]},"line":41},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":41}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#takeBool(Z)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"z","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"z_1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"z_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"z"}}}},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"z_1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":39}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":39}
+          ],
+          "line": 39
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":39}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorDropKt#takeByte(B)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"b","type":"B","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"b_1"}},"line":37}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#hashCode(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.Pnt#hashCode()I at=4 line=-
+-- site: caller=ownership.Pnt#hashCode()I at=16 line=-
+-- model: user supplies receiver, types, reads and writes

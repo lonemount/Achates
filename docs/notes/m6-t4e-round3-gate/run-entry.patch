@@ -1,0 +1,213 @@
+diff --git a/docs/runs/M6.md b/docs/runs/M6.md
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -8471,0 +8472,209 @@
++
++## M6-T4e — post-activation gate before round 3
++
++2026-10-23, builder-trusted, branch M6-T4e, gate head
++`1d58cb37024f38138746ab2f7dcfb4065c93af6c`; one foreground `make gate`.
++Lane T: nproc 4, cpuset `0,2,4,6`, Q4/1, 7 GiB, nothing else timed
++beside it. Activation `70b2914af` committed evidence --all green first;
++main merge attempted (Already up to date at `25251b89c`), clean
++merge-tree, rule-5 audit committed separately at the gate head.
++
++PASS, exit 0, total ok. 162 check rows / 139 review sets pass (67 fresh
++sets, 72 memoized; 73 memoized rows overall). W428.0/1800 s, budget600;
++C1263.0, f1.00, judged1263.0/2400 CPU s. No failed check, set over cap,
++cancellation, wall-limit end or rerun. Start/end 17:18:42Z/17:25:51Z;
++host 1-minute load 1.05/7.11. No native-trace stop.
++
++19,021/19,021 methods pass, 3,838,028 rows, no mismatches/timeouts/crashes/
++errors; all memoized. All 2,044 IR / 2,044 manifests / 10,515 Lean modules
++equal. Evidence 12,920/12,920 pass, 2,036 stored results equal; 139
++conformance operations pass. review/M6-T4e 6 ok, 0 failed; M3-T4a and
++the other updated readers pass. Task Done; limited round 3 requested,
++with earlier rounds/steps retained. Full output, resource/load and audit
++records: `docs/notes/m6-t4e-round3-gate.md` and its adjacent directory.
++
++```text
++tier gate: step                              result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.6        -        -
++install the achates command                  ok                  0.1   1797.2      0.2
++achates fixtures lint                        ok                  0.3   1795.5      0.5
++achates fixtures build                       ok                  1.1   1795.2      2.1
++achates fixtures list                        ok                  0.6   1794.0      0.7
++no forbidden keyword in AchatesExec          ok                  0.0   1793.4      0.0
++mutation runner self-test                    ok                 19.0   1793.4     47.1
++deep verdict judge self-test                 ok                  0.3   1774.3      1.0
++make check-promise                           ok                  0.0   1773.9      0.0
++lake build AchatesExec AchatesProof conformance ok                  0.1   1797.7      0.0
++gradle build                                 ok                  6.6   1795.5      3.7
++golden IR and Lean of the fixtures           ok                  3.0   1402.8      2.5
++JDK/Kotlin model closure (49 roots)          ok                  1.1   1394.9      1.2
++make check-roles                             ok                  2.5   1423.0      1.4
++review fixtures: C1-codecache-f1             ok (memoized)       0.0        -        -
++review fixtures: C1-N1                       ok (memoized)       0.0        -        -
++review fixtures: C1-S2-f2                    ok (memoized)       0.0        -        -
++review fixtures: C1-S4-f1                    ok (memoized)       0.0        -        -
++review fixtures: C1-S4                       ok (memoized)       0.0        -        -
++review fixtures: C1-S5-f1                    ok                 20.1   1450.0     19.4     1.08     18.0        17/9ms
++review fixtures: M0-T3b                      ok (memoized)       0.0        -        -
++review fixtures: M0-T4                       ok (memoized)       0.0        -        -
++review fixtures: M0-T5                       ok (memoized)       0.0        -        -
++review fixtures: M0-T6                       ok (memoized)       0.0        -        -
++review fixtures: M1-S1                       ok                 23.6   1620.0     14.5     1.12     12.8       68/45ms
++review fixtures: M1-S2                       ok (memoized)       0.0        -        -
++review fixtures: M1-T1a                      ok (memoized)       0.0        -        -
++review fixtures: M1-T1d                      ok                  0.2   1639.4      0.1
++review fixtures: M1-T2                       ok (memoized)       0.0        -        -
++review fixtures: M1-T3                       ok (memoized)       0.0        -        -
++review fixtures: M1-T6                       ok (memoized)       0.0        -        -
++review fixtures: M2-S1                       ok                 15.9   1436.8     18.6
++review fixtures: M2-T1a                      ok                  0.1   1660.7      0.1
++review fixtures: M2-T1c                      ok (memoized)       0.0        -        -
++review fixtures: M2-T1d                      ok                  0.2   1660.4      0.1
++review fixtures: M2-T1e                      ok                  0.1   1660.7      0.1
++review fixtures: M2-T2a                      ok (memoized)       0.0        -        -
++review fixtures: M2-T2b                      ok (memoized)       0.0        -        -
++review fixtures: M2-T3a                      ok (memoized)       0.0        -        -
++review fixtures: M2-T3b                      ok                 21.1   1660.7     21.5     1.08     19.9         8/4ms
++review fixtures: M2-T6a                      ok                 13.9   1451.1     15.1     1.08     14.0        13/8ms
++review fixtures: M3-D2spike                  ok                 21.2   1481.9     23.2     1.07     21.6       24/16ms
++review fixtures: M3-R2                       ok                 14.9   1428.6     11.4     1.09     10.4       27/17ms
++review fixtures: M3-S1                       ok                 10.7   1408.4     10.8     1.10      9.8        13/5ms
++review fixtures: M3-T11                      ok (memoized)       0.0        -        -
++review fixtures: M3-T12                      ok                 39.9   1660.0     12.7     1.08     11.7        16/7ms
++review fixtures: M3-T13a                     ok (memoized)       0.0        -        -
++review fixtures: M3-T16b                     ok (memoized)       0.0        -        -
++review fixtures: M3-T18                      ok                  0.2   1393.0      0.1     none      0.1         0/0ms
++review fixtures: M3-T1a                      ok                  0.1   1392.8      0.1
++review fixtures: M3-T1c                      ok                 10.6   1408.8     13.9     1.10     12.7        13/5ms
++review fixtures: M3-T3a                      ok                  0.1   1392.8      0.1
++review fixtures: M3-T3b                      ok                 54.5   1615.1     35.3     1.13     31.1      154/95ms
++review fixtures: M3-T3c                      ok                 24.6   1496.2     23.5
++review fixtures: M3-T4a                      ok                 41.2   1656.5     29.1     1.11     26.2        18/7ms
++review fixtures: M3-T6                       ok                 23.2   1520.1     23.1     1.11     20.8       23/15ms
++review fixtures: M4-F2                       ok                  0.3   1393.0      0.3
++review fixtures: M4-F4                       ok                 12.9   1413.3     10.1
++review fixtures: M4                          ok                  0.1   1429.7      0.1
++review fixtures: M4-T15a                     ok                  0.1   1397.2      0.1
++review fixtures: M4-T15b                     ok                  0.2   1400.2      0.1
++review fixtures: M4-T16b                     ok                  0.1   1393.1      0.1
++review fixtures: M4-T16c                     ok (memoized)       0.0        -        -
++review fixtures: M4-T16d                     ok (memoized)       0.0        -        -
++review fixtures: M4-T1a                      ok                  0.1   1397.4      0.1
++review fixtures: M4-T1c                      ok                  0.1   1393.3      0.1
++review fixtures: M4-T1d                      ok                  0.1   1437.1      0.1
++review fixtures: M4-T1e                      ok                  4.7   1399.5      4.4     none      4.4         4/2ms
++review fixtures: M4-T2a                      ok                  9.5   1393.3     11.0
++review fixtures: M4-T2b                      ok                  0.1   1393.3      0.1
++review fixtures: M4-T3a                      ok                 15.0   1483.4     13.4     none     13.4        16/8ms
++review fixtures: M4-T3b                      ok                  3.4   1398.1      3.3     none      3.3         1/0ms
++review fixtures: M4-T4a                      ok                 17.6   1440.8     17.8     1.09     16.3       21/14ms
++review fixtures: M4-T4b                      ok                 24.3   1496.8     23.1     1.05     21.8       24/14ms
++review fixtures: M4-T6                       ok                  0.1   1409.0      0.1
++review fixtures: M4-T8e                      ok                  0.1   1393.5      0.1
++review fixtures: M5-deeprow-f1               ok (memoized)       0.0        -        -
++review fixtures: M5-diffmemo                 ok (memoized)       0.0        -        -
++review fixtures: M5-F3a                      ok                 13.8   1497.3     13.2     1.05     12.4        13/8ms
++review fixtures: M5-F3b-f1                   ok                  3.8   1399.8      3.5     none      3.5         3/1ms
++review fixtures: M5-F3b-f2                   ok (memoized)       0.0        -        -
++review fixtures: M5-F3b-f3                   ok (memoized)       0.0        -        -
++review fixtures: M5-F3b                      ok (memoized)       0.0        -        -
++review fixtures: M5-F4                       ok                 26.3   1508.7     24.7
++review fixtures: M5-t0warm                   ok                  3.2   1397.0      1.3     none      1.3         3/1ms
++review fixtures: M5-T10a                     ok (memoized)       0.0        -        -
++review fixtures: M5-T10b-port                ok (memoized)       0.0        -        -
++review fixtures: M5-T1a                      ok (memoized)       0.0        -        -
++review fixtures: M5-T1b                      ok (memoized)       0.0        -        -
++review fixtures: M5-T1c                      ok                 14.1   1510.5     13.1     1.11     11.8       16/12ms
++review fixtures: M5-T1d-d3                   ok                 10.3   1413.3      9.1     1.10      8.2        13/5ms
++review fixtures: M5-T1d                      ok (memoized)       0.0        -        -
++review fixtures: M5-T1-f1                    ok (memoized)       0.0        -        -
++review fixtures: M5-T1-f2                    ok                  0.1   1413.6      0.1
++review fixtures: M5-T2a                      ok                  0.1   1482.2      0.1
++review fixtures: M5-T2b                      ok (memoized)       0.0        -        -
++review fixtures: M5-T2c                      ok                 31.3   1542.0     26.9     1.08     24.9       50/30ms
++review fixtures: M5-T2d                      ok                  0.1   1393.6      0.1
++review fixtures: M5-T2-f1                    ok (memoized)       0.0        -        -
++review fixtures: M5-T7b                      ok                  0.0   1393.6      0.0     none      0.0         0/0ms
++review fixtures: M5-T8-f1                    ok                  1.6   1394.7      2.0     none      2.0         2/0ms
++review fixtures: M6-F1                       ok                 12.2   1420.8     12.5     none     12.5        15/9ms
++review fixtures: M6-F2                       ok                 19.5   1460.4     17.7     1.08     16.4        17/9ms
++review fixtures: M6-F4                       ok                 21.4   1471.5     19.7     1.07     18.3       22/15ms
++review fixtures: M6-F5                       ok                 24.0   1532.8     21.7     1.08     20.0        18/9ms
++review fixtures: M6-F6b                      ok (memoized)       0.0        -        -
++review fixtures: M6-F6                       ok (memoized)       0.0        -        -
++review fixtures: M6-F7                       ok (memoized)       0.0        -        -
++review fixtures: M6-flake2-f1                ok (memoized)       0.0        -        -
++review fixtures: M6-flake3-f1                ok (memoized)       0.0        -        -
++review fixtures: M6-flake5                   ok (memoized)       0.0        -        -
++review fixtures: M6-flake6                   ok (memoized)       0.0        -        -
++review fixtures: M6-flake7                   ok (memoized)       0.0        -        -
++review fixtures: M6-flake8                   ok                 20.5   1468.2     18.9     1.07     17.6       21/14ms
++review fixtures: M6-flake-f1                 ok (memoized)       0.0        -        -
++review fixtures: M6-G3                       ok (memoized)       0.0        -        -
++review fixtures: M6-G4-r                     ok (memoized)       0.0        -        -
++review fixtures: M6-G4                       ok (memoized)       0.0        -        -
++review fixtures: M6-G5                       ok (memoized)       0.0        -        -
++review fixtures: M6-G7                       ok (memoized)       0.0        -        -
++review fixtures: M6-P1-f1-mw                 ok (memoized)       0.0        -        -
++review fixtures: M6-P1-f1-p7                 ok (memoized)       0.0        -        -
++review fixtures: M6-P1-f1                    ok (memoized)       0.0        -        -
++review fixtures: M6-r12-f1                   ok                  0.2   1394.0      0.2     none      0.2         1/0ms
++review fixtures: M6-S1-f2                    ok (memoized)       0.0        -        -
++review fixtures: M6-S1-f3                    ok (memoized)       0.0        -        -
++review fixtures: M6-S1-f4                    ok                 45.7   1638.9     15.6     1.11     14.0       88/56ms
++review fixtures: M6-T1a                      ok                  0.2   1394.4      0.1
++review fixtures: M6-T1b                      ok (memoized)       0.0        -        -
++review fixtures: M6-T1c                      ok                 21.0   1472.3     19.6     1.07     18.2       22/15ms
++review fixtures: M6-T1d                      ok (memoized)       0.0        -        -
++review fixtures: M6-T1e                      ok (memoized)       0.0        -        -
++review fixtures: M6-T2a                      ok                 39.3   1559.3     26.8     1.08     24.8      119/77ms
++review fixtures: M6-T2b                      ok (memoized)       0.0        -        -
++review fixtures: M6-T2c                      ok (memoized)       0.0        -        -
++review fixtures: M6-T2d                      ok (memoized)       0.0        -        -
++review fixtures: M6-T2f                      ok (memoized)       0.0        -        -
++review fixtures: M6-T2g                      ok                 11.2   1420.3     10.5     none     10.5        12/7ms
++review fixtures: M6-T2h                      ok (memoized)       0.0        -        -
++review fixtures: M6-T3a                      ok                 16.0   1429.5     14.2     1.09     13.0       28/18ms
++review fixtures: M6-T3b                      ok (memoized)       0.0        -        -
++review fixtures: M6-T4a                      ok (memoized)       0.0        -        -
++review fixtures: M6-T4b-f1                   ok (memoized)       0.0        -        -
++review fixtures: M6-T4b                      ok (memoized)       0.0        -        -
++review fixtures: M6-T4c                      ok                 22.4   1519.9     21.1     1.11     19.0       23/15ms
++review fixtures: M6-T4e                      ok                 50.9   1593.0     30.8     1.12     27.4      156/95ms
++review fixtures: M6-T5                       ok (memoized)       0.0        -        -
++review fixtures: M6-T6-act                   ok                 18.8   1447.5     17.1     1.08     15.8        14/8ms
++review fixtures: M6-T6                       ok                 40.0   1560.4     28.0     1.08     25.9      121/78ms
++build of generated code                      ok                 41.2   1660.7     58.7
++keys: the proof's reading of the reports     ok (memoized)       0.0        -        -
++conformance --profile quick                  ok                  3.7   1660.4      4.0
++determinism check (extract, lean twice, cmp) ok                 36.8   1596.3     25.9
++near-miss quick (11 programs, all compilers) ok                  0.8   1395.7      0.8
++diff --profile quick, fixtures + generated   ok                 48.3   1619.4     94.4
++evidence --all                               ok                 37.9   1570.8     75.0
++coverage rule (achates coverage)             ok                  1.1   1793.4      0.9
++licenses of the public fixtures (achates licenses check) ok                  3.1   1793.4      2.3
++review fixtures: M1-T4b                      ok (memoized)       0.0        -        -
++review fixtures: M3-T2                       ok (memoized)       0.0        -        -
++review fixtures: M5-cpubudget                ok (memoized)       0.0        -        -
++review fixtures: M5-T10b                     ok (memoized)       0.0        -        -
++gradle daemons                               accounting            -        -     12.2
++the gate's own shell                         accounting            -        -    198.7
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
++  at      0.0  took   0.5  cpu   0.8  factor 1.00
++  at    139.2  took   0.9  cpu   0.9  factor 1.08
++  at    160.1  took   1.3  cpu   0.9  factor 1.11
++  at    181.5  took   1.4  cpu   0.9  factor 1.12
++  at    203.0  took   1.7  cpu   0.9  factor 1.13
++  at    224.7  took   1.7  cpu   0.9  factor 1.15
++  at    246.5  took   1.8  cpu   0.9  factor 1.12
++  at    268.4  took   1.1  cpu   0.9  factor 1.08
++  at    289.5  took   1.0  cpu   0.9  factor 1.11
++  at    310.6  took   1.0  cpu   0.8  factor 1.05
++  at    331.6  took   1.3  cpu   0.9  factor 1.07
++  at    353.0  took   1.4  cpu   0.9  factor 1.08
++  at    374.4  took   1.5  cpu   0.9  factor 1.09
++  at    396.0  took   1.9  cpu   0.9  factor 1.10
++  at    418.0  took   0.5  cpu   0.8  factor 1.02
++total ok wall=428.0 budget=600 limit=1800.0 C=1263.0 f=1.00 judged=1263.0 Q=4/1 S=2400.0
++```

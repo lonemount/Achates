@@ -1,0 +1,116 @@
+{
+  "task": "M12-T7a round 2 gate",
+  "initial_tree": "clean at 01ef491e1",
+  "main": "7f53374d1",
+  "pre_merge_ahead_behind": [
+    11,
+    21
+  ],
+  "validation_head": "de828d39d",
+  "lane": "T, cores 0,2,4,6, 16 GB",
+  "merge_resolution": "union of static imports in lean/AchatesProof/ScanTest.lean",
+  "commands": [
+    {
+      "command": "git merge main",
+      "log": "build/m12-t7a-r2-gate/merge.log",
+      "bytes": 204,
+      "sha256": "dfa6d575816206cdce3fc895f23c46666b6d7dd14053fa5b41c854798e51d1ed",
+      "exit_code": 1
+    },
+    {
+      "command": "make t0 (cold Gradle)",
+      "log": "build/m12-t7a-r2-gate/merge-t0.log",
+      "bytes": 3817,
+      "sha256": "c0ff1a92b18fc919865dbd40927c788aa2a2cd24fe00c655080d3a5418dd146b",
+      "exit_code": 2
+    },
+    {
+      "command": "bash -c './gradlew -q -Pachates.t0=true \"$0\" :frontend:cli:installDist && rm -f frontend/cli/build/install/achates/.built && touch frontend/cli/build/install/.built' test",
+      "log": "build/m12-t7a-r2-gate/gradle-warmup.log",
+      "bytes": 43,
+      "sha256": "8b9285e0f1189edfe04dacaf78f22fd0e29f4d27c30cb974567fdc178d8ed3b6",
+      "exit_code": 0
+    },
+    {
+      "command": "make t0 (after warm-up)",
+      "log": "build/m12-t7a-r2-gate/merge-t0-retry.log",
+      "bytes": 2602,
+      "sha256": "4a9ff0340ed1bb363f76f97b00dc6756d0440ed3cc31144d01018332acec8faf",
+      "exit_code": 0
+    },
+    {
+      "command": "git commit -m \"M12: sem: merge main before round 2 gate\" (normal hook)",
+      "log": "build/m12-t7a-r2-gate/merge-commit.log",
+      "bytes": 2658,
+      "sha256": "dc8d6d50311240254729aabc24b3eb7277189472fce76538df4b90e271715b0d",
+      "exit_code": 0
+    },
+    {
+      "command": "make proofs",
+      "log": "build/m12-t7a-r2-gate/proofs.log",
+      "bytes": 98364,
+      "sha256": "42409164f947757d163c6b9dbdeadcaa64703d3908b321cf936d01b117561d27",
+      "exit_code": 0
+    },
+    {
+      "command": "make gate",
+      "log": "build/m12-t7a-r2-gate/gate.log",
+      "bytes": 3859033,
+      "sha256": "1ac903e2fc57df4689b399bbf92910c26de634d5a45fc3a2e8498f9b0d59914f",
+      "exit_code": 2
+    },
+    {
+      "command": "make t0 (final standalone)",
+      "log": "build/m12-t7a-r2-gate/final-t0.log",
+      "bytes": 2621,
+      "sha256": "196ee319897f98118470c9d121d7a664dd9eccf6f04fa03d39e0b2e55094c3e9",
+      "exit_code": 0
+    }
+  ],
+  "gate": {
+    "judgment": "counts under CLAUDE.md: budget-only exit 2; every step finished and ok",
+    "checks_ok": 205,
+    "checks_memoized": 77,
+    "accounting_rows": 2,
+    "wall_seconds": 1520.2,
+    "budget_seconds": 600,
+    "limit_seconds": 1800.0,
+    "cpu_seconds": 5542.9,
+    "factor": 1.0,
+    "judged_cpu_seconds": 5542.9,
+    "cpu_share_seconds": 2400.0,
+    "all_steps_finished": true,
+    "set_over_cap": false,
+    "limit_stop": false,
+    "m6_flake3_occurrence": false
+  },
+  "prior_acceptance_command_logs_verified": [
+    "build/m12-t7a-r2/review-deep.log",
+    "build/m12-t7a-r2/tv-round4e.log",
+    "build/m12-t7a-r2/proofs-final.log",
+    "build/m12-t7a-r2/tv-tricky.log",
+    "build/m12-t7a-r2/units.log",
+    "build/m12-t7a-r2/totality-plants-final.log",
+    "build/m12-t7a-r2/word-plants.log",
+    "build/m12-t7a-r2/domain.log",
+    "build/m12-t7a-r2/premises.log",
+    "build/m12-t7a-r2/sentences.log",
+    "build/m12-t7a-r2/smoke.log",
+    "build/m12-t7a-r2/gradle-warm.log",
+    "build/m12-t7a-r2/t0-final.log"
+  ],
+  "review_history": {
+    "bytes": 63323,
+    "sha256": "6ffbe7bfad9ae3be399fa0c4a69f85cbf424800665bdb63b31caeb0013a396dc",
+    "preserved": "all bytes after the first line, followed only by the round 2 gate appendix"
+  },
+  "final_t0": {
+    "wall_seconds": 10.2,
+    "cpu_seconds": 12.1,
+    "factor": 1.0,
+    "judged_cpu_seconds": 12.1,
+    "cpu_share_seconds": 240.0,
+    "all_steps_ok": true
+  },
+  "review_request_commit": "M12: sem: request the review; normal hook required, no bypass"
+}

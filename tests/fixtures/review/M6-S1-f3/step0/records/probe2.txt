@@ -1,0 +1,122 @@
+M6-S1-f3 step 0, ROUND 2 record. Reviewer, 2026-10-19. The form U' (docs/notes/m6-s1-f3-form.md round 2): steps 1 and 3 are
+close_range(3, ~0U, CLOSE_RANGE_UNSHARE | CLOSE_RANGE_CLOEXEC) (flags 6), which marks the private copy close-on-exec and closes nothing
+until execve. Round 1 (records/probe.txt) tested flags 2, which CLOSES the range and killed the JVM (F1). Tools: tools/probe2.sh +
+the flags-6 variants in tools/variants.py. Every line below is a prediction that held (no BAD line).
+
+scratch: /home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307
+kernel: 6.14.0-37-generic; java: openjdk version "21.0.12.1" 2026-08-18 LTS; load: 3.13 5.64 6.19
+compiled: 10 flags-6 variants
+== the kernel reading of flags 6: fdinfo of descriptor 3 (lib/modules) after step 1; 02000000 is O_CLOEXEC
+-- f6-fdinfo (f6-fdinfo, PLANT_MODE=none): exit 0
+   err| fdinfo /proc/thread-self/fdinfo/3: flags:	02100000
+   err| fdinfo /proc/self/fdinfo/3: flags:	0100000
+   ok   flags 6, exit 0 on the success path: 0
+   fdinfo /proc/thread-self/fdinfo/3: flags:	02100000
+   fdinfo /proc/self/fdinfo/3: flags:	0100000
+   ok   the exec'ing thread's own 3 is marked close-on-exec (O_CLOEXEC set in flags 02100000): yes
+   ok   the leader's 3 (old table) is NOT marked (flags 0100000): no
+== (p7): a class not loaded before, loaded by the exec'ing thread after step 3 -- the round-1 139 path
+   ok   the control: Exchanger loaded before step 1, exit 0: 0 1
+   ok   (p7) the same load after step 3 with flags 6: exit 0, loaded (round 1 with flags 2 was 139): 0 1
+   | [0.200s][info][class,load] java.util.concurrent.Exchanger source: jrt:/java.base
+== (p5): a planted stop after step 1 (the re-check's failure path): exit 2 with its line, not 139
+-- f6-stop-window (f6-stop-window, PLANT_MODE=none): exit 2
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   err| STOP: domain helper failed: java.io.IOException: planted stop after step 1
+   ok   (p5) the planted stop: exit 2 (round 1 was 139): 2 1
+== (p6) and O1: execve refused by Landlock (command in the denied store): exit 2 with 'execve: errno 13', not 139
+-- f6-execve-fail (f6-stop-window, PLANT_MODE=none): exit 2
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   err| STOP: domain helper failed: java.io.IOException: execve: errno 13
+   ok   (p6) exit 2 and the STOP line naming execve errno 13: 2 1
+== the success path and (p1)/(p2b): the exec closes the marked copy, so the command inherits neither
+-- f6-plain-ok (f6-stop-window, PLANT_MODE=none): exit 0
+   out| reached
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   ok   the plain success: 'reached' on the command's stdout, exit 0: 0 reached
+-- f6-p1 (f6-after-close, PLANT_MODE=open200): exit 0
+   out| NO-200
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   err| plantAct: released the plant
+   err| plant: released
+   err| plant: opened
+   err| plant: descriptor 200 opened by thread 'plant'
+   err| plantAct: the plant is done
+   err| /usr/bin/bash: line 1: 200: Bad file descriptor
+   ok   (p1) another thread's 200 after step 1 does not reach the command: 0 NO-200
+-- f6-p2b (f6-after-close, PLANT_MODE=dup1): exit 0
+   out| reached
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   err| plantAct: released the plant
+   err| plant: released
+   err| plant: descriptor 1 replaced by thread 'plant'
+   err| plantAct: the plant is done
+   ok   (p2b) another thread's dup2 onto 1 after step 1: 'reached' on the helper's stdout, the file empty: 0 reached 
+== (p2a): another thread replaces 1 after 'restrict self' (before step 1); step 2 re-reads the copy and stops
+-- f6-p2a (f6-after-restrict, PLANT_MODE=dup1): exit 2
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   err| plantAct: released the plant
+   err| plant: released
+   err| plant: descriptor 1 replaced by thread 'plant'
+   err| plantAct: the plant is done
+   err| STOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/outside/f6-p2a.txt
+   ok   (p2a) exit 2 naming descriptor 1, the file empty (round 1 was the line then 139): 2 1 
+== (p3): the exec'ing thread's own open, before and after step 3 (U4's edge)
+-- f6-own-before3 (f6-own-before3, PLANT_MODE=none): exit 0
+   out| NO-202
+   err| own: descriptor 202 opened before step 3
+   err| /usr/bin/bash: line 1: 202: Bad file descriptor
+   ok   (p3) before step 3: step 3 marks it, the exec closes it: 0 NO-202
+-- f6-own-after3 (f6-own-after3, PLANT_MODE=none): exit 0
+   out| own bytes
+   out| READ-202
+   err| own: descriptor 202 opened after step 3
+   ok   (p3) after step 3: it reaches the command (the claim's edge): 0 own bytes READ-202
+== (p8): a thread the EXEC'ING THREAD starts after step 1, released after step 3; step 3 leaves it on the first copy
+-- f6-p8 (f6-p8, PLANT_MODE=open201): exit 0
+   out| NO-201
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   err| plantAct: released the plant
+   err| plant: released
+   err| plant: opened
+   err| plant: descriptor 201 opened by thread 'plant'
+   err| plantAct: the plant is done
+   err| /usr/bin/bash: line 1: 201: Bad file descriptor
+   ok   (p8) the started thread's 201 does not reach the command: 0 1 NO-201
+-- f6-p8-denied (f6-p8, PLANT_MODE=open201): exit 0
+   out| NO-201
+   err| plant: started by the calling thread
+   err| plant: body running
+   err| plant: env read
+   err| plantAct: released the plant
+   err| plant: released
+   err| plant failed: java.io.IOException: plant open: errno 13
+   err| plantAct: the plant is done
+   err| /usr/bin/bash: line 1: 201: Bad file descriptor
+   ok   (p8) the started thread is inside the domain: its open of the denied file is errno 13: 0 1 NO-201
+== the census on the flags-6 form: the DECISIVE property is that the exec'ing thread's own table before execve is clean
+   census step1: tasks 19, self 3616, thread-self 3616/task/3617
+   census step1: /proc/self/fd [0=/dev/null, 1=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.out, 2=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.err, 3=/opt/java/openjdk/lib/modules]
+   census step1: /proc/thread-self/fd [0=/dev/null, 1=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.out, 2=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.err, 3=/opt/java/openjdk/lib/modules, 4=/proc/3616/task/3617/fd, 5=/proc/3616/task/3617/fd]
+   census exec: tasks 19, self 3616, thread-self 3616/task/3617
+   census exec: /proc/self/fd [0=/dev/null, 1=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.out, 2=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.err, 3=/opt/java/openjdk/lib/modules]
+   census exec: /proc/thread-self/fd [0=/dev/null, 1=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.out, 2=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-r2/20261019-184307/own/f6-census-1.err, 3=/opt/java/openjdk/lib/modules, 4=/proc/3616/task/3617/fd, 5=/proc/3616/task/3617/fd]
+   (task count rose in the window in 1 of 20 runs: a background HotSpot thread, on the old table)
+   ok   census: runs whose exec'ing thread table before execve is clean (0,1,2,3 only; no leak): 20
+   ok   census: runs where the exec'ing thread is the leader: 0
+
+BAD: 0

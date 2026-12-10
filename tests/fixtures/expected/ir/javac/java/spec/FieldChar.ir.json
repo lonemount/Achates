@@ -1,0 +1,251 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.CharBox#plus(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CharBox;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":40},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CharBox","name":"v"}},"line":40},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"d"}}},"line":40}
+      ]
+    },
+    {
+      "id": "spec.CharBox#store(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CharBox;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":41},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CharBox","name":"v"},"value":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":41},
+        {"k":"return","line":41}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#addTo(Lspec/CharBox;I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":32},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":32},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":32},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"},"value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"d"}}}},"line":32},
+        {"k":"return","line":32}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#copy(Lspec/CharBox;Lspec/CharBox;)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"dst","type":"Lspec/CharBox;","nullable":false,"unsigned":false},
+        {"name":"src","type":"Lspec/CharBox;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"src"},"line":33},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"src"},"class":"spec.CharBox","name":"v"}},"line":33},
+        {"k":"check.nonnull","place":{"k":"local","name":"dst"},"line":33},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"dst"},"class":"spec.CharBox","name":"v"},"value":{"k":"load","place":{"k":"local","name":"t1"}},"line":33},
+        {"k":"return","line":33}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#dec(Lspec/CharBox;)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":31},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":31},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":31},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"},"value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}}},"line":31},
+        {"k":"return","line":31}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#get(Lspec/CharBox;)C",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"C","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":26},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":26},
+        {"k":"return","value":{"k":"conv","op":"toChar","arg":{"k":"load","place":{"k":"local","name":"t1"}}},"line":26}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#getInt(Lspec/CharBox;)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":27},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":27},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":27}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#inc(Lspec/CharBox;)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":30},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":30},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":30},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"},"value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}}},"line":30},
+        {"k":"return","line":30}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#isUpper(Lspec/CharBox;)Z",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "block",
+          "id": 0,
+          "body": [
+            {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":34},
+            {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":34},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"65"}},
+              "then": [
+                {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":34},
+                {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":34},
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"90"}},
+                  "then": [
+                    {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":34},
+                    {"k":"break","target":0}
+                  ],
+                  "else": [],
+                  "line": 34
+                }
+              ],
+              "else": [],
+              "line": 34
+            },
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":34}
+          ]
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":34}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#setChar(Lspec/CharBox;C)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false},
+        {"name":"x","type":"C","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x_1","value":{"k":"conv","op":"ofChar","arg":{"k":"load","place":{"k":"local","name":"x"}}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":29},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"},"value":{"k":"load","place":{"k":"local","name":"x_1"}},"line":29},
+        {"k":"return","line":29}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#setInt(Lspec/CharBox;I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":28},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"},"value":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":28},
+        {"k":"return","line":28}
+      ]
+    },
+    {
+      "id": "spec.FieldChar#sum(Lspec/CharBox;Lspec/CharBox;)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"Lspec/CharBox;","nullable":false,"unsigned":false},
+        {"name":"b","type":"Lspec/CharBox;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":35},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"a"},"class":"spec.CharBox","name":"v"}},"line":35},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":35},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"b"},"class":"spec.CharBox","name":"v"}},"line":35},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":35}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.CharBox",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"C","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

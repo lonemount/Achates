@@ -1,0 +1,49 @@
+# GapProbe chain asm <k> <stack KiB> (0 = the default thread stack), 2026-10-19; main 53511791, ASM 9.10.1; first block the default compiler, second -Xint; each line one JVM (outcome, wall ms)
+$ java  GapProbe chain asm 1024 0
+outcome=read wall ms=16 
+$ java  GapProbe chain asm 1024 1024
+outcome=read wall ms=16 
+$ java  GapProbe chain asm 1024 32768
+outcome=read wall ms=16 
+$ java  GapProbe chain asm 8192 0
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868) 
+$ java  GapProbe chain asm 8192 1024
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820) 
+$ java  GapProbe chain asm 8192 32768
+outcome=read wall ms=19 
+$ java  GapProbe chain asm 32768 0
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868) 
+$ java  GapProbe chain asm 32768 1024
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868) 
+$ java  GapProbe chain asm 32768 32768
+outcome=read wall ms=30 
+$ java  GapProbe chain asm 65000 0
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868) 
+$ java  GapProbe chain asm 65000 1024
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868) 
+$ java  GapProbe chain asm 65000 32768
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868) 
+$ java -Xint GapProbe chain asm 1024 0
+outcome=read wall ms=19 
+$ java -Xint GapProbe chain asm 1024 1024
+outcome=read wall ms=20 
+$ java -Xint GapProbe chain asm 1024 32768
+outcome=read wall ms=20 
+$ java -Xint GapProbe chain asm 8192 0
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readUnsignedShort(ClassReader.java:3625) 
+$ java -Xint GapProbe chain asm 8192 1024
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readUnsignedShort(ClassReader.java:3625) 
+$ java -Xint GapProbe chain asm 8192 32768
+outcome=read wall ms=30 
+$ java -Xint GapProbe chain asm 32768 0
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readUnsignedShort(ClassReader.java:3625) 
+$ java -Xint GapProbe chain asm 32768 1024
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readUnsignedShort(ClassReader.java:3625) 
+$ java -Xint GapProbe chain asm 32768 32768
+outcome=read wall ms=67 
+$ java -Xint GapProbe chain asm 65000 0
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readUnsignedShort(ClassReader.java:3625) 
+$ java -Xint GapProbe chain asm 65000 1024
+outcome=java.lang.StackOverflowError   at org.objectweb.asm.ClassReader.readUnsignedShort(ClassReader.java:3625) 
+$ java -Xint GapProbe chain asm 65000 32768
+outcome=read wall ms=115 

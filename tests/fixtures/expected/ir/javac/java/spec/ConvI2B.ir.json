@@ -1,0 +1,161 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ConvI2B#byteThenChar(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":20}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#compoundAdd(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b","value":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":23},
+        {"k":"assign","local":"b","value":{"k":"conv","op":"i2b","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"I","value":"100"}}},"line":23},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"b"}},"line":23}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#fromLong(J)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#incTwice(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b","value":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":24},
+        {"k":"assign","local":"b","value":{"k":"conv","op":"i2b","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"I","value":"1"}}},"line":24},
+        {"k":"assign","local":"b","value":{"k":"conv","op":"i2b","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"I","value":"1"}}},"line":24},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"b"}},"line":24}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#product(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"y"}}}},"line":21}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#shifted(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"binop","op":"ishl","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"5"}}},"line":22}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#toByteInt(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":15}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#toByteRet(I)B",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"B","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"toByte","arg":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#toLongFromByte(I)J",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2l","arg":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":26}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#viaChar(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":19}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#viaShort(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"conv","op":"i2s","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.ConvI2B#wrapMax()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b","value":{"k":"const","type":"I","value":"127"},"line":25},
+        {"k":"assign","local":"b","value":{"k":"conv","op":"i2b","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"I","value":"1"}}},"line":25},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"b"}},"line":25}
+      ]
+    }
+  ]
+}

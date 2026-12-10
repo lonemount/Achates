@@ -1,0 +1,29 @@
+import AchatesExec.Sem
+
+-- Generated from IR achates-ir/0.1; design m12-t1 sections 1 and 7.
+set_option maxRecDepth 16384
+
+namespace Ir
+
+def «#method0» : _root_.Sem.Ir.MethodRecord :=
+  (.refused "ownership.OwnKtLateinitRead#first()I" [{ code := "UNSUPPORTED_INSN", detail := (some "ldc") }, { code := "UNKNOWN_EXTERNAL", detail := (some "kotlin.jvm.internal.Intrinsics#throwUninitializedPropertyAccessException(Ljava/lang/String;)V") }])
+
+def «#method1» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "ownership.OwnKtLateinitRead#setUp(I)V", params := [{ name := "this", ty := (.cls "ownership.OwnKtLateinitRead"), nullable := false, unsigned := false, kind := .ordinary }, { name := "n", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr .I) }], body := [(.checkNewsize (.binop "iadd" (.binop "iand" (.load (.local "n")) (.const .I "7")) (.const .I "1"))), (.assign "t1" (.newarray (.arr .I) (.binop "iadd" (.binop "iand" (.load (.local "n")) (.const .I "7")) (.const .I "1"))) false), (.checkNonnull (.local "this")), (.store (.field (.local "this") "ownership.OwnKtLateinitRead" "w") (.load (.local "t1"))), (.ret none)], outlines := [] })
+
+def doc : _root_.Sem.Ir.Doc := {
+  methods := [«#method0», «#method1»]
+  classes := [{ name := "ownership.OwnKtLateinitRead", kind := "final", super := "java.lang.Object", fields := [{ name := "w", ty := (.arr .I), isFinal := false, nullable := false, unsigned := false }], «sealed» := none }]
+  constants := []
+}
+
+def sha256 : _root_.String := "806d5a1e2fb3db831cdf8debfcf7fc0c3e756a0b74425dfbf10ea858aeb0a2a1"
+
+def entries : _root_.List (_root_.String × _root_.List _root_.Nat × _root_.List _root_.Sem.Word) :=
+  _root_.List.flatten [ []
+
+  , [("ownership.OwnKtLateinitRead#setUp(I)V", [0], [(.nonnull 0), (.unshared 0), .clinitOk, .noStackOverflow, .noOom])]
+
+  ]
+
+end Ir

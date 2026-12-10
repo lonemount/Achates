@@ -1,0 +1,113 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnExternalRefusedCaller#floatCopy(F[I[I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"FLOAT","detail":"F"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":73}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#handlerCopy([I[I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":77},
+        {"code":"EXCEPTION_HANDLER","at":11,"line":78}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeLinked(Z[I[J[II)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":95},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":20,"line":97}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeMixed(Z[I[JI)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":101},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":11,"line":102},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":102}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeNested(Z[I[J[[I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":112},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":16,"line":113},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":19,"line":114}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeNulls(Z[I[J)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":106},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":15,"line":107},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":18,"line":108}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#plainCopy([I[II)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"b","type":"[I","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":117},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":117},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"b"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"n"}}],"line":117},
+        {"k":"return","line":117}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncCopy([I[I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":71}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncMixed([I[J)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":83}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncNested([[I[[I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":85}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncNulls()V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":87}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncObject(Z[I[J[I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":91}
+      ]
+    }
+  ]
+}

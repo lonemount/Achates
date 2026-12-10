@@ -1,0 +1,42 @@
+# round 2: oracle.py --snapshot . on round 1's dumps (18 fixtures, --generated 0; the install's control dumpA, each survivor's plant)
+## own-extracted-constants-word-not-listed (dump-ec)
+round 2: snapshot .
+parts in the dumps: 27  read: 27  not read: 0
+read parts under gen/: 0
+verdict: caught, detection manifest; first part ecj/java/ownership/OwnStaticArrayRead ; count 12
+  HIT ecj/java/ownership/OwnStaticArrayRead
+  HIT ecj/java/ownership/OwnStaticTablePassed
+  HIT ecj/java/spec/StaticTable2D
+  HIT ecj/java/spec/StaticTableRead
+  HIT javac/java/ownership/OwnStaticArrayRead
+  HIT javac/java/ownership/OwnStaticTablePassed
+  HIT javac/java/spec/StaticTable2D
+  HIT javac/java/spec/StaticTableRead
+  HIT kotlinc/kotlin/ownership/OwnStaticArrayRead
+  HIT kotlinc/kotlin/ownership/OwnStaticTablePassed
+  HIT kotlinc/kotlin/spec/StaticTable2D
+  HIT kotlinc/kotlin/spec/StaticTableRead
+IR goldens in the snapshot with no part in the dumps: 1857
+
+## own-jdk-externals-list-direct-only (dump-ex)
+round 2: snapshot .
+parts in the dumps: 27  read: 27  not read: 0
+read parts under gen/: 0
+verdict: caught, detection manifest; first part ecj/java/ownership/OwnExternalArraycopyAlias ; count 9
+  HIT ecj/java/ownership/OwnExternalArraycopyAlias
+  HIT ecj/java/spec/JdkArraycopyRows
+  HIT ecj/java/spec/JdkArraysCopyOf
+  HIT javac/java/ownership/OwnExternalArraycopyAlias
+  HIT javac/java/spec/JdkArraycopyRows
+  HIT javac/java/spec/JdkArraysCopyOf
+  HIT kotlinc/kotlin/ownership/OwnExternalArraycopyAlias
+  HIT kotlinc/kotlin/spec/JdkArraycopyRows
+  HIT kotlinc/kotlin/spec/JdkArraysCopyOf
+IR goldens in the snapshot with no part in the dumps: 1857
+
+## the control against itself
+round 2: snapshot .
+parts in the dumps: 27  read: 27  not read: 0
+read parts under gen/: 0
+verdict: not applicable (changed 0)
+IR goldens in the snapshot with no part in the dumps: 1857

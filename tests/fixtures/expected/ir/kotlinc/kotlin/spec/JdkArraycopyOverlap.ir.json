@@ -1,0 +1,257 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.JdkArraycopyOverlapKt#freshShift(I)[I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t","type":"[I"},
+        {"name":"i","type":"I"}
+      ],
+      "body": [
+        {"k":"check.newsize","length":{"k":"load","place":{"k":"local","name":"n"}},"line":64},
+        {"k":"assign","local":"t1","value":{"k":"newarray","type":"[I","length":{"k":"load","place":{"k":"local","name":"n"}}},"line":64},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":64},
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":65},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 65
+            },
+            {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":66},
+            {"k":"check.index","array":{"k":"local","name":"t"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":66},
+            {"k":"store","place":{"k":"elem","array":{"k":"local","name":"t"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":66},
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":65}
+          ]
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":68},
+        {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":68},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"t"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"t"}},{"k":"const","type":"I","value":"1"},{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"1"}}],"line":68},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t"}},"line":69}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#freshShiftLeft(I)[I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t","type":"[I"},
+        {"name":"i","type":"I"}
+      ],
+      "body": [
+        {"k":"check.newsize","length":{"k":"load","place":{"k":"local","name":"n"}},"line":73},
+        {"k":"assign","local":"t1","value":{"k":"newarray","type":"[I","length":{"k":"load","place":{"k":"local","name":"n"}}},"line":73},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":73},
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":74},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 74
+            },
+            {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":75},
+            {"k":"check.index","array":{"k":"local","name":"t"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":75},
+            {"k":"store","place":{"k":"elem","array":{"k":"local","name":"t"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":75},
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":74}
+          ]
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":77},
+        {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":77},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"t"}},{"k":"const","type":"I","value":"1"},{"k":"load","place":{"k":"local","name":"t"}},{"k":"const","type":"I","value":"0"},{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"1"}}],"line":77},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t"}},"line":78}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#insertAt([II)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":52},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":52},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":52},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"i"}},{"k":"load","place":{"k":"local","name":"a"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},{"k":"binop","op":"isub","left":{"k":"binop","op":"isub","left":{"k":"alen","array":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},"right":{"k":"const","type":"I","value":"1"}}],"line":52},
+        {"k":"return","line":53}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#removeAt([II)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":56},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":56},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":56},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"i"}},{"k":"binop","op":"isub","left":{"k":"binop","op":"isub","left":{"k":"alen","array":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},"right":{"k":"const","type":"I","value":"1"}}],"line":56},
+        {"k":"return","line":57}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#rowShift([[III)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"m"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":60},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":60},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":60},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":60},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":60},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":60},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":60},
+        {"k":"check.nonnull","place":{"k":"local","name":"t2"},"line":60},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"t2"}},{"k":"const","type":"I","value":"1"},{"k":"load","place":{"k":"local","name":"n"}}],"line":60},
+        {"k":"return","line":61}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#selfEqual([III)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"p","type":"I","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":40},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":40},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"p"}},{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"p"}},{"k":"load","place":{"k":"local","name":"n"}}],"line":40},
+        {"k":"return","line":41}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#shiftBy([IIII)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"sp","type":"I","nullable":false,"unsigned":false},
+        {"name":"dp","type":"I","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":36},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":36},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"sp"}},{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"dp"}},{"k":"load","place":{"k":"local","name":"n"}}],"line":36},
+        {"k":"return","line":37}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#shiftLeft([II)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":32},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":32},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"1"},{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"n"}}],"line":32},
+        {"k":"return","line":33}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#shiftLeftByte([BI)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[B","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":48},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":48},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"2"},{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"n"}}],"line":48},
+        {"k":"return","line":49}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#shiftRight([II)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":28},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":28},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"1"},{"k":"load","place":{"k":"local","name":"n"}}],"line":28},
+        {"k":"return","line":29}
+      ]
+    },
+    {
+      "id": "spec.JdkArraycopyOverlapKt#shiftRightLong([JI)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[J","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":44},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":44},
+        {"k":"call","target":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"},{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"2"},{"k":"load","place":{"k":"local","name":"n"}}],"line":44},
+        {"k":"return","line":45}
+      ]
+    }
+  ]
+}

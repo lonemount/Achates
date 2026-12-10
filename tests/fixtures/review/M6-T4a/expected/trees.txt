@@ -1,0 +1,102 @@
+sweep A: two names, all four kinds, lists of up to three names (657 options per name): documents 431649, V valid 291 (2 with a mark)
+  P(all) disagrees with V on 45; P(any) on 81; N on 0
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(absent)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super Object)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super Other)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super A)
+    P(all) holds, V V3: A(abstract super Object marked [B A]) B(final super A)
+    P(all) holds, V V3: A(abstract super Object marked [A B]) B(final super A)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super B)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(class super Object)
+sweep B: three names, kinds final, class and abstract, lists of up to two names (331 options per name): documents 36264691, V valid 4204 (108 with a mark)
+  P(all) disagrees with V on 1453; P(any) on 8044; N on 0
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(absent) C(absent)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super Object) C(absent)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super Other) C(absent)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super A) C(absent)
+    P(all) holds, V V3: A(abstract super Object marked [B A]) B(final super A) C(absent)
+    P(all) holds, V V3: A(abstract super Object marked [A B]) B(final super A) C(absent)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super B) C(absent)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(final super C) C(absent)
+random C: four names, lists of up to three, 1,000,000 documents, seed 4: documents 1000000, V valid 252114 (155 with a mark)
+  P(all) disagrees with V on 2119; P(any) on 2129; N on 0
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(class super C) C(interface super C) D(final super D)
+    P(all) holds, V V3: A(class super B) B(absent) C(abstract super Object marked [C]) D(final super Object)
+    P(all) holds, V V3: A(final super C) B(final super D) C(class super Object) D(abstract super Object marked [D B])
+    P(all) holds, V V3: A(final super D) B(abstract super Object marked [B]) C(absent) D(class super Object)
+    P(all) holds, V V3: A(class super Other) B(abstract super Object marked [B]) C(class super Other) D(absent)
+    P(all) holds, V V3: A(abstract super Object) B(interface super Object) C(interface super A) D(abstract super Object marked [D])
+    P(all) holds, V V3: A(interface super D) B(abstract super Object marked [B]) C(final super B) D(class super Object)
+    P(all) holds, V V3: A(abstract super Object marked [A]) B(absent) C(interface super Other) D(class super Object)
+random D: six names, lists of up to three, 500,000 documents, seed 6: documents 500000, V valid 63232 (46 with a mark)
+  P(all) disagrees with V on 484; P(any) on 487; N on 0
+    P(all) holds, V V3: A(interface super D) B(class super E) C(abstract super Other) D(final super Object) E(absent) F(abstract super Object marked [F])
+    P(all) holds, V V3: A(final super Other) B(abstract super E) C(abstract super Object marked [C]) D(interface super A) E(class super Other) F(abstract super Object)
+    P(all) holds, V V3: A(absent) B(interface super Object) C(interface super F) D(interface super B) E(abstract super Object marked [E]) F(class super E)
+    P(all) holds, V V3: A(final super Object) B(abstract super Object marked [B]) C(interface super B) D(final super Object) E(class super F) F(class super A)
+    P(all) holds, V V3: A(class super Object) B(final super A) C(abstract super Other) D(abstract super Object marked [D]) E(interface super Object) F(abstract super Object)
+    P(all) holds, V V3: A(absent) B(class super C) C(absent) D(absent) E(final super Object) F(abstract super Object marked [F])
+    P(all) holds, V V3: A(final super D) B(interface super A) C(abstract super D) D(class super Object) E(abstract super Object marked [E]) F(absent)
+    P(all) holds, V V3: A(abstract super Object) B(absent) C(final super B) D(abstract super Object marked [D]) E(class super Object) F(absent)
+plant F7a a root that lists itself (the note's T15): A(abstract super Object marked [A B]) B(final super A)
+  V V3; P(all) holds; P(any) holds; N fails
+plant F7b a root listed by its child: A(abstract super Object marked [B]) B(abstract super A marked [A])
+  V V3; P(all) holds; P(any) holds; N fails
+plant F7c the root listed by its child, beside two variants: A(abstract super Object marked [B C]) B(abstract super A marked [A D]) C(final super A) D(final super B)
+  V V3; P(all) holds; P(any) holds; N fails
+plant F7d two candidate records list one class (the note's T9; P(any) admits it): A(abstract super Object marked [C B]) B(abstract super A marked [C]) C(final super A)
+  V V3; P(all) fails; P(any) holds; N fails
+plant F6a ir/cycle.json marked, kinds as in the file: A(class super B marked [B]) B(final super A marked [A])
+  V V1,V6; P(all) fails; P(any) fails; N fails
+plant F6a' the same cycle, both abstract: A(abstract super B marked [B]) B(abstract super A marked [A])
+  V V6; P(all) fails; P(any) fails; N fails
+plant F6b a marked root with an empty list: A(abstract super Object marked [])
+  V V2; P(all) fails; P(any) fails; N fails
+plant F6c a marked final record listed by a marked root: A(abstract super Object marked [B]) B(final super A marked [C]) C(final super B)
+  V V1; P(all) fails; P(any) fails; N fails
+plant F6c' the same, of kind class: A(abstract super Object marked [B]) B(class super A marked [C]) C(final super B)
+  V V1; P(all) fails; P(any) fails; N fails
+plant F6c'' the same, of kind interface: A(abstract super Object marked [B]) B(interface super A marked [C]) C(final super B)
+  V V1; P(all) fails; P(any) fails; N fails
+plant T1 a marked record that is its own super and lists itself: A(abstract super A marked [A])
+  V V6; P(all) fails; P(any) fails; N fails
+plant T2 a cycle of three marked records: A(abstract super C marked [B]) B(abstract super A marked [C]) C(abstract super B marked [A])
+  V V6; P(all) fails; P(any) fails; N fails
+plant T3 a marked record below a cycle of two: A(abstract super B marked [B C]) B(abstract super A marked [A]) C(abstract super A marked [D]) D(final super C)
+  V V6; P(all) fails; P(any) fails; N fails
+plant T4 a listed unmarked record of kind class (non-sealed): A(abstract super Object marked [B C]) B(final super A) C(class super A)
+  V V4; P(all) fails; P(any) fails; N fails
+plant T5 a listed unmarked record of kind abstract: A(abstract super Object marked [B C]) B(final super A) C(abstract super A)
+  V V4; P(all) fails; P(any) fails; N fails
+plant T6 a listed unmarked interface: A(abstract super Object marked [B C]) B(final super A) C(interface super Object)
+  V V3,V4; P(all) fails; P(any) fails; N fails
+plant T7 a listed name with no record: A(abstract super Object marked [B Z]) B(final super A)
+  V V2; P(all) fails; P(any) fails; N fails
+plant T8 a list that names a class twice (SDup): A(abstract super Object marked [B B]) B(final super A)
+  V V2; P(all) fails; P(any) fails; N fails
+plant T10 a marked record whose super is a marked record that does not list it: A(abstract super Object marked [B]) B(final super A) C(abstract super A marked [D]) D(final super C)
+  V V5; P(all) fails; P(any) fails; N fails
+plant T11 a marked record whose super is an unmarked record: A(class super Object) B(abstract super A marked [C]) C(final super B)
+  V V5,V6; P(all) fails; P(any) fails; N fails
+plant T12 a marked record whose super has no record (Enum: EB): A(abstract super Other marked [B C]) B(final super A) C(final super A)
+  V V5,V6; P(all) fails; P(any) fails; N fails
+plant T14 a marked root listed by another marked root: A(abstract super Object marked [B]) B(abstract super Object marked [C]) C(final super B)
+  V V3; P(all) fails; P(any) fails; N fails
+plant T16 two marked records each other's super, one a root's child: A(abstract super Object marked [B]) B(abstract super C marked [C]) C(abstract super B marked [B])
+  V V3,V6; P(all) fails; P(any) holds; N fails
+plant K1 kotlinc's S (A, B, M; M lists C, D): A(abstract super Object marked [B C D]) B(final super A) C(final super A) D(abstract super A marked [E F]) E(final super D) F(final super D)
+  V valid; P(all) holds; P(any) holds; N holds
+plant K2 two disjoint trees: A(abstract super Object marked [B]) B(final super A) C(abstract super Object marked [D E]) D(final super C) E(final super C)
+  V valid; P(all) holds; P(any) holds; N holds
+plant K3 three node levels (S3, JD): A(abstract super Object marked [B E]) B(abstract super A marked [C]) C(abstract super B marked [D]) D(final super C) E(final super A)
+  V valid; P(all) holds; P(any) holds; N holds
+plant K4 an unmarked final record whose super is a node that does not list it: A(abstract super Object marked [B]) B(final super A) C(final super A)
+  V valid; P(all) holds; P(any) holds; N holds
+plant K5 a record whose super is a variant: A(abstract super Object marked [B]) B(final super A) C(class super B)
+  V valid; P(all) holds; P(any) holds; N holds
+plant K6 ir/cycle.json as it is, no mark: A(class super C) B(class super Object) C(final super A)
+  V valid; P(all) holds; P(any) holds; N holds
+plant K7 an unmarked abstract class with final subclasses (no candidate: no tree, valid): A(abstract super Object) B(final super A) C(final super A)
+  V valid; P(all) holds; P(any) holds; N holds
+plant K8 a variant listed by a node and extended by an unlisted class (K4 and K5 at once): A(abstract super Object marked [B]) B(abstract super A marked [C]) C(final super B) D(class super B) E(final super C)
+  V valid; P(all) holds; P(any) holds; N holds

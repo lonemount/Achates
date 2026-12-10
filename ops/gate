@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run `make gate` in a task's worktree, or in main, inside the agent image. Keeps the log.
+# Usage: ops/gate <task-id | main>
+source "$(dirname "$0")/lib.sh"
+
+t="${1:?usage: ops/gate <task-id | main>}"
+if [ "$t" = main ]; then dir="$REPO"; else valid_task "$t"; dir="$(wt_path "$t")"; fi
+[ -d "$dir" ] || die "no worktree wt/$t"
+log="$LOG_ROOT/$t/$(stamp)-gate.log"; mkdir -p "$(dirname "$log")"
+load0=$(cut -d" " -f1-3 /proc/loadavg); echo "host load before: $load0" > "$log"   # decision "M3-S2" item 6
+start=$(date +%s)
+set +e
+"$OPS_DIR/sh" -C "$dir" make gate 2>&1 | tee -a "$log"
+rc=${PIPESTATUS[0]}
+set -e
+secs=$(( $(date +%s) - start ))
+load1=$(cut -d" " -f1-3 /proc/loadavg); echo "host load after: $load1" >> "$log"
+if [ "$rc" = 0 ]; then note "gate green: $t (${secs}s, load $load0 → $load1)"; else note "gate RED: $t (${secs}s, load $load0 → $load1) · log: $log"; fi
+exit "$rc"

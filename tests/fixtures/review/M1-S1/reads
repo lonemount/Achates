@@ -1,0 +1,17 @@
+# M1-S1: tools/Goldens.java judges every active javac fixture under tests/fixtures/java and tests/fixtures/review that has a
+# golden (compiled alone with javac; no CLI), with the M1-T1a reviewer's Canon and the emitter's token list.
+path tests/fixtures/java
+path tests/fixtures/review
+path tests/fixtures/expected/ir/javac
+path tests/fixtures/expected/lean/javac
+# the manifest goldens beside the IR goldens: the head of Funs lists the methods the checker rejects (Goldens.manifestOf since M3-T4b; declared at
+# M4-T2a's A16, when --prove-reads failed 57 heads without them)
+path tests/fixtures/expected/manifest/javac
+path frontend/emit/src/main/resources/achates/emit/lean-reserved.txt
+# the pinned ASM jars come from a Gradle dependency cache or the CLI's install, by the version in gradle/libs.versions.toml
+path gradle/libs.versions.toml
+# M4-T4b reviewer step: tools/ObjectsBlocks.java links the product (the CLI's install) and reads documents of M4: the spec's examples, the M4-T2b
+# probes (review/M3-T4a/tools/objdocs.py runs review/M4-T2b/tools/probes2b.py, which builds with the M4-T3a prototype) and review/M4-T4a's
+cli
+path docs/ir-spec.md
+path docs/notes/ownership-m4

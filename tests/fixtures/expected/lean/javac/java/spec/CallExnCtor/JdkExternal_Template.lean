@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.io.IOException#<init>(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.CallExnCtor#ioExn(I)I at=6 line=53
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Error#<init>(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.CallExnCtor#errorExn(I)I at=6 line=54
+-- model: user supplies receiver, types, reads and writes

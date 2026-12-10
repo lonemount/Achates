@@ -1,0 +1,57 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.NopDead#deadConstBeforeNop(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_1","at":2}
+      ]
+    },
+    {
+      "id": "review.NopDead#deadNop(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":2}
+      ]
+    },
+    {
+      "id": "review.NopDead#deadNopAfterGoto(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":3}
+      ]
+    },
+    {
+      "id": "review.NopDead#liveNopDeadLater(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_1","at":3}
+      ]
+    },
+    {
+      "id": "review.NopDead#liveNopsOnly(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    },
+    {
+      "id": "review.NopDead#nopBesideRefused(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"p0"}}}}
+      ]
+    }
+  ]
+}

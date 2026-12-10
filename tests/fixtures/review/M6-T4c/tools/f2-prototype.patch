@@ -1,0 +1,48 @@
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -783,6 +783,8 @@
+ 
+     // ---- parameters, the boolean boundary (L7), names (2.5) ----
+ 
++    private final List<Object[]> entryRefs = new ArrayList<>();
++
+     private List<Ir.Param> signature() throws LiftFailure {
+         Type[] args = Type.getArgumentTypes(mn.desc);
+         List<Ir.Param> params = new ArrayList<>();
+@@ -799,6 +801,7 @@
+             receiverName = name;
+             params.add(new Ir.Param(name, type, false, false));
+             variables.put(new SlotKey(0, type), name);
++            entryRefs.add(new Object[] {0, name, type});
+             slot = 1;
+         }
+         boolean marker = world.objects() && Markers.method(mn);
+@@ -815,6 +818,7 @@
+                 narrow.add(new int[] {slot, params.size() - 1});
+             } else {
+                 variables.put(new SlotKey(slot, type), name);
++                if (type instanceof Ir.ClassType) entryRefs.add(new Object[] {slot, name, type});
+             }
+             slot += args[i].getSize();
+         }
+@@ -827,6 +831,20 @@
+             variables.put(new SlotKey(z[0], Ir.Type.I), copy);
+             out.add(new Ir.Assign(copy, new Ir.Conv(boundaryIn(parameter.type()), new Ir.Load(new Ir.LocalPlace(parameter.name()))), Optional.empty()));
+         }
++        // PROTOTYPE (review M6-T4c round 2, F2; not product code): the entry flow of a class-typed parameter (this included) into
++        // the node-typed locals of its slot above its class (L1: "the parameter slots start with the arguments"; L30's injection).
++        for (Object[] rp : entryRefs) {
++            int s = (Integer) rp[0];
++            String pname = (String) rp[1];
++            Ir.Type t = (Ir.Type) rp[2];
++            for (Ir.Type d : referenceStoreTypes(s, t)) {
++                if (d.equals(t)) continue;
++                String copy = names.fresh(pname);
++                locals.add(new Ir.Local(copy, d));
++                variables.put(new SlotKey(s, d), copy);
++                out.add(new Ir.Assign(copy, new Ir.Load(new Ir.LocalPlace(pname)), Optional.empty()));
++            }
++        }
+         return params;
+     }
+ 

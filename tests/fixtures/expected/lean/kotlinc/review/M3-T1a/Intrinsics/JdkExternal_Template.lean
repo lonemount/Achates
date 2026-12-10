@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.UByteArray#getSize-impl([B)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.IntrinsicsKt#ub-GBYM_sE([B)I at=7 line=119
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.ArraysKt#getLastIndex([I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.IntrinsicsKt#last([I)I at=8 line=97
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.ArraysKt#sum([I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.IntrinsicsKt#sumExt([I)I at=7 line=112
+-- model: user supplies receiver, types, reads and writes

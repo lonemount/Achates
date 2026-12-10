@@ -1,0 +1,44 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "fdac1bc7c00077e4c5a5643216960f542eee5fc3d4a2b4c12fc07f1efa106971",
+  "methods": [
+    {
+      "id": "spec.StaticSuperInit#baseAt(I)I",
+      "lean": "spec.StaticSuperInit.baseAt",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticSuperInit#baseSize()I",
+      "lean": "spec.StaticSuperInit.baseSize",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticSuperInit#ownAt(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"CLINIT_SIDE_EFFECT","at":0,"line":33}
+      ]
+    },
+    {
+      "id": "spec.StaticSuperInit#ownSize()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"CLINIT_SIDE_EFFECT","at":0,"line":37}
+      ]
+    }
+  ]
+}

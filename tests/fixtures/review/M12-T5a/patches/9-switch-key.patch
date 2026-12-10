@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+index f6b164e..8b57111 100644
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -915,7 +915,7 @@ final class Translator {
+                     test.append(" || ");
+                 }
+                 test.append(java("icmpeq")).append(' ').append(selector).append(' ')
+-                        .append(constant(new Ir.Const(Ir.Type.I, Integer.toString(key))).arg());
++                        .append(constant(new Ir.Const(Ir.Type.I, Integer.toString(key + 1))).arg());
+             }
+             conds.add(test.toString());
+             arms.add(stmts(c.body(), 0, kn, bound));

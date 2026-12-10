@@ -1,0 +1,12 @@
+OVER CAP: review fixtures: M3-T6 used 113.4 CPU seconds (user + sys of its own processes), the factor read while it ran was 1.01, so 112.2, the container was throttled 0/0ms (periods/ms) while it ran; the cap is 60.0
+OVER CAP: review fixtures: M5-T1d-d3 used 98.6 CPU seconds (user + sys of its own processes), the factor read while it ran was 1.01, so 97.1, the container was throttled 0/0ms (periods/ms) while it ran; the cap is 60.0
+-- run 1: RunCatalog --check-planting (exit 2)
+FAIL the entries run are every entry, in catalog order: got []
+FAIL each entry's planting path is named before it runs: got []
+-- run 2: RunCatalog --check-planting --one-per-path --tier deep (exit 2)
+FAIL exit 2 (want 0)
+FAIL the entries run are the --one-per-path selection: got []
+FAIL each entry's planting path is named before it runs: got []
+-- run 3: RunCatalog --check-planting --only rd-ok,rd-no-definition (exit 2)
+FAIL the entries run are the --one-per-path selection: got []
+FAIL each entry's planting path is named before it runs: got []

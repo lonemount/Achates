@@ -1,0 +1,12 @@
+# M12-T5b review plant: the caller reads the exit tags shifted by one (exit e taken as exit e+1).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1073,7 +1073,7 @@
+         // The exit that was taken, by its tag: a chain of tests, the last exit as the final else.
+         Doc d = outs.get(outs.size() - 1);
+         for (int e = outs.size() - 2; e >= 0; e--) {
+-            d = new Doc.If(tag1 + " = " + e, Optional.empty(), outs.get(e), d);
++            d = new Doc.If(tag1 + " = " + (e + 1), Optional.empty(), outs.get(e), d);
+         }
+         return d;
+     }

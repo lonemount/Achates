@@ -1,0 +1,65 @@
+method review.Switches2#emptyLookup(I)I
+params p0:I
+ret I
+locals
+block 0 at 0
+  switch (load p0) keys default 1
+block 1 at 12
+  return (const I 7)
+  exit
+method review.Switches2#keyToDefault(I)I
+params p0:I
+ret I
+locals
+block 0 at 0
+  switch (load p0) keys 1:1 2:2 3:1 default 2
+block 1 at 36
+  return (const I 1)
+  exit
+block 2 at 38
+  return (const I 0)
+  exit
+method review.Switches2#longUnder(JI)J
+params p0:J p1:I
+ret J
+locals s0:J
+block 0 at 0
+  assign s0 := (load p0)
+  switch (load p1) keys -2147483648:1 -2147483647:2 default 3
+block 1 at 24
+  assign s0 := (ladd (load s0) (const J 5))
+  goto 4
+block 2 at 31
+  assign s0 := (lneg (load s0))
+  goto 4
+block 3 at 35
+  assign s0 := (lmul (load s0) (load s0))
+  goto 4
+block 4 at 37
+  return (load s0)
+  exit
+method review.Switches2#maxHigh(I)I
+params p0:I
+ret I
+locals
+block 0 at 0
+  switch (load p0) keys 2147483646:1 2147483647:2 default 3
+block 1 at 24
+  return (const I 1)
+  exit
+block 2 at 26
+  return (const I 2)
+  exit
+block 3 at 28
+  return (const I 0)
+  exit
+method review.Switches2#sameArms(II)I
+params p0:I p1:I
+ret I
+locals s0:I
+block 0 at 0
+  assign s0 := (load p0)
+  branch (icmpeq (load p1) (const I 0)) taken 1 fall 1
+block 1 at 5
+  return (load s0)
+  exit

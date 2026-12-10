@@ -1,0 +1,32 @@
+# M6-F6 round 1: run.sh drives the CLI (extract, validate-ir) on its own probes and on review/M6-T1e's, compiles them with the install's
+# kotlinc and javac, and plants the catalog's M6-F6 patches into copies of frontend/kotlin's and frontend/own's main sources (the kotlin
+# module is in no CLI install on this tree) against the install's jars and the pinned kotlin-metadata-jvm, whose version it reads from
+# gradle/libs.versions.toml. --deep reads every IR golden.
+cli
+path gradle/libs.versions.toml
+path frontend/kotlin/src/main/java
+path frontend/own/src/main/java
+path mutation/patches/kotlin-nullable-fact-dropped-return.patch
+path mutation/patches/kotlin-nullable-fact-dropped-param.patch
+path mutation/patches/kotlin-nullable-fact-dropped-field.patch
+path mutation/patches/kotlin-arity-guard-dropped.patch
+path mutation/patches/kotlin-unsigned-classifier-as-signed.patch
+path mutation/patches/kotlin-fact-wrong-overload.patch
+path mutation/patches/own-kn4-refine-equal-binding.patch
+path mutation/patches/own-kn4-allocation-rule-dropped.patch
+path mutation/patches/own-kn4-null-arg-unflagged-param.patch
+path tests/fixtures/review/M6-T1a/probes
+path tests/fixtures/review/M6-T1a/tools/Facts.java
+path tests/fixtures/review/M6-T1b/probes/Kn1b.kt
+path tests/fixtures/review/M6-T1b/probes/Names1b.kt
+path tests/fixtures/review/M6-T1b/tools/Reader1b.java
+path tests/fixtures/review/M6-T1e/tools
+output ir javac tests/fixtures/java/ownership/OwnMaybeNullEscape.java
+output ir ecj tests/fixtures/java/ownership/OwnMaybeNullEscape.java
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnMaybeNullEscape.kt
+output ir javac tests/fixtures/java/ownership/OwnMaybeNullStale.java
+output ir ecj tests/fixtures/java/ownership/OwnMaybeNullStale.java
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnMaybeNullStale.kt
+output ir javac tests/fixtures/java/ownership/OwnMaybeNullUse.java
+output ir ecj tests/fixtures/java/ownership/OwnMaybeNullUse.java
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnMaybeNullUse.kt

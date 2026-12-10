@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.AssertionError#<init>(Ljava/lang/Object;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupAssertKt#check(I)I at=28 line=16
+-- model: user supplies receiver, types, reads and writes

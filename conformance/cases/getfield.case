@@ -1,0 +1,34 @@
+# getfield: getfield of a int field (JVMS 6.5): the int as it is.
+# Operands: the presence of the receiver (true: a fresh holder with one field; false: null), the value the field starts with. These are setup axes: the instruction pops only the reference. A null receiver is a NullPointerException on both sides.
+# Edges: both presences; the field's extremes, zero, one and minus one, and the powers of two around the sign bits. The domain is both presences against every curated field value.
+format: achates-conformance/0.1
+op: getfield
+operands: boolean int
+edge.0: true false
+edge.1: 0 1 -1 -2147483648 2147483647 2 -2 127 128 -128 -129 255 256 32767 32768 -32768 -32769 65535 65536 -2147483647 2147483646 305419896
+domain.0: bool
+domain.1: edge
+row: false 0
+row: false 1
+row: false -1
+row: false -2147483648
+row: true 0
+row: true 1
+row: true -1
+row: true -2147483648
+row: true 2147483647
+row: true 2
+row: true -2
+row: true 127
+row: true 128
+row: true -128
+row: true -129
+row: true 255
+row: true 256
+row: true 32767
+row: true 32768
+row: true -32768
+row: true -32769
+row: true 65535
+row: true 65536
+row: true -2147483647

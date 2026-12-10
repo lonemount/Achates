@@ -1,0 +1,1001 @@
+D4's check before first use (round 4: every input argument on a closed list), in this JVM: passes (-XX:ActiveProcessorCount -XX:+UseSerialGC -XX:-UsePerfData -XX:TieredStopAtLevel -Xmx)
+== Baseline.java
+Baseline: D1 getstatic review/Baseline.T:[I resolves to review/Baseline.T:[I (a class, analysed; package, accessible)
+Baseline: D1 link (the fifth redesign, L19's strict form): linked (F package-private, D in the reader's package)
+Baseline: D2 holds
+Baseline: D3 in the form: 1 method(s) named <clinit>, 78 instructions, 8 allocation(s), elements created 29 (the first form's sum of counts 21), max_locals 0, max_stack 7
+Baseline: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{3,1,4}; the same in a second fresh loader
+Baseline: D4 D alone: the loader was asked for java.lang.Object
+Baseline: D5 holds: 1 array(s), 3 element(s), 0 null element(s), 0 array(s) reached more than once, 3 leaves as a tree
+Baseline: form: IN for N >= 29, extracted [I{3,1,4}
+Baseline: JVM f() returns 32643
+(round 6) the reads of this group that D1 links: 1; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== MultiProduct.asm
+MultiWide: D1 getstatic review/MultiWide.T:[[I resolves to review/MultiWide.T:[[I (a class, analysed; public)
+MultiWide: D1 link (the fifth redesign, L19's strict form): linked (F public)
+MultiWide: D2 holds
+MultiWide: D3 in the form: 1 method(s) named <clinit>, 5 instructions, 1 allocation(s), elements created 1001000 (the first form's sum of counts 2000), max_locals 0, max_stack 2
+MultiWide: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [[I of 1001 array(s) and 1001000 element(s), crc32 bee4253f; the same in a second fresh loader
+MultiWide: D4 D alone: the loader was asked for java.lang.Object
+MultiWide: D5 holds: 1001 array(s), 1001000 element(s), 0 null element(s), 0 array(s) reached more than once, 1000000 leaves as a tree
+MultiWide: form: IN for N >= 1001000, extracted [[I of 1001 array(s) and 1001000 element(s), crc32 bee4253f
+MultiWide: JVM f() returns 1000
+MultiDeep: D1 getstatic review/MultiDeep.T:[[[I resolves to review/MultiDeep.T:[[[I (a class, analysed; public)
+MultiDeep: D1 link (the fifth redesign, L19's strict form): linked (F public)
+MultiDeep: D2 holds
+MultiDeep: D3 in the form: 1 method(s) named <clinit>, 6 instructions, 1 allocation(s), elements created 8004002000 (the first form's sum of counts 6000), max_locals 0, max_stack 3
+MultiDeep: D4 not run here: D3 counts 8004002000 elements
+MultiDeep: form: IN for N >= 8004002000 (D4 not run here)
+MultiDeep: JVM f() throws java.lang.OutOfMemoryError
+MultiTall: D1 getstatic review/MultiTall.T:[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I resolves to review/MultiTall.T:[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I (a class, analysed; public)
+MultiTall: D1 link (the fifth redesign, L19's strict form): linked (F public)
+MultiTall: D2 holds
+MultiTall: D3 in the form: 1 method(s) named <clinit>, 63 instructions, 1 allocation(s), elements created 2305843009213693950 (the first form's sum of counts 120), max_locals 0, max_stack 60
+MultiTall: D4 not run here: D3 counts 2305843009213693950 elements
+MultiTall: form: IN for N >= 2305843009213693950 (D4 not run here)
+MultiTall: JVM f() not run here (run.sh --deep runs it: about 2^60 arrays)
+(round 6) the reads of this group that D1 links: 1; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== ClinitNotStatic.asm
+ClockInit: D1 getstatic review/ClockInit.T:[J resolves to review/ClockInit.T:[J (a class, analysed; public)
+ClockInit: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ClockInit: D2 holds
+ClockInit: D3 OUTSIDE (invokestatic): 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 1, max_stack 5; the first form's reading S (the static <clinit>()V) finds none
+ClockInit: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [J of length 1; a DIFFERENT value in a second fresh loader
+ClockInit: D4 D alone: the loader was asked for java.lang.Object, java.lang.System
+ClockInit: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+ClockInit: form: OUTSIDE at D3 (invokestatic)
+ClockInit: JVM f() returns a different value in each of two fresh loaders
+ClockInit2: D1 getstatic review/ClockInit2.T:[J resolves to review/ClockInit2.T:[J (a class, analysed; public)
+ClockInit2: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ClockInit2: D2 holds
+ClockInit2: D3 OUTSIDE (invokestatic): 2 method(s) named <clinit>, 9 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 1, max_stack 5; the first form's reading S (the static <clinit>()V) finds none
+ClockInit2: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [J of length 1; a DIFFERENT value in a second fresh loader
+ClockInit2: D4 D alone: the loader was asked for java.lang.Object, java.lang.System
+ClockInit2: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+ClockInit2: form: OUTSIDE at D3 (invokestatic)
+ClockInit2: JVM f() returns a different value in each of two fresh loaders
+(round 6) the reads of this group that D1 links: 2; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== DupNames.asm
+DupNames: D1 getstatic review/DupNames.T:[J resolves to review/DupNames.T:[J (a class, analysed; public)
+DupNames: D1 link (the fifth redesign, L19's strict form): linked (F public)
+DupNames: D2 holds
+DupNames: D3 in the form: 1 method(s) named <clinit>, 15 instructions, 2 allocation(s), elements created 2 (the first form's sum of counts 2), max_locals 0, max_stack 5
+DupNames: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [J{22}; the same in a second fresh loader
+DupNames: D4 D alone: the loader was asked for java.lang.Object
+DupNames: D4 contrast: core reflection by name alone (getDeclaredField) gives [I{11}
+DupNames: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+DupNames: form: IN for N >= 2, extracted [J{22}
+DupNames: JVM f() returns 22
+(round 6) the reads of this group that D1 links: 1; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== NullTop.asm
+NullTop: D1 getstatic review/NullTop.T:[I resolves to review/NullTop.T:[I (a class, analysed; public)
+NullTop: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NullTop: D2 holds
+NullTop: D3 in the form (no method named <clinit>)
+NullTop: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: null; the same in a second fresh loader
+NullTop: D4 D alone: the loader was asked for java.lang.Object
+NullTop: D5 refuses: the value itself is null (the first form walked its elements only, and met none)
+NullTop: form: REFUSED at D5 (the value itself is null)
+NullTop: JVM f() throws java.lang.NullPointerException
+NullCopy: D1 getstatic review/NullCopy.T:[I resolves to review/NullCopy.T:[I (a class, analysed; public)
+NullCopy: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NullCopy: D2 holds
+NullCopy: D3 in the form: 1 method(s) named <clinit>, 3 instructions, 0 allocation(s), elements created 0 (the first form's sum of counts 0), max_locals 0, max_stack 1
+NullCopy: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: null; the same in a second fresh loader
+NullCopy: D4 D alone: the loader was asked for java.lang.Object
+NullCopy: D5 refuses: the value itself is null (the first form walked its elements only, and met none)
+NullCopy: form: REFUSED at D5 (the value itself is null)
+NullCopy: JVM f() throws java.lang.NullPointerException
+(round 6) the reads of this group that D1 links: 2; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== ResolveOrder.asm
+RoE: D1 getstatic review/RoE.T:[I resolves to review/RoI.T:[I (an interface, analysed; public)
+RoE: D1 link (the fifth redesign, L19's strict form): not linked: the reference names review/RoE, which declares no T:[I (JVMS 5.4.3.2 finds it in review/RoI)
+RoE: D2 refuses: D is an interface
+RoE: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+RoE: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{2}; the same in a second fresh loader
+RoE: D4 D alone: the loader was asked for java.lang.Object
+RoE: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+RoE: form: REFUSED at D1 (not linked: the reference names review/RoE, which declares no T:[I (JVMS 5.4.3.2 finds it in review/RoI))
+RoE: JVM f() returns 2
+== PrivateRead.asm
+PrC: D1 getstatic review/PrD.T:[I resolves to review/PrD.T:[I (a class, analysed; private: NOT accessible from review/PrC (IllegalAccessError))
+PrC: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+PrC: D2 holds
+PrC: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+PrC: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{7}; the same in a second fresh loader
+PrC: D4 D alone: the loader was asked for java.lang.Object
+PrC: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+PrC: form: REFUSED at D1 (not accessible)
+PrC: JVM f() throws java.lang.IllegalAccessError (class review.PrC tried to access private field review.PrD.T (review.PrC and review.PrD are in unnamed module of loader 'm5t1a-probe'))
+PkC: D1 getstatic review/other/PkD.T:[I resolves to review/other/PkD.T:[I (a class, analysed; package: NOT accessible from review/PkC (IllegalAccessError))
+PkC: D1 link (the fifth redesign, L19's strict form): not linked: F is package-private and D is not in the reader's package
+PkC: D2 holds
+PkC: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+PkC: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{8}; the same in a second fresh loader
+PkC: D4 D alone: the loader was asked for java.lang.Object
+PkC: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+PkC: form: REFUSED at D1 (not accessible)
+PkC: JVM f() throws java.lang.IllegalAccessError (class review.PkC tried to access field review.other.PkD.T (review.PkC and review.other.PkD are in unnamed module of loader 'm5t1a-probe'))
+== SuperIface.asm
+SiD: D1 getstatic review/SiD.T:[I resolves to review/SiD.T:[I (a class, analysed; public)
+SiD: D1 link (the fifth redesign, L19's strict form): linked (F public)
+SiD: D2 refuses: D declares a superinterface: review/SiI
+SiD: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+SiD: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.NoClassDefFoundError (review/SiI); the same in a second fresh loader
+SiD: D4 D alone: the loader was asked for review.SiI
+SiD: after D4 alone, the property review.m5t1a.SiI is "null" (it is "ran" once SiI's <clinit> has run)
+SiD: D4 contrast: over the probe's classes (the first redesign's loader): extracted [I{5}
+SiD: form: OUTSIDE at D2 (D declares a superinterface: review/SiI)
+SiD: JVM f() returns 5
+(round 6) the reads of this group that D1 links: 1; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== ResetV52.asm
+Reset52: D1 getstatic review/Reset52.T:[I resolves to review/Reset52.T:[I (a class, analysed; public)
+Reset52: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Reset52: D2 refuses: method reset()V writes T:[I (putstatic review/Reset52)
+Reset52: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Reset52: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+Reset52: D4 D alone: the loader was asked for java.lang.Object
+Reset52: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+Reset52: form: OUTSIDE at D2 (method reset()V writes T:[I (putstatic review/Reset52))
+Reset52: JVM f() returns 1
+Reset53: D1 getstatic review/Reset53.T:[I resolves to review/Reset53.T:[I (a class, analysed; public)
+Reset53: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Reset53: D2 refuses: method reset()V writes T:[I (putstatic review/Reset53)
+Reset53: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Reset53: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+Reset53: D4 D alone: the loader was asked for java.lang.Object
+Reset53: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+Reset53: form: OUTSIDE at D2 (method reset()V writes T:[I (putstatic review/Reset53))
+Reset53: JVM f() returns 1
+(round 6) the reads of this group that D1 links: 2; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+Reset52: JVM f() returns 1, reset() returns, f() returns 99
+Reset53: JVM f() returns 1, reset() throws java.lang.IllegalAccessError (Update to static final field review.Reset53.T attempted from a different method (reset) than the initializer method <clinit> ), f() returns 1
+== MissingType.asm
+MissingType: D1 getstatic review/MissingType.T:[I resolves to review/MissingType.T:[I (a class, analysed; public)
+MissingType: D1 link (the fifth redesign, L19's strict form): linked (F public)
+MissingType: D2 holds
+MissingType: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+MissingType: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{4}; the same in a second fresh loader
+MissingType: D4 D alone: the loader was asked for java.lang.Object
+MissingType: D4 contrast: core reflection by name alone (getDeclaredField) gives throws java.lang.NoClassDefFoundError (review/NoSuchClassAnywhere)
+MissingType: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+MissingType: form: IN for N >= 1, extracted [I{4}
+MissingType: JVM f() returns 4
+(round 6) the reads of this group that D1 links: 1; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== SharedRows.java
+SharedRows: D1 getstatic review/SharedRows.A40:[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I resolves to review/SharedRows.A40:[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I (a class, analysed; package, accessible)
+SharedRows: D1 link (the fifth redesign, L19's strict form): linked (F package-private, D in the reader's package)
+SharedRows: D2 holds
+SharedRows: D3 in the form: 1 method(s) named <clinit>, 448 instructions, 41 allocation(s), elements created 81 (the first form's sum of counts 81), max_locals 0, max_stack 4
+SharedRows: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I of 41 array(s) and 81 element(s), crc32 9c90e7c; the same in a second fresh loader
+SharedRows: D4 D alone: the loader was asked for java.lang.Object
+SharedRows: D5 holds: 41 array(s), 81 element(s), 0 null element(s), 40 array(s) reached more than once, 1099511627776 leaves as a tree
+SharedRows: form: IN for N >= 81, extracted [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I of 41 array(s) and 81 element(s), crc32 9c90e7c
+SharedRows: JVM f() returns 1
+(round 6) the reads of this group that D1 links: 1; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== Counts2.asm
+Wrap64: D1 getstatic review/Wrap64.T:[[[I resolves to review/Wrap64.T:[[[I (a class, analysed; public)
+Wrap64: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Wrap64: D2 holds
+Wrap64: D3 in the form: 1 method(s) named <clinit>, 6 instructions, 1 allocation(s), elements created 18446744073709551618 (the first form's sum of counts 239884870), max_locals 0, max_stack 3
+Wrap64: D4 not run here: D3 counts 18446744073709551618 elements
+Wrap64: form: IN for N >= 18446744073709551618 (D4 not run here)
+Wrap64: JVM f() throws java.lang.OutOfMemoryError
+Wrap32: D1 getstatic review/Wrap32.T:[[I resolves to review/Wrap32.T:[[I (a class, analysed; public)
+Wrap32: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Wrap32: D2 holds
+Wrap32: D3 in the form: 1 method(s) named <clinit>, 5 instructions, 1 allocation(s), elements created 4295032832 (the first form's sum of counts 131072), max_locals 0, max_stack 2
+Wrap32: D4 not run here: D3 counts 4295032832 elements
+Wrap32: form: IN for N >= 4295032832 (D4 not run here)
+Wrap32: JVM f() throws java.lang.OutOfMemoryError
+LdcMax: D1 getstatic review/LdcMax.T:[I resolves to review/LdcMax.T:[I (a class, analysed; public)
+LdcMax: D1 link (the fifth redesign, L19's strict form): linked (F public)
+LdcMax: D2 holds
+LdcMax: D3 in the form: 1 method(s) named <clinit>, 4 instructions, 1 allocation(s), elements created 2147483647 (the first form's sum of counts 2147483647), max_locals 0, max_stack 1
+LdcMax: D4 not run here: D3 counts 2147483647 elements
+LdcMax: form: IN for N >= 2147483647 (D4 not run here)
+LdcMax: JVM f() throws java.lang.OutOfMemoryError
+ZeroFirst: D1 getstatic review/ZeroFirst.T:[[I resolves to review/ZeroFirst.T:[[I (a class, analysed; public)
+ZeroFirst: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ZeroFirst: D2 holds
+ZeroFirst: D3 in the form: 1 method(s) named <clinit>, 5 instructions, 1 allocation(s), elements created 0 (the first form's sum of counts 2147483647), max_locals 0, max_stack 2
+ZeroFirst: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [[I{}; the same in a second fresh loader
+ZeroFirst: D4 D alone: the loader was asked for java.lang.Object
+ZeroFirst: D5 holds: 1 array(s), 0 element(s), 0 null element(s), 0 array(s) reached more than once, 0 leaves as a tree
+ZeroFirst: form: IN for N >= 0, extracted [[I{}
+ZeroFirst: JVM f() returns 0
+ZeroMid: D1 getstatic review/ZeroMid.T:[[[I resolves to review/ZeroMid.T:[[[I (a class, analysed; public)
+ZeroMid: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ZeroMid: D2 holds
+ZeroMid: D3 in the form: 1 method(s) named <clinit>, 6 instructions, 1 allocation(s), elements created 3 (the first form's sum of counts 2147483650), max_locals 0, max_stack 3
+ZeroMid: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [[[I{[[I{},[[I{},[[I{}}; the same in a second fresh loader
+ZeroMid: D4 D alone: the loader was asked for java.lang.Object
+ZeroMid: D5 holds: 4 array(s), 3 element(s), 0 null element(s), 0 array(s) reached more than once, 0 leaves as a tree
+ZeroMid: form: IN for N >= 3, extracted [[[I{[[I{},[[I{},[[I{}}
+ZeroMid: JVM f() returns 3
+NegAfterZero: D1 getstatic review/NegAfterZero.T:[[I resolves to review/NegAfterZero.T:[[I (a class, analysed; public)
+NegAfterZero: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NegAfterZero: D2 holds
+NegAfterZero: D3 OUTSIDE (negative count): 1 method(s) named <clinit>, 5 instructions, 1 allocation(s), elements created 0 (the first form's sum of counts -1), max_locals 0, max_stack 2
+NegAfterZero: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.NegativeArraySizeException; the same in a second fresh loader
+NegAfterZero: D4 D alone: the loader was asked for java.lang.Object
+NegAfterZero: form: OUTSIDE at D3 (negative count)
+NegAfterZero: JVM f() throws java.lang.NegativeArraySizeException
+FewerDims: D1 getstatic review/FewerDims.T:[[[I resolves to review/FewerDims.T:[[[I (a class, analysed; public)
+FewerDims: D1 link (the fifth redesign, L19's strict form): linked (F public)
+FewerDims: D2 holds
+FewerDims: D3 in the form: 1 method(s) named <clinit>, 5 instructions, 1 allocation(s), elements created 8 (the first form's sum of counts 5), max_locals 0, max_stack 2
+FewerDims: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [[[I{[[I{null,null,null},[[I{null,null,null}}; the same in a second fresh loader
+FewerDims: D4 D alone: the loader was asked for java.lang.Object
+FewerDims: D5 refuses: 6 null element(s) (3 array(s), 8 element(s), 6 null element(s), 0 array(s) reached more than once, 6 leaves as a tree)
+FewerDims: form: REFUSED at D5 (6 null element(s))
+FewerDims: JVM f() throws java.lang.NullPointerException
+FewerFilled: D1 getstatic review/FewerFilled.T:[[I resolves to review/FewerFilled.T:[[I (a class, analysed; public)
+FewerFilled: D1 link (the fifth redesign, L19's strict form): linked (F public)
+FewerFilled: D2 holds
+FewerFilled: D3 in the form: 1 method(s) named <clinit>, 14 instructions, 3 allocation(s), elements created 4 (the first form's sum of counts 4), max_locals 0, max_stack 4
+FewerFilled: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [[I{[I{0},[I{0}}; the same in a second fresh loader
+FewerFilled: D4 D alone: the loader was asked for java.lang.Object
+FewerFilled: D5 holds: 3 array(s), 4 element(s), 0 null element(s), 0 array(s) reached more than once, 2 leaves as a tree
+FewerFilled: form: IN for N >= 4, extracted [[I{[I{0},[I{0}}
+FewerFilled: JVM f() returns 1
+(round 6) the reads of this group that D1 links: 4; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== Clinits2.asm
+AllClinit: D1 getstatic review/AllClinit.T:[I resolves to review/AllClinit.T:[I (a class, analysed; public)
+AllClinit: D1 link (the fifth redesign, L19's strict form): linked (F public)
+AllClinit: D2 holds
+AllClinit: D3 OUTSIDE (invokestatic): 2 method(s) named <clinit>, 11 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 1, max_stack 4
+AllClinit: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{7}; the same in a second fresh loader
+AllClinit: D4 D alone: the loader was asked for java.lang.Object
+AllClinit: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+AllClinit: form: OUTSIDE at D3 (invokestatic)
+AllClinit: JVM f() returns 7
+NoCodeClinit: D1 getstatic review/NoCodeClinit.T:[I resolves to review/NoCodeClinit.T:[I (a class, analysed; public)
+NoCodeClinit: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NoCodeClinit: D2 holds
+NoCodeClinit: D3 OUTSIDE (a <clinit>(I)V without code): 2 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NoCodeClinit: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.ClassFormatError (Absent Code attribute in method that is not native or abstract in class file review/NoCodeClinit); the same in a second fresh loader
+NoCodeClinit: D4 D alone: the loader was asked for no name
+NoCodeClinit: form: OUTSIDE at D3 (a <clinit>(I)V without code)
+NoCodeClinit: JVM f() throws java.lang.ClassFormatError (Absent Code attribute in method that is not native or abstract in class file review/NoCodeClinit)
+ClinitIWrites: D1 getstatic review/ClinitIWrites.T:[I resolves to review/ClinitIWrites.T:[I (a class, analysed; public)
+ClinitIWrites: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ClinitIWrites: D2 holds
+ClinitIWrites: D3 in the form: 2 method(s) named <clinit>, 16 instructions, 2 allocation(s), elements created 1 (the first form's sum of counts 2), max_locals 1, max_stack 4
+ClinitIWrites: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{7}; the same in a second fresh loader
+ClinitIWrites: D4 D alone: the loader was asked for java.lang.Object
+ClinitIWrites: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+ClinitIWrites: form: IN for N >= 1, extracted [I{7}
+ClinitIWrites: JVM f() returns 7
+WideLocal: D1 getstatic review/WideLocal.T:[I resolves to review/WideLocal.T:[I (a class, analysed; public)
+WideLocal: D1 link (the fifth redesign, L19's strict form): linked (F public)
+WideLocal: D2 holds
+WideLocal: D3 OUTSIDE (wide): 1 method(s) named <clinit>, 6 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 301, max_stack 1
+WideLocal: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{0}; the same in a second fresh loader
+WideLocal: D4 D alone: the loader was asked for java.lang.Object
+WideLocal: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+WideLocal: form: OUTSIDE at D3 (wide)
+WideLocal: JVM f() returns 1
+(round 6) the reads of this group that D1 links: 3; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== Writes2.asm
+InitWrite: D1 getstatic review/InitWrite.T:[I resolves to review/InitWrite.T:[I (a class, analysed; public)
+InitWrite: D1 link (the fifth redesign, L19's strict form): linked (F public)
+InitWrite: D2 refuses: method <init>()V writes T:[I (putstatic review/InitWrite)
+InitWrite: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+InitWrite: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+InitWrite: D4 D alone: the loader was asked for java.lang.Object
+InitWrite: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+InitWrite: form: OUTSIDE at D2 (method <init>()V writes T:[I (putstatic review/InitWrite))
+InitWrite: JVM f() returns 1
+SubWrite: D1 getstatic review/SubWrite.T:[I resolves to review/SubWrite.T:[I (a class, analysed; public)
+SubWrite: D1 link (the fifth redesign, L19's strict form): linked (F public)
+SubWrite: D2 refuses: method reset()V writes T:[I (putstatic review/SubWriteE)
+SubWrite: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+SubWrite: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+SubWrite: D4 D alone: the loader was asked for java.lang.Object
+SubWrite: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+SubWrite: form: OUTSIDE at D2 (method reset()V writes T:[I (putstatic review/SubWriteE))
+SubWrite: JVM f() returns 1
+UnsafeWrite: D1 getstatic review/UnsafeWrite.T:[I resolves to review/UnsafeWrite.T:[I (a class, analysed; public)
+UnsafeWrite: D1 link (the fifth redesign, L19's strict form): linked (F public)
+UnsafeWrite: D2 holds
+UnsafeWrite: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+UnsafeWrite: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+UnsafeWrite: D4 D alone: the loader was asked for java.lang.Object
+UnsafeWrite: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+UnsafeWrite: form: IN for N >= 1, extracted [I{1}
+UnsafeWrite: JVM f() returns 1
+UnsafeWrite65: D1 getstatic review/UnsafeWrite65.T:[I resolves to review/UnsafeWrite65.T:[I (a class, analysed; public)
+UnsafeWrite65: D1 link (the fifth redesign, L19's strict form): linked (F public)
+UnsafeWrite65: D2 holds
+UnsafeWrite65: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+UnsafeWrite65: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+UnsafeWrite65: D4 D alone: the loader was asked for java.lang.Object
+UnsafeWrite65: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+UnsafeWrite65: form: IN for N >= 1, extracted [I{1}
+UnsafeWrite65: JVM f() returns 1
+(round 6) the reads of this group that D1 links: 4; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+InitWrite: JVM f() returns 1, reset() returns, f() returns 99
+SubWrite: JVM f() returns 1, reset() returns, f() returns 99
+UnsafeWrite: JVM f() returns 1, reset() returns, f() returns 99
+UnsafeWrite65: JVM f() returns 1, reset() returns, f() returns 99
+== Values2.asm
+ScalarConst: D1 getstatic review/ScalarConst.T:I resolves to review/ScalarConst.T:I (a class, analysed; public)
+ScalarConst: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ScalarConst: D2 holds
+ScalarConst: D3 in the form: 1 method(s) named <clinit>, 5 instructions, 0 allocation(s), elements created 0 (the first form's sum of counts 0), max_locals 0, max_stack 2
+ScalarConst: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: Integer 5; the same in a second fresh loader
+ScalarConst: D4 D alone: the loader was asked for java.lang.Object
+ScalarConst: D5 holds: a value of the primitive type I, a scalar constant: Integer 5
+ScalarConst: form: IN for N >= 0, extracted Integer 5
+ScalarConst: JVM f() returns 5
+SharedFields: D1 getstatic review/SharedFields.T:[I resolves to review/SharedFields.T:[I (a class, analysed; public)
+SharedFields: D1 link (the fifth redesign, L19's strict form): linked (F public)
+SharedFields: D2 holds
+SharedFields: D3 in the form: 1 method(s) named <clinit>, 10 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+SharedFields: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{7}; the same in a second fresh loader
+SharedFields: D4 D alone: the loader was asked for java.lang.Object
+SharedFields: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+SharedFields: D5 fields T:[I and U:[I of D name one array (the record's choice, M5-T1a's)
+SharedFields: form: IN for N >= 1, extracted [I{7}
+SharedFields: JVM f() returns 7
+SharedRow: D1 getstatic review/SharedRow.T:[[I resolves to review/SharedRow.T:[[I (a class, analysed; public)
+SharedRow: D1 link (the fifth redesign, L19's strict form): linked (F public)
+SharedRow: D2 holds
+SharedRow: D3 in the form: 1 method(s) named <clinit>, 19 instructions, 2 allocation(s), elements created 3 (the first form's sum of counts 3), max_locals 1, max_stack 5
+SharedRow: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [[I{[I{7},#1}; the same in a second fresh loader
+SharedRow: D4 D alone: the loader was asked for java.lang.Object
+SharedRow: D5 holds: 2 array(s), 3 element(s), 0 null element(s), 1 array(s) reached more than once, 2 leaves as a tree
+SharedRow: form: IN for N >= 3, extracted [[I{[I{7},#1}
+SharedRow: JVM f() returns 7
+(round 6) the reads of this group that D1 links: 3; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== Loader3.asm
+LinkJdk: D1 getstatic review/LinkJdk.T:[I resolves to review/LinkJdk.T:[I (a class, analysed; public)
+LinkJdk: D1 link (the fifth redesign, L19's strict form): linked (F public)
+LinkJdk: D2 holds
+LinkJdk: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+LinkJdk: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+LinkJdk: D4 D alone: the loader was asked for java.lang.Object, java.util.AbstractList, java.util.ArrayList
+LinkJdk: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+LinkJdk: form: IN for N >= 1, extracted [I{1}
+LinkJdk: JVM f() returns 1
+LinkPath: D1 getstatic review/LinkPath.T:[I resolves to review/LinkPath.T:[I (a class, analysed; public)
+LinkPath: D1 link (the fifth redesign, L19's strict form): linked (F public)
+LinkPath: D2 holds
+LinkPath: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+LinkPath: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.NoClassDefFoundError (review/LpBase); the same in a second fresh loader
+LinkPath: D4 D alone: the loader was asked for java.lang.Object, review.LpBase
+LinkPath: D4 contrast: over the probe's classes (the first redesign's loader): extracted [I{2}
+LinkPath: form: REFUSED at D4 (initialization throws java.lang.NoClassDefFoundError (review/LpBase))
+LinkPath: JVM f() returns 2
+ThrowPath: D1 getstatic review/ThrowPath.T:[I resolves to review/ThrowPath.T:[I (a class, analysed; public)
+ThrowPath: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ThrowPath: D2 holds
+ThrowPath: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+ThrowPath: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.NoClassDefFoundError (review/LpExn); the same in a second fresh loader
+ThrowPath: D4 D alone: the loader was asked for java.lang.Object, java.lang.Throwable, review.LpExn
+ThrowPath: D4 contrast: over the probe's classes (the first redesign's loader): extracted [I{3}
+ThrowPath: form: REFUSED at D4 (initialization throws java.lang.NoClassDefFoundError (review/LpExn))
+ThrowPath: JVM f() returns 3
+IfaceJdk: D1 getstatic review/IfaceJdk.T:[I resolves to review/IfaceJdk.T:[I (a class, analysed; public)
+IfaceJdk: D1 link (the fifth redesign, L19's strict form): linked (F public)
+IfaceJdk: D2 refuses: D declares a superinterface: java/io/Serializable
+IfaceJdk: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+IfaceJdk: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{4}; the same in a second fresh loader
+IfaceJdk: D4 D alone: the loader was asked for java.io.Serializable, java.lang.Object
+IfaceJdk: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+IfaceJdk: form: OUTSIDE at D2 (D declares a superinterface: java/io/Serializable)
+IfaceJdk: JVM f() returns 4
+OldMerge: D1 getstatic review/OldMerge.T:[I resolves to review/OldMerge.T:[I (a class, analysed; public)
+OldMerge: D1 link (the fifth redesign, L19's strict form): linked (F public)
+OldMerge: D2 holds
+OldMerge: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+OldMerge: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.NoClassDefFoundError (review/MgP); the same in a second fresh loader
+OldMerge: D4 D alone: the loader was asked for java.lang.Object, review.MgP
+OldMerge: D4 contrast: over the probe's classes (the first redesign's loader): extracted [I{5}
+OldMerge: form: REFUSED at D4 (initialization throws java.lang.NoClassDefFoundError (review/MgP))
+OldMerge: JVM f() returns 5
+NewMerge: D1 getstatic review/NewMerge.T:[I resolves to review/NewMerge.T:[I (a class, analysed; public)
+NewMerge: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NewMerge: D2 holds
+NewMerge: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NewMerge: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{6}; the same in a second fresh loader
+NewMerge: D4 D alone: the loader was asked for java.lang.Object
+NewMerge: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NewMerge: form: IN for N >= 1, extracted [I{6}
+NewMerge: JVM f() returns 6
+OldMergeJdk: D1 getstatic review/OldMergeJdk.T:[I resolves to review/OldMergeJdk.T:[I (a class, analysed; public)
+OldMergeJdk: D1 link (the fifth redesign, L19's strict form): linked (F public)
+OldMergeJdk: D2 holds
+OldMergeJdk: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+OldMergeJdk: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{7}; the same in a second fresh loader
+OldMergeJdk: D4 D alone: the loader was asked for java.lang.Object, java.util.ArrayList, java.util.LinkedList
+OldMergeJdk: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+OldMergeJdk: form: IN for N >= 1, extracted [I{7}
+OldMergeJdk: JVM f() returns 7
+(round 6) the reads of this group that D1 links: 7; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== Scalars3.asm
+ScalarNone: D1 getstatic review/ScalarNone.T:I resolves to review/ScalarNone.T:I (a class, analysed; public)
+ScalarNone: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ScalarNone: D2 holds
+ScalarNone: D3 in the form (no method named <clinit>)
+ScalarNone: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: Integer 0; the same in a second fresh loader
+ScalarNone: D4 D alone: the loader was asked for java.lang.Object
+ScalarNone: D5 holds: a value of the primitive type I, a scalar constant: Integer 0
+ScalarNone: form: IN for N >= 0, extracted Integer 0
+ScalarNone: JVM f() returns 0
+ScalarChar: D1 getstatic review/ScalarChar.T:C resolves to review/ScalarChar.T:C (a class, analysed; public)
+ScalarChar: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ScalarChar: D2 holds
+ScalarChar: D3 in the form: 1 method(s) named <clinit>, 3 instructions, 0 allocation(s), elements created 0 (the first form's sum of counts 0), max_locals 0, max_stack 1
+ScalarChar: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: Character 65535; the same in a second fresh loader
+ScalarChar: D4 D alone: the loader was asked for java.lang.Object
+ScalarChar: D5 holds: a value of the primitive type C, a scalar constant: Character 65535
+ScalarChar: form: IN for N >= 0, extracted Character 65535
+ScalarChar: JVM f() returns 65535
+ScalarBool: D1 getstatic review/ScalarBool.T:Z resolves to review/ScalarBool.T:Z (a class, analysed; public)
+ScalarBool: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ScalarBool: D2 holds
+ScalarBool: D3 in the form: 1 method(s) named <clinit>, 3 instructions, 0 allocation(s), elements created 0 (the first form's sum of counts 0), max_locals 0, max_stack 1
+ScalarBool: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: Boolean false; the same in a second fresh loader
+ScalarBool: D4 D alone: the loader was asked for java.lang.Object
+ScalarBool: D5 holds: a value of the primitive type Z, a scalar constant: Boolean false
+ScalarBool: form: IN for N >= 0, extracted Boolean false
+ScalarBool: JVM f() returns 0
+(round 6) the reads of this group that D1 links: 3; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== (generated)
+BigFrame: D1 getstatic review/BigFrame.T:[I resolves to review/BigFrame.T:[I (a class, analysed; public)
+BigFrame: D1 link (the fifth redesign, L19's strict form): linked (F public)
+BigFrame: D2 holds
+BigFrame: D3 in the form: 1 method(s) named <clinit>, 4 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 60000, max_stack 50000
+BigFrame: D4 see the --frame lines (two JVMs, interpreted and compiled, the caller at two depths)
+BigFrame: form: see the --frame lines
+BigFrame: JVM f() returns 0
+CondyClock: D1 getstatic review/CondyClock.T:[J resolves to review/CondyClock.T:[J (a class, analysed; public)
+CondyClock: D1 link (the fifth redesign, L19's strict form): linked (F public)
+CondyClock: D2 holds
+CondyClock: D3 OUTSIDE (ldc of a dynamic constant): 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 5
+CondyClock: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [J of length 1; a DIFFERENT value in a second fresh loader
+CondyClock: D4 D alone: the loader was asked for java.lang.Object, java.lang.invoke.ConstantBootstraps, java.lang.System
+CondyClock: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+CondyClock: form: OUTSIDE at D3 (ldc of a dynamic constant)
+CondyClock: JVM f() returns a different value in each of two fresh loaders
+ClockInit3: D1 getstatic review/ClockInit3.T:[J resolves to review/ClockInit3.T:[J (a class, analysed; public)
+ClockInit3: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ClockInit3: D2 holds
+ClockInit3: D3 OUTSIDE (invokestatic): 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 1, max_stack 5; the first form's reading S (the static <clinit>()V) finds none
+ClockInit3: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [J of length 1; a DIFFERENT value in a second fresh loader
+ClockInit3: D4 D alone: the loader was asked for java.lang.Object, java.lang.System
+ClockInit3: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+ClockInit3: form: OUTSIDE at D3 (invokestatic)
+ClockInit3: JVM f() returns a different value in each of two fresh loaders
+(round 6) the reads of this group that D1 links: 3; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+NarrowConst: D2 holds; D3 in the form: 1 method(s) named <clinit>, 12 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NarrowConst: Z2: reflection 0, getstatic in g_Z2()I returns 0, D4 D alone by findStaticGetter 0
+NarrowConst: Z3: reflection 1, getstatic in g_Z3()I returns 1, D4 D alone by findStaticGetter 1
+NarrowConst: B300: reflection 44, getstatic in g_B300()I returns 44, D4 D alone by findStaticGetter 44
+NarrowConst: Cm1: reflection 65535, getstatic in g_Cm1()I returns 65535, D4 D alone by findStaticGetter 65535
+NarrowConst: S70000: reflection 4464, getstatic in g_S70000()I returns 4464, D4 D alone by findStaticGetter 4464
+NarrowConst: PZ: reflection 0, getstatic in g_PZ()I returns 0, D4 D alone by findStaticGetter 0
+NarrowConst: PB: reflection 44, getstatic in g_PB()I returns 44, D4 D alone by findStaticGetter 44
+NarrowConst: AZ[0]: reflection 0, getstatic in g_AZ()I returns 0, D4 D alone by findStaticGetter 0
+== (generated, round 2)
+MaxFrame: D1 getstatic review/MaxFrame.T:[I resolves to review/MaxFrame.T:[I (a class, analysed; public)
+MaxFrame: D1 link (the fifth redesign, L19's strict form): linked (F public)
+MaxFrame: D2 holds
+MaxFrame: D3 in the form: 1 method(s) named <clinit>, 4 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 65535, max_stack 65535
+MaxFrame: D4 see the --frame lines (two JVMs, interpreted and compiled, the caller at two depths)
+MaxFrame: form: see the --frame lines
+MaxFrame: JVM f() throws java.lang.StackOverflowError
+MhWrite52: D1 getstatic review/MhWrite52.T:[I resolves to review/MhWrite52.T:[I (a class, analysed; public)
+MhWrite52: D1 link (the fifth redesign, L19's strict form): linked (F public)
+MhWrite52: D2 holds
+MhWrite52: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+MhWrite52: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+MhWrite52: D4 D alone: the loader was asked for java.lang.Object
+MhWrite52: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+MhWrite52: form: IN for N >= 1, extracted [I{1}
+MhWrite52: JVM f() returns 1
+MhWrite53: D1 getstatic review/MhWrite53.T:[I resolves to review/MhWrite53.T:[I (a class, analysed; public)
+MhWrite53: D1 link (the fifth redesign, L19's strict form): linked (F public)
+MhWrite53: D2 holds
+MhWrite53: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+MhWrite53: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+MhWrite53: D4 D alone: the loader was asked for java.lang.Object
+MhWrite53: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+MhWrite53: form: IN for N >= 1, extracted [I{1}
+MhWrite53: JVM f() returns 1
+NameClinit: D1 getstatic review/NameClinit.<clinit>:[I resolves to review/NameClinit.<clinit>:[I (a class, analysed; public)
+NameClinit: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NameClinit: D2 holds
+NameClinit: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NameClinit: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: the read throws java.lang.NoSuchFieldException (no such field: review.NameClinit.<clinit>/[I/getStatic); the same in a second fresh loader
+NameClinit: D4 D alone: the loader was asked for java.lang.Object
+NameClinit: D4 contrast: core reflection by name alone (getDeclaredField) gives [I{1}
+NameClinit: D5 names (round 4, R3-N2): F's name <clinit> holds U+003C
+NameClinit: form: REFUSED at D4 (the read throws java.lang.NoSuchFieldException (no such field: review.NameClinit.<clinit>/[I/getStatic))
+NameClinit: JVM f() returns 1
+NameInit: D1 getstatic review/NameInit.<init>:[I resolves to review/NameInit.<init>:[I (a class, analysed; public)
+NameInit: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NameInit: D2 holds
+NameInit: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NameInit: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NameInit: D4 D alone: the loader was asked for java.lang.Object
+NameInit: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NameInit: D5 names (round 4, R3-N2): F's name <init> holds U+003C
+NameInit: form: REFUSED at D5 (F's name <init> holds U+003C)
+NameInit: JVM f() returns 1
+NameQuote: D1 getstatic review/NameQuote.a b"c:[I resolves to review/NameQuote.a b"c:[I (a class, analysed; public)
+NameQuote: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NameQuote: D2 holds
+NameQuote: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NameQuote: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NameQuote: D4 D alone: the loader was asked for java.lang.Object
+NameQuote: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NameQuote: D5 names (round 4, R3-N2): F's name a b"c holds U+0020
+NameQuote: form: REFUSED at D5 (F's name a b"c holds U+0020)
+NameQuote: JVM f() returns 1
+NameLine: D1 getstatic review/NameLine.a\nb»«:[I resolves to review/NameLine.a\nb»«:[I (a class, analysed; public)
+NameLine: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NameLine: D2 holds
+NameLine: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NameLine: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NameLine: D4 D alone: the loader was asked for java.lang.Object
+NameLine: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NameLine: D5 names (round 4, R3-N2): F's name a\nb»« holds U+000A
+NameLine: form: REFUSED at D5 (F's name a\nb»« holds U+000A)
+NameLine: JVM f() returns 1
+NtC: D1 getstatic review/NtD.T:[I resolves to review/NtD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/NtD))
+NtC: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+NtC: D2 holds
+NtC: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NtC: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NtC: D4 D alone: the loader was asked for java.lang.Object
+NtC: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NtC: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+NtC: JVM f() returns 1
+NlC: D1 getstatic review/NlD.T:[I resolves to review/NlD.T:[I (a class, analysed; private: NOT accessible from review/NlC (IllegalAccessError))
+NlC: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+NlC: D2 holds
+NlC: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NlC: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NlC: D4 D alone: the loader was asked for java.lang.Object
+NlC: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NlC: form: REFUSED at D1 (not accessible)
+NlC: JVM f() throws java.lang.IllegalAccessError (class review.NlC tried to access private field review.NlD.T (review.NlC and review.NlD are in unnamed module of loader 'm5t1a-probe'), (Type review.NlC (loader: 'm5t1a-probe') is not a nest member of type review.NlD (loader: 'm5t1a-probe'): current type is not listed as a nest member))
+(round 6) the reads of this group that D1 links: 6; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+MhWrite52: JVM f() returns 1, reset() throws java.lang.IllegalAccessError (unexpected set of a final field: review.MhWrite52.T/[I/putStatic, from class review.MhWrite52 (unnamed module)), f() returns 1
+MhWrite53: JVM f() returns 1, reset() throws java.lang.IllegalAccessError (unexpected set of a final field: review.MhWrite53.T/[I/putStatic, from class review.MhWrite53 (unnamed module)), f() returns 1
+== (generated, round 3)
+CF (the reader's rule, M5-T1-f2): a run whose class path holds any of these stops: review/OvlTwin (CF1: c1 81 reads "A", CF2: the field A:[I twice); review/OvlCtl (CF1: c1 81 reads "A", CF2: the field A:[I twice); review/OvlOnly (CF1: c1 81 reads "A"); review/OvlRef (CF1: c1 81 reads "A"); review/Ovl48 (CF1: c1 81 reads "A", CF2: the field A:[I twice)
+OvlTwin: D1 the reader's class file holds 1 name(s) in non-canonical modified UTF-8: c1 81 (read as "A")
+OvlTwin: D1 getstatic review/OvlTwin.A:[I resolves to review/OvlTwin.A:[I (a class, analysed; public); D declares 2 fields that ASM reads as A:[I
+OvlTwin: D1 link (the fifth redesign, L19's strict form): linked (F public)
+OvlTwin: D2 holds
+OvlTwin: D3 in the form: 1 method(s) named <clinit>, 15 instructions, 2 allocation(s), elements created 2 (the first form's sum of counts 2), max_locals 0, max_stack 4
+OvlTwin: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+OvlTwin: D4 D alone: the loader was asked for java.lang.Object
+OvlTwin: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+OvlTwin: form: the run STOPS before D1 (CF3: review/OvlTwin's class file CF1: c1 81 reads "A", CF2: the field A:[I twice)
+OvlTwin: JVM f() returns 2
+OvlCtl: D1 the reader's class file holds 1 name(s) in non-canonical modified UTF-8: c1 81 (read as "A")
+OvlCtl: D1 getstatic review/OvlCtl.A:[I resolves to review/OvlCtl.A:[I (a class, analysed; public); D declares 2 fields that ASM reads as A:[I
+OvlCtl: D1 link (the fifth redesign, L19's strict form): linked (F public)
+OvlCtl: D2 holds
+OvlCtl: D3 in the form: 1 method(s) named <clinit>, 15 instructions, 2 allocation(s), elements created 2 (the first form's sum of counts 2), max_locals 0, max_stack 4
+OvlCtl: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+OvlCtl: D4 D alone: the loader was asked for java.lang.Object
+OvlCtl: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+OvlCtl: form: the run STOPS before D1 (CF3: review/OvlCtl's class file CF1: c1 81 reads "A", CF2: the field A:[I twice)
+OvlCtl: JVM f() returns 1
+OvlOnly: D1 the reader's class file holds 1 name(s) in non-canonical modified UTF-8: c1 81 (read as "A")
+OvlOnly: D1 getstatic review/OvlOnly.A:[I resolves to review/OvlOnly.A:[I (a class, analysed; public)
+OvlOnly: D1 link (the fifth redesign, L19's strict form): linked (F public)
+OvlOnly: D2 holds
+OvlOnly: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+OvlOnly: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: the read throws java.lang.NoSuchFieldException (no such field: review.OvlOnly.A/[I/getStatic); the same in a second fresh loader
+OvlOnly: D4 D alone: the loader was asked for java.lang.Object
+OvlOnly: D4 contrast: core reflection by name alone (getDeclaredField) gives [I{2}
+OvlOnly: form: the run STOPS before D1 (CF3: review/OvlOnly's class file CF1: c1 81 reads "A")
+OvlOnly: JVM f() returns 2
+OvlRef: D1 the reader's class file holds 1 name(s) in non-canonical modified UTF-8: c1 81 (read as "A")
+OvlRef: D1 getstatic review/OvD.A:[I resolves to review/OvD.A:[I (a class, analysed; public)
+OvlRef: D1 link (the fifth redesign, L19's strict form): linked (F public)
+OvlRef: D2 holds
+OvlRef: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+OvlRef: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+OvlRef: D4 D alone: the loader was asked for java.lang.Object
+OvlRef: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+OvlRef: form: the run STOPS before D1 (CF3: review/OvlRef's class file CF1: c1 81 reads "A")
+OvlRef: JVM f() throws java.lang.NoSuchFieldError
+Ovl48: D1 the reader's class file holds 1 name(s) in non-canonical modified UTF-8: c1 81 (read as "A")
+Ovl48: D1 getstatic review/Ovl48.A:[I resolves to review/Ovl48.A:[I (a class, analysed; public); D declares 2 fields that ASM reads as A:[I
+Ovl48: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Ovl48: D2 holds
+Ovl48: D3 in the form: 1 method(s) named <clinit>, 15 instructions, 2 allocation(s), elements created 2 (the first form's sum of counts 2), max_locals 0, max_stack 4
+Ovl48: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.ClassFormatError (Illegal UTF8 string in constant pool in class file review/Ovl48); the same in a second fresh loader
+Ovl48: D4 D alone: the loader was asked for no name
+Ovl48: form: the run STOPS before D1 (CF3: review/Ovl48's class file CF1: c1 81 reads "A", CF2: the field A:[I twice)
+Ovl48: JVM f() throws java.lang.ClassFormatError (Illegal UTF8 string in constant pool in class file review/Ovl48)
+NameNul: D1 getstatic review/NameNul.a\u0000b:[I resolves to review/NameNul.a\u0000b:[I (a class, analysed; public)
+NameNul: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NameNul: D2 holds
+NameNul: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NameNul: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NameNul: D4 D alone: the loader was asked for java.lang.Object
+NameNul: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NameNul: D5 names (round 4, R3-N2): F's name a\u0000b holds U+0000
+NameNul: form: REFUSED at D5 (F's name a\u0000b holds U+0000)
+NameNul: JVM f() returns 1
+NameSurr: D1 getstatic review/NameSurr.a\ud800b:[I resolves to review/NameSurr.a\ud800b:[I (a class, analysed; public)
+NameSurr: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NameSurr: D2 holds
+NameSurr: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NameSurr: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NameSurr: D4 D alone: the loader was asked for java.lang.Object
+NameSurr: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NameSurr: D5 names (round 4, R3-N2): F's name a\ud800b holds an unpaired surrogate
+NameSurr: form: REFUSED at D5 (F's name a\ud800b holds an unpaired surrogate)
+NameSurr: JVM f() returns 1
+NamePair: D1 getstatic review/NamePair.a\ud83d\ude00b:[I resolves to review/NamePair.a\ud83d\ude00b:[I (a class, analysed; public)
+NamePair: D1 link (the fifth redesign, L19's strict form): linked (F public)
+NamePair: D2 holds
+NamePair: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NamePair: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NamePair: D4 D alone: the loader was asked for java.lang.Object
+NamePair: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NamePair: form: IN for N >= 1, extracted [I{1}
+NamePair: JVM f() returns 1
+ScalarCV: D1 getstatic review/ScalarCV.T:J resolves to review/ScalarCV.T:J (a class, analysed; public)
+ScalarCV: D1 link (the fifth redesign, L19's strict form): linked (F public)
+ScalarCV: D2 holds
+ScalarCV: D3 in the form (no method named <clinit>)
+ScalarCV: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: Long 7; the same in a second fresh loader
+ScalarCV: D4 D alone: the loader was asked for java.lang.Object
+ScalarCV: D5 holds: a value of the primitive type J, a scalar constant: Long 7
+ScalarCV: form: IN for N >= 0, extracted Long 7
+ScalarCV: JVM f() returns 7
+(round 6) the reads of this group that D1 links: 4; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== (generated, round 4)
+CF (the reader's rule, M5-T1-f2): a run whose class path holds any of these stops: review/NoD (CF4: NestMembers on the class at 52.0 (Table 4.7-B: 55.0)); review/NestOld (CF4: NestHost on the class at 52.0 (Table 4.7-B: 55.0)); review/NaD (CF4: NestMembers on the class at 54.0 (Table 4.7-B: 55.0)); review/NestOldB (CF4: NestHost on the class at 54.0 (Table 4.7-B: 55.0))
+NestOld: D1 getstatic review/NoD.T:[I resolves to review/NoD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/NoD; the reader's class-file version 52 and D's 52, and the pinned JVM reads NestHost and NestMembers only from 55))
+NestOld: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+NestOld: D2 holds
+NestOld: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NestOld: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NestOld: D4 D alone: the loader was asked for java.lang.Object
+NestOld: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NestOld: form: the run STOPS before D1 (CF3: review/NestOld's class file CF4: NestHost on the class at 52.0 (Table 4.7-B: 55.0))
+NestOld: JVM f() throws java.lang.IllegalAccessError (class review.NestOld tried to access private field review.NoD.T (review.NestOld and review.NoD are in unnamed module of loader 'm5t1a-probe'))
+NestOldA: D1 getstatic review/NaD.T:[I resolves to review/NaD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/NaD; the reader's class-file version 55 and D's 54, and the pinned JVM reads NestHost and NestMembers only from 55))
+NestOldA: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+NestOldA: D2 holds
+NestOldA: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NestOldA: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NestOldA: D4 D alone: the loader was asked for java.lang.Object
+NestOldA: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NestOldA: form: the run STOPS before D1 (CF3: review/NaD's class file CF4: NestMembers on the class at 54.0 (Table 4.7-B: 55.0))
+NestOldA: JVM f() throws java.lang.IllegalAccessError (class review.NestOldA tried to access private field review.NaD.T (review.NestOldA and review.NaD are in unnamed module of loader 'm5t1a-probe'), (Type review.NestOldA (loader: 'm5t1a-probe') is not a nest member of type review.NaD (loader: 'm5t1a-probe'): current type is not listed as a nest member))
+NestOldB: D1 getstatic review/NbD.T:[I resolves to review/NbD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/NbD; the reader's class-file version 54 and D's 55, and the pinned JVM reads NestHost and NestMembers only from 55))
+NestOldB: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+NestOldB: D2 holds
+NestOldB: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+NestOldB: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+NestOldB: D4 D alone: the loader was asked for java.lang.Object
+NestOldB: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+NestOldB: form: the run STOPS before D1 (CF3: review/NestOldB's class file CF4: NestHost on the class at 54.0 (Table 4.7-B: 55.0))
+NestOldB: JVM f() throws java.lang.IllegalAccessError (class review.NestOldB tried to access private field review.NbD.T (review.NestOldB and review.NbD are in unnamed module of loader 'm5t1a-probe'))
+Nest55: D1 getstatic review/NcD.T:[I resolves to review/NcD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/NcD))
+Nest55: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+Nest55: D2 holds
+Nest55: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Nest55: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+Nest55: D4 D alone: the loader was asked for java.lang.Object
+Nest55: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+Nest55: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+Nest55: JVM f() returns 1
+Fm50: D1 getstatic review/Fm50.T:[I resolves to review/Fm50.T:[I (a class, analysed; public)
+Fm50: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Fm50: D2 holds
+Fm50: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Fm50: D4 refuses D: its class-file version is 50.0, major 50 (R5-N2); the D4 lines below are the pinned JVM's, the contrast
+Fm50: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.NoClassDefFoundError (review/FmP); the same in a second fresh loader
+Fm50: D4 D alone: the loader was asked for java.lang.Object, review.FmP
+Fm50: D4 contrast: over the probe's classes (the first redesign's loader): extracted [I{8}
+Fm50: form: REFUSED at D4 (D's class-file version is 50.0)
+Fm50: JVM f() returns 8
+Fm50F: D1 getstatic review/Fm50F.T:[I resolves to review/Fm50F.T:[I (a class, analysed; public)
+Fm50F: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Fm50F: D2 holds
+Fm50F: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Fm50F: D4 refuses D: its class-file version is 50.0, major 50 (R5-N2); the D4 lines below are the pinned JVM's, the contrast
+Fm50F: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{9}; the same in a second fresh loader
+Fm50F: D4 D alone: the loader was asked for java.lang.Object
+Fm50F: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+Fm50F: form: REFUSED at D4 (D's class-file version is 50.0)
+Fm50F: JVM f() returns 9
+Fm51: D1 getstatic review/Fm51.T:[I resolves to review/Fm51.T:[I (a class, analysed; public)
+Fm51: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Fm51: D2 holds
+Fm51: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Fm51: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.VerifyError; the same in a second fresh loader
+Fm51: D4 D alone: the loader was asked for java.lang.Object
+Fm51: form: REFUSED at D4 (initialization throws java.lang.VerifyError)
+Fm51: JVM f() throws java.lang.VerifyError
+(round 6) the reads of this group that D1 links: 2; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== (generated, round 5)
+H5okR: D1 getstatic review/H5okD.T:[I resolves to review/H5okD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5ok; a third class, which neither L12 nor D4 loads))
+H5okR: D1's nest host review/H5ok in the JVM, over the probe's classes: loads
+H5okR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5okR: D2 holds
+H5okR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5okR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5okR: D4 D alone: the loader was asked for java.lang.Object
+H5okR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5okR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5okR: JVM f() returns 1
+H5okR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.H5ok
+H5dupR: D1 getstatic review/H5dupD.T:[I resolves to review/H5dupD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5dup; a third class, which neither L12 nor D4 loads))
+H5dupR: D1's nest host review/H5dup in the JVM, over the probe's classes: fails to load: java.lang.ClassFormatError (Multiple NestMembers attributes in class file review/H5dup)
+H5dupR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5dupR: D2 holds
+H5dupR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5dupR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5dupR: D4 D alone: the loader was asked for java.lang.Object
+H5dupR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5dupR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5dupR: JVM f() throws java.lang.IllegalAccessError (class review.H5dupR tried to access private field review.H5dupD.T (review.H5dupR and review.H5dupD are in unnamed module of loader 'm5t1a-probe'), (Nest host resolution of review.H5dupR with host review/H5dup failed: java.lang.ClassFormatError: Multiple NestMembers attributes in class file review/H5dup, Nest host resolution of review.H5dupD with host review/H5dup failed: java.lang.ClassFormatError: Multiple NestMembers attributes in class file review/H5dup))
+H5dupR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.H5dup
+H5bothR: D1 getstatic review/H5bothD.T:[I resolves to review/H5bothD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5both; a third class, which neither L12 nor D4 loads))
+H5bothR: D1's nest host review/H5both in the JVM, over the probe's classes: fails to load: java.lang.ClassFormatError (Conflicting NestHost and NestMembers attributes in class file review/H5both)
+H5bothR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5bothR: D2 holds
+H5bothR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5bothR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5bothR: D4 D alone: the loader was asked for java.lang.Object
+H5bothR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5bothR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5bothR: JVM f() throws java.lang.IllegalAccessError (class review.H5bothR tried to access private field review.H5bothD.T (review.H5bothR and review.H5bothD are in unnamed module of loader 'm5t1a-probe'), (Nest host resolution of review.H5bothR with host review/H5both failed: java.lang.ClassFormatError: Conflicting NestHost and NestMembers attributes in class file review/H5both, Nest host resolution of review.H5bothD with host review/H5both failed: java.lang.ClassFormatError: Conflicting NestHost and NestMembers attributes in class file review/H5both))
+H5bothR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.H5both
+H5lenR: D1 getstatic review/H5lenD.T:[I resolves to review/H5lenD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5len; a third class, which neither L12 nor D4 loads))
+H5lenR: D1's nest host review/H5len in the JVM, over the probe's classes: fails to load: java.lang.ClassFormatError (Wrong NestMembers attribute length in class file review/H5len)
+H5lenR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5lenR: D2 holds
+H5lenR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5lenR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5lenR: D4 D alone: the loader was asked for java.lang.Object
+H5lenR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5lenR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5lenR: JVM f() throws java.lang.IllegalAccessError (class review.H5lenR tried to access private field review.H5lenD.T (review.H5lenR and review.H5lenD are in unnamed module of loader 'm5t1a-probe'), (Nest host resolution of review.H5lenR with host review/H5len failed: java.lang.ClassFormatError: Wrong NestMembers attribute length in class file review/H5len, Nest host resolution of review.H5lenD with host review/H5len failed: java.lang.ClassFormatError: Wrong NestMembers attribute length in class file review/H5len))
+H5lenR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.H5len
+H5srcR: D1 getstatic review/H5srcD.T:[I resolves to review/H5srcD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5src; a third class, which neither L12 nor D4 loads))
+H5srcR: D1's nest host review/H5src in the JVM, over the probe's classes: fails to load: java.lang.ClassFormatError (Multiple SourceFile attributes in class file review/H5src)
+H5srcR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5srcR: D2 holds
+H5srcR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5srcR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5srcR: D4 D alone: the loader was asked for java.lang.Object
+H5srcR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5srcR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5srcR: JVM f() throws java.lang.IllegalAccessError (class review.H5srcR tried to access private field review.H5srcD.T (review.H5srcR and review.H5srcD are in unnamed module of loader 'm5t1a-probe'), (Nest host resolution of review.H5srcR with host review/H5src failed: java.lang.ClassFormatError: Multiple SourceFile attributes in class file review/H5src, Nest host resolution of review.H5srcD with host review/H5src failed: java.lang.ClassFormatError: Multiple SourceFile attributes in class file review/H5src))
+H5srcR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.H5src
+H5finR: D1 getstatic review/H5finD.T:[I resolves to review/H5finD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5fin; a third class, which neither L12 nor D4 loads))
+H5finR: D1's nest host review/H5fin in the JVM, over the probe's classes: fails to load: java.lang.IncompatibleClassChangeError (class review.H5fin cannot inherit from final class review.Fin5)
+H5finR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5finR: D2 holds
+H5finR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5finR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5finR: D4 D alone: the loader was asked for java.lang.Object
+H5finR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5finR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5finR: JVM f() throws java.lang.IllegalAccessError (class review.H5finR tried to access private field review.H5finD.T (review.H5finR and review.H5finD are in unnamed module of loader 'm5t1a-probe'), (Nest host resolution of review.H5finR with host review/H5fin failed: java.lang.IncompatibleClassChangeError: class review.H5fin cannot inherit from final class review.Fin5, Nest host resolution of review.H5finD with host review/H5fin failed: java.lang.IncompatibleClassChangeError: class review.H5fin cannot inherit from final class review.Fin5))
+H5finR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.H5fin, review.Fin5
+H5missR: D1 getstatic review/H5missD.T:[I resolves to review/H5missD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5miss; a third class, which neither L12 nor D4 loads))
+H5missR: D1's nest host review/H5miss in the JVM, over the probe's classes: fails to load: java.lang.NoClassDefFoundError (review/Gone5)
+H5missR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5missR: D2 holds
+H5missR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5missR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5missR: D4 D alone: the loader was asked for java.lang.Object
+H5missR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5missR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5missR: JVM f() throws java.lang.IllegalAccessError (class review.H5missR tried to access private field review.H5missD.T (review.H5missR and review.H5missD are in unnamed module of loader 'm5t1a-probe'), (Nest host resolution of review.H5missR with host review/H5miss failed: java.lang.NoClassDefFoundError: review/Gone5, Nest host resolution of review.H5missD with host review/H5miss failed: java.lang.NoClassDefFoundError: review/Gone5))
+H5missR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.H5miss, review.Gone5
+H5rdupR: D1 getstatic review/H5rdupD.T:[I resolves to review/H5rdupD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5rdupD))
+H5rdupR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5rdupR: D2 holds
+H5rdupR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5rdupR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H5rdupR: D4 D alone: the loader was asked for java.lang.Object
+H5rdupR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H5rdupR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5rdupR: JVM f() throws java.lang.ClassFormatError (Multiple NestHost attributes in class file review/H5rdupR)
+H5ddupR: D1 getstatic review/H5ddupD.T:[I resolves to review/H5ddupD.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/H5ddupD))
+H5ddupR: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+H5ddupR: D2 holds
+H5ddupR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H5ddupR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: initialization throws java.lang.ClassFormatError (Multiple NestMembers attributes in class file review/H5ddupD); the same in a second fresh loader
+H5ddupR: D4 D alone: the loader was asked for no name
+H5ddupR: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+H5ddupR: JVM f() throws java.lang.ClassFormatError (Multiple NestMembers attributes in class file review/H5ddupD)
+Nest551: D1 getstatic review/N551D.T:[I resolves to review/N551D.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/N551D))
+Nest551: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+Nest551: D2 holds
+Nest551: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Nest551: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+Nest551: D4 D alone: the loader was asked for java.lang.Object
+Nest551: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+Nest551: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+Nest551: JVM f() returns 1
+Fm50W: D1 getstatic review/Fm50W.T:[I resolves to review/Fm50W.T:[I (a class, analysed; public)
+Fm50W: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Fm50W: D2 holds
+Fm50W: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Fm50W: D4 refuses D: its class-file version is 50.0, major 50 (R5-N2); the D4 lines below are the pinned JVM's, the contrast
+Fm50W: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{11}; the same in a second fresh loader
+Fm50W: D4 D alone: the loader was asked for java.lang.Object
+Fm50W: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+Fm50W: form: REFUSED at D4 (D's class-file version is 50.0)
+Fm50W: JVM f() returns 11
+(round 6) the reads of this group that D1 links: 1; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== (javac, round 5: HfOuter.java, then HfBase.java alone)
+HfOuter$A: D1 getstatic review/HfOuter$B.T:[I resolves to review/HfOuter$B.T:[I (a class, analysed; private, accessible to a nestmate (nest host review/HfOuter; a third class, which neither L12 nor D4 loads))
+HfOuter$A: D1's nest host review/HfOuter in the JVM, over the probe's classes: fails to load: java.lang.IncompatibleClassChangeError (class review.HfOuter cannot inherit from final class review.HfBase)
+HfOuter$A: D1 link (the fifth redesign, L19's strict form): not linked: F is private and the reader is not D
+HfOuter$A: D2 holds
+HfOuter$A: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+HfOuter$A: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+HfOuter$A: D4 D alone: the loader was asked for java.lang.Object
+HfOuter$A: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+HfOuter$A: form: REFUSED at D1 (not linked: F is private and the reader is not D)
+HfOuter$A: JVM f() throws java.lang.IllegalAccessError (class review.HfOuter$A tried to access private field review.HfOuter$B.T (review.HfOuter$A and review.HfOuter$B are in unnamed module of loader 'm5t1a-probe'), (Nest host resolution of review.HfOuter$A with host review/HfOuter failed: java.lang.IncompatibleClassChangeError: class review.HfOuter cannot inherit from final class review.HfBase, Nest host resolution of review.HfOuter$B with host review/HfOuter failed: java.lang.IncompatibleClassChangeError: class review.HfOuter cannot inherit from final class review.HfBase))
+HfOuter$A: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.HfOuter, review.HfBase
+== (generated, round 6)
+H6self: D1 getstatic review/H6self.T:[I resolves to review/H6self.T:[I (a class, analysed; private, accessible)
+H6self: D1 link (the fifth redesign, L19's strict form): linked (F private, the reader D itself)
+H6self: D2 holds
+H6self: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H6self: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H6self: D4 D alone: the loader was asked for java.lang.Object
+H6self: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H6self: form: IN for N >= 1, extracted [I{1}
+H6self: JVM f() returns 1
+H6pkgR: D1 getstatic review/H6pkgD.T:[I resolves to review/H6pkgD.T:[I (a class, analysed; package, accessible)
+H6pkgR: D1 link (the fifth redesign, L19's strict form): linked (F package-private, D in the reader's package)
+H6pkgR: D2 holds
+H6pkgR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H6pkgR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H6pkgR: D4 D alone: the loader was asked for java.lang.Object
+H6pkgR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H6pkgR: form: IN for N >= 1, extracted [I{1}
+H6pkgR: JVM f() returns 1
+H6protR: D1 getstatic review/H6protD.T:[I resolves to review/H6protD.T:[I (a class, analysed; protected, accessible)
+H6protR: D1 link (the fifth redesign, L19's strict form): linked (F protected, D in the reader's package)
+H6protR: D2 holds
+H6protR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H6protR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H6protR: D4 D alone: the loader was asked for java.lang.Object
+H6protR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H6protR: form: IN for N >= 1, extracted [I{1}
+H6protR: JVM f() returns 1
+H6pubR: D1 getstatic review/p6/H6pubD.T:[I resolves to review/p6/H6pubD.T:[I (a class, analysed; public)
+H6pubR: D1 link (the fifth redesign, L19's strict form): linked (F public)
+H6pubR: D2 holds
+H6pubR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+H6pubR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+H6pubR: D4 D alone: the loader was asked for java.lang.Object
+H6pubR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+H6pubR: form: IN for N >= 1, extracted [I{1}
+H6pubR: JVM f() returns 1
+S6okR: D1 getstatic review/S6okSub.T:[I resolves to review/S6okD.T:[I (a class, analysed; public)
+S6okR: D1 link (the fifth redesign, L19's strict form): not linked: the reference names review/S6okSub, which declares no T:[I (JVMS 5.4.3.2 finds it in review/S6okD)
+S6okR: D2 holds
+S6okR: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+S6okR: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+S6okR: D4 D alone: the loader was asked for java.lang.Object
+S6okR: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+S6okR: form: REFUSED at D1 (not linked: the reference names review/S6okSub, which declares no T:[I (JVMS 5.4.3.2 finds it in review/S6okD))
+S6okR: JVM f() returns 1
+S6okR: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.S6okD
+P6R: D1 getstatic review/p6/P6D.T:[I resolves to review/p6/P6D.T:[I (a class, analysed; protected, accessible)
+P6R: D1 link (the fifth redesign, L19's strict form): not linked: F is protected and D is not in the reader's package
+P6R: D2 holds
+P6R: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+P6R: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+P6R: D4 D alone: the loader was asked for java.lang.Object
+P6R: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+P6R: form: REFUSED at D1 (not linked: F is protected and D is not in the reader's package)
+P6R: JVM f() returns 1
+Fm50W1: D1 getstatic review/Fm50W1.T:[I resolves to review/Fm50W1.T:[I (a class, analysed; public)
+Fm50W1: D1 link (the fifth redesign, L19's strict form): linked (F public)
+Fm50W1: D2 holds
+Fm50W1: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+Fm50W1: D4 refuses D: its class-file version is 50.1, major 50 (R5-N2); the D4 lines below are the pinned JVM's, the contrast
+Fm50W1: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{11}; the same in a second fresh loader
+Fm50W1: D4 D alone: the loader was asked for java.lang.Object
+Fm50W1: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+Fm50W1: form: REFUSED at D4 (D's class-file version is 50.1)
+Fm50W1: JVM f() returns 11
+(round 6) the reads of this group that D1 links: 5; at each the JVM's read asks the probe's loader for no class but D and java.lang.Object
+== (javac, round 6: S6.java, then S6D.java alone)
+S6R: D1 getstatic review/S6Sub.T:[I resolves to review/S6D.T:[I (a class, analysed; package, accessible)
+S6R: D1 link (the fifth redesign, L19's strict form): not linked: the reference names review/S6Sub, which declares no T:[I (JVMS 5.4.3.2 finds it in review/S6D)
+S6R: D2 holds
+S6R: D3 in the form: 1 method(s) named <clinit>, 8 instructions, 1 allocation(s), elements created 1 (the first form's sum of counts 1), max_locals 0, max_stack 4
+S6R: D4 D alone, on a fresh thread of 8 MiB, by findStaticGetter: [I{1}; the same in a second fresh loader
+S6R: D4 D alone: the loader was asked for java.lang.Object
+S6R: D5 holds: 1 array(s), 1 element(s), 0 null element(s), 0 array(s) reached more than once, 1 leaves as a tree
+S6R: form: REFUSED at D1 (not linked: the reference names review/S6Sub, which declares no T:[I (JVMS 5.4.3.2 finds it in review/S6D))
+S6R: JVM f() throws java.lang.IncompatibleClassChangeError
+S6R: JVM the read, which D1 does not link (the contrast), makes the JVM ask for review.S6D
+== (generated, round 5: Old45 at 45.3 and 45.0, against CF4's Code from 45.3)
+Old45 (45.3): the reader's rules pass; ASM reads g()I as 2 instructions; JVM g() returns 7
+Old45 (45.0): the run stops (CF4: Code on method g()I at 45.0 (Table 4.7-B: 45.3)); ASM reads g()I as 2 instructions; JVM g() returns 7
+Old45 (45.0, the Code of 45.0 to 45.2): the reader cannot parse it: the run stops; ASM cannot read it (java.lang.IllegalArgumentException); JVM g() throws java.lang.ClassFormatError (Invalid method Code length 268938240 in class file review/Old45)
+== (F3: BigFrame and MaxFrame in two JVMs)
+BigFrame: D4 (interpreted mode), on a thread of a 1 MiB stack, 0 frames deep (the first form): [I{0}
+BigFrame: D4 (interpreted mode), the caller on a thread of a 1 MiB stack, 0 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+BigFrame: D4 (interpreted mode), on a thread of a 1 MiB stack, 1000 frames deep (the first form): initialization throws java.lang.StackOverflowError
+BigFrame: D4 (interpreted mode), the caller on a thread of a 1 MiB stack, 1000 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+MaxFrame: D4 (interpreted mode), on a thread of a 1 MiB stack, 0 frames deep (the first form): initialization throws java.lang.StackOverflowError
+MaxFrame: D4 (interpreted mode), the caller on a thread of a 1 MiB stack, 0 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+MaxFrame: D4 (interpreted mode), on a thread of a 1 MiB stack, 1000 frames deep (the first form): initialization throws java.lang.StackOverflowError
+MaxFrame: D4 (interpreted mode), the caller on a thread of a 1 MiB stack, 1000 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+BigFrame: D4 (compiled mode), on a thread of a 1 MiB stack, 0 frames deep (the first form): [I{0}
+BigFrame: D4 (compiled mode), the caller on a thread of a 1 MiB stack, 0 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+BigFrame: D4 (compiled mode), on a thread of a 1 MiB stack, 1000 frames deep (the first form): [I{0}
+BigFrame: D4 (compiled mode), the caller on a thread of a 1 MiB stack, 1000 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+MaxFrame: D4 (compiled mode), on a thread of a 1 MiB stack, 0 frames deep (the first form): initialization throws java.lang.StackOverflowError
+MaxFrame: D4 (compiled mode), the caller on a thread of a 1 MiB stack, 0 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+MaxFrame: D4 (compiled mode), on a thread of a 1 MiB stack, 1000 frames deep (the first form): initialization throws java.lang.StackOverflowError
+MaxFrame: D4 (compiled mode), the caller on a thread of a 1 MiB stack, 1000 frames deep, on a fresh thread of 8 MiB (the redesign): [I{0}
+== (F6: D's supertypes from the class path, on the fresh thread, in six JVMs)
+DeepIface (1420 superinterfaces in a chain, none with a <clinit>): D2 refuses: D declares a superinterface: review/di/I0; D3 in the form; D4 (interpreted mode, first extraction), a loader that holds D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (review/di/I0); the loader was asked for review.di.I0
+DeepIface (1420): contrast (interpreted mode, next in the same JVM), the first redesign's loader over the class path (round 2's F6), on a fresh thread of 8 MiB: a failure of the tool: initialization throws java.lang.StackOverflowError
+DeepIface (1420 superinterfaces in a chain, none with a <clinit>): D2 refuses: D declares a superinterface: review/di/I0; D3 in the form; D4 (mixed mode -Xbatch, first extraction), a loader that holds D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (review/di/I0); the loader was asked for review.di.I0
+DeepIface (1420): contrast (mixed mode -Xbatch, next in the same JVM), the first redesign's loader over the class path (round 2's F6), on a fresh thread of 8 MiB: a failure of the tool: initialization throws java.lang.StackOverflowError
+DeepIface (1420 superinterfaces in a chain, none with a <clinit>): D2 refuses: D declares a superinterface: review/di/I0; D3 in the form; D4 (mixed mode -Xbatch, after 10 extractions of chains of 600 over the class path), a loader that holds D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (review/di/I0); the loader was asked for review.di.I0
+DeepIface (1420): contrast (mixed mode -Xbatch, next in the same JVM), the first redesign's loader over the class path (round 2's F6), on a fresh thread of 8 MiB: extracted [I{0}
+DeepSuper (a method g whose verification loads a chain of 1560 superclasses): D2 holds; D3 in the form; D4 (interpreted mode, first extraction), a loader that holds D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (review/ds/C1559); the loader was asked for java.lang.Object, review.ds.C1559
+DeepSuper (1560): contrast (interpreted mode, next in the same JVM), the first redesign's loader over the class path (round 2's F6), on a fresh thread of 8 MiB: a failure of the tool: initialization throws java.lang.StackOverflowError
+DeepSuper (a method g whose verification loads a chain of 1560 superclasses): D2 holds; D3 in the form; D4 (mixed mode -Xbatch, first extraction), a loader that holds D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (review/ds/C1559); the loader was asked for java.lang.Object, review.ds.C1559
+DeepSuper (1560): contrast (mixed mode -Xbatch, next in the same JVM), the first redesign's loader over the class path (round 2's F6), on a fresh thread of 8 MiB: a failure of the tool: initialization throws java.lang.StackOverflowError
+DeepSuper (a method g whose verification loads a chain of 1560 superclasses): D2 holds; D3 in the form; D4 (mixed mode -Xbatch, after 10 extractions of chains of 600 over the class path), a loader that holds D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (review/ds/C1559); the loader was asked for java.lang.Object, review.ds.C1559
+DeepSuper (1560): contrast (mixed mode -Xbatch, next in the same JVM), the first redesign's loader over the class path (round 2's F6), on a fresh thread of 8 MiB: extracted [I{0}
+== (round 3: the lifter's JVM options and D4's check before first use, in two JVMs)
+env: D4's check before first use (an input argument that starts -javaagent, -agentlib or -agentpath) finds no agent; other options of this JVM that load an agent or change what the platform loader gives: none
+env: the input arguments, without values: -XX:ActiveProcessorCount -XX:+UseSerialGC -XX:-UsePerfData
+env: D4's check before first use (round 4: every input argument on a closed list) passes (-XX:ActiveProcessorCount -XX:+UseSerialGC -XX:-UsePerfData)
+AgentD: D4 D alone, on a fresh thread of 8 MiB: extracted [I{1}; the loader was asked for java.lang.Object
+AgentD: env form (round 4): IN, extracted [I{1}
+LinkVec: D4 D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (jdk/incubator/vector/Vector); the loader was asked for java.lang.Object, jdk.incubator.vector.Vector
+LinkVec: env form (round 4): REFUSED at D4 (initialization throws java.lang.NoClassDefFoundError (jdk/incubator/vector/Vector))
+LinkBcp: D4 D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (review/bcp/Base); the loader was asked for java.lang.Object, review.bcp.Base
+LinkBcp: env form (round 4): REFUSED at D4 (initialization throws java.lang.NoClassDefFoundError (review/bcp/Base))
+LinkAsm: D4 D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (org/objectweb/asm/ClassVisitor); the loader was asked for java.lang.Object, org.objectweb.asm.ClassVisitor
+LinkAsm: env form (round 4): REFUSED at D4 (initialization throws java.lang.NoClassDefFoundError (org/objectweb/asm/ClassVisitor))
+WARNING: Using incubator modules: jdk.incubator.vector
+env: D4's check before first use (an input argument that starts -javaagent, -agentlib or -agentpath) finds no agent; other options of this JVM that load an agent or change what the platform loader gives: -Xruninstrument -Xbootclasspath/a --module-path --add-modules
+env: the input arguments, without values: -XX:ActiveProcessorCount -XX:+UseSerialGC -XX:-UsePerfData -Xruninstrument -Xbootclasspath/a --module-path --add-modules
+env: D4's check before first use (round 4: every input argument on a closed list) FAILS on -Xruninstrument -Xbootclasspath/a --module-path --add-modules: every method that reads a constant is a failure of the tool
+AgentD: D4 D alone, on a fresh thread of 8 MiB: extracted [I{5}; the loader was asked for java.lang.Object
+AgentD: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)
+LinkVec: D4 D alone, on a fresh thread of 8 MiB: extracted [I{1}; the loader was asked for java.lang.Object, jdk.incubator.vector.Vector, jdk.incubator.vector.IntVector
+LinkVec: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)
+LinkBcp: D4 D alone, on a fresh thread of 8 MiB: extracted [I{1}; the loader was asked for java.lang.Object, review.bcp.Base, review.bcp.Derived
+LinkBcp: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)
+LinkAsm: D4 D alone, on a fresh thread of 8 MiB: extracted [I{1}; the loader was asked for java.lang.Object, org.objectweb.asm.ClassVisitor, org.objectweb.asm.ClassWriter
+LinkAsm: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)
+== (round 4: -Xbootclasspath/a from JAVA_TOOL_OPTIONS, and -Djava.system.class.loader from an options file)
+env: D4's check before first use (an input argument that starts -javaagent, -agentlib or -agentpath) finds no agent; other options of this JVM that load an agent or change what the platform loader gives: -Xbootclasspath/a
+env: the input arguments, without values: -Xbootclasspath/a -XX:ActiveProcessorCount -XX:+UseSerialGC -XX:-UsePerfData -Djava.system.class.loader
+env: D4's check before first use (round 4: every input argument on a closed list) FAILS on -Xbootclasspath/a -Djava.system.class.loader: every method that reads a constant is a failure of the tool
+env: the property review.sys5 is "ran before main": the class that -Djava.system.class.loader names ran before main
+AgentD: D4 D alone, on a fresh thread of 8 MiB: extracted [I{1}; the loader was asked for java.lang.Object
+AgentD: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)
+LinkVec: D4 D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (jdk/incubator/vector/Vector); the loader was asked for java.lang.Object, jdk.incubator.vector.Vector
+LinkVec: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)
+LinkBcp: D4 D alone, on a fresh thread of 8 MiB: extracted [I{1}; the loader was asked for java.lang.Object, review.bcp.Base, review.bcp.Derived
+LinkBcp: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)
+LinkAsm: D4 D alone, on a fresh thread of 8 MiB: refused: initialization throws java.lang.NoClassDefFoundError (org/objectweb/asm/ClassVisitor); the loader was asked for java.lang.Object, org.objectweb.asm.ClassVisitor
+LinkAsm: env form (round 4): a FAILURE OF THE TOOL (D4's check before first use)

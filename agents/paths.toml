@@ -1,0 +1,46 @@
+# Paths each role may change. scripts/check-role-paths.sh reads the commit's "Role:" trailer and this file.
+# Globs are matched against paths relative to the repo root. "deny" wins over "allow".
+
+[architect]
+allow = ["plan/**", "docs/decisions.md", "docs/promise/*.md", "docs/m7_corpus.md", "docs/release-0.1.md", "docs/bridge.md", "STATUS.md", "agents/models.toml", "agents/README.md", "versions.toml", "docs/notes/**", "realworld/**"]
+deny  = ["docs/promise/APPROVED.lock"]
+
+[builder-trusted]
+allow = ["frontend/ir/**", "frontend/lift/**", "frontend/structure/**", "frontend/own/**", "frontend/emit/**", "frontend/kotlin/**",
+         "lean/AchatesExec.lean", "lean/AchatesExec/**", "lean/AchatesProof.lean", "lean/AchatesProof/**", "lean/Spikes/**",
+         "docs/ownership.md", "docs/ir-spec.md", "docs/naming.md", "docs/notes/**", "docs/decisions.md", "STATUS.md",
+         "tests/fixtures/expected/**", "docs/reviews/**"]
+deny  = ["docs/promise/**", "tests/fixtures/java/**", "tests/fixtures/kotlin/**", "tests/fixtures/public/**", "conformance/cases/**"]
+
+[builder]
+allow = ["**"]
+deny  = ["frontend/ir/**", "frontend/lift/**", "frontend/structure/**", "frontend/own/**", "frontend/emit/**", "frontend/kotlin/**",
+         "lean/AchatesExec.lean", "lean/AchatesExec/**", "docs/promise/**", "docs/ownership.md", "docs/ir-spec.md",
+         "tests/fixtures/java/**", "tests/fixtures/kotlin/**", "tests/fixtures/public/**", "tests/fixtures/review/**", "conformance/cases/**",
+         "lean/ProofRegression/**",
+         "PLAN.md", "plan/**", "RUNBOOK.md",
+         "agents/**", ".claude/**", "CLAUDE.md", "AGENTS.md", "ops/**",
+         "scripts/check-role-paths.sh", "scripts/check-promise.sh", "scripts/approve-promise.sh", "scripts/hooks/**"]
+
+[test-writer]
+allow = ["tests/fixtures/java/**", "tests/fixtures/kotlin/**", "tests/fixtures/public/**", "tests/fixtures/CATALOG.md",
+         "conformance/cases/**", "mutation/catalog.toml", "tests/fixtures/proof-targets.md", "STATUS.md"]
+deny  = ["tests/fixtures/review/**", "tests/fixtures/regression/**", "tests/fixtures/expected/**"]
+
+[reviewer]
+allow = ["tests/fixtures/review/**", "docs/reviews/**", "STATUS.md"]
+deny  = []
+
+[triage]
+allow = ["corpora/**", "tests/fixtures/regression/**", "tests/fixtures/expected/**", "docs/runs/**", "verified/**", "STATUS.md", "mutation/equivalent/**", "docs/reviews/**"]
+deny  = []
+
+[prover]
+allow = ["lean/ProofRegression/**", "bridges/aeneas/**", "mutation/equivalent/**", "docs/notes/**", "STATUS.md", "docs/reviews/**"]
+deny  = ["docs/promise/**", "lean/AchatesExec.lean", "lean/AchatesExec/**"]
+
+[human]
+allow = ["**"]
+
+# Files no role may change without a human: docs/promise/APPROVED.lock. Meaning-changing edits to docs/promise/*.md
+# are allowed on a branch (marked DRAFT) but the gate blocks merging them to main until the lock matches.

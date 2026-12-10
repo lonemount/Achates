@@ -1,0 +1,7 @@
+# The call order of the named-argument methods, derived from the source (Kotlin evaluates the arguments of a call in the
+# order they are written, and passes them in the callee's order) and compared with the IR golden's body and the Lean golden's
+# definition. `#k` is the result of the k-th call; weigh's parameters are (a, b, c).
+#   namedEvalOrder:       weigh(c = tick(t, 1), a = tick(t, 2), b = tick(t, 3))   -> tick 1, tick 2, tick 3, weigh(#2, #3, #1)
+#   namedEvalOrderSecond: weigh(tick(t, 4), c = tick(t, 5), b = tick(t, 6))       -> tick 4, tick 5, tick 6, weigh(#1, #3, #2)
+tricky.KtNamedArgsKt#namedEvalOrder([I)I	tick(t,1) tick(t,2) tick(t,3) weigh(#2,#3,#1)
+tricky.KtNamedArgsKt#namedEvalOrderSecond([I)I	tick(t,4) tick(t,5) tick(t,6) weigh(#1,#3,#2)

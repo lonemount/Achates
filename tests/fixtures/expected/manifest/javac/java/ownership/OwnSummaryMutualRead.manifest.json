@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "2265ace9c2463c75b6654cdcb789646a63b2c2176b811d2305ab2bee5d9c9b4a",
+  "methods": [
+    {
+      "id": "ownership.OwnSummaryMutualRead#evenDot([I[II)I",
+      "lean": "ownership.OwnSummaryMutualRead.evenDot",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryMutualRead#oddDot([I[II)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnSummaryMutualRead#evenSum([II)I",
+      "lean": "ownership.OwnSummaryMutualRead.evenSum",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryMutualRead#oddSum([II)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnSummaryMutualRead#oddDot([I[II)I",
+      "lean": "ownership.OwnSummaryMutualRead.oddDot",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryMutualRead#evenDot([I[II)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnSummaryMutualRead#oddSum([II)I",
+      "lean": "ownership.OwnSummaryMutualRead.oddSum",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryMutualRead#evenSum([II)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnSummaryMutualRead#selfDot([II)I",
+      "lean": "ownership.OwnSummaryMutualRead.selfDot",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryMutualRead#evenDot([I[II)I"],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+catalog: 242 entries; case list: 124 operations
+--tier deep, --targets all: 242 entries; control kinds: [conformance, diff:deep, evidence, proofs]
+   mutant suite forms of ir-rewrite: [diff @deep]
+   mutant suite forms of java-patch: [diff @deep, evidence @deep]
+   mutant suite forms of lean-rewrite: [diff @deep]
+   mutant suite forms of replace-def: [conformance --ops <op> @deep, diff @deep, proofs <module> @-]
+   the first entry of each form, in catalog order (one entry for each form, the rule for K (d)'s mutant lines):
+      replace-def: conformance --ops <op> @deep <- rt-ishl-mask6
+      replace-def: diff @deep <- rt-checkdivisor-low32
+      replace-def: proofs <module> @- <- rt-exn-arith-chain
+      ir-rewrite: diff @deep <- ir-break-outer
+      lean-rewrite: diff @deep <- lean-exit-tag-swap
+      java-patch: diff @deep <- lift-drop-check-index
+      java-patch: evidence @deep <- lift-drop-check-index
+--tier deep, --targets runtime,structure,lift --only rt-ishl-mask6,ir-swap-arms,lift-icmp-operands-swapped: 3 entries; control kinds: [conformance, diff:deep, evidence]
+   mutant suite forms of ir-rewrite: [diff @deep]
+   mutant suite forms of java-patch: [diff @deep, evidence @deep]
+   mutant suite forms of replace-def: [conformance --ops <op> @deep]
+--tier quick, --targets all: 242 entries; control kinds: [conformance, diff:quick, diff:smoke, evidence, proofs]
+   mutant suite forms of ir-rewrite: [diff @quick, diff @smoke]
+   mutant suite forms of java-patch: [diff @quick, diff @smoke, evidence @quick]
+   mutant suite forms of lean-rewrite: [diff @quick, diff @smoke]
+   mutant suite forms of replace-def: [conformance --ops <op> @quick, conformance --ops <op> @smoke, diff @quick, diff @smoke, proofs <module> @-]
+   the first entry of each form, in catalog order (one entry for each form, the rule for K (d)'s mutant lines):
+      replace-def: conformance --ops <op> @smoke <- rt-ishl-mask6
+      replace-def: conformance --ops <op> @quick <- rt-ishl-mask6
+      replace-def: diff @quick <- rt-checkdivisor-low32
+      replace-def: proofs <module> @- <- rt-exn-arith-chain
+      ir-rewrite: diff @smoke <- ir-break-outer
+      ir-rewrite: diff @quick <- ir-break-outer
+      lean-rewrite: diff @smoke <- lean-exit-tag-swap
+      lean-rewrite: diff @quick <- lean-exit-tag-swap
+      replace-def: diff @smoke <- rt-checkindex-last-out
+      java-patch: diff @smoke <- lift-drop-check-index
+      java-patch: diff @quick <- lift-drop-check-index
+      java-patch: evidence @quick <- lift-drop-check-index
+--tier quick, --targets runtime --only rt-ishl-mask6,rt-ishl-nomask,rt-ishl-mask4 + --targets structure,own --only ir-break-outer,own-off-alias-store-params-borrowed + --targets lift --only lift-icmp-operands-swapped,lift-iushr-as-ishr: 7 entries; control kinds: [conformance, diff:quick, diff:smoke, evidence]
+   mutant suite forms of ir-rewrite: [diff @quick, diff @smoke]
+   mutant suite forms of java-patch: [diff @quick, diff @smoke, evidence @quick]
+   mutant suite forms of replace-def: [conformance --ops <op> @quick, conformance --ops <op> @smoke]
+ok   the deep line's control kinds, against --targets all --tier deep's that keep results: [conformance, diff:deep, evidence]
+ok   the quick lines' control kinds together, against --targets all --tier quick's that keep results: [conformance, diff:quick, diff:smoke, evidence]
+Kinds11: ok

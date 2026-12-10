@@ -1,0 +1,261 @@
+# The probes' table (tools/probes5.py over tools/Plant5.java's runs of tools/F3aProbes.java): kind, variant, method or Lean function, what
+# changed (control -> variant). Each row was derived from the entry's bug and docs/ownership.md / docs/ir-spec.md before it was read
+# off (docs/reviews/M5-F3a.md); the control's own table is pinned whole.
+# M6-T1e (2026-10-20, reviewer step before round 1): rows moved by KN4, each derived from docs/ownership.md 4, 5 and 5.0 first: the two
+# tested maybe-null uses are accepted (useMaybe's check.nonnull and useMaybeTested's nullcmp refine M(p)); an unflagged return of M(P(0))
+# reports ALIAS_RETURN beside NULL_ELEMENTS (section 5's return row reads p as for Ref(p)), so the two patches that keep one of them
+# show it; a null row store and a refused store write their slot (KN4 (a′)): w=m, and staleCopy's refused store stales q. New probe
+# rereadMoved: the moved slot read back is in the moved local's copy group, so the fresh-moved patch accepts it, params-borrowed not;
+# its two uses of m (each after its check.index) are two more V-NN-1 errors of the adjacent-only validator: 49 -> 51.
+# M6-T1e part 4 (B1-M): own-off-null-elements-maybe-null-use's rows derived again from its entry (item 5) and docs/ownership.md 4,
+# 5 and 5.0 before they were read off: an M(p) of one path, not stale, is taken as Ref(p) at the three unflagged uses (argMaybe's
+# argument, storeMaybe's row store, now a move: w=m; the returns of retMaybeFresh and retMaybeParam, whose ALIAS_RETURN stays); the
+# null tests refine as before (useMaybe, useMaybeTested: no row). Three probes on len's line (no line moves): twoGroups (u, M(P(0))
+# outside t's tested group: accepted by the defect), staleMaybe (t's M stale after the store: AMBIGUOUS_PATH and NULL_ELEMENTS,
+# kept by the defect; the two patches that no longer stale it keep NULL_ELEMENTS alone) and fieldAfterCheck (the check.nonnull
+# refines t, so b.w = t is a move: ACCEPT; move-readonly drops its W). staleMaybe's two uses of m (each after its check.index)
+# are two more V-NN-1 errors of the adjacent-only validator: 51 -> 53.
+# M12-T4 (2026-10-30, reviewer, sets before the gate): the seven-module package (docs/naming.md "The package"). Each plant that changes a
+# method's IR now changes Ir.lean too: the record of each method its rows already name, and `sha256` when the plant changes the IR file
+# itself (the four lift-* plants; since M12-T4 round 1 F2, option B, the digest is the SHA-256 of the IR file's bytes as read, so a
+# planted reader, which changes the document read and not the file, leaves it: 20 rows; checked: the Ir rows' ids are exactly the
+# methods of the plant's lean/lift/reread rows); lift-iushr-as-ishr also changes Tv.lean's construct kinds
+# (op.lushr -> op.lshr; op.iushr -> op.ishr). ir-reader-switch-key-sign-dropped
+# no longer reaches Funs.lean: the emitter writing Ir.lean meets the reader's descending keys (V-SWITCH-1) and refuses the document, so
+# its two Funs rows are one lift row (the plant is caught at emit, no longer by a wrong model).
+# M12-T5a (2026-10-31, reviewer, sets before the gate): Tv.lean holds, after each covered method's record, its theorem (docs/notes/m12-t1.md
+# section 7), so tools/probes5.py cuts Tv.lean at each record (`tv "<id>"`) rather than attributing a record to the theorem before it:
+# lift-iushr-as-ishr's one file-level Tv row is two rows, lushr's (op.lushr -> op.lshr) and ushr's (op.iushr -> op.ishr), derived from the
+# patch (the lifter reads iushr as ishr, lushr as lshr) before they were read off; both methods stay covered (the shifts are stage-1 kinds),
+# their theorems unchanged, so no theorem row.
+# M12-S4 (2026-11-12, reviewer): ir-reader-switch-key-sign-dropped after a299d3e00 (its validator reads a key's text as its reader does).
+# Its three rows are four, each read against the patch: swNegs's keys -30, -2, -1 are 30, 2, 1 to the planted V-SWITCH-1, two order
+# errors (cases 1 and 2: "and 1 more"), so (lift) the lifter's own validation of its document refuses it, a LiftFailure at the lift
+# stage where the emitter's validation refused the read document (an IllegalArgumentException at emit); (reread) the reader, which
+# validates the bytes first, refuses the whole document, where it read it and the rows showed swNeg's and swNegs's keys; (validate)
+# the planted validator names swNegs; (reread-rest, new: tools/Plant5.java) the control's document less the method that validator
+# names is read by the variant: swNeg's "-3" is "3", the reader's dropped sign, as its old reread row had it. swNegs's own three
+# keys are no longer a row: the variant gives no document that holds them (the validate row is what it shows of them); swMin and
+# the switches without a negative key stay unchanged under reread-rest, as under reread before.
+# M12-S4, round 2's step (2026-11-12, reviewer): the entry after f81188b29 (round 1's F1: the reader alone; the four rows above were
+# of a299d3e00's patch). Derived from the patch before they were read off: swNeg's keys -3, 5 are 3, 5 with the sign dropped, in
+# V-SWITCH-1's order, so the reader keeps them: (lean) its function tests `x` against 3#32 and its document in Ir.lean holds the
+# key 3, (reread) "-3" is "3". swNegs's keys -30, -2, -1 would be 30, 2, 1, the cases no longer ascending, so the switch is read as
+# written: no row (it had the pipeline's and the reader's refusal, and before a299d3e00 a reread row and the emitter's refusal).
+# swMin's -2147483648 keeps its bits, as before. No stage is an error, the validator is the control's (no validate row), and no
+# variant has a reread-rest row now (the kind stays: tools/Plant5.java still reads the rest for the two validator entries, whose
+# planted rule refuses the whole document, and the rest reads as the control's).
+own	control	Box3#<init>(I)V	ACCEPT w=
+own	control	Box3#both([I)V	ACCEPT w=this,b
+own	control	Box3#getW()[I	REJECT ALIAS_RETURN
+own	control	Box3#self()Lreview/Box3;	REJECT ALIAS_RETURN
+own	control	Box3#setX(I)V	ACCEPT w=this
+own	control	F3aOwn#<init>()V	ACCEPT w=
+own	control	F3aOwn#aliasBoth([I)V	REJECT ALIAS_ARGS
+own	control	F3aOwn#argMaybe([IZ)I	REJECT NULL_ELEMENTS
+own	control	F3aOwn#argNull()I	REJECT NULL_ELEMENTS
+own	control	F3aOwn#bothW([I[I)V	ACCEPT w=a,b
+own	control	F3aOwn#callBoth([I[I)V	ACCEPT w=x,y
+own	control	F3aOwn#callPut([[I)V	ACCEPT w=m
+own	control	F3aOwn#copyMoved([[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#fieldAfterCheck(Lreview/Box3;Z)I	ACCEPT w=b
+own	control	F3aOwn#fieldMaybe(Lreview/Box3;Z)V	REJECT NULLABLE_FIELD
+own	control	F3aOwn#fieldNull(Lreview/Box3;)V	REJECT NULLABLE_FIELD
+own	control	F3aOwn#fresh(I)[I	ACCEPT w=
+own	control	F3aOwn#getPt(Lreview/Seg3;)Lreview/Pt3;	ACCEPT w=
+own	control	F3aOwn#idxCall([[II)V	REJECT AMBIGUOUS_PATH
+own	control	F3aOwn#idxInc([[II)V	REJECT AMBIGUOUS_PATH
+own	control	F3aOwn#ifJoin([I[IZ)V	REJECT AMBIGUOUS_PATH
+own	control	F3aOwn#len([I)I	ACCEPT w=
+own	control	F3aOwn#loopMove([[II)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#mergeMaybe([I[IZZ)V	REJECT AMBIGUOUS_PATH NULL_ELEMENTS
+own	control	F3aOwn#mixedJoin([[IZ)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#mixedJoinRev([[IZ)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#moveRet([[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#movedBoth([[IZ)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#nestedMove([[[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#next(I)I	ACCEPT w=
+own	control	F3aOwn#otherSlot([[I)V	ACCEPT w=m
+own	control	F3aOwn#put([[I)V	ACCEPT w=m
+own	control	F3aOwn#readOnly([I[I)V	ACCEPT w=a
+own	control	F3aOwn#replaceRow([[I)V	ACCEPT w=m
+own	control	F3aOwn#rereadMoved([[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#reset(Lreview/Box3;)V	ACCEPT w=b
+own	control	F3aOwn#retAlias([[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#retField(Lreview/Box3;)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#retMaybeFresh(Z)[I	REJECT NULL_ELEMENTS
+own	control	F3aOwn#retMaybeParam([IZ)[I	REJECT ALIAS_RETURN NULL_ELEMENTS
+own	control	F3aOwn#retNull()[I	REJECT NULL_ELEMENTS
+own	control	F3aOwn#retNullLocal()[I	REJECT NULL_ELEMENTS
+own	control	F3aOwn#retParam([I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#retRow([[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#rowAfterMove([[[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#rowBeforeMove([[[I)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#samePath([[IZ)V	ACCEPT w=m
+own	control	F3aOwn#setP(Lreview/Holder3;Lreview/Pt3;)V	ACCEPT w=h
+own	control	F3aOwn#setXf(Lreview/Box3;)V	ACCEPT w=b
+own	control	F3aOwn#staleCall([[I)V	REJECT AMBIGUOUS_PATH
+own	control	F3aOwn#staleCopy(Lreview/Holder3;Lreview/Pt3;)I	REJECT AMBIGUOUS_PATH
+own	control	F3aOwn#staleMaybe([[IZ)I	REJECT AMBIGUOUS_PATH NULL_ELEMENTS
+own	control	F3aOwn#staleMove([[I)V	REJECT AMBIGUOUS_PATH
+own	control	F3aOwn#storeMaybe([[IZ)V	REJECT NULL_ELEMENTS
+own	control	F3aOwn#storeNull([[I)V	REJECT NULL_ELEMENTS
+own	control	F3aOwn#storeNullLocal([[I)V	REJECT NULL_ELEMENTS
+own	control	F3aOwn#storeRet(Lreview/Box3;)[I	REJECT ALIAS_RETURN
+own	control	F3aOwn#threeW([I[I[I)V	ACCEPT w=a,b,c
+own	control	F3aOwn#twoGroups([IZ)I	REJECT NULL_ELEMENTS
+own	control	F3aOwn#useMaybe([IZ)I	ACCEPT w=
+own	control	F3aOwn#useMaybeTested(I)I	ACCEPT w=
+own	control	F3aOwn#write1([I)V	ACCEPT w=a
+own	control	Holder3#<init>(Lreview/Pt3;)V	ACCEPT w=
+own	control	Pt3#<init>(II)V	ACCEPT w=
+own	control	Seg3#<init>(Lreview/Pt3;Lreview/Pt3;)V	ACCEPT w=
+stat	control	p.S#aliasPut()V	REJECT STATIC_ARRAY_WRITE
+stat	control	p.S#both([I)V	REJECT STATIC_ARRAY_WRITE
+stat	control	p.S#callFill()V	REJECT STATIC_ARRAY_WRITE
+stat	control	p.S#callPutRow()V	REJECT STATIC_ARRAY_WRITE
+stat	control	p.S#fill([I)V	ACCEPT w=a
+stat	control	p.S#moveRet()[I	REJECT ALIAS_RETURN STATIC_ARRAY_WRITE
+stat	control	p.S#put()V	REJECT STATIC_ARRAY_WRITE
+stat	control	p.S#putRow([[I)V	ACCEPT w=m
+stat	control	p.S#retRow(I)[I	REJECT ALIAS_RETURN
+stat	control	p.S#retTable()[I	REJECT ALIAS_RETURN
+stat	control	p.S#sum()I	ACCEPT w=
+own	ir-reader-field-final-from-nullable	F3aOwn#getPt(Lreview/Seg3;)Lreview/Pt3;	ACCEPT w= -> REJECT ALIAS_RETURN
+own	ir-reader-field-final-from-nullable	F3aOwn#setP(Lreview/Holder3;Lreview/Pt3;)V	ACCEPT w=h -> REJECT ALIAS_STORE
+own	ir-reader-field-final-from-nullable	F3aOwn#staleCopy(Lreview/Holder3;Lreview/Pt3;)I	REJECT AMBIGUOUS_PATH -> REJECT ALIAS_STORE AMBIGUOUS_PATH
+own	ir-reader-field-final-from-nullable	Holder3#<init>(Lreview/Pt3;)V	ACCEPT w= -> REJECT ALIAS_STORE
+own	ir-reader-field-final-from-nullable	Seg3#<init>(Lreview/Pt3;Lreview/Pt3;)V	ACCEPT w= -> REJECT ALIAS_STORE
+lean	ir-reader-long-const-wraps-32	Funs.lean:review.F3aLift.addBig	.ok (_root_.Java.ladd x 4294967297#64)  -- line 152 -> .ok (_root_.Java.ladd x 1#64)  -- line 152
+lean	ir-reader-long-const-wraps-32	Funs.lean:review.F3aLift.big	.ok 4294967296#64  -- line 147 -> .ok 0#64  -- line 147
+lean	ir-reader-long-const-wraps-32	Funs.lean:review.F3aLift.intMaxPlus1	.ok 2147483648#64  -- line 148 -> .ok (-2147483648#64)  -- line 148
+lean	ir-reader-long-const-wraps-32	Funs.lean:review.F3aLift.lmax	.ok 9223372036854775807#64  -- line 149 -> .ok (-1#64)  -- line 149
+lean	ir-reader-long-const-wraps-32	Funs.lean:review.F3aLift.lmin	.ok (-9223372036854775808#64)  -- line 150 -> .ok 0#64  -- line 150
+lean	ir-reader-long-const-wraps-32	Ir.lean:«#method15»	(.lifted { id := "review.F3aLift#intMaxPlus1()J", params := [], ret := { ty := .J, nullabl -> (.lifted { id := "review.F3aLift#intMaxPlus1()J", params := [], ret := { ty := .J, nullabl
+lean	ir-reader-long-const-wraps-32	Ir.lean:«#method18»	(.lifted { id := "review.F3aLift#lmax()J", params := [], ret := { ty := .J, nullable := fa -> (.lifted { id := "review.F3aLift#lmax()J", params := [], ret := { ty := .J, nullable := fa
+lean	ir-reader-long-const-wraps-32	Ir.lean:«#method19»	(.lifted { id := "review.F3aLift#lmin()J", params := [], ret := { ty := .J, nullable := fa -> (.lifted { id := "review.F3aLift#lmin()J", params := [], ret := { ty := .J, nullable := fa
+lean	ir-reader-long-const-wraps-32	Ir.lean:«#method2»	(.lifted { id := "review.F3aLift#addBig(J)J", params := [{ name := "x", ty := .J, nullable -> (.lifted { id := "review.F3aLift#addBig(J)J", params := [{ name := "x", ty := .J, nullable
+lean	ir-reader-long-const-wraps-32	Ir.lean:«#method5»	(.lifted { id := "review.F3aLift#big()J", params := [], ret := { ty := .J, nullable := fal -> (.lifted { id := "review.F3aLift#big()J", params := [], ret := { ty := .J, nullable := fal
+reread	ir-reader-long-const-wraps-32	F3aLift#addBig(J)J	.body[0].value.right.value: "4294967297" -> "1"
+reread	ir-reader-long-const-wraps-32	F3aLift#big()J	.body[0].value.value: "4294967296" -> "0"
+reread	ir-reader-long-const-wraps-32	F3aLift#intMaxPlus1()J	.body[0].value.value: "2147483648" -> "-2147483648"
+reread	ir-reader-long-const-wraps-32	F3aLift#lmax()J	.body[0].value.value: "9223372036854775807" -> "-1"
+reread	ir-reader-long-const-wraps-32	F3aLift#lmin()J	.body[0].value.value: "-9223372036854775808" -> "0"
+lean	ir-reader-switch-key-sign-dropped	Funs.lean:review.F3aLift.swNeg	if _root_.Java.icmpeq x (-3#32) then  -- line 156 -> if _root_.Java.icmpeq x 3#32 then  -- line 156
+lean	ir-reader-switch-key-sign-dropped	Ir.lean:«#method37»	(.lifted { id := "review.F3aLift#swNeg(I)I", params := [{ name := "x", ty := .I, nullable  -> (.lifted { id := "review.F3aLift#swNeg(I)I", params := [{ name := "x", ty := .I, nullable 
+reread	ir-reader-switch-key-sign-dropped	F3aLift#swNeg(I)I	.body[0].cases[0].keys[0]: "-3" -> "3"
+lift	ir-validator-div1-kill-by-read	*	error: lift: LiftFailure: review.F3aLift#divRead(II)I: the lifted document is invalid (a bug of the lifter): V-DIV-1 review.F3aLift#divRead(II)I /methods/9/body/2/value/left: idiv is not guarded: statement 1 of its array assigns "b", which the check read, after the check
+reread	ir-validator-div1-kill-by-read	*	error: IrException: V-DIV-1 review.F3aLift#divRead(II)I /methods/9/body/2/value/left: idiv is not guarded: statement 1 of its array assigns "b", which the check read, after the check
+validate	ir-validator-div1-kill-by-read	F3aLift#divRead(II)I	V-DIV-1
+own	ir-validator-nn1-adjacent-only	*	error: IrException: V-NN-1 review.Box3#both([I)V /methods/1/body/4/place/array: a use of "b" has no earlier check of the same operand in its array (and 53 more)
+stat	ir-validator-nn1-adjacent-only	*	error: IrException: V-NN-1 p.S#aliasPut()V /methods/0/body/3/value/place/array: a use of "t" has no earlier check of the same operand in its array (and 9 more)
+pipe-own	ir-validator-nn1-adjacent-only	*	error: lift: LiftFailure: review.Box3#both([I)V: the lifted document is invalid (a bug of the lifter): V-NN-1 review.Box3#both([I)V /methods/1/body/4/place/array: a use of "b" has no earlier check of the same operand in its array (and 53 more)
+lift	ir-validator-nn1-adjacent-only	*	error: lift: LiftFailure: review.F3aLift#lens([I[I)I: the lifted document is invalid (a bug of the lifter): V-NN-1 review.F3aLift#lens([I[I)I /methods/17/body/2/value/left/left/array: a use of "x" has no earlier check of the same operand in its array (and 1 more)
+reread	ir-validator-nn1-adjacent-only	*	error: IrException: V-NN-1 review.F3aLift#lens([I[I)I /methods/17/body/2/value/left/left/array: a use of "x" has no earlier check of the same operand in its array (and 1 more)
+validate	ir-validator-nn1-adjacent-only	F3aLift#lens([I[I)I	V-NN-1
+validate	ir-validator-nn1-adjacent-only	F3aLift#load0([I)I	V-NN-1
+lift	ir-writer-switch-keys-text-order	*	error: lift: LiftFailure: review.F3aLift#swMulti(I)I: the lifted document is invalid (a bug of the lifter): V-SWITCH-1 review.F3aLift#swMulti(I)I /methods/36/body/0/cases/0/keys/2: the keys of a case ascend (and 3 more)
+reread	ir-writer-switch-keys-text-order	F3aLift#swMulti(I)I	.body[0].cases[0].keys[1]: "2" -> "10"; .body[0].cases[0].keys[2]: "10" -> "2"
+reread	ir-writer-switch-keys-text-order	F3aLift#swNegs(I)I	.body[0].cases[0].body[0].value.value: "3" -> "1"; .body[0].cases[0].keys[0]: "-30" -> "-1"; .body[0].cases[2].body[0].value.value: "1" -> "3"; ... 4 in all
+reread	ir-writer-switch-keys-text-order	F3aLift#swText(I)I	.body[0].cases[1].body[0].value.value: "1" -> "2"; .body[0].cases[1].keys[0]: "2" -> "10"; .body[0].cases[2].body[0].value.value: "2" -> "1"; ... 4 in all
+lift	lift-icmp-operands-swapped	F3aLift#ge(II)I	.body[0].cond.left.place.name: "a" -> "b"; .body[0].cond.right.place.name: "b" -> "a"
+lift	lift-icmp-operands-swapped	F3aLift#gt(II)I	.body[0].cond.left.place.name: "a" -> "b"; .body[0].cond.right.place.name: "b" -> "a"
+lift	lift-icmp-operands-swapped	F3aLift#le(II)I	.body[0].cond.left.place.name: "a" -> "b"; .body[0].cond.right.place.name: "b" -> "a"
+lift	lift-icmp-operands-swapped	F3aLift#lt(II)I	.body[0].cond.left.place.name: "a" -> "b"; .body[0].cond.right.place.name: "b" -> "a"
+lean	lift-icmp-operands-swapped	Funs.lean:review.F3aLift.ge	if _root_.Java.icmplt a b then  -- line 132 -> if _root_.Java.icmplt b a then  -- line 132
+lean	lift-icmp-operands-swapped	Funs.lean:review.F3aLift.gt	if _root_.Java.icmple a b then  -- line 133 -> if _root_.Java.icmple b a then  -- line 133
+lean	lift-icmp-operands-swapped	Funs.lean:review.F3aLift.le	if _root_.Java.icmpgt a b then  -- line 134 -> if _root_.Java.icmpgt b a then  -- line 134
+lean	lift-icmp-operands-swapped	Funs.lean:review.F3aLift.lt	if _root_.Java.icmpge a b then  -- line 131 -> if _root_.Java.icmpge b a then  -- line 131
+lean	lift-icmp-operands-swapped	Ir.lean:sha256	def sha256 : _root_.String := "54af83ece60df6fa76e161a829c9c33d8c1fe2d8d8ebacf7b08addb4ce3 -> def sha256 : _root_.String := "6e740d7a7c364c0f87300dd11e99639e9a1a699387e826b9baa92f1c9e7
+lean	lift-icmp-operands-swapped	Ir.lean:«#method12»	(.lifted { id := "review.F3aLift#ge(II)I", params := [{ name := "a", ty := .I, nullable := -> (.lifted { id := "review.F3aLift#ge(II)I", params := [{ name := "a", ty := .I, nullable :=
+lean	lift-icmp-operands-swapped	Ir.lean:«#method13»	(.lifted { id := "review.F3aLift#gt(II)I", params := [{ name := "a", ty := .I, nullable := -> (.lifted { id := "review.F3aLift#gt(II)I", params := [{ name := "a", ty := .I, nullable :=
+lean	lift-icmp-operands-swapped	Ir.lean:«#method16»	(.lifted { id := "review.F3aLift#le(II)I", params := [{ name := "a", ty := .I, nullable := -> (.lifted { id := "review.F3aLift#le(II)I", params := [{ name := "a", ty := .I, nullable :=
+lean	lift-icmp-operands-swapped	Ir.lean:«#method22»	(.lifted { id := "review.F3aLift#lt(II)I", params := [{ name := "a", ty := .I, nullable := -> (.lifted { id := "review.F3aLift#lt(II)I", params := [{ name := "a", ty := .I, nullable :=
+lift	lift-iinc-immediate-unsigned	F3aLift#dec1(I)I	.body[0].value.right.value: "-1" -> "255"
+lift	lift-iinc-immediate-unsigned	F3aLift#decM128(I)I	.body[0].value.right.value: "-128" -> "128"
+lean	lift-iinc-immediate-unsigned	Funs.lean:review.F3aLift.dec1	let x := _root_.Java.iadd x (-1#32)  -- line 124 -> let x := _root_.Java.iadd x 255#32  -- line 124
+lean	lift-iinc-immediate-unsigned	Funs.lean:review.F3aLift.decM128	let x := _root_.Java.iadd x (-128#32)  -- line 125 -> let x := _root_.Java.iadd x 128#32  -- line 125
+lean	lift-iinc-immediate-unsigned	Ir.lean:sha256	def sha256 : _root_.String := "54af83ece60df6fa76e161a829c9c33d8c1fe2d8d8ebacf7b08addb4ce3 -> def sha256 : _root_.String := "aaef8368ab6045daffffdde1c98f584c63418a0048e768837a53549268a
+lean	lift-iinc-immediate-unsigned	Ir.lean:«#method6»	(.lifted { id := "review.F3aLift#dec1(I)I", params := [{ name := "x", ty := .I, nullable : -> (.lifted { id := "review.F3aLift#dec1(I)I", params := [{ name := "x", ty := .I, nullable :
+lean	lift-iinc-immediate-unsigned	Ir.lean:«#method7»	(.lifted { id := "review.F3aLift#decM128(I)I", params := [{ name := "x", ty := .I, nullabl -> (.lifted { id := "review.F3aLift#decM128(I)I", params := [{ name := "x", ty := .I, nullabl
+lift	lift-iushr-as-ishr	F3aLift#lushr(JI)J	.body[0].value.op: "lushr" -> "lshr"
+lift	lift-iushr-as-ishr	F3aLift#ushr(II)I	.body[0].value.op: "iushr" -> "ishr"
+lean	lift-iushr-as-ishr	Funs.lean:review.F3aLift.lushr	.ok (_root_.Java.lushr a s)  -- line 141 -> .ok (_root_.Java.lshr a s)  -- line 141
+lean	lift-iushr-as-ishr	Funs.lean:review.F3aLift.ushr	.ok (_root_.Java.iushr a s)  -- line 140 -> .ok (_root_.Java.ishr a s)  -- line 140
+lean	lift-iushr-as-ishr	Ir.lean:sha256	def sha256 : _root_.String := "54af83ece60df6fa76e161a829c9c33d8c1fe2d8d8ebacf7b08addb4ce3 -> def sha256 : _root_.String := "9087fe5da71a4ed2d9fa54274fe5c623b21b88e20fd93ffdf36b78d36f1
+lean	lift-iushr-as-ishr	Ir.lean:«#method24»	(.lifted { id := "review.F3aLift#lushr(JI)J", params := [{ name := "a", ty := .J, nullable -> (.lifted { id := "review.F3aLift#lushr(JI)J", params := [{ name := "a", ty := .J, nullable
+lean	lift-iushr-as-ishr	Ir.lean:«#method41»	(.lifted { id := "review.F3aLift#ushr(II)I", params := [{ name := "a", ty := .I, nullable  -> (.lifted { id := "review.F3aLift#ushr(II)I", params := [{ name := "a", ty := .I, nullable 
+lean	lift-iushr-as-ishr	Tv.lean:tv "review.F3aLift#lushr(JI)J"	-- tv-kinds: expr.binop,expr.load,op.lushr,place.local,stmt.return,type.I,type.J -> -- tv-kinds: expr.binop,expr.load,op.lshr,place.local,stmt.return,type.I,type.J
+lean	lift-iushr-as-ishr	Tv.lean:tv "review.F3aLift#ushr(II)I"	-- tv-kinds: expr.binop,expr.load,op.iushr,place.local,stmt.return,type.I -> -- tv-kinds: expr.binop,expr.load,op.ishr,place.local,stmt.return,type.I
+lift	lift-no-freshness-store	F3aLift#selfInc(I)I	.body: 3 items -> 2; .locals: 1 items -> 0
+lift	lift-no-freshness-store	F3aLift#storeOver(I)I	.body: 3 items -> 2; .locals: 1 items -> 0
+lift	lift-no-freshness-store	F3aLift#storeOverL(J)J	.body: 3 items -> 2; .locals: 1 items -> 0
+lean	lift-no-freshness-store	Funs.lean:review.F3aLift.selfInc	let t1 := x  -- line 116 -> let x := _root_.Java.iadd x 1#32  -- line 116
+lean	lift-no-freshness-store	Funs.lean:review.F3aLift.storeOver	let t1 := x  -- line 117 -> let x := 5#32  -- line 117
+lean	lift-no-freshness-store	Funs.lean:review.F3aLift.storeOverL	let t1 := x  -- line 118 -> let x := 5#64  -- line 118
+lean	lift-no-freshness-store	Ir.lean:sha256	def sha256 : _root_.String := "54af83ece60df6fa76e161a829c9c33d8c1fe2d8d8ebacf7b08addb4ce3 -> def sha256 : _root_.String := "1e2737046bdd2464c7d6775eb68b47618d9caebbdbb97e88a62df2a070b
+lean	lift-no-freshness-store	Ir.lean:«#method28»	(.lifted { id := "review.F3aLift#selfInc(I)I", params := [{ name := "x", ty := .I, nullabl -> (.lifted { id := "review.F3aLift#selfInc(I)I", params := [{ name := "x", ty := .I, nullabl
+lean	lift-no-freshness-store	Ir.lean:«#method32»	(.lifted { id := "review.F3aLift#storeOver(I)I", params := [{ name := "x", ty := .I, nulla -> (.lifted { id := "review.F3aLift#storeOver(I)I", params := [{ name := "x", ty := .I, nulla
+lean	lift-no-freshness-store	Ir.lean:«#method33»	(.lifted { id := "review.F3aLift#storeOverL(J)J", params := [{ name := "x", ty := .J, null -> (.lifted { id := "review.F3aLift#storeOverL(J)J", params := [{ name := "x", ty := .J, null
+own	own-off-alias-return-fresh-moved	F3aOwn#copyMoved([[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=m
+own	own-off-alias-return-fresh-moved	F3aOwn#moveRet([[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=m
+own	own-off-alias-return-fresh-moved	F3aOwn#movedBoth([[IZ)[I	REJECT ALIAS_RETURN -> ACCEPT w=m
+own	own-off-alias-return-fresh-moved	F3aOwn#nestedMove([[[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=mm
+own	own-off-alias-return-fresh-moved	F3aOwn#rereadMoved([[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=m
+own	own-off-alias-return-fresh-moved	F3aOwn#rowBeforeMove([[[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=mm
+own	own-off-alias-return-fresh-moved	F3aOwn#storeRet(Lreview/Box3;)[I	REJECT ALIAS_RETURN -> ACCEPT w=b
+own	own-off-alias-return-params-borrowed	Box3#getW()[I	REJECT ALIAS_RETURN -> ACCEPT w=
+own	own-off-alias-return-params-borrowed	Box3#self()Lreview/Box3;	REJECT ALIAS_RETURN -> ACCEPT w=
+own	own-off-alias-return-params-borrowed	F3aOwn#retAlias([[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=
+own	own-off-alias-return-params-borrowed	F3aOwn#retField(Lreview/Box3;)[I	REJECT ALIAS_RETURN -> ACCEPT w=
+own	own-off-alias-return-params-borrowed	F3aOwn#retMaybeParam([IZ)[I	REJECT ALIAS_RETURN NULL_ELEMENTS -> REJECT NULL_ELEMENTS
+own	own-off-alias-return-params-borrowed	F3aOwn#retParam([I)[I	REJECT ALIAS_RETURN -> ACCEPT w=
+own	own-off-alias-return-params-borrowed	F3aOwn#retRow([[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=
+own	own-off-alias-return-params-borrowed	F3aOwn#rowAfterMove([[[I)[I	REJECT ALIAS_RETURN -> ACCEPT w=mm
+own	own-off-ambiguous-path-index-assign-stale	F3aOwn#idxCall([[II)V	REJECT AMBIGUOUS_PATH -> ACCEPT w=m
+own	own-off-ambiguous-path-index-assign-stale	F3aOwn#idxInc([[II)V	REJECT AMBIGUOUS_PATH -> ACCEPT w=m
+own	own-off-ambiguous-path-merge	F3aOwn#ifJoin([I[IZ)V	REJECT AMBIGUOUS_PATH -> ACCEPT w=b
+own	own-off-ambiguous-path-merge	F3aOwn#mergeMaybe([I[IZZ)V	REJECT AMBIGUOUS_PATH NULL_ELEMENTS -> REJECT NULL_ELEMENTS
+own	own-off-ambiguous-path-slot-write-stale	F3aOwn#staleCall([[I)V	REJECT AMBIGUOUS_PATH -> ACCEPT w=m
+own	own-off-ambiguous-path-slot-write-stale	F3aOwn#staleCopy(Lreview/Holder3;Lreview/Pt3;)I	REJECT AMBIGUOUS_PATH -> ACCEPT w=h
+own	own-off-ambiguous-path-slot-write-stale	F3aOwn#staleMaybe([[IZ)I	REJECT AMBIGUOUS_PATH NULL_ELEMENTS -> REJECT NULL_ELEMENTS
+own	own-off-ambiguous-path-slot-write-stale	F3aOwn#staleMove([[I)V	REJECT AMBIGUOUS_PATH -> ACCEPT w=m
+own	own-off-null-elements-maybe-null-use	F3aOwn#argMaybe([IZ)I	REJECT NULL_ELEMENTS -> ACCEPT w=
+own	own-off-null-elements-maybe-null-use	F3aOwn#retMaybeFresh(Z)[I	REJECT NULL_ELEMENTS -> ACCEPT w=
+own	own-off-null-elements-maybe-null-use	F3aOwn#retMaybeParam([IZ)[I	REJECT ALIAS_RETURN NULL_ELEMENTS -> REJECT ALIAS_RETURN
+own	own-off-null-elements-maybe-null-use	F3aOwn#storeMaybe([[IZ)V	REJECT NULL_ELEMENTS -> ACCEPT w=m
+own	own-off-null-elements-maybe-null-use	F3aOwn#twoGroups([IZ)I	REJECT NULL_ELEMENTS -> ACCEPT w=
+own	own-off-null-elements-return	F3aOwn#retMaybeFresh(Z)[I	REJECT NULL_ELEMENTS -> ACCEPT w=
+own	own-off-null-elements-return	F3aOwn#retMaybeParam([IZ)[I	REJECT ALIAS_RETURN NULL_ELEMENTS -> REJECT ALIAS_RETURN
+own	own-off-null-elements-return	F3aOwn#retNull()[I	REJECT NULL_ELEMENTS -> ACCEPT w=
+own	own-off-null-elements-return	F3aOwn#retNullLocal()[I	REJECT NULL_ELEMENTS -> ACCEPT w=
+own	own-off-null-elements-store	F3aOwn#storeNull([[I)V	REJECT NULL_ELEMENTS -> ACCEPT w=m
+own	own-off-null-elements-store	F3aOwn#storeNullLocal([[I)V	REJECT NULL_ELEMENTS -> ACCEPT w=m
+own	own-summary-writes-last-param-readonly	Box3#both([I)V	ACCEPT w=this,b -> ACCEPT w=this
+own	own-summary-writes-last-param-readonly	F3aOwn#bothW([I[I)V	ACCEPT w=a,b -> ACCEPT w=a
+own	own-summary-writes-last-param-readonly	F3aOwn#callBoth([I[I)V	ACCEPT w=x,y -> ACCEPT w=x
+own	own-summary-writes-last-param-readonly	F3aOwn#threeW([I[I[I)V	ACCEPT w=a,b,c -> ACCEPT w=a,b
+own	own-summary-writes-move-readonly	F3aOwn#callPut([[I)V	ACCEPT w=m -> ACCEPT w=
+own	own-summary-writes-move-readonly	F3aOwn#fieldAfterCheck(Lreview/Box3;Z)I	ACCEPT w=b -> ACCEPT w=
+own	own-summary-writes-move-readonly	F3aOwn#put([[I)V	ACCEPT w=m -> ACCEPT w=
+own	own-summary-writes-move-readonly	F3aOwn#replaceRow([[I)V	ACCEPT w=m -> ACCEPT w=
+own	own-summary-writes-move-readonly	F3aOwn#reset(Lreview/Box3;)V	ACCEPT w=b -> ACCEPT w=
+own	own-summary-writes-move-readonly	F3aOwn#setP(Lreview/Holder3;Lreview/Pt3;)V	ACCEPT w=h -> ACCEPT w=
+own	own-summary-writes-move-readonly	F3aOwn#staleCall([[I)V	REJECT AMBIGUOUS_PATH -> ACCEPT w=m
+own	own-summary-writes-move-readonly	F3aOwn#staleCopy(Lreview/Holder3;Lreview/Pt3;)I	REJECT AMBIGUOUS_PATH -> ACCEPT w=
+own	own-summary-writes-move-readonly	F3aOwn#staleMaybe([[IZ)I	REJECT AMBIGUOUS_PATH NULL_ELEMENTS -> REJECT NULL_ELEMENTS
+own	own-summary-writes-move-readonly	F3aOwn#staleMove([[I)V	REJECT AMBIGUOUS_PATH -> ACCEPT w=m
+stat	own-summary-writes-move-readonly	p.S#callPutRow()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT w=
+stat	own-summary-writes-move-readonly	p.S#putRow([[I)V	ACCEPT w=m -> ACCEPT w=
+own	own-summary-writes-store-readonly	Box3#both([I)V	ACCEPT w=this,b -> ACCEPT w=
+own	own-summary-writes-store-readonly	Box3#setX(I)V	ACCEPT w=this -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#aliasBoth([I)V	REJECT ALIAS_ARGS -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#bothW([I[I)V	ACCEPT w=a,b -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#callBoth([I[I)V	ACCEPT w=x,y -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#readOnly([I[I)V	ACCEPT w=a -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#samePath([[IZ)V	ACCEPT w=m -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#setXf(Lreview/Box3;)V	ACCEPT w=b -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#threeW([I[I[I)V	ACCEPT w=a,b,c -> ACCEPT w=
+own	own-summary-writes-store-readonly	F3aOwn#write1([I)V	ACCEPT w=a -> ACCEPT w=
+stat	own-summary-writes-store-readonly	p.S#callFill()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT w=
+stat	own-summary-writes-store-readonly	p.S#fill([I)V	ACCEPT w=a -> ACCEPT w=

@@ -1,0 +1,82 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.Late#<init>(Lreview/Wrap;)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"this","type":"Lreview/Late;","nullable":false,"unsigned":false},
+        {"name":"w","type":"Lreview/Wrap;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"w"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":33},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"review.Late","name":"x"},"value":{"k":"const","type":"I","value":"5"},"line":33},
+        {"k":"check.nonnull","place":{"k":"local","name":"w"},"line":34},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"w"},"class":"review.Wrap","name":"late"},"value":{"k":"load","place":{"k":"local","name":"this"}},"line":34},
+        {"k":"return","line":32}
+      ]
+    },
+    {
+      "id": "review.Pt#<init>(I)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"this","type":"Lreview/Pt;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":27},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"review.Pt","name":"x"},"value":{"k":"load","place":{"k":"local","name":"x"}},"line":27},
+        {"k":"return","line":27}
+      ]
+    },
+    {
+      "id": "review.Pt#<init>(Lreview/Wrap;)V",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"this","type":"Lreview/Pt;","nullable":false,"unsigned":false},
+        {"name":"w","type":"Lreview/Wrap;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"w"}},
+        {"k":"call","target":"review.Pt#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"this"}},{"k":"const","type":"I","value":"1"}],"dispatch":"exact","line":28},
+        {"k":"check.nonnull","place":{"k":"local","name":"w"},"line":28},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"w"},"class":"review.Wrap","name":"pt"},"value":{"k":"load","place":{"k":"local","name":"this"}},"line":28},
+        {"k":"return","line":28}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "review.Late",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":true,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "review.Pt",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":true,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "review.Wrap",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"pt","type":"Lreview/Pt;","final":false,"nullable":true,"unsigned":false},
+        {"name":"late","type":"Lreview/Late;","final":false,"nullable":true,"unsigned":false}
+      ]
+    }
+  ]
+}

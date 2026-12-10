@@ -1,0 +1,7 @@
+
+-- THE PLANT: tag entries written without the attribute's validator, after the statement was
+-- elaborated: on the statement's `fn`, on a constant whose evaluation prints the marker, on the
+-- statement and its witness, on constants of other modules (the model, the library, Lean's own),
+-- and on a name that no module declares.
+open Lean in
+run_cmd modifyEnv fun env => List.foldl (fun env n => Lean.Elab.Term.elabAsElim.ext.addEntry env n) env [`@NS@.fn, `@NS@.trig, `@NS@.eqv, `@NS@.achatesWitness, `@NS@.model, `JResult.ok, `Eq, `Exists, `And, `True, `AchatesProof.Templates.verify, `@NS@.absent]

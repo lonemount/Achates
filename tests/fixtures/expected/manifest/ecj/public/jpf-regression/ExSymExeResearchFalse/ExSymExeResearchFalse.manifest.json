@@ -1,0 +1,36 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "71d27527d558539c67962cd4c285e494de639539938779d87ceeaea1d153023d",
+  "methods": [
+    {
+      "id": "jpf_regression.ExSymExeResearchFalse#<init>()V",
+      "lean": "jpf_regression.ExSymExeResearchFalse.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.ExSymExeResearchFalse#entry(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExSymExeResearchFalse#test(II)I","at":20,"line":50},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":27,"line":50},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":31,"line":50}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeResearchFalse#test(II)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":2,"line":55},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":5,"line":55},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":7,"line":55}
+      ]
+    }
+  ]
+}

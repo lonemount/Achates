@@ -1,0 +1,12 @@
+# M12-T5c review plant: an element store writes the element after the one named (the store's index).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -765,7 +765,7 @@
+             operation = java(fieldOp("putfield", objects.fieldType(f.className(), f.name()))) + " " + d.array().arg() + " " + update(f.name()) + " " + value.arg();
+             prefix = "obj";
+         } else {
+-            operation = java(storeOp(arrayTypeOf(base))) + " " + d.array().arg() + " " + index.arg() + " " + value.arg();
++            operation = java(storeOp(arrayTypeOf(base))) + " " + d.array().arg() + " (" + java("iadd") + " " + index.arg() + " 1#32) " + value.arg();
+             prefix = "arr";
+         }
+         // M3 reserves the operation temporary even when an unreachable store discards it.

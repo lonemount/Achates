@@ -1,0 +1,54 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Flow.java b/frontend/emit/src/main/java/achates/emit/Flow.java
+index 397f8604..11d56689 100644
+--- a/frontend/emit/src/main/java/achates/emit/Flow.java
++++ b/frontend/emit/src/main/java/achates/emit/Flow.java
+@@ -316,9 +316,9 @@ final class Flow {
+                 } else {
+                     reads(r.value(), u);
+                 }
+-                heap.returned.forEach(w -> u.set(var(w.name())));
++                heap.returned.forEach(w -> u.set(var(heap.returnName(w))));
+             }
+-            case Ir.ReturnVoid r -> heap.returned.forEach(w -> u.set(var(w.name())));
++            case Ir.ReturnVoid r -> heap.returned.forEach(w -> u.set(var(heap.returnName(w))));
+             default -> throw new IllegalStateException("internal: " + s.getClass().getSimpleName() + " is not a simple statement");
+         }
+         return u;
+diff --git a/frontend/emit/src/main/java/achates/emit/Heap.java b/frontend/emit/src/main/java/achates/emit/Heap.java
+index 8f6df4b3..a5d5f519 100644
+--- a/frontend/emit/src/main/java/achates/emit/Heap.java
++++ b/frontend/emit/src/main/java/achates/emit/Heap.java
+@@ -159,6 +159,11 @@ final class Heap {
+         returned = List.copyOf(w);
+     }
+ 
++    String returnName(RootVar w) {
++        return !ObjectTypes.constructor(method) && w.root().parameter() && w.root().index() == 0
++                && method.hasReceiver() ? method.params().get(0).name() : w.name();
++    }
++
+     /** The heap of a method that has no reference to follow: no entry of a resolution, no root, no written parameter. */
+     static Heap none(Ir.Lifted method) {
+         return new Heap(method, new MethodResolution(method.id(), new java.util.TreeMap<>()), List.of());
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+index 2a03ce76..dc4037e1 100644
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -244,7 +244,7 @@ final class Translator {
+                 parts.add(value.s());
+             }
+             for (Heap.RootVar w : heap.returned) {
+-                parts.add(scope.get(w.name()));
++                parts.add(scope.get(heap.returnName(w)));
+             }
+             String tuple = switch (parts.size()) {
+                 case 0 -> "()";
+@@ -932,7 +932,7 @@ final class Translator {
+     /** What is live at a {@code return}: the roots of the written parameters, which the function hands back. */
+     private BitSet returnLive() {
+         BitSet b = new BitSet();
+-        heap.returned.forEach(w -> b.set(flow.var(w.name())));
++        heap.returned.forEach(w -> b.set(flow.var(heap.returnName(w))));
+         return b;
+     }
+ 

@@ -1,0 +1,37 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "64032a2a2669a879426ff467c02b126b0a0bb00dde8cde6924295271c77d8a37",
+  "methods": [
+    {
+      "id": "jpf_regression.ExSymExeTestClassFieldsFalse#<init>()V",
+      "lean": "jpf_regression.ExSymExeTestClassFieldsFalse.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.ExSymExeTestClassFieldsFalse#entry(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExSymExeTestClassFieldsFalse#test(I)V","at":8,"line":54}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeTestClassFieldsFalse#test(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MUTABLE_STATIC","at":0,"line":58},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":18,"line":59},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":22,"line":59},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":26,"line":61},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":29,"line":61},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":31,"line":61}
+      ]
+    }
+  ]
+}

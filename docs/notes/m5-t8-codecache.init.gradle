@@ -1,0 +1,13 @@
+// Diagnostics for M5-T8's two structure deepTest runs; no other task is changed.
+gradle.projectsEvaluated {
+    def structure = gradle.rootProject.findProject(':frontend:structure')
+    if (structure != null) {
+        structure.tasks.named('deepTest', org.gradle.api.tasks.testing.Test) {
+            jvmArgs '-XX:+PrintCodeCache', '-Xlog:codecache*=info:stdout:uptime,level,tags'
+            testLogging {
+                events 'started', 'passed', 'failed', 'skipped'
+                showStandardStreams = true
+            }
+        }
+    }
+}

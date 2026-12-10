@@ -1,0 +1,109 @@
+diff --git a/mutation/patches/own-off-alias-return-fresh-moved.patch b/mutation/patches/own-off-alias-return-fresh-moved.patch
+index 9225e7f5f..7979df7e0 100644
+--- a/mutation/patches/own-off-alias-return-fresh-moved.patch
++++ b/mutation/patches/own-off-alias-return-fresh-moved.patch
+@@ -39 +39 @@ index d43299f..420e991 100644
+-@@ -713,5 +713,5 @@ final class MethodAnalysis {
++@@ -780,5 +780,5 @@ final class MethodAnalysis {
+@@ -46 +46 @@ index d43299f..420e991 100644
+-@@ -1052,5 +1052,5 @@ final class MethodAnalysis {
++@@ -1202,5 +1202,5 @@ final class MethodAnalysis {
+@@ -52 +52 @@ index d43299f..420e991 100644
+-     }
++         return tj2(rewrittenState, st, q, moved);
+diff --git a/mutation/patches/own-off-alias-return-params-borrowed.patch b/mutation/patches/own-off-alias-return-params-borrowed.patch
+index be026aa4f..63f48af9e 100644
+--- a/mutation/patches/own-off-alias-return-params-borrowed.patch
++++ b/mutation/patches/own-off-alias-return-params-borrowed.patch
+@@ -39 +39 @@ index d43299f..fd07288 100644
+-@@ -713,5 +713,5 @@ final class MethodAnalysis {
++@@ -780,5 +780,5 @@ final class MethodAnalysis {
+@@ -46 +46 @@ index d43299f..fd07288 100644
+-@@ -1052,5 +1052,5 @@ final class MethodAnalysis {
++@@ -1202,5 +1202,5 @@ final class MethodAnalysis {
+@@ -52 +52 @@ index d43299f..fd07288 100644
+-     }
++         return tj2(rewrittenState, st, q, moved);
+diff --git a/mutation/patches/own-off-alias-store-fresh-allocations.patch b/mutation/patches/own-off-alias-store-fresh-allocations.patch
+index 5a46f807a..e8801b0bc 100644
+--- a/mutation/patches/own-off-alias-store-fresh-allocations.patch
++++ b/mutation/patches/own-off-alias-store-fresh-allocations.patch
+@@ -5 +5 @@ index 843e6f6..1df27ed 100644
+-@@ -124,6 +124,7 @@ final class MethodAnalysis {
++@@ -133,6 +133,7 @@ final class MethodAnalysis {
+@@ -13,2 +13,2 @@ index 843e6f6..1df27ed 100644
+-@@ -905,6 +906,12 @@ final class MethodAnalysis {
+-                 Path pt = bt.path();
++@@ -996,6 +997,12 @@ final class MethodAnalysis {
++                 movedValue = pt;
+@@ -26 +26 @@ index 843e6f6..1df27ed 100644
+-@@ -1032,6 +1039,7 @@ final class MethodAnalysis {
++@@ -1184,6 +1191,7 @@ final class MethodAnalysis {
+@@ -33 +33 @@ index 843e6f6..1df27ed 100644
+-         return st.mapAll(b -> {
++         State rewrittenState = st.mapAll(b -> {
+diff --git a/mutation/patches/own-off-alias-store-params-borrowed.patch b/mutation/patches/own-off-alias-store-params-borrowed.patch
+index cdcc4ffb0..fcefe1491 100644
+--- a/mutation/patches/own-off-alias-store-params-borrowed.patch
++++ b/mutation/patches/own-off-alias-store-params-borrowed.patch
+@@ -5 +5 @@ index 843e6f6..b3c7fea 100644
+-@@ -124,6 +124,7 @@ final class MethodAnalysis {
++@@ -133,6 +133,7 @@ final class MethodAnalysis {
+@@ -13,2 +13,2 @@ index 843e6f6..b3c7fea 100644
+-@@ -905,6 +906,12 @@ final class MethodAnalysis {
+-                 Path pt = bt.path();
++@@ -996,6 +997,12 @@ final class MethodAnalysis {
++                 movedValue = pt;
+@@ -26 +26 @@ index 843e6f6..b3c7fea 100644
+-@@ -1032,6 +1039,7 @@ final class MethodAnalysis {
++@@ -1184,6 +1191,7 @@ final class MethodAnalysis {
+@@ -33 +33 @@ index 843e6f6..b3c7fea 100644
+-         return st.mapAll(b -> {
++         State rewrittenState = st.mapAll(b -> {
+diff --git a/mutation/patches/own-statics-store-into-owned-tree-allowed.patch b/mutation/patches/own-statics-store-into-owned-tree-allowed.patch
+index 2bc74d2e2..94d5c0e9f 100644
+--- a/mutation/patches/own-statics-store-into-owned-tree-allowed.patch
++++ b/mutation/patches/own-statics-store-into-owned-tree-allowed.patch
+@@ -4,2 +4 @@ diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/fronte
+-@@ -926,7 +926,7 @@
+-                     return st;
++@@ -994,7 +994,7 @@
+@@ -7,0 +7 @@ diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/fronte
++                 movedValue = pt;
+@@ -13 +13 @@ diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/fronte
+-@@ -995,7 +995,7 @@
++@@ -1067,7 +1067,7 @@
+diff --git a/mutation/patches/own-summary-drop-callee-writes.patch b/mutation/patches/own-summary-drop-callee-writes.patch
+index 5a97f0a72..7df936084 100644
+--- a/mutation/patches/own-summary-drop-callee-writes.patch
++++ b/mutation/patches/own-summary-drop-callee-writes.patch
+@@ -5,2 +5,2 @@ index 1e815743..49efb3c0 100644
+-@@ -472,9 +472,7 @@ final class MethodAnalysis {
+-             if (p != null) {
++@@ -613,9 +613,7 @@ final class MethodAnalysis {
++             if (p != null && formedAt(params, w.param(), p, w.steps())) {
+diff --git a/mutation/patches/own-summary-drop-receiver-writes.patch b/mutation/patches/own-summary-drop-receiver-writes.patch
+index f213eabe9..b08a2f4c9 100644
+--- a/mutation/patches/own-summary-drop-receiver-writes.patch
++++ b/mutation/patches/own-summary-drop-receiver-writes.patch
+@@ -5,2 +5,2 @@ index 1e815743..1bfa43b3 100644
+-@@ -472,7 +472,7 @@ final class MethodAnalysis {
+-             if (p != null) {
++@@ -613,7 +613,7 @@ final class MethodAnalysis {
++             if (p != null && formedAt(params, w.param(), p, w.steps())) {
+diff --git a/mutation/patches/own-summary-writes-move-readonly.patch b/mutation/patches/own-summary-writes-move-readonly.patch
+index d1fb709f7..5b8db32f8 100644
+--- a/mutation/patches/own-summary-writes-move-readonly.patch
++++ b/mutation/patches/own-summary-writes-move-readonly.patch
+@@ -5 +5 @@ index d43299f..5f79f26 100644
+-@@ -995,8 +995,8 @@ final class MethodAnalysis {
++@@ -1147,8 +1147,8 @@ final class MethodAnalysis {
+@@ -16 +16 @@ index d43299f..5f79f26 100644
+-@@ -1032,7 +1032,7 @@ final class MethodAnalysis {
++@@ -1184,7 +1184,7 @@ final class MethodAnalysis {
+@@ -23 +23 @@ index d43299f..5f79f26 100644
+-         return st.mapAll(b -> {
++         State rewrittenState = st.mapAll(b -> {
+@@ -25 +25 @@ index d43299f..5f79f26 100644
+-@@ -1041,7 +1041,7 @@ final class MethodAnalysis {
++@@ -1193,7 +1193,7 @@ final class MethodAnalysis {

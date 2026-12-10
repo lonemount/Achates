@@ -1,0 +1,122 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnIdentityNullTest#boxNull(Lownership/Box;)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Lownership/Box;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"0"}},"line":36}
+          ],
+          "else": [],
+          "line": 36
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"1"}},"line":36}
+      ]
+    },
+    {
+      "id": "ownership.OwnIdentityNullTest#boxSet(Lownership/Box;)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Lownership/Box;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"0"}},"line":38}
+          ],
+          "else": [],
+          "line": 38
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"1"}},"line":38}
+      ]
+    },
+    {
+      "id": "ownership.OwnIdentityNullTest#guard([I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":32}
+          ],
+          "else": [],
+          "line": 32
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":33},
+        {"k":"return","value":{"k":"alen","array":{"k":"local","name":"a"}},"line":33}
+      ]
+    },
+    {
+      "id": "ownership.OwnIdentityNullTest#isNull([I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":23}
+          ],
+          "else": [],
+          "line": 22
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":22}
+      ]
+    },
+    {
+      "id": "ownership.OwnIdentityNullTest#isSet([I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":28}
+          ],
+          "else": [],
+          "line": 27
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":27}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "ownership.Box",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":false,"nullable":false,"unsigned":false},
+        {"name":"w","type":"[I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

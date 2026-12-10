@@ -1,0 +1,21 @@
+# run.sh drives the installed CLI through bin/achates (cli) on the one declared fixture, which it compiles with the pinned javac
+# as `achates fixtures build` does, and compares each extract's document with that fixture's golden IR. It reads the JVM's
+# environment from /proc. No other fixture, no other golden, no compiler but javac.
+cli
+fixture tests/fixtures/java/tricky/AlgoPopCount.java
+output ir javac tests/fixtures/java/tricky/AlgoPopCount.java
+# H1 to H3: a copy of bin/achates in a scratch root with a planted install (no build, no JVM)
+# --deep, D1 to D9: a copy of the build's sources (what bin/achates's rebuild reads), built by the copy's own launcher (D5: by its gradlew)
+path bin/achates
+path gradlew
+path gradle
+path build-logic
+path frontend
+path generator
+path mutation
+path build.gradle.kts
+path settings.gradle.kts
+path gradle.properties
+path versions.toml
+# (gradlew reads scripts/gradle-env.sh; the build's VerifyClasses task reads scripts/jar-complete.sh)
+path scripts

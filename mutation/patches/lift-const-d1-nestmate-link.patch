@@ -1,0 +1,15 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -41,7 +41,10 @@
+         FieldNode field = holder.fields.stream().filter(f -> f.name.equals(read.name) && f.desc.equals(read.desc)).findFirst().orElse(null);
+         boolean samePackage = packageOf(reader.name).equals(packageOf(holder.name));
+         if (field == null || (holder.access & Opcodes.ACC_PUBLIC) == 0 && !samePackage
+-                || !access(reader.name, holder.name, field.access, samePackage)) {
++                || !(access(reader.name, holder.name, field.access, samePackage)
++                    || (field.access & Opcodes.ACC_PRIVATE) != 0
++                    && java.util.Objects.equals(reader.nestHostClass == null ? reader.name : reader.nestHostClass,
++                            holder.nestHostClass == null ? holder.name : holder.nestHostClass))) {
+             return one("UNSUPPORTED_INSN", "getstatic");
+         }
+         // D2's stages are ordered: flags, descriptor, class shape, writer scan.

@@ -1,0 +1,20 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+index c99bf655..b78aaafb 100644
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -1027,7 +1027,6 @@ final class Translator {
+             throw fail(i, Refusal.mnemonic(op) + " on an array of type " + a.type());
+         }
+         out.add(new Ir.CheckNonNull(a.place(), line()));
+-        out.add(new Ir.CheckIndex(a.place(), index.expr, line()));
+         String temporary = names.fresh("t" + (++temporaries));
+         boolean opaque = array.form == Form.OPAQUE;
+         Ir.Type access = opaque ? Ir.Type.I : a.type().access();
+@@ -1057,7 +1056,6 @@ final class Translator {
+             }
+         }
+         out.add(new Ir.CheckNonNull(a.place(), line()));
+-        out.add(new Ir.CheckIndex(a.place(), index.expr, line()));
+         out.add(new Ir.Store(new Ir.ElemPlace(a.place(), index.expr), value.expr, line()));
+     }
+ 

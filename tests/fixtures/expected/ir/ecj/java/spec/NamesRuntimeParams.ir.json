@@ -1,0 +1,128 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.NamesRuntimeParams#allTypes(IIIIII)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"JByte","type":"I","nullable":false,"unsigned":false},
+        {"name":"JShort","type":"I","nullable":false,"unsigned":false},
+        {"name":"JChar","type":"I","nullable":false,"unsigned":false},
+        {"name":"JBool","type":"I","nullable":false,"unsigned":false},
+        {"name":"Unit","type":"I","nullable":false,"unsigned":false},
+        {"name":"JExn","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"binop","op":"iadd","left":{"k":"binop","op":"isub","left":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"JByte"}},"right":{"k":"binop","op":"imul","left":{"k":"const","type":"I","value":"3"},"right":{"k":"load","place":{"k":"local","name":"JShort"}}}},"right":{"k":"binop","op":"ishl","left":{"k":"load","place":{"k":"local","name":"JChar"}},"right":{"k":"const","type":"I","value":"2"}}},"right":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"JBool"}},"right":{"k":"load","place":{"k":"local","name":"Unit"}}}},"right":{"k":"load","place":{"k":"local","name":"JExn"}}},"line":20}
+      ]
+    },
+    {
+      "id": "spec.NamesRuntimeParams#divJava(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"Java","type":"I","nullable":false,"unsigned":false},
+        {"name":"JInt","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"JInt"}},"line":15},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"Java"}},"right":{"k":"load","place":{"k":"local","name":"JInt"}}},"line":15}
+      ]
+    },
+    {
+      "id": "spec.NamesRuntimeParams#divLong(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"JLong","type":"J","nullable":false,"unsigned":false},
+        {"name":"JResult","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"JResult"}},"line":17},
+        {"k":"return","value":{"k":"binop","op":"ldiv","left":{"k":"load","place":{"k":"local","name":"JLong"}},"right":{"k":"load","place":{"k":"local","name":"JResult"}}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.NamesRuntimeParams#localDivision(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"Java","type":"I"},
+        {"name":"JInt","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"Java","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}},"line":28},
+        {"k":"assign","local":"JInt","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"I","value":"1"}},"line":29},
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"JInt"}},"line":30},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"Java"}},"right":{"k":"load","place":{"k":"local","name":"JInt"}}},"line":30}
+      ]
+    },
+    {
+      "id": "spec.NamesRuntimeParams#localsJava(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"Java","type":"J"},
+        {"name":"Bridge","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"Java","value":{"k":"binop","op":"lmul","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"31"}},"line":23},
+        {"k":"assign","local":"Bridge","value":{"k":"binop","op":"lsub","left":{"k":"load","place":{"k":"local","name":"Java"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":24},
+        {"k":"return","value":{"k":"binop","op":"lxor","left":{"k":"load","place":{"k":"local","name":"Java"}},"right":{"k":"load","place":{"k":"local","name":"Bridge"}}},"line":25}
+      ]
+    },
+    {
+      "id": "spec.NamesRuntimeParams#remBridge(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"Bridge","type":"I","nullable":false,"unsigned":false},
+        {"name":"Bool","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"Bool"}},"line":16},
+        {"k":"return","value":{"k":"binop","op":"irem","left":{"k":"load","place":{"k":"local","name":"Bridge"}},"right":{"k":"load","place":{"k":"local","name":"Bool"}}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.NamesRuntimeParams#remLong(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"Unit","type":"J","nullable":false,"unsigned":false},
+        {"name":"JExn","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"JExn"}},"line":18},
+        {"k":"return","value":{"k":"binop","op":"lrem","left":{"k":"load","place":{"k":"local","name":"Unit"}},"right":{"k":"load","place":{"k":"local","name":"JExn"}}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.NamesRuntimeParams#widen(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"Bool","type":"I","nullable":false,"unsigned":false},
+        {"name":"JResult","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"lmul","left":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"Bool"}}},"right":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"JResult"}}}}},"line":32}
+      ]
+    }
+  ]
+}

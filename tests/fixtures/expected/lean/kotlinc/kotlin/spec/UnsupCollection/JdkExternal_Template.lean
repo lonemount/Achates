@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.util.ArrayList#size()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupCollectionKt#sizeOfArrayList(Ljava/util/ArrayList;)I at=7 line=23
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.List#size()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupCollectionKt#sizeOfList(Ljava/util/List;)I at=7 line=21
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,1105 @@
+a01_copy_same_array p.G#callCopySame([I)V REJECT [ALIAS_ARGS@1] R=[P0, P0[*]] W=[P0[*]]
+a01_copy_same_array p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a01_copy_same_array FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a01_copy_same_array FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a01_copy_same_array FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a01_copy_same_array FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a01_copy_same_array FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a01_copy_same_array FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a02_sum_same_array_reads_only p.G#callSumSame([I)I ACCEPT reads=[a] writes=[] ret=value assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#sum([I[I)I] R=[P0, P0[*]] W=[]
+a02_sum_same_array_reads_only FACTS p.G#callSumSame([I)I body[0] uses={a=P(0)}
+a02_sum_same_array_reads_only p.G#sum([I[I)I ACCEPT reads=[a, b] writes=[] ret=value assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*], P1, P1[*]] W=[]
+a02_sum_same_array_reads_only FACTS p.G#sum([I[I)I body[0] uses={a=P(0)}
+a02_sum_same_array_reads_only FACTS p.G#sum([I[I)I body[1] uses={a=P(0)}
+a02_sum_same_array_reads_only FACTS p.G#sum([I[I)I body[2] uses={a=P(0)}
+a02_sum_same_array_reads_only FACTS p.G#sum([I[I)I body[3] uses={b=P(1)}
+a02_sum_same_array_reads_only FACTS p.G#sum([I[I)I body[4] uses={b=P(1)}
+a02_sum_same_array_reads_only FACTS p.G#sum([I[I)I body[5] uses={b=P(1)}
+a03_copy_two_constant_rows p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a03_copy_two_constant_rows FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a03_copy_two_constant_rows FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a03_copy_two_constant_rows FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a03_copy_two_constant_rows FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a03_copy_two_constant_rows p.G#copyRows([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#copy([I[I)V] R=[P0, P0[*], P0[*][*]] W=[P0[*][*]]
+a03_copy_two_constant_rows FACTS p.G#copyRows([[I)V body[0] uses={m=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copyRows([[I)V body[1] uses={m=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copyRows([[I)V body[2] uses={m=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copyRows([[I)V body[3] uses={m=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copyRows([[I)V body[4] uses={m=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copyRows([[I)V body[5] uses={m=P(0)}
+a03_copy_two_constant_rows FACTS p.G#copyRows([[I)V body[6] uses={t=P(0)[0], u=P(0)[1]}
+a04_copy_one_constant_row_twice p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a04_copy_one_constant_row_twice FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a04_copy_one_constant_row_twice FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a04_copy_one_constant_row_twice FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a04_copy_one_constant_row_twice FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a04_copy_one_constant_row_twice FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a04_copy_one_constant_row_twice FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a04_copy_one_constant_row_twice p.G#sameRow([[I)V REJECT [ALIAS_ARGS@41] R=[P0, P0[*], P0[*][*]] W=[P0[*][*]]
+a05_copy_rows_i_and_j p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a05_copy_rows_i_and_j FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a05_copy_rows_i_and_j FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a05_copy_rows_i_and_j FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a05_copy_rows_i_and_j FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a05_copy_rows_i_and_j FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a05_copy_rows_i_and_j FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a05_copy_rows_i_and_j p.G#sameRowVar([[III)V REJECT [ALIAS_ARGS@56] R=[P0, P0[*], P0[*][*]] W=[P0[*][*]]
+a05b_copy_rows_i_and_i p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a05b_copy_rows_i_and_i FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a05b_copy_rows_i_and_i FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a05b_copy_rows_i_and_i FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a05b_copy_rows_i_and_i FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a05b_copy_rows_i_and_i FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a05b_copy_rows_i_and_i FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a05b_copy_rows_i_and_i p.G#sameRowVarI([[II)V REJECT [ALIAS_ARGS@71] R=[P0, P0[*], P0[*][*]] W=[P0[*][*]]
+a06_fresh_and_parameter p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a06_fresh_and_parameter FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a06_fresh_and_parameter FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a06_fresh_and_parameter FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a06_fresh_and_parameter FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a06_fresh_and_parameter FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a06_fresh_and_parameter FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a06_fresh_and_parameter p.G#freshAndParam([I)V ACCEPT reads=[a] writes=[] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#copy([I[I)V] R=[P0, P0[*]] W=[]
+a06_fresh_and_parameter FACTS p.G#freshAndParam([I)V body[1] uses={} alloc=A(0)
+a06_fresh_and_parameter FACTS p.G#freshAndParam([I)V body[2] uses={a=P(0), t=A(0)}
+a07_fresh_twice p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a07_fresh_twice FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a07_fresh_twice FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a07_fresh_twice FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a07_fresh_twice FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a07_fresh_twice FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a07_fresh_twice FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a07_fresh_twice p.G#freshTwice()V REJECT [ALIAS_ARGS@93] R=[] W=[]
+a08_two_rows_of_a_fresh_root p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a08_two_rows_of_a_fresh_root FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a08_two_rows_of_a_fresh_root FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a08_two_rows_of_a_fresh_root FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a08_two_rows_of_a_fresh_root FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a08_two_rows_of_a_fresh_root p.G#freshRows()V ACCEPT reads=[] writes=[] ret=void assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#copy([I[I)V] R=[] W=[]
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[2] uses={} alloc=A(0)
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[3] uses={g=A(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[4] uses={g=A(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[5] uses={g=A(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[6] uses={g=A(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[7] uses={g=A(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[8] uses={g=A(0)}
+a08_two_rows_of_a_fresh_root FACTS p.G#freshRows()V body[9] uses={t=A(0)[0], u=A(0)[1]}
+a09_one_row_of_a_fresh_root_twice p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+a09_one_row_of_a_fresh_root_twice FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+a09_one_row_of_a_fresh_root_twice FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+a09_one_row_of_a_fresh_root_twice FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+a09_one_row_of_a_fresh_root_twice FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+a09_one_row_of_a_fresh_root_twice FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+a09_one_row_of_a_fresh_root_twice FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+a09_one_row_of_a_fresh_root_twice p.G#freshRowTwice()V REJECT [ALIAS_ARGS@129] R=[] W=[]
+a10_interior_write_x p.G#interiorWriteX(Lp/Box;)V ACCEPT reads=[b] writes=[b] ret=void assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#writeX(Lp/Box;[I)V] R=[P0.w, P0.w[*]] W=[P0.x]
+a10_interior_write_x FACTS p.G#interiorWriteX(Lp/Box;)V body[0] uses={b=P(0)}
+a10_interior_write_x FACTS p.G#interiorWriteX(Lp/Box;)V body[1] uses={b=P(0)}
+a10_interior_write_x FACTS p.G#interiorWriteX(Lp/Box;)V body[2] uses={b=P(0), t=P(0).w}
+a10_interior_write_x p.G#writeX(Lp/Box;[I)V ACCEPT reads=[a] writes=[b] ret=void assumes=[nonnull(b), nonnull(a), unshared(b), unshared(a), disjoint(b, a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P1, P1[*]] W=[P0.x]
+a10_interior_write_x FACTS p.G#writeX(Lp/Box;[I)V body[0] uses={b=P(0)}
+a10_interior_write_x FACTS p.G#writeX(Lp/Box;[I)V body[1] uses={b=P(0)}
+a10_interior_write_x FACTS p.G#writeX(Lp/Box;[I)V body[2] uses={a=P(1)}
+a10_interior_write_x FACTS p.G#writeX(Lp/Box;[I)V body[3] uses={a=P(1)}
+a10_interior_write_x FACTS p.G#writeX(Lp/Box;[I)V body[4] uses={a=P(1)}
+a11_interior_write_both_rule_3b p.G#interiorWriteBoth(Lp/Box;)V REJECT [ALIAS_ARGS@163] R=[P0.w] W=[P0.w[*], P0.x]
+a11_interior_write_both_rule_3b p.G#writeBoth(Lp/Box;[I)V ACCEPT reads=[a] writes=[b, a] ret=void assumes=[nonnull(b), nonnull(a), unshared(b), unshared(a), disjoint(b, a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P1] W=[P0.x, P1[*]]
+a11_interior_write_both_rule_3b FACTS p.G#writeBoth(Lp/Box;[I)V body[0] uses={b=P(0)}
+a11_interior_write_both_rule_3b FACTS p.G#writeBoth(Lp/Box;[I)V body[1] uses={b=P(0)}
+a11_interior_write_both_rule_3b FACTS p.G#writeBoth(Lp/Box;[I)V body[2] uses={a=P(1)}
+a11_interior_write_both_rule_3b FACTS p.G#writeBoth(Lp/Box;[I)V body[3] uses={a=P(1)}
+a11_interior_write_both_rule_3b FACTS p.G#writeBoth(Lp/Box;[I)V body[4] uses={a=P(1)}
+a12_interior_read_both p.G#interiorReadBoth(Lp/Box;)I ACCEPT reads=[b] writes=[] ret=value assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#readBoth(Lp/Box;[I)I] R=[P0.w, P0.w[*], P0.x] W=[]
+a12_interior_read_both FACTS p.G#interiorReadBoth(Lp/Box;)I body[0] uses={b=P(0)}
+a12_interior_read_both FACTS p.G#interiorReadBoth(Lp/Box;)I body[1] uses={b=P(0)}
+a12_interior_read_both FACTS p.G#interiorReadBoth(Lp/Box;)I body[2] uses={b=P(0), t=P(0).w}
+a12_interior_read_both p.G#readBoth(Lp/Box;[I)I ACCEPT reads=[b, a] writes=[] ret=value assumes=[nonnull(b), nonnull(a), unshared(b), unshared(a), disjoint(b, a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x, P1, P1[*]] W=[]
+a12_interior_read_both FACTS p.G#readBoth(Lp/Box;[I)I body[0] uses={b=P(0)}
+a12_interior_read_both FACTS p.G#readBoth(Lp/Box;[I)I body[1] uses={b=P(0)}
+a12_interior_read_both FACTS p.G#readBoth(Lp/Box;[I)I body[2] uses={a=P(1)}
+a12_interior_read_both FACTS p.G#readBoth(Lp/Box;[I)I body[3] uses={a=P(1)}
+a12_interior_read_both FACTS p.G#readBoth(Lp/Box;[I)I body[4] uses={a=P(1)}
+a13_one_object_write_x_read_w p.G#apartSame(Lp/Box;)I ACCEPT reads=[b] writes=[b] ret=value assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#fieldsApart(Lp/Box;Lp/Box;)I] R=[P0.w, P0.w[*]] W=[P0.x]
+a13_one_object_write_x_read_w FACTS p.G#apartSame(Lp/Box;)I body[0] uses={b=P(0)}
+a13_one_object_write_x_read_w p.G#fieldsApart(Lp/Box;Lp/Box;)I ACCEPT reads=[c] writes=[b] ret=value assumes=[nonnull(b), nonnull(c), unshared(b), unshared(c), disjoint(b, c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P1.w, P1.w[*]] W=[P0.x]
+a13_one_object_write_x_read_w FACTS p.G#fieldsApart(Lp/Box;Lp/Box;)I body[0] uses={b=P(0)}
+a13_one_object_write_x_read_w FACTS p.G#fieldsApart(Lp/Box;Lp/Box;)I body[1] uses={b=P(0)}
+a13_one_object_write_x_read_w FACTS p.G#fieldsApart(Lp/Box;Lp/Box;)I body[2] uses={c=P(1)}
+a13_one_object_write_x_read_w FACTS p.G#fieldsApart(Lp/Box;Lp/Box;)I body[3] uses={c=P(1)}
+a13_one_object_write_x_read_w FACTS p.G#fieldsApart(Lp/Box;Lp/Box;)I body[4] uses={t=P(1).w}
+a13_one_object_write_x_read_w FACTS p.G#fieldsApart(Lp/Box;Lp/Box;)I body[5] uses={t=P(1).w}
+a13_one_object_write_x_read_w FACTS p.G#fieldsApart(Lp/Box;Lp/Box;)I body[6] uses={t=P(1).w}
+a14_one_object_write_x_read_x p.G#fieldsSame(Lp/Box;Lp/Box;)I ACCEPT reads=[c] writes=[b] ret=value assumes=[nonnull(b), nonnull(c), unshared(b), unshared(c), disjoint(b, c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P1.x] W=[P0.x]
+a14_one_object_write_x_read_x FACTS p.G#fieldsSame(Lp/Box;Lp/Box;)I body[0] uses={b=P(0)}
+a14_one_object_write_x_read_x FACTS p.G#fieldsSame(Lp/Box;Lp/Box;)I body[1] uses={b=P(0)}
+a14_one_object_write_x_read_x FACTS p.G#fieldsSame(Lp/Box;Lp/Box;)I body[2] uses={c=P(1)}
+a14_one_object_write_x_read_x FACTS p.G#fieldsSame(Lp/Box;Lp/Box;)I body[3] uses={c=P(1)}
+a14_one_object_write_x_read_x p.G#sameSame(Lp/Box;)I REJECT [ALIAS_ARGS@184] R=[P0.x] W=[P0.x]
+a15_alen_is_a_read_of_the_root p.G#lenOnly([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1] W=[P0[*]]
+a15_alen_is_a_read_of_the_root FACTS p.G#lenOnly([I[I)V body[0] uses={b=P(1)}
+a15_alen_is_a_read_of_the_root FACTS p.G#lenOnly([I[I)V body[1] uses={b=P(1)}
+a15_alen_is_a_read_of_the_root FACTS p.G#lenOnly([I[I)V body[2] uses={a=P(0)}
+a15_alen_is_a_read_of_the_root FACTS p.G#lenOnly([I[I)V body[3] uses={a=P(0)}
+a15_alen_is_a_read_of_the_root FACTS p.G#lenOnly([I[I)V body[4] uses={a=P(0)}
+a15_alen_is_a_read_of_the_root p.G#lenSame([I)V REJECT [ALIAS_ARGS@197] R=[P0] W=[P0[*]]
+a16_nonnull_check_is_no_read p.G#nnOnly([I[I)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+a16_nonnull_check_is_no_read FACTS p.G#nnOnly([I[I)V body[0] uses={b=P(1)}
+a16_nonnull_check_is_no_read FACTS p.G#nnOnly([I[I)V body[1] uses={a=P(0)}
+a16_nonnull_check_is_no_read FACTS p.G#nnOnly([I[I)V body[2] uses={a=P(0)}
+a16_nonnull_check_is_no_read FACTS p.G#nnOnly([I[I)V body[3] uses={a=P(0)}
+a16_nonnull_check_is_no_read p.G#nnSame([I)V ACCEPT reads=[x] writes=[x] ret=void assumes=[nonnull(x), unshared(x), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#nnOnly([I[I)V] R=[P0] W=[P0[*]]
+a16_nonnull_check_is_no_read FACTS p.G#nnSame([I)V body[0] uses={x=P(0)}
+a17_one_value_twice p.G#ptSame(Lp/Pt;)I ACCEPT reads=[p] writes=[] ret=value assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#ptSum(Lp/Pt;Lp/Pt;)I] R=[P0.x, P0.y] W=[]
+a17_one_value_twice FACTS p.G#ptSame(Lp/Pt;)I body[0] uses={p=P(0)}
+a17_one_value_twice p.G#ptSum(Lp/Pt;Lp/Pt;)I ACCEPT reads=[p, q] writes=[] ret=value assumes=[nonnull(p), nonnull(q), unshared(p), unshared(q), disjoint(p, q), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x, P1.y] W=[]
+a17_one_value_twice FACTS p.G#ptSum(Lp/Pt;Lp/Pt;)I body[0] uses={p=P(0)}
+a17_one_value_twice FACTS p.G#ptSum(Lp/Pt;Lp/Pt;)I body[1] uses={p=P(0)}
+a17_one_value_twice FACTS p.G#ptSum(Lp/Pt;Lp/Pt;)I body[2] uses={q=P(1)}
+a17_one_value_twice FACTS p.G#ptSum(Lp/Pt;Lp/Pt;)I body[3] uses={q=P(1)}
+a18_value_part_of_a_written_argument p.G#setPtRead(Lp/Wrap;Lp/Pt;)I ACCEPT reads=[p] writes=[w] ret=value assumes=[nonnull(w), nonnull(p), unshared(w), unshared(p), disjoint(w, p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Pt#<init>(II)V] R=[P1.x] W=[P0.pt]
+a18_value_part_of_a_written_argument FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[0] uses={} alloc=A(0)
+a18_value_part_of_a_written_argument FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[1] uses={q=A(0)}
+a18_value_part_of_a_written_argument FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[2] uses={w=P(0)}
+a18_value_part_of_a_written_argument FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[3] uses={q=A(0), w=P(0)} copy
+a18_value_part_of_a_written_argument FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[4] uses={p=P(1)}
+a18_value_part_of_a_written_argument FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[5] uses={p=P(1)}
+a18_value_part_of_a_written_argument p.G#valueInside(Lp/Wrap;)I ACCEPT reads=[w] writes=[w] ret=value assumes=[nonnull(w), unshared(w), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#setPtRead(Lp/Wrap;Lp/Pt;)I] R=[P0.pt, P0.pt.x] W=[P0.pt]
+a18_value_part_of_a_written_argument FACTS p.G#valueInside(Lp/Wrap;)I body[0] uses={w=P(0)}
+a18_value_part_of_a_written_argument FACTS p.G#valueInside(Lp/Wrap;)I body[1] uses={w=P(0)}
+a18_value_part_of_a_written_argument FACTS p.G#valueInside(Lp/Wrap;)I body[2] uses={q=P(0).pt, w=P(0)}
+a18_value_part_of_a_written_argument p.Pt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+a18_value_part_of_a_written_argument FACTS p.Pt#<init>(II)V body[0] uses={this=P(0)}
+a18_value_part_of_a_written_argument FACTS p.Pt#<init>(II)V body[1] uses={this=P(0)}
+a18_value_part_of_a_written_argument FACTS p.Pt#<init>(II)V body[2] uses={this=P(0)}
+a18_value_part_of_a_written_argument FACTS p.Pt#<init>(II)V body[3] uses={this=P(0)}
+a19_value_local_after_its_slot_is_written p.G#setPtRead(Lp/Wrap;Lp/Pt;)I ACCEPT reads=[p] writes=[w] ret=value assumes=[nonnull(w), nonnull(p), unshared(w), unshared(p), disjoint(w, p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Pt#<init>(II)V] R=[P1.x] W=[P0.pt]
+a19_value_local_after_its_slot_is_written FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[0] uses={} alloc=A(0)
+a19_value_local_after_its_slot_is_written FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[1] uses={q=A(0)}
+a19_value_local_after_its_slot_is_written FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[2] uses={w=P(0)}
+a19_value_local_after_its_slot_is_written FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[3] uses={q=A(0), w=P(0)} copy
+a19_value_local_after_its_slot_is_written FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[4] uses={p=P(1)}
+a19_value_local_after_its_slot_is_written FACTS p.G#setPtRead(Lp/Wrap;Lp/Pt;)I body[5] uses={p=P(1)}
+a19_value_local_after_its_slot_is_written p.G#valueInsideAfter(Lp/Wrap;)I REJECT [AMBIGUOUS_PATH@228, AMBIGUOUS_PATH@229] R=[P0.pt, P0.pt.x] W=[P0.pt]
+a19_value_local_after_its_slot_is_written p.Pt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+a19_value_local_after_its_slot_is_written FACTS p.Pt#<init>(II)V body[0] uses={this=P(0)}
+a19_value_local_after_its_slot_is_written FACTS p.Pt#<init>(II)V body[1] uses={this=P(0)}
+a19_value_local_after_its_slot_is_written FACTS p.Pt#<init>(II)V body[2] uses={this=P(0)}
+a19_value_local_after_its_slot_is_written FACTS p.Pt#<init>(II)V body[3] uses={this=P(0)}
+a20_write_below_a_read_row p.G#copyDeep([[I[I)V ACCEPT reads=[m, r] writes=[m] ret=void assumes=[nonnull(m), nonnull(r), unshared(m), unshared(r), disjoint(m, r), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*], P1, P1[*]] W=[P0[*][*]]
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[0] uses={m=P(0)}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[1] uses={m=P(0)}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[2] uses={m=P(0)}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[3] uses={r=P(1)}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[4] uses={r=P(1)}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[5] uses={r=P(1)}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[6] uses={t=P(0)[0]}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[7] uses={t=P(0)[0]}
+a20_write_below_a_read_row FACTS p.G#copyDeep([[I[I)V body[8] uses={t=P(0)[0]}
+a20_write_below_a_read_row p.G#deepSame([[I)V REJECT [ALIAS_ARGS@262] R=[P0, P0[*], P0[*][*]] W=[P0[*][*]]
+a21_row_written_while_the_length_of_its_array_is_read p.G#lenRow([[I[I)V ACCEPT reads=[m, r] writes=[r] ret=void assumes=[nonnull(m), nonnull(r), unshared(m), unshared(r), disjoint(m, r), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1] W=[P1[*]]
+a21_row_written_while_the_length_of_its_array_is_read FACTS p.G#lenRow([[I[I)V body[0] uses={m=P(0)}
+a21_row_written_while_the_length_of_its_array_is_read FACTS p.G#lenRow([[I[I)V body[1] uses={m=P(0)}
+a21_row_written_while_the_length_of_its_array_is_read FACTS p.G#lenRow([[I[I)V body[2] uses={r=P(1)}
+a21_row_written_while_the_length_of_its_array_is_read FACTS p.G#lenRow([[I[I)V body[3] uses={r=P(1)}
+a21_row_written_while_the_length_of_its_array_is_read FACTS p.G#lenRow([[I[I)V body[4] uses={r=P(1)}
+a21_row_written_while_the_length_of_its_array_is_read p.G#lenSameRow([[I)V REJECT [ALIAS_ARGS@267] R=[P0, P0[*]] W=[P0[*][*]]
+a22_row_of_another_parameter p.G#lenOtherRow([[I[[I)V ACCEPT reads=[m, k] writes=[k] ret=void assumes=[nonnull(m), nonnull(k), unshared(m), unshared(k), disjoint(m, k), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#lenRow([[I[I)V] R=[P0, P1, P1[*]] W=[P1[*][*]]
+a22_row_of_another_parameter FACTS p.G#lenOtherRow([[I[[I)V body[0] uses={k=P(1)}
+a22_row_of_another_parameter FACTS p.G#lenOtherRow([[I[[I)V body[1] uses={k=P(1)}
+a22_row_of_another_parameter FACTS p.G#lenOtherRow([[I[[I)V body[2] uses={k=P(1)}
+a22_row_of_another_parameter FACTS p.G#lenOtherRow([[I[[I)V body[3] uses={m=P(0), t=P(1)[0]}
+a22_row_of_another_parameter p.G#lenRow([[I[I)V ACCEPT reads=[m, r] writes=[r] ret=void assumes=[nonnull(m), nonnull(r), unshared(m), unshared(r), disjoint(m, r), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1] W=[P1[*]]
+a22_row_of_another_parameter FACTS p.G#lenRow([[I[I)V body[0] uses={m=P(0)}
+a22_row_of_another_parameter FACTS p.G#lenRow([[I[I)V body[1] uses={m=P(0)}
+a22_row_of_another_parameter FACTS p.G#lenRow([[I[I)V body[2] uses={r=P(1)}
+a22_row_of_another_parameter FACTS p.G#lenRow([[I[I)V body[3] uses={r=P(1)}
+a22_row_of_another_parameter FACTS p.G#lenRow([[I[I)V body[4] uses={r=P(1)}
+a23_x_mul_x p.Box#mul(Lp/Box;)V ACCEPT reads=[this, y] writes=[this] ret=void assumes=[nonnull(this), nonnull(y), unshared(this), unshared(y), disjoint(this, y), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.w, P1.w, P1.w[*]] W=[P0.w[*]]
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[0] uses={this=P(0)}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[1] uses={this=P(0)}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[2] uses={y=P(1)}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[3] uses={y=P(1)}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[4] uses={u=P(1).w}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[5] uses={u=P(1).w}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[6] uses={u=P(1).w}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[7] uses={t=P(0).w}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[8] uses={t=P(0).w}
+a23_x_mul_x FACTS p.Box#mul(Lp/Box;)V body[9] uses={t=P(0).w}
+a23_x_mul_x p.G#mulSelf(Lp/Box;)V REJECT [ALIAS_ARGS@275] R=[P0.w, P0.w[*]] W=[P0.w[*]]
+a24_x_dot_x p.Box#dot(Lp/Box;)I ACCEPT reads=[this, y] writes=[] ret=value assumes=[nonnull(this), nonnull(y), unshared(this), unshared(y), disjoint(this, y), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x, P1.x] W=[]
+a24_x_dot_x FACTS p.Box#dot(Lp/Box;)I body[0] uses={this=P(0)}
+a24_x_dot_x FACTS p.Box#dot(Lp/Box;)I body[1] uses={this=P(0)}
+a24_x_dot_x FACTS p.Box#dot(Lp/Box;)I body[2] uses={y=P(1)}
+a24_x_dot_x FACTS p.Box#dot(Lp/Box;)I body[3] uses={y=P(1)}
+a24_x_dot_x p.G#dotSelf(Lp/Box;)I ACCEPT reads=[x] writes=[] ret=value assumes=[nonnull(x), unshared(x), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#dot(Lp/Box;)I] R=[P0.x] W=[]
+a24_x_dot_x FACTS p.G#dotSelf(Lp/Box;)I body[0] uses={x=P(0)}
+a24_x_dot_x FACTS p.G#dotSelf(Lp/Box;)I body[1] uses={x=P(0)}
+a25_quadAllApart p.G#quad([I[I[I[I)V ACCEPT reads=[a, b, e, f] writes=[e, f] ret=void assumes=[nonnull(a), nonnull(b), nonnull(e), nonnull(f), unshared(a), unshared(b), unshared(e), unshared(f), disjoint(a, b), disjoint(a, e), disjoint(a, f), disjoint(b, e), disjoint(b, f), disjoint(e, f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*], P1, P1[*], P2, P3] W=[P2[*], P3[*]]
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[0] uses={a=P(0)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[1] uses={a=P(0)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[2] uses={a=P(0)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[3] uses={e=P(2)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[4] uses={e=P(2)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[5] uses={e=P(2)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[6] uses={b=P(1)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[7] uses={b=P(1)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[8] uses={b=P(1)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[9] uses={f=P(3)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[10] uses={f=P(3)}
+a25_quadAllApart FACTS p.G#quad([I[I[I[I)V body[11] uses={f=P(3)}
+a25_quadAllApart p.G#quadAllApart([I[I[I[I)V ACCEPT reads=[x, y, z, v] writes=[z, v] ret=void assumes=[nonnull(x), nonnull(y), nonnull(z), nonnull(v), unshared(x), unshared(y), unshared(z), unshared(v), disjoint(x, y), disjoint(x, z), disjoint(x, v), disjoint(y, z), disjoint(y, v), disjoint(z, v), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#quad([I[I[I[I)V] R=[P0, P0[*], P1, P1[*], P2, P3] W=[P2[*], P3[*]]
+a25_quadAllApart FACTS p.G#quadAllApart([I[I[I[I)V body[0] uses={v=P(3), x=P(0), y=P(1), z=P(2)}
+a25_quadReadsShared p.G#quad([I[I[I[I)V ACCEPT reads=[a, b, e, f] writes=[e, f] ret=void assumes=[nonnull(a), nonnull(b), nonnull(e), nonnull(f), unshared(a), unshared(b), unshared(e), unshared(f), disjoint(a, b), disjoint(a, e), disjoint(a, f), disjoint(b, e), disjoint(b, f), disjoint(e, f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*], P1, P1[*], P2, P3] W=[P2[*], P3[*]]
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[0] uses={a=P(0)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[1] uses={a=P(0)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[2] uses={a=P(0)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[3] uses={e=P(2)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[4] uses={e=P(2)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[5] uses={e=P(2)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[6] uses={b=P(1)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[7] uses={b=P(1)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[8] uses={b=P(1)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[9] uses={f=P(3)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[10] uses={f=P(3)}
+a25_quadReadsShared FACTS p.G#quad([I[I[I[I)V body[11] uses={f=P(3)}
+a25_quadReadsShared p.G#quadReadsShared([I[I[I[I)V ACCEPT reads=[x, z, v] writes=[z, v] ret=void assumes=[nonnull(x), nonnull(y), nonnull(z), nonnull(v), unshared(x), unshared(y), unshared(z), unshared(v), disjoint(x, y), disjoint(x, z), disjoint(x, v), disjoint(y, z), disjoint(y, v), disjoint(z, v), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#quad([I[I[I[I)V] R=[P0, P0[*], P2, P3] W=[P2[*], P3[*]]
+a25_quadReadsShared FACTS p.G#quadReadsShared([I[I[I[I)V body[0] uses={v=P(3), x=P(0), z=P(2)}
+a25_quadWriteReads p.G#quad([I[I[I[I)V ACCEPT reads=[a, b, e, f] writes=[e, f] ret=void assumes=[nonnull(a), nonnull(b), nonnull(e), nonnull(f), unshared(a), unshared(b), unshared(e), unshared(f), disjoint(a, b), disjoint(a, e), disjoint(a, f), disjoint(b, e), disjoint(b, f), disjoint(e, f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*], P1, P1[*], P2, P3] W=[P2[*], P3[*]]
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[0] uses={a=P(0)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[1] uses={a=P(0)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[2] uses={a=P(0)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[3] uses={e=P(2)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[4] uses={e=P(2)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[5] uses={e=P(2)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[6] uses={b=P(1)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[7] uses={b=P(1)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[8] uses={b=P(1)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[9] uses={f=P(3)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[10] uses={f=P(3)}
+a25_quadWriteReads FACTS p.G#quad([I[I[I[I)V body[11] uses={f=P(3)}
+a25_quadWriteReads p.G#quadWriteReads([I[I[I[I)V REJECT [ALIAS_ARGS@327] R=[P0, P0[*], P1, P1[*], P2] W=[P0[*], P2[*]]
+a25_quadWritesShared p.G#quad([I[I[I[I)V ACCEPT reads=[a, b, e, f] writes=[e, f] ret=void assumes=[nonnull(a), nonnull(b), nonnull(e), nonnull(f), unshared(a), unshared(b), unshared(e), unshared(f), disjoint(a, b), disjoint(a, e), disjoint(a, f), disjoint(b, e), disjoint(b, f), disjoint(e, f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*], P1, P1[*], P2, P3] W=[P2[*], P3[*]]
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[0] uses={a=P(0)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[1] uses={a=P(0)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[2] uses={a=P(0)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[3] uses={e=P(2)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[4] uses={e=P(2)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[5] uses={e=P(2)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[6] uses={b=P(1)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[7] uses={b=P(1)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[8] uses={b=P(1)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[9] uses={f=P(3)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[10] uses={f=P(3)}
+a25_quadWritesShared FACTS p.G#quad([I[I[I[I)V body[11] uses={f=P(3)}
+a25_quadWritesShared p.G#quadWritesShared([I[I[I[I)V REJECT [ALIAS_ARGS@342] R=[P0, P0[*], P1, P1[*], P2] W=[P2[*]]
+b01_call_kills_a_row p.G#callKills([[I)V REJECT [AMBIGUOUS_PATH@361, AMBIGUOUS_PATH@362, AMBIGUOUS_PATH@363] R=[P0, P0[*]] W=[P0[*]]
+b01_call_kills_a_row p.G#resetRow([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b01_call_kills_a_row FACTS p.G#resetRow([[I)V body[1] uses={} alloc=A(0)
+b01_call_kills_a_row FACTS p.G#resetRow([[I)V body[2] uses={m=P(0)}
+b01_call_kills_a_row FACTS p.G#resetRow([[I)V body[3] uses={m=P(0)}
+b01_call_kills_a_row FACTS p.G#resetRow([[I)V body[4] uses={m=P(0), t=A(0)} moves=A(0)
+b02_call_keeps_a_row p.G#callKeeps([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#setLeaf([[I)V] R=[P0, P0[*]] W=[P0[*][*]]
+b02_call_keeps_a_row FACTS p.G#callKeeps([[I)V body[0] uses={m=P(0)}
+b02_call_keeps_a_row FACTS p.G#callKeeps([[I)V body[1] uses={m=P(0)}
+b02_call_keeps_a_row FACTS p.G#callKeeps([[I)V body[2] uses={m=P(0)}
+b02_call_keeps_a_row FACTS p.G#callKeeps([[I)V body[3] uses={m=P(0)}
+b02_call_keeps_a_row FACTS p.G#callKeeps([[I)V body[4] uses={t=P(0)[0]}
+b02_call_keeps_a_row FACTS p.G#callKeeps([[I)V body[5] uses={t=P(0)[0]}
+b02_call_keeps_a_row FACTS p.G#callKeeps([[I)V body[6] uses={t=P(0)[0]}
+b02_call_keeps_a_row p.G#setLeaf([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*]] W=[P0[*][*]]
+b02_call_keeps_a_row FACTS p.G#setLeaf([[I)V body[0] uses={m=P(0)}
+b02_call_keeps_a_row FACTS p.G#setLeaf([[I)V body[1] uses={m=P(0)}
+b02_call_keeps_a_row FACTS p.G#setLeaf([[I)V body[2] uses={m=P(0)}
+b02_call_keeps_a_row FACTS p.G#setLeaf([[I)V body[3] uses={t=P(0)[0]}
+b02_call_keeps_a_row FACTS p.G#setLeaf([[I)V body[4] uses={t=P(0)[0]}
+b02_call_keeps_a_row FACTS p.G#setLeaf([[I)V body[5] uses={t=P(0)[0]}
+b03_call_replaces_a_field_and_ends_the_path_below p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+b03_call_replaces_a_field_and_ends_the_path_below p.G#callKillsField(Lp/Cell;)V REJECT [AMBIGUOUS_PATH@391, AMBIGUOUS_PATH@392, AMBIGUOUS_PATH@393] R=[P0.b, P0.b.w] W=[P0.b]
+b03_call_replaces_a_field_and_ends_the_path_below p.G#resetB(Lp/Cell;)V ACCEPT reads=[] writes=[c] ret=void assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[P0.b]
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.G#resetB(Lp/Cell;)V body[0] uses={} alloc=A(0)
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.G#resetB(Lp/Cell;)V body[1] uses={t=A(0)}
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.G#resetB(Lp/Cell;)V body[2] uses={c=P(0)}
+b03_call_replaces_a_field_and_ends_the_path_below FACTS p.G#resetB(Lp/Cell;)V body[3] uses={c=P(0), t=A(0)} moves=A(0)
+b04_call_writes_a_scalar_below_and_keeps_the_path p.G#keepField(Lp/Cell;)I ACCEPT reads=[c] writes=[c] ret=value assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#setBx(Lp/Cell;)V] R=[P0.b, P0.b.x] W=[P0.b.x]
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#keepField(Lp/Cell;)I body[0] uses={c=P(0)}
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#keepField(Lp/Cell;)I body[1] uses={c=P(0)}
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#keepField(Lp/Cell;)I body[2] uses={c=P(0)}
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#keepField(Lp/Cell;)I body[3] uses={u=P(0).b}
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#keepField(Lp/Cell;)I body[4] uses={u=P(0).b}
+b04_call_writes_a_scalar_below_and_keeps_the_path p.G#setBx(Lp/Cell;)V ACCEPT reads=[c] writes=[c] ret=void assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.b] W=[P0.b.x]
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#setBx(Lp/Cell;)V body[0] uses={c=P(0)}
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#setBx(Lp/Cell;)V body[1] uses={c=P(0)}
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#setBx(Lp/Cell;)V body[2] uses={t=P(0).b}
+b04_call_writes_a_scalar_below_and_keeps_the_path FACTS p.G#setBx(Lp/Cell;)V body[3] uses={t=P(0).b}
+b05_kill_through_the_argument_path p.G#killBelowArg([[[I)V REJECT [AMBIGUOUS_PATH@431, AMBIGUOUS_PATH@432, AMBIGUOUS_PATH@433] R=[P0, P0[*], P0[*][*]] W=[P0[*][*]]
+b05_kill_through_the_argument_path p.G#replaceRows([[I)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b05_kill_through_the_argument_path FACTS p.G#replaceRows([[I)V body[1] uses={} alloc=A(0)
+b05_kill_through_the_argument_path FACTS p.G#replaceRows([[I)V body[2] uses={a=P(0)}
+b05_kill_through_the_argument_path FACTS p.G#replaceRows([[I)V body[3] uses={a=P(0)}
+b05_kill_through_the_argument_path FACTS p.G#replaceRows([[I)V body[4] uses={a=P(0), t=A(0)} moves=A(0)
+b06_the_argument_itself_stays p.G#keepAboveArg([[[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#replaceRows([[I)V] R=[P0, P0[*], P0[*][*]] W=[P0[*][*], P0[*][*][*]]
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[0] uses={m=P(0)}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[1] uses={m=P(0)}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[2] uses={m=P(0)}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[3] uses={t=P(0)[0]}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[4] uses={t=P(0)[0]}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[5] uses={t=P(0)[0]}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[6] uses={t=P(0)[0]}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[7] uses={u=P(0)[0][1]}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[8] uses={u=P(0)[0][1]}
+b06_the_argument_itself_stays FACTS p.G#keepAboveArg([[[I)V body[9] uses={u=P(0)[0][1]}
+b06_the_argument_itself_stays p.G#replaceRows([[I)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b06_the_argument_itself_stays FACTS p.G#replaceRows([[I)V body[1] uses={} alloc=A(0)
+b06_the_argument_itself_stays FACTS p.G#replaceRows([[I)V body[2] uses={a=P(0)}
+b06_the_argument_itself_stays FACTS p.G#replaceRows([[I)V body[3] uses={a=P(0)}
+b06_the_argument_itself_stays FACTS p.G#replaceRows([[I)V body[4] uses={a=P(0), t=A(0)} moves=A(0)
+b07_result_into_the_argument_local p.G#refill([I)[I ACCEPT reads=[a] writes=[a] ret=fresh assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b07_result_into_the_argument_local FACTS p.G#refill([I)[I body[0] uses={a=P(0)}
+b07_result_into_the_argument_local FACTS p.G#refill([I)[I body[1] uses={a=P(0)}
+b07_result_into_the_argument_local FACTS p.G#refill([I)[I body[2] uses={a=P(0)}
+b07_result_into_the_argument_local FACTS p.G#refill([I)[I body[4] uses={} alloc=A(0)
+b07_result_into_the_argument_local FACTS p.G#refill([I)[I body[5] uses={r=A(0)}
+b07_result_into_the_argument_local p.G#targetIsArg([[I)[I ACCEPT reads=[m] writes=[m] ret=fresh assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#refill([I)[I] R=[P0, P0[*]] W=[P0[*][*]]
+b07_result_into_the_argument_local FACTS p.G#targetIsArg([[I)[I body[0] uses={m=P(0)}
+b07_result_into_the_argument_local FACTS p.G#targetIsArg([[I)[I body[1] uses={m=P(0)}
+b07_result_into_the_argument_local FACTS p.G#targetIsArg([[I)[I body[2] uses={m=P(0)}
+b07_result_into_the_argument_local FACTS p.G#targetIsArg([[I)[I body[3] uses={t=P(0)[0]} alloc=A(0)
+b07_result_into_the_argument_local FACTS p.G#targetIsArg([[I)[I body[4] uses={t=A(0)}
+b08_index_mentions_the_target p.G#fill9([I)I ACCEPT reads=[a] writes=[a] ret=value assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b08_index_mentions_the_target FACTS p.G#fill9([I)I body[0] uses={a=P(0)}
+b08_index_mentions_the_target FACTS p.G#fill9([I)I body[1] uses={a=P(0)}
+b08_index_mentions_the_target FACTS p.G#fill9([I)I body[2] uses={a=P(0)}
+b08_index_mentions_the_target p.G#indexTarget([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#fill9([I)I] R=[P0, P0[*]] W=[P0[*][*]]
+b08_index_mentions_the_target FACTS p.G#indexTarget([[I)V body[1] uses={m=P(0)}
+b08_index_mentions_the_target FACTS p.G#indexTarget([[I)V body[2] uses={m=P(0)}
+b08_index_mentions_the_target FACTS p.G#indexTarget([[I)V body[3] uses={m=P(0)}
+b08_index_mentions_the_target FACTS p.G#indexTarget([[I)V body[4] uses={t=P(0)[(x iand 1)]}
+b09_index_mentions_the_target_then_used p.G#fill9([I)I ACCEPT reads=[a] writes=[a] ret=value assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b09_index_mentions_the_target_then_used FACTS p.G#fill9([I)I body[0] uses={a=P(0)}
+b09_index_mentions_the_target_then_used FACTS p.G#fill9([I)I body[1] uses={a=P(0)}
+b09_index_mentions_the_target_then_used FACTS p.G#fill9([I)I body[2] uses={a=P(0)}
+b09_index_mentions_the_target_then_used p.G#indexTargetUse([[I)V REJECT [AMBIGUOUS_PATH@472, AMBIGUOUS_PATH@473, AMBIGUOUS_PATH@474] R=[P0, P0[*]] W=[P0[*][*]]
+b10_dead_alias_call p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+b10_dead_alias_call FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+b10_dead_alias_call FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+b10_dead_alias_call FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+b10_dead_alias_call FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+b10_dead_alias_call FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+b10_dead_alias_call FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+b10_dead_alias_call p.G#deadAlias([I)V ACCEPT reads=[] writes=[] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#copy([I[I)V] R=[] W=[]
+b10_dead_alias_call FACTS p.G#deadAlias([I)V body[1] uses={dz=null}
+b11_dead_call_of_a_rejected_callee p.G#badRet([I)[I REJECT [NULL_ELEMENTS@487] R=[] W=[]
+b11_dead_call_of_a_rejected_callee p.G#deadBadCallee([I)V REJECT [UNKNOWN_EXTERNAL:p.G#badRet([I)[I@490] R=[] W=[]
+b12_const_null_argument p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b12_const_null_argument FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+b12_const_null_argument FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+b12_const_null_argument FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+b12_const_null_argument p.G#nullConst()V REJECT [NULL_ELEMENTS@492] R=[] W=[]
+b13_null_local_argument p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b13_null_local_argument FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+b13_null_local_argument FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+b13_null_local_argument FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+b13_null_local_argument p.G#nullLocal()V REJECT [NULL_ELEMENTS@499] R=[] W=[]
+b14_maybe_null_argument p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b14_maybe_null_argument FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+b14_maybe_null_argument FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+b14_maybe_null_argument FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+b14_maybe_null_argument p.G#maybeNull(I)V REJECT [NULL_ELEMENTS@509] R=[] W=[]
+b15_two_paths_argument p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b15_two_paths_argument FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+b15_two_paths_argument FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+b15_two_paths_argument FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+b15_two_paths_argument p.G#twoPaths([[II)V REJECT [AMBIGUOUS_PATH@522] R=[P0, P0[*]] W=[]
+b16_stale_argument p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b16_stale_argument FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+b16_stale_argument FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+b16_stale_argument FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+b16_stale_argument p.G#resetRow([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b16_stale_argument FACTS p.G#resetRow([[I)V body[1] uses={} alloc=A(0)
+b16_stale_argument FACTS p.G#resetRow([[I)V body[2] uses={m=P(0)}
+b16_stale_argument FACTS p.G#resetRow([[I)V body[3] uses={m=P(0)}
+b16_stale_argument FACTS p.G#resetRow([[I)V body[4] uses={m=P(0), t=A(0)} moves=A(0)
+b16_stale_argument p.G#staleArg([[I)V REJECT [AMBIGUOUS_PATH@532] R=[P0, P0[*]] W=[P0[*]]
+b17_alen_in_a_scalar_argument p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b17_alen_in_a_scalar_argument FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+b17_alen_in_a_scalar_argument FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+b17_alen_in_a_scalar_argument FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+b17_alen_in_a_scalar_argument p.G#fillLen([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#fill([II)V] R=[P0, P1] W=[P0[*]]
+b17_alen_in_a_scalar_argument FACTS p.G#fillLen([I[I)V body[0] uses={b=P(1)}
+b17_alen_in_a_scalar_argument FACTS p.G#fillLen([I[I)V body[1] uses={a=P(0), b=P(1)}
+b18_alen_of_a_stale_local_in_a_scalar_argument p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b18_alen_of_a_stale_local_in_a_scalar_argument FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+b18_alen_of_a_stale_local_in_a_scalar_argument FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+b18_alen_of_a_stale_local_in_a_scalar_argument FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+b18_alen_of_a_stale_local_in_a_scalar_argument p.G#fillLenStale([[I[I)V REJECT [AMBIGUOUS_PATH@555, AMBIGUOUS_PATH@556] R=[P0, P0[*], P1] W=[P0[*], P1[*]]
+b18_alen_of_a_stale_local_in_a_scalar_argument p.G#resetRow([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+b18_alen_of_a_stale_local_in_a_scalar_argument FACTS p.G#resetRow([[I)V body[1] uses={} alloc=A(0)
+b18_alen_of_a_stale_local_in_a_scalar_argument FACTS p.G#resetRow([[I)V body[2] uses={m=P(0)}
+b18_alen_of_a_stale_local_in_a_scalar_argument FACTS p.G#resetRow([[I)V body[3] uses={m=P(0)}
+b18_alen_of_a_stale_local_in_a_scalar_argument FACTS p.G#resetRow([[I)V body[4] uses={m=P(0), t=A(0)} moves=A(0)
+b19_class_flow_of_an_argument p.G#cellAsBox(Lp/Cell;)V REJECT [UNSUPPORTED_TYPE:Lp/Box;@571] R=[] W=[]
+b19_class_flow_of_an_argument p.G#takeBox(Lp/Box;)V ACCEPT reads=[] writes=[b] ret=void assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x]
+b19_class_flow_of_an_argument FACTS p.G#takeBox(Lp/Box;)V body[0] uses={b=P(0)}
+b19_class_flow_of_an_argument FACTS p.G#takeBox(Lp/Box;)V body[1] uses={b=P(0)}
+c01_use_mk p.G#mk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c01_use_mk FACTS p.G#mk(I)[I body[1] uses={} alloc=A(0)
+c01_use_mk FACTS p.G#mk(I)[I body[2] uses={t=A(0)}
+c01_use_mk p.G#useMk([[II)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mk(I)[I] R=[P0, P0[*]] W=[P0[*], P0[*][*]]
+c01_use_mk FACTS p.G#useMk([[II)V body[0] uses={} alloc=A(0)
+c01_use_mk FACTS p.G#useMk([[II)V body[1] uses={m=P(0)}
+c01_use_mk FACTS p.G#useMk([[II)V body[2] uses={m=P(0)}
+c01_use_mk FACTS p.G#useMk([[II)V body[3] uses={m=P(0), t=A(0)} moves=A(0)
+c01_use_mk FACTS p.G#useMk([[II)V body[4] uses={t=P(0)[0]}
+c01_use_mk FACTS p.G#useMk([[II)V body[5] uses={t=P(0)[0]}
+c01_use_mk FACTS p.G#useMk([[II)V body[6] uses={t=P(0)[0]}
+c02_return_a_result p.G#mk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c02_return_a_result FACTS p.G#mk(I)[I body[1] uses={} alloc=A(0)
+c02_return_a_result FACTS p.G#mk(I)[I body[2] uses={t=A(0)}
+c02_return_a_result p.G#retMk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mk(I)[I] R=[] W=[]
+c02_return_a_result FACTS p.G#retMk(I)[I body[0] uses={} alloc=A(0)
+c02_return_a_result FACTS p.G#retMk(I)[I body[1] uses={t=A(0)}
+c03_result_moved_twice p.G#mk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c03_result_moved_twice FACTS p.G#mk(I)[I body[1] uses={} alloc=A(0)
+c03_result_moved_twice FACTS p.G#mk(I)[I body[2] uses={t=A(0)}
+c03_result_moved_twice p.G#moveTwiceMk([[I)V REJECT [ALIAS_STORE@595] R=[P0] W=[P0[*]]
+c04_result_returned_after_its_move p.G#mk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c04_result_returned_after_its_move FACTS p.G#mk(I)[I body[1] uses={} alloc=A(0)
+c04_result_returned_after_its_move FACTS p.G#mk(I)[I body[2] uses={t=A(0)}
+c04_result_returned_after_its_move p.G#retAfterMove([[I)[I REJECT [ALIAS_RETURN@604] R=[P0] W=[P0[*]]
+c05_value_result_stored_twice p.G#mkPt()Lp/Pt; ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Pt#<init>(II)V] R=[] W=[]
+c05_value_result_stored_twice FACTS p.G#mkPt()Lp/Pt; body[0] uses={} alloc=A(0)
+c05_value_result_stored_twice FACTS p.G#mkPt()Lp/Pt; body[1] uses={q=A(0)}
+c05_value_result_stored_twice FACTS p.G#mkPt()Lp/Pt; body[2] uses={q=A(0)}
+c05_value_result_stored_twice p.G#setTwice(Lp/Wrap;Lp/Wrap;)V ACCEPT reads=[] writes=[w, v] ret=void assumes=[nonnull(w), nonnull(v), unshared(w), unshared(v), disjoint(w, v), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mkPt()Lp/Pt;] R=[] W=[P0.pt, P1.pt]
+c05_value_result_stored_twice FACTS p.G#setTwice(Lp/Wrap;Lp/Wrap;)V body[0] uses={} alloc=A(0)
+c05_value_result_stored_twice FACTS p.G#setTwice(Lp/Wrap;Lp/Wrap;)V body[1] uses={w=P(0)}
+c05_value_result_stored_twice FACTS p.G#setTwice(Lp/Wrap;Lp/Wrap;)V body[2] uses={q=A(0), w=P(0)} copy
+c05_value_result_stored_twice FACTS p.G#setTwice(Lp/Wrap;Lp/Wrap;)V body[3] uses={v=P(1)}
+c05_value_result_stored_twice FACTS p.G#setTwice(Lp/Wrap;Lp/Wrap;)V body[4] uses={q=A(0), v=P(1)} copy
+c05_value_result_stored_twice p.Pt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+c05_value_result_stored_twice FACTS p.Pt#<init>(II)V body[0] uses={this=P(0)}
+c05_value_result_stored_twice FACTS p.Pt#<init>(II)V body[1] uses={this=P(0)}
+c05_value_result_stored_twice FACTS p.Pt#<init>(II)V body[2] uses={this=P(0)}
+c05_value_result_stored_twice FACTS p.Pt#<init>(II)V body[3] uses={this=P(0)}
+c06_dropped_result p.G#dropMk()V ACCEPT reads=[] writes=[] ret=void assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mk(I)[I] R=[] W=[]
+c06_dropped_result p.G#mk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c06_dropped_result FACTS p.G#mk(I)[I body[1] uses={} alloc=A(0)
+c06_dropped_result FACTS p.G#mk(I)[I body[2] uses={t=A(0)}
+c07_class_flow_of_a_result p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+c07_class_flow_of_a_result FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+c07_class_flow_of_a_result FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+c07_class_flow_of_a_result FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+c07_class_flow_of_a_result FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+c07_class_flow_of_a_result FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+c07_class_flow_of_a_result p.G#boxAsCell()V REJECT [UNSUPPORTED_TYPE:Lp/Cell;@627] R=[] W=[]
+c07_class_flow_of_a_result p.G#mkBox(I)Lp/Box; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[]
+c07_class_flow_of_a_result FACTS p.G#mkBox(I)Lp/Box; body[0] uses={} alloc=A(0)
+c07_class_flow_of_a_result FACTS p.G#mkBox(I)Lp/Box; body[1] uses={t=A(0)}
+c07_class_flow_of_a_result FACTS p.G#mkBox(I)Lp/Box; body[2] uses={t=A(0)}
+c08_result_moved_in_a_loop p.G#mk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c08_result_moved_in_a_loop FACTS p.G#mk(I)[I body[1] uses={} alloc=A(0)
+c08_result_moved_in_a_loop FACTS p.G#mk(I)[I body[2] uses={t=A(0)}
+c08_result_moved_in_a_loop p.G#mkLoop([[II)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mk(I)[I] R=[P0, P0[*]] W=[P0[*], P0[*][*]]
+c08_result_moved_in_a_loop FACTS p.G#mkLoop([[II)V body[1]/0[1] uses={} alloc=A(0)
+c08_result_moved_in_a_loop FACTS p.G#mkLoop([[II)V body[1]/0[2] uses={m=P(0)}
+c08_result_moved_in_a_loop FACTS p.G#mkLoop([[II)V body[1]/0[3] uses={m=P(0)}
+c08_result_moved_in_a_loop FACTS p.G#mkLoop([[II)V body[1]/0[4] uses={m=P(0), t=A(0)} moves=A(0)
+c08_result_moved_in_a_loop FACTS p.G#mkLoop([[II)V body[1]/0[5] uses={t=P(0)[i]}
+c08_result_moved_in_a_loop FACTS p.G#mkLoop([[II)V body[1]/0[6] uses={t=P(0)[i]}
+c08_result_moved_in_a_loop FACTS p.G#mkLoop([[II)V body[1]/0[7] uses={t=P(0)[i]}
+c09_result_object_written_inside_and_returned p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+c09_result_object_written_inside_and_returned FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+c09_result_object_written_inside_and_returned FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+c09_result_object_written_inside_and_returned FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+c09_result_object_written_inside_and_returned FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+c09_result_object_written_inside_and_returned FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+c09_result_object_written_inside_and_returned p.G#mkBox(I)Lp/Box; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[]
+c09_result_object_written_inside_and_returned FACTS p.G#mkBox(I)Lp/Box; body[0] uses={} alloc=A(0)
+c09_result_object_written_inside_and_returned FACTS p.G#mkBox(I)Lp/Box; body[1] uses={t=A(0)}
+c09_result_object_written_inside_and_returned FACTS p.G#mkBox(I)Lp/Box; body[2] uses={t=A(0)}
+c09_result_object_written_inside_and_returned p.G#mkBoxInner(I)Lp/Box; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mkBox(I)Lp/Box;] R=[] W=[]
+c09_result_object_written_inside_and_returned FACTS p.G#mkBoxInner(I)Lp/Box; body[0] uses={} alloc=A(0)
+c09_result_object_written_inside_and_returned FACTS p.G#mkBoxInner(I)Lp/Box; body[1] uses={t=A(0)}
+c09_result_object_written_inside_and_returned FACTS p.G#mkBoxInner(I)Lp/Box; body[2] uses={t=A(0)}
+c09_result_object_written_inside_and_returned FACTS p.G#mkBoxInner(I)Lp/Box; body[3] uses={u=A(0).w}
+c09_result_object_written_inside_and_returned FACTS p.G#mkBoxInner(I)Lp/Box; body[4] uses={u=A(0).w}
+c09_result_object_written_inside_and_returned FACTS p.G#mkBoxInner(I)Lp/Box; body[5] uses={u=A(0).w}
+c09_result_object_written_inside_and_returned FACTS p.G#mkBoxInner(I)Lp/Box; body[6] uses={t=A(0)}
+c10_value_through_two_calls p.G#id(Lp/Pt;)Lp/Pt; ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c10_value_through_two_calls FACTS p.G#id(Lp/Pt;)Lp/Pt; body[0] uses={p=P(0)}
+c10_value_through_two_calls p.G#idId(Lp/Pt;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#id(Lp/Pt;)Lp/Pt;] R=[] W=[]
+c10_value_through_two_calls FACTS p.G#idId(Lp/Pt;)I body[0] uses={p=P(0)} alloc=A(0)
+c10_value_through_two_calls FACTS p.G#idId(Lp/Pt;)I body[1] uses={q=A(0)} alloc=A(1)
+c10_value_through_two_calls FACTS p.G#idId(Lp/Pt;)I body[2] uses={r=A(1)}
+c10_value_through_two_calls FACTS p.G#idId(Lp/Pt;)I body[3] uses={r=A(1)}
+c11_result_is_a_part_of_the_callees_fresh_root p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+c11_result_is_a_part_of_the_callees_fresh_root p.Cell#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[P0.b, P0.k, P0.m]
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[0] uses={this=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[1] uses={this=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[2] uses={} alloc=A(0)
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[3] uses={t=A(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[4] uses={this=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[8] uses={} alloc=A(1)
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[9] uses={this=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.Cell#<init>(I)V body[10] uses={mm=A(1), this=P(0)} moves=A(1)
+c11_result_is_a_part_of_the_callees_fresh_root p.G#part(I)Lp/Box; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Cell#<init>(I)V] R=[] W=[]
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#part(I)Lp/Box; body[0] uses={} alloc=A(0)
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#part(I)Lp/Box; body[1] uses={c=A(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#part(I)Lp/Box; body[2] uses={c=A(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#part(I)Lp/Box; body[3] uses={c=A(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#part(I)Lp/Box; body[4] uses={t=A(0).b}
+c11_result_is_a_part_of_the_callees_fresh_root p.G#usePart(Lp/Cell;)V ACCEPT reads=[] writes=[c] ret=void assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#part(I)Lp/Box;] R=[] W=[P0.b, P0.b.x]
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#usePart(Lp/Cell;)V body[0] uses={} alloc=A(0)
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#usePart(Lp/Cell;)V body[1] uses={c=P(0)}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#usePart(Lp/Cell;)V body[2] uses={c=P(0), t=A(0)} moves=A(0)
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#usePart(Lp/Cell;)V body[3] uses={t=P(0).b}
+c11_result_is_a_part_of_the_callees_fresh_root FACTS p.G#usePart(Lp/Cell;)V body[4] uses={t=P(0).b}
+d01_make p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d01_make FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d01_make FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d01_make FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d01_make FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d01_make FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d01_make p.G#make(I)Lp/Box; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[]
+d01_make FACTS p.G#make(I)Lp/Box; body[0] uses={} alloc=A(0)
+d01_make FACTS p.G#make(I)Lp/Box; body[1] uses={t=A(0)}
+d01_make FACTS p.G#make(I)Lp/Box; body[2] uses={t=A(0)}
+d02_make_store p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d02_make_store FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d02_make_store FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d02_make_store FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d02_make_store FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d02_make_store FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d02_make_store p.G#makeStore(Lp/Cell;I)V ACCEPT reads=[] writes=[c] ret=void assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[P0.b]
+d02_make_store FACTS p.G#makeStore(Lp/Cell;I)V body[0] uses={} alloc=A(0)
+d02_make_store FACTS p.G#makeStore(Lp/Cell;I)V body[1] uses={t=A(0)}
+d02_make_store FACTS p.G#makeStore(Lp/Cell;I)V body[2] uses={c=P(0)}
+d02_make_store FACTS p.G#makeStore(Lp/Cell;I)V body[3] uses={c=P(0), t=A(0)} moves=A(0)
+d03_make_twice p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d03_make_twice FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d03_make_twice FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d03_make_twice FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d03_make_twice FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d03_make_twice FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d03_make_twice p.G#makeTwice(Lp/Cell;Lp/Cell;I)V REJECT [ALIAS_STORE@733] R=[] W=[P0.b, P1.b]
+d04_make_then_write p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d04_make_then_write FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d04_make_then_write FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d04_make_then_write FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d04_make_then_write FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d04_make_then_write FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d04_make_then_write p.G#makeThenWrite(Lp/Cell;I)V ACCEPT reads=[] writes=[c] ret=void assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[P0.b, P0.b.x]
+d04_make_then_write FACTS p.G#makeThenWrite(Lp/Cell;I)V body[0] uses={} alloc=A(0)
+d04_make_then_write FACTS p.G#makeThenWrite(Lp/Cell;I)V body[1] uses={t=A(0)}
+d04_make_then_write FACTS p.G#makeThenWrite(Lp/Cell;I)V body[2] uses={c=P(0)}
+d04_make_then_write FACTS p.G#makeThenWrite(Lp/Cell;I)V body[3] uses={c=P(0), t=A(0)} moves=A(0)
+d04_make_then_write FACTS p.G#makeThenWrite(Lp/Cell;I)V body[4] uses={t=P(0).b}
+d04_make_then_write FACTS p.G#makeThenWrite(Lp/Cell;I)V body[5] uses={t=P(0).b}
+d05_the_local_of_a_new_keeps_its_binding p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d05_the_local_of_a_new_keeps_its_binding FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d05_the_local_of_a_new_keeps_its_binding FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d05_the_local_of_a_new_keeps_its_binding p.G#newThenInner(I)Lp/Box; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[]
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[0] uses={} alloc=A(0)
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[1] uses={t=A(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[2] uses={t=A(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[3] uses={t=A(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[4] uses={t=A(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[5] uses={t=A(0)}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[6] uses={u=A(0).w}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[7] uses={u=A(0).w}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[8] uses={u=A(0).w}
+d05_the_local_of_a_new_keeps_its_binding FACTS p.G#newThenInner(I)Lp/Box; body[9] uses={t=A(0)}
+d06_call_on_this_before_the_field p.Bad#<init>(Z)V REJECT [NULLABLE_FIELD@774] R=[P0.w, P0.w[*]] W=[P0.w]
+d06_call_on_this_before_the_field p.Bad#helper()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.w, P0.w[*]] W=[]
+d06_call_on_this_before_the_field FACTS p.Bad#helper()I body[0] uses={this=P(0)}
+d06_call_on_this_before_the_field FACTS p.Bad#helper()I body[1] uses={this=P(0)}
+d06_call_on_this_before_the_field FACTS p.Bad#helper()I body[2] uses={t=P(0).w}
+d06_call_on_this_before_the_field FACTS p.Bad#helper()I body[3] uses={t=P(0).w}
+d06_call_on_this_before_the_field FACTS p.Bad#helper()I body[4] uses={t=P(0).w}
+d07_call_on_this_after_the_field p.Bad#<init>(B)V ACCEPT reads=[] writes=[] ret=fresh assumes=[in_range(f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Bad#helper()I] R=[P0.w, P0.w[*]] W=[P0.w]
+d07_call_on_this_after_the_field FACTS p.Bad#<init>(B)V body[2] uses={} alloc=A(0)
+d07_call_on_this_after_the_field FACTS p.Bad#<init>(B)V body[3] uses={this=P(0)}
+d07_call_on_this_after_the_field FACTS p.Bad#<init>(B)V body[4] uses={t=A(0), this=P(0)} moves=A(0)
+d07_call_on_this_after_the_field FACTS p.Bad#<init>(B)V body[5] uses={this=P(0)}
+d07_call_on_this_after_the_field FACTS p.Bad#<init>(B)V body[6] uses={this=P(0)}
+d07_call_on_this_after_the_field p.Bad#helper()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.w, P0.w[*]] W=[]
+d07_call_on_this_after_the_field FACTS p.Bad#helper()I body[0] uses={this=P(0)}
+d07_call_on_this_after_the_field FACTS p.Bad#helper()I body[1] uses={this=P(0)}
+d07_call_on_this_after_the_field FACTS p.Bad#helper()I body[2] uses={t=P(0).w}
+d07_call_on_this_after_the_field FACTS p.Bad#helper()I body[3] uses={t=P(0).w}
+d07_call_on_this_after_the_field FACTS p.Bad#helper()I body[4] uses={t=P(0).w}
+d08_this_chain p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d08_this_chain FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d08_this_chain FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d08_this_chain FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d08_this_chain FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d08_this_chain FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d08_this_chain p.Box#<init>(IZ)V ACCEPT reads=[] writes=[] ret=fresh assumes=[in_range(f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[P0.w, P0.x]
+d08_this_chain FACTS p.Box#<init>(IZ)V body[1] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d09_this_chain_through_a_copy_then_reads p.Box#<init>(IS)V ACCEPT reads=[] writes=[] ret=fresh assumes=[in_range(f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[P0.w] W=[P0.w, P0.w[*], P0.x]
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[2] uses={u=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[3] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[4] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[5] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[6] uses={this=P(0)}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[7] uses={t=P(0).w}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[8] uses={t=P(0).w}
+d09_this_chain_through_a_copy_then_reads FACTS p.Box#<init>(IS)V body[9] uses={t=P(0).w}
+d10_this_chain_to_a_rejected_constructor p.Box#<init>(C)V REJECT [UNKNOWN_EXTERNAL:p.Box#<init>(J)V@828] R=[] W=[P0.x]
+d10_this_chain_to_a_rejected_constructor p.Box#<init>(J)V REJECT [NULLABLE_FIELD@827] R=[] W=[P0.x]
+d11_this_passed_before_da p.Box#<init>(S)V REJECT [NULLABLE_FIELD@830] R=[P0.x] W=[P0.w]
+d11_this_passed_before_da p.G#peekBox(Lp/Box;)I ACCEPT reads=[b] writes=[] ret=value assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x] W=[]
+d11_this_passed_before_da FACTS p.G#peekBox(Lp/Box;)I body[0] uses={b=P(0)}
+d11_this_passed_before_da FACTS p.G#peekBox(Lp/Box;)I body[1] uses={b=P(0)}
+d12_this_passed_after_da_to_a_writer p.Box#<init>(C)V ACCEPT reads=[] writes=[] ret=fresh assumes=[in_range(f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#setX(Lp/Box;)V] R=[P0.x] W=[P0.w, P0.x]
+d12_this_passed_after_da_to_a_writer FACTS p.Box#<init>(C)V body[2] uses={} alloc=A(0)
+d12_this_passed_after_da_to_a_writer FACTS p.Box#<init>(C)V body[3] uses={this=P(0)}
+d12_this_passed_after_da_to_a_writer FACTS p.Box#<init>(C)V body[4] uses={t=A(0), this=P(0)} moves=A(0)
+d12_this_passed_after_da_to_a_writer FACTS p.Box#<init>(C)V body[5] uses={this=P(0)}
+d12_this_passed_after_da_to_a_writer FACTS p.Box#<init>(C)V body[6] uses={this=P(0)}
+d12_this_passed_after_da_to_a_writer FACTS p.Box#<init>(C)V body[7] uses={this=P(0)}
+d12_this_passed_after_da_to_a_writer p.G#setX(Lp/Box;)V ACCEPT reads=[] writes=[b] ret=void assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x]
+d12_this_passed_after_da_to_a_writer FACTS p.G#setX(Lp/Box;)V body[0] uses={b=P(0)}
+d12_this_passed_after_da_to_a_writer FACTS p.G#setX(Lp/Box;)V body[1] uses={b=P(0)}
+d13_unset_field_passed p.Box#<init>(B)V REJECT [NULLABLE_FIELD@851] R=[P0.w] W=[P0.w, P0.w[*]]
+d13_unset_field_passed p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+d13_unset_field_passed FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+d13_unset_field_passed FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+d13_unset_field_passed FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+d14_assigned_field_passed p.Box#<init>(Z)V ACCEPT reads=[] writes=[] ret=fresh assumes=[in_range(f), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#fill([II)V] R=[P0.w] W=[P0.w, P0.w[*]]
+d14_assigned_field_passed FACTS p.Box#<init>(Z)V body[2] uses={} alloc=A(0)
+d14_assigned_field_passed FACTS p.Box#<init>(Z)V body[3] uses={this=P(0)}
+d14_assigned_field_passed FACTS p.Box#<init>(Z)V body[4] uses={t=A(0), this=P(0)} moves=A(0)
+d14_assigned_field_passed FACTS p.Box#<init>(Z)V body[5] uses={this=P(0)}
+d14_assigned_field_passed FACTS p.Box#<init>(Z)V body[6] uses={this=P(0)}
+d14_assigned_field_passed FACTS p.Box#<init>(Z)V body[7] uses={u=P(0).w}
+d14_assigned_field_passed p.G#fill([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+d14_assigned_field_passed FACTS p.G#fill([II)V body[0] uses={a=P(0)}
+d14_assigned_field_passed FACTS p.G#fill([II)V body[1] uses={a=P(0)}
+d14_assigned_field_passed FACTS p.G#fill([II)V body[2] uses={a=P(0)}
+d15_value_leaves_after_its_fields p.G#setPt(Lp/Wrap;Lp/Pt;)V ACCEPT reads=[] writes=[w] ret=void assumes=[nonnull(w), nonnull(p), unshared(w), unshared(p), disjoint(w, p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.pt]
+d15_value_leaves_after_its_fields FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[0] uses={w=P(0)}
+d15_value_leaves_after_its_fields FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[1] uses={p=P(1), w=P(0)} copy
+d15_value_leaves_after_its_fields p.Pt#<init>(ILp/Wrap;[I)V ACCEPT reads=[] writes=[w] ret=fresh assumes=[nonnull(w), nonnull(z), unshared(w), unshared(z), disjoint(w, z), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#setPt(Lp/Wrap;Lp/Pt;)V] R=[] W=[P0.x, P0.y, P2.pt]
+d15_value_leaves_after_its_fields FACTS p.Pt#<init>(ILp/Wrap;[I)V body[0] uses={this=P(0)}
+d15_value_leaves_after_its_fields FACTS p.Pt#<init>(ILp/Wrap;[I)V body[1] uses={this=P(0)}
+d15_value_leaves_after_its_fields FACTS p.Pt#<init>(ILp/Wrap;[I)V body[2] uses={this=P(0)}
+d15_value_leaves_after_its_fields FACTS p.Pt#<init>(ILp/Wrap;[I)V body[3] uses={this=P(0)}
+d15_value_leaves_after_its_fields FACTS p.Pt#<init>(ILp/Wrap;[I)V body[4] uses={this=P(0), w=P(2)}
+d16_value_leaves_then_written p.G#setPt(Lp/Wrap;Lp/Pt;)V ACCEPT reads=[] writes=[w] ret=void assumes=[nonnull(w), nonnull(p), unshared(w), unshared(p), disjoint(w, p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.pt]
+d16_value_leaves_then_written FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[0] uses={w=P(0)}
+d16_value_leaves_then_written FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[1] uses={p=P(1), w=P(0)} copy
+d16_value_leaves_then_written p.Pt#<init>(ILp/Wrap;)V REJECT [NULLABLE_FIELD@885] R=[] W=[P0.x, P2.pt]
+d17_value_read_only_call_then_written p.Pt#<init>(I)V REJECT [NULLABLE_FIELD@893] R=[P0.x] W=[P0.y]
+d17_value_read_only_call_then_written p.Pt#peek()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x] W=[]
+d17_value_read_only_call_then_written FACTS p.Pt#peek()I body[0] uses={this=P(0)}
+d17_value_read_only_call_then_written FACTS p.Pt#peek()I body[1] uses={this=P(0)}
+d18_value_this_chain_alone p.Pt#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Pt#<init>(II)V] R=[] W=[P0.x, P0.y]
+d18_value_this_chain_alone FACTS p.Pt#<init>(I)V body[0] uses={this=P(0)}
+d18_value_this_chain_alone p.Pt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+d18_value_this_chain_alone FACTS p.Pt#<init>(II)V body[0] uses={this=P(0)}
+d18_value_this_chain_alone FACTS p.Pt#<init>(II)V body[1] uses={this=P(0)}
+d18_value_this_chain_alone FACTS p.Pt#<init>(II)V body[2] uses={this=P(0)}
+d18_value_this_chain_alone FACTS p.Pt#<init>(II)V body[3] uses={this=P(0)}
+d19_value_this_chain_then_written p.Pt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+d19_value_this_chain_then_written FACTS p.Pt#<init>(II)V body[0] uses={this=P(0)}
+d19_value_this_chain_then_written FACTS p.Pt#<init>(II)V body[1] uses={this=P(0)}
+d19_value_this_chain_then_written FACTS p.Pt#<init>(II)V body[2] uses={this=P(0)}
+d19_value_this_chain_then_written FACTS p.Pt#<init>(II)V body[3] uses={this=P(0)}
+d19_value_this_chain_then_written p.Pt#<init>(J)V REJECT [NULLABLE_FIELD@907] R=[] W=[P0.x, P0.y]
+d20_value_this_chain_after_a_leave p.Pt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+d20_value_this_chain_after_a_leave FACTS p.Pt#<init>(II)V body[0] uses={this=P(0)}
+d20_value_this_chain_after_a_leave FACTS p.Pt#<init>(II)V body[1] uses={this=P(0)}
+d20_value_this_chain_after_a_leave FACTS p.Pt#<init>(II)V body[2] uses={this=P(0)}
+d20_value_this_chain_after_a_leave FACTS p.Pt#<init>(II)V body[3] uses={this=P(0)}
+d20_value_this_chain_after_a_leave p.Pt#<init>(S)V REJECT [NULLABLE_FIELD@916] R=[P0.x] W=[P0.x, P0.y]
+d20_value_this_chain_after_a_leave p.Pt#peek()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x] W=[]
+d20_value_this_chain_after_a_leave FACTS p.Pt#peek()I body[0] uses={this=P(0)}
+d20_value_this_chain_after_a_leave FACTS p.Pt#peek()I body[1] uses={this=P(0)}
+d21_value_leaves_on_one_arm p.G#setPt(Lp/Wrap;Lp/Pt;)V ACCEPT reads=[] writes=[w] ret=void assumes=[nonnull(w), nonnull(p), unshared(w), unshared(p), disjoint(w, p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.pt]
+d21_value_leaves_on_one_arm FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[0] uses={w=P(0)}
+d21_value_leaves_on_one_arm FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[1] uses={p=P(1), w=P(0)} copy
+d21_value_leaves_on_one_arm p.Pt#<init>(ILp/Wrap;Z)V REJECT [NULLABLE_FIELD@929] R=[] W=[P0.x, P2.pt]
+d22_value_leaves_in_a_loop_body p.G#setPt(Lp/Wrap;Lp/Pt;)V ACCEPT reads=[] writes=[w] ret=void assumes=[nonnull(w), nonnull(p), unshared(w), unshared(p), disjoint(w, p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.pt]
+d22_value_leaves_in_a_loop_body FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[0] uses={w=P(0)}
+d22_value_leaves_in_a_loop_body FACTS p.G#setPt(Lp/Wrap;Lp/Pt;)V body[1] uses={p=P(1), w=P(0)} copy
+d22_value_leaves_in_a_loop_body p.Pt#<init>(ILp/Wrap;B)V REJECT [NULLABLE_FIELD@937] R=[] W=[P0.x, P2.pt]
+d23_value_passed_to_a_holder_then_written p.HoldPt#<init>(Lp/Pt;)V ACCEPT reads=[] writes=[] ret=fresh assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.p]
+d23_value_passed_to_a_holder_then_written FACTS p.HoldPt#<init>(Lp/Pt;)V body[0] uses={this=P(0)}
+d23_value_passed_to_a_holder_then_written FACTS p.HoldPt#<init>(Lp/Pt;)V body[1] uses={p=P(1), this=P(0)} copy
+d23_value_passed_to_a_holder_then_written p.Pt#<init>(C)V REJECT [NULLABLE_FIELD@952] R=[] W=[P0.x, P0.y]
+d24_value_passed_to_a_holder_last p.HoldPt#<init>(Lp/Pt;)V ACCEPT reads=[] writes=[] ret=fresh assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.p]
+d24_value_passed_to_a_holder_last FACTS p.HoldPt#<init>(Lp/Pt;)V body[0] uses={this=P(0)}
+d24_value_passed_to_a_holder_last FACTS p.HoldPt#<init>(Lp/Pt;)V body[1] uses={p=P(1), this=P(0)} copy
+d24_value_passed_to_a_holder_last p.Pt#<init>(B)V ACCEPT reads=[] writes=[] ret=fresh assumes=[in_range(x), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.HoldPt#<init>(Lp/Pt;)V] R=[] W=[P0.x, P0.y]
+d24_value_passed_to_a_holder_last FACTS p.Pt#<init>(B)V body[1] uses={this=P(0)}
+d24_value_passed_to_a_holder_last FACTS p.Pt#<init>(B)V body[2] uses={this=P(0)}
+d24_value_passed_to_a_holder_last FACTS p.Pt#<init>(B)V body[3] uses={this=P(0)}
+d24_value_passed_to_a_holder_last FACTS p.Pt#<init>(B)V body[4] uses={this=P(0)}
+d24_value_passed_to_a_holder_last FACTS p.Pt#<init>(B)V body[5] uses={} alloc=A(0)
+d24_value_passed_to_a_holder_last FACTS p.Pt#<init>(B)V body[6] uses={h=A(0), this=P(0)}
+d25_new_of_its_own_class_in_a_constructor p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d25_new_of_its_own_class_in_a_constructor p.Box#<init>(III)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[P0.w, P0.x]
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[0] uses={} alloc=A(0)
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[1] uses={o=A(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[2] uses={o=A(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[3] uses={o=A(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[4] uses={this=P(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[5] uses={this=P(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[7] uses={} alloc=A(1)
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[8] uses={this=P(0)}
+d25_new_of_its_own_class_in_a_constructor FACTS p.Box#<init>(III)V body[9] uses={t=A(1), this=P(0)} moves=A(1)
+d26_new_of_its_own_class_and_no_field p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+d26_new_of_its_own_class_and_no_field FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+d26_new_of_its_own_class_and_no_field FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+d26_new_of_its_own_class_and_no_field FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+d26_new_of_its_own_class_and_no_field FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+d26_new_of_its_own_class_and_no_field FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d26_new_of_its_own_class_and_no_field p.Box#<init>(IIJ)V REJECT [NULLABLE_FIELD@981] R=[] W=[]
+e01_a_callee_of_a_callee_writes p.G#callWrapSame([I)V REJECT [ALIAS_ARGS@991] R=[P0, P0[*]] W=[P0[*]]
+e01_a_callee_of_a_callee_writes p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+e01_a_callee_of_a_callee_writes FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+e01_a_callee_of_a_callee_writes FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+e01_a_callee_of_a_callee_writes FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+e01_a_callee_of_a_callee_writes FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+e01_a_callee_of_a_callee_writes FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+e01_a_callee_of_a_callee_writes FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+e01_a_callee_of_a_callee_writes p.G#wrapCopy([I[I)V ACCEPT reads=[x, y] writes=[x] ret=void assumes=[nonnull(x), nonnull(y), unshared(x), unshared(y), disjoint(x, y), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#copy([I[I)V] R=[P0, P1, P1[*]] W=[P0[*]]
+e01_a_callee_of_a_callee_writes FACTS p.G#wrapCopy([I[I)V body[0] uses={x=P(0), y=P(1)}
+e02_mutual_recursion p.G#callEvenSame([I)V REJECT [ALIAS_ARGS@1014] R=[P0, P0[*]] W=[P0[*]]
+e02_mutual_recursion p.G#evenPair([I[II)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#oddPair([I[II)V] R=[P0, P1, P1[*]] W=[P0[*]]
+e02_mutual_recursion FACTS p.G#evenPair([I[II)V body[1] uses={a=P(0), b=P(1)}
+e02_mutual_recursion p.G#oddPair([I[II)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#evenPair([I[II)V] R=[P0, P1, P1[*]] W=[P0[*]]
+e02_mutual_recursion FACTS p.G#oddPair([I[II)V body[1] uses={b=P(1)}
+e02_mutual_recursion FACTS p.G#oddPair([I[II)V body[2] uses={b=P(1)}
+e02_mutual_recursion FACTS p.G#oddPair([I[II)V body[3] uses={b=P(1)}
+e02_mutual_recursion FACTS p.G#oddPair([I[II)V body[4] uses={a=P(0)}
+e02_mutual_recursion FACTS p.G#oddPair([I[II)V body[5] uses={a=P(0)}
+e02_mutual_recursion FACTS p.G#oddPair([I[II)V body[6] uses={a=P(0)}
+e02_mutual_recursion FACTS p.G#oddPair([I[II)V body[7] uses={a=P(0), b=P(1)}
+e03_self_recursive_writer p.G#fillRec([II)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#fillRec([II)V] R=[P0] W=[P0[*]]
+e03_self_recursive_writer FACTS p.G#fillRec([II)V body[0] uses={a=P(0)}
+e03_self_recursive_writer FACTS p.G#fillRec([II)V body[1] uses={a=P(0)}
+e03_self_recursive_writer FACTS p.G#fillRec([II)V body[2] uses={a=P(0)}
+e03_self_recursive_writer FACTS p.G#fillRec([II)V body[3] uses={a=P(0)}
+e03_self_recursive_writer FACTS p.G#fillRec([II)V body[4] uses={a=P(0)}
+e03_self_recursive_writer FACTS p.G#fillRec([II)V body[5] uses={a=P(0)}
+e04_ring_of_three p.G#callRingSame([I)V REJECT [ALIAS_ARGS@1042] R=[P0, P0[*]] W=[P0[*]]
+e04_ring_of_three p.G#ringA([I[II)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#ringB([I[II)V] R=[P0, P1, P1[*]] W=[P0[*]]
+e04_ring_of_three FACTS p.G#ringA([I[II)V body[1] uses={a=P(0), b=P(1)}
+e04_ring_of_three p.G#ringB([I[II)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#ringC([I[II)V] R=[P0, P1, P1[*]] W=[P0[*]]
+e04_ring_of_three FACTS p.G#ringB([I[II)V body[1] uses={a=P(0), b=P(1)}
+e04_ring_of_three p.G#ringC([I[II)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#ringA([I[II)V] R=[P0, P1, P1[*]] W=[P0[*]]
+e04_ring_of_three FACTS p.G#ringC([I[II)V body[1] uses={b=P(1)}
+e04_ring_of_three FACTS p.G#ringC([I[II)V body[2] uses={b=P(1)}
+e04_ring_of_three FACTS p.G#ringC([I[II)V body[3] uses={b=P(1)}
+e04_ring_of_three FACTS p.G#ringC([I[II)V body[4] uses={a=P(0)}
+e04_ring_of_three FACTS p.G#ringC([I[II)V body[5] uses={a=P(0)}
+e04_ring_of_three FACTS p.G#ringC([I[II)V body[6] uses={a=P(0)}
+e04_ring_of_three FACTS p.G#ringC([I[II)V body[7] uses={a=P(0), b=P(1)}
+e05_a_cycle_that_permutes_its_arguments p.G#perm1([I[II)V ACCEPT reads=[a, b] writes=[a, b] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#perm2([I[II)V] R=[P0, P1] W=[P0[*], P1[*]]
+e05_a_cycle_that_permutes_its_arguments FACTS p.G#perm1([I[II)V body[1] uses={a=P(0), b=P(1)}
+e05_a_cycle_that_permutes_its_arguments p.G#perm2([I[II)V ACCEPT reads=[a, b] writes=[a, b] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#perm1([I[II)V] R=[P0, P1] W=[P0[*], P1[*]]
+e05_a_cycle_that_permutes_its_arguments FACTS p.G#perm2([I[II)V body[0] uses={a=P(0)}
+e05_a_cycle_that_permutes_its_arguments FACTS p.G#perm2([I[II)V body[1] uses={a=P(0)}
+e05_a_cycle_that_permutes_its_arguments FACTS p.G#perm2([I[II)V body[2] uses={a=P(0)}
+e05_a_cycle_that_permutes_its_arguments FACTS p.G#perm2([I[II)V body[4] uses={a=P(0), b=P(1)}
+e05_a_cycle_that_permutes_its_arguments p.G#permApart([I[I)V ACCEPT reads=[a, c] writes=[a, c] ret=void assumes=[nonnull(a), nonnull(c), unshared(a), unshared(c), disjoint(a, c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#perm1([I[II)V] R=[P0, P1] W=[P0[*], P1[*]]
+e05_a_cycle_that_permutes_its_arguments FACTS p.G#permApart([I[I)V body[0] uses={a=P(0), c=P(1)}
+e05_a_cycle_that_permutes_its_arguments p.G#permSame([I)V REJECT [ALIAS_ARGS@1055] R=[P0] W=[P0[*]]
+e06_a_cycle_with_an_open_member p.G#callOpen([I)V ACCEPT reads=[] writes=[] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#openA([II)V] R=[] W=[]
+e06_a_cycle_with_an_open_member FACTS p.G#callOpen([I)V body[0] uses={a=P(0)}
+e06_a_cycle_with_an_open_member p.G#openA([II)V ACCEPT reads=[] writes=[] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#openB([II)V] R=[] W=[]
+e06_a_cycle_with_an_open_member FACTS p.G#openA([II)V body[1] uses={a=P(0)}
+e06_a_cycle_with_an_open_member p.G#openB([II)V ACCEPT reads=[] writes=[] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#openA([II)V] R=[] W=[]
+e06_a_cycle_with_an_open_member FACTS p.G#openB([II)V body[1] uses={a=P(0)}
+e06b_a_cycle_with_an_open_member p.G#callOpen([I)V REJECT [UNKNOWN_EXTERNAL:p.G#openA([II)V@1666] R=[] W=[]
+e06b_a_cycle_with_an_open_member p.G#openA([II)V REJECT [UNKNOWN_EXTERNAL:p.G#openB([II)V@1661] R=[] W=[]
+e06b_a_cycle_with_an_open_member p.G#openB([II)V REJECT [UNSUPPORTED_TYPE:Lp/Node;]
+e07_recursive_call_aliased_under_the_final_summary p.G#recAlias([I[II)V REJECT [ALIAS_ARGS@1069] R=[P0, P0[*], P1, P1[*]] W=[P0[*]]
+e08_rejected_callee_summary_judges_the_call p.G#badCopy([I[I)[I REJECT [NULL_ELEMENTS@1083] R=[P0, P1, P1[*]] W=[P0[*]]
+e08_rejected_callee_summary_judges_the_call p.G#callBadApart([I[I)V REJECT [UNKNOWN_EXTERNAL:p.G#badCopy([I[I)[I@1086] R=[P0, P1, P1[*]] W=[P0[*]]
+e08_rejected_callee_summary_judges_the_call p.G#callBadSame([I)V REJECT [ALIAS_ARGS@1084] R=[P0, P0[*]] W=[P0[*]]
+e09_chain_of_four_through_fields p.G#chainOther(Lp/Cell;Lp/Box;)I ACCEPT reads=[c, d] writes=[c] ret=value assumes=[nonnull(c), nonnull(d), unshared(c), unshared(d), disjoint(c, d), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#f2x(Lp/Cell;[I)I] R=[P0.b, P0.b.w, P1.w, P1.w[*]] W=[P0.b.w[*]]
+e09_chain_of_four_through_fields FACTS p.G#chainOther(Lp/Cell;Lp/Box;)I body[0] uses={d=P(1)}
+e09_chain_of_four_through_fields FACTS p.G#chainOther(Lp/Cell;Lp/Box;)I body[1] uses={d=P(1)}
+e09_chain_of_four_through_fields FACTS p.G#chainOther(Lp/Cell;Lp/Box;)I body[2] uses={c=P(0), u=P(1).w}
+e09_chain_of_four_through_fields p.G#chainSame(Lp/Cell;)I REJECT [ALIAS_ARGS@1109] R=[P0.b, P0.b.w, P0.b.w[*]] W=[P0.b.w[*]]
+e09_chain_of_four_through_fields p.G#f2(Lp/Cell;)V ACCEPT reads=[c] writes=[c] ret=void assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#f3(Lp/Box;)V] R=[P0.b, P0.b.w] W=[P0.b.w[*]]
+e09_chain_of_four_through_fields FACTS p.G#f2(Lp/Cell;)V body[0] uses={c=P(0)}
+e09_chain_of_four_through_fields FACTS p.G#f2(Lp/Cell;)V body[1] uses={c=P(0)}
+e09_chain_of_four_through_fields FACTS p.G#f2(Lp/Cell;)V body[2] uses={t=P(0).b}
+e09_chain_of_four_through_fields p.G#f2x(Lp/Cell;[I)I ACCEPT reads=[c, r] writes=[c] ret=value assumes=[nonnull(c), nonnull(r), unshared(c), unshared(r), disjoint(c, r), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#f2(Lp/Cell;)V] R=[P0.b, P0.b.w, P1, P1[*]] W=[P0.b.w[*]]
+e09_chain_of_four_through_fields FACTS p.G#f2x(Lp/Cell;[I)I body[0] uses={c=P(0)}
+e09_chain_of_four_through_fields FACTS p.G#f2x(Lp/Cell;[I)I body[1] uses={r=P(1)}
+e09_chain_of_four_through_fields FACTS p.G#f2x(Lp/Cell;[I)I body[2] uses={r=P(1)}
+e09_chain_of_four_through_fields FACTS p.G#f2x(Lp/Cell;[I)I body[3] uses={r=P(1)}
+e09_chain_of_four_through_fields p.G#f3(Lp/Box;)V ACCEPT reads=[b] writes=[b] ret=void assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#f4([I)V] R=[P0.w] W=[P0.w[*]]
+e09_chain_of_four_through_fields FACTS p.G#f3(Lp/Box;)V body[0] uses={b=P(0)}
+e09_chain_of_four_through_fields FACTS p.G#f3(Lp/Box;)V body[1] uses={b=P(0)}
+e09_chain_of_four_through_fields FACTS p.G#f3(Lp/Box;)V body[2] uses={t=P(0).w}
+e09_chain_of_four_through_fields p.G#f4([I)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+e09_chain_of_four_through_fields FACTS p.G#f4([I)V body[0] uses={a=P(0)}
+e09_chain_of_four_through_fields FACTS p.G#f4([I)V body[1] uses={a=P(0)}
+e09_chain_of_four_through_fields FACTS p.G#f4([I)V body[2] uses={a=P(0)}
+e10_kill_through_a_recursive_summary p.G#callKillsRec([[I)V REJECT [AMBIGUOUS_PATH@1127, AMBIGUOUS_PATH@1128, AMBIGUOUS_PATH@1129] R=[P0, P0[*]] W=[P0[*]]
+e10_kill_through_a_recursive_summary p.G#resetRec([[II)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#resetRec([[II)V] R=[P0] W=[P0[*]]
+e10_kill_through_a_recursive_summary FACTS p.G#resetRec([[II)V body[0]/0[0] uses={m=P(0)}
+e10_kill_through_a_recursive_summary FACTS p.G#resetRec([[II)V body[0]/1[1] uses={} alloc=A(0)
+e10_kill_through_a_recursive_summary FACTS p.G#resetRec([[II)V body[0]/1[2] uses={m=P(0)}
+e10_kill_through_a_recursive_summary FACTS p.G#resetRec([[II)V body[0]/1[3] uses={m=P(0)}
+e10_kill_through_a_recursive_summary FACTS p.G#resetRec([[II)V body[0]/1[4] uses={m=P(0), t=A(0)} moves=A(0)
+e11_recursive_self_kill p.G#recKill([[II)V REJECT [AMBIGUOUS_PATH@1136, AMBIGUOUS_PATH@1137, AMBIGUOUS_PATH@1138] R=[P0, P0[*], P0[*][*]] W=[P0[*]]
+g01_cha_and_exact p.G#onlyExact(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#viaClass(Lp/Sq;)I] R=[P0.s] W=[]
+g01_cha_and_exact FACTS p.G#onlyExact(Lp/Sq;)I body[0] uses={q=P(0)}
+g01_cha_and_exact p.G#thrice(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#twice(Lp/Sq;)I] R=[P0.s] W=[]
+g01_cha_and_exact FACTS p.G#thrice(Lp/Sq;)I body[0] uses={q=P(0)}
+g01_cha_and_exact p.G#twice(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#viaIface(Lp/Sq;)I] R=[P0.s] W=[]
+g01_cha_and_exact FACTS p.G#twice(Lp/Sq;)I body[0] uses={q=P(0)}
+g01_cha_and_exact p.G#viaClass(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Sq#area()I] R=[P0.s] W=[]
+g01_cha_and_exact FACTS p.G#viaClass(Lp/Sq;)I body[0] uses={q=P(0)}
+g01_cha_and_exact FACTS p.G#viaClass(Lp/Sq;)I body[1] uses={q=P(0)}
+g01_cha_and_exact p.G#viaIface(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Sq#area()I] R=[P0.s] W=[]
+g01_cha_and_exact FACTS p.G#viaIface(Lp/Sq;)I body[0] uses={q=P(0)}
+g01_cha_and_exact FACTS p.G#viaIface(Lp/Sq;)I body[1] uses={q=P(0)}
+g01_cha_and_exact p.Sq#area()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.s] W=[]
+g01_cha_and_exact FACTS p.Sq#area()I body[0] uses={this=P(0)}
+g01_cha_and_exact FACTS p.Sq#area()I body[1] uses={this=P(0)}
+g02_cha_in_the_unreachable_state p.G#deadCha(Lp/Sq;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Sq#area()I] R=[] W=[]
+g02_cha_in_the_unreachable_state FACTS p.G#deadCha(Lp/Sq;)I body[1] uses={dz=null}
+g02_cha_in_the_unreachable_state p.Sq#area()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.s] W=[]
+g02_cha_in_the_unreachable_state FACTS p.Sq#area()I body[0] uses={this=P(0)}
+g02_cha_in_the_unreachable_state FACTS p.Sq#area()I body[1] uses={this=P(0)}
+g03_cha_in_a_cycle p.G#cyc1(Lp/Sq;I)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#cyc2(Lp/Sq;I)I] R=[P0.s] W=[]
+g03_cha_in_a_cycle FACTS p.G#cyc1(Lp/Sq;I)I body[1] uses={q=P(0)}
+g03_cha_in_a_cycle p.G#cyc2(Lp/Sq;I)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#cyc1(Lp/Sq;I)I, p.Sq#area()I] R=[P0.s] W=[]
+g03_cha_in_a_cycle FACTS p.G#cyc2(Lp/Sq;I)I body[0] uses={q=P(0)}
+g03_cha_in_a_cycle FACTS p.G#cyc2(Lp/Sq;I)I body[1] uses={q=P(0)}
+g03_cha_in_a_cycle FACTS p.G#cyc2(Lp/Sq;I)I body[2] uses={q=P(0)}
+g03_cha_in_a_cycle p.G#cycTop(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#cyc1(Lp/Sq;I)I] R=[P0.s] W=[]
+g03_cha_in_a_cycle FACTS p.G#cycTop(Lp/Sq;)I body[0] uses={q=P(0)}
+g03_cha_in_a_cycle p.Sq#area()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.s] W=[]
+g03_cha_in_a_cycle FACTS p.Sq#area()I body[0] uses={this=P(0)}
+g03_cha_in_a_cycle FACTS p.Sq#area()I body[1] uses={this=P(0)}
+g04_cha_below_a_constructor p.Cube#<init>(ILp/Sq;)V ACCEPT reads=[q] writes=[] ret=fresh assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#viaIface(Lp/Sq;)I] R=[P2.s] W=[P0.s]
+g04_cha_below_a_constructor FACTS p.Cube#<init>(ILp/Sq;)V body[0] uses={this=P(0)}
+g04_cha_below_a_constructor FACTS p.Cube#<init>(ILp/Sq;)V body[1] uses={this=P(0)}
+g04_cha_below_a_constructor FACTS p.Cube#<init>(ILp/Sq;)V body[2] uses={q=P(2)}
+g04_cha_below_a_constructor p.G#viaIface(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Sq#area()I] R=[P0.s] W=[]
+g04_cha_below_a_constructor FACTS p.G#viaIface(Lp/Sq;)I body[0] uses={q=P(0)}
+g04_cha_below_a_constructor FACTS p.G#viaIface(Lp/Sq;)I body[1] uses={q=P(0)}
+g04_cha_below_a_constructor p.Sq#area()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.s] W=[]
+g04_cha_below_a_constructor FACTS p.Sq#area()I body[0] uses={this=P(0)}
+g04_cha_below_a_constructor FACTS p.Sq#area()I body[1] uses={this=P(0)}
+g05_cha_target_rejected p.G#viaBad(Lp/Sq;)V REJECT [UNKNOWN_EXTERNAL:p.Sq#bad()[I@1201] R=[] W=[]
+g05_cha_target_rejected p.Sq#bad()[I REJECT [NULL_ELEMENTS@1199] R=[] W=[]
+g06_order_of_the_words p.G#narrowCha(Lp/Sq;ZC)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), in_range(z), in_range(h), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Sq#area()I] R=[P0.s] W=[]
+g06_order_of_the_words FACTS p.G#narrowCha(Lp/Sq;ZC)I body[2] uses={q=P(0)}
+g06_order_of_the_words FACTS p.G#narrowCha(Lp/Sq;ZC)I body[3] uses={q=P(0)}
+g06_order_of_the_words p.Sq#area()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.s] W=[]
+g06_order_of_the_words FACTS p.Sq#area()I body[0] uses={this=P(0)}
+g06_order_of_the_words FACTS p.Sq#area()I body[1] uses={this=P(0)}
+g07_cha_in_an_outline_nomodel p.G#outlinedCha(Lp/Sq;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Sq#area()I] R=[P0.s] W=[]
+g07_cha_in_an_outline_nomodel FACTS p.G#outlinedCha(Lp/Sq;)I outline0[0] uses={q=P(0)}
+g07_cha_in_an_outline_nomodel FACTS p.G#outlinedCha(Lp/Sq;)I outline0[1] uses={q=P(0)}
+g07_cha_in_an_outline_nomodel p.Sq#area()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.s] W=[]
+g07_cha_in_an_outline_nomodel FACTS p.Sq#area()I body[0] uses={this=P(0)}
+g07_cha_in_an_outline_nomodel FACTS p.Sq#area()I body[1] uses={this=P(0)}
+h01_narrow_constants p.G#nb(ZBSC)B ACCEPT reads=[] writes=[] ret=value assumes=[in_range(z), in_range(b), in_range(s), in_range(h), clinit_ok, no_stack_overflow, no_oom] hazards=[narrowing] callees=[] R=[] W=[]
+h01_narrow_constants p.G#passConsts()I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#nb(ZBSC)B] R=[] W=[]
+h02_narrow_parameters_forwarded p.G#forward(ZBSC)I ACCEPT reads=[] writes=[] ret=value assumes=[in_range(z), in_range(b), in_range(s), in_range(h), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#nb(ZBSC)B] R=[] W=[]
+h02_narrow_parameters_forwarded p.G#nb(ZBSC)B ACCEPT reads=[] writes=[] ret=value assumes=[in_range(z), in_range(b), in_range(s), in_range(h), clinit_ok, no_stack_overflow, no_oom] hazards=[narrowing] callees=[] R=[] W=[]
+h03_long_arguments_and_result p.G#lsum(J[JJ)J ACCEPT reads=[a] writes=[a] ret=value assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P1, P1[*]] W=[P1[*]]
+h03_long_arguments_and_result FACTS p.G#lsum(J[JJ)J body[0] uses={a=P(1)}
+h03_long_arguments_and_result FACTS p.G#lsum(J[JJ)J body[1] uses={a=P(1)}
+h03_long_arguments_and_result FACTS p.G#lsum(J[JJ)J body[2] uses={a=P(1)}
+h03_long_arguments_and_result FACTS p.G#lsum(J[JJ)J body[3] uses={a=P(1)}
+h03_long_arguments_and_result FACTS p.G#lsum(J[JJ)J body[4] uses={a=P(1)}
+h03_long_arguments_and_result FACTS p.G#lsum(J[JJ)J body[5] uses={a=P(1)}
+h03_long_arguments_and_result p.G#useLsum([JJ)J ACCEPT reads=[a] writes=[a] ret=value assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#lsum(J[JJ)J] R=[P0, P0[*]] W=[P0[*]]
+h03_long_arguments_and_result FACTS p.G#useLsum([JJ)J body[0] uses={a=P(0)}
+h04_narrow_element_read_as_an_argument p.G#narrowArr([BB)V ACCEPT reads=[a] writes=[a] ret=void assumes=[nonnull(a), unshared(a), in_range(v), clinit_ok, no_stack_overflow, no_oom] hazards=[narrow-array] callees=[] R=[P0] W=[P0[*]]
+h04_narrow_element_read_as_an_argument FACTS p.G#narrowArr([BB)V body[1] uses={a=P(0)}
+h04_narrow_element_read_as_an_argument FACTS p.G#narrowArr([BB)V body[2] uses={a=P(0)}
+h04_narrow_element_read_as_an_argument FACTS p.G#narrowArr([BB)V body[3] uses={a=P(0)}
+h04_narrow_element_read_as_an_argument p.G#useNarrowArr([B[B)V ACCEPT reads=[a, e] writes=[a] ret=void assumes=[nonnull(a), nonnull(e), unshared(a), unshared(e), disjoint(a, e), clinit_ok, no_stack_overflow, no_oom] hazards=[narrow-array] callees=[p.G#narrowArr([BB)V] R=[P0, P1, P1[*]] W=[P0[*]]
+h04_narrow_element_read_as_an_argument FACTS p.G#useNarrowArr([B[B)V body[0] uses={e=P(1)}
+h04_narrow_element_read_as_an_argument FACTS p.G#useNarrowArr([B[B)V body[1] uses={e=P(1)}
+h04_narrow_element_read_as_an_argument FACTS p.G#useNarrowArr([B[B)V body[2] uses={e=P(1)}
+h04_narrow_element_read_as_an_argument FACTS p.G#useNarrowArr([B[B)V body[3] uses={a=P(0)}
+h05_two_dimensional_result_rows_follow_the_move p.G#mm(I)[[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mm(I)[[I body[2] uses={} alloc=A(0)
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mm(I)[[I body[3] uses={g=A(0)}
+h05_two_dimensional_result_rows_follow_the_move p.G#mmRow([[[I)V ACCEPT reads=[k] writes=[k] ret=void assumes=[nonnull(k), unshared(k), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mm(I)[[I] R=[P0, P0[*][*]] W=[P0[*], P0[*][*][*]]
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[0] uses={} alloc=A(0)
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[1] uses={g=A(0)}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[2] uses={g=A(0)}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[3] uses={g=A(0)}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[4] uses={r=A(0)[0]}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[5] uses={r=A(0)[0]}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[6] uses={r=A(0)[0]}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[7] uses={k=P(0)}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[8] uses={k=P(0)}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[9] uses={g=A(0), k=P(0)} moves=A(0)
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[10] uses={r=P(0)[0][0]}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[11] uses={r=P(0)[0][0]}
+h05_two_dimensional_result_rows_follow_the_move FACTS p.G#mmRow([[[I)V body[12] uses={r=P(0)[0][0]}
+i01_call_in_a_loop_kills_a_path_used_next_pass_nomodel p.G#loopKill([[II)V REJECT [AMBIGUOUS_PATH@1272, AMBIGUOUS_PATH@1273, AMBIGUOUS_PATH@1274] R=[P0, P0[*]] W=[P0[*]]
+i01_call_in_a_loop_kills_a_path_used_next_pass_nomodel p.G#resetRow([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+i01_call_in_a_loop_kills_a_path_used_next_pass_nomodel FACTS p.G#resetRow([[I)V body[1] uses={} alloc=A(0)
+i01_call_in_a_loop_kills_a_path_used_next_pass_nomodel FACTS p.G#resetRow([[I)V body[2] uses={m=P(0)}
+i01_call_in_a_loop_kills_a_path_used_next_pass_nomodel FACTS p.G#resetRow([[I)V body[3] uses={m=P(0)}
+i01_call_in_a_loop_kills_a_path_used_next_pass_nomodel FACTS p.G#resetRow([[I)V body[4] uses={m=P(0), t=A(0)} moves=A(0)
+i02_call_in_a_switch_arm_nomodel p.G#resetRow([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+i02_call_in_a_switch_arm_nomodel FACTS p.G#resetRow([[I)V body[1] uses={} alloc=A(0)
+i02_call_in_a_switch_arm_nomodel FACTS p.G#resetRow([[I)V body[2] uses={m=P(0)}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#resetRow([[I)V body[3] uses={m=P(0)}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#resetRow([[I)V body[4] uses={m=P(0), t=A(0)} moves=A(0)
+i02_call_in_a_switch_arm_nomodel p.G#switchCall([[II)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#resetRow([[I)V] R=[P0, P0[*]] W=[P0[*], P0[*][*]]
+i02_call_in_a_switch_arm_nomodel FACTS p.G#switchCall([[II)V body[0] uses={m=P(0)}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#switchCall([[II)V body[1] uses={m=P(0)}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#switchCall([[II)V body[2] uses={m=P(0)}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#switchCall([[II)V body[3]/0[0] uses={m=P(0)}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#switchCall([[II)V body[3]/1[0] uses={t=P(0)[0]}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#switchCall([[II)V body[3]/1[1] uses={t=P(0)[0]}
+i02_call_in_a_switch_arm_nomodel FACTS p.G#switchCall([[II)V body[3]/1[2] uses={t=P(0)[0]}
+i03_call_in_a_switch_arm_then_use_nomodel p.G#resetRow([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+i03_call_in_a_switch_arm_then_use_nomodel FACTS p.G#resetRow([[I)V body[1] uses={} alloc=A(0)
+i03_call_in_a_switch_arm_then_use_nomodel FACTS p.G#resetRow([[I)V body[2] uses={m=P(0)}
+i03_call_in_a_switch_arm_then_use_nomodel FACTS p.G#resetRow([[I)V body[3] uses={m=P(0)}
+i03_call_in_a_switch_arm_then_use_nomodel FACTS p.G#resetRow([[I)V body[4] uses={m=P(0), t=A(0)} moves=A(0)
+i03_call_in_a_switch_arm_then_use_nomodel p.G#switchCallUse([[II)V REJECT [AMBIGUOUS_PATH@1292, AMBIGUOUS_PATH@1293, AMBIGUOUS_PATH@1294] R=[P0, P0[*]] W=[P0[*]]
+i04_alias_call_in_an_outline_nomodel p.G#copy([I[I)V ACCEPT reads=[a, b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P1, P1[*]] W=[P0[*]]
+i04_alias_call_in_an_outline_nomodel FACTS p.G#copy([I[I)V body[0] uses={b=P(1)}
+i04_alias_call_in_an_outline_nomodel FACTS p.G#copy([I[I)V body[1] uses={b=P(1)}
+i04_alias_call_in_an_outline_nomodel FACTS p.G#copy([I[I)V body[2] uses={b=P(1)}
+i04_alias_call_in_an_outline_nomodel FACTS p.G#copy([I[I)V body[3] uses={a=P(0)}
+i04_alias_call_in_an_outline_nomodel FACTS p.G#copy([I[I)V body[4] uses={a=P(0)}
+i04_alias_call_in_an_outline_nomodel FACTS p.G#copy([I[I)V body[5] uses={a=P(0)}
+i04_alias_call_in_an_outline_nomodel p.G#outlinedCall([[I)V REJECT [ALIAS_ARGS@1299] R=[P0, P0[*], P0[*][*]] W=[P0[*][*]]
+i05_call_skipped_by_a_break_still_joins_nomodel p.G#blockBreak([[II)V REJECT [AMBIGUOUS_PATH@1313, AMBIGUOUS_PATH@1314, AMBIGUOUS_PATH@1315] R=[P0, P0[*]] W=[P0[*]]
+i05_call_skipped_by_a_break_still_joins_nomodel p.G#resetRow([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0] W=[P0[*]]
+i05_call_skipped_by_a_break_still_joins_nomodel FACTS p.G#resetRow([[I)V body[1] uses={} alloc=A(0)
+i05_call_skipped_by_a_break_still_joins_nomodel FACTS p.G#resetRow([[I)V body[2] uses={m=P(0)}
+i05_call_skipped_by_a_break_still_joins_nomodel FACTS p.G#resetRow([[I)V body[3] uses={m=P(0)}
+i05_call_skipped_by_a_break_still_joins_nomodel FACTS p.G#resetRow([[I)V body[4] uses={m=P(0), t=A(0)} moves=A(0)
+i06_result_in_an_outline_moved_nomodel p.G#mk(I)[I ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+i06_result_in_an_outline_moved_nomodel FACTS p.G#mk(I)[I body[1] uses={} alloc=A(0)
+i06_result_in_an_outline_moved_nomodel FACTS p.G#mk(I)[I body[2] uses={t=A(0)}
+i06_result_in_an_outline_moved_nomodel p.G#outlinedResult([[I)V ACCEPT reads=[m] writes=[m] ret=void assumes=[nonnull(m), unshared(m), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mk(I)[I] R=[P0, P0[*]] W=[P0[*], P0[*][*]]
+i06_result_in_an_outline_moved_nomodel FACTS p.G#outlinedResult([[I)V body[1] uses={t=P(0)[0]}
+i06_result_in_an_outline_moved_nomodel FACTS p.G#outlinedResult([[I)V body[2] uses={t=P(0)[0]}
+i06_result_in_an_outline_moved_nomodel FACTS p.G#outlinedResult([[I)V body[3] uses={t=P(0)[0]}
+i06_result_in_an_outline_moved_nomodel FACTS p.G#outlinedResult([[I)V outline0[0] uses={} alloc=A(0)
+i06_result_in_an_outline_moved_nomodel FACTS p.G#outlinedResult([[I)V outline0[1] uses={m=P(0)}
+i06_result_in_an_outline_moved_nomodel FACTS p.G#outlinedResult([[I)V outline0[2] uses={m=P(0)}
+i06_result_in_an_outline_moved_nomodel FACTS p.G#outlinedResult([[I)V outline0[3] uses={m=P(0), t=A(0)} moves=A(0)
+j01_two_rounds_under_the_limit_noproto p.G#nest12([II)I ACCEPT reads=[a] writes=[] ret=value assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0, P0[*]] W=[]
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[1] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[3] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[5] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[6] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[7] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[9] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[10] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[11] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[13] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[14] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[15] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[17] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[18] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[19] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[21] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[22] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[23] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[25] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[26] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[27] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[29] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[30] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[31] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[33] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[34] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[35] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[37] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[38] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[39] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[41] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[42] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[43] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[45] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[46] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[47] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[49] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[50] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[51] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[53] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[54] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[55] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[57] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[58] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[59] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[61] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[62] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[63] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[65] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[66] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[67] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[69] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[70] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[71] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[73] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[74] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[75] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[77] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[78] uses={a=P(0)}
+j01_two_rounds_under_the_limit_noproto FACTS p.G#nest12([II)I body[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[2]/0[79] uses={a=P(0)}
+j02_two_rounds_over_the_limit_noproto NOMANIFEST p.G#nest13([II)I needs more than 1000000 statement judgements (a nest of loops is judged again for each pass of the loop around it) (docs/ownership.md section 1, "Limits"): no manifest
+j03_one_round_of_a_method_with_no_summary_noproto p.G#nest14s(II)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+n01_constructor_on_a_parameter_rests_on_L33_nomodel p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+n01_constructor_on_a_parameter_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+n01_constructor_on_a_parameter_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+n01_constructor_on_a_parameter_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+n01_constructor_on_a_parameter_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+n01_constructor_on_a_parameter_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+n01_constructor_on_a_parameter_rests_on_L33_nomodel p.G#reinitBox(Lp/Box;)V ACCEPT reads=[] writes=[b] ret=void assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#<init>(II)V] R=[] W=[P0.w, P0.x]
+n01_constructor_on_a_parameter_rests_on_L33_nomodel FACTS p.G#reinitBox(Lp/Box;)V body[0] uses={b=P(0)}
+n02_constructor_on_null_rests_on_L33_nomodel p.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.w, P0.x]
+n02_constructor_on_null_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[0] uses={this=P(0)}
+n02_constructor_on_null_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[1] uses={this=P(0)}
+n02_constructor_on_null_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[3] uses={} alloc=A(0)
+n02_constructor_on_null_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[4] uses={this=P(0)}
+n02_constructor_on_null_rests_on_L33_nomodel FACTS p.Box#<init>(II)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+n02_constructor_on_null_rests_on_L33_nomodel p.G#nullReceiver()V REJECT [NULL_ELEMENTS@1338] R=[] W=[]
+n03_value_constructor_on_a_parameter_rests_on_L33_nomodel CRASH IllegalStateException: p.G#reinitPt(Lp/Pt;)I: the parameter p of a value class is written (docs/ownership.md section 8)
+

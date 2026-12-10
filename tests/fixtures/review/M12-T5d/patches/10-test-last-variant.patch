@@ -1,0 +1,12 @@
+# M12-T5d review plant: a closed tree's test leaves the last variant out (a subclass left out).
+--- a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
++++ b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+@@ -349,7 +349,7 @@
+             StringBuilder cases = new StringBuilder("(match value with");
+             List<String> variants = trees.variants(from.name());
+             for (int i = 0; i < variants.size(); i++) {
+-                cases.append(" | ").append(tag(from.name(), i)).append(" _ => ").append(trees.below(variants.get(i), target) ? "1#32" : "0#32");
++                cases.append(" | ").append(tag(from.name(), i)).append(" _ => ").append(i + 1 < variants.size() && trees.below(variants.get(i), target) ? "1#32" : "0#32");
+             }
+             some = cases.append(')').toString();
+         } else some = trees.below(from.name(), target) ? "1#32" : "0#32";

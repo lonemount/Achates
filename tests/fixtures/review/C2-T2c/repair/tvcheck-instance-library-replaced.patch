@@ -1,0 +1,42 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7..a3765ac 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -101,12 +101,23 @@ def packageTypeHead (l : Layout) (env : Environment) (n : Name) (ty : Expr) : IO
+ def interpretationClass (head : Option Name) : Bool :=
+   head.any ([``Sem.Abs, ``Sem.AbsRes, ``Sem.Fn].contains ·)
+ 
++/-- The library's instance of the class and type of a package declaration, when the library has one:
++the package's instance is then taken as the library's. -/
++def libraryTwin (trusted env : Environment) (n : Name) : IO (Option Expr) := do
++  if trusted.contains n then return none
++  let some ci := env.checked.get.find? n | return none
++  unless interpretationClass ci.type.getAppFn.constName? do return none
++  try
++    return some (← withMeta trusted do instantiateMVars (← synthInstance ci.type))
++  catch _ => return none
++
+ def checkInterpretations (l : Layout) (trusted env : Environment) : IO Unit := do
+   for mod in l.modules do
+     for (n, ci) in moduleConstants env mod l.origins do
+       if trusted.contains n && moduleOf trusted n != l.mod `Types && moduleOf trusted n != mod then
+         refuse "<package>" "library.declaration" s!"{n} replaces a library declaration in {mod}"
+-      if mod != l.mod `Types && interpretationClass (← packageTypeHead l env n ci.type) then
++      if mod != l.mod `Types && interpretationClass (← packageTypeHead l env n ci.type)
++          && (← libraryTwin trusted env n).isNone then
+         refuse "<package>" "instance.module" s!"{n} in {mod} declares a semantic interpretation"
+ 
+ /-- Walk proof dependencies ourselves. In particular no axiom summary extension
+@@ -169,7 +180,11 @@ def checkMethod (l : Layout) (types imported : Environment) (m : Method) (fn : N
+     toExpr m.id, inst, mkConst fn,
+     listExpr (mkConst ``Nat) (m.writes.map natExpr),
+     listExpr (mkConst ``Sem.Word) (m.words.map wordExpr)]
+-  unless Expr.equal ci.type expected do
++  let mut stated := ci.type
++  for n in ci.type.getUsedConstants do
++    if let some twin ← libraryTwin types imported n then
++      stated := stated.replace fun e => if e.isConstOf n then some twin else none
++  unless Expr.equal stated expected do
+     let actualArgs := ci.type.getAppArgs
+     let expectedArgs := expected.getAppArgs
+     let different := (List.range (min actualArgs.size expectedArgs.size)).filter fun i =>

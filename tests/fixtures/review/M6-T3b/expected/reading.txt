@@ -1,0 +1,116 @@
+# The reviewer's reading of each probe entry, from the texts alone (docs/ir-spec.md L38.3, L38.4, L38.5, L40, 7.1, 10e, L21;
+# docs/ownership.md 3, 5.1, 6 `object-methods`, 8 as decision "M6-T3b-F2" words it), written before the product ran on them.
+# One line per method of the document: the IR's form (lifted with its marker parameter's position, or refused), then the manifest's
+# status and reasons (code:detail, sorted). run.sh prints the product's lines in the same form and compares them with this file.
+# M: L40's recognition (synthetic; static `$default` with last `Object`, or `<init>` with last DefaultConstructorMarker; no local
+# instruction naming s, no two-slot one naming s-1) and its call rule (`aconst_null` immediately before, ignoring only labels, lines
+# and frames, never a `nop` (L21); the invocation no branch target). G<n>: L38.3's companion production and its clauses on C, L38.4's
+# version rule. H, H2: KD4. mh/mr/callMh/callMr/orr: section 8's three cases of the closure.
+IR lifted   r3b.Box#<init>(I)V  marker=-
+IR lifted   r3b.Box#<init>(IILkotlin/jvm/internal/DefaultConstructorMarker;)V  marker=3
+IR refused  r3b.Box#<init>(JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+IR lifted   r3b.G1#at(I)I  marker=-
+IR lifted   r3b.G13#at(I)I  marker=-
+IR refused  r3b.G14#at(I)I
+IR refused  r3b.G15#at(I)I
+IR refused  r3b.G16#at(I)I
+IR refused  r3b.G17#at(I)I
+IR lifted   r3b.G19#at(I)I  marker=-
+IR lifted   r3b.G2#at(I)I  marker=-
+IR refused  r3b.G20#at(I)I
+IR refused  r3b.G3#at(I)I
+IR refused  r3b.G4#at(I)I
+IR refused  r3b.G5#at(I)I
+IR refused  r3b.G6#at(I)I
+IR refused  r3b.G7#at(I)I
+IR refused  r3b.G8#at(I)I
+IR refused  r3b.G9#at(I)I
+IR refused  r3b.G10#at(I)I
+IR refused  r3b.G11#at(I)I
+IR refused  r3b.G12#at(I)I
+IR lifted   r3b.H#hashCode()I  marker=-
+IR lifted   r3b.H2#hashCode()I  marker=-
+IR lifted   r3b.H2#hashCode(I)I  marker=-
+IR lifted   r3b.M#callL2(J)J  marker=-
+IR refused  r3b.M#callLs(J)J
+IR refused  r3b.M#callLw(J)J
+IR lifted   r3b.M#callMh(Lr3b/H;)I  marker=-
+IR lifted   r3b.M#callMr([ILr3b/H;)[I  marker=-
+IR refused  r3b.M#callArr(I)I
+IR refused  r3b.M#callNop(I)I
+IR refused  r3b.M#callNs(I)I
+IR lifted   r3b.M#callOk(I)I  marker=-
+IR refused  r3b.M#callRd(I)I
+IR refused  r3b.M#callSt(I)I
+IR refused  r3b.M#callStr(I)I
+IR refused  r3b.M#callTgt(I[I)I
+IR lifted   r3b.M#hashCode()I  marker=-
+IR lifted   r3b.M#hh(Lr3b/H;)I  marker=-
+IR lifted   r3b.M#hs()I  marker=-
+IR lifted   r3b.M#l2$default(JILjava/lang/Object;)J  marker=2
+IR refused  r3b.M#ls$default(JILjava/lang/Object;)J
+IR refused  r3b.M#lw$default(JILjava/lang/Object;)J
+IR lifted   r3b.M#mh$default(Lr3b/H;ILjava/lang/Object;)I  marker=2
+IR lifted   r3b.M#mk(I)Lr3b/Box;  marker=-
+IR refused  r3b.M#mk2(J)Lr3b/Box;
+IR lifted   r3b.M#mr$default([ILr3b/H;ILjava/lang/Object;)[I  marker=3
+IR refused  r3b.M#ns$default(IILjava/lang/Object;)I
+IR lifted   r3b.M#ok$default(IILjava/lang/Object;)I  marker=2
+IR lifted   r3b.M#orr([ILr3b/H;)[I  marker=-
+IR refused  r3b.M#rd$default(IILjava/lang/Object;)I
+IR refused  r3b.M#st$default(IILjava/lang/Object;)I
+IR refused  r3b.M#str$default(IILjava/lang/String;)I
+ACCEPTED r3b.Box#<init>(I)V
+REJECTED r3b.Box#<init>(IILkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;
+REJECTED r3b.Box#<init>(JLkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;
+ACCEPTED r3b.G1#at(I)I
+REJECTED r3b.G10#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G11#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G12#at(I)I  CLINIT_SIDE_EFFECT
+ACCEPTED r3b.G13#at(I)I
+REJECTED r3b.G14#at(I)I  VERIFIER_CHOICE
+REJECTED r3b.G15#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G16#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G17#at(I)I  CLINIT_SIDE_EFFECT
+ACCEPTED r3b.G19#at(I)I
+ACCEPTED r3b.G2#at(I)I
+REJECTED r3b.G20#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G3#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G4#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G5#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G6#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G7#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G8#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.G9#at(I)I  CLINIT_SIDE_EFFECT
+REJECTED r3b.H#hashCode()I  OBJECT_METHOD
+REJECTED r3b.H2#hashCode()I  OBJECT_METHOD
+ACCEPTED r3b.H2#hashCode(I)I
+REJECTED r3b.M#callArr(I)I  UNKNOWN_EXTERNAL:r3b.M#ok$default(IILjava/lang/Object;)I
+ACCEPTED r3b.M#callL2(J)J
+REJECTED r3b.M#callLs(J)J  UNKNOWN_EXTERNAL:r3b.M#ls$default(JILjava/lang/Object;)J
+REJECTED r3b.M#callLw(J)J  UNKNOWN_EXTERNAL:r3b.M#lw$default(JILjava/lang/Object;)J
+REJECTED r3b.M#callMh(Lr3b/H;)I  UNKNOWN_EXTERNAL:r3b.M#mh$default(Lr3b/H;ILjava/lang/Object;)I
+REJECTED r3b.M#callMr([ILr3b/H;)[I  UNKNOWN_EXTERNAL:r3b.M#mr$default([ILr3b/H;ILjava/lang/Object;)[I
+REJECTED r3b.M#callNop(I)I  UNKNOWN_EXTERNAL:r3b.M#ok$default(IILjava/lang/Object;)I
+REJECTED r3b.M#callNs(I)I  UNKNOWN_EXTERNAL:r3b.M#ns$default(IILjava/lang/Object;)I
+ACCEPTED r3b.M#callOk(I)I
+REJECTED r3b.M#callRd(I)I  UNKNOWN_EXTERNAL:r3b.M#rd$default(IILjava/lang/Object;)I
+REJECTED r3b.M#callSt(I)I  UNKNOWN_EXTERNAL:r3b.M#st$default(IILjava/lang/Object;)I
+REJECTED r3b.M#callStr(I)I  UNKNOWN_EXTERNAL:r3b.M#str$default(IILjava/lang/String;)I
+REJECTED r3b.M#callTgt(I[I)I  UNKNOWN_EXTERNAL:r3b.M#ok$default(IILjava/lang/Object;)I
+ACCEPTED r3b.M#hashCode()I
+REJECTED r3b.M#hh(Lr3b/H;)I  UNKNOWN_EXTERNAL:r3b.H#hashCode()I
+ACCEPTED r3b.M#hs()I
+REJECTED r3b.M#l2$default(JILjava/lang/Object;)J  UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#ls$default(JILjava/lang/Object;)J  UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#lw$default(JILjava/lang/Object;)J  UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#mh$default(Lr3b/H;ILjava/lang/Object;)I  UNKNOWN_EXTERNAL:r3b.H#hashCode()I; UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPTED r3b.M#mk(I)Lr3b/Box;
+REJECTED r3b.M#mk2(J)Lr3b/Box;  UNKNOWN_EXTERNAL:r3b.Box#<init>(JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+REJECTED r3b.M#mr$default([ILr3b/H;ILjava/lang/Object;)[I  ALIAS_RETURN; UNKNOWN_EXTERNAL:r3b.H#hashCode()I; UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#ns$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#ok$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#orr([ILr3b/H;)[I  ALIAS_RETURN
+REJECTED r3b.M#rd$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#st$default(IILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;
+REJECTED r3b.M#str$default(IILjava/lang/String;)I  UNSUPPORTED_TYPE:Ljava/lang/String;

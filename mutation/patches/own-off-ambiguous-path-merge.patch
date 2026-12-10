@@ -1,0 +1,13 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -300,6 +300,9 @@ final class MethodAnalysis {
+      */
+     private Binding use(String x, State st, StmtAddr a, Optional<Integer> line, String maybeNullCode, boolean permitsNull) {
+         Binding b = st.get(x);
++        if (b.paths().size() >= 2 && !b.stale()) {
++            b = new Binding(b.nullable(), Set.of(b.paths().iterator().next()), false);
++        }
+         if (b.isUnassigned()) {
+             // V-USE-2 guarantees that a local is assigned on every path to a use of it, and the analysis only prunes paths, so this is the validator's
+             // failure and not a verdict: the checker gives no manifest rather than a verdict on a binding it does not have.

@@ -1,0 +1,35 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Boolean#hashCode(Z)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.Wide#hashCode()I at=29 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Byte#hashCode(B)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.Wide#hashCode()I at=42 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Character#hashCode(C)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.Wide#hashCode()I at=68 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#hashCode(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.Cell#hashCode()I at=4 line=-
+-- site: caller=spec.Pt#hashCode()I at=4 line=-
+-- site: caller=spec.Pt#hashCode()I at=16 line=-
+-- site: caller=spec.Wide#hashCode()I at=4 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Long#hashCode(J)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.Cell#hashCode()I at=16 line=-
+-- site: caller=spec.Wide#hashCode()I at=16 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Short#hashCode(S)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.Wide#hashCode()I at=55 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.KtDataClassKt#same(Lspec/Pt;Lspec/Pt;)Z at=14 line=248
+-- site: caller=spec.Seg#equals(Ljava/lang/Object;)Z at=29 line=-
+-- site: caller=spec.Seg#equals(Ljava/lang/Object;)Z at=45 line=-
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# M12-T9 review set, a helper (it judges nothing): scripts/lake.sh's stand-in on the deep worker's TV_LAKE seam in
+# the cases `memo` and `built`. Every build passes, the library replay answers its ok line, and the listing answers
+# one entry and one theorem. Each call's arguments are one line of the file RVM_LAKE.
+[ -z "${RVM_LAKE:-}" ] || printf '%s\n' "$*" >> "$RVM_LAKE"
+case " $* " in
+  *' --version '*) echo stand-in-lake ;;
+  *' --replay-modules AchatesProof '*)
+    printf 'replay: ok: 2 declarations of 1 modules replayed from the toolchain, 0 unsafe or partial not added, 0 duplicate theorems checked and dropped\n' ;;
+  *' env lean --run '*' Types Consts Funs Ir Tv '*)
+    printf '%s\n' '# check_statements: 5 modules' 'entry	Ir.doc	p.A#a()I	w	w' 'tv	p.A.a.tv' 'verdict	bindings	ok' ;;
+esac
+exit 0

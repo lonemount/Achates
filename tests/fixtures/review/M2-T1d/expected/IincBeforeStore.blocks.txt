@@ -1,0 +1,26 @@
+method review.IincBeforeStore#f(I)I
+params p0:I
+ret I
+locals l1:I
+block 0 at 0
+  goto 2
+block 1 at 3
+  assign l1 := (iadd (load l1) (const I 1))
+  return (load l1)
+  exit
+block 2 at 8
+  assign l1 := (load p0)
+  goto 1
+method review.IincBeforeStore#reusedSlot(I)I
+params p0:I
+ret I
+locals l1:J l1_1:I
+block 0 at 0
+  assign l1 := (const J 0)
+  goto 2
+block 1 at 5
+  return (load l1_1)
+  exit
+block 2 at 7
+  assign l1_1 := (load p0)
+  goto 1

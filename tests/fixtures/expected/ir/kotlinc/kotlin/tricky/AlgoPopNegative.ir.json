@@ -1,0 +1,301 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "tricky.AlgoPopNegativeKt#parity(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"x0"}},"line":84},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"16"}}},"line":85},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"8"}}},"line":86},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"4"}}},"line":87},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"2"}}},"line":88},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}}},"line":89},
+        {"k":"return","value":{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":90}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popAgree(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"},
+        {"name":"t4","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "block",
+          "id": 0,
+          "body": [
+            {"k":"assign","local":"t1","value":{"k":"call","target":"tricky.AlgoPopNegativeKt#popLoop(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":81},
+            {"k":"assign","local":"t2","value":{"k":"call","target":"tricky.AlgoPopNegativeKt#popSwar(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":81},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},
+              "then": [
+                {"k":"assign","local":"t3","value":{"k":"call","target":"tricky.AlgoPopNegativeKt#popSwar(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":81},
+                {"k":"assign","local":"t4","value":{"k":"call","target":"tricky.AlgoPopNegativeKt#popLib(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":81},
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"t3"}},"right":{"k":"load","place":{"k":"local","name":"t4"}}},
+                  "then": [
+                    {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":81},
+                    {"k":"break","target":0}
+                  ],
+                  "else": [],
+                  "line": 81
+                }
+              ],
+              "else": [],
+              "line": 81
+            },
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":81}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":81}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popArray([I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"},
+        {"name":"i","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"}},
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":72},
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":73},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":74},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"a"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 74
+            },
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":75},
+            {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":75},
+            {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":75},
+            {"k":"assign","local":"t2","value":{"k":"call","target":"tricky.AlgoPopNegativeKt#popKernighan(I)I","args":[{"k":"load","place":{"k":"local","name":"t1"}}]},"line":75},
+            {"k":"assign","local":"c","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":75},
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":76}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":78}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popKernighan(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"},
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"x0"}},"line":24},
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":25},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 26
+            },
+            {"k":"assign","local":"x","value":{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}}},"line":27},
+            {"k":"assign","local":"c","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"1"}},"line":28}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":30}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popKernighanLong(J)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x0","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"J"},
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"x0"}},"line":54},
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":55},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"0"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 56
+            },
+            {"k":"assign","local":"x","value":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"lsub","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"1"}}},"line":57},
+            {"k":"assign","local":"c","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"1"}},"line":58}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":60}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popLib(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#bitCount(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":41},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":41}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popLoop(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"},
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"x0"}},"line":14},
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":15},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 16
+            },
+            {"k":"assign","local":"c","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}}},"line":17},
+            {"k":"assign","local":"x","value":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":18}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":20}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popLoopLong(J)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x0","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"J"},
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"x0"}},"line":44},
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":45},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"0"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 46
+            },
+            {"k":"assign","local":"c","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"1"}}}},"line":47},
+            {"k":"assign","local":"x","value":{"k":"binop","op":"lushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":48}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":50}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popSwar(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"x0"}},"line":34},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"iand","left":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"right":{"k":"const","type":"I","value":"1431655765"}}},"line":35},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"858993459"}},"right":{"k":"binop","op":"iand","left":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"2"}},"right":{"k":"const","type":"I","value":"858993459"}}},"line":36},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iand","left":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"iushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"4"}}},"right":{"k":"const","type":"I","value":"252645135"}},"line":37},
+        {"k":"return","value":{"k":"binop","op":"iushr","left":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"16843009"}},"right":{"k":"const","type":"I","value":"24"}},"line":38}
+      ]
+    },
+    {
+      "id": "tricky.AlgoPopNegativeKt#popSwarLong(J)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x0","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"x0"}},"line":64},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"lsub","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"land","left":{"k":"binop","op":"lushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"right":{"k":"const","type":"J","value":"6148914691236517205"}}},"line":65},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"ladd","left":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"3689348814741910323"}},"right":{"k":"binop","op":"land","left":{"k":"binop","op":"lushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"2"}},"right":{"k":"const","type":"J","value":"3689348814741910323"}}},"line":66},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"land","left":{"k":"binop","op":"ladd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"binop","op":"lushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"4"}}},"right":{"k":"const","type":"J","value":"1085102592571150095"}},"line":67},
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"lushr","left":{"k":"binop","op":"lmul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"72340172838076673"}},"right":{"k":"const","type":"I","value":"56"}}},"line":68}
+      ]
+    }
+  ]
+}

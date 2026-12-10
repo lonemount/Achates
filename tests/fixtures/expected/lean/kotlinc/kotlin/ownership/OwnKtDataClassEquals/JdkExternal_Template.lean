@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#hashCode(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.Tag#hashCode()I at=4 line=-
+-- site: caller=ownership.Tag#hashCode()I at=16 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtDataClassEqualsKt#sameOp(Lownership/Tag;Lownership/Tag;)Z at=14 line=29
+-- model: user supplies receiver, types, reads and writes

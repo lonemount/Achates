@@ -1,0 +1,118 @@
+diff --git a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+index 9f86eb8ea..1b20df463 100644
+--- a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
++++ b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+@@ -30,17 +30,22 @@ import org.junit.jupiter.api.Test;
+  * The checker over every IR document of the goldens (the lifter's output for the fixtures, tests/fixtures/expected/ir): it reads each, and what it says
+  * about a method that has no reference type is what docs/ownership.md says: no rule of sections 4 to 6 applies to a scalar, so a lifted method is accepted
+  * (its callees are lifted too, V-CALL-2) and reads and writes nothing, with two exceptions.
+- * A method with a function in a mutual block above the bound (section 7, "Mutual-block bound"; decision "C2-T1v", item (b)) has exactly one reason,
++ * A method with a function in a mutual block above the bound (section 7, "Mutual-block bound"; decision "C2-T1v", item (b)) is rejected with
+  * FIXPOINT_BLOCK without a line: its detail names the block's first function and gives counts that lie above the bound. This one rule is held on
+  * every method, with references or without: the reason passes only on the methods that the fixtures' headers and tests/fixtures/CATALOG.md
+- * section 3.17 give it to, and each of them has it.
++ * section 3.17 give it to, and each of them has it. In those fixtures a method has one such block and no marker, so the reason stands alone (a
++ * method of two such blocks has a reason for each, and a marker record has its entry-only reason and its closure reasons beside it, section 7:
++ * a fixture of either kind needs its own expectation here).
+  * A method with a callee outside S* (section 8, "Callees") has UNKNOWN_EXTERNAL reasons only, each naming a method of the document that has no
+  * callable model. A method has a callable model when it is accepted, or is a marker method whose entry has the entry-only reason alone (section
+  * 5.1: a marker in S*). S* is the largest set: every method that is rejected through its callees only, with references or without (its reasons,
+  * a marker's entry-only reason aside, are all UNKNOWN_EXTERNAL naming methods of the document), reaches by the methods it names one that is
+  * rejected for a reason of its own (a refused record, or a lifted method with another reason); methods that only name each other, or a callable
+  * method, are a callable cycle or a callable callee and do not pass.
+- * An accepted method calls methods with a callable model only.
++ * The calls are read from the document's own text, not from the manifest (the checker's closure, its reasons and its `callees` come from one
++ * scan of the calls, so none of them holds another): a method with a callable model calls methods with a callable model only, and a method that
++ * is rejected through its callees only has exactly one UNKNOWN_EXTERNAL for each call of a method of the document without one, at the line of
++ * the call's statement, and no other.
+  * A refused method is rejected with the lifter's reasons as they are.
+  * From M4, an accepted constructor returns fresh, and its receiver is the result rather than a borrowed parameter (section 8).
+  */
+@@ -128,6 +133,28 @@ class GoldenDocumentsTest {
+         return reasons;
+     }
+ 
++    // Section 8, "Callees": the callees of a method are the targets of every `call` of its IR, a statement or the whole value of an assign, in the
++    // body and every outline, reachable or not. Read here from the document's text, wherever the node stands; the line is its statement's
++    // (section 5: the call's own as a statement, the assign's as its value), absent when the statement has none.
++    private record Call(String target, Optional<Integer> line) {}
++
++    private static void calls(JsonTree.Node node, JsonTree.Obj parent, List<Call> out) {
++        switch (node) {
++            case JsonTree.Obj o -> {
++                if (o.members().get("k") instanceof JsonTree.Str k && k.value().equals("call")) {
++                    boolean value = parent != null && parent.members().get("k") instanceof JsonTree.Str pk && pk.value().equals("assign")
++                            && parent.members().get("value") == o;
++                    JsonTree.Node line = (value ? parent : o).members().get("line");
++                    out.add(new Call(((JsonTree.Str) o.members().get("target")).value(),
++                            line == null ? Optional.empty() : Optional.of(((JsonTree.Int) line).value().intValueExact())));
++                }
++                o.members().values().forEach(x -> calls(x, o, out));
++            }
++            case JsonTree.Arr a -> a.items().forEach(x -> calls(x, parent, out));
++            default -> { }
++        }
++    }
++
+     @Test
+     void everyGoldenDocumentIsCheckedAgainstTheScalarRules() throws Exception {
+         Path dir = Path.of(System.getProperty("achates.golden.ir"));
+@@ -160,10 +187,26 @@ class GoldenDocumentsTest {
+             for (Ir.Method m : doc.methods()) {
+                 Manifest.Entry e = byId.get(m.id());
+                 if (e instanceof Manifest.Accepted || m instanceof Ir.Lifted l && l.marker().isPresent() && e instanceof Manifest.Rejected r
+-                        && r.reasons().size() == 1 && r.reasons().get(0).code().equals("UNSUPPORTED_TYPE")) {
++                        && r.reasons().equals(List.of(new Ir.Reason("UNSUPPORTED_TYPE", Optional.of(l.marker().orElseThrow().type().descriptor()),
++                                Optional.empty(), Optional.empty())))) {
+                     callable.add(m.id());
+                 }
+             }
++            // Section 8, "Callees": the calls of each method, from the document's text
++            Map<String, List<Call>> callsOf = new HashMap<>();
++            for (JsonTree.Node n : ((JsonTree.Arr) ((JsonTree.Obj) JsonTree.parse(bytes)).members().get("methods")).items()) {
++                List<Call> found = new ArrayList<>();
++                calls(n, null, found);
++                callsOf.put(((JsonTree.Str) ((JsonTree.Obj) n).members().get("id")).value(), found);
++            }
++            assertEquals(byId.keySet(), callsOf.keySet(), f.toString());
++            // Section 8: a method with a callable model, an accepted one or a marker in S*, calls methods with a callable model only
++            for (String id : callable) {
++                for (Call call : callsOf.get(id)) {
++                    assertTrue(!byId.containsKey(call.target()) || callable.contains(call.target()),
++                            f + ": " + id + " has a callable model and calls " + call.target() + ", which has none");
++                }
++            }
+             for (int k = 0; k < doc.methods().size(); k++) {
+                 Ir.Method m = doc.methods().get(k);
+                 Manifest.Entry e = c.manifest().methods().get(k);
+@@ -274,7 +317,29 @@ class GoldenDocumentsTest {
+                 assertTrue(grounded.contains(t.getKey()), f + ": " + t.getKey() + " is rejected through " + t.getValue()
+                         + ", and none of them leads to a method rejected for a reason of its own");
+             }
+-            // Section 8: an accepted method has callable callees only
++            // Sections 7 and 8: the closure reasons, against the calls of the document's text. On a lifted method without a callable model, an
++            // UNKNOWN_EXTERNAL that names a method of the document stands for a call of its IR of a method without a callable model, at the line of
++            // the call's statement, each once: none for a call that the IR does not have. A method that is rejected through its callees only has one
++            // for every such call ("every reason the checker finds"), and so has a marker record, with reasons of its own too (section 7).
++            for (Ir.Method m : doc.methods()) {
++                if (!(m instanceof Ir.Lifted l) || callable.contains(m.id())) {
++                    continue;
++                }
++                List<Ir.Reason> named = ((Manifest.Rejected) byId.get(m.id())).reasons().stream()
++                        .filter(why -> why.code().equals("UNKNOWN_EXTERNAL") && why.detail().filter(byId::containsKey).isPresent()).toList();
++                Set<Ir.Reason> owed = new HashSet<>();
++                for (Call call : callsOf.get(m.id())) {
++                    if (byId.containsKey(call.target()) && !callable.contains(call.target())) {
++                        owed.add(new Ir.Reason("UNKNOWN_EXTERNAL", Optional.of(call.target()), Optional.empty(), call.line()));
++                    }
++                }
++                assertTrue(owed.containsAll(named), f + ": " + m.id() + " has " + named + ", and its calls of methods without a callable model are " + owed);
++                assertEquals(new HashSet<>(named).size(), named.size(), f + ": " + m.id() + " has a reason twice: " + named);
++                if (through.containsKey(m.id()) || l.marker().isPresent()) {
++                    assertEquals(owed, new HashSet<>(named), f + ": " + m.id() + " has no reason for a call of a method without a callable model");
++                }
++            }
++            // Section 8: an accepted method has callable callees only (the manifest's own list; the calls of the IR are held above)
+             for (Manifest.Entry x : c.manifest().methods()) {
+                 if (x instanceof Manifest.Accepted a) {
+                     for (String callee : a.callees()) {

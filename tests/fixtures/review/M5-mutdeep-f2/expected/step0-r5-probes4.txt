@@ -1,0 +1,56 @@
+== probes4: toolchain leanprover/lean4:v4.34.1 at <toolchain> (by elan's naming, elan not run); jdk <jdk>; 4 cores; load 0.42 2.42 4.27
+== exit1: the exit of a CLI command (the install, MC5 (d)'s environment) that fails for no reason of Lean's
+(a) `achates --version`: exit 0 :: achates 0.1.0|
+(b) the same, with the JVM's address space refused (ulimit -v 2000000, standing in for a machine that refuses memory): exit 1 :: Error occurred during initialization of VM|Could not allocate compressed class space: 1073741824 bytes|
+(c) `achates conformance --ops aaload --profile smoke --cache /dev/null/x` (an exception the command does not handle: picocli's default): exit 1 :: java.lang.IllegalStateException: the harness failed: java.io.UncheckedIOException: java.nio.file.FileSystemException: /dev/null/x/conformance/47/47bb1aabc1419402701557b098e13fd42c582e50770846f9096e55d4c29a5153: Not a directory|Caused by: java.io.UncheckedIOException: java.nio.file.FileSystemExceptio
+(d) where RunCatalog reads a command's exit without its output (mutation/RunCatalog.java, as on this branch):
+    593:    if (build.exit != 0) {
+    602:            if (r.exit == 1) {
+    613:          if (r.exit == 124 || r.exit == 2) {
+    623:          if (r.exit == 1) {
+    1496:  static final Set<String> KEPT = Set.of("caught", "survived", "does not compile", "not applicable", "equivalent");
+    and where it reads the output too: judge (a rewrite) needs the differential's summary, judgePatch (a java patch) a reported failure:
+    701:    if (r.exit() == 1 && fail > 0) {
+    1358:      if (howCaught(su, r.out()).equals("—")) return new Verdict(m, "—", "harness error", su.label(), profile, 0, "suite exits 1 without a reported failure: " + tail(r.out()), seconds, ch
+== lake: Lake's report for each kind of failure (the pinned Lake, MC5 (d)'s environment); L1 needs exit 1, failed jobs of modules with errors at positions, no exit-code line
+  P.A, the control: lake exit 0; failed jobs: none; exit-code lines: none; positioned errors: 0 :: 
+  P.Bad, a type error (P11): lake exit 1; failed jobs: ✖ [2/2] Building P.Bad ; exit-code lines: none; positioned errors: 1 :: error: P/Bad.lean:1:17: Type mismatch|
+  P.Exit1, a warning, then Lean exits 1 by itself: lake exit 1; failed jobs: ✖ [2/2] Building P.Exit1 ; exit-code lines: exited with code 1 ; positioned errors: 0 :: error: Lean exited with code 1|
+  P.ErrExit1, an error at a position, then Lean exits 1 by itself: lake exit 1; failed jobs: ✖ [2/2] Building P.ErrExit1 ; exit-code lines: none; positioned errors: 1 :: error: P/ErrExit1.lean:2:17: Type mismatch|
+  P.ErrExit137, an error at a position, then Lean exits 137: lake exit 1; failed jobs: ✖ [2/2] Building P.ErrExit137 ; exit-code lines: exited with code 137 ; positioned errors: 1 :: error: P/ErrExit137.lean:2:17: Type mismatch|error: Lean exited with code 137|
+  P.B after its import's .olean is cut to half (a torn write): lake exit 1; failed jobs: ✖ [3/3] Building P.B ; exit-code lines: exited with code 139 ; positioned errors: 0 :: error: Lean exited with code 139|
+  P.BadImport, an import of a module that does not exist: lake exit 1; failed jobs: ✖ [2/3] Running P.Nope ✖ [3/3] Running P.BadImport ; exit-code lines: none; positioned errors: 0 :: error: no such file or directory (error code: 2)|error: P/BadImport.lean: bad import 'P.Nope'|
+  P.Cyc1, an import cycle: lake exit 1; failed jobs: ✖ [2/3] Running P.Cyc2 ✖ [3/3] Running P.Cyc1 ; exit-code lines: none; positioned errors: 0 :: error: build cycle detected:|error: P/Cyc1.lean: bad import 'P.Cyc2'|
+  P.LateImport, an import after a declaration: lake exit 1; failed jobs: ✖ [2/2] Building P.LateImport ; exit-code lines: none; positioned errors: 1 :: error: P/LateImport.lean:2:0: invalid 'import' command, it must be used in the beginning of the file|
+  P.Deep, f 20000 = 20000 by rfl, ulimit -s 1024: lake exit 1; failed jobs: ✖ [2/2] Building P.Deep ; exit-code lines: none; positioned errors: 2 :: error: P/Deep.lean:4:0: maximum recursion depth has been reached|error: P/Deep.lean:4:0: maximum recursion depth has been reached|
+  P.Deep, f 20000 = 20000 by rfl, ulimit -s 8192: lake exit 1; failed jobs: ✖ [2/2] Building P.Deep ; exit-code lines: none; positioned errors: 2 :: error: P/Deep.lean:4:0: maximum recursion depth has been reached|error: P/Deep.lean:4:0: maximum recursion depth has been reached|
+  P.Deep, f 20000 = 20000 by rfl, ulimit -s 65536: lake exit 1; failed jobs: ✖ [2/2] Building P.Deep ; exit-code lines: none; positioned errors: 2 :: error: P/Deep.lean:4:0: maximum recursion depth has been reached|error: P/Deep.lean:4:0: maximum recursion depth has been reached|
+  lean --json P/Mem.lean alone, ulimit -v 3500000: exit 1 :: failed to create thread: Resource temporarily unavailable|
+  lean --json P/Mem.lean alone, ulimit -v 5000000: exit 134 :: libc++abi: terminating due to uncaught exception of type lean::exception: failed to create thread: Resource temporarily unavailable|tests/fixtures/review/M5-mutdeep-f2/probes4.sh: line 40:  1940 Abort
+== copy: a scratch checkout: an untracked FIFO fifo1; tracked h replaced by a FIFO; tracked d/ replaced by a link; tracked i/k under i/, replaced by a link that .gitignore names; an untracked repository sub/
+the listing (git ls-files -z -co --exclude-standard), each path's own kind (stat, which does not follow the last component) and its first bytes when a regular file:
+    .gitignore: regular file :: i 
+    d: symbolic link
+    sub/: directory
+    d/f: regular file :: outside 
+    e/g: regular file :: two 
+    h: fifo
+    i/k: regular file :: outside, ignored 
+  fifo1 listed: 0
+== cap: this session's CapPrm: 0000000000000000 CapEff: 0000000000000000 CapBnd: 00000000a80425fb CapAmb: 0000000000000000 (bit 1 of CapEff is CAP_DAC_OVERRIDE)
+  set-user-id, set-group-id or with file capabilities among the tools a command starts: none (of 17)
+== equiv: the equivalence check (docs/mutation.md, mutation/equivalent/<id>.lean), as on this branch: where it reads the proof, where it builds and runs Lean, and what the key holds
+    RunCatalog.java:288:          v = equivalent(one(m, perRun));
+    RunCatalog.java:292:        if (memo != null) store(memo, memoKey(m, stamp), v);
+    RunCatalog.java:717:    Path dir = scratch.resolve("control");
+    RunCatalog.java:1630:        m.isPatch() ? patchDigest(root, m) : "", proofDigest(root, m), stamp);
+    RunCatalog.java:2523:    Path dir = scratch.resolve("control");
+    RunCatalog.java:2526:      Result build = run(dir.resolve("lean"), List.of("lake", "build", "AchatesExec"), Map.of(), 900);
+    RunCatalog.java:2534:    Path proof = proofPath(root, v.m());
+    RunCatalog.java:2539:    Files.writeString(module, equivalenceSource(v.m(), Files.readString(proof)));
+    RunCatalog.java:2540:    Result check = run(lean, List.of("lake", "env", "lean", module.toString()), Map.of(), 1800);
+  the form's list of RunCatalog's own reads (plan/M5-tasks.md): RunCatalog reads from `shared/tree` too the catalog, the case list, the patches, the proof digests and the sources that it plants
+  who writes the proofs (agents/paths.toml, triage): "mutation/equivalent/**"; C1's target (plan/C1.md): 2 line(s)
+  proofs in this checkout's listing: 0
+== launch: a source-launched stand-in (java Judge.java, as MutateCommand starts java mutation/RunCatalog.java), its source edited after launch and before its snapshot: judged by the rule compiled at launch: 1; the snapshot (and so the key) holds the rule 2
+probes4: record in <work>/record.txt

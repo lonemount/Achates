@@ -1,0 +1,116 @@
+{
+  "task": "M12-T5d",
+  "date": "2026-11-10",
+  "role": "builder-trusted",
+  "lane": "T",
+  "cores": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "memory_gb": 16,
+  "opened_clean_at": "c4ae5d80e",
+  "merged_main": "6fbdc33002e564ab717ab112ff3bc80eab1c8af5",
+  "merge_commit": "6e2036bd65fa84fa920df8627d99d3101a350f11",
+  "source_and_goldens_since_final_acceptance": "unchanged",
+  "proofs": {
+    "command": [
+      "make",
+      "proofs"
+    ],
+    "start": "2026-11-10T05:00:13.457908+00:00",
+    "end": "2026-11-10T05:00:32.305175+00:00",
+    "exit": 0,
+    "wall_s": 18.847278783097863,
+    "cpu_s": 28.836427,
+    "affinity": [
+      0,
+      2,
+      4,
+      6
+    ]
+  },
+  "gate": {
+    "command": [
+      "make",
+      "gate"
+    ],
+    "start": "2026-11-10T05:00:51.178085+00:00",
+    "end": "2026-11-10T05:13:47.356236+00:00",
+    "exit": 2,
+    "wall_s": 776.1781630590558,
+    "cpu_s": 3042.2706789999997,
+    "affinity": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "load_start": "0.65 0.59 0.88 1/1133 2292",
+    "load_end": "8.61 9.30 6.21 1/1142 487687"
+  },
+  "gate_row_counts": {
+    "ok": 39,
+    "FAILED": 1,
+    "cancelled": 3,
+    "accounting": 2
+  },
+  "outcome": "outside-task test failure; no review request; no gate rerun",
+  "failure": {
+    "owner": "builder (frontend/cli and mutation domain-probe support)",
+    "test": "achates.cli.MutationDomainTest.thirtyEightAttemptsMatchTheApprovedKernelOutcomesAndIpcIsCleaned",
+    "test_assertion": "frontend/cli/src/test/java/achates/cli/MutationDomainTest.java:71",
+    "probe_refusal": "mutation/DomainProbe.java:120",
+    "message": "STOP: domain probe failed: java.io.IOException: domain probe rows 52; expected exit 0, got 2",
+    "cli_test_summary": "636 tests completed, 1 failed",
+    "is_M6_flake3": false
+  },
+  "raw_evidence": [
+    {
+      "path": "build/m12-t5d-gate-r3/proofs.log",
+      "bytes": 98238,
+      "sha256": "7ae9c2edaf3e305ae4077fe626c90621aab7404a5e5e21dd32a865a0daa8c67d"
+    },
+    {
+      "path": "build/m12-t5d-gate-r3/gate.log",
+      "bytes": 541128,
+      "sha256": "78f0f9d5539f1275470299137922d05bd3639866815191bb5e3203df1eede107"
+    },
+    {
+      "path": "build/m12-t5d-gate-r3/gate-table.txt",
+      "bytes": 6276,
+      "sha256": "b42ab5f00c88c817288d96b85d6244855c907316b1a0f485033c2ffa7c5d642d"
+    },
+    {
+      "path": "build/m12-t5d-gate-r3/MutationDomainTest.xml",
+      "bytes": 2303,
+      "sha256": "ff8349c58ffee3266525402a71802a0598d35824fe3ce7e12f196f60797019b7"
+    },
+    {
+      "path": "build/m12-t5d-gate-r3/t0.log",
+      "bytes": 2578,
+      "sha256": "29b5a1a56313f7b154149b99217f6b9a7e39febf9f41e806f003d91bfab106e0"
+    }
+  ],
+  "commit_validation": "explicit make t0 passes: wall 31.9, C/judged 35.6 of S=240, factor 1.00; Gradle test row memoized; normal commit hook follows",
+  "t0": {
+    "command": [
+      "make",
+      "t0"
+    ],
+    "start": "2026-11-10T05:16:06.659680+00:00",
+    "end": "2026-11-10T05:16:39.128575+00:00",
+    "exit": 0,
+    "wall_s": 32.46890802774578,
+    "cpu_s": 36.835243,
+    "affinity": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "load_start": "0.86 5.84 5.35 1/1141 487821",
+    "load_end": "0.92 5.30 5.18 1/1135 499303"
+  }
+}

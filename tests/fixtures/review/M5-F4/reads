@@ -1,0 +1,117 @@
+# M5-F4: tools/Refusals5.java reads the headers of the 20 files of M5-F4, their class files (build/fixtures, which a declared
+# fixture brings into the proof's copy) and their IR goldens, on the CLI install's ASM, Jackson and Kotlin standard library jars (the
+# JDK's own class files are the platform's); tools/headers5.py their manifest, evidence and Lean goldens; tools/leancomments.py every
+# Lean golden; check 5 runs the CLI (`fixtures build --root`, `extract`) on this set's probe listing in a scratch root that holds a
+# copy of versions.toml. --deep runs `fixtures golden` and `evidence` on the 20 files.
+# Item 3.2 of decision "M5-F4, review round 1: F1 and F2": tools/leancomments.py reads every IR and manifest golden beside the Lean ones;
+# check 4 runs `check` and `lean` on the probe (lean/lean-toolchain).
+# M12-T2d (2026-11-12): `cli`, no longer `cli loaded`. bin/achates now starts `extract` in an environment built from nothing
+# (LANG, TZ, JAVA_HOME), so the gate's class-loading trace (JAVA_OPTS) does not reach the JVMs of this set's `bin/achates extract`
+# runs: a world cut by the set's own trace lacks the classes they load (review/M5-T10b-port, README.md, "M12-T2d").
+cli
+path versions.toml
+path lean/lean-toolchain
+path tests/fixtures/expected/lean
+path tests/fixtures/expected/ir
+path tests/fixtures/expected/manifest
+fixture tests/fixtures/java/spec/CallNarrowConstRange.asm
+output ir assembler tests/fixtures/java/spec/CallNarrowConstRange.asm
+output manifest assembler tests/fixtures/java/spec/CallNarrowConstRange.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/CallNarrowConstRange.evidence.json
+fixture tests/fixtures/java/spec/CallNarrowExnCtorDrop.java
+output ir javac tests/fixtures/java/spec/CallNarrowExnCtorDrop.java
+output manifest javac tests/fixtures/java/spec/CallNarrowExnCtorDrop.java
+path tests/fixtures/expected/evidence/javac/java/spec/CallNarrowExnCtorDrop.evidence.json
+output ir ecj tests/fixtures/java/spec/CallNarrowExnCtorDrop.java
+output manifest ecj tests/fixtures/java/spec/CallNarrowExnCtorDrop.java
+path tests/fixtures/expected/evidence/ecj/java/spec/CallNarrowExnCtorDrop.evidence.json
+fixture tests/fixtures/java/spec/CallNarrowExnCtorRaw.asm
+output ir assembler tests/fixtures/java/spec/CallNarrowExnCtorRaw.asm
+output manifest assembler tests/fixtures/java/spec/CallNarrowExnCtorRaw.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/CallNarrowExnCtorRaw.evidence.json
+fixture tests/fixtures/java/spec/CtorWritesTwoParams.java
+output ir javac tests/fixtures/java/spec/CtorWritesTwoParams.java
+output manifest javac tests/fixtures/java/spec/CtorWritesTwoParams.java
+path tests/fixtures/expected/evidence/javac/java/spec/CtorWritesTwoParams.evidence.json
+output ir ecj tests/fixtures/java/spec/CtorWritesTwoParams.java
+output manifest ecj tests/fixtures/java/spec/CtorWritesTwoParams.java
+path tests/fixtures/expected/evidence/ecj/java/spec/CtorWritesTwoParams.evidence.json
+fixture tests/fixtures/java/spec/DispatchUnreferencedImpl.java
+output ir javac tests/fixtures/java/spec/DispatchUnreferencedImpl.java
+output manifest javac tests/fixtures/java/spec/DispatchUnreferencedImpl.java
+path tests/fixtures/expected/evidence/javac/java/spec/DispatchUnreferencedImpl.evidence.json
+output ir ecj tests/fixtures/java/spec/DispatchUnreferencedImpl.java
+output manifest ecj tests/fixtures/java/spec/DispatchUnreferencedImpl.java
+path tests/fixtures/expected/evidence/ecj/java/spec/DispatchUnreferencedImpl.evidence.json
+fixture tests/fixtures/java/spec/FieldNarrowRaw65535.asm
+output ir assembler tests/fixtures/java/spec/FieldNarrowRaw65535.asm
+output manifest assembler tests/fixtures/java/spec/FieldNarrowRaw65535.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/FieldNarrowRaw65535.evidence.json
+fixture tests/fixtures/java/spec/FieldNarrowTogether.java
+output ir javac tests/fixtures/java/spec/FieldNarrowTogether.java
+output manifest javac tests/fixtures/java/spec/FieldNarrowTogether.java
+path tests/fixtures/expected/evidence/javac/java/spec/FieldNarrowTogether.evidence.json
+output ir ecj tests/fixtures/java/spec/FieldNarrowTogether.java
+output manifest ecj tests/fixtures/java/spec/FieldNarrowTogether.java
+path tests/fixtures/expected/evidence/ecj/java/spec/FieldNarrowTogether.evidence.json
+fixture tests/fixtures/java/spec/FieldSameNameTypes.asm
+output ir assembler tests/fixtures/java/spec/FieldSameNameTypes.asm
+output manifest assembler tests/fixtures/java/spec/FieldSameNameTypes.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/FieldSameNameTypes.evidence.json
+fixture tests/fixtures/java/spec/NamesDetailControl.asm
+output ir assembler tests/fixtures/java/spec/NamesDetailControl.asm
+output manifest assembler tests/fixtures/java/spec/NamesDetailControl.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/NamesDetailControl.evidence.json
+fixture tests/fixtures/java/spec/NamesUnwritableOverrider.asm
+output ir assembler tests/fixtures/java/spec/NamesUnwritableOverrider.asm
+output manifest assembler tests/fixtures/java/spec/NamesUnwritableOverrider.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/NamesUnwritableOverrider.evidence.json
+fixture tests/fixtures/java/spec/NamesUnwritableSubclass.asm
+output ir assembler tests/fixtures/java/spec/NamesUnwritableSubclass.asm
+output manifest assembler tests/fixtures/java/spec/NamesUnwritableSubclass.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/NamesUnwritableSubclass.evidence.json
+fixture tests/fixtures/java/spec/ObjSiblingRowsWrite.java
+output ir javac tests/fixtures/java/spec/ObjSiblingRowsWrite.java
+output manifest javac tests/fixtures/java/spec/ObjSiblingRowsWrite.java
+path tests/fixtures/expected/evidence/javac/java/spec/ObjSiblingRowsWrite.evidence.json
+output ir ecj tests/fixtures/java/spec/ObjSiblingRowsWrite.java
+output manifest ecj tests/fixtures/java/spec/ObjSiblingRowsWrite.java
+path tests/fixtures/expected/evidence/ecj/java/spec/ObjSiblingRowsWrite.evidence.json
+fixture tests/fixtures/java/spec/ThrowNameGrammar.java
+output ir javac tests/fixtures/java/spec/ThrowNameGrammar.java
+output manifest javac tests/fixtures/java/spec/ThrowNameGrammar.java
+path tests/fixtures/expected/evidence/javac/java/spec/ThrowNameGrammar.evidence.json
+output ir ecj tests/fixtures/java/spec/ThrowNameGrammar.java
+output manifest ecj tests/fixtures/java/spec/ThrowNameGrammar.java
+path tests/fixtures/expected/evidence/ecj/java/spec/ThrowNameGrammar.evidence.json
+fixture tests/fixtures/java/spec/ThrowNameGrammarRaw.asm
+output ir assembler tests/fixtures/java/spec/ThrowNameGrammarRaw.asm
+output manifest assembler tests/fixtures/java/spec/ThrowNameGrammarRaw.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/ThrowNameGrammarRaw.evidence.json
+fixture tests/fixtures/kotlin/spec/CallNarrowExnCtorDrop.kt
+output ir kotlinc tests/fixtures/kotlin/spec/CallNarrowExnCtorDrop.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/CallNarrowExnCtorDrop.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/CallNarrowExnCtorDrop.evidence.json
+fixture tests/fixtures/kotlin/spec/CtorWritesTwoParams.kt
+output ir kotlinc tests/fixtures/kotlin/spec/CtorWritesTwoParams.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/CtorWritesTwoParams.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/CtorWritesTwoParams.evidence.json
+fixture tests/fixtures/kotlin/spec/DispatchUnreferencedImpl.kt
+output ir kotlinc tests/fixtures/kotlin/spec/DispatchUnreferencedImpl.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/DispatchUnreferencedImpl.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/DispatchUnreferencedImpl.evidence.json
+fixture tests/fixtures/kotlin/spec/FieldNarrowTogether.kt
+output ir kotlinc tests/fixtures/kotlin/spec/FieldNarrowTogether.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/FieldNarrowTogether.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/FieldNarrowTogether.evidence.json
+fixture tests/fixtures/kotlin/spec/ObjSiblingRowsWrite.kt
+output ir kotlinc tests/fixtures/kotlin/spec/ObjSiblingRowsWrite.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/ObjSiblingRowsWrite.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ObjSiblingRowsWrite.evidence.json
+fixture tests/fixtures/kotlin/spec/ThrowNameGrammar.kt
+output ir kotlinc tests/fixtures/kotlin/spec/ThrowNameGrammar.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/ThrowNameGrammar.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ThrowNameGrammar.evidence.json
+# M5-T10b: a `cli loaded` world holds no build outputs of the fixtures; the set builds the ones it lacks (fixtures build reads the
+# milestone of STATUS.md)
+status milestone

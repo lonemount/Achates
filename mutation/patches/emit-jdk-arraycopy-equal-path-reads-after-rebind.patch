@@ -1,0 +1,28 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1046,7 +1046,23 @@
+         }
+         if (!row.writes().isEmpty()) {
+             String wb = heap.resolved(s) ? scope.fresh("wb") : "_";
+-            step(steps, "let " + wb + " ← " + LeanNames.ROOT + row.model() + args, line);
++            String operation = LeanNames.ROOT + row.model() + args;
++            if (row.arraycopy() && heap.resolved(s)) {
++                String source = ((Ir.LocalPlace) ((Ir.Load) call.args().get(0)).place()).name();
++                String dest = ((Ir.LocalPlace) ((Ir.Load) call.args().get(2)).place()).name();
++                if (heap.access(s, source).equals(heap.access(s, dest))) {
++                    String srcPos = values.get(1).arg();
++                    String dstPos = values.get(3).arg();
++                    String length = values.get(4).arg();
++                    String original = array(s, source, steps, line).arg();
++                    String acc = scope.fresh("acc");
++                    String index = scope.fresh("index");
++                    operation = "(do let _ ← " + operation + "; (" + LeanNames.ROOT + "List.range (" + length + ").toNat).foldlM (fun " + acc + " " + index + " => "
++                            + LeanNames.ROOT + row.model() + " " + acc + " (" + LeanNames.ROOT + "Java.iadd " + srcPos + " (" + LeanNames.ROOT + "BitVec.ofNat 32 " + index + ")) "
++                            + acc + " (" + LeanNames.ROOT + "Java.iadd " + dstPos + " (" + LeanNames.ROOT + "BitVec.ofNat 32 " + index + ")) 1#32) " + original + ")";
++                }
++            }
++            step(steps, "let " + wb + " ← " + operation, line);
+             if (heap.resolved(s)) {
+                 int k = row.writes().get(0);
+                 var local = (Ir.LocalPlace) ((Ir.Load) call.args().get(k)).place();

@@ -1,0 +1,52 @@
+# The targets and ranges of elem (docs/fixture-format.md 9.2 and section 12's `build` row; plan/M5-tasks.md "M5-deeprow-f1", E1), through
+# `achates fixtures build`: <name> | <language> | <signature> | <bound> | <want> (ok, or the error code). java: a class with `<signature>
+# { return 0; }` (javac); kotlin: a file with `<signature> = 0`; asm: a class with one static method of the descriptor <signature>, which
+# has no debug names. Every case is its own fixture of one scratch root.
+t-int        | java   | static int f(int a)                    | elem(a) in 0..5                            | bound-target
+t-long       | java   | static int f(long a)                   | elem(a) in 0..5                            | bound-target
+t-bool       | java   | static int f(boolean[] a)              | elem(a) in 0..1                            | bound-target
+t-bool2      | java   | static int f(boolean[][] a)            | elem(a) in 0..1                            | bound-target
+t-object     | java   | static int f(Object[] a)               | elem(a) in 0..5                            | bound-target
+t-string2    | java   | static int f(String[][] a)             | elem(a) in 0..5                            | bound-target
+t-boxed      | java   | static int f(Integer[] a)              | elem(a) in 0..5                            | bound-target
+t-float      | java   | static int f(float[] a)                | elem(a) in 0..5                            | bound-target
+t-double2    | java   | static int f(double[][] a)             | elem(a) in 0..5                            | bound-target
+t-generic    | java   | static <T> int f(T[] a)                | elem(a) in 0..5                            | bound-target
+t-plain      | java   | static int f(Object a)                 | elem(a) in 0..5                            | bound-target
+t-missing    | java   | static int f(int[] a)                  | elem(b) in 0..5                            | bound-target
+t-pos        | java   | static int f(int[] a)                  | elem(#1) in 0..5                           | bound-target
+t-bigpos     | java   | static int f(int[] a)                  | elem(#1234567) in 0..5                     | bound-target
+t-scalar     | java   | static int f(int[] a)                  | a in 0..5                                  | bound-target
+t-instpos    | java   | int f(int[] a)                         | elem(#1) in 0..5                           | bound-target
+r-byte-lo    | java   | static int f(byte[] a)                 | elem(a) in -129..0                         | bound-range
+r-byte-hi    | java   | static int f(byte[] a)                 | elem(a) in 0..128                          | bound-range
+r-short-lo   | java   | static int f(short[][] a)              | elem(a) in -32769..0                       | bound-range
+r-char-neg   | java   | static int f(char[] a)                 | elem(a) in -1..5                           | bound-range
+r-char-hi    | java   | static int f(char[] a)                 | elem(a) in 0..65536                        | bound-range
+r-int-hi     | java   | static int f(int[] a)                  | elem(a) in 0..2147483648                   | bound-range
+r-int-lo     | java   | static int f(int[][][] a)              | elem(a) in -2147483649..0                  | bound-range
+r-one        | java   | static int f(int[] a)                  | elem(a) in 5..5                            | bound-range
+r-one-long   | java   | static int f(long[] a)                 | elem(a) in -7..-7                          | bound-range
+r-one-char   | java   | static int f(char[][] a)               | elem(a) in 65535..65535                    | bound-range
+ok-byte      | java   | static int f(byte[] a)                 | elem(a) in -128..127                       | ok
+ok-byte2     | java   | static int f(byte[][] a)               | elem(a) in -128..-127                      | ok
+ok-char      | java   | static int f(char[] a)                 | elem(a) in 0..65535                        | ok
+ok-short     | java   | static int f(short[] a)                | elem(a) in -32768..32767                   | ok
+ok-int       | java   | static int f(int[] a)                  | elem(a) in -2147483648..2147483647         | ok
+ok-long2     | java   | static int f(long[][] a)               | elem(a) in -9223372036854775808..9223372036854775807 | ok
+ok-varargs   | java   | static int f(int... a)                 | elem(a) in 0..1                            | ok
+ok-inst      | java   | int f(int[] a)                         | elem(#0) in 0..1                           | ok
+ok-two       | java   | static int f(int[] a, char[] b)        | elem(b) in 65..90, elem(a) in -1..1        | ok
+ok-afterlong | java   | static int f(long n, int[][] a)        | elem(#1) in 0..9, n in 0..3                | ok
+k-boxed      | kotlin | fun f(a: Array<Int>): Int              | elem(a) in 0..5                            | bound-target
+k-boxed2     | kotlin | fun f(a: Array<Array<Long>>): Int      | elem(a) in 0..5                            | bound-target
+k-bool       | kotlin | fun f(a: BooleanArray): Int            | elem(a) in 0..1                            | bound-target
+k-ok         | kotlin | fun f(a: Array<LongArray>): Int        | elem(a) in -1..1                           | ok
+k-char       | kotlin | fun f(a: CharArray): Int               | elem(a) in 0..65535                        | ok
+k-ext        | kotlin | fun ShortArray.f(): Int                | elem($this$f) in -1..1                     | ok
+a-name       | asm    | ([I)I                                  | elem(a) in 0..5                            | bound-target
+a-bool       | asm    | ([Z)I                                  | elem(#0) in 0..1                           | bound-target
+a-long       | asm    | (J[C)I                                 | elem(#0) in 0..1                           | bound-target
+a-past       | asm    | (J[C)I                                 | elem(#2) in 0..1                           | bound-target
+a-ok         | asm    | (J[C)I                                 | elem(#1) in 0..9                           | ok
+a-ok2        | asm    | ([[[B)I                                | elem(#0) in -1..1                          | ok

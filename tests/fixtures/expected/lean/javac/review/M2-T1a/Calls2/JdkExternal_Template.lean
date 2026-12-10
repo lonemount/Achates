@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Boolean#hashCode(Z)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Calls2#zArgJdk(I)I at=9 line=95
+-- model: user supplies receiver, types, reads and writes

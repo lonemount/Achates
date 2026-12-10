@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.UIntArray#get-pVg5ArA([II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.KtUnsignedTypesKt#arr-LpG4sQ0([II)I at=8 line=99
+-- model: user supplies receiver, types, reads and writes

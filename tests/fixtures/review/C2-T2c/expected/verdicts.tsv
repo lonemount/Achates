@@ -1,0 +1,132 @@
+# The verdict of the validation check on each witness of tools/witness.py (tools/verdicts.py has the form of a line and the judge).
+# `control TAB <witness> TAB <exit> TAB <what>`: the unplanted check. `<id> TAB <witness> TAB <exit> TAB <what>`: the check built with
+# the entry's patch, only where its verdict must not be the control's; on every other witness the planted check must answer as the
+# control. Each line was measured (docs/reviews/C2-T2c.md, round 1: all 19 patches through all 28 witnesses, 2026-11-17/18) and read
+# against the entry's `bug` (README.md, "What each plant moves").
+# tvcheck-instance-library-replaced: the two lines are what the entry's `bug` asks (a package instance of the library's class and
+# type is taken as the library's and admitted) and what the repair of finding F1 gives (repair/tvcheck-instance-library-replaced.patch,
+# measured); the builder's patch of round 1 answers as the control on all 28 witnesses, so it fails here until it is repaired.
+control	honest	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+control	gold	0	tv-check: 2 accepted, 2 validated, 0 uncovered
+control	m-writes	1	statement.term [5]
+control	m-less	1	statement.term [6]
+control	m-more	1	statement.term [6]
+control	m-swap	1	statement.term [6]
+control	m-digest	1	manifest.digest
+control	ir-bytes	1	manifest.digest
+control	p-sha	1	ir.term Ir.sha256
+control	p-doc	1	ir.term Ir.«#method0»
+control	t-alias	1	statement.term []
+control	t-swap	1	statement.term [4]
+control	i-funs	1	instance.module
+control	i-alias	1	instance.module
+control	i-high	1	instance.module
+control	i-other	1	instance.module
+control	i-name	1	kernel Sem.tv
+control	a-sorry	1	axioms.standard sorryAx
+control	a-bv	1	axioms.standard rv.Plant.value.tv._native.bv_decide.ax_*
+control	a-native	1	axioms.standard rv.Plant.value.tv._native.native_decide.ax_*
+control	a-lemma	1	axioms.standard rv.cheat
+control	a-direct	1	axioms.standard rv.cheat
+control	t-extra	1	theorem.extra
+control	t-twin	1	theorem.extra
+control	t-missing	1	theorem.missing
+control	t-uncovered	0	tv-check: 1 accepted, 0 validated, 1 uncovered
+control	k-tv	1	kernel rv.Plant.value.tv
+control	k-dep	1	kernel rv.cheat
+tvcheck-assumes-drop-last-word	honest	1	statement.term [6]
+tvcheck-assumes-drop-last-word	gold	1	statement.term [6]
+tvcheck-assumes-drop-last-word	m-writes	1	statement.term [5, 6]
+tvcheck-assumes-drop-last-word	m-more	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-assumes-drop-last-word	p-sha	1	statement.term [6]
+tvcheck-assumes-drop-last-word	p-doc	1	statement.term [6]
+tvcheck-assumes-drop-last-word	t-swap	1	statement.term [4, 6]
+tvcheck-assumes-drop-last-word	a-sorry	1	statement.term [6]
+tvcheck-assumes-drop-last-word	a-bv	1	statement.term [6]
+tvcheck-assumes-drop-last-word	a-native	1	statement.term [6]
+tvcheck-assumes-drop-last-word	a-lemma	1	statement.term [6]
+tvcheck-assumes-drop-last-word	a-direct	1	statement.term [6]
+tvcheck-assumes-drop-last-word	t-extra	1	statement.term [6]
+tvcheck-assumes-drop-last-word	t-twin	1	statement.term [6]
+tvcheck-assumes-add-word	honest	1	statement.term [6]
+tvcheck-assumes-add-word	gold	1	statement.term [6]
+tvcheck-assumes-add-word	m-writes	1	statement.term [5, 6]
+tvcheck-assumes-add-word	m-less	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-assumes-add-word	p-sha	1	statement.term [6]
+tvcheck-assumes-add-word	p-doc	1	statement.term [6]
+tvcheck-assumes-add-word	t-swap	1	statement.term [4, 6]
+tvcheck-assumes-add-word	a-sorry	1	statement.term [6]
+tvcheck-assumes-add-word	a-bv	1	statement.term [6]
+tvcheck-assumes-add-word	a-native	1	statement.term [6]
+tvcheck-assumes-add-word	a-lemma	1	statement.term [6]
+tvcheck-assumes-add-word	a-direct	1	statement.term [6]
+tvcheck-assumes-add-word	t-extra	1	statement.term [6]
+tvcheck-assumes-add-word	t-twin	1	statement.term [6]
+tvcheck-assumes-swap-first-two	honest	1	statement.term [6]
+tvcheck-assumes-swap-first-two	gold	1	statement.term [6]
+tvcheck-assumes-swap-first-two	m-writes	1	statement.term [5, 6]
+tvcheck-assumes-swap-first-two	m-swap	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-assumes-swap-first-two	p-sha	1	statement.term [6]
+tvcheck-assumes-swap-first-two	p-doc	1	statement.term [6]
+tvcheck-assumes-swap-first-two	t-swap	1	statement.term [4, 6]
+tvcheck-assumes-swap-first-two	a-sorry	1	statement.term [6]
+tvcheck-assumes-swap-first-two	a-bv	1	statement.term [6]
+tvcheck-assumes-swap-first-two	a-native	1	statement.term [6]
+tvcheck-assumes-swap-first-two	a-lemma	1	statement.term [6]
+tvcheck-assumes-swap-first-two	a-direct	1	statement.term [6]
+tvcheck-assumes-swap-first-two	t-extra	1	statement.term [6]
+tvcheck-assumes-swap-first-two	t-twin	1	statement.term [6]
+tvcheck-writes-drop-first	gold	1	statement.term [5]
+tvcheck-writes-drop-first	m-writes	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-id-other-method	gold	1	statement.term [2]
+tvcheck-digest-not-compared	m-digest	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-digest-not-compared	ir-bytes	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-digest-not-compared	p-sha	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-doc-from-package	p-sha	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-doc-from-package	p-doc	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-type-defeq-not-equal	t-alias	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-theorem-name-only	m-writes	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-theorem-name-only	m-less	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-theorem-name-only	m-more	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-theorem-name-only	m-swap	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-theorem-name-only	t-alias	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-theorem-name-only	t-swap	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-instance-funs-admitted	i-funs	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-instance-funs-admitted	i-alias	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-instance-funs-admitted	i-other	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-instance-library-replaced	i-high	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-instance-library-replaced	i-other	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-replay-skips-dependency	k-dep	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-replay-trusts-olean	k-tv	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-replay-trusts-olean	k-dep	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-axiom-sorryax-admitted	a-sorry	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-axiom-bvdecide-admitted	a-bv	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-axioms-direct-only	a-lemma	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-two-theorems-one-method	t-extra	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-two-theorems-one-method	t-twin	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-missing-theorem-validated	t-missing	0	tv-check: 1 accepted, 1 validated, 0 uncovered
+tvcheck-refusal-exit-zero	m-writes	0	statement.term [5]
+tvcheck-refusal-exit-zero	m-less	0	statement.term [6]
+tvcheck-refusal-exit-zero	m-more	0	statement.term [6]
+tvcheck-refusal-exit-zero	m-swap	0	statement.term [6]
+tvcheck-refusal-exit-zero	m-digest	0	manifest.digest
+tvcheck-refusal-exit-zero	ir-bytes	0	manifest.digest
+tvcheck-refusal-exit-zero	p-sha	0	ir.term Ir.sha256
+tvcheck-refusal-exit-zero	p-doc	0	ir.term Ir.«#method0»
+tvcheck-refusal-exit-zero	t-alias	0	statement.term []
+tvcheck-refusal-exit-zero	t-swap	0	statement.term [4]
+tvcheck-refusal-exit-zero	i-funs	0	instance.module
+tvcheck-refusal-exit-zero	i-alias	0	instance.module
+tvcheck-refusal-exit-zero	i-high	0	instance.module
+tvcheck-refusal-exit-zero	i-other	0	instance.module
+tvcheck-refusal-exit-zero	i-name	0	kernel Sem.tv
+tvcheck-refusal-exit-zero	a-sorry	0	axioms.standard sorryAx
+tvcheck-refusal-exit-zero	a-bv	0	axioms.standard rv.Plant.value.tv._native.bv_decide.ax_*
+tvcheck-refusal-exit-zero	a-native	0	axioms.standard rv.Plant.value.tv._native.native_decide.ax_*
+tvcheck-refusal-exit-zero	a-lemma	0	axioms.standard rv.cheat
+tvcheck-refusal-exit-zero	a-direct	0	axioms.standard rv.cheat
+tvcheck-refusal-exit-zero	t-extra	0	theorem.extra
+tvcheck-refusal-exit-zero	t-twin	0	theorem.extra
+tvcheck-refusal-exit-zero	t-missing	0	theorem.missing
+tvcheck-refusal-exit-zero	k-tv	0	kernel rv.Plant.value.tv
+tvcheck-refusal-exit-zero	k-dep	0	kernel rv.cheat

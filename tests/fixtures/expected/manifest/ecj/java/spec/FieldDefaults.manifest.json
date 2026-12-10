@@ -1,0 +1,142 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "5e73d65482ad3944b57a1c10cea46e00e5badb7d837b5c70639a719178d342da",
+  "methods": [
+    {
+      "id": "spec.Defaults#<init>()V",
+      "lean": "spec.Defaults.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldDefaults#afterWrite(I)J",
+      "lean": "spec.FieldDefaults.afterWrite",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.FieldDefaults#allZero()J",
+      "lean": "spec.FieldDefaults.allZero",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.FieldDefaults#defBool()Z",
+      "lean": "spec.FieldDefaults.defBool",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.FieldDefaults#defByte()B",
+      "lean": "spec.FieldDefaults.defByte",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.FieldDefaults#defChar()C",
+      "lean": "spec.FieldDefaults.defChar",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.FieldDefaults#defInt()I",
+      "lean": "spec.FieldDefaults.defInt",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldDefaults#defLong()J",
+      "lean": "spec.FieldDefaults.defLong",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldDefaults#defShort()S",
+      "lean": "spec.FieldDefaults.defShort",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Defaults#<init>()V"],
+      "hazards": ["narrowing","narrow-field"]
+    },
+    {
+      "id": "spec.FieldDefaults#nullArrayRead()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.NullArray#<init>()V","line":60}
+      ]
+    },
+    {
+      "id": "spec.FieldDefaults#nullObjectRead()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.NullObject#<init>()V","line":61}
+      ]
+    },
+    {
+      "id": "spec.NullArray#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":73}
+      ]
+    },
+    {
+      "id": "spec.NullObject#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":77}
+      ]
+    }
+  ]
+}

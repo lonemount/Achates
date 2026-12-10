@@ -1,0 +1,33 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+index 843e6f6..b3c7fea 100644
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -124,6 +124,7 @@ final class MethodAnalysis {
+     private final SortedSet<Shape> reads = new TreeSet<>();
+     private final SortedSet<Shape> writes = new TreeSet<>();
+     private final SortedMap<StmtAddr, Facts> facts = new TreeMap<>();
++    private final Set<Path> movedSlots = new LinkedHashSet<>();
+ 
+     private MethodAnalysis(Ir.Lifted method, Map<String, Ir.Type> types, Map<StmtAddr, Integer> allocations, TypeClasses classes,
+             Map<String, Ir.Lifted> callees, Map<String, Summary> summaries, Budget budget, int maxDepth, boolean classFlowsOnly) {
+@@ -905,6 +906,12 @@ final class MethodAnalysis {
+                 Path pt = bt.path();
+                 boolean freshRoot = pt.root().allocation() && pt.parts().isEmpty();
+                 if (!freshRoot) {
++                    if (pt.root().parameter() && !movedSlots.contains(pt)) {
++                        if (ba.isRef()) {
++                            write(ba.path().plus(PathStep.index(index)), line);
++                        }
++                        return st;
++                    }
+                     rep("ALIAS_STORE", line);
+                     return st;
+                 }
+@@ -1032,6 +1039,7 @@ final class MethodAnalysis {
+             facts(a).moves = moved;
+         }
+         Path q = owner.plus(step);
++        movedSlots.add(q);
+         write(q, line);
+         boolean indexOk = !(step instanceof PathStep.Index i) || indexOk(i.expr(), st);
+         return st.mapAll(b -> {

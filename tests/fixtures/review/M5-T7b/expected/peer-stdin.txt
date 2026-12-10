@@ -1,0 +1,12 @@
+# probes/peer-stdin.sh, reviewer, 2026-10-09, in this review's agent container (docker-default, uid 1000), JACKSON_CP from the Gradle cache
+(a) stdin /dev/null
+    printed POLICY_PEER: yes; ended by itself, exit 0, after 433 ms
+    /proc/1011 exists afterwards: no
+(b) stdin an open pipe
+    printed POLICY_PEER: yes; alive 2 s later: yes
+    ended after its stdin closed, exit 0
+(c) the check's --run against (a)'s address
+    exit 1
+    Exception in thread "main" java.nio.file.NoSuchFileException: /proc/<peer>/attr/current
+      at PolicyProbe.peers(PolicyProbe.java:261)
+      at PolicyProbe.main(PolicyProbe.java:419)

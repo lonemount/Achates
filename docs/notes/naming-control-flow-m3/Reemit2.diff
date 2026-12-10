@@ -1,0 +1,283 @@
+--- a/Reemit2.java
++++ b/Reemit2.java
+@@ -1,4 +1,6 @@
+ import java.nio.file.Path;
++import java.util.ArrayDeque;
++import java.util.Deque;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+ import java.util.HashSet;
+@@ -391,9 +393,9 @@
+             if (c != null) return c;
+             int n;
+             switch (k(s)) {
+-                case "if" -> n = (completes(arr(s, "then")) ? 1 : 0) + (completes(arr(s, "else")) ? 1 : 0);
+-                case "switch" -> { n = 0; for (Object cs : arr(s, "cases")) if (completes(arr(cs, "body"))) n++; if (completes(arr(s, "default"))) n++; }
+-                case "block" -> n = (completes(arr(s, "body")) ? 1 : 0) + breakSites(num(s, "id"), arr(s, "body"));
++                case "if" -> n = endSites(arr(s, "then")) + endSites(arr(s, "else"));
++                case "switch" -> { n = 0; for (Object cs : arr(s, "cases")) n += endSites(arr(cs, "body")); n += endSites(arr(s, "default")); }
++                case "block" -> n = endSites(arr(s, "body")) + breakSites(num(s, "id"), arr(s, "body"));
+                 case "loop", "outlined" -> n = regionOf.get(s).exits.contains(Exit.NORMAL) ? 1 : 0;
+                 default -> n = 1;
+             }
+@@ -401,6 +403,17 @@
+             return n;
+         }
+ 
++        /** The sites at which control reaches the end of the array (the product counts the jump sites of the text). */
++        int endSites(List<Object> list) {
++            if (list.isEmpty()) return 1;
++            Object last = list.get(list.size() - 1);
++            return switch (k(last)) {
++                case "break", "continue", "return" -> 0;
++                case "if", "switch", "block", "loop", "outlined" -> jumps(last);
++                default -> 1;
++            };
++        }
++
+         /** The `break label` sites in the function's own text of the list; a nested region counts once when the break is one of its exits. */
+         int breakSites(int label, List<Object> list) {
+             int n = 0;
+@@ -483,28 +496,116 @@
+          * A continuation that is a bare jump is not shared, so it gets no number (it is written at each jump).
+          */
+         /** The joins are numbered function by function in naming's list order (the method, its loops by id, its outlines by id), each in pre-order of its own text. */
+-        void numberJoins() {
+-            List<Region> rs = new ArrayList<>(); rs.add(methodRegion); rs.addAll(regions());
+-            for (Region r : rs) if (cycle.contains(r)) numberJoins(r.body, !r.isMethod());
+-        }
++        // ----------------------------------------------------------- the plan of the join functions (the product's queue)
+ 
+-        void numberJoins(List<Object> list, boolean listBare) {
+-            for (int i = 0; i < list.size(); i++) {
+-                Object s = list.get(i);
++        final Map<Object, Integer> lifted = new IdentityHashMap<>();
++
++        interface Reach { void reach(Walk w); }
++
++        final class JoinNode {
++            final Object stmt; final List<Object> list; final int from; final Reach k; final Region region; final Map<Integer, Reach> brk;
++            boolean isLifted;
++            JoinNode(Object stmt, List<Object> list, int from, Reach k, Region region, Map<Integer, Reach> brk) { this.stmt = stmt; this.list = list; this.from = from; this.k = k; this.region = region; this.brk = brk; }
++        }
++
++        final class Walk {
++            final Region region; final boolean enter;
++            final List<JoinNode> joins = new ArrayList<>();
++            final Set<Object> names = new LinkedHashSet<>();
++            Map<Integer, Reach> brk = new HashMap<>();
++            Walk(Region region, boolean enter) { this.region = region; this.enter = enter; }
++
++            void list(List<Object> list, int from, Reach k) {
++                for (int i = from; i < list.size(); i++) {
++                    Object s = list.get(i);
++                    switch (k(s)) {
++                        case "assign" -> { if (isCall(m(s).get("value"))) names.add(m(m(s).get("value")).get("target")); }
++                        case "call" -> names.add(m(s).get("target"));
++                        case "check.divisor" -> { }
++                        case "return" -> { return; }
++                        case "break" -> { Reach r = brk.get(num(s, "target")); if (r != null) r.reach(this); return; }
++                        case "continue" -> { if (region.kind.equals("loop") && num(s, "target") == region.id) names.add(region); return; }
++                        default -> {
++                            boolean last = i == list.size() - 1;
++                            Reach k2;
++                            JoinNode jn = null;
++                            if (last) k2 = k;
++                            else if (jumps(s) >= 2) {
++                                jn = new JoinNode(s, list, i + 1, k, region, new HashMap<>(brk));
++                                joins.add(jn);
++                                final JoinNode jj = jn;
++                                k2 = w -> w.names.add(jj);
++                            } else {
++                                final Map<Integer, Reach> outer = new HashMap<>(brk);
++                                final int next = i + 1;
++                                k2 = w -> { Map<Integer, Reach> saved = w.brk; w.brk = outer; w.list(list, next, k); w.brk = saved; };
++                            }
++                            stmt(s, k2);
++                            if (enter && jn != null) { Map<Integer, Reach> saved = brk; brk = jn.brk; list(list, i + 1, k); brk = saved; }
++                            return;
++                        }
++                    }
++                }
++                k.reach(this);
++            }
++
++            void stmt(Object s, Reach k2) {
+                 switch (k(s)) {
+-                    case "if", "switch", "block", "loop", "outlined" -> {
+-                        boolean bare = i == list.size() - 1 && listBare;
+-                        boolean shared = jumps(s) >= 2 && !bare;
+-                        if (shared) joinNumber.put(s, ++joinCounter);
+-                        boolean armBare = jumps(s) >= 2 || bare;
+-                        switch (k(s)) {
+-                            case "if" -> { numberJoins(arr(s, "then"), armBare); numberJoins(arr(s, "else"), armBare); }
+-                            case "switch" -> { for (Object c : arr(s, "cases")) numberJoins(arr(c, "body"), armBare); numberJoins(arr(s, "default"), armBare); }
+-                            case "block" -> numberJoins(arr(s, "body"), armBare);
+-                            default -> { }   // a nested region's text is numbered with its own function
++                    case "if" -> { list(arr(s, "then"), 0, k2); list(arr(s, "else"), 0, k2); }
++                    case "switch" -> { for (Object c : arr(s, "cases")) list(arr(c, "body"), 0, k2); list(arr(s, "default"), 0, k2); }
++                    case "block" -> { Map<Integer, Reach> saved = new HashMap<>(brk); brk.put(num(s, "id"), k2); list(arr(s, "body"), 0, k2); brk = saved; }
++                    case "loop", "outlined" -> {
++                        Region r = regionOf.get(s);
++                        names.add(r);
++                        for (Exit e : r.exits) {
++                            switch (e.kind()) {
++                                case "normal" -> k2.reach(this);
++                                case "break" -> { Reach t = brk.get(e.label()); if (t != null) t.reach(this); }
++                                case "continue" -> { if (region.kind.equals("loop") && e.label() == region.id) names.add(region); }
++                                default -> { }
++                            }
+                         }
+                     }
+-                    default -> { }
++                    default -> throw new IllegalStateException(k(s));
++                }
++            }
++        }
++
++        boolean inCycleName(Object g, Set<JoinNode> inCycleJoins) {
++            if (g instanceof Region r) return cycle.contains(r);
++            if (g instanceof JoinNode j) return inCycleJoins.contains(j);
++            MethodEmitter cm = doc.methods.get((String) g);
++            return cm != null && cm.cycle.contains(cm.methodRegion);
++        }
++
++        void planJoins() {
++            List<Region> rs = new ArrayList<>(); rs.add(methodRegion); rs.addAll(regions());
++            Deque<Object> queue = new ArrayDeque<>();
++            for (Region r : rs) if (cycle.contains(r)) queue.add(r);
++            Set<JoinNode> inCycleJoins = new HashSet<>();
++            int count = 0;
++            while (!queue.isEmpty()) {
++                Object f = queue.poll();
++                Walk w;
++                if (f instanceof Region r) {
++                    w = new Walk(r, false);
++                    w.list(r.body, 0, ww -> { if (r.kind.equals("loop")) ww.names.add(r); });
++                } else {
++                    JoinNode jn = (JoinNode) f;
++                    w = new Walk(jn.region, false);
++                    w.brk = new HashMap<>(jn.brk);
++                    w.list(jn.list, jn.from, jn.k);
++                }
++                for (JoinNode jn : w.joins) {
++                    int n = ++count;
++                    lifted.put(jn.stmt, n);
++                    jn.isLifted = true;
++                    Walk nw = new Walk(jn.region, true);
++                    nw.brk = new HashMap<>(jn.brk);
++                    nw.list(jn.list, jn.from, jn.k);
++                    boolean in = false;
++                    for (Object g : nw.names) if (!(g instanceof JoinNode jm && !jm.isLifted) && inCycleName(g, inCycleJoins)) in = true;
++                    if (in) { inCycleJoins.add(jn); queue.add(jn); }
+                 }
+             }
+         }
+@@ -517,7 +618,7 @@
+                 String s = Reemit.fourWords(n);
+                 if (s.equals("_hyg") || s.equals("_root_")) s = s + "_";
+                 if (Reemit.GLOBALS.contains(s)) s = s + "_";
+-                while (!used.add(s)) s = s + "_";
++                while (!used.add(base.quote(s))) s = s + "_";
+                 spelling.put(n, s);
+             }
+             taken.addAll(spelling.values());
+@@ -554,9 +655,9 @@
+                     case "switch" -> {
+                         Object sel = x.get("selector");
+                         allocExpr(sel);
++                        allocate(arr(s, "default"));
+                         if (!arr(s, "cases").isEmpty() && !k(sel).equals("load") && !k(sel).equals("const")) nameOf.put(s, alloc("sel"));
+                         for (Object c : arr(s, "cases")) allocate(arr(c, "body"));
+-                        allocate(arr(s, "default"));
+                     }
+                     case "block" -> allocate(arr(s, "body"));
+                     case "loop", "outlined" -> {
+@@ -668,7 +769,7 @@
+             final Map<Integer, Cont> labelCont = new HashMap<>();
+             int[] jpCounter = {0};
+             Ctx(Region region, Fn fn) { this.region = region; this.fn = fn; }
+-            Ctx forJoin(Fn joinFn) { Ctx c = new Ctx(region, joinFn); c.labelCont.putAll(labelCont); c.jpCounter = jpCounter; return c; }
++            Ctx forJoin(Fn joinFn) { Ctx c = new Ctx(region, joinFn); c.labelCont.putAll(labelCont); return c; }
+         }
+ 
+         void emitList(List<Object> list, int from, Cont k, Ctx c, Out o) {
+@@ -884,10 +985,17 @@
+         }
+ 
+         Cont joinIfShared(Object s, Cont cont, Ctx c, Out o) {
+-            if (jumps(s) < 2 || bareJump(cont)) return cont;
+-            Set<String> liveIn = perFunction.get(c.region).after.get(s);
+-            if (cycle.contains(c.region)) {
+-                Integer n = joinNumber.get(s);
++            if (jumps(s) < 2 || bareJump(cont) || (cont instanceof Inline lin && lin.from() >= lin.list().size())) return cont;
++            Set<String> liveIn = new HashSet<>(global.after.get(s));
++            {
++                Set<String> have = new HashSet<>();
++                if (c.region.isMethod()) for (Object p : l(method.get("params"))) have.add((String) m(p).get("name"));
++                else have.addAll(c.region.params);
++                for (Object st : c.region.body) have.addAll(assigned(st));
++                liveIn.retainAll(have);
++            }
++            if (lifted.containsKey(s)) {
++                Integer n = lifted.get(s);
+                 if (n == null) throw new IllegalStateException("no join number");
+                 Fn jf = new Fn(this, c.region, fname + ".join" + n, "-- " + Reemit.fourWordsInText(id) + " join " + n, true);
+                 for (String v : order) if (liveIn.contains(v)) jf.params.add(v);
+@@ -1004,7 +1112,7 @@
+                 for (Fn f : doc.list) if (f.me.cycle.contains(f.region) && sameCycle(f, me)) reserved.add(f.name.substring(0, f.name.indexOf('.')));
+             }
+             me.nameVariables(reserved);
+-            me.numberJoins();
++            me.planJoins();
+             me.allocate(me.methodRegion.body);
+         }
+         // the texts: regions callees first (a post-order over the list), the temporaries numbered in that order
+@@ -1024,7 +1132,7 @@
+         for (Fn f : full) {
+             f.callees.clear();
+             Set<Fn> seen = new LinkedHashSet<>();
+-            List<String> lines = new ArrayList<>(List.of(f.body.split("\n", -1)));
++            List<String> lines = new ArrayList<>(List.of(f.body.replaceAll("\u0003[^\u0004]*\u0004", "").split("\n", -1)));
+             if (!lines.isEmpty() && lines.get(lines.size() - 1).isEmpty()) lines.remove(lines.size() - 1);
+             for (String name : calleeOrder(lines, 0, lines.size(), 2)) seen.add(doc.byName.get(name));
+             f.callees.addAll(seen);
+@@ -1096,17 +1204,14 @@
+      * of a chain of tests (`if … then … else if … else …`) are met last to first, and a join function at its definition point.
+      */
+     static List<String> calleeOrder(List<String> lines, int from, int to, int d) {   // d: the indentation of this block, in spaces
+-        List<String> out = new ArrayList<>();
++        List<String> out = new ArrayList<>(); List<List<String>> deferred = new ArrayList<>();
+         int i = from;
+         while (i < to) {
+             String line = lines.get(i), content = contentOf(line);
+             if (content.startsWith("if ")) {
+-                out.addAll(markersOf(line));   // a join defined before the chain
+                 List<List<String>> arms = new ArrayList<>();
+                 while (true) {
+-                    // the header line of an arm is lines[i] (`if`, `else if` or `else`); the markers of an `else if` line are the arm's own
+                     List<String> arm = new ArrayList<>();
+-                    if (!contentOf(lines.get(i)).startsWith("if ")) arm.addAll(markersOf(lines.get(i)));
+                     int j = i + 1;
+                     while (j < to && indentOf(lines.get(j)) > d) j++;
+                     arm.addAll(calleeOrder(lines, i + 1, j, d + 2));
+@@ -1119,6 +1224,11 @@
+                     break;
+                 }
+                 for (int a = arms.size() - 1; a >= 0; a--) out.addAll(arms.get(a));
++            } else if (content.startsWith("let jp") && content.endsWith("=> do")) {
++                int j = i + 1;
++                while (j < to && indentOf(lines.get(j)) > d) j++;
++                deferred.add(calleeOrder(lines, i + 1, j, d + 2));
++                i = j;
+             } else {
+                 namesIn(line, out);
+                 int j = i + 1;
+@@ -1127,6 +1237,7 @@
+                 i = j;
+             }
+         }
++        for (int q = deferred.size() - 1; q >= 0; q--) out.addAll(deferred.get(q));
+         return out;
+     }
+ 

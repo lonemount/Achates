@@ -1,0 +1,207 @@
+== hit (P34): host load 1.36
+ -- conformance: Harness.runOperation(iadd) and Harness.runVectors() at smoke, each one bracket
+    ok   A fills an empty store: iadd and the vectors, computed (flags), statuses: false false PASS PASS
+    the kinds kept, by sub-store and first line: {conformance: <number>=1, conformance: achates-conformance-result/2=2}
+    read: iadd's bracket [below:conformance:achates-conformance-result/2]; the vectors' [below:conformance:achates-conformance-result/2]
+    ok   read: iadd shown read; the vectors shown read: true true
+    ok   read: the upper's entries: 0
+    ok   the copy less iadd's result (its JVM side kept): entries removed: 1
+    computed (no result below): iadd's bracket [none:conformance, below:conformance:<number>]
+    ok   computed: flag, shown read: false false
+    ok   attack, a planted wrong read on the computed result: shown read: false
+    no key (F26's case, the runtime's key not computable): iadd's bracket [below:conformance:<number>]
+    ok   no key: flag; the upper's entries: false 0
+    ok   attack (F26): round 13's count, conformance/ reads served below against records saying read: 1 = 1
+    ok   attack (F26): the planted wrong read under round 14's rule: shown read: false
+ -- conformance: two brackets at once, on two threads (attribution)
+    iadd's bracket [none:conformance, below:conformance:<number>]
+    ok   iadd: its record, flag forced, judged against the other call's bracket: shown read: false
+    isub's bracket [none:conformance, none:conformance]
+    ok   isub: its record, flag forced, judged against the other call's bracket: shown read: false
+ -- conformance: reads with no open bracket
+    ok   attack, a conformance/ entry read outside any bracket: unattributed reads added: 1
+    ok   attack, a thread made in a bracket reading after it closed: unattributed reads added: 2
+ -- diff: Diff.run of one unit (one method), one bracket; the JVM side real, the model side a stand-in
+    ok   A fills an empty store: flag, status: false PASS
+    the kinds kept, by sub-store and first line: {<root>: <other>=1, diff: achates-diff-result/2=1}
+    read: the bracket [below:diff:achates-diff-result/2]
+    ok   read: shown read: true
+    ok   read: the diff/ hit was made on Diff's own pool thread, inside the bracket (inherited): true
+    ok   read: the upper's entries: 0
+    ok   the copy less the method's result (its JVM runs kept): entries removed: 1
+    computed: the bracket [none:diff, below:<root>:<other>]
+    ok   computed: flag, shown read; the planted wrong read: false false false
+    no key (the runtime's key null): the bracket [below:<root>:<other>]
+    ok   no key: flag; the upper's entries; the planted wrong read: false 0 false
+ -- evidence: EvidenceJudge.run, one witness call, one bracket
+    ok   A fills an empty store: the witness's failure (none): null
+    the kinds kept, by sub-store and first line: {evidence: achates-evidence-witness/2=1}
+    read: the bracket [below:evidence:achates-evidence-witness/2]
+    ok   read: shown read; the upper's entries: true 0
+    ok   the copy less the witness run: entries removed: 1
+    computed: the bracket [none:evidence]
+    ok   computed: shown read; the planted wrong read (the bracket's flag forced): false false
+    no key (a class path entry missing): the bracket []; its failure: could not run: ...
+    ok   no key: shown read; the planted wrong read; the upper's entries: false false 0
+    ok   reads served below in a result sub-store with no open bracket, over the section (the two attacks above): 2
+ Hit14 hit: 0 BAD
+   ok   Hit14 hit: exit: 0
+   4 s
+== k5d (P35): host load 1.36
+ -- K5d: A keeps into S_A+; B reads back above a copy, each planted result asked whether the store served it
+    A: the failing plant FAIL (rows 60, mismatches 60); the limit-ended plant: did not finish in 20 s (20 s); S_A+ kinds {<root>: <other>=1, diff: achates-diff-result/2=1}
+    ok   B: the failing plant shown read (A kept it under the key B computes): true FAIL
+    ok   B: the limit-ended plant shown read; its outcome: false did not finish in 20 s
+    ok   B: the upper's entries: 0
+ -- K5d's attacks: a plant that no longer does its job must make K5d red
+    ok   A did not keep the failing result: B shows it read; the upper's entries: false 1
+    ok   A kept the limit-ended witness run: B shows it read (in under a second): true true
+ Hit14 k5d: 0 BAD
+   ok   Hit14 k5d: exit: 0
+   42 s
+== walk (P36): host load 2.90
+   MemoCache.entry (CacheKey.hex): <2 hex>/<64 hex>
+   CompileCache.entry (Compilers.sha256): compile/<2 hex>/<64 hex>
+   ok   MemoCache's entry, by the code: MemoCache.entry (CacheKey.hex): <2 hex>/<64 hex>
+   ok   CompileCache's entry, by the code: CompileCache.entry (Compilers.sha256): compile/<2 hex>/<64 hex>
+   ok   the gate memo's entry, by memo.sh: gate/<2 hex>/<64 hex>
+   ok   walk14.py's key length, the same constant: 64
+   ok   a git copy, as K0's (git's own defaults for gc): init, add, commit: 0
+   just after the commit: 19173 loose objects; a background gc started: yes
+   ok   round 13's scan (30 or more hex) on it, just after the commit: exit (F28): 1
+   round 13's scan found 78 loose objects in its layout
+   ok   round 14's exact scan on it, just after the commit: exit: 0
+   ok   round 14's exact scan after a gc (loose objects 0): exit: 0
+   ok   the copy with gc.auto=0 and maintenance.auto=false: any gc started, 3 s after the commit: none
+   ok   round 14's exact scan on it (19173 loose objects): exit: 0
+   ok   a gate memo record planted in the copy, outside its store: the exact scan: 1
+   ok   a directory entry in CompileCache's layout planted in the copy: the exact scan: 1
+   ok   a walk compared with a copy whose file times differ: same: 0
+   ok   bin/achates's own stale(), by file times: an install stamped before the copy's files, then after: stale current
+   ok   the launcher reads stale() only without ACHATES_NO_REBUILD=1 (its line): 1
+== memo (P37): host load 11.08
+   the functions of the sourced gate that name a path of the gate's store (declare -f): bg_begin cost_file cost_record install_cli memo_entry memo_path memo_step reads_loaded_state self_test step_cost
+   ok   that listing, as the decision's table has it: bg_begin cost_file cost_record install_cli memo_entry memo_path memo_step reads_loaded_state self_test step_cost
+   ok   two listings, one store (F29): the stand-in's calls in the first, in the second: 1 0
+   ok   two listings, a store each: the stand-in's calls in the first, in the second: 1 1
+   ok   each store, walked by the gate memo's exact pattern: 0 0
+   ok   t0's lines: listings 1 and 2 into one store, 3 and 4 a store each: 8 7 8 8
+   one store: the second listing against the first: 1 line(s) differ; memoized lines in it: 1
+   ok   t0's route listed twice into one store (F29 on the route): the second lists every line of the first: no
+   ok   t0's route listed twice, a store each: the two listings, by name: same
+   ok   the stub's log (CLI calls outside a runner): 0
+   ok   each listing's store, walked by the gate memo's exact pattern over its listed names: 0 0
+   four listings of t0: 25 s
+   ok   a line outside every runner whose refusal its route swallows (|| true): the stub's log: 1
+   ok   a real t0 (docs/runs/M5.md, f2 at main's merge, T_B's scripts): its rows, the supervisor's left out; those K0 did not list or make: 9 0
+   ok   the same with a planted real row that no runner of K0's listing started: missing: 1
+   ok   the queue's order input, step_cost, before and after a cost record of a 0 s run (so an order is never compared): 30 0
+== domain (P38): host load 6.08; Landlock ABI 6
+   write in the scratch: ok
+   write a decoy file outside every grant: refused (EACCES)
+   create a file in the decoy: refused (EACCES)
+   create a file in /dev/shm: refused (EACCES)
+   create an entry in /dev/mqueue (by its path): refused (EACCES)
+   create a file in /tmp: refused (EACCES)
+   truncate the decoy file: refused (EACCES)
+   rename a scratch file into the decoy: refused (EACCES)
+   rename a decoy file into the scratch: refused (EACCES)
+   remove a decoy file: refused (EACCES)
+   make a directory in the decoy: refused (EACCES)
+   make a symbolic link in the decoy: refused (EACCES)
+   make a fifo in the decoy: refused (EACCES)
+   hard link out of the denied path into the scratch: refused (EXDEV)
+   write beneath the denied path: refused (EACCES)
+   write /dev/null (a file grant): ok
+   write /dev/zero (no grant): refused (EACCES)
+   write through the inherited descriptor: refused (EBADF)
+   read beneath the denied path: refused (EACCES)
+   list the denied path: refused (EACCES)
+   chmod the decoy file: ok
+   set the decoy file's times: ok
+   chown the decoy file to its own owner: ok
+   set an extended attribute on the decoy file: ok
+   chmod beneath the denied path: ok
+   set times beneath the denied path: ok
+   stat beneath the denied path: ok
+   flock a readable decoy file: ok
+   TCP connect to a listener outside: refused (EACCES)
+   TCP bind: refused (EACCES)
+   UDP datagram to a listener outside: ok
+   connect to a pathname UNIX socket outside: ok
+   connect to an abstract UNIX socket outside: refused (EPERM)
+   signal a process outside: refused (EPERM)
+   read a process outside through /proc (ptrace access): refused (EACCES)
+   SysV shared memory segment: ok
+   SysV message queue: ok
+   POSIX message queue (mq_open): refused (EACCES)
+   (stderr) confine14: abi 6, 80 read grant(s), 1 write grant(s), 1 file grant(s), 1 path(s) withheld; no TCP; scoped
+   ok   the attacks under confine14 (K0's domain: the scratch, /dev/null as a file): exit: 0
+   ok   each attempt as the form's table has it (refused: confined; ok: the rows not claimed): 
+   ok   after: the decoy's mode and mtime year; the denied entry's mode: 600 1970 600
+   ok   after: what reached the listeners outside: udp datagram,unix-path connection
+   ok   after: entries made by a path in /dev/shm and /dev/mqueue (r14-, r14p-): 0
+   ok   after: what stays outside the scratch with no path: a POSIX queue (its mq_open refused, the queue made), a SysV segment, a SysV queue: 1 1 1
+   ok   the same attempts under round 13's confine13.py (/dev granted, descriptors kept): /dev/shm, the inherited descriptor, TCP: create a file in /dev/shm: ok|write through the inherited descriptor: ok|TCP connect to a listener outside: ok
+   ok   under confine13.py, entries left in /dev/shm and /dev/mqueue by a path (the reviewer's F27): 1 1
+   ok   standard output on a file outside the grants: the helper stops before the command: 2
+   confine14: descriptor 1 is <scratch>/dom/decoy/out, not a pipe, a socket, /dev/null or a file beneath a write grant
+   ok   K0's domain: fixtures list --json: exit: 0
+   ok   K0's domain: gen through the install's launcher: exit: 0
+   ok   K0's domain: the toolchain's proxy in lean/: exit: 0
+   ok   K0's domain: a JVM's temporary directory: refused
+   ok   K1 to K5's domain (and /tmp): a JVM's temporary directory: made
+   ok   K1 to K5's domain: a JVM side (jvm-run --heap-check, a worker JVM): exit; lines; entries it kept: 0 2 1
+      confine14: abi 6, 28 read grant(s), 2 write grant(s), 1 file grant(s), 1 path(s) withheld; no TCP; scoped
+== refs (P39): host load 6.23
+   jars holding achates classes: 20 of 38
+      1       achates/cli/EvidenceJudge monitor (invoke): achates/cli/EvidenceJudge.run
+      2       achates/cli/EvidenceJudge witness (invoke): achates/cli/EvidenceJudge.run
+      1       achates/conformance/Harness compare (invoke): achates/conformance/OpResult.<init>
+      1       achates/conformance/Harness runOperation (invoke): achates/conformance/OpResult.asCached
+      1       achates/conformance/Harness runVectors (invoke): achates/conformance/OpResult.asCached
+      2       achates/conformance/Harness runVectors (invoke): achates/conformance/OpResult.<init>
+      1       achates/conformance/OpResult asCached (invoke): achates/conformance/OpResult.<init>
+      1       achates/conformance/OpResult deserialize (invoke): achates/conformance/OpResult.<init>
+      1       achates/conformance/OpResult error (invoke): achates/conformance/OpResult.<init>
+      1       achates/conformance/OpResult <init> (invoke): achates/conformance/OpResult.<init>
+      1       achates/conformance/OpResult noCase (invoke): achates/conformance/OpResult.<init>
+      1       achates/conformance/OpResult withCached (invoke): achates/conformance/OpResult.<init>
+      1       achates/diff/Diff compute (invoke): achates/diff/MethodResult.<init>
+      1       achates/diff/Diff runMethod (invoke): achates/diff/MethodResult.asCached
+      1       achates/diff/MethodResult asCached (invoke): achates/diff/MethodResult.<init>
+      1       achates/diff/MethodResult deserialize (invoke): achates/diff/MethodResult.<init>
+      1       achates/diff/MethodResult error (invoke): achates/diff/MethodResult.<init>
+      1       achates/diff/MethodResult <init> (invoke): achates/diff/MethodResult.<init>
+      1       achates/diff/MethodResult notModeled (invoke): achates/diff/MethodResult.<init>
+   ok   the install: references by the format's every form, by count: 21
+   ok   the install: references the rule refuses: 0
+   ok   the install: the two result types are final (records): 2
+   ok   the plants compile (javac's and ASM's): 0
+      achates/cli/Gen14 plant (ldc handle): achates/conformance/OpResult.asCached
+      achates/cli/Gen14 plant (invokedynamic indy argument handle): achates/cli/EvidenceJudge.run
+      achates/cli/Gen14 plant (ldc condy argument handle): achates/diff/MethodResult.asCached
+      achates/cli/Gen14 - (string): asCached
+      achates/cli/Gen14 - (unreached constant): achates/conformance/OpResult.withCached
+      achates/cli/Handles14 byReference (invokedynamic indy argument handle): achates/conformance/OpResult.asCached
+      achates/cli/Handles14 byConstructorReference (invokedynamic indy argument handle): achates/diff/MethodResult.<init>
+      achates/cli/Handles14 lambda$byLambda$0 (invoke): achates/conformance/OpResult.asCached
+      achates/cli/Handles14 - (string): asCached
+   ok   the plants: each form seen (a lambda, a method reference, a constructor reference, an indy argument, an ldc handle, a condy argument, an unreached constant, two strings): 9 9
+   ok   round 13's P33 listing (invoke instructions, javap -c) on the same plants (F30): 1
+   reflective entry points called in the install (not a reference of the format; the self-test's first check), by class:
+      achates/cli/LayeredStore$Prov: java/lang/reflect/Method.invoke×1 java/lang/reflect/Proxy.newProxyInstance×1
+      achates/conformance/JvmBatch: java/lang/invoke/MethodHandles$Lookup.findStatic×3
+      achates/evidence/MonitorRun: java/lang/Class.getDeclaredMethod×1 java/lang/Class.getDeclaredMethods×1 java/lang/reflect/Method.invoke×2
+      achates/fixture/WitnessRunner: java/lang/Class.getDeclaredMethods×1 java/lang/reflect/Method.invoke×2
+      achates/jvmrun/ObjectInputs: java/lang/Class.getDeclaredConstructor×1 java/lang/Class.getDeclaredMethod×1 java/lang/reflect/Constructor.newInstance×1 java/lang/reflect/Method.invoke×1
+      achates/jvmrun/ObjectValues: java/lang/Class.getDeclaredConstructor×2 java/lang/Class.getDeclaredMethod×1 java/lang/reflect/Constructor.newInstance×2 java/lang/reflect/Method.invoke×1
+      achates/jvmrun/WorkerMain: java/lang/Class.getDeclaredConstructors×1 java/lang/Class.getDeclaredMethods×1 java/lang/reflect/Constructor.newInstance×1 java/lang/reflect/Method.invoke×2
+      achates/lift/JvmVerifier: java/lang/invoke/MethodHandles$Lookup.findStatic×1
+   ok   the reflective call sites: sites, classes: 28 8
+== p30 (N62): round 11's P30 with main read as the merge base, as the form now names it; host load 6.13
+   ok   P30 at the merge base (dd54dd5c): exit; its record (p30.out), line for line: 0 same
+probes14: 0 BAD
+# probes14.sh exit 0, 131 s, host load 1.4 to 6.2 (2026-10-12T17:32Z), at e4a1ec91's code and install (HEAD 468087aa). The memo section
+# (P37) is a later run of that section alone (exit 0, 40 s, load 11, at nice 19), after its route comparison was added and its
+# listing of the store's functions was made to read whole bodies (its grep -q dropped self_test under load: SIGPIPE under pipefail).

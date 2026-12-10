@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.io.PrintStream#println(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExe11False#test(II)V at=5 line=67
+-- site: caller=jpf_regression.ExSymExe11False#test(II)V at=26 line=71
+-- site: caller=jpf_regression.ExSymExe11False#test(II)V at=37 line=72
+-- site: caller=jpf_regression.ExSymExe11False#test(II)V at=49 line=73
+-- site: caller=jpf_regression.ExSymExe11False#test(II)V at=60 line=75
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExe11False#test(II)V at=67 line=76
+-- model: user supplies receiver, types, reads and writes

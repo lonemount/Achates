@@ -1,0 +1,70 @@
+diff --git a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+index c25ee42..8331ca7 100644
+--- a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
++++ b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+@@ -11,8 +11,10 @@ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.security.MessageDigest;
+ import java.util.ArrayList;
++import java.util.HashMap;
+ import java.util.HexFormat;
+ import java.util.List;
++import java.util.Map;
+ import java.util.stream.Stream;
+ import org.junit.jupiter.api.Tag;
+ import org.junit.jupiter.api.Test;
+@@ -20,7 +22,8 @@ import org.junit.jupiter.api.Test;
+ /**
+  * The checker over every IR document of the goldens (the lifter's output for the fixtures, tests/fixtures/expected/ir): it reads each, and what it says
+  * about a method that has no array type is what docs/ownership.md says: no rule of sections 4 to 6 applies to a scalar, so a lifted method is accepted
+- * (its callees are lifted too, V-CALL-2), reads and writes nothing, and a refused method is rejected with the lifter's reasons as they are.
++ * (its callees are lifted too, V-CALL-2) and reads and writes nothing, unless a callee is rejected (section 8, "Callees"): then its only reasons are
++ * UNKNOWN_EXTERNAL, each naming a method of the document that is rejected. A refused method is rejected with the lifter's reasons as they are.
+  */
+ @Tag("fast")
+ class GoldenDocumentsTest {
+@@ -36,7 +39,7 @@ class GoldenDocumentsTest {
+             files = s.filter(p -> p.toString().endsWith(".json")).sorted().toList();
+         }
+         assertTrue(files.size() > 100, "goldens: " + files.size());
+-        int methods = 0, accepted = 0, refused = 0, arrays = 0;
++        int methods = 0, accepted = 0, refused = 0, arrays = 0, closed = 0;
+         List<String> noManifest = new ArrayList<>();
+         for (Path f : files) {
+             byte[] bytes = Files.readAllBytes(f);
+@@ -50,6 +53,8 @@ class GoldenDocumentsTest {
+             }
+             assertEquals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)), c.manifest().irSha256(), f.toString());
+             assertEquals(doc.methods().stream().map(Ir.Method::id).toList(), c.manifest().methods().stream().map(Manifest.Entry::id).toList(), f.toString());
++            Map<String, Manifest.Entry> byId = new HashMap<>();
++            c.manifest().methods().forEach(x -> byId.put(x.id(), x));
+             for (int k = 0; k < doc.methods().size(); k++) {
+                 Ir.Method m = doc.methods().get(k);
+                 Manifest.Entry e = c.manifest().methods().get(k);
+@@ -60,7 +65,16 @@ class GoldenDocumentsTest {
+                         assertEquals(r.reasons(), ((Manifest.Rejected) e).reasons(), m.id());
+                     }
+                     case Ir.Lifted l -> {
+-                        if (scalar(l)) {
++                        if (scalar(l) && e instanceof Manifest.Rejected rejected) {
++                            // a scalar has no reason of its own, so it is rejected through its callees only: UNKNOWN_EXTERNAL:<callee id> for each call of a rejected method
++                            closed++;
++                            assertFalse(rejected.reasons().isEmpty(), m.id());
++                            for (Ir.Reason why : rejected.reasons()) {
++                                assertEquals("UNKNOWN_EXTERNAL", why.code(), m.id());
++                                String callee = why.detail().orElseThrow(() -> new AssertionError(m.id() + ": a reason without the callee's id"));
++                                assertTrue(byId.get(callee) instanceof Manifest.Rejected, m.id() + " names " + callee + ", which the document does not reject");
++                            }
++                        } else if (scalar(l)) {
+                             Manifest.Accepted a = (Manifest.Accepted) e;
+                             accepted++;
+                             assertEquals(List.of(), a.reads(), m.id());
+@@ -85,7 +99,7 @@ class GoldenDocumentsTest {
+             }
+         }
+         System.out.println("goldens: " + files.size() + " documents, " + methods + " methods (" + accepted + " scalar accepted, " + refused + " refused, " + arrays
+-                + " with arrays), no manifest for " + noManifest.size());
++                + " with arrays, " + closed + " scalar rejected through a callee), no manifest for " + noManifest.size());
+         // A document that docs/naming.md refuses a name in has no manifest, which is what the emitter does too: none of the goldens is such a document
+         assertEquals(List.of(), noManifest);
+     }

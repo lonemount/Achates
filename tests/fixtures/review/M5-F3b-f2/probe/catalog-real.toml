@@ -1,0 +1,67 @@
+# review/M5-F3b-f2, probe r2 (probe/probes.sh): broken replace-def and rewrite paths on the real checkout, read with
+# `bin/achates mutate --catalog tests/fixtures/review/M5-F3b-f2/probe/catalog-real.toml --check-planting`. Not a catalog of the harness.
+
+# rt-ishl-mask6 as the catalog has it: the working control of the path
+[[mutant]]
+id = "rv-rd-works"
+component = "runtime"
+target = "Java.ishl"
+kind = "replace-def"
+replacement = """
+def Java.ishl (a s : JInt) : JInt := a <<< (s &&& 63#32).toNat
+"""
+jvms = "§6.5 ishl"
+caught_by = "conformance:ishl"
+
+# the definition is not in lean/AchatesExec
+[[mutant]]
+id = "rv-rd-no-definition"
+component = "runtime"
+target = "Java.ishlx"
+kind = "replace-def"
+replacement = """
+def Java.ishlx (a s : JInt) : JInt := a
+"""
+jvms = "§6.5 ishl"
+caught_by = "conformance:ishl"
+
+# Lean refuses the replacement (L1): the runtime does not build
+[[mutant]]
+id = "rv-rd-lean-refuses"
+component = "runtime"
+target = "Java.ishl"
+kind = "replace-def"
+replacement = """
+def Java.ishl (a s : JInt) : JInt := a <<< "s"
+"""
+jvms = "§6.5 ishl"
+caught_by = "conformance:ishl"
+
+# the proof module the suite names is not there
+[[mutant]]
+id = "rv-rd-proof-module-absent"
+component = "runtime"
+target = "Java.ishl"
+kind = "replace-def"
+replacement = """
+def Java.ishl (a s : JInt) : JInt := a <<< (s &&& 63#32).toNat
+"""
+jvms = "§6.5 ishl"
+caught_by = "proofs:AchatesProof.ReviewAbsent"
+
+# a rewrite name the CLI does not know
+[[mutant]]
+id = "rv-ir-unknown-name"
+component = "structure"
+kind = "ir-rewrite"
+rewrite = "drop-elsewhere"
+jvms = "§2.11"
+caught_by = "diff:smoke"
+
+[[mutant]]
+id = "rv-lean-unknown-name"
+component = "emit"
+kind = "lean-rewrite"
+rewrite = "exit-tag-swapped"
+jvms = "§6.5 goto"
+caught_by = "diff:smoke"

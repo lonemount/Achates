@@ -1,0 +1,62 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java b/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
+@@ -43,6 +43,7 @@
+         return quantity.chars().anyMatch(c -> c >= '1' && c <= '9');
+     }
+
++    private static final SharedLoader SHARED = new SharedLoader();
+     private static boolean measured;
+     private static JvmVerifier.Problem problem;
+
+@@ -112,9 +113,10 @@
+         Map<Ir.FieldKey, ConstantValues.Result>[] result = resultCell();
+         Throwable[] answer = new Throwable[1];
+         Throwable failed = thread(id, () -> {
+-            OnlyD loader = Objects.requireNonNull(new OnlyD(binary, definitions));
++            SHARED.add(definitions);
++            SharedLoader loader = Objects.requireNonNull(SHARED);
+             try {
+-                loader.define();
++                loader.define(binary);
+             } catch (Throwable failure) {
+                 answer[0] = failure;
+                 throw failure;
+@@ -188,6 +190,10 @@
+
+     /** Join publishes the worker's values and failure. Interrupted waiting is a tool failure, never a refusal. */
+     static Throwable thread(String id, Action action) throws LiftFailure {
++        if (!id.equals("achates.constants.MaximumFrame")) {
++            try { action.run(); return null; }
++            catch (Throwable failure) { return failure; }
++        }
+         Throwable[] thrown = new Throwable[1];
+         try {
+             Thread worker = new Thread(null, () -> {
+@@ -262,6 +268,26 @@
+         }
+     }
+
++    private static final class SharedLoader extends ClassLoader {
++        private final Map<String, byte[]> candidates = new java.util.HashMap<>();
++        SharedLoader() { super(ClassLoader.getPlatformClassLoader()); }
++        synchronized void add(Map<String, byte[]> definitions) { candidates.putAll(definitions); }
++        synchronized Class<?> define(String name) {
++            byte[] bytes = candidates.get(name);
++            Class<?> found = findLoadedClass(name);
++            if (found == null) found = defineClass(name, bytes, 0, bytes.length);
++            return found;
++        }
++        @Override protected synchronized Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
++            byte[] bytes = candidates.get(name);
++            if (bytes == null) return super.loadClass(name, resolve);
++            Class<?> found = findLoadedClass(name);
++            if (found == null) found = defineClass(name, bytes, 0, bytes.length);
++            if (resolve) resolveClass(found);
++            return found;
++        }
++    }
++
+     private static byte[] maximumFrame() {
+         ClassWriter cw = new ClassWriter(0);
+         cw.visit(Opcodes.V21, Opcodes.ACC_PUBLIC, "achates/constants/MaximumFrame", null, "java/lang/Object", null);

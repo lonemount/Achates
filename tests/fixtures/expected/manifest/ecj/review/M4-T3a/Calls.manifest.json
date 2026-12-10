@@ -1,0 +1,149 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "791a87d9e495632922b968447c28372548991590d219adeff0c53f466630b2c0",
+  "methods": [
+    {
+      "id": "review.Calls#callEvenSame([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":68}
+      ]
+    },
+    {
+      "id": "review.Calls#callTri1Same([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":73}
+      ]
+    },
+    {
+      "id": "review.Calls#callTri2Same([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":74}
+      ]
+    },
+    {
+      "id": "review.Calls#callTri3Same([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":75}
+      ]
+    },
+    {
+      "id": "review.Calls#evenPair([I[II)V",
+      "lean": "review.Calls.evenPair",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#oddPair([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#fillRec([II)V",
+      "lean": "review.Calls.fillRec",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#fillRec([II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#interiorWriteBoth(Lreview/Box;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":65}
+      ]
+    },
+    {
+      "id": "review.Calls#interiorWriteX(Lreview/Box;)V",
+      "lean": "review.Calls.interiorWriteX",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#writeX(Lreview/Box;[I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#oddPair([I[II)V",
+      "lean": "review.Calls.oddPair",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#evenPair([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#tri1([I[II)V",
+      "lean": "review.Calls.tri1",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#tri2([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#tri2([I[II)V",
+      "lean": "review.Calls.tri2",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#tri3([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#tri3([I[II)V",
+      "lean": "review.Calls.tri3",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Calls#tri1([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#writeBoth(Lreview/Box;[I)V",
+      "lean": "review.Calls.writeBoth",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["b","a"],
+      "returns": {"kind":"void","updated":["b","a"]},
+      "assumes": ["nonnull(b)","nonnull(a)","unshared(b)","unshared(a)","disjoint(b, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Calls#writeX(Lreview/Box;[I)V",
+      "lean": "review.Calls.writeX",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","nonnull(a)","unshared(b)","unshared(a)","disjoint(b, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

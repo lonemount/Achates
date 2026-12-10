@@ -1,0 +1,102 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "990c20fc8e42283de066d0d52ca5c3fbed37f4294ed2fbe92988cea11d6a8091",
+  "methods": [
+    {
+      "id": "spec.StaticNestedClass$Cell#<init>(I)V",
+      "lean": "spec.«StaticNestedClass$Cell».new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticNestedClass$Cell#get()I",
+      "lean": "spec.«StaticNestedClass$Cell».get",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticNestedClass$Mid$Leaf#<init>(I)V",
+      "lean": "spec.«StaticNestedClass$Mid$Leaf».new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticNestedClass$Mid$Leaf#get()I",
+      "lean": "spec.«StaticNestedClass$Mid$Leaf».get",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticNestedClassKt#bump(Lspec/StaticNestedClass$Cell;)V",
+      "lean": "spec.StaticNestedClassKt.bump",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"void","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticNestedClassKt#make(I)Lspec/StaticNestedClass$Cell;",
+      "lean": "spec.StaticNestedClassKt.make",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.StaticNestedClass$Cell#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticNestedClassKt#viaDeep(I)I",
+      "lean": "spec.StaticNestedClassKt.viaDeep",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.StaticNestedClass$Mid$Leaf#<init>(I)V","spec.StaticNestedClass$Mid$Leaf#get()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.StaticNestedClassKt#viaNested(I)I",
+      "lean": "spec.StaticNestedClassKt.viaNested",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.StaticNestedClass$Cell#<init>(I)V"],
+      "hazards": []
+    }
+  ]
+}

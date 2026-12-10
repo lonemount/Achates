@@ -1,0 +1,31 @@
+Host package: libseccomp2:amd64 2.5.5-1ubuntu3.1 (operator, 2026-10-09).
+Source publication: https://launchpad.net/ubuntu/+source/libseccomp/2.5.5-1ubuntu3.1
+
+Source archives downloaded and inspected without installing or building:
+https://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.5.5.orig.tar.gz
+SHA-256: 248a2c8a4d9b9858aa6baf52712c34afefcf9c9e94b76dce02c1c9aa25fb3375
+https://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.5.5-1ubuntu3.1.debian.tar.xz
+SHA-256: ee1e79bc46f18a992ac80f349fdd5cfa0b5f2f6b298473b587c7cf5af89a8df6
+Both archive hashes match the source publication.
+
+The original archive's src/syscalls.csv equals libseccomp-syscalls.csv
+byte for byte (cmp, exit 0), SHA-256:
+1a268ddf08313e5982dd7ecfff52c6718cc5a24b97a87b8465ce0dfe6c5f1c72
+
+debian/patches/series contains only these two patches, in this order:
+python_Fix_distutils_DeprecationWarning.patch
+python_single_version_externally_managed.patch
+series SHA-256: 797ba7c3df3c9eafe0a2f6d039e86e5d8c5480420b16a2c3e6ccf980dc448c7d
+First patch SHA-256: 0e5a6ffbd2f5243077f40bb98b8c0e10b08ca5d3ad1591a79e75ca7fac538f58
+Second patch SHA-256: 1914e2cd734e0b65b65d8a98cbaa437c30c948b00224fd8f684291ad2c35c23e
+Their only targets are src/python/setup.py and src/python/Makefile.am.
+Neither changes syscall names/numbers, the native library, or its filters.
+debian/rules uses the normal dh build; its overrides concern installation,
+Python bindings and cleaning. It does not replace or amend the syscall table.
+The 2.5.5-1ubuntu3.1 changelog records a no-change rebuild for changed build
+flags on ppc64 and s390x. The preceding Ubuntu revisions also leave this
+upstream syscall matrix unchanged.
+
+Consequently the captured upstream matrix is the host package's matrix for
+the probe's amd64, i386 and x32 syscall-name resolution. No new runtime
+expectation, policy delta, or alternative accepted errno is introduced.

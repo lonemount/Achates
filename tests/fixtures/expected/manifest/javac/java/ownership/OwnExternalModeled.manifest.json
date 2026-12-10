@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "818578d44300e489ef35babd8d00d91e004cab1a7f5a85304b71d5bb2a404a70",
+  "methods": [
+    {
+      "id": "ownership.OwnExternalModeled#absBits(I)I",
+      "lean": "ownership.OwnExternalModeled.absBits",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Integer#bitCount(I)I","java.lang.Math#abs(I)I"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalModeled#absOf(I)I",
+      "lean": "ownership.OwnExternalModeled.absOf",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Math#abs(I)I"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalModeled#bits(I)I",
+      "lean": "ownership.OwnExternalModeled.bits",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Integer#bitCount(I)I"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalModeled#copy([I[II)V",
+      "lean": "ownership.OwnExternalModeled.copy",
+      "status": "ACCEPTED",
+      "reads": ["src","dst"],
+      "writes": ["dst"],
+      "returns": {"kind":"void","updated":["dst"]},
+      "assumes": ["nonnull(src)","nonnull(dst)","unshared(src)","unshared(dst)","disjoint(src, dst)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalModeled#copyThenRead([I[II)I",
+      "lean": "ownership.OwnExternalModeled.copyThenRead",
+      "status": "ACCEPTED",
+      "reads": ["src","dst"],
+      "writes": ["dst"],
+      "returns": {"kind":"value","updated":["dst"]},
+      "assumes": ["nonnull(src)","nonnull(dst)","unshared(src)","unshared(dst)","disjoint(src, dst)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

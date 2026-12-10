@@ -1,0 +1,114 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.NamesTacticWordParams#applyTrivial(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"apply","type":"J","nullable":false,"unsigned":false},
+        {"name":"trivial","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lsub","left":{"k":"load","place":{"k":"local","name":"apply"}},"right":{"k":"binop","op":"lmul","left":{"k":"load","place":{"k":"local","name":"trivial"}},"right":{"k":"const","type":"J","value":"7"}}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.NamesTacticWordParams#decideRfl(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"decide","type":"I","nullable":false,"unsigned":false},
+        {"name":"rfl","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"decide"}},"right":{"k":"load","place":{"k":"local","name":"rfl"}}},"right":{"k":"load","place":{"k":"local","name":"rfl"}}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.NamesTacticWordParams#divSimp(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"simp","type":"I","nullable":false,"unsigned":false},
+        {"name":"omega","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"omega"}},"line":24},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"simp"}},"right":{"k":"load","place":{"k":"local","name":"omega"}}},"line":24}
+      ]
+    },
+    {
+      "id": "spec.NamesTacticWordParams#inductionSplit(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"induction","type":"I","nullable":false,"unsigned":false},
+        {"name":"split","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"skip","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"skip","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"induction"}},"right":{"k":"const","type":"I","value":"2"}},"line":21},
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"skip"}},"right":{"k":"load","place":{"k":"local","name":"split"}}},"line":22}
+      ]
+    },
+    {
+      "id": "spec.NamesTacticWordParams#introOmega(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"intro","type":"I","nullable":false,"unsigned":false},
+        {"name":"omega","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"intro"}},"right":{"k":"const","type":"I","value":"5"}},"right":{"k":"load","place":{"k":"local","name":"omega"}}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.NamesTacticWordParams#remDecide(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"decide","type":"J","nullable":false,"unsigned":false},
+        {"name":"exact","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"exact"}},"line":25},
+        {"k":"return","value":{"k":"binop","op":"lrem","left":{"k":"load","place":{"k":"local","name":"decide"}},"right":{"k":"load","place":{"k":"local","name":"exact"}}},"line":25}
+      ]
+    },
+    {
+      "id": "spec.NamesTacticWordParams#rwCases(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"rw","type":"I","nullable":false,"unsigned":false},
+        {"name":"cases","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"rw"}},"right":{"k":"binop","op":"imul","left":{"k":"const","type":"I","value":"2"},"right":{"k":"load","place":{"k":"local","name":"cases"}}}},"line":19}
+      ]
+    },
+    {
+      "id": "spec.NamesTacticWordParams#simpExact(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"simp","type":"I","nullable":false,"unsigned":false},
+        {"name":"exact","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"simp"}},"right":{"k":"binop","op":"imul","left":{"k":"const","type":"I","value":"3"},"right":{"k":"load","place":{"k":"local","name":"exact"}}}},"line":15}
+      ]
+    }
+  ]
+}

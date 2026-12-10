@@ -1,0 +1,286 @@
+--- a/docs/runs/M5.md
++++ b/docs/runs/M5.md
+@@ -4124,3 +4124,283 @@
+ listed as one in plan/C1.md L31) or red. (b) **Builder (untrusted, differential/runner)**, after (a): row 4408's cause. (c) **Architect/docs**:
+ correct testing.md "Memory" ("above what any row the JVM answers needs") for the window above 2^26. The acceptance of M5-T1c and M5-T1b stays
+ open; the rerun after (a) is the affected differential, then the 50-program near-miss.
++
++
++## M5-T1c/M5-T1b shared affected-deep rerun and near-miss continuation (2026-10-10)
++
++Launch of the original tier: `a0264047`, fixed affected base `b9d9eabb`.
++The branch contains approved M5-T1b whole, so this is the shared affected
++deep record. Original tier: **FAILED, 6,112.5 s wall, make exit 2**,
++15,051.0 s CPU / judged CPU, factor 1.00, four CPUs, no tier budget/limit.
++The gate prerequisite passes, including all 72 review rows; goldens are
++unchanged. Deep conformance passes all 125 entries / 12,896,947 rows, with
++zero mismatches/timeouts and both formerly red entries run fresh.
++Differential: 11,509 methods / 1,189 units / 48,816,407 rows; 11,507 pass,
++two fail, 1,314 model timeouts in `review.Checks#sizeFromElem([II)I`
++(657 per compiler), zero JVM timeouts/crashes. Triage classified the known
++row at `f263478d` above; the original red is retained.
++
++Source record: [m5-t1c-shared-deep-rerun.md](../notes/m5-t1c-shared-deep-rerun.md).
++All selected module XML reports were audited: 92 passing tests in 24 reports
++(eight fresh, 16 retained), zero failures/errors/skips/missing/unexpected
++results; 13 modules have an empty deep selection. Retained suite times
++are previous measurements, not this invocation's wall time.
++
++### Selected-module XML audit from the rerun
++
++| Module | XML fresh / retained | Tests | Fail / error / skip | Missing / unexpected | Suite seconds | Result |
++|---|---:|---:|---:|---:|---:|---|
++| `:frontend:adapter` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:affected` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:cli` | 0 / 3 | 7 | 0 / 0 / 0 | 0 / 0 | 1372.338 | PASS |
++| `:frontend:conformance` | 0 / 1 | 5 | 0 / 0 / 0 | 0 / 0 | 107.480 | PASS |
++| `:frontend:coverage` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:diff` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:emit` | 0 / 5 | 8 | 0 / 0 / 0 | 0 / 0 | 1298.849 | PASS |
++| `:frontend:evidence` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:fixture` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:ir` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:jdkclosure` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:jvmrun` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:license` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:lift` | 0 / 2 | 4 | 0 / 0 / 0 | 0 / 0 | 274.370 | PASS |
++| `:frontend:own` | 0 / 1 | 3 | 0 / 0 / 0 | 0 / 0 | 11.225 | PASS |
++| `:frontend:scan` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:structure` | 8 / 0 | 61 | 0 / 0 / 0 | 0 / 0 | 1269.880 | PASS |
++| `:frontend:value` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:frontend:verify` | 0 / 0 | 0 | 0 / 0 / 0 | 0 / 0 | 0.000 | EMPTY DEEP SELECTION |
++| `:generator` | 0 / 4 | 4 | 0 / 0 / 0 | 0 / 0 | 288.224 | PASS |
++
++### Original raw rerun table (unchanged)
++
++```text
++tier deep: step                              result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  2.1        -        -
++install the achates command                  ok                  0.4     none      0.6
++achates fixtures lint                        ok                  0.8     none      1.8
++achates fixtures build                       ok                  2.9     none      7.6
++achates fixtures list                        ok                  1.3     none      3.1
++no forbidden keyword in AchatesExec          ok                  0.0     none      0.0
++mutation runner self-test                    ok                  3.7     none      4.9
++make check-promise                           ok                  0.0     none      0.0
++lake build AchatesExec AchatesProof conformance ok                  0.1     none      0.0
++gradle build                                 ok (memoized)       0.0        -        -
++golden IR and Lean of the fixtures           ok                 10.5     none      9.8
++JDK model closure (35 roots)                 ok                  1.9     none      1.3
++make check-roles                             ok                  3.2     none      1.3
++review fixtures: M0-T3b                      ok (memoized)       0.0        -        -
++review fixtures: M0-T4                       ok (memoized)       0.0        -        -
++review fixtures: M0-T5                       ok (memoized)       0.0        -        -
++review fixtures: M0-T6                       ok (memoized)       0.0        -        -
++review fixtures: M1-S1                       ok (memoized)       0.0        -        -
++review fixtures: M1-S2                       ok (memoized)       0.0        -        -
++review fixtures: M1-T1a                      ok (memoized)       0.0        -        -
++review fixtures: M1-T1d                      ok (memoized)       0.0        -        -
++review fixtures: M1-T2                       ok (memoized)       0.0        -        -
++review fixtures: M1-T3                       ok (memoized)       0.0        -        -
++review fixtures: M1-T6                       ok (memoized)       0.0        -        -
++review fixtures: M2-S1                       ok (memoized)       0.0        -        -
++review fixtures: M2-T1a                      ok (memoized)       0.0        -        -
++review fixtures: M2-T1c                      ok (memoized)       0.0        -        -
++review fixtures: M2-T1d                      ok (memoized)       0.0        -        -
++review fixtures: M2-T1e                      ok (memoized)       0.0        -        -
++review fixtures: M2-T2a                      ok (memoized)       0.0        -        -
++review fixtures: M2-T2b                      ok (memoized)       0.0        -        -
++review fixtures: M2-T3a                      ok (memoized)       0.0        -        -
++review fixtures: M2-T3b                      ok (memoized)       0.0        -        -
++review fixtures: M2-T6a                      ok (memoized)       0.0        -        -
++review fixtures: M3-D2spike                  ok (memoized)       0.0        -        -
++review fixtures: M3-R2                       ok (memoized)       0.0        -        -
++review fixtures: M3-S1                       ok (memoized)       0.0        -        -
++review fixtures: M3-T11                      ok (memoized)       0.0        -        -
++review fixtures: M3-T12                      ok (memoized)       0.0        -        -
++review fixtures: M3-T13a                     ok (memoized)       0.0        -        -
++review fixtures: M3-T16b                     ok (memoized)       0.0        -        -
++review fixtures: M3-T18                      ok (memoized)       0.0        -        -
++review fixtures: M3-T1a                      ok (memoized)       0.0        -        -
++review fixtures: M3-T1c                      ok                 50.2     none     27.7     1.00     27.7         0/0ms
++review fixtures: M3-T3a                      ok (memoized)       0.0        -        -
++review fixtures: M3-T3b                      ok                 59.5     none     39.3     1.00     39.3         0/0ms
++review fixtures: M3-T3c                      ok (memoized)       0.0        -        -
++review fixtures: M3-T4a                      ok (memoized)       0.0        -        -
++review fixtures: M3-T6                       ok (memoized)       0.0        -        -
++review fixtures: M4-F2                       ok (memoized)       0.0        -        -
++review fixtures: M4-F4                       ok (memoized)       0.0        -        -
++review fixtures: M4                          ok (memoized)       0.0        -        -
++review fixtures: M4-T15a                     ok (memoized)       0.0        -        -
++review fixtures: M4-T15b                     ok (memoized)       0.0        -        -
++review fixtures: M4-T16b                     ok (memoized)       0.0        -        -
++review fixtures: M4-T16c                     ok (memoized)       0.0        -        -
++review fixtures: M4-T16d                     ok (memoized)       0.0        -        -
++review fixtures: M4-T1a                      ok (memoized)       0.0        -        -
++review fixtures: M4-T1c                      ok (memoized)       0.0        -        -
++review fixtures: M4-T1d                      ok (memoized)       0.0        -        -
++review fixtures: M4-T1e                      ok (memoized)       0.0        -        -
++review fixtures: M4-T2a                      ok (memoized)       0.0        -        -
++review fixtures: M4-T2b                      ok (memoized)       0.0        -        -
++review fixtures: M4-T3a                      ok                 49.8     none     25.7     1.00     25.7         0/0ms
++review fixtures: M4-T3b                      ok (memoized)       0.0        -        -
++review fixtures: M4-T4a                      ok (memoized)       0.0        -        -
++review fixtures: M4-T4b                      ok (memoized)       0.0        -        -
++review fixtures: M4-T6                       ok (memoized)       0.0        -        -
++review fixtures: M4-T8e                      ok (memoized)       0.0        -        -
++review fixtures: M5-cpubudget                ok (memoized)       0.0        -        -
++review fixtures: M5-diffmemo                 ok (memoized)       0.0        -        -
++review fixtures: M5-F3a                      ok (memoized)       0.0        -        -
++review fixtures: M5-F4                       ok (memoized)       0.0        -        -
++review fixtures: M5-t0warm                   ok (memoized)       0.0        -        -
++review fixtures: M5-T10a                     ok (memoized)       0.0        -        -
++review fixtures: M5-T1a                      ok (memoized)       0.0        -        -
++review fixtures: M5-T1b                      ok (memoized)       0.0        -        -
++review fixtures: M5-T1c                      ok (memoized)       0.0        -        -
++review fixtures: M5-T1-f2                    ok (memoized)       0.0        -        -
++review fixtures: M5-T2a                      ok (memoized)       0.0        -        -
++review fixtures: M5-T2b                      ok (memoized)       0.0        -        -
++review fixtures: M5-T2d                      ok (memoized)       0.0        -        -
++review fixtures: M5-T7b                      ok (memoized)       0.0        -        -
++build of generated code                      ok                 66.9     none     94.5
++conformance --profile quick                  ok                  7.4     none      9.2
++determinism check (extract, lean twice, cmp) ok                160.9     none    228.3
++near-miss quick (11 programs, all compilers) ok                  2.1     none      1.8
++diff --profile quick, fixtures + generated   ok                110.9     none    147.7
++evidence --all                               ok                 41.3     none    113.5
++coverage rule (achates coverage)             ok                  3.7     none      4.5
++licenses of the public fixtures (achates licenses check) ok                  5.2     none      5.3
++review fixtures: M1-T4b                      ok (memoized)       0.0        -        -
++review fixtures: M3-T2                       ok (memoized)       0.0        -        -
++gradle deepTest (affected since b9d9eabb)    ok               1274.0     none      3.4
++conformance --profile deep --affected        ok                710.1     none   2316.5
++diff --profile deep --affected               FAILED (1)       3827.6     none  10330.2
++review fixtures, left-out paths and --deep   skipped (AFFECTED)        -        -        -
++mutation analysis                            skipped (M5)          -        -        -
++real-world corpora                           skipped (M7)          -        -        -
++proof regression (make proofs)               skipped (M8)          -        -        -
++gradle daemons                               accounting            -        -   1469.6
++the gate's own shell                         accounting            -        -    202.3
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at     69.4  took   3.0  cpu   1.8  factor 1.00
++  at     92.4  took   4.2  cpu   1.8  factor 1.00
++  at    116.7  took   4.0  cpu   1.9  factor 1.00
++  at    140.8  took   3.7  cpu   1.7  factor 1.00
++  at    164.5  took   9.1  cpu   2.0  factor 1.05
++  at    193.7  took   8.2  cpu   1.9  factor 1.04
++  at    222.0  took   3.2  cpu   1.9  factor 1.00
++  at    245.3  took   2.1  cpu   1.8  factor 1.00
++  at    267.5  took   2.9  cpu   1.8  factor 1.00
++total FAILED wall=6112.5 budget=0 limit=0.0 C=15051.0 f=1.00 judged=15051.0 Q=4/1 S=0.0
++make: *** [Makefile:23: deep] Error 1
++command_wall_seconds=6114.123
++```
++
++### Only the skipped fresh-seed near-miss, once by hand
++
++The operator's continuation starts at `f263478d09dbb58d0d1666c02755cf8ef16846ef`,
++triage's classification of the differential above. Triage's evidence is in
++`docs/runs/M5.md`, "`sizeFromElem` classification". The 657 failing rows per
++compiler were already recorded at M4-T1a (`c02270d0`) and on its scratch main
++(`docs/notes/M4-T1a-gate.md` §5), and are a known deep-profile row in
++`plan/C1.md`, "Carried from M4-S3". Classification: fixture input outside
++the verified domain (`no_oom`, A9), pre-existing, not a product defect and
++not this branch's; no pin. The JVM's OOM versus the model's panic/timeout
++remains a failure, never agreement. Triage also retains the unresolved
++batch/restart observation for index-exception row 4408, which answers
++correctly alone; the untrusted runner follow-up follows the architect's
++decision. This continuation changes no outcome of the original tier.
++
++**Only the previously unstarted fresh-seed near-miss runs, once, in the
++foreground.** The command is exactly `scripts/gate.sh:1147` (also 1161),
++with its UTC epoch-seconds seed rule, count, output path and default profile:
++
++```bash
++bin/achates near-miss --seed "$(date -u +%s)" --count 50 --out build/near-miss-deep
++```
++
++No `--profile` flag belongs to this step. The inspected
++`frontend/cli/.../NearMissCommand.java` uses the `m4` near-miss generator,
++both source languages, javac/ECJ/kotlinc, accepted controls and exact-code
++rejections. It only extracts/checks; it runs no Lean differential. All six
++compiler/mode variants run fresh. No command, count, comparison, timeout,
++memory, CPU share, probe, budget or wall limit was changed. No other gate or
++deep-tier step was repeated, and the existing 9,999-program scale-generator
++exclusion remains NOT RUN. The same foreground executor was awaited through
++exit; there was no detached process, manual termination or retry.
++
++The sole launch and its measured output were captured as follows:
++
++```bash
++set -o pipefail
++mkdir -p build/m5-t1c-near-miss-20261010
++TIMEFORMAT='command_wall_seconds=%3R command_user_seconds=%3U command_system_seconds=%3S'
++{ date -u '+started_utc=%Y-%m-%dT%H:%M:%SZ'; cat /proc/loadavg;
++  time bin/achates near-miss --seed "$(date -u +%s)" --count 50 --out build/near-miss-deep;
++  near_miss_rc=$?; date -u '+finished_utc=%Y-%m-%dT%H:%M:%SZ'; cat /proc/loadavg;
++  printf 'near_miss_exit=%s\n' "$near_miss_rc"; exit "$near_miss_rc";
++} 2>&1 | tee build/m5-t1c-near-miss-20261010/near-miss.log
++```
++
++```text
++started_utc=2026-10-10T04:37:46Z
++45.04 35.40 26.06 54/1914 266
++near-miss: seed 1791607066, 50 programs, all compilers; extract/check only
++near-miss javac valid: 915 accepted, 0 intended rejections
++near-miss javac mutated: 865 accepted, 50 intended rejections
++near-miss ecj valid: 915 accepted, 0 intended rejections
++near-miss ecj mutated: 865 accepted, 50 intended rejections
++near-miss kotlinc valid: 915 accepted, 0 intended rejections
++near-miss kotlinc mutated: 865 accepted, 50 intended rejections
++near-miss: seed 1791607066, 50 programs, 150 exact-code rejections, 5340 accepted controls/support methods, 0 memoized compiler variants; 0 failures
++command_wall_seconds=186.924 command_user_seconds=164.741 command_system_seconds=4.619
++finished_utc=2026-10-10T04:40:53Z
++36.30 35.81 27.96 24/1875 6206
++near_miss_exit=0
++```
++
++The command passes (exit 0), **186.924 s wall / 169.360 s child-process CPU**.
++These are standalone step measurements; they are not added to the original
++tier's wall/CPU total and have no new probe factor or tier-budget judgment.
++The log and generated sources remain under ignored `build/`. Resources
++retain `cpu.max = 400000 100000` (four CPUs); launch/end host loads are above.
++
++| Required task-scoped deep step | Result | Wall s | Evidence |
++|---|---|---:|---|
++| Full gate prerequisite | PASS | included in 6112.5 tier total | Original table above; all 72 review rows pass |
++| Selected modules' deepTest | PASS | 1274.0 | 92 passing tests, 24 audited XML reports, zero failures/errors/skips/missing/unexpected |
++| Affected deep conformance | PASS | 710.1 | All 125 entries / 12,896,947 rows; zero mismatches/timeouts |
++| Affected deep differential | **FAIL: known row** | 3827.6 | 11,507 pass / two compiler instances of `sizeFromElem` fail; 1,314 model timeouts; triage `f263478d` |
++| Fresh-seed near-miss, once by hand | **PASS** | 186.924 | Seed 1791607066; 150 exact-code rejections, 5,340 accepted controls/support methods, zero failures |
++| 9,999-program scale generator | NOT RUN (existing task exclusion) | — | Not reached in the original tier; not run in this continuation |
++
++**Acceptance: every required deep step green except the differential's known
++row, with triage's classification.** The tier's raw failure and comparisons
++stand. **Decision pending: architect, M5-deeprow**, whether acceptance of
++M5-T1c/M5-T1b stands with that row. M5-T1c stays under Tasks in progress;
++no new review request replaces the existing approval, and no waiting line is
++changed.
++
++
++### Builder continuation commit check
++
++Foreground `make t0` passes, exit 0: 58.9 s tier wall, 12.3 s measured CPU,
++factor 1.07, 11.4 s judged CPU / 240 s share; enclosing wall 67.804 s.
++The normal pre-commit hook runs T0 again.
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  8.2        -        -
++gradle test (excluding deep, gate)           ok (memoized)       0.0        -        -
++install the achates command                  ok                  3.4    153.8      0.4
++achates fixtures lint                        ok                  2.4    150.4      1.0
++achates fixtures build (--affected)          ok                  7.4    147.9      1.1
++achates fixtures list                        ok                  3.3    140.4      1.3
++golden IR and Lean of the fixtures (--affected) ok                  5.1    137.0      1.1
++lake build AchatesExec                       ok                  1.1    162.4      0.1
++achates diff --affected --profile smoke      ok                  5.7    129.6      0.7
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -      6.3
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   7.7  cpu   2.0  factor 1.07
++total ok wall=58.9 budget=60 limit=180.0 C=12.3 f=1.07 judged=11.4 Q=4/1 S=240.0
++command_wall_seconds=67.804
++```

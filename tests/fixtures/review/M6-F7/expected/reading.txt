@@ -1,0 +1,73 @@
+# M6-F7 review: the reviewer's reading of the goldens of the three AllStatic fixtures, written from the texts and the listings
+# (never from the tool, and never rewritten by run.sh). tools/reading7.py renders the committed goldens in this form and compares.
+#   ir:       docs/ir-spec.md 2.1 (methods in id order), 2.3 (`this` leads a constructor), 2.5 (p<k>, l<slot>, t<n>), 2.6 (the class
+#             record: kind `class` for a public non-final class with super Object), L3, L12, L30, L31 (`new` -> assign t, new C), L32
+#             (check.nonnull, then the field place of the declaring class), L33 (no statement for Object.<init>; a call with
+#             dispatch exact for the constructor of an object class); no `line`: an assembler listing has no LineNumberTable.
+#   manifest: docs/ownership.md 8: reads/writes (the receiver of a constructor is in neither; a getfield of p0 reads p0), returns
+#             (value; fresh for a constructor), assumes items 1, 2, 5, 7 (a leaf class named: AllStaticNewT and AllStaticFieldT are
+#             public, not final, and no analysed class extends them; AllStaticLink's two methods name no class), 8, 9; callees.
+#   evidence: docs/fixture-format.md 12.1: one entry per judged part of the header, the header's verdict, the manifest's status.
+#   lean:     docs/naming.md "Names", "Overloads" (one constructor in each document: no suffix), "Statements", "A constructor",
+#             "A write goes to the root", the getfield row; Java.iadd for iadd; no `-- line` comments (no lines).
+# Form: `fixture <path>`, then `ir`/`class`/`manifest`/`evidence` lines and `lean <id>` blocks (the Funs.lean lines of the
+# function, each after two spaces), in the goldens' order.
+
+fixture tests/fixtures/java/spec/AllStaticLink.asm
+ir spec.AllStaticLink#hashCode()I params= ret=I locals= body=return I:7
+ir spec.AllStaticLink#inc(I)I params=p0:I ret=I locals= body=return (iadd p0 I:1)
+manifest spec.AllStaticLink#hashCode()I ACCEPTED lean=spec.AllStaticLink.hashCode reads= writes= returns=value/ assumes=clinit_ok,no_stack_overflow,no_oom externals= callees= hazards=
+manifest spec.AllStaticLink#inc(I)I ACCEPTED lean=spec.AllStaticLink.inc reads= writes= returns=value/ assumes=clinit_ok,no_stack_overflow,no_oom externals= callees= hazards=
+evidence spec.AllStaticLink#inc(I)I verdict=ACCEPT manifest=ACCEPTED reasons= evidence=diff+monitor:pass
+evidence spec.AllStaticLink#hashCode()I verdict=ACCEPT manifest=ACCEPTED reasons= evidence=diff+monitor:pass
+lean spec.AllStaticLink#hashCode()I
+  def spec.AllStaticLink.hashCode : _root_.JResult _root_.JInt := do
+    .ok 7#32
+lean spec.AllStaticLink#inc(I)I
+  def spec.AllStaticLink.inc (p0 : _root_.JInt) : _root_.JResult _root_.JInt := do
+    .ok (_root_.Java.iadd p0 1#32)
+
+fixture tests/fixtures/java/spec/AllStaticNew.asm
+ir spec.AllStaticNew#make(I)I params=p0:I ret=I locals=t1:Lspec/AllStaticNewT;,l1:Lspec/AllStaticNewT; body=t1 := new spec.AllStaticNewT; call spec.AllStaticNewT#<init>(I)V (t1, p0) exact; l1 := t1; return p0
+ir spec.AllStaticNewT#<init>(I)V params=this:Lspec/AllStaticNewT;,p0:I ret=V locals= body=nonnull this; this.spec.AllStaticNewT#v := p0; return
+class spec.AllStaticNewT kind=class super=java.lang.Object fields=v:I
+manifest spec.AllStaticNew#make(I)I ACCEPTED lean=spec.AllStaticNew.make reads= writes= returns=value/ assumes=clinit_ok,closed_world,no_stack_overflow,no_oom externals= callees=spec.AllStaticNewT#<init>(I)V hazards=
+manifest spec.AllStaticNewT#<init>(I)V ACCEPTED lean=spec.AllStaticNewT.new reads= writes= returns=fresh/ assumes=clinit_ok,closed_world,no_stack_overflow,no_oom externals= callees= hazards=
+evidence spec.AllStaticNew#make(I)I verdict=ACCEPT manifest=ACCEPTED reasons= evidence=diff+monitor:pass
+lean spec.AllStaticNewT#<init>(I)V
+  def spec.AllStaticNewT.new («this» : _root_.Option _root_.spec.AllStaticNewT.«#T») (p0 : _root_.JInt) : _root_.JResult (_root_.Option _root_.spec.AllStaticNewT.«#T») := do
+    let «#P0» := «this»
+    _root_.Java.checkNonnull «this»
+    let obj1 ← _root_.Java.putfield «#P0» (fun c v => { c with «#v» := v }) p0
+    let «#P0» := _root_.Option.some obj1
+    .ok «#P0»
+lean spec.AllStaticNew#make(I)I
+  def spec.AllStaticNew.make (p0 : _root_.JInt) : _root_.JResult _root_.JInt := do
+    let «#A0» := _root_.Option.some _root_.spec.AllStaticNewT.«#zero»
+    let t1 := _root_.Option.some _root_.spec.AllStaticNewT.«#zero»
+    let wb1 ← _root_.spec.AllStaticNewT.new «#A0» p0
+    let «#A0» := wb1
+    let l1 := t1
+    .ok p0
+
+fixture tests/fixtures/java/spec/AllStaticField.asm
+ir spec.AllStaticField#read(Lspec/AllStaticFieldT;)I params=p0:Lspec/AllStaticFieldT; ret=I locals=t1:I body=nonnull p0; t1 := p0.spec.AllStaticFieldT#v; return t1
+ir spec.AllStaticFieldT#<init>(I)V params=this:Lspec/AllStaticFieldT;,p0:I ret=V locals= body=nonnull this; this.spec.AllStaticFieldT#v := p0; return
+class spec.AllStaticFieldT kind=class super=java.lang.Object fields=v:I
+manifest spec.AllStaticField#read(Lspec/AllStaticFieldT;)I ACCEPTED lean=spec.AllStaticField.read reads=p0 writes= returns=value/ assumes=nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom externals= callees= hazards=
+manifest spec.AllStaticFieldT#<init>(I)V ACCEPTED lean=spec.AllStaticFieldT.new reads= writes= returns=fresh/ assumes=clinit_ok,closed_world,no_stack_overflow,no_oom externals= callees= hazards=
+evidence spec.AllStaticField#read(Lspec/AllStaticFieldT;)I verdict=ACCEPT manifest=ACCEPTED reasons= evidence=diff+monitor:pass
+evidence spec.AllStaticFieldT#<init>(I)V verdict=ACCEPT manifest=ACCEPTED reasons= evidence=diff+monitor:pass
+lean spec.AllStaticField#read(Lspec/AllStaticFieldT;)I
+  def spec.AllStaticField.read (p0 : _root_.Option _root_.spec.AllStaticFieldT.«#T») : _root_.JResult _root_.JInt := do
+    let «#P0» := p0
+    _root_.Java.checkNonnull p0
+    let t1 ← _root_.Java.getfield «#P0» (fun c => c.«#v»)
+    .ok t1
+lean spec.AllStaticFieldT#<init>(I)V
+  def spec.AllStaticFieldT.new («this» : _root_.Option _root_.spec.AllStaticFieldT.«#T») (p0 : _root_.JInt) : _root_.JResult (_root_.Option _root_.spec.AllStaticFieldT.«#T») := do
+    let «#P0» := «this»
+    _root_.Java.checkNonnull «this»
+    let obj1 ← _root_.Java.putfield «#P0» (fun c v => { c with «#v» := v }) p0
+    let «#P0» := _root_.Option.some obj1
+    .ok «#P0»

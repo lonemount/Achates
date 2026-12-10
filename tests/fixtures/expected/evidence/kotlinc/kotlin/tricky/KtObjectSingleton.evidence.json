@@ -1,0 +1,14 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "kotlin/tricky/KtObjectSingleton.kt",
+  "compiler": "kotlinc",
+  "methods": [
+    {"id": "tricky.KtObjectSingletonKt#viaTwice(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "tricky.KtObjectSingletonKt#viaStep(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "tricky.Counters#bump(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "tricky.Counters#twice(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "tricky.KtObjectSingletonKt#viaBump(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Ltricky/Counters;"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "tricky.KtObjectSingletonKt#viaBase(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Ltricky/Counters;", "UNKNOWN_EXTERNAL:tricky.Counters#withBase(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "tricky.Counters#withBase(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["CLINIT_SIDE_EFFECT"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

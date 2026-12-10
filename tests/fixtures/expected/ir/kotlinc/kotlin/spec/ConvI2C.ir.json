@@ -1,0 +1,148 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ConvI2CKt#byteToChar(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#compoundAdd(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":21},
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"1"}}},"line":22},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":23}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#decZero()I",
+      "compiler": "kotlinc",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"},
+        {"name":"l1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":31},
+        {"k":"assign","local":"l1","value":{"k":"load","place":{"k":"local","name":"c"}},"line":32},
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"l1"}},"right":{"k":"const","type":"I","value":"-1"}}},"line":32},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":33}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#fromLong(J)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#incMax()I",
+      "compiler": "kotlinc",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"},
+        {"name":"l1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"65535"},"line":26},
+        {"k":"assign","local":"l1","value":{"k":"load","place":{"k":"local","name":"c"}},"line":27},
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"l1"}},"right":{"k":"const","type":"I","value":"1"}}},"line":27},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":28}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#minusOne()I",
+      "compiler": "kotlinc",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"65535"},"line":19}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#shortToChar(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"conv","op":"i2s","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#sumNoNarrow(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"right":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"y"}}}},"line":35}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#toCharInt(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":14}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#toCharRet(I)C",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"C","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"toChar","arg":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":15}
+      ]
+    },
+    {
+      "id": "spec.ConvI2CKt#toLongFromChar(I)J",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2l","arg":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":36}
+      ]
+    }
+  ]
+}

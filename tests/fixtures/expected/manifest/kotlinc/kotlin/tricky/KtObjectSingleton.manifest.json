@@ -1,0 +1,76 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "8404eed519ec2a585c12f4e8397bd3e941ec6e67fd583839a6cd523cfe5546f4",
+  "methods": [
+    {
+      "id": "tricky.Counters#bump(I)I",
+      "lean": "tricky.Counters.bump",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Counters#twice(I)I",
+      "lean": "tricky.Counters.twice",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Counters#withBase(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"CLINIT_SIDE_EFFECT","at":1,"line":50}
+      ]
+    },
+    {
+      "id": "tricky.KtObjectSingletonKt#viaBase(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ltricky/Counters;","at":0,"line":58},
+        {"code":"UNKNOWN_EXTERNAL","detail":"tricky.Counters#withBase(I)I","at":4,"line":58}
+      ]
+    },
+    {
+      "id": "tricky.KtObjectSingletonKt#viaBump(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ltricky/Counters;","at":0,"line":56}
+      ]
+    },
+    {
+      "id": "tricky.KtObjectSingletonKt#viaStep(I)I",
+      "lean": "tricky.KtObjectSingletonKt.viaStep",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtObjectSingletonKt#viaTwice(I)I",
+      "lean": "tricky.KtObjectSingletonKt.viaTwice",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Counters#twice(I)I"],
+      "hazards": []
+    }
+  ]
+}

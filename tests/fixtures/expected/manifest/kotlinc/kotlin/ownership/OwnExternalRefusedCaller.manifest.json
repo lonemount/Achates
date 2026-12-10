@@ -1,0 +1,106 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "8ee09204d2e88f5d0c48066811749ceda541eb7dad91c86531793afaae1695b1",
+  "methods": [
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#floatCopy(F[I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"F"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":77}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#handlerCopy([I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":18,"line":82},
+        {"code":"EXCEPTION_HANDLER","at":24,"line":83}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#mergeLinked(Z[I[J[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":27,"line":110}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#mergeMixed(Z[I[JI)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":21,"line":118},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":23,"line":119},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":29,"line":119}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#mergeNested(Z[I[J[[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":27,"line":131},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":34,"line":132}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#mergeNulls(Z[I[J)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":21,"line":123},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":27,"line":124}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#plainCopy([I[II)V",
+      "lean": "ownership.OwnExternalRefusedCallerKt.plainCopy",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#syncCopy([I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":73}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#syncMixed([I[J)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":90}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#syncNested([[I[[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":95}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#syncNulls()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":100}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCallerKt#syncObject(Z[I[J[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":35,"line":106}
+      ]
+    }
+  ]
+}

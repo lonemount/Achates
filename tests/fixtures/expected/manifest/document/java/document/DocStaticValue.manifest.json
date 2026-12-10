@@ -1,0 +1,63 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "4ebdc7af34a39e13b55693aee026b85136033be8cb2cc2a5ca1043818bd200b7",
+  "methods": [
+    {
+      "id": "document.DocStaticValue#valueCopiedRowIntoFresh()V",
+      "lean": "document.DocStaticValue.valueCopiedRowIntoFresh",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "document.DocStaticValue#valueFreshRow()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":14}
+      ]
+    },
+    {
+      "id": "document.DocStaticValue#valueNullRow()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":19},
+        {"code":"STATIC_ARRAY_WRITE","line":19}
+      ]
+    },
+    {
+      "id": "document.DocStaticValue#valueRowIntoFresh()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":46}
+      ]
+    },
+    {
+      "id": "document.DocStaticValue#valueRowOtherTable()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":36},
+        {"code":"STATIC_ARRAY_WRITE","line":36}
+      ]
+    },
+    {
+      "id": "document.DocStaticValue#valueRowSameTable()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":27},
+        {"code":"STATIC_ARRAY_WRITE","line":27}
+      ]
+    },
+    {
+      "id": "document.DocStaticValue#valueScalar()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":7}
+      ]
+    }
+  ]
+}

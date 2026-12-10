@@ -1,0 +1,32 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.StaticTableUnreadAlias#aAt(I)I",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"CLINIT_SIDE_EFFECT","at":0,"line":34}
+      ]
+    },
+    {
+      "id": "spec.StaticTableUnreadAlias#cAt(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.StaticTableUnreadAlias","name":"C","type":"[I"}},"line":38},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":38},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":38},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":38},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":38}
+      ]
+    }
+  ],
+  "constants": [{"class":"spec.StaticTableUnreadAlias","name":"C","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["3","1","4"]}]}]
+}

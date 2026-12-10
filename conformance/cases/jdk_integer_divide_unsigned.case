@@ -1,0 +1,59 @@
+# jdk_integer_divide_unsigned: Integer.divideUnsigned(int x, int y) = floor(u32(x) / u32(y)) as 32 bits; ArithmeticException when u32(y) = 0, also for a dividend of 0.
+# Operands: x, y as int bit patterns (-1 is 2^32-1).
+# Corners: divisor 0 (six dividends); divisor 1 (the dividend comes back); divisor -1 = 2^32-1 (1 for the dividend -1, else 0); dividends and divisors on both sides of 2^31, where the signed Integer.divide differs; 2^32-1 by 2^31 is 1, by 2^31-1 is 2, by 2^31+1 is 1; a positive dividend by a divisor with the sign bit set is 0.
+# Domain: every int from -16 to 16 (bit patterns 0 to 16 and 2^32-16 to 2^32-1) and eight values near 2^31 and 2^16, against the same: 1681 rows
+format: achates-conformance/0.1
+op: jdk_integer_divide_unsigned
+operands: int int
+edge.0: 0 1 2 7 2147483647 -2147483648 -2147483647 -2 -1 3 10 255 256 65535 65536 1073741824 1073741823 -1073741824 2147483646 -3 -2147483646 1431655765 -1431655766 305419896 100000 46341 65537 16777216 16777215 -10
+edge.1: 7 2147483647 -2147483648 -2147483647 -2 -1 3 10 255 256 65535 65536 1073741824 1073741823 -1073741824 2147483646 -3 -2147483646 1431655765 -1431655766 305419896 100000 46341 65537 16777216 16777215 -10 0 1 2
+domain.0: -16..16,2147483647,2147483646,-2147483648,-2147483647,-2147483646,65535,65536,-65536
+domain.1: -16..16,2147483647,2147483646,-2147483648,-2147483647,-2147483646,65535,65536,-65536
+row: 0 0
+row: 1 0
+row: 7 0
+row: 2147483647 0
+row: -2147483648 0
+row: -1 0
+row: 0 1
+row: 1 1
+row: 2147483647 1
+row: -2147483648 1
+row: -2147483647 1
+row: -1 1
+row: 0 -1
+row: 1 -1
+row: -2147483648 -1
+row: -2 -1
+row: -1 -1
+row: -1 -2
+row: 7 -1
+row: -2147483648 2
+row: -2147483648 3
+row: -2147483648 2147483647
+row: -2147483648 -2147483648
+row: -2147483648 -2147483647
+row: 2147483647 -2147483648
+row: -2147483647 -2147483648
+row: -1 -2147483648
+row: -1 2147483647
+row: -1 -2147483647
+row: -2 -2147483647
+row: 2147483647 2147483647
+row: -2147483647 2147483647
+row: -1 3
+row: -2147483647 2
+row: -1 2
+row: -2 2
+row: -1 7
+row: -1 10
+row: -1 65536
+row: -1 65535
+row: -1 256
+row: 7 2
+row: 7 7
+row: 2 7
+row: 1 2
+row: 0 2
+row: 7 -2147483648
+row: 2147483647 -2

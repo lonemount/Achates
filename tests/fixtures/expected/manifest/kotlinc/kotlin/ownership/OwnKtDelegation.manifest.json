@@ -1,0 +1,44 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d340dd201fafd5fbae87cc17282823186ddb23cbdbedb6258766c93039abee7b",
+  "methods": [
+    {
+      "id": "ownership.Arr#at(I)I",
+      "lean": "ownership.Arr.«at»",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtDelegationKt#readArr(Lownership/Arr;I)I",
+      "lean": "ownership.OwnKtDelegationKt.readArr",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Arr#at(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtDelegationKt#readView(Lownership/View;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"ownership.View#at(I)I","at":8,"line":43}
+      ]
+    },
+    {
+      "id": "ownership.View#at(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"ownership.View#at(I)I","at":5}
+      ]
+    }
+  ]
+}

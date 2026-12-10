@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+index e68d05453..22f4e9b4f 100644
+--- a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
++++ b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+@@ -257,7 +257,7 @@ final class ObjectTypes {
+         if (c == null || !seen.add(cls) || cls.equals("java.lang.Error")) {
+             throw new EmitException("no modeled superclass chain for throw " + cls);
+         }
+-        return LeanNames.ROOT + "JExn.sub " + LeanNames.literal(cls) + " " + LeanEmitter.paren(exception(c.superName(), seen));
++        return exception(c.superName(), seen);
+     }
+ 
+     /**

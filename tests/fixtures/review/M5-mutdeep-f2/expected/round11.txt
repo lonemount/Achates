@@ -1,0 +1,75 @@
+# probes11r.sh, all sections, 2026-10-12 on 37e6d848 (install of 6728c6ec), exit 0, wall 26 s, 1-minute load 0.81 to 1.35
+== p27: the gate's own lines, by P27's rule
+   ok   p27.sh exit: 0
+   ok   p27.out line for line: same
+== p28: Kinds11 against this branch's RunCatalog.java
+   ok   Kinds11 exit: 0
+   ok   p28.out line for line: same
+== p29: select11.py over the listing (into a private store)
+   ok   fixtures list exit: 0
+   ok   p29.out line for line, the per-kind lines of --check set aside: same
+   ok   the per-kind lines of --check that the record leaves out (round 10's F lacks them): 47
+   ok   the private store after the listing (it keeps nothing): 0
+== p30: KeepCode11 on four pairs
+   ok   p30.sh exit: 0
+   ok   p30.out line for line: same
+== hidden (F22): lines the tier runs that P27's rule replaces by constants
+   ok   p27.sh has a stand-in for review_begin: yes
+   ok   p27.sh has a stand-in for review_end: yes
+   ok   p27.sh has a stand-in for review_deep: yes
+   ok   p27.sh has a stand-in for review_runs: yes
+   ok   p27.sh has a stand-in for deep_generated_affected: yes
+   p27.sh:50:    review_begin() { :; }; review_end() { :; }; review_deep() { :; }; review_runs() { :; }
+   p27.sh:52:    deep_generated_affected() { return 0; }
+   ok   tier_gate calls review_begin or review_deep: yes
+   ok   tier_deep calls review_begin or review_deep: yes
+   ok   review_begin queues each set's command (q_add or bg_begin of cmd=(bash "$run" .)): yes
+   ok   review_begin sets ACHATES_CACHE: no
+   ok   tier_deep's affected route calls deep_generated_affected (not as a step): yes
+   deep_generated_affected: bin/achates affected --since "$1" --list units | grep -q '^gen/'
+   ok   the loaded-world runner sets ACHATES_CACHE: 0
+   M2-T6a: --out 
+   M3-D2spike: --out 
+   M3-S1: --out 
+   M3-T6: --built --out --show --verbose 
+   M4-F2: --out 
+   M4-T1e: --out --with-waiting 
+   M4-T3b: --out --root 
+   M5-deeprow-f1: --out --root 
+   M5-F4: --out --root 
+   M5-T1d-d3: --all --built --out --root --show --verbose --with-waiting 
+   ok   review sets with a line that keeps results in the inherited store (sets, lines): 10 18
+   ok   options of those lines that no line of the listings has (--with-waiting, --verbose): 2
+   ok   fixtures build exit: 0
+   ok   affected --since main --list units exit: 0
+   ok   extract/ entries that it keeps (Arith under javac and ecj): 2
+== evidence (F23): no output tells a witness run read from one computed
+   ok   fixtures build exit: 0
+   ok   run 1: exit, evidence/ entries after it: 0 6
+   ok   run 2: exit, evidence/ entries after it: 0 6
+   ok   stdout and stderr of the computing run and the reading run: byte for byte the same
+   ok   fixtures build exit: 0
+   ok   run 1: exit, diff/ entries before and after, its line: 0 0 8 8 differential result(s) read
+   run 1: model progress lines (only with --mutation-rows): 8
+   ok   run 2: exit, diff/ entries before and after, its line: 0 8 8 8 differential result(s) read
+   run 2: model progress lines (only with --mutation-rows): 0
+   RunCatalog.java:1086:          if (r.exit() == 0) text = "unmutated copy, `achates evidence --all --profile " + tier + "`: pass, " + tail(r.out());
+== k5 (N53): the tier's fixtures build refuses a fixture whose witness throws or does not finish
+   frontend/fixture/src/main/java/achates/fixture/WitnessRunner.java:45:                failure.set("threw " + e.getCause());
+   frontend/fixture/src/main/java/achates/fixture/WitnessRunner.java:60:      return "did not finish in " + TIMEOUT_MS / 1000 + " s";
+   frontend/fixture/src/main/java/achates/fixture/FixtureBuild.java:212:                new FixtureError(shown, x.part().line(), "witness-run",
+   ok   the plant is in the driver: 1
+   ok   the tier's fixtures build of it: exit: 1
+   ok   its error: witness-run ... threw
+   tests/fixtures/java/ownership/OwnMoveTwice.java:11: witness-run: witness ownership.OwnMoveTwiceDriver#run threw java.lang.IllegalStateException: K5 plant: the driver throws
+   class files it left: 4
+   the tier's evidence on it: exit 1; evidence/ entries kept: 3; evidence: 3 method(s) judged, 0 pass, 0 pending, 3 fail, milestone M5, 0 differential resu
+== keepcode (N51): KeepCode11's closure and EvidenceJudge's lambdas
+   lambda in EvidenceJudge: lambda$run$7(achates.evidence.MonitorRun$Target)
+   run: InvokeDynamic #24:apply
+   ok   M of P30's record names a lambda: no
+== notes (N52): options of RunCatalog's lines that main's install does not have
+   ok   main's EvidenceCommand has --mutation-rows: 0
+   ok   main's commands with --cache-below: 0
+   ok   this branch's EvidenceCommand has --mutation-rows: 1
+== 0 unexpected

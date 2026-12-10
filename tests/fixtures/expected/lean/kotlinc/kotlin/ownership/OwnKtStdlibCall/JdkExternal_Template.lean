@@ -1,0 +1,21 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.util.Arrays#equals([I[I)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtStdlibCallKt#sameContent([I[I)Z at=14 line=55
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.ArraysKt#copyOfRange([III)[I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtStdlibCallKt#slice([I)[I at=9 line=49
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.ArraysKt#fill$default([IIIIILjava/lang/Object;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtStdlibCallKt#clear([I)V at=13 line=52
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.ArraysKt#maxOrThrow([I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtStdlibCallKt#biggest([I)I at=7 line=47
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.ArraysKt#sum([I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtStdlibCallKt#total([I)I at=7 line=45
+-- model: user supplies receiver, types, reads and writes

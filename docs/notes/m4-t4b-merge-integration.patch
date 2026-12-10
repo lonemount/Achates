@@ -1,0 +1,22 @@
+--- a/frontend/emit/src/test/java/achates/emit/ObjectsRunTest.java
++++ b/frontend/emit/src/test/java/achates/emit/ObjectsRunTest.java
+@@ -48,7 +48,9 @@
+         Emitted emitted = LeanEmitter.emit(doc);
+         assertEquals(doc.methods().stream().filter(m -> checked.accepted(m.id()).isPresent()).map(Ir.Method::id).toList(),
+                 emitted.methods().stream().map(Emitted.Method::id).toList());
+-        assertEquals(23, emitted.methods().size(), "eight object methods, five dispatch methods, three throws and seven descriptor-call methods");
++        assertEquals(24, emitted.methods().size(), "eight object methods, five dispatch methods, three throws, seven descriptor-call methods and one leaf method");
++        assertTrue(checked.accepted("e5.A#readLone(Le5/A$Lone;)I").orElseThrow().assumes().contains("closed_world"));
++        assertTrue(checked.accepted("e5.A#readBase(Le5/A$Base;)I").isEmpty());
+         ClassTable table = new ClassTable(classes.stream().map(c -> new ClassTable.Layout(c.name(),
+                 ClassTable.Kind.valueOf(c.kind().name()), c.fields().stream().map(f -> new ClassTable.FieldDecl(f.name(), f.type())).toList())).toList());
+         try (LeanScratch model = LeanScratch.build(emitted, 300)) {
+@@ -107,7 +109,7 @@
+                 }
+                 rows += inputs.size();
+             }
+-            assertEquals(138, rows, "six rows for each of the 23 accepted specification methods");
++            assertEquals(144, rows, "six rows for each of the 24 accepted specification methods");
+             constructorThroughAchatesRun(model, table, work);
+         }
+     }

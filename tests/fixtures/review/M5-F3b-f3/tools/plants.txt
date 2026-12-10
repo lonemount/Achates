@@ -1,0 +1,876 @@
+# The broken versions of review/M5-F3b-f3 (tools/review/Judge.java reads this file): each block is one plant,
+#   == <id> <file> checks:<groups the Judge runs with it on> <what it breaks>
+#   <<< the text that is exactly once in the file === its replacement >>>
+# All are applied to one copy and compiled once; each new text keeps the old behaviour unless review.Plants.on(<id>) is true.
+# A block's replacement may hold the switch of another id of the same site (named in its text); those ids are listed as their own
+# blocks with an empty change, so that the Judge runs them too. A plant named repair-<finding> is no broken version but the
+# finding's smallest repair: with it on the finding's checks are ok and every other line is the product's.
+
+== L1a frontend/lift/src/main/java/achates/lift/ClassFiles.java checks:L1 forgets the crash form: ASM's or another RuntimeException of the reader is decided
+<<<
+        } catch (RuntimeException e) {
+            throw LiftFailure.internal(what, "the class file cannot be read: " + e.getMessage(), e);
+        }
+    }
+
+    static ClassNode parse(
+===
+        } catch (RuntimeException e) {
+            throw review.Plants.on("L1a") ? new LiftFailure(what, "the class file cannot be read: " + e.getMessage(), e)
+                    : LiftFailure.internal(what, "the class file cannot be read: " + e.getMessage(), e);
+        }
+    }
+
+    static ClassNode parse(
+>>>
+
+== L1b frontend/lift/src/main/java/achates/lift/ClassFiles.java checks:L1 marks a check internal: a CF check's failure (Malformed) is internal
+<<<
+        } catch (Malformed e) {
+            throw new LiftFailure(what, "the class file cannot be read: " + e.getMessage(), e);
+===
+        } catch (Malformed e) {
+            throw review.Plants.on("L1b") ? LiftFailure.internal(what, "the class file cannot be read: " + e.getMessage(), e)
+                    : new LiftFailure(what, "the class file cannot be read: " + e.getMessage(), e);
+>>>
+
+== L1c frontend/lift/src/main/java/achates/lift/ClassFiles.java checks:L1 marks a check internal: malformed() throws a plain IllegalArgumentException, not the checks' own type
+<<<
+    private static Malformed malformed(String message) {
+        return new Malformed(message);
+===
+    private static IllegalArgumentException malformed(String message) {
+        if (review.Plants.on("L1c")) { return new IllegalArgumentException(message); }
+        return new Malformed(message);
+>>>
+
+== L2a frontend/lift/src/main/java/achates/lift/ClassFiles.java checks:L2 forgets the crash form: ASM's accept after the CF walk is decided
+<<<
+            reader.accept(node, ClassReader.EXPAND_FRAMES);
+            return node;
+        } catch (RuntimeException e) {
+            throw LiftFailure.internal(what, "the class file cannot be read: " + e.getMessage(), e);
+===
+            reader.accept(node, ClassReader.EXPAND_FRAMES);
+            return node;
+        } catch (RuntimeException e) {
+            throw review.Plants.on("L2a") ? new LiftFailure(what, "the class file cannot be read: " + e.getMessage(), e)
+                    : LiftFailure.internal(what, "the class file cannot be read: " + e.getMessage(), e);
+>>>
+
+== L2b frontend/lift/src/main/java/achates/lift/ClassFiles.java checks:L2 marks a check internal: the reader's decided failure is wrapped as internal by parse
+<<<
+    static ClassNode parse(String what, byte[] bytes) throws LiftFailure {
+        ClassReader reader = reader(what, bytes);
+===
+    static ClassNode parse(String what, byte[] bytes) throws LiftFailure {
+        ClassReader reader;
+        try {
+            reader = reader(what, bytes);
+        } catch (LiftFailure f) {
+            if (review.Plants.on("L2b")) { throw LiftFailure.internal(what, f.getMessage().substring(what.length() + 2), f); }
+            throw f;
+        }
+>>>
+
+== L3a frontend/lift/src/main/java/achates/lift/Code.java checks:L3 forgets the crash form: any IndexOutOfBoundsException is decided
+<<<
+        } catch (IndexOutOfBoundsException e) {
+            throw LiftFailure.internal(id, "the Code attribute is cut short or its lengths are inconsistent", e);
+===
+        } catch (IndexOutOfBoundsException e) {
+            throw review.Plants.on("L3a") ? new LiftFailure(id, "the Code attribute is cut short or its lengths are inconsistent", e)
+                    : LiftFailure.internal(id, "the Code attribute is cut short or its lengths are inconsistent", e);
+>>>
+
+== L3b frontend/lift/src/main/java/achates/lift/Code.java checks:L3 marks a check internal: the explicit bound's failure (CutShort) is internal
+<<<
+        } catch (CutShort e) {
+            throw new LiftFailure(id, "the Code attribute is cut short or its lengths are inconsistent", e);
+===
+        } catch (CutShort e) {
+            throw review.Plants.on("L3b") ? LiftFailure.internal(id, "the Code attribute is cut short or its lengths are inconsistent", e)
+                    : new LiftFailure(id, "the Code attribute is cut short or its lengths are inconsistent", e);
+>>>
+
+== L3c frontend/lift/src/main/java/achates/lift/Code.java checks:L3 marks a check internal: the explicit byte bound throws a plain IndexOutOfBoundsException
+<<<
+            int missing = at < 0 ? at : Math.max(at, bytes.length);
+            throw new CutShort(
+===
+            int missing = at < 0 ? at : Math.max(at, bytes.length);
+            if (review.Plants.on("L3c")) { throw new IndexOutOfBoundsException("Index " + missing + " out of bounds for length " + bytes.length); }
+            throw new CutShort(
+>>>
+
+== L4a frontend/lift/src/main/java/achates/lift/Lifter.java checks:L4 forgets the crash form: the wrapper of steps 1 and 2 makes a crash decided
+<<<
+                scanned = new Scanned(id, cn, mn, code, Refusal.classReason(cn, mn, scan, verifier), Calls.sites(code, cn, mn, world, leaders));
+            } catch (RuntimeException | VirtualMachineError e) {
+                throw LiftFailure.internal(id, "internal error: " + e, e);
+===
+                scanned = new Scanned(id, cn, mn, code, Refusal.classReason(cn, mn, scan, verifier), Calls.sites(code, cn, mn, world, leaders));
+            } catch (RuntimeException | VirtualMachineError e) {
+                throw review.Plants.on("L4a") ? new LiftFailure(id, "internal error: " + e, e) : LiftFailure.internal(id, "internal error: " + e, e);
+>>>
+
+== L4b frontend/lift/src/main/java/achates/lift/Lifter.java checks:L4 marks a check internal: the wrapper of steps 1 and 2 also catches a component's LiftFailure
+<<<
+                Code code = Code.read(id, bytes.get(p.className()), mn);
+                Refusal.Leaders leaders = new Refusal.Leaders(id, code);
+===
+                Code code;
+                try {
+                    code = Code.read(id, bytes.get(p.className()), mn);
+                } catch (LiftFailure f) {
+                    if (review.Plants.on("L4b")) { throw LiftFailure.internal(id, "internal error: " + f, f); }
+                    throw f;
+                }
+                Refusal.Leaders leaders = new Refusal.Leaders(id, code);
+>>>
+
+== L5a frontend/lift/src/main/java/achates/lift/Lifter.java checks:L5 forgets the crash form: the wrapper of step 3 makes a crash decided
+<<<
+                out.add(new Stage(new Closure.Candidate<>(u.id(), compiler, reasons, links, body), shape, u.sites(), translatedCalls, meter));
+            } catch (RuntimeException | VirtualMachineError e) {
+                LiftFailure limit = Meter.failure(e);
+                throw limit != null ? limit : LiftFailure.internal(u.id(), "internal error: " + e, e);
+===
+                out.add(new Stage(new Closure.Candidate<>(u.id(), compiler, reasons, links, body), shape, u.sites(), translatedCalls, meter));
+            } catch (RuntimeException | VirtualMachineError e) {
+                LiftFailure limit = Meter.failure(e);
+                throw limit != null ? limit : review.Plants.on("L5a") ? new LiftFailure(u.id(), "internal error: " + e, e) : LiftFailure.internal(u.id(), "internal error: " + e, e);
+>>>
+
+== L5b frontend/lift/src/main/java/achates/lift/Lifter.java checks:L5 marks a check internal: L12's answer inside step 3 is made internal
+<<<
+                        verifier.require(u.id(), u.cn().name.replace('/', '.'), u.mn().name, u.mn().desc, (u.mn().access & Opcodes.ACC_STATIC) != 0);
+                        // A call to a callee whose descriptor cannot have a model in this dialect is not translated: the
+===
+                        try {
+                            verifier.require(u.id(), u.cn().name.replace('/', '.'), u.mn().name, u.mn().desc, (u.mn().access & Opcodes.ACC_STATIC) != 0);
+                        } catch (LiftFailure f) {
+                            if (review.Plants.on("L5b")) { throw LiftFailure.internal(u.id(), "internal error: " + f, f); }
+                            throw f;
+                        }
+                        // A call to a callee whose descriptor cannot have a model in this dialect is not translated: the
+>>>
+
+== L6a frontend/lift/src/main/java/achates/lift/Lifter.java checks:L6 forgets the crash form: M1's wrapper makes a crash decided
+<<<
+            return Translator.lift(id, compiler, mn, code, frames);
+        } catch (RuntimeException | VirtualMachineError e) {
+            LiftFailure limit = Meter.failure(e);
+            throw limit != null ? limit : LiftFailure.internal(id, "internal error: " + e, e);
+===
+            return Translator.lift(id, compiler, mn, code, frames);
+        } catch (RuntimeException | VirtualMachineError e) {
+            LiftFailure limit = Meter.failure(e);
+            throw limit != null ? limit : review.Plants.on("L6a") ? new LiftFailure(id, "internal error: " + e, e) : LiftFailure.internal(id, "internal error: " + e, e);
+>>>
+
+== L6b frontend/lift/src/main/java/achates/lift/Lifter.java checks:L6 marks a check internal: L12's answer in M1's lift is made internal
+<<<
+            verifier.require(id, cn.name.replace('/', '.'), mn.name, mn.desc, true); // the subset of M1 has static methods only
+===
+            try {
+                verifier.require(id, cn.name.replace('/', '.'), mn.name, mn.desc, true); // the subset of M1 has static methods only
+            } catch (LiftFailure f) {
+                if (review.Plants.on("L6b")) { throw LiftFailure.internal(id, "internal error: " + f, f); }
+                throw f;
+            }
+>>>
+
+== L7a frontend/lift/src/main/java/achates/lift/Lifter.java checks:L7 forgets the crash form: a throwing writer or validator is decided
+<<<
+            throw LiftFailure.internal(culprit(doc, check).id(), "the lifted document cannot be written and checked: " + e, e);
+===
+            throw review.Plants.on("L7a") ? new LiftFailure(culprit(doc, check).id(), "the lifted document cannot be written and checked: " + e, e)
+                    : LiftFailure.internal(culprit(doc, check).id(), "the lifted document cannot be written and checked: " + e, e);
+>>>
+
+== L7b frontend/lift/src/main/java/achates/lift/Lifter.java checks:L7 marks a check internal: the validator's returned errors are internal
+<<<
+        throw culprit.failure() == null ? new LiftFailure(culprit.id(), message)
+===
+        throw culprit.failure() == null && !review.Plants.on("L7b") ? new LiftFailure(culprit.id(), message)
+>>>
+
+== L8a frontend/lift/src/main/java/achates/lift/Lifter.java checks:L8 forgets the crash form: a solo check that throws is a culprit like any other
+<<<
+                return new Culprit(m.id(), e);
+===
+                return new Culprit(m.id(), review.Plants.on("L8a") ? null : e);
+>>>
+
+== L8b frontend/lift/src/main/java/achates/lift/Lifter.java checks:L8 marks a check internal: a culprit picked by a returned error carries a throwable
+<<<
+                if (!check.errors(new Ir.Document(List.of(m), doc.classes(), constantsFor(doc, m))).isEmpty()) {
+                    return new Culprit(m.id(), null);
+===
+                if (!check.errors(new Ir.Document(List.of(m), doc.classes(), constantsFor(doc, m))).isEmpty()) {
+                    return new Culprit(m.id(), review.Plants.on("L8b") ? new IllegalStateException("planted") : null);
+>>>
+
+== L9a frontend/lift/src/main/java/achates/lift/TypeRows.java checks:L9 forgets the crash form: every throwable of the last instruction's execute is decided
+<<<
+            throw TypeAnalysis.decidedAnalysis(e) ? new LiftFailure(id, message, e) : LiftFailure.internal(id, message, e);
+===
+            throw TypeAnalysis.decidedAnalysis(e) || review.Plants.on("L9a") ? new LiftFailure(id, message, e) : LiftFailure.internal(id, message, e);
+>>>
+
+== L9b frontend/lift/src/main/java/achates/lift/TypeRows.java checks:L9 marks a check internal: the analysis's own AnalyzerException is internal
+<<<
+            String message = "at offset " + code.offset[last] + ": the analysis cannot execute the last instruction of a block: " + e.getMessage();
+===
+            String message = "at offset " + code.offset[last] + ": the analysis cannot execute the last instruction of a block: " + e.getMessage();
+            if (review.Plants.on("L9b")) { throw LiftFailure.internal(id, message, e); }
+>>>
+
+== L10a frontend/lift/src/main/java/achates/lift/TypeAnalysis.java checks:L10 forgets the crash form: every throwable of the analysis is decided
+<<<
+            throw decidedAnalysis(e) ? new LiftFailure(id, message, e) : LiftFailure.internal(id, message, e);
+===
+            throw decidedAnalysis(e) || review.Plants.on("L10a") ? new LiftFailure(id, message, e) : LiftFailure.internal(id, message, e);
+>>>
+
+== L10b frontend/lift/src/main/java/achates/lift/TypeAnalysis.java checks:L10 marks a check internal: a chain of AnalyzerExceptions is internal
+<<<
+            String message = "the method does not verify: " + e.getMessage();
+===
+            String message = "the method does not verify: " + e.getMessage();
+            if (review.Plants.on("L10b")) { throw LiftFailure.internal(id, message, e); }
+>>>
+
+== L10c frontend/lift/src/main/java/achates/lift/TypeAnalysis.java checks:L10 forgets the crash form by its reading: any AnalyzerException at the top is decided (ASM wraps crashes in one)
+<<<
+    static boolean decidedAnalysis(Throwable failure) {
+===
+    static boolean decidedAnalysis(Throwable failure) {
+        if (review.Plants.on("L10c") && failure instanceof AnalyzerException) { return true; }
+>>>
+
+== L10d frontend/lift/src/main/java/achates/lift/TypeAnalysis.java checks:L10 marks a check internal: the world's decided failure is rewrapped as internal
+<<<
+                if (t instanceof WorldFailure w && (w.failure.internal() || !JvmVerifier.hasVmFailure(e))) {
+                    throw w.failure;
+===
+                if (t instanceof WorldFailure w && (w.failure.internal() || !JvmVerifier.hasVmFailure(e))) {
+                    if (review.Plants.on("L10d") && !w.failure.internal()) { throw LiftFailure.internal(id, w.failure.getMessage(), w.failure); }
+                    throw w.failure;
+>>>
+
+== L11a frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L11 forgets the crash form: a caught throwable of the measurement is decided
+<<<
+                throw LiftFailure.internal(id, "constant extraction's measurements failed: " + failure, failure);
+===
+                throw review.Plants.on("L11a") ? new LiftFailure(id, "constant extraction's measurements failed: " + failure, failure)
+                        : LiftFailure.internal(id, "constant extraction's measurements failed: " + failure, failure);
+>>>
+
+== L11c frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L11 forgets the crash form: the measurement's worker crash is a decided problem
+<<<
+                                ? JvmVerifier.Problem.decided(message) : JvmVerifier.Problem.crash(message, failed);
+===
+                                || review.Plants.on("L11c") ? JvmVerifier.Problem.decided(message) : JvmVerifier.Problem.crash(message, failed);
+>>>
+
+== L11d frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L11,L13 round 2: L11's measurement through the new loader forgets define() (forName's ClassNotFoundException: the measurement fails, every read with it; L11e: the JVM's LinkageError of define given the crash form)
+<<<
+                        OnlyD loader = new OnlyD("achates.constants.MaximumFrame", bytes);
+                        loader.define();
+===
+                        OnlyD loader = new OnlyD("achates.constants.MaximumFrame", bytes);
+                        if (!review.Plants.on("L11d")) {
+                            try {
+                                loader.define();
+                            } catch (LinkageError e) {
+                                if (review.Plants.on("L11e")) { throw new IllegalStateException("planted: the JVM's answer as the tool's", e); }
+                                throw e;
+                            }
+                        }
+>>>
+
+== L11b frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:G0 marks a check internal: G0's decided problem fails constant reads internally
+<<<
+            throw problem.internal() ? LiftFailure.internal(id, problem.message(), problem.cause())
+===
+            throw problem.internal() || review.Plants.on("L11b") ? LiftFailure.internal(id, problem.message(), problem.cause())
+>>>
+
+== L12a frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L12 forgets the crash form: an interrupted wait is decided
+<<<
+            throw LiftFailure.internal(id, "interrupted while waiting for constant extraction", e);
+===
+            throw review.Plants.on("L12a") ? new LiftFailure(id, "interrupted while waiting for constant extraction", e)
+                    : LiftFailure.internal(id, "interrupted while waiting for constant extraction", e);
+>>>
+
+== L12b frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 marks a check internal: the worker's every throwable, the JVM's answers included, is internal
+<<<
+            throw LiftFailure.internal(id, "VM failure starting or waiting for constant extraction: " + e, e);
+        }
+        return thrown[0];
+===
+            throw LiftFailure.internal(id, "VM failure starting or waiting for constant extraction: " + e, e);
+        }
+        if (review.Plants.on("L12b") && thrown[0] != null) { throw LiftFailure.internal(id, "internal error: " + thrown[0], thrown[0]); }
+        return thrown[0];
+>>>
+
+== L12c frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L12 forgets the crash form: a VM error in the worker's chain is decided
+<<<
+                throw LiftFailure.internal(id, "VM failure during constant extraction: " + t, t);
+===
+                throw review.Plants.on("L12c") ? new LiftFailure(id, "VM failure during constant extraction: " + t, t)
+                        : LiftFailure.internal(id, "VM failure during constant extraction: " + t, t);
+>>>
+
+== L13a frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 the constants worker plant: a bare RuntimeException of the worker gives CLINIT_SIDE_EFFECT
+<<<
+            if (failed != answer[0]) {
+===
+            if (failed != answer[0] && !review.Plants.on("L13a")) {
+>>>
+
+== L13b frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 marks a check internal: findStaticGetter's answer (NoSuchFieldException, IllegalAccessException) is internal (round 2: re-planted in the getter's own try)
+<<<
+                } catch (Throwable failure) {
+                    answer[0] = failure;
+                    throw failure;
+                }
+                Objects.requireNonNull(getter);
+===
+                } catch (Throwable failure) {
+                    if (!review.Plants.on("L13b")) { answer[0] = failure; }
+                    throw failure;
+                }
+                Objects.requireNonNull(getter);
+>>>
+
+== L13c frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 marks a check internal: forName's answer (an ExceptionInInitializerError, an Error, a VerifyError) is internal (round 2: re-planted in forName's own try)
+<<<
+                c = Class.forName(binary, true, loader);
+            } catch (Throwable failure) {
+                answer[0] = failure;
+===
+                c = Class.forName(binary, true, loader);
+            } catch (Throwable failure) {
+                if (!review.Plants.on("L13c")) { answer[0] = failure; }
+>>>
+
+== F1a frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:F1 round 2, F1 again: define's SecurityException (a D in a package java.*) given the crash form, the answer read by type (L13k: every answer of define is internal)
+<<<
+            } catch (Throwable failure) {
+                answer[0] = failure;
+                throw failure;
+            }
+            Objects.requireNonNull(binary);
+===
+            } catch (Throwable failure) {
+                if (!review.Plants.on("L13k") && !(review.Plants.on("F1a") && failure instanceof SecurityException)) { answer[0] = failure; }
+                throw failure;
+            }
+            Objects.requireNonNull(binary);
+>>>
+
+== L13j frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 round 2: an answer try that encloses a second call: D's loader constructed inside define's try (its crash refuses)
+<<<
+            OnlyD loader = Objects.requireNonNull(new OnlyD(binary, definitions));
+            try {
+                loader.define();
+===
+            OnlyD loader = review.Plants.on("L13j") ? null : Objects.requireNonNull(new OnlyD(binary, definitions));
+            try {
+                if (loader == null) { loader = new OnlyD(binary, definitions); }
+                loader.define();
+>>>
+
+== L13e frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 round 2: an answer try that encloses a second call: the getter's type made inside findStaticGetter's try (L13f: the key's name read there)
+<<<
+                String name = Objects.requireNonNull(key.name());
+                Class<?> type = Objects.requireNonNull(MethodType.fromMethodDescriptorString("()" + key.type().descriptor(), loader).returnType());
+                MethodHandle getter;
+                try {
+                    getter = lookup.findStaticGetter(c, name, type);
+===
+                String name = review.Plants.on("L13f") ? null : Objects.requireNonNull(key.name());
+                Class<?> type = review.Plants.on("L13e") ? null : Objects.requireNonNull(MethodType.fromMethodDescriptorString("()" + key.type().descriptor(), loader).returnType());
+                MethodHandle getter;
+                try {
+                    getter = lookup.findStaticGetter(c, review.Plants.on("L13f") ? key.name() : name,
+                            review.Plants.on("L13e") ? MethodType.fromMethodDescriptorString("()" + key.type().descriptor(), loader).returnType() : type);
+>>>
+
+== L13g frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 round 2: an answer try that encloses a second call: the list's value made inside invoke's try (L13h: the walk called there)
+<<<
+                    value = getter.invoke();
+                } catch (Throwable failure) {
+                    answer[0] = failure;
+                    throw failure;
+                }
+                values.add(new ConstantValues.Value(key, value));
+===
+                    value = getter.invoke();
+                    if (review.Plants.on("L13g")) { values.add(new ConstantValues.Value(key, value)); }
+                    if (review.Plants.on("L13h")) { result[0] = walk.apply(List.of()); }
+                } catch (Throwable failure) {
+                    answer[0] = failure;
+                    throw failure;
+                }
+                if (!review.Plants.on("L13g")) { values.add(new ConstantValues.Value(key, value)); }
+>>>
+
+== L13i frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13,F1 round 2: D's loader overrides loadClass and throws there (the tool's code inside define and forName: its crash refuses)
+<<<
+        @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+            synchronized (getClassLoadingLock(name)) {
+                if (!definitions.containsKey(name)) return super.loadClass(name, resolve);
+===
+        @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+            if (review.Plants.on("L13i") && !binary.startsWith("achates.constants.")) {
+                throw new IllegalStateException("planted crash in OnlyD.loadClass(" + name + ")");
+            }
+            synchronized (getClassLoadingLock(name)) {
+                if (!definitions.containsKey(name)) return super.loadClass(name, resolve);
+>>>
+
+== L13l frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 round 2: the answer read before the VM-error check (a VM error that leaves one of the five calls refuses)
+<<<
+        if (failed != null) {
+            vmFailure(id, failed);
+            // Only a failure caught at one of the named API calls is its answer. Bookkeeping is the tool's.
+===
+        if (failed != null) {
+            if (review.Plants.on("L13l") && failed == answer[0]) {
+                return ConstantValues.failed(keys.stream().map(k -> new ConstantValues.Value(k, null)).toList(), "CLINIT_SIDE_EFFECT");
+            }
+            vmFailure(id, failed);
+            // Only a failure caught at one of the named API calls is its answer. Bookkeeping is the tool's.
+>>>
+
+== L13d frontend/lift/src/main/java/achates/lift/ConstantExtraction.java checks:L13 forgets the crash form: the walk's throwable is decided where it is caught
+<<<
+                throw LiftFailure.internal(id, "internal error: " + failure, failure);
+            }
+        });
+===
+                throw review.Plants.on("L13d") ? new LiftFailure(id, "internal error: " + failure, failure) : LiftFailure.internal(id, "internal error: " + failure, failure);
+            }
+        });
+>>>
+
+== L14a frontend/lift/src/main/java/achates/lift/Refusal.java checks:L14 forgets the crash form: a VM error reading the verification closure is decided
+<<<
+            throw LiftFailure.internal(id(cn, mn), "VM failure reading the verification closure: " + failure, failure);
+===
+            throw review.Plants.on("L14a") ? new LiftFailure(id(cn, mn), "VM failure reading the verification closure: " + failure, failure)
+                    : LiftFailure.internal(id(cn, mn), "VM failure reading the verification closure: " + failure, failure);
+>>>
+
+== L14b frontend/lift/src/main/java/achates/lift/Refusal.java checks:L14 marks a check internal: the closure's decided failure is rewrapped as internal
+<<<
+            if (!verifier.verifierChoice(World.binary(cn.name))) { return initial; }
+        } catch (VirtualMachineError failure) {
+===
+            if (!verifier.verifierChoice(World.binary(cn.name))) { return initial; }
+        } catch (LiftFailure f) {
+            if (review.Plants.on("L14b") && !f.internal()) { throw LiftFailure.internal(id(cn, mn), f.getMessage(), f); }
+            throw f;
+        } catch (VirtualMachineError failure) {
+>>>
+
+== L15a frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:L15 forgets the crash form: Link(T)'s TOOL outcome is decided
+<<<
+        throw result.outcome() == Outcome.TOOL ? LiftFailure.internal(id, message, result.failure())
+===
+        throw result.outcome() == Outcome.TOOL && !review.Plants.on("L15a") ? LiftFailure.internal(id, message, result.failure())
+>>>
+
+== L15b frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:L15 marks a check internal: G5's answer NOT_LINKED is internal
+<<<
+                : new LiftFailure(id, message, result.failure());
+===
+                : review.Plants.on("L15b") ? LiftFailure.internal(id, message, result.failure()) : new LiftFailure(id, message, result.failure());
+>>>
+
+== L15c frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:L17,L16 forgets the crash form: a MeasurementFailure of a caught throwable is decided
+<<<
+            throw failure.internal ? LiftFailure.internal(id, failure.getMessage(), failure)
+===
+            throw failure.internal && !review.Plants.on("L15c") ? LiftFailure.internal(id, failure.getMessage(), failure)
+>>>
+
+== L15d frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:G0 marks a check internal: a MeasurementFailure of a decided problem is internal
+<<<
+                    : new LiftFailure(id, failure.getMessage(), failure);
+===
+                    : review.Plants.on("L15d") ? LiftFailure.internal(id, failure.getMessage(), failure) : new LiftFailure(id, failure.getMessage(), failure);
+>>>
+
+== L15e frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:L15 round 2, the premise of G5's complete list: the scratch loader defines a java/ name of the run (defineClass's SecurityException: TOOL)
+<<<
+        return internal.startsWith("java/") || world.jdkClass(internal) ? null : world.classFile(internal);
+===
+        return !review.Plants.on("L15e") && internal.startsWith("java/") || world.jdkClass(internal) ? null : world.classFile(internal);
+>>>
+
+== L16a frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:L16 forgets the crash form: G0's fourth check's other throwable is a decided problem
+<<<
+        return message == null ? null : failure == null ? Problem.decided(message) : Problem.crash(message, failure);
+===
+        return message == null ? null : failure == null || review.Plants.on("L16a") ? Problem.decided(message) : Problem.crash(message, failure);
+>>>
+
+== L16b frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:L16 marks a check internal: G0's fourth check's failed premise (no throwable) is internal
+<<<
+    static Problem linkNameMeasurement(Throwable failure) {
+        String message = linkNameProblem(failure);
+===
+    static Problem linkNameMeasurement(Throwable failure) {
+        String message = linkNameProblem(failure);
+        if (review.Plants.on("L16b") && failure == null) { return Problem.crash(message, new IllegalStateException("planted")); }
+>>>
+
+== L17a frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:L17 forgets the crash form: a caught throwable of G0's measurement is a decided problem
+<<<
+                catch (Throwable failure) { problem = Problem.crash("the check of the JVM's verifier could not run: " + failure, failure); }
+===
+                catch (Throwable failure) { problem = review.Plants.on("L17a") ? Problem.decided("the check of the JVM's verifier could not run: " + failure)
+                        : Problem.crash("the check of the JVM's verifier could not run: " + failure, failure); }
+>>>
+
+== L17b frontend/lift/src/main/java/achates/lift/JvmVerifier.java checks:G0 marks a check internal: G0's refusal of a JVM argument is an internal problem
+<<<
+                    if (!ConstantExtraction.permitted(arg)) { return Problem.decided("the JVM's verifier refuses this JVM input argument: " + arg); }
+===
+                    if (!ConstantExtraction.permitted(arg)) {
+                        if (review.Plants.on("L17b")) { return Problem.crash("the JVM's verifier refuses this JVM input argument: " + arg, new IllegalStateException(arg)); }
+                        return Problem.decided("the JVM's verifier refuses this JVM input argument: " + arg);
+                    }
+>>>
+
+== L18a frontend/lift/src/main/java/achates/lift/PathIndex.java checks:L18 forgets the crash form: a RuntimeException of the header read stops the index as the class's decided failure
+<<<
+            } catch (RuntimeException e) {
+                stopped = LiftFailure.internal(what, "the class file cannot be read: " + e.getMessage(), e);
+===
+            } catch (RuntimeException e) {
+                stopped = review.Plants.on("L18a") ? new LiftFailure(what, "the class file cannot be read: " + e.getMessage(), e)
+                        : LiftFailure.internal(what, "the class file cannot be read: " + e.getMessage(), e);
+>>>
+
+== L18b frontend/lift/src/main/java/achates/lift/PathIndex.java checks:L18 marks a check internal: the reader's decided refusal stops the index as an internal failure
+<<<
+                } catch (LiftFailure failure) {
+                    stopped = failure;
+===
+                } catch (LiftFailure failure) {
+                    stopped = review.Plants.on("L18b") && !failure.internal() ? LiftFailure.internal(what, "the class file cannot be read: planted", failure) : failure;
+>>>
+
+== L18c frontend/lift/src/main/java/achates/lift/PathIndex.java checks:L18 forgets the crash form: the reader's internal failure stops the index as a decided one
+<<<
+                    if (relative.endsWith(".class") && !first.containsKey(what)) {
+===
+                    if (review.Plants.on("L18c") && failure.internal()) { stopped = new LiftFailure(what, "the class file cannot be read: planted", failure); }
+                    if (relative.endsWith(".class") && !first.containsKey(what)) {
+>>>
+
+== L18d frontend/lift/src/main/java/achates/lift/World.java checks:L18 forgets CF3's form: the index's decided stop leaves World.index as the class path's "cannot be read" failure (main's L18 form before M6-T2g)
+<<<
+        } catch (IndexStop e) {
+            throw e.failure;
+        } catch (IOException | java.io.UncheckedIOException e) {
+===
+        } catch (IndexStop e) {
+            if (review.Plants.on("L18d")) { throw new LiftFailure("class path", "the class path cannot be read: " + e.getMessage(), e); }
+            throw e.failure;
+        } catch (IOException | java.io.UncheckedIOException e) {
+>>>
+
+== L19a frontend/lift/src/main/java/achates/lift/ConstantGrammar.java checks:L19 forgets the crash form: a RuntimeException of the reader refuses the reads (false), as before
+<<<
+            } catch (RuntimeException failure) {
+                throw LiftFailure.internal(id, "internal error: " + failure, failure);
+===
+            } catch (RuntimeException failure) {
+                if (review.Plants.on("L19a")) { return false; }
+                throw LiftFailure.internal(id, "internal error: " + failure, failure);
+>>>
+
+== L19b frontend/lift/src/main/java/achates/lift/ConstantGrammar.java checks:L19 marks a check internal: the reader's decided failure is an internal failure, not a refusal (L19c: the internal one refuses)
+<<<
+                if (failure.internal()) { throw failure; }
+                // A decided unreadable stream cannot establish D3.
+===
+                if (failure.internal() && !review.Plants.on("L19c")) { throw failure; }
+                if (review.Plants.on("L19b")) { throw LiftFailure.internal(id, "internal error: " + failure, failure); }
+                // A decided unreadable stream cannot establish D3.
+>>>
+
+== L20a frontend/lift/src/main/java/achates/lift/Refusal.java checks:L20 forgets the crash form: an internal leaders failure is no leaders (null)
+<<<
+            if (e.internal()) { throw e; }
+            return null;
+===
+            if (e.internal() && !review.Plants.on("L20a")) { throw e; }
+            if (review.Plants.on("L20b")) { throw LiftFailure.internal(id, "internal error: " + e, e); }
+            return null;
+>>>
+
+== L21a frontend/lift/src/main/java/achates/lift/World.java checks:L21 forgets the crash form: an internal failure of the image's class file is no answer (L21b: a decided one is rethrown internal)
+<<<
+            } catch (LiftFailure e) {
+                if (e.internal() || ClassFiles.runStop(e)) { throw e; }
+                result = Optional.empty();
+===
+            } catch (LiftFailure e) {
+                if ((e.internal() && !review.Plants.on("L21a")) || ClassFiles.runStop(e)) { throw e; }
+                if (review.Plants.on("L21b")) { throw LiftFailure.internal(binary(internalName), "internal error: " + e, e); }
+                result = Optional.empty();
+>>>
+
+== V1a frontend/lift/src/main/java/achates/lift/Exceptions.java checks:V1 the old value: ran = false (the walk's throwable skips the end-of-block check; V1b: it is a decided failure)
+<<<
+            } catch (AnalyzerException | RuntimeException e) {
+                LiftFailure limit = Meter.failure(e);
+                throw limit != null ? limit : LiftFailure.internal(id, "internal error: " + e, e);
+            }
+===
+            } catch (AnalyzerException | RuntimeException e) {
+                if (review.Plants.on("V1a")) { continue; }
+                LiftFailure limit = Meter.failure(e);
+                throw limit != null ? limit : review.Plants.on("V1b") ? new LiftFailure(id, "internal error: " + e, e) : LiftFailure.internal(id, "internal error: " + e, e);
+            }
+>>>
+
+== V2a frontend/lift/src/main/java/achates/lift/Refusal.java checks:V2 the old value: the flow's throwable swallowed at step 3, no crash form (V2c: a guard by the throwable's type; since M5-T2-f1's J6 the flow is step 3's row and its failure is the tool's where it is caught)
+<<<
+        if (writes.failure() != null) {
+===
+        if (writes.failure() != null && !review.Plants.on("V2a")
+                && !(review.Plants.on("V2c") && writes.failure() instanceof org.objectweb.asm.tree.analysis.AnalyzerException)) {
+>>>
+
+== V2b frontend/lift/src/main/java/achates/lift/Lifter.java checks:V2 the flow asked at step 1 of a method that step 1 refuses too (main's place before M5-T2-f1's J6; V2.refused-crash asks that the flow is not run on h)
+<<<
+                List<Ir.Reason> scan = Refusal.scan(cn, mn, code, Refusal.Subset.BLOCKS, world);
+===
+                List<Ir.Reason> scan = Refusal.scan(cn, mn, code, Refusal.Subset.BLOCKS, world);
+                if (review.Plants.on("V2b") && !scan.isEmpty()) { staticFlow.apply(cn.name, mn); }
+>>>
+
+== V2d frontend/lift/src/main/java/achates/lift/Statics.java checks:V2 the old value at its source: the flow's throwable is dropped (an empty list, no throwable)
+<<<
+            return new Writes(List.of(), e);
+===
+            return new Writes(List.of(), review.Plants.on("V2d") ? null : e);
+>>>
+
+== V3a frontend/lift/src/main/java/achates/lift/KotlinPin.java checks:V3 the old value for no kotlin.Unit: Optional.empty() (V3c: for any other throwable; V3d: an IOException)
+<<<
+        } catch (Throwable e) {
+            throw new IllegalStateException("cannot locate kotlin-stdlib: " + e, e);
+===
+        } catch (Throwable e) {
+            if (review.Plants.on("V3a") && e instanceof ClassNotFoundException) { return Optional.empty(); }
+            if (review.Plants.on("V3c") && !(e instanceof ClassNotFoundException) && !(e instanceof IllegalStateException)) { return Optional.empty(); }
+            if (review.Plants.on("V3d")) { throw review.Plants.sneaky(new java.io.IOException("cannot locate kotlin-stdlib: " + e, e)); }
+            throw new IllegalStateException("cannot locate kotlin-stdlib: " + e, e);
+>>>
+
+== V3b frontend/lift/src/main/java/achates/lift/KotlinPin.java checks:V3 the old value for no code source or location: Optional.empty()
+<<<
+            if (source == null || source.getLocation() == null) {
+===
+            if ((source == null || source.getLocation() == null) && review.Plants.on("V3b")) { return Optional.empty(); }
+            if (source == null || source.getLocation() == null) {
+>>>
+
+== S1a frontend/structure/src/main/java/achates/structure/Structurer.java checks:S1 forgets the crash form: the method's wrapper makes a crash decided
+<<<
+            throw StructureFailure.internal(lifted.id(), "internal error: " + e, e);
+===
+            throw review.Plants.on("S1a") ? new StructureFailure(lifted.id(), "internal error: " + e, e) : StructureFailure.internal(lifted.id(), "internal error: " + e, e);
+>>>
+
+== S1b frontend/structure/src/main/java/achates/structure/Structurer.java checks:S1 marks a check internal: the method's wrapper also catches a check's StructureFailure
+<<<
+            return Finish.finish(lifted, body, build.symbols());
+===
+            try {
+                return Finish.finish(lifted, body, build.symbols());
+            } catch (StructureFailure f) {
+                if (review.Plants.on("S1b")) { throw StructureFailure.internal(lifted.id(), "internal error: " + f, f); }
+                throw f;
+            }
+>>>
+
+== S2a frontend/structure/src/main/java/achates/structure/Structurer.java checks:S2 forgets the crash form: the worker's RuntimeException is decided (S2c: its StackOverflowError; S2d: another checked throwable)
+<<<
+        } else if (f instanceof RuntimeException e) {
+            throw StructureFailure.internal(id, "internal error: " + e, e);
+        } else if (f instanceof StackOverflowError e) {
+            throw StructureFailure.internal(id, "internal error: " + e, e);
+===
+        } else if (f instanceof RuntimeException e) {
+            throw review.Plants.on("S2a") ? new StructureFailure(id, "internal error: " + e, e) : StructureFailure.internal(id, "internal error: " + e, e);
+        } else if (f instanceof StackOverflowError e) {
+            throw review.Plants.on("S2c") ? new StructureFailure(id, "internal error: " + e, e) : StructureFailure.internal(id, "internal error: " + e, e);
+>>>
+
+== S2d frontend/structure/src/main/java/achates/structure/Structurer.java checks:S2 forgets the crash form: the worker's other checked throwable is decided
+<<<
+            throw StructureFailure.internal(id, "internal error: " + f, f);
+===
+            throw review.Plants.on("S2d") ? new StructureFailure(id, "internal error: " + f, f) : StructureFailure.internal(id, "internal error: " + f, f);
+>>>
+
+== S2e frontend/structure/src/main/java/achates/structure/Structurer.java checks:S2 forgets the crash form: an interrupted wait is decided
+<<<
+                throw StructureFailure.internal(id, "interrupted", e);
+===
+                throw review.Plants.on("S2e") ? new StructureFailure(id, "interrupted", e) : StructureFailure.internal(id, "interrupted", e);
+>>>
+
+== S2b frontend/structure/src/main/java/achates/structure/Structurer.java checks:S2 marks a check internal: the worker's decided StructureFailure is rewrapped as internal
+<<<
+        if (f instanceof StructureFailure sf) {
+            throw sf;
+===
+        if (f instanceof StructureFailure sf) {
+            if (review.Plants.on("S2b") && !sf.internal()) { throw StructureFailure.internal(id, "internal error: " + sf, sf); }
+            throw sf;
+>>>
+
+== S3a frontend/structure/src/main/java/achates/structure/Structurer.java checks:S3 forgets the crash form: a throwing writer or validator is decided
+<<<
+            throw StructureFailure.internal(doc.methods().isEmpty() ? "-" : doc.methods().get(0).id(), "the structured document cannot be written and checked: " + e, e);
+===
+            if (review.Plants.on("S3a")) { throw new StructureFailure(doc.methods().isEmpty() ? "-" : doc.methods().get(0).id(), "the structured document cannot be written and checked: " + e, e); }
+            throw StructureFailure.internal(doc.methods().isEmpty() ? "-" : doc.methods().get(0).id(), "the structured document cannot be written and checked: " + e, e);
+>>>
+
+== S3b frontend/structure/src/main/java/achates/structure/Structurer.java checks:S3 marks a check internal: the validator's returned errors are internal
+<<<
+        throw new StructureFailure(id, "the structured document is invalid (a bug of the structurer or the lifter): " + first
+===
+        if (review.Plants.on("S3b")) { throw StructureFailure.internal(id, "the structured document is invalid (a bug of the structurer or the lifter): " + first, null); }
+        throw new StructureFailure(id, "the structured document is invalid (a bug of the structurer or the lifter): " + first
+>>>
+
+== O1a frontend/own/src/main/java/achates/own/OwnChecker.java checks:O1 forgets the crash form: the checker's StackOverflowError is decided
+<<<
+                failure.set(OwnException.internal("a method nests statements more deeply than the checker follows: no manifest", e));
+===
+                failure.set(review.Plants.on("O1a") ? new OwnException("a method nests statements more deeply than the checker follows: no manifest")
+                        : OwnException.internal("a method nests statements more deeply than the checker follows: no manifest", e));
+>>>
+
+== O1b frontend/own/src/main/java/achates/own/OwnChecker.java checks:O1,E2 marks a check internal: the worker's decided OwnException (O1's and O2's method) is rewrapped as internal
+<<<
+        if (f instanceof OwnException e) {
+            throw e;
+===
+        if (f instanceof OwnException e) {
+            if (review.Plants.on("O1b") && !e.internal()) { throw OwnException.internal(e.getMessage(), e); }
+            throw e;
+>>>
+
+== O2a frontend/own/src/main/java/achates/own/OwnChecker.java checks:O2 forgets the crash form: an interrupted wait is decided
+<<<
+                throw OwnException.internal("interrupted while checking", e);
+===
+                throw review.Plants.on("O2a") ? new OwnException("interrupted while checking") : OwnException.internal("interrupted while checking", e);
+>>>
+
+== E1a frontend/emit/src/main/java/achates/emit/LeanEmitter.java checks:E1 forgets the crash form: the emitter's StackOverflowError is decided
+<<<
+                failure.set(EmitException.internal("a method nests or chains more deeply than the emitter follows", e));
+===
+                failure.set(review.Plants.on("E1a") ? new EmitException("a method nests or chains more deeply than the emitter follows")
+                        : EmitException.internal("a method nests or chains more deeply than the emitter follows", e));
+>>>
+
+== E1b frontend/emit/src/main/java/achates/emit/LeanEmitter.java checks:E1 marks a check internal: the worker's decided EmitException is rewrapped as internal
+<<<
+        if (f instanceof EmitException e) {
+            throw e;
+===
+        if (f instanceof EmitException e) {
+            if (review.Plants.on("E1b") && !e.internal()) { throw EmitException.internal(e.getMessage(), e); }
+            throw e;
+>>>
+
+== E2a frontend/emit/src/main/java/achates/emit/LeanEmitter.java checks:E2 the E2 plant: the OwnException's internal() is dropped (E2b: a decided one is marked internal)
+<<<
+        return failure.internal() ? EmitException.internal(message, failure) : new EmitException(message);
+===
+        return failure.internal() && !review.Plants.on("E2a") || review.Plants.on("E2b") ? EmitException.internal(message, failure) : new EmitException(message);
+>>>
+
+== L19c - checks:L19 forgets the crash form: the reader's internal failure refuses the reads (false), in L19b's text
+<<<
+===
+>>>
+
+== L20b - checks:L20 marks a check internal: the leaders' decided failure is rethrown internal, in L20a's text
+<<<
+===
+>>>
+
+== L21b - checks:L21 marks a check internal: the image's decided failure is rethrown internal, in L21a's text
+<<<
+===
+>>>
+
+== V1b - checks:V1 a decided failure in place of the crash form, in V1a's text
+<<<
+===
+>>>
+
+== V2c - checks:V2 a guard that reads the throwable's type (an AnalyzerException passes), in V2a's text
+<<<
+===
+>>>
+
+== V3c - checks:V3 the old value for any other throwable (a LinkageError, a RuntimeException), in V3a's text
+<<<
+===
+>>>
+
+== V3d - checks:V3 an IOException in place of the tool's error, in V3a's text
+<<<
+===
+>>>
+
+== S2c - checks:S2 forgets the crash form: the worker's StackOverflowError is decided, in S2a's text
+<<<
+===
+>>>
+
+== E2b - checks:E2 marks a check internal: a decided OwnException gives an internal EmitException, in E2a's text
+<<<
+===
+>>>
+
+== L13f - checks:L13 round 2: an answer try that encloses a second call: the key's name read inside findStaticGetter's try, in L13e's text
+<<<
+===
+>>>
+
+== L13h - checks:L13 round 2: an answer try that encloses a second call: the walk called inside invoke's try, in L13g's text
+<<<
+===
+>>>
+
+== L13k - checks:L13,F1 round 2: every answer of define (a ClassFormatError, a NoClassDefFoundError, the SecurityException) is internal, in F1a's text
+<<<
+===
+>>>
+
+== L11e - checks:L11 round 2: the JVM's LinkageError defining MaximumFrame given the crash form, in L11d's text
+<<<
+===
+>>>

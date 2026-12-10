@@ -1,0 +1,34 @@
+# The 28 accepted records of the eleven documents, derived by hand from the source, javap and docs/ownership.md section 8
+# (reads/writes: the parameters a reachable statement or call reads or writes through; returns: void, value for a scalar or
+# a value class, fresh for an array, an owned object or a constructor; callees and externals ascending; assumes in section 8's
+# order). Columns: id, reads, writes, returns, updated, callees, externals, assumes, hazards; lists `,` or `|`, `-` empty.
+# Pt#make and Pt#viaInner read nothing of `this`: Pt is a value class, so `this` is copied into the new In (section 5), and
+# In.get reads that copy, rooted at the allocation. capped reads two extracted constants (L38.3: <clinit> is `bipush; putstatic`).
+ownership.Arr#at(I)I	this	-	value	-	-	-	nonnull(this)|unshared(this)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtDelegationKt#readArr(Lownership/Arr;I)I	a	-	value	-	ownership.Arr#at(I)I	-	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtEqualsOpKt#sameSize([I[I)Z	a,b	-	value	-	-	-	nonnull(a)|nonnull(b)|unshared(a)|unshared(b)|disjoint(a, b)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.Early#size()I	-	-	value	-	-	-	nonnull(this)|unshared(this)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.Late#<init>()V	-	-	fresh	-	ownership.Late#size()I	-	clinit_ok|no_stack_overflow|no_oom	-
+ownership.Late#size()I	-	-	value	-	-	-	nonnull(this)|unshared(this)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.LeftOk#<init>()V	-	-	fresh	-	ownership.OwnKtInitOrderKt#tag2(Lownership/LeftOk;)I	-	clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtInitOrderKt#tag(Lownership/Left;)I	p	-	value	-	-	-	nonnull(p)|unshared(p)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtInitOrderKt#tag2(Lownership/LeftOk;)I	p	-	value	-	-	-	nonnull(p)|unshared(p)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtInner$In#get()I	this	-	value	-	-	-	nonnull(this)|unshared(this)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.Pt#make(I)Lownership/Pt$In;	-	-	value	-	ownership.Pt$In#<init>(Lownership/Pt;I)V	-	nonnull(this)|unshared(this)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.Pt#viaInner(I)I	-	-	value	-	ownership.Pt$In#<init>(Lownership/Pt;I)V|ownership.Pt$In#get()I	-	nonnull(this)|unshared(this)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.Pt$In#<init>(Lownership/Pt;I)V	-	-	fresh	-	-	-	nonnull(this_0)|unshared(this_0)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.Pt$In#get()I	this	-	value	-	-	-	nonnull(this)|unshared(this)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtLocalFunKt#forEachIdx([I)I	a	-	value	-	-	-	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtLocalFunKt#indexed([I)I	a	-	value	-	-	-	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtLocalFunKt#inlineLambda([I)I	a	-	value	-	-	-	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtLocalFunKt#viaArray$zero([II)V	_a	_a	void	_a	-	-	nonnull(_a)|unshared(_a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtLocalFunKt#viaArray([I)V	a	a	void	a	ownership.OwnKtLocalFunKt#viaArray$zero([II)V	-	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtNothingKt#direct(I)I	-	-	value	-	-	-	clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtPairKt#boundsArray([I)[I	a	-	fresh	-	-	-	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtRequireKt#checkIt(I)I	-	-	value	-	-	-	clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtRequireKt#guard(I)I	-	-	value	-	-	-	clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtSpreadKt#direct()I	-	-	value	-	ownership.OwnKtSpreadKt#total([I)I	-	clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtSpreadKt#spread([I)I	a	-	value	-	ownership.OwnKtSpreadKt#total([I)I	java.lang.Math#min(II)I|java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V|java.util.Arrays#copyOf([II)[I	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtSpreadKt#total([I)I	x	-	value	-	-	-	nonnull(x)|unshared(x)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtStdlibCallKt#sumLoop([I)I	a	-	value	-	-	-	nonnull(a)|unshared(a)|clinit_ok|no_stack_overflow|no_oom	-
+ownership.OwnKtTopLevelVarKt#capped(I)I	-	-	value	-	-	-	clinit_ok|extracted_constants|no_stack_overflow|no_oom	-

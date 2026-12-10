@@ -1,0 +1,12 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -60,7 +60,7 @@
+                 continue;
+             }
+             for (var n : mn.instructions) {
+-                if (n.getOpcode() == Opcodes.PUTSTATIC && n instanceof FieldInsnNode f && f.name.equals(field.name) && f.desc.equals(field.desc)) {
++                if (n.getOpcode() == Opcodes.PUTSTATIC && n instanceof FieldInsnNode f && f.owner.equals(holder.name) && f.name.equals(field.name) && f.desc.equals(field.desc)) {
+                     return one("MUTABLE_STATIC", null); // regardless of owner or reachability
+                 }
+             }

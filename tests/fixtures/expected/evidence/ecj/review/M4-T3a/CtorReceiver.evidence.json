@@ -1,0 +1,14 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "review/M4-T3a/CtorReceiver.java",
+  "compiler": "ecj",
+  "methods": [
+    {"id": "review.CtorReceiver#useAfter(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.CtorReceiver#moveAfter(Lreview/Cell;I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.CtorReceiver#chainThenWrite(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Box#<init>(II)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Box#<init>(I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Box#<init>(Lreview/Cell;I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["ALIAS_STORE"], "evidence": [{"kind": "monitor", "status": "pass", "detail": "witness review.CtorReceiverDriver#run: 1 activation(s), checks [1]"}]},
+    {"id": "review.CtorReceiver#leakStore(Lreview/Cell;I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Box#<init>(Lreview/Cell;I)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

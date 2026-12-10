@@ -1,0 +1,107 @@
+diff --git a/scripts/gate.sh b/scripts/gate.sh
+index e3bd1f11..b641e0c8 100755
+--- a/scripts/gate.sh
++++ b/scripts/gate.sh
+@@ -281,7 +281,9 @@ probe_sampler() {
+   local d="$1"
+   if ! probe_check; then echo "the quiet CPU of the probe in $GATE_COSTS_FILE is missing, or was measured for other files than scripts/gate-probe.sh and scripts/probe/ (hash $(probe_file_hash)): measure it again (docs/notes/probe.md)" > "$d/probe.fail"; return 0; fi
+   while :; do
+-    probe_reading "$d/probe.log" 2> "$d/probe.err" || { echo "the probe (scripts/gate-probe.sh) failed: $(tail -n 5 "$d/probe.err" 2>/dev/null)" > "$d/probe.fail"; return 0; }
++    : > "$d/probe.open"
++    probe_reading "$d/probe.log" 2> "$d/probe.err" || { echo "the probe (scripts/gate-probe.sh) failed: $(tail -n 5 "$d/probe.err" 2>/dev/null)" > "$d/probe.fail"; /usr/bin/env -i /usr/bin/rm -f "$d/probe.open"; return 0; }
++    /usr/bin/env -i /usr/bin/rm -f "$d/probe.open"
+     sleep "$PROBE_PERIOD_S"
+   done
+ }
+@@ -293,7 +295,7 @@ probe_ensure() {
+ probe_stop() {
+   local p; [ -n "$BG_DIR" ] && [ -f "$BG_DIR/probe.spid" ] || return 0
+   read -r p < "$BG_DIR/probe.spid"; kill_tree "$p"; wait "$p" 2>/dev/null
+-  /usr/bin/env -i /usr/bin/rm -f "$BG_DIR/probe.spid"; return 0
++  /usr/bin/env -i /usr/bin/rm -f "$BG_DIR/probe.spid" "$BG_DIR/probe.open"; return 0
+ }
+ # probe_failed: the tier fails, once, when the probe did.
+ probe_failed() {
+@@ -373,7 +375,8 @@ bg_wait() {
+   [ -f "$slot.hit" ] && return 0
+   [ -f "$slot.pid" ] || return 1
+   until [ -f "$slot.done" ]; do bg_report_failed; [ "$FAILED" = 0 ] || return 1; bg_pause; done
+-  bg_settle "$1"; read -r verdict < "$slot.settled"; [ "$verdict" = pass ]
++  until [ -f "$slot.settled" ]; do bg_settle "$1"; [ -f "$slot.settled" ] || bg_pause; done
++  read -r verdict < "$slot.settled"; [ "$verdict" = pass ]
+ }
+ bg_begin_after() {
+   local dep="$1"; shift
+@@ -466,6 +469,7 @@ bg_settle() {
+   [ ! -f "$slot.cpu" ] || read -r cpu_ms < "$slot.cpu"
+   if [ -n "$cap" ]; then
+     read -r after < "$slot.after"; read -r sstart < "$slot.start"; send="$sstart"; [ ! -f "$slot.end" ] || read -r send < "$slot.end"
++    [ "$after" = 1 ] || ! probe_open || return 0
+     if [ "$after" = 1 ]; then
+       if [ "$rc" = 0 ] && [ "$cpu_ms" -gt "$cap" ]; then
+         rm -f "$BG_DIR/probe.after"; probe_reading "$BG_DIR/probe.after" 2> "$BG_DIR/probe.err" || { echo "the probe (scripts/gate-probe.sh) failed: $(tail -n 5 "$BG_DIR/probe.err" 2>/dev/null)" > "$BG_DIR/probe.fail"; probe_failed; }
+@@ -491,6 +495,8 @@ bg_settle() {
+   printf '%s\n' "$thr" > "$slot.throttle"
+   printf '%s\n' "$verdict" > "$slot.settled.tmp" && mv "$slot.settled.tmp" "$slot.settled"
+ }
++# probe_open: the sampler is in a reading (or about to start one) whose line is not in the log yet
++probe_open() { local p; [ -e "$BG_DIR/probe.open" ] && [ -f "$BG_DIR/probe.spid" ] && read -r p < "$BG_DIR/probe.spid" && kill -0 "$p" 2> /dev/null; }
+ bg_settle_finished() {
+   local f name
+   [ -n "${BG_DIR:-}" ] || return 0
+@@ -521,7 +527,7 @@ bg_end() {
+     bg_pause
+   done
+   wait "$pid" 2>/dev/null
+-  bg_settle "$name"
++  until [ -f "$slot.settled" ]; do bg_settle "$name"; [ -f "$slot.settled" ] || bg_pause; done
+   read -r rc used < "$slot.done"; read -r limit < "$slot.limit"
+   [ "$TIER_BUDGET_US" -gt 0 ] || limit="none"
+   local cpu cap cpu_ms=0 fcol="" jcol="" thr="-" verdict; cpu="$(cpu_col "$slot.cpu")"
+@@ -607,7 +613,8 @@ q_state() {
+   local slot verdict; bg_slot_get "$1"; slot="$BG_SLOT"
+   [ -f "$slot.hit" ] && return 0
+   [ -f "$slot.done" ] || return 1
+-  bg_settle "$1"; read -r verdict < "$slot.settled"; [ "$verdict" = pass ] && return 0
++  bg_settle "$1"; [ -f "$slot.settled" ] || return 1
++  read -r verdict < "$slot.settled"; [ "$verdict" = pass ] && return 0
+   return 2
+ }
+ # q_run: start the queued steps, longest first, BG_MAX at a time, until all have been started (bg_end waits for them). Returns when a step has failed.
+@@ -938,7 +945,10 @@ review_left_out() {
+ }
+ 
+ # review_milestone: the milestone value of STATUS.md, the one thing of it that a set reads (M1-T2's run.sh).
+-review_milestone() { sed -n 's/^\*\*Milestone:\*\* M\([0-9][0-9]*\).*/\1/p' "${1:-.}/STATUS.md" | head -1; }
++review_milestone() {
++  [ -f "${1:-.}/STATUS.md" ] || return 0
++  LC_ALL=C tr '\n\t\r\f\v' '     ' < "${1:-.}/STATUS.md" | LC_ALL=C grep -oE '\*\*Milestone:\*\* *M[0-9]+' | sed -n '1{s/.*M//;p;}'
++}
+ 
+ # review_status <key|copy> [dir]: what the tools read of STATUS.md besides the milestone (M2-T12; docs/fixture-format.md section 3.1): the entries of
+ # "## Waiting fixtures", and which of the tasks they name have a line "- <id> · ..." under "## Done this milestone". The line classes are the ones
+@@ -946,9 +956,12 @@ review_milestone() { sed -n 's/^\*\*Milestone:\*\* M\([0-9][0-9]*\).*/\1/p' "${1
+ # and one for each task named, done or waiting, sorted: a Done line of a task no entry names changes nothing. `copy` prints the reduced STATUS.md
+ # of review_scratch: the milestone line, the section, and the Done lines of the named tasks.
+ review_status() {
+-  local f="${2:-.}/STATUS.md" files
++  local f="${2:-.}/STATUS.md" files norm rc
+   [ -f "$f" ] || return 0
+-  files=("$f"); [ "$1" = copy ] && files+=("$f")
++  # the lines are the ones the tools read (Waiting.read: Files.readAllLines, where \n, \r\n and \r each end a line)
++  norm="$(mktemp)" || return 1
++  LC_ALL=C sed 's/\r$//' "$f" | LC_ALL=C tr '\r' '\n' > "$norm"
++  files=("$norm"); [ "$1" = copy ] && files+=("$norm")
+   awk -v mode="$1" '
+     function classify(   inc) {
+       kind = ""
+@@ -983,7 +996,8 @@ review_status() {
+       else if (kind == "done") { split($0, a, " "); if (a[3] == "·" && index($0, "- " a[2] " · ") == 1 && a[2] in named) print }
+     }
+     END { if (mode == "key") for (id in named) print "task " id (id in doneid ? " done" : " waiting") | "LC_ALL=C sort -u" }
+-  ' "${files[@]}"
++  ' "${files[@]}"; rc=$?
++  /usr/bin/env -i /usr/bin/rm -f "$norm"; return "$rc"
+ }
+ 
+ # tree_paths: the paths of the checkout's files, from MEMO_FILES (a deleted file's too).

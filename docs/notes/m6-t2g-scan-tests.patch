@@ -1,0 +1,54 @@
+diff --git a/frontend/cli/src/test/java/achates/cli/ScanCommandTest.java b/frontend/cli/src/test/java/achates/cli/ScanCommandTest.java
+index 384dc7979..f1f58794d 100644
+--- a/frontend/cli/src/test/java/achates/cli/ScanCommandTest.java
++++ b/frontend/cli/src/test/java/achates/cli/ScanCommandTest.java
+@@ -186 +186 @@
+-    void aFileThatIsNotAClassOrIsNotWhereItsNameSaysIsAFailureAndTheRestIsScanned() throws Exception {
++    void discoveryFailuresCannotHideFilesFromTheUnitIndex() throws Exception {
+@@ -196 +196 @@
+-        assertEquals(2, s.failures().size(), s.failures().toString());
++        assertEquals(3, s.failures().size(), s.failures().toString());
+@@ -199,7 +199,10 @@
+-        assertEquals(ScanReport.ACCEPTED, row(s, "p.B#two()I").verdict(), "the class that is fine is scanned");
+-        assertTrue(Files.readString(md).contains("| `p.B#two()I`"), "the report is written");
+-        assertTrue(r.out().contains("2 failure(s)"), r.out());
+-    }
+-
+-    @Test
+-    void theFilteredClassPathKeepsAnUnselectedSubclassInAnotherRootInM4() throws Exception {
++        assertTrue(s.failures().stream().anyMatch(f -> f.message().contains("unit stopped")));
++        assertTrue(s.rows().isEmpty(), "the index must parse every class before any verdict");
++        assertTrue(s.outside().isEmpty());
++        assertTrue(s.closedWorld().isEmpty());
++        assertTrue(Files.readString(md).contains("# Achates scan report"), "the failure report is written");
++        assertTrue(r.out().contains("3 failure(s)"), r.out());
++    }
++
++    @Test
++    void theUnitIndexKeepsAnUnselectedSubclassInAnotherRootInM4() throws Exception {
+@@ -212,4 +215 @@
+-        Files.writeString(first.resolve("p/Junk.class"), "this is not a class file");
+-        Files.copy(first.resolve("p/Base.class"), first.resolve("p/Moved.class"));
+-        Files.writeString(first.resolve("module-info.class"), "skipped metadata");
+-        ClassPath cp = Scanner.classPath(List.of(first, second), List.of("p.Base", "p.Child"));
++        ClassPath cp = ClassPath.of(List.of(first, second));
+@@ -223,4 +223,7 @@
+-    }
+-
+-    @Test
+-    void theFilteredClassPathStillSearchesThePinnedKotlinLibrary() throws Exception {
++        ScanReport report = Scanner.scan(List.of(first, second), Ir.Compiler.javac, List.of("p.Base#read(Lp/Base;)I"));
++        assertEquals(ScanReport.REJECTED, row(report, "p.Base#read(Lp/Base;)I").verdict());
++        assertTrue(report.outside().isEmpty());
++    }
++
++    @Test
++    void theUnitIndexStillSearchesThePinnedKotlinLibrary() throws Exception {
+@@ -228 +231 @@
+-        ClassPath cp = Scanner.classPath(List.of(classes, achates.fixture.Compilers.kotlinStdlib()), List.of("p.B", "kotlin.Unit"));
++        ClassPath cp = ClassPath.of(List.of(classes, achates.fixture.Compilers.kotlinStdlib()));
+@@ -234,0 +238,4 @@
++        ScanReport report = Scanner.scan(List.of(classes), Ir.Compiler.kotlinc, List.of("p.B#two()I"));
++        assertEquals(1, report.units().getFirst().classes(), "the appended platform library is searched, not scanned");
++        assertEquals(List.of(), report.failures());
++        assertEquals(ScanReport.ACCEPTED, row(report, "p.B#two()I").verdict());

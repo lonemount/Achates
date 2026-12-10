@@ -1,0 +1,18 @@
+# tools/plant6a.sh . <fresh scratch dir>, by hand, 2026-10-23, lane L1 (cores 8,10; nproc 2), branch M6-T6-act at 279d67012 (the product of the
+# request) with this set's tools; 1-minute load 4 to 6. 4 programs of seed 1 in chunks of 2 per plant; wall and CPU of the whole script at the end.
+ok   control: the driver exits 0 and act6a.py reports no FAIL (33 ok)
+ok   plant seed-m5: reported (driver exit 0, 6 FAIL; first: the differential's run is `gen --seed 1 --count 4 --features m6 --lang both` (manifest: features m5, lang both))
+ok   plant lang-ignored: reported (driver exit 0, 16 FAIL; first: the differential's units are made (DiffUnits.generated exit 1, 5 error line(s)))
+ok   plant lang-null-only: reported (driver exit 0, 8 FAIL; first: kotlinc: the units select the manifest's 232 entries for kotlin, in order (got 228))
+ok   plant ecj-as-kotlin: reported (driver exit 0, 16 FAIL; first: the differential's units are made (DiffUnits.generated exit 1, 5 error line(s)))
+ok   plant class-files: reported (driver exit 0, 10 FAIL; first: javac: the units select the manifest's 228 entries for java, in order (got 200))
+ok   plant no-closure-diff: reported (driver exit 0, 2 FAIL; first: every selected entry has a model in its unit's package (Main.lean's registry): none is `not modeled`)
+ok   plant no-closure-dump: reported (driver exit 0, 2 FAIL; first: every selected entry is ACCEPTED in its unit's document (688 entries))
+ok   plant dump-kotlin-entries: reported (driver exit 0, 2 FAIL; first: the dump has the differential's 6 units and no other (2 dumped))
+ok   plant limit-5: reported (driver exit 0, 3 FAIL; first: javac: the units' input ranges are the headers' bounds (4 methods), and no other)
+ok   plant family-obj: reported (driver exit 1, 13 FAIL; first: the differential's units are made (DiffUnits.generated exit None, 0 error line(s)); Exception in thread "main" java.io.IOException: generated-class-name: unexpected generated name gen/)
+ok   plant hook-values: reported (driver exit 0, 1 FAIL; first: the data class's static gen(int) of 4 programs under 3 compilers: fresh, of the class, (seed - 3, 5 * seed), deterministic)
+ok   plant no-hook: reported (driver exit 0, 1 FAIL; first: the data class's static gen(int) of 4 programs under 3 compilers: fresh, of the class, (seed - 3, 5 * seed), deterministic)
+ok   with and without the hook: the same methods in every document, each with the same checker record (728 compared)
+plant6a: all as expected
+# W93.282 U127.270 S4.700

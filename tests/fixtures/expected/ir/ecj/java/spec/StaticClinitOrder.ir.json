@@ -1,0 +1,69 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.StaticClinitOrder#at(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.StaticClinitOrder","name":"TABLE","type":"[I"}},"line":34},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":34},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":34},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":34},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":34}
+      ]
+    },
+    {
+      "id": "spec.StaticClinitOrder#base()I",
+      "compiler": "ecj",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.StaticClinitOrder","name":"BASE","type":"I"}},"line":30},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":30}
+      ]
+    },
+    {
+      "id": "spec.StaticClinitOrder#sumPlusBase()I",
+      "compiler": "ecj",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"[I"},
+        {"name":"t4","type":"I"},
+        {"name":"t5","type":"[I"},
+        {"name":"t6","type":"I"},
+        {"name":"t7","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.StaticClinitOrder","name":"TABLE","type":"[I"}},"line":38},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":38},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"const","type":"I","value":"0"},"line":38},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"const","type":"I","value":"0"}}},"line":38},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"static","class":"spec.StaticClinitOrder","name":"TABLE","type":"[I"}},"line":38},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":38},
+        {"k":"check.index","array":{"k":"local","name":"t3"},"index":{"k":"const","type":"I","value":"1"},"line":38},
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t3"},"index":{"k":"const","type":"I","value":"1"}}},"line":38},
+        {"k":"assign","local":"t5","value":{"k":"load","place":{"k":"static","class":"spec.StaticClinitOrder","name":"TABLE","type":"[I"}},"line":38},
+        {"k":"check.nonnull","place":{"k":"local","name":"t5"},"line":38},
+        {"k":"check.index","array":{"k":"local","name":"t5"},"index":{"k":"const","type":"I","value":"2"},"line":38},
+        {"k":"assign","local":"t6","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t5"},"index":{"k":"const","type":"I","value":"2"}}},"line":38},
+        {"k":"assign","local":"t7","value":{"k":"load","place":{"k":"static","class":"spec.StaticClinitOrder","name":"BASE","type":"I"}},"line":38},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"binop","op":"iadd","left":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t4"}}},"right":{"k":"load","place":{"k":"local","name":"t6"}}},"right":{"k":"load","place":{"k":"local","name":"t7"}}},"line":38}
+      ]
+    }
+  ],
+  "constants": [{"class":"spec.StaticClinitOrder","name":"BASE","type":"I","value":"10"},{"class":"spec.StaticClinitOrder","name":"TABLE","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["10","11","20"]}]}]
+}

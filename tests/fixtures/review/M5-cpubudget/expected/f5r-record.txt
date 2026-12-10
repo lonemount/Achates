@@ -1,0 +1,47 @@
+M5-T10b, F5's repair, the reviewer's round (2026-10-11): why review/M5-cpubudget read 87.1 judged CPU s in the builder's step-2
+gate (OVER CAP, f 1.00, throttled 0, W 170.6, run last as a timed set), and the gate form that replaces it. A record, not a pin.
+Container: cpu.max 400000/100000; cpuset 0-3 unless said; host load in brackets. CPU = user + sys of the set's processes (bash
+`times` of the caller, as bg_begin reads it), or the gate's own row where the run went through gate.sh.
+
+1. The old set (every form; now `run.sh --deep`), measured as the gate runs it
+   alone, four cores                                              46.9  W 162.3  [5.4-6.1]
+   beside review/M5-T10b, started 1.1 s after it (review_begin timed starts both: BG_MAX = gate_jobs)
+                                                                  41.9  W 164.5  [5.4-7.6]   (M5-T10b 45.3)
+   beside a busy loop outside its tree (one core)                 44.9  W 163.6  [5.0]
+   beside 2,000 unreaped zombies held outside its tree           107.0  W 166.9  [11.7]
+   gate.sh's own timed stage under the real supervisor (the scratch driver that tools/orphans.sh files; both sets, empty memo store)
+                                                                  43.3  W 162.8  [4.9-3.7]   (M5-T10b 45.3, own shell 12.9)
+   the same after a step that left 1,500 short-lived orphans (the supervisor keeps them: census below)
+                                                                  89.7  W 169.0  OVER CAP    (own shell 100.0)  [12.5-13.9]
+   earlier readings in a two-core container: 34.7, 41.4 (builder), 44.0; the first merge gate (plain, in the pool): 74.0
+
+2. Where it grows: per supervised run, alone and beside 2,000 zombies (CPU s; a run's wall is fixed by K = 5 s or the 15 s limit)
+   check 1 (a) churn, no verdict           5.6 ->  8.6      check 6 javac + foreground (15 s)   2.4 -> 10.7
+   check 1 (b) cleanup, run 1              5.6 ->  8.3      check 6 pipeline, wait, return      1.2 ->  6.2 each
+   check 1 (b) cleanup, run 2              5.5 ->  8.4      check 6 substitution                1.4 ->  6.4
+   check 1 (c) churn, at the limit         7.4 -> 10.2      check 6 poll / stopped              1.5 ->  8.4 / 1.0 -> 1.3
+   checks 2 to 5 (ten short runs)          4.5 ->  6.6      check 10 caplimit (15 s)            1.3 ->  6.3
+   The rest (compiles, checks 7 to 9, the no-verdict modes) barely moves. Every supervisor run walks all of /proc
+   (ProcessHandle.descendants and children): 5 times a second for its accounting, 50 times a second in its cleanup.
+
+3. The census of gate.sh's timed stage after the orphan step (tools/orphans.sh 1500 M5-cpubudget)
+   before    processes    13  zombies     3  of the supervisor     3  supervisor CPU ticks    208
+   orphaned  processes  1513  zombies  1503  of the supervisor  1503  supervisor CPU ticks    350
+   after     processes  1513  zombies  1503  of the supervisor  1503  supervisor CPU ticks   3001
+   The supervisor reaps an adopted process only in its cleanup walk at the tier's end; its own CPU grows with the zombies
+   (26.5 s over the set's 54 s here; 0.8 s with no orphans).
+
+4. The gate form (run.sh without --deep): 1 (a) and one run of (b); checks 2 to 5; check 6 foreground and unbound; 7 to 9;
+   check 10 capunbound. --deep adds 1 (b) run 2, 1 (c), check 6's six other modes, check 10 caplimit.
+   alone, two CPUs (cpuset 2-3)                                   17.4  W  66.3  [50.4-37.9]
+   tools/orphans.sh 0 M5-cpubudget (four cores, gate.sh's stage)   21.2  W  46.0  [12.1-10.8]  (own shell 9.6)
+   tools/orphans.sh 1500 M5-cpubudget                              32.2  W  53.9  [13.0-12.6]  (own shell 38.6)
+   the scratch driver after 1,500 orphans                          37.2  W  51.7  [14.9-20.3]  (own shell 39.8)
+   --deep alone, two CPUs                                          27.1  W 205.2  [36.6-16.0]
+   --prove-reads M5-cpubudget: passes (W 53.7)
+
+5. review/M5-T10b (not changed), the other timed set
+   alone, four cores [21.8-19.9]: 46.0 (check 1 r6 12.8, 2 utf8 5.8, 3 source 7.4, 4 collect 3.9, 5 limit 16.1)
+   beside 1,500 zombies [25.6-21.8]: 50.2 (check 5 20.7, the rest unchanged)
+   gate.sh's own timed stage after 1,500 orphans [21.0-22.4]: 52.3; the builder's step-2 gate: 50.2
+   alone, two CPUs [14.1-9.9]: 44.8

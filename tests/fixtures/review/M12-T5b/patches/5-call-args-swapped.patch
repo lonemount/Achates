@@ -1,0 +1,12 @@
+# M12-T5b review plant: a call of a lifted method passes its first two arguments swapped.
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1165,7 +1165,7 @@
+                 wbs.set(j, objects.convert(parameter, heap.typeOf(p.name()), wbs.get(j), true));
+             }
+         }
+-        steps.add(new Step(Doc.Piece.call("let " + binder + " ← ", callee.fn(), args.toString()), line));
++        steps.add(new Step(Doc.Piece.call("let " + binder + " ← ", callee.fn(), args.toString().replaceFirst("^ (\\S+) (\\S+)", " $2 $1")), line));
+         if (heap.resolved(s)) {
+             for (int j = 0; j < writes.size(); j++) {
+                 Ir.Expr arg = call.args().get(writes.get(j));

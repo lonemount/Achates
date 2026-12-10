@@ -1,0 +1,43 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.io.PrintStream#println(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#angleXY_(DD)V at=25 line=154
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#angleXY_(DD)V at=36 line=156
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#angleXY_(DD)V at=51 line=158
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#angleXY_(DD)V at=69 line=160
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=303 line=147
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test2(D)V at=25 line=75
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test2(D)V at=16 line=73
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#cos(D)D
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=76 line=99
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=117 line=109
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=178 line=123
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=219 line=133
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=230 line=116
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#pow(DD)D
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=58 line=95
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=99 line=107
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=139 line=90
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=160 line=119
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=201 line=131
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=241 line=114
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#round(D)J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test2(D)V at=1 line=72
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#sin(D)D
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=67 line=96
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=108 line=108
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=128 line=92
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=169 line=120
+-- site: caller=jpf_regression.ExSymExeComplexMathTrue#test1(DDDIIIDD)V at=210 line=132
+-- model: user supplies receiver, types, reads and writes

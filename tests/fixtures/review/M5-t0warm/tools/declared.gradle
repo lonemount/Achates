@@ -1,0 +1,22 @@
+// Reviewer's dump for M5-t0warm (docs/reviews/M5-t0warm.md): what decides whether Gradle reuses each module's `test` result, as T0
+// configures it (run with -Pachates.t0=true). One tab-separated line per item, to the file named by T0WARM_DUMP:
+//   <task> file <path>     a declared input file (inputs.files: a declared directory gives every file under it), relative to the root
+//   <task> prop <name> <value>   a declared input property and its value
+//   <task> env <name>      a variable of the test JVM's environment (Test.environment, which is @Internal: not in the key)
+//   - jvm <java.version>   the JVM that runs the build and, with no toolchain configured, the tests
+// Paths outside the root (the dependency jars) are left out. Nothing is built: the dump runs at the end of configuration.
+gradle.projectsEvaluated { g ->
+    def root = g.rootProject.projectDir.canonicalFile.toPath()
+    new File(System.getenv('T0WARM_DUMP')).withWriter('UTF-8') { w ->
+        w.println("-\tjvm\t${System.getProperty('java.version')}")
+        g.rootProject.allprojects.each { p ->
+            def t = p.tasks.findByName('test')
+            if (!(t instanceof org.gradle.api.tasks.testing.Test)) return
+            t.inputs.files.files.collect { it.canonicalFile.toPath() }.findAll { it.startsWith(root) }.collect { root.relativize(it).toString() }
+                    .unique().sort().each { w.println("${t.path}\tfile\t${it}") }
+            t.inputs.properties.collect { k, v -> "${t.path}\tprop\t${k}\t${String.valueOf(v).replace('\t', ' ').replace('\n', ' ')}" }
+                    .sort().each { w.println(it) }
+            t.environment.keySet().sort().each { w.println("${t.path}\tenv\t${it}") }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -892,7 +892,7 @@ final class MethodAnalysis {
+      * is stale (section 4, event 1), the new binding of {@code z} itself included.
+      */
+     private static State killAfterAssign(State st, String z) {
+-        return st.invalidate(p -> stepsMention(Binding.ref(p), z));
++        return st.transform(b -> b, p -> stepsMention(Binding.ref(p), z) ? null : p);
+     }
+ 
+     private static boolean stepsMention(Binding b, String z) {

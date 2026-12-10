@@ -1,0 +1,42 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "b1d8328359d5de7935a46174385ef67aafd3bd149cda4a67204992488b419837",
+  "methods": [
+    {
+      "id": "ownership.OwnDispatchInterfaceOneKt#run(I)I",
+      "lean": "ownership.OwnDispatchInterfaceOneKt.run",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Sq#<init>(I)V","ownership.Sq#area()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Sq#<init>(I)V",
+      "lean": "ownership.Sq.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Sq#area()I",
+      "lean": "ownership.Sq.area",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

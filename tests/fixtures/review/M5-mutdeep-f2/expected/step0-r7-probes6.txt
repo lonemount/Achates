@@ -1,0 +1,68 @@
+== probes6: toolchain leanprover/lean4:v4.34.1; jdk <jdk> (openjdk version "21.0.12.1" 2026-08-18 LTS); 4 cores; load 1.88 4.57 4.22; table L's environment here: PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
+== phasea: phase A's commands in RunCatalog's own environment (table L), run as main's RunCatalog.run runs a command (environment inherited, nothing added)
+  RunCatalog.run: line 3004; phase A's --version: line 238, with Map.of()
+  java on table L's PATH: none; this shell's java: <jdk>/bin/java; JAVA_HOME here: /opt/java/openjdk
+  bin/achates --version: exit 1, 3 line(s): |ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.||
+  git ls-files -z -co --exclude-standard: exit 0, 21161 line(s): .claude/agents/architect.md|.claude/agents/builder-trusted.md|.claude/agents/builder.md|
+  git rev-parse HEAD: exit 0, 1 line(s): e780f70fd7911771421b43bb32942180ce6d10c2
+  <toolchain>/bin/lake --version: exit 0, 1 line(s): Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+  bin/achates --version, JAVA_HOME added: exit 0, 1 line(s): achates 0.1.0
+  bin/achates (the checkout's): 21:if [ "${ACHATES_NO_REBUILD:-}" != 1 ] && stale; then; the install's start script: 139:        die "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+== keys: the running javac's message keys: 995 in all, 501 error keys, 159 warning keys (P16: 501 and 156); family I as the decision lists it: 38 names and every proc.* (33 keys)
+  names of I that are not keys of the running javac (the self-test of item 3 (c) fails on each):
+    compiler.err.locn.bad.module  (keys that begin with it: compiler.err.locn.bad.module-info )
+    compiler.err.locn.module  (keys that begin with it: compiler.err.locn.module-info.not.allowed.on.patch.path )
+  error and warning keys with a hyphen (a key read with [A-Za-z0-9._] ends at it): compiler.err.locn.bad.module-info compiler.err.locn.module-info.not.allowed.on.patch.path compiler.err.module.decl.sb.in.module-info.java compiler.err.multi-module.outdir.cannot.be.exploded.module compiler.err.no.pkg.in.module-info.java compiler.err.non-static.cant.be.ref compiler.err.pkg.annotations.sb.in.package-info.java compiler.warn.inexact.non-varargs.call compiler.warn.missing-explicit-ctor compiler.warn.pkg-info.already.seen compiler.warn.possible.fall-through.into.case compiler.warn.proc.proc-only.requested.no.procs 
+  keys that name a file, a path, a location, a module path, an archive, an output or a bundle and are not in I (proc.* left out; the rest by hand below):
+    compiler.err.addmods.all.module.path.invalid
+    compiler.err.duplicate.module.on.path
+    compiler.err.file.patched.and.msp
+    compiler.err.file.sb.on.source.or.patch.path.for.module
+    compiler.err.invalid.path
+    compiler.err.locn.bad.module-info
+    compiler.err.locn.module-info.not.allowed.on.patch.path
+    compiler.err.module.decl.sb.in.module-info.java
+    compiler.err.multi-module.outdir.cannot.be.exploded.module
+    compiler.err.multiple.values.for.module.source.path
+    compiler.err.no.pkg.in.module-info.java
+    compiler.err.no.source.files
+    compiler.err.no.source.files.classes
+    compiler.err.no.zipfs.for.archive
+    compiler.err.not.in.module.on.module.source.path
+    compiler.err.output.dir.must.be.specified.with.dash.m.option
+    compiler.err.profile.bootclasspath.conflict
+    compiler.err.release.bootclasspath.conflict
+    compiler.err.repeated.value.for.module.source.path
+    compiler.err.unsupported.release.version
+    compiler.warn.source.no.bootclasspath
+    compiler.warn.source.no.system.modules.path
+== launch: table L as written: <jdk>/bin/java --class-path D/cp D/<source>, working directory D (mode 0700), environment PATH and the locale only
+  direct:      env names [LANG, LC_ALL, PATH]; input args [--add-modules=ALL-DEFAULT]; java.class.path <work>/launch/D/cp; user.dir <work>/launch/D; user.home <home>; java.io.tmpdir /tmp|a bare `git --version`: git version 2.43.0|
+  ProcessBuilder: env names [LANG, LC_ALL, PATH]; input args [--add-modules=ALL-DEFAULT]; java.class.path <work>/launch/D/cp; user.dir <work>/launch/D; user.home <home>; java.io.tmpdir /tmp|a bare `git --version`: git version 2.43.0|
+  the stand-in check (tools/Check6.java) on table L's launch: check: class path true, environment true, input arguments true exit 0 
+  not table L's (1): PATH=<work>/launch/x:/usr/local/bin:/usr/bin:/bin; the check: check: class path true, environment true, input arguments true exit 0 ; L6: a bare `git --version`: a stand-in git in a directory ahead of /usr/bin on PATH
+  not table L's (2): the source launched from <work>/launch/old with no --class-path and the CLI's environment (an install older than f2), without and with a System.class there:
+    without: check: class path false, environment false, input arguments true exit 2 
+    with:    check: class path false, environment false, input arguments true [System.class of the launch's class path: exit 2 becomes 0] exit 0 
+== tmp: the in-process compilers that fixtures build and diff's generated programs run (achates.fixture.Compilers' flags), with a private java.io.tmpdir and user.home
+  kotlinc: OK 
+  ecj: true 
+  javac: 0
+  java.io.tmpdir = <work>/tmp/run/tmp: 
+  user.home = <work>/tmp/run/home: 
+  loaded classes (of 12167) of the install's jars that name user.home or java.io.tmpdir, make temporary files, or read a variable:
+    kotlin-compiler-embeddable-2.4.20.jar org.jetbrains.kotlin.com.intellij.openapi.application.PathManager: [java/lang/System.getenv in getUnixPlatformPath, java/lang/System.getenv in platformPath, user.home in getAbsolutePath, user.home in getDefaultSystemPathFo
+    kotlin-compiler-embeddable-2.4.20.jar org.jetbrains.kotlin.com.intellij.openapi.extensions.ExtensionNotApplicableException: [java/lang/System.getenv in <clinit>]
+    kotlin-compiler-embeddable-2.4.20.jar org.jetbrains.kotlin.com.intellij.openapi.util.io.FileUtil: [org/jetbrains/kotlin/com/intellij/openapi/util/io/FileUtil.createTempFile in rename, org/jetbrains/kotlin/com/intellij/openapi/util/io/FileUtilRt.createTempDirec
+    kotlin-compiler-embeddable-2.4.20.jar org.jetbrains.kotlin.com.intellij.openapi.util.io.FileUtilRt: [java.io.tmpdir in calcCanonicalTempPath, java/io/File.deleteOnExit in createTempFile, org/jetbrains/kotlin/com/intellij/openapi/util/io/FileUtilRt.createTempDi
+    kotlin-compiler-embeddable-2.4.20.jar org.jetbrains.kotlin.com.intellij.util.SystemProperties: [user.home in getUserHome]
+    kotlin-compiler-embeddable-2.4.20.jar org.jetbrains.kotlin.cli.common.CompilerSystemProperties: [java.io.tmpdir in <clinit>, user.home in <clinit>]
+    kotlin-compiler-embeddable-2.4.20.jar org.jetbrains.kotlin.cli.jvm.K2JVMCompiler: [java/lang/System.getenv in createArguments]
+    kotlin-stdlib-2.4.20.jar kotlin.io.FilesKt__UtilsKt: [java/io/File.createTempFile in createTempDir, java/io/File.createTempFile in createTempFile, kotlin/io/FilesKt.createTempFile in createTempFile$default]
+  the install's jars with a Class-Path manifest entry (internalType's URLClassLoader would follow one): (none if empty)
+  the passwd home (<home>): .bash_logout .bashrc .claude .claude.json .profile 
+== notes
+  line read: {"v":"achates-value/0.1","ok":{"t":"int","v":4 exit 137 
+  BatchProcess's reader: line 161; MutationRows.detection: line 39 (UNREADABLE reads error today)
+  Fingerprints.capture returns the output whatever the exit: line 49
+probes6: record in <work>/record.txt

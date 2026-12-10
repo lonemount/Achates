@@ -1,0 +1,41 @@
+# The twenty-ninth note, F40: the 40 rows of f40-scan.tsv that run under pipefail, each read by hand (architect, 2026-10-16).
+row	reader	run by	class	why
+mutation/gate-listing.sh:17	grep -qE	K0 listing	MEMBER, f2	the runner rule: same form; fires only for a body over one write that matches before its end; today none (bg_begin 2,351 and step 2,188 bytes are taken by the timeout test first): Б1 repairs it with :20
+mutation/gate-listing.sh:20	grep -qE	K0 listing	MEMBER, f2 (F40)	self_test 74,481 bytes, first match at 45,225: f40-proto.out, 16 of 40 quiet runs stop; Б1
+scripts/bootstrap.sh:53	head	make bootstrap only	not run by the gate, K or the acceptance	sed prints one versions.toml line: one write
+scripts/gate.sh:190	while/read	gate, K0 listing	not a member	while/read with no break: reads to the end
+scripts/gate.sh:783	head	gate, K0 listing	cannot fire	sed prints STATUS.md's milestone line: one write before head reads
+scripts/gate.sh:903	while/read	gate, K0 listing	not a member	while/read with no break
+scripts/gate.sh:998	while/read	gate	not a member	while/read with no break
+scripts/gate.sh:999	while/read	gate	not a member	while/read with no break
+scripts/gate.sh:1037	head	gate	no verdict	diagnostic on the red path (rc=1 set after); gate.sh has no errexit
+scripts/gate.sh:1255	grep -q	deep tier; K0 deep-affected listing	cannot fire	the writer is the CLI's JVM, which ignores SIGPIPE (f40-jvm.out: 3 of 3 statuses 0 0); in K0's listing a one-line stub (K0.java:103-116)
+scripts/gate.sh:2372	grep -q	gate self-test	cannot fire	ls of a seed directory of a few entries: one write
+scripts/gate.sh:2422	grep -q	gate self-test	cannot fire	install_step 157 bytes (one write, matched); tier_gate 2,993 bytes, not matched (read to the end)
+scripts/jar-complete.sh:47	head	Gradle build (VerifyClasses)	no verdict	diagnostic of missing entries on the red path
+scripts/jar-complete.sh:54	head	Gradle build (VerifyClasses)	no verdict	diagnostic of orphans on the red path
+scripts/review-loaded.sh:87	head	gate (loaded sets)	MEMBER, main's, can fire	sort -rn killed when the hints listing exceeds one write; the status decides (review-reads.sh:262, review-loaded.sh:150, :188: hint="" then "whole"): the proof prepares the whole set, the conservative cut. Not f2's, not in K (d) (K0's stores are new and empty: no hints). Recorded for main
+scripts/review-reads.sh:216	while/read	gate	not a member	while/read with no break
+scripts/review-reads.sh:242	while/read	gate	not a member	while/read with no break
+tests/fixtures/review/M0-T4/check.sh:38	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M0-T5/run.sh:35	awk exit	gate (set)	no verdict	the pipeline's status is not read (no errexit); awk prints the block before it exits
+tests/fixtures/review/M0-T6/run.sh:59	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M0-T6/run.sh:75	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M1-T3/run.sh:93	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M1-T4b/run.sh:73	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M1-T6/run.sh:71	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M2-T3a/run.sh:40	head	gate (set)	cannot fire	grep -n of one marker line in one file: one write
+tests/fixtures/review/M2-T3a/run.sh:103	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M3-T13a/tools/memo-inputs.sh:28	grep -qx	gate (set)	cannot fire	the named scripts list (a few names): one write
+tests/fixtures/review/M3-T13a/tools/memo-inputs.sh:29	grep -qx	gate (set)	cannot fire	the same list
+tests/fixtures/review/M3-T16b/run.sh:50	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M3-T16b/run.sh:73	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M5-T10a/tools/keys.sh:153	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M5-T10a/tools/polls.sh:60	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M5-T10a/tools/rows.sh:77	grep -qE	gate (set)	cannot fire	negated, expects no match: grep reads to the end; a match is red anyway
+tests/fixtures/review/M5-T10b/tools/limit.sh:91	head	gate (set)	no verdict	diagnostic on the red path
+tests/fixtures/review/M5-T7b/expected/trial/container-trial.sh:43	grep -q	not run by its run.sh	not run	a record of the trial
+tests/fixtures/review/M5-T7b/tools/fetch-parser.sh:17	head	gate (set)	cannot fire	a --version line: one write
+tests/fixtures/review/M5-T8-f1/probes.sh:13	head	not run by its run.sh	not run	a probe
+tests/fixtures/review/M5-T8-f1/probes4.sh:53	head	pins only (run.sh names it in a comment)	no verdict	printed lines; status not read
+tests/fixtures/review/M5-t0warm/tools/demo.sh:66	head	not run by its run.sh	not run	a demonstration

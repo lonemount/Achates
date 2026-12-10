@@ -1,0 +1,42 @@
+ACCEPT  review.KABox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.KACtr#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+ACCEPT  review.KACtr#addFrom(Lreview/KACtr;)I  reads=["this","o"] writes=["this"] ret=value cw callees=0
+ACCEPT  review.KACtr#next()I  reads=["this"] writes=["this"] ret=value cw callees=0
+ACCEPT  review.KACtr#twice()I  reads=["this"] writes=["this"] ret=value cw callees=1
+ACCEPT  review.KAFrame#<init>()V  reads=[] writes=[] ret=fresh cw callees=1
+ACCEPT  review.KAHold#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+REJECT  review.KAHold#gen(I)Lreview/KAHold;  UNSUPPORTED_TYPE:Lreview/KAHold$Companion;
+ACCEPT  review.KAHold$Companion#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.KAHold$Companion#<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;
+ACCEPT  review.KAHold$Companion#gen(I)Lreview/KAHold;  reads=[] writes=[] ret=fresh - callees=2
+ACCEPT  review.KAPt#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.KAPt#<init>(II)V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.KAPt#<init>(ILreview/KAHold;J)V  reads=[] writes=["h"] ret=fresh - callees=1
+ACCEPT  review.KAPt#component1()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.KAPt#component2()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.KAPt#copy$default(Lreview/KAPt;IIILjava/lang/Object;)Lreview/KAPt;  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPT  review.KAPt#copy(II)Lreview/KAPt;  reads=[] writes=[] ret=value - callees=1
+REJECT  review.KAPt#equals(Ljava/lang/Object;)Z  UNSUPPORTED_TYPE:Ljava/lang/Object;, UNSUPPORTED_INSN:instanceof
+REJECT  review.KAPt#gen(I)Lreview/KAPt;  UNSUPPORTED_TYPE:Lreview/KAPt$Companion;
+ACCEPT  review.KAPt#getX()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.KAPt#getY()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.KAPt#hashCode()I  UNKNOWN_EXTERNAL:java.lang.Integer#hashCode(I)I, UNKNOWN_EXTERNAL:java.lang.Integer#hashCode(I)I
+ACCEPT  review.KAPt#shiftX(I)Lreview/KAPt;  reads=["this"] writes=[] ret=value - callees=1
+REJECT  review.KAPt#toString()Ljava/lang/String;  UNSUPPORTED_TYPE:Ljava/lang/String;, INVOKEDYNAMIC
+ACCEPT  review.KAPt$Companion#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.KAPt$Companion#<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;
+ACCEPT  review.KAPt$Companion#gen(I)Lreview/KAPt;  reads=[] writes=[] ret=value - callees=1
+ACCEPT  review.KAcceptsKt#alsoFresh([I)Lreview/KABox;  reads=["a"] writes=[] ret=fresh - callees=1
+ACCEPT  review.KAcceptsKt#bang(Lreview/KABox;)I  reads=["b"] writes=[] ret=value - callees=0
+ACCEPT  review.KAcceptsKt#components(Lreview/KAPt;)I  reads=["p"] writes=[] ret=value - callees=2
+ACCEPT  review.KAcceptsKt#copyInto(Lreview/KAHold;Lreview/KAPt;)V  reads=["p"] writes=["h"] ret=void - callees=1
+REJECT  review.KAcceptsKt#defaultArg$default(Lreview/KABox;ILjava/lang/Object;)I  UNSUPPORTED_TYPE:Ljava/lang/Object;, AMBIGUOUS_PATH@65
+ACCEPT  review.KAcceptsKt#defaultArg(Lreview/KABox;)I  reads=["b"] writes=[] ret=value - callees=0
+ACCEPT  review.KAcceptsKt#fillLoop(Lreview/KABox;I)I  reads=["b"] writes=["b"] ret=value - callees=0
+ACCEPT  review.KAcceptsKt#frameK(Lreview/KAFrame;)I  reads=["f"] writes=[] ret=value cw callees=0
+ACCEPT  review.KAcceptsKt#safeCall(Lreview/KABox;)I  reads=["b"] writes=[] ret=value - callees=0
+ACCEPT  review.KAcceptsKt#shifted(Lreview/KAPt;)I  reads=["p"] writes=[] ret=value - callees=2
+ACCEPT  review.KAcceptsKt#sumInto(Lreview/KACtr;Lreview/KACtr;)I  reads=["a","b"] writes=["a"] ret=value cw callees=1
+ACCEPT  review.KAcceptsKt#tick(Lreview/KACtr;)I  reads=["c"] writes=["c"] ret=value cw callees=1
+ACCEPT  review.KAcceptsKt#tickTwice(Lreview/KACtr;)I  reads=["c"] writes=["c"] ret=value cw callees=1
+ACCEPT  review.KAcceptsKt#withHolder(Lreview/KAHold;Lreview/KAPt;)I  reads=["h","p"] writes=["h"] ret=value - callees=3

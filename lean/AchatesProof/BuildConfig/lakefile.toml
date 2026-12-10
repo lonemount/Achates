@@ -1,0 +1,22 @@
+name = "Achates"
+defaultTargets = ["AchatesExec"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "AchatesExec"
+globs = ["AchatesExec.*"]
+
+[[lean_lib]]
+name = "AchatesProof"
+globs = ["AchatesProof.*"]
+
+# The proof regression suite (M8): the provers' theorems and the models they are about (docs/proof-regression.md). Every module under
+# lean/ProofRegression/ is built, no list kept by hand; the directory holds none until a prover writes one.
+[[lean_lib]]
+name = "ProofRegression"
+globs = ["ProofRegression.*"]
+
+# The conformance runner (M1-T5b): native, run by `achates conformance`. Not part of AchatesExec.
+[[lean_exe]]
+name = "conformance"
+root = "Conformance.Main"

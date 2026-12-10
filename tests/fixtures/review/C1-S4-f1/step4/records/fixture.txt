@@ -1,0 +1,211 @@
+== javac: javap -c -p ownership.OwnArraycopyRowsMayOverlap (build/fixtures)
+Compiled from "OwnArraycopyRowsMayOverlap.java"
+public final class ownership.OwnArraycopyRowsMayOverlap {
+  public ownership.OwnArraycopyRowsMayOverlap();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  static void rowsVar(int[][], int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aaload
+       3: iconst_0
+       4: aload_0
+       5: iload_2
+       6: aaload
+       7: iconst_1
+       8: iload_3
+       9: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      12: return
+
+  static void rowsLocal(int[][], int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aaload
+       3: astore        4
+       5: aload_0
+       6: iload_2
+       7: aaload
+       8: astore        5
+      10: aload         4
+      12: iconst_0
+      13: aload         5
+      15: iconst_1
+      16: iload_3
+      17: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      20: return
+
+  static void rowsConst(int[][], int);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: aaload
+       3: iconst_0
+       4: aload_0
+       5: iconst_1
+       6: aaload
+       7: iconst_1
+       8: iload_1
+       9: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      12: return
+
+  static void twoParams(int[], int[], int);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: aload_1
+       3: iconst_1
+       4: iload_2
+       5: invokestatic  #7                  // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+       8: return
+}
+== ecj: javap -c -p ownership.OwnArraycopyRowsMayOverlap (build/fixtures)
+Compiled from "OwnArraycopyRowsMayOverlap.java"
+public final class ownership.OwnArraycopyRowsMayOverlap {
+  public ownership.OwnArraycopyRowsMayOverlap();
+    Code:
+       0: aload_0
+       1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  static void rowsVar(int[][], int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aaload
+       3: iconst_0
+       4: aload_0
+       5: iload_2
+       6: aaload
+       7: iconst_1
+       8: iload_3
+       9: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      12: return
+
+  static void rowsLocal(int[][], int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aaload
+       3: astore        4
+       5: aload_0
+       6: iload_2
+       7: aaload
+       8: astore        5
+      10: aload         4
+      12: iconst_0
+      13: aload         5
+      15: iconst_1
+      16: iload_3
+      17: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      20: return
+
+  static void rowsConst(int[][], int);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: aaload
+       3: iconst_0
+       4: aload_0
+       5: iconst_1
+       6: aaload
+       7: iconst_1
+       8: iload_1
+       9: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      12: return
+
+  static void twoParams(int[], int[], int);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: aload_1
+       3: iconst_1
+       4: iload_2
+       5: invokestatic  #16                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+       8: return
+}
+== kotlinc: javap -c -p ownership.OwnArraycopyRowsMayOverlapKt (build/fixtures)
+Compiled from "OwnArraycopyRowsMayOverlap.kt"
+public final class ownership.OwnArraycopyRowsMayOverlapKt {
+  public static final void rowsVar(int[][], int, int, int);
+    Code:
+       0: aload_0
+       1: ldc           #9                  // String m
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: iload_1
+       8: aaload
+       9: iconst_0
+      10: aload_0
+      11: iload_2
+      12: aaload
+      13: iconst_1
+      14: iload_3
+      15: invokestatic  #21                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      18: return
+
+  public static final void rowsLocal(int[][], int, int, int);
+    Code:
+       0: aload_0
+       1: ldc           #9                  // String m
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: iload_1
+       8: aaload
+       9: astore        4
+      11: aload_0
+      12: iload_2
+      13: aaload
+      14: astore        5
+      16: aload         4
+      18: iconst_0
+      19: aload         5
+      21: iconst_1
+      22: iload_3
+      23: invokestatic  #21                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      26: return
+
+  public static final void rowsConst(int[][], int);
+    Code:
+       0: aload_0
+       1: ldc           #9                  // String m
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: iconst_0
+       8: aaload
+       9: iconst_0
+      10: aload_0
+      11: iconst_1
+      12: aaload
+      13: iconst_1
+      14: iload_1
+      15: invokestatic  #21                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      18: return
+
+  public static final void twoParams(int[], int[], int);
+    Code:
+       0: aload_0
+       1: ldc           #36                 // String a
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: ldc           #38                 // String b
+       9: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_0
+      13: iconst_0
+      14: aload_1
+      15: iconst_1
+      16: iload_2
+      17: invokestatic  #21                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      20: return
+}
+ok   javac rowsVar([[IIII)V: one call, System.arraycopy(t1 = m[i], 0, t2 = m[j], 1, n); monitor pass, 1 activation, checks [5]
+ok   javac rowsLocal([[IIII)V: one call, System.arraycopy(s = m[i], 0, d = m[j], 1, n); monitor pass, 1 activation, checks [5]
+ok   ecj rowsVar([[IIII)V: one call, System.arraycopy(t1 = m[i], 0, t2 = m[j], 1, n); monitor pass, 1 activation, checks [5]
+ok   ecj rowsLocal([[IIII)V: one call, System.arraycopy(s = m[i], 0, d = m[j], 1, n); monitor pass, 1 activation, checks [5]
+ok   kotlinc rowsVar([[IIII)V: one call, System.arraycopy(t1 = m[i], 0, t2 = m[j], 1, n); monitor pass, 1 activation, checks [5]
+ok   kotlinc rowsLocal([[IIII)V: one call, System.arraycopy(s = m[i], 0, d = m[j], 1, n); monitor pass, 1 activation, checks [5]
+construct4: ok

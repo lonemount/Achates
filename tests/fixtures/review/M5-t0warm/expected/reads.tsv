@@ -1,0 +1,54 @@
+# What the T0 test tasks read outside their own module (docs/reviews/M5-t0warm.md), judged by tools/check.py against tools/declared.gradle's dump.
+# The file rows are the reads of a JFR trace (jdk.FileRead, jdk.ProcessStart) of T0's Gradle command at 7cc64e60, every test JVM, in a copy with no
+# build output; a directory read whole is a glob. The env rows are read from the test sources (JFR does not see getenv). The lean rows are
+# the tasks whose tests start lake (round 2). Columns: task, kind, what, evidence.
+# Undeclared at 7cc64e60 (findings F1-F4):
+:frontend:fixture:test	file	docs/fixture-format.md	F1: HeaderParserTest.theReasonTableMatchesTheDocument reads ../../docs/fixture-format.md
+:frontend:conformance:test	file	docs/conformance-format.md	F1: CaseReaderTest.operationsTableMatchesTheFormatDocument
+:frontend:conformance:test	file	tests/values/achates-value-0.1.ndjson	F2: HarnessTest.everyOperationPasses... (Harness.VECTOR_FILE, 185 rows)
+:frontend:conformance:test	file	lean/AchatesExec.lean	F2: HarnessTest, the real runner (lake build conformance in lean/; Hashes.leanSources)
+:frontend:conformance:test	file	lean/AchatesExec/**	F2: HarnessTest, the real runner
+:frontend:conformance:test	file	lean/Conformance/**	F2: HarnessTest, the real runner
+:frontend:conformance:test	file	lean/lakefile.toml	F2: HarnessTest, the real runner
+:frontend:conformance:test	file	lean/lake-manifest.json	F2: HarnessTest, the real runner
+:frontend:conformance:test	file	lean/lean-toolchain	F2: HarnessTest (leanIdentity, standIn) and the runner's toolchain
+:frontend:cli:test	file	lean/Conformance/**	F2: ConformanceCommandTest (achates conformance --root <repo> builds and runs the runner)
+:frontend:cli:test	file	lean/lake-manifest.json	F2: ConformanceCommandTest
+:frontend:cli:test	file	tests/values/achates-value-0.1.ndjson	F2: ConformanceCommandTest.theVectorsAloneAreRoundTripped (185)
+:frontend:ir:test	env	ACHATES_FUZZ_N	F3: MutationFuzzTest (iterations)
+:frontend:ir:test	env	ACHATES_FUZZ_SEED	F3: MutationFuzzTest (seed)
+*	jdk	-	F4: the tests run the JVM of the build; the gate's own key for this step has java -version (gate.sh tree_versions)
+# Undeclared at 0708b35a (round 2, finding F5): the Lean toolchain the tests run, which elan resolves in lean/ (ELAN_TOOLCHAIN, overrides,
+# PATH) before lean/lean-toolchain; only the pin file is declared. The tasks are those whose tests start lake (jdk.ProcessStart in the trace).
+:frontend:conformance:test	lean	ELAN_TOOLCHAIN	F5: HarnessTest (lake build conformance and the runner; Harness.leanIdentity runs lake --version)
+:frontend:conformance:test	lean	PATH	F5: HarnessTest (lake from the test JVM's PATH)
+:frontend:emit:test	lean	ELAN_TOOLCHAIN	F5: EmitterTest (lake env lean: the token table and the constructors of the installed Lean), the *RunTest packages (lake build)
+:frontend:emit:test	lean	PATH	F5: EmitterTest, the *RunTest packages (lake from the test JVM's PATH)
+:frontend:cli:test	lean	ELAN_TOOLCHAIN	F5: ConformanceCommandTest, LeanCommandTest, RuntimeImportsTest (lake build, lake env lean)
+:frontend:cli:test	lean	PATH	F5: ConformanceCommandTest, LeanCommandTest, RuntimeImportsTest (lake from the test JVM's PATH)
+# Declared at 7cc64e60 (they pass; a declaration removed later fails here):
+:frontend:cli:test	file	lean/AchatesExec.lean	ConformanceCommandTest, LeanCommandTest, RuntimeImportsTest
+:frontend:cli:test	file	lean/AchatesExec/**	ConformanceCommandTest, LeanCommandTest, RuntimeImportsTest
+:frontend:cli:test	file	lean/lakefile.toml	ConformanceCommandTest, LeanCommandTest
+:frontend:cli:test	file	lean/lean-toolchain	ConformanceCommandTest, GoldenIrTest, LeanCommandTest, LeanRewritesTest
+:frontend:emit:test	file	docs/ir-spec.md	ArraysRunTest, ControlFlowRunTest, ControlFlowTest
+:frontend:emit:test	file	lean/AchatesExec/**	RuntimeNamesTest.sealedOperations
+:frontend:emit:test	file	lean/lean-toolchain	ArraysRunTest, ConstructorWritesRunTest, ...
+:frontend:ir:test	file	docs/ir-spec.md	SpecDoc
+:frontend:ir:test	file	tests/fixtures/expected/ir/**	GoldenDocumentsTest
+:frontend:ir:test	file	tests/fixtures/review/M1-T1a/expected/**	ReviewedDocumentsTest
+:frontend:lift:test	file	docs/ir-spec.md	SpecExamples
+:frontend:lift:test	file	tests/fixtures/review/M1-T1a/**	ExpectedDocumentsTest
+:frontend:lift:test	file	tests/fixtures/review/M2-T1a/**	ExpectedDocumentsTest (block form)
+:frontend:structure:test	file	docs/ir-spec.md	SpecExamples
+:frontend:structure:test	file	tests/fixtures/review/M2-T1a/**	ExpectedDocumentsTest
+:frontend:structure:test	file	tests/fixtures/review/M3-T1a/**	ReviewedM3DocumentsTest
+:frontend:own:test	file	docs/ownership.md	ManifestTest
+:frontend:own:test	file	frontend/emit/src/main/resources/achates/emit/lean-reserved.txt	NamesTest
+:frontend:own:test	file	tests/fixtures/expected/ir/**	GoldenDocumentsTest
+:frontend:value:test	file	tests/values/*.ndjson	the codec's vector tests
+:frontend:coverage:test	file	plan/coverage.toml	TableTest
+:generator:test	file	plan/coverage.toml	the histogram's bins
+:frontend:adapter:test	file	versions.toml	PinTest.versionsTomlPinsTheCommitAndTheSetsOfTheCatalog
+:frontend:license:test	file	versions.toml	PinTest.versionsTomlPinsTheVersionTheResourcesAreAt
+:frontend:license:test	file	docs/promise/licenses.md	PinTest.theAllowlistIsTheTableOfSectionOne

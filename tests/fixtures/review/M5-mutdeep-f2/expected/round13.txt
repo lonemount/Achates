@@ -1,0 +1,107 @@
+# probes13r.sh, all sections, 2026-10-12 on e4a1ec91 (the branch's install as found; the form names no code of f2), exit 0, wall 58 s, 1-minute load 2.5 to 2.8;
+# the architect's probes13.sh (P31 to P33) run first, alone, exit 0, 12 s, load 0.9, its output equal to docs/notes/m5-mutdeep-f2-r13/probes13.out but for load and times;
+# scratch paths and times vary: a record, not a pin
+== probes13.sh (the architect's P31 to P33), run again
+    ok   a write in the scratch: scratch-write ok
+    ok   a write in a decoy outside it: decoy-write refused
+    ok   a read of the shared store: shared-read refused
+    ok   a read of the toolchain's home: toolchain-read ok
+    ok   nothing written in the decoy: 0
+    ok   fixtures list --json under the domain: exit: 0
+    ok   gen --seed 1 --count 1 --out <scratch> through the install's launcher under the domain: exit: 0
+    ok   the Lean toolchain through its proxy on PATH under the domain: exit: 0
+    ok   a JVM's temporary directory, /tmp not granted: refused
+    ok   a JVM's temporary directory, /tmp granted: made under tmpdir
+    ok   the exact pattern over it (the generator's root entry): 1
+    ok   the layout scan of the scratch outside the store: 0
+    ok   the layout scan of the whole scratch (finds the generator's entry): 1
+    ok   a memo record of a listed step: 0
+    ok   and gate.sh's cost_record of it (bg_end's): 0
+    ok   the same record, its step not listed: 1
+    ok   a stray temporary file beside it: 1
+    ok   an entry at the store's root: 1
+    ok   an empty store under 'empty': 0
+    ok   the memo store under 'empty': 1
+    ok   a store against itself under 'same': 0
+    ok   the store against one with a stray file: 1
+    ok   asCached called by classes other than Harness and Diff: 0
+    ok   withCached called anywhere: 0
+    ok   the CLI's jar: setters or constructors called: 0
+    ok   call sites of EvidenceJudge.run, all in EvidenceJudge: 3
+    ok   call sites of EvidenceJudge.run outside EvidenceJudge: 0
+ probes13: 0 BAD
+== r11: P27 to P30 as docs/notes/m5-mutdeep-f2-r11/README.md gives them (probes11r.sh), and P30 again at the merge base
+   == p27: the gate's own lines, by P27's rule
+      ok   p27.sh exit: 0
+      ok   p27.out line for line: same
+   == p28: Kinds11 against this branch's RunCatalog.java
+      ok   Kinds11 exit: 0
+      ok   p28.out line for line: same
+   == p29: select11.py over the listing (into a private store)
+      ok   fixtures list exit: 0
+      ok   p29.out line for line, the per-kind lines of --check set aside: same
+      ok   the per-kind lines of --check that the record leaves out (round 10's F lacks them): 47
+      ok   the private store after the listing (it keeps nothing): 0
+   == 0 unexpected
+   ok   probes11r.sh p27 p28 p29 exit: 0
+   ok   P30 as the README gives it (main's CLI sources against this branch's install): exit, javac errors: 1 4
+   the first: PipelineFailures.java:13: error: cannot find symbol (symbol: method internal())
+   ok   P30 with main read as the merge base (dd54dd5c): exit; its record, line for line: 0 same
+== domain (item 4): what the write grants and Landlock's rights let through
+   confine13: abi 6, 187 read grant(s), 2 write grant(s), 1 path(s) withheld
+   shm-write ok
+   mqueue-entry made
+   decoy-content refused
+   decoy-chmod ok
+   decoy-touch ok
+   denied-read refused
+   denied-chmod ok
+   denied-touch ok
+   denied-link refused
+   ok   a file in /dev/shm, beneath the /dev grant, outside the scratch: shm-write ok
+   ok   it stays after the domain's process has ended (bytes): 2
+   ok   an entry in /dev/mqueue: mqueue-entry made
+   ok   a decoy's bytes outside the write grants: decoy-content refused
+   ok   its mode and its times: decoy-chmod ok decoy-touch ok
+   ok   the decoy after: mode, year of its mtime, bytes: 600 2026 x
+   ok   beneath the denied path: read, chmod, touch, a hard link out: denied-read refused denied-chmod ok denied-touch ok denied-link refused
+   ok   the denied file after: mode, year of its mtime: 0 2026
+== counts (item 2 (d)): reads served from below in conformance/, read against computed
+   ok   one operation kept into the lower: exit; its entries in conformance/, by kind: 0 conformance-result=1 ground-truth=1
+   ok   the lower's entries outside conformance/: 0
+   ok   read: exit, (memoized), entries in the upper: 0 yes 0
+   ok   read: files of the lower's conformance/ opened (served from below), by kind: 1 conformance-result
+   ok   no key: exit, (memoized), entries in the upper: 0 no 0
+   ok   no key: files of the lower's conformance/ opened (served from below), by kind: 1 ground-truth
+   ok   no key: its counts (no failure, limit, crash or row not run): 1 operation(s) run, 0 failed|0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 JVM row(s) not run, 0 model row(s) not run; 0 JVM failure(s), 0 model failure(s) stopped batches
+   ok   no key, into an empty store: exit; what it keeps, by kind (the operation not kept, its JVM side kept): 0 ground-truth=1
+   the code: the JVM side's key and keep, before the model side runs; the operation's keep after it
+      Harness.java:201:        config.cache.put(key, result.serialize());
+      Harness.java:223:    Optional<byte[]> truth = config.cache.get(truthKey);
+      Harness.java:265:          config.cache.put(truthKey, (jvmMillis + "\n" + String.join("\n", jvm) + "\n").getBytes(StandardCharsets.UTF_8));
+      Harness.java:274:    // the model side
+      ConformanceCommand.java:184:                new MemoCache((CommandStore.create(cache, cacheBelow, repo)).root().resolve("conformance")), timeout
+      JvmRunner.java:179:      cache.put(key, (out.isEmpty() ? "" : String.join("\n", out) + "\n").getBytes(StandardCharsets.UTF_8));
+== memo (row 8): a memo record that K0's own stand-in leaves is hit by the next lookup of the same step
+   stand-in: achates fixtures lint (probe) bin/achates fixtures lint
+   == achates fixtures lint (probe) (memoized: passed before on this tree)
+   ok   the stand-in's calls for two memo_step calls of the same step on one empty store: 1
+   ok   the second call's line: == achates fixtures lint (probe) (memoized: passed before on this tree)
+   ok   the store after: the record (gate/<aa>/<key>, the step's name): 1 achates fixtures lint (probe)
+== layout (item 3): the layout scan over K0's copy, a git work tree
+   ok   git init, add, commit: exit: 0
+   ok   the scan, just after the commit: exit (0 = nothing in a store's layout): 1
+   entries in a store's layout just after the commit: 78, of which in .git/objects: 78; the commit said: 
+      1    entry        .git/objects/00/<hex> 
+      2    entry        .git/objects/03/<hex> 
+      1    entry        .git/objects/12/<hex> 
+   loose objects then: 19171 (3 s after git init)
+   after the gc, if any (gc.pid gone): exit 0, entries 0, loose objects 0, packs 1
+== handles (item 2 (f), rows 46 and 47): P33's listing reads invoke instructions; a method reference is a handle
+   ok   the plant compiles: 0
+      P33 sees: cli-0.1.0.jar	achates.cli.Handles13	achates/conformance/OpResult.asCached:()Lachates/conformance/OpResult;
+   ok   the plant's places that set the flag: by P33's listing: 1
+   ok   the same, by the class file's method handles (javap -v): REF_invokeVirtual achates/conformance/OpResult.asCached
+   the install today: method handles to asCached, withCached, either constructor or EvidenceJudge.run, over the 20 jars:
+   ok         none: 0
+probes13r: 0 BAD

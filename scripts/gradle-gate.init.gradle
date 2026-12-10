@@ -1,0 +1,79 @@
+import org.gradle.api.provider.Property
+import org.gradle.api.services.BuildService
+import org.gradle.api.services.BuildServiceParameters
+import org.gradle.api.tasks.testing.Test
+import org.gradle.build.event.BuildEventsListenerRegistry
+import org.gradle.tooling.events.FinishEvent
+import org.gradle.tooling.events.OperationCompletionListener
+import org.gradle.tooling.events.task.TaskFailureResult
+import org.gradle.tooling.events.task.TaskFinishEvent
+import org.gradle.tooling.events.task.TaskSkippedResult
+import org.gradle.tooling.events.task.TaskSuccessResult
+
+import javax.inject.Inject
+
+// The gate's switch (M7-rerun; plan/M7-tasks.md, "M7-rerun", items 2 to 5): `make gate` passes this script to its one Gradle build, and nothing else does
+// (`make t0` and the model check of scripts/gradle-reads.init.gradle do not), so every Test task of that build executes: none is up to date, none is
+// loaded from or stored to a build cache (the checkout's Gradle home, the shared directory cache, the seed). Every other task keeps Gradle's up-to-date
+// check and cache. The rule is `withType(Test)` in every project of every build the script applies to, never a list of task names.
+//
+// It also writes what `scripts/gate.sh --check-test-outcomes` reads, under the root project's build/gate/ (nothing a task declares):
+//   test-tasks.txt     the path of every Test task of the top-level build's task graph, one per line (the closed list), written when the graph is ready;
+//   test-outcomes.tsv  the path and outcome of each of them, one tab-separated row at its finish: EXECUTED, UP-TO-DATE, FROM-CACHE, NO-SOURCE, SKIPPED,
+//                      FAILED (or UNKNOWN, a result of a kind this script does not name), read from Gradle's task result objects, never from console text.
+// An included build (build-logic) runs no Test task and records nothing; its Test tasks, if it had them, would still execute.
+
+interface GateOutcomeParameters extends BuildServiceParameters {
+    Property<String> getFile()
+}
+
+abstract class GateOutcomes implements BuildService<GateOutcomeParameters>, OperationCompletionListener {
+    final Set<String> paths = Collections.synchronizedSet(new HashSet<String>())
+
+    void onFinish(FinishEvent event) {
+        if (!(event instanceof TaskFinishEvent)) return
+        String path = event.descriptor.taskPath
+        if (!paths.contains(path)) return
+        def result = event.result
+        String outcome
+        if (result instanceof TaskFailureResult) outcome = 'FAILED'
+        else if (result instanceof TaskSkippedResult) outcome = result.skipMessage == 'NO-SOURCE' ? 'NO-SOURCE' : 'SKIPPED'
+        else if (result instanceof TaskSuccessResult) outcome = result.fromCache ? 'FROM-CACHE' : (result.upToDate ? 'UP-TO-DATE' : 'EXECUTED')
+        else outcome = 'UNKNOWN'
+        synchronized (this) {
+            new File(parameters.file.get()).append("${path}\t${outcome}\n")
+        }
+    }
+}
+
+interface GateServices {
+    @Inject
+    BuildEventsListenerRegistry getListeners()
+}
+
+gradle.allprojects { project ->
+    project.tasks.withType(Test).configureEach { test ->
+        test.outputs.upToDateWhen { false }
+        test.outputs.doNotCacheIf('the gate executes every test') { true }
+    }
+}
+
+if (gradle.parent == null) {
+    gradle.rootProject { root ->
+        File dir = root.layout.buildDirectory.dir('gate').get().asFile
+        File outcomesFile = new File(dir, 'test-outcomes.tsv')
+        def outcomes = gradle.sharedServices.registerIfAbsent('achatesGateOutcomes', GateOutcomes) { spec ->
+            spec.parameters.file.set(outcomesFile.absolutePath)
+        }
+        // both files start empty when the build starts, so that a build that never forms its graph leaves nothing from an earlier run to be read
+        dir.mkdirs()
+        new File(dir, 'test-tasks.txt').text = ''
+        outcomesFile.text = ''
+        root.objects.newInstance(GateServices).listeners.onTaskCompletion(outcomes)
+        gradle.taskGraph.whenReady { graph ->
+            List<String> tests = graph.allTasks.findAll { it instanceof Test }.collect { it.path }.sort()
+            new File(dir, 'test-tasks.txt').text = tests.collect { "${it}\n" }.join('')
+            outcomes.get().paths.addAll(tests)
+        }
+    }
+}

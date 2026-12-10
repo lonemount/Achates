@@ -1,0 +1,74 @@
+== kotlinc's code (javap -c)
+public final class fold.FoldKt {
+  public static final int armLocal(int);
+    Code:
+       0: iload_0
+       1: ifle          24
+       4: new           #8                  // class fold/Pt
+       7: dup
+       8: iload_0
+       9: invokespecial #12                 // Method fold/Pt."<init>":(I)V
+      12: checkcast     #14                 // class fold/Sh
+      15: astore_1
+      16: aload_1
+      17: checkcast     #8                  // class fold/Pt
+      20: invokevirtual #18                 // Method fold/Pt.getV:()I
+      23: ireturn
+      24: iload_0
+      25: ifge          58
+      28: new           #20                 // class fold/Pr
+      31: dup
+      32: iload_0
+      33: iload_0
+      34: ineg
+      35: invokespecial #23                 // Method fold/Pr."<init>":(II)V
+      38: checkcast     #14                 // class fold/Sh
+      41: astore_1
+      42: aload_1
+      43: checkcast     #20                 // class fold/Pr
+      46: invokevirtual #26                 // Method fold/Pr.getL:()I
+      49: aload_1
+      50: checkcast     #20                 // class fold/Pr
+      53: invokevirtual #29                 // Method fold/Pr.getR:()I
+      56: iadd
+      57: ireturn
+      58: iconst_0
+      59: ireturn
+
+  public static final int oneLocal(int);
+    Code:
+       0: new           #8                  // class fold/Pt
+       3: dup
+       4: iload_0
+       5: invokespecial #12                 // Method fold/Pt."<init>":(I)V
+       8: checkcast     #14                 // class fold/Sh
+      11: astore_1
+      12: aload_1
+      13: checkcast     #8                  // class fold/Pt
+      16: invokevirtual #18                 // Method fold/Pt.getV:()I
+      19: ireturn
+
+  public static final int oneLocalNarrow(int);
+    Code:
+       0: new           #8                  // class fold/Pt
+       3: dup
+       4: iload_0
+       5: invokespecial #12                 // Method fold/Pt."<init>":(I)V
+       8: checkcast     #14                 // class fold/Sh
+      11: astore_1
+      12: aload_1
+      13: checkcast     #8                  // class fold/Pt
+      16: astore_2
+      17: aload_2
+      18: invokevirtual #18                 // Method fold/Pt.getV:()I
+      21: ireturn
+}
+== instanceof in FoldKt: 0
+== the product: locals' types, narrowings, verdicts
+fold.FoldKt#armLocal(I)I: locals t1 Lfold/Pt;, a Lfold/Pt;, t3 Lfold/Pr;, b Lfold/Pr; | narrow members 0 | ACCEPTED []
+fold.FoldKt#oneLocal(I)I: locals t1 Lfold/Pt;, a Lfold/Pt; | narrow members 0 | ACCEPTED []
+fold.FoldKt#oneLocalNarrow(I)I: locals t1 Lfold/Pt;, a Lfold/Pt;, p Lfold/Pt; | narrow members 0 | ACCEPTED []
+== review/M6-T6's tools/Must6.java
+kotlinc fold/FoldKt#armLocal(I)I: clean
+kotlinc fold/FoldKt#oneLocal(I)I: clean
+kotlinc fold/FoldKt#oneLocalNarrow(I)I: clean

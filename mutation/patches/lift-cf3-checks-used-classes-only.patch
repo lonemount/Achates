@@ -1,0 +1,69 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/PathIndex.java b/frontend/lift/src/main/java/achates/lift/PathIndex.java
+--- a/frontend/lift/src/main/java/achates/lift/PathIndex.java
++++ b/frontend/lift/src/main/java/achates/lift/PathIndex.java
+@@ -203,16 +203,7 @@
+             String what = relative.endsWith(".class") ? binaryName(relative) : relative;
+             String name;
+             try {
+-                ClassReader reader;
+-                try {
+-                    reader = ClassFiles.reader(what, bytes);
+-                } catch (LiftFailure failure) {
+-                    stopped = failure;
+-                    if (relative.endsWith(".class") && !first.containsKey(what)) {
+-                        unreadable = new Entry(element, relative, platform, false, true);
+-                    }
+-                    return;
+-                }
++                ClassReader reader = new ClassReader(bytes);
+                 name = reader.getClassName();
+                 module = reader.readUnsignedShort(6) >= Opcodes.V9 && (reader.getAccess() & Opcodes.ACC_MODULE) != 0;
+             } catch (RuntimeException e) {
+diff --git a/frontend/lift/src/main/java/achates/lift/World.java b/frontend/lift/src/main/java/achates/lift/World.java
+--- a/frontend/lift/src/main/java/achates/lift/World.java
++++ b/frontend/lift/src/main/java/achates/lift/World.java
+@@ -92,6 +92,7 @@
+     /** A memoized walk's answer and the classes the walk visited, which J7's H counts at every question, the memo's answers included. */
+     private record Walked<T>(T answer, int visited) {}
+     private boolean indexed;
++    private boolean indexing;
+     private final Set<String> unwritable = new HashSet<>();
+     private final Map<String, List<String>> subclasses = new HashMap<>();
+
+@@ -146,6 +147,7 @@
+         } catch (IOException | java.io.UncheckedIOException e) {
+             throw new LiftFailure("class path", "the class path cannot be read: " + e.getMessage(), e);
+         }
++        indexing = true;
+         for (String name : names.stream().sorted(MethodIds::compareUtf8).toList()) {
+             String c = internal(name);
+             if (jdkClass(c)) {
+@@ -178,6 +180,7 @@
+                 todo.add(sup.node().name);
+             }
+         }
++        indexing = false;
+         indexed = true;
+     }
+
+@@ -266,6 +269,7 @@
+     Known classFile(String internalName, String what) throws LiftFailure {
+         Known have = read.get(internalName);
+         if (have != null) {
++            if (!indexing) ClassFiles.reader(what, have.bytes());
+             return have;
+         }
+         if (absent.contains(internalName)) {
+@@ -281,7 +285,11 @@
+             absent.add(internalName);
+             return null;
+         }
+-        ClassNode node = ClassFiles.parse(binary(internalName), found.get());
++        ClassNode node;
++        if (indexing) {
++            node = new ClassNode();
++            new org.objectweb.asm.ClassReader(found.get()).accept(node, org.objectweb.asm.ClassReader.EXPAND_FRAMES);
++        } else node = ClassFiles.parse(binary(internalName), found.get());
+         if (!node.name.equals(internalName)) {
+             throw new LiftFailure(what, "the class file says it is " + binary(node.name) + ", not " + binary(internalName));
+         }

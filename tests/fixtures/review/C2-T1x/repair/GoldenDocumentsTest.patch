@@ -1,0 +1,224 @@
+diff --git a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+index 8c367f65e..e4ffefdcf 100644
+--- a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
++++ b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+@@ -8,14 +8,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import achates.ir.Ir;
+ import achates.ir.IrReader;
+ import achates.ir.JsonTree;
++import java.math.BigInteger;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.security.MessageDigest;
+ import java.util.ArrayList;
+ import java.util.HashMap;
++import java.util.HashSet;
+ import java.util.HexFormat;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Optional;
++import java.util.Set;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
+ import java.util.stream.Stream;
+ import org.junit.jupiter.api.Tag;
+ import org.junit.jupiter.api.Test;
+@@ -23,9 +29,14 @@ import org.junit.jupiter.api.Test;
+ /**
+  * The checker over every IR document of the goldens (the lifter's output for the fixtures, tests/fixtures/expected/ir): it reads each, and what it says
+  * about a method that has no reference type is what docs/ownership.md says: no rule of sections 4 to 6 applies to a scalar, so a lifted method is accepted
+- * (its callees are lifted too, V-CALL-2) and reads and writes nothing, subject to the mutual-block bound (section 7)
+- * and callee closure (section 8). A method with a function in an oversized mutual block has its own FIXPOINT_BLOCK
+- * reason (C2-T1v, item (b)). UNKNOWN_EXTERNAL still names a rejected method of the document.
++ * (its callees are lifted too, V-CALL-2) and reads and writes nothing, with two exceptions.
++ * A method with a function in a mutual block above the bound (section 7, "Mutual-block bound"; decision "C2-T1v", item (b)) has exactly one reason,
++ * FIXPOINT_BLOCK without a line: its detail names the block's first function and gives counts that lie above the bound. The reason passes only on
++ * the methods that the fixtures' headers and tests/fixtures/CATALOG.md section 3.17 give it to.
++ * A method with a callee outside S* (section 8, "Callees") has UNKNOWN_EXTERNAL reasons only, each naming a rejected method of the document, and by
++ * the methods it names it reaches one that is rejected for a reason of its own (a refused record, a method with references, a method of a block
++ * above the bound): S* is the largest set, so methods that only name each other are a callable cycle and do not pass.
++ * An accepted method calls accepted methods, or a marker method whose entry has the entry-only reason alone (section 5.1).
+  * A refused method is rejected with the lifter's reasons as they are.
+  * From M4, an accepted constructor returns fresh, and its receiver is the result rather than a borrowed parameter (section 8).
+  */
+@@ -38,13 +49,39 @@ class GoldenDocumentsTest {
+ 
+     // C2-T1x's fixture headers and CATALOG.md section 3.17 give the verdict and shape independently of the manifest.
+     // The loop blocks belong to run. In each ring f0 through the last fN are in the same block, and entry calls f0 from outside it.
+-    private static Map<String, String> scalarBlockFixtureReasons(Path golden) {
++    // One method of such a fixture has one reason: its code, and what its detail says. For FIXPOINT_BLOCK, the block's first function; n and a are
++    // the block's n (and R) and A where the catalog's shape gives them, or -1. For UNKNOWN_EXTERNAL, the callee's id.
++    private record Expected(String code, String detail, long n, long a) {}
++
++    private static final Pattern BLOCK_DETAIL = Pattern.compile("(.+): n=(\\d+), R=(\\d+), N=(\\d+), Q=(\\d+), P=(\\d+), A=(\\d+)");
++
++    // Section 7: the detail names the first function and gives n, R, N, Q, P and A, and the block is above
++    // J / 16,384 + N / 16,384 + Q / 8,388,608 + P / 1,048,576 + A / 131,072 <= 1, J = nR.
++    private static void assertBlockDetail(Expected expected, Optional<String> detail, String where) {
++        Matcher d = BLOCK_DETAIL.matcher(detail.orElse(""));
++        assertTrue(d.matches(), where + ": the detail is " + detail);
++        assertEquals(expected.detail(), d.group(1), where + ": the block's first function");
++        BigInteger[] v = new BigInteger[7];
++        for (int i = 2; i <= 7; i++) {
++            v[i - 1] = new BigInteger(d.group(i));
++        }
++        BigInteger sum = v[1].multiply(v[2]).add(v[3]).multiply(BigInteger.valueOf(512)).add(v[4]).add(v[5].multiply(BigInteger.valueOf(8)))
++                .add(v[6].multiply(BigInteger.valueOf(64)));
++        assertTrue(sum.compareTo(BigInteger.valueOf(8_388_608)) > 0, where + ": the counts of the detail lie within the bound: " + detail);
++        if (expected.n() >= 0) {
++            assertEquals(BigInteger.valueOf(expected.n()), v[1], where + ": n");
++            assertEquals(BigInteger.valueOf(expected.n()), v[2], where + ": R");
++            assertEquals(BigInteger.valueOf(expected.a()), v[6], where + ": A");
++        }
++    }
++
++    private static Map<String, Expected> scalarBlockFixtureReasons(Path golden) {
+         String file = golden.getFileName().toString();
+         String stem = file.replace(".ir.json", "");
+         String owner = "ownership." + stem + (golden.startsWith("kotlinc") ? "Kt" : "");
+         return switch (file) {
+             case "MutualBoundLocalsChgPast.ir.json", "MutualBoundLocalsRoPast.ir.json", "MutualBoundOutputsPast.ir.json" ->
+-                    Map.of(owner + "#run(II)I", "FIXPOINT_BLOCK");
++                    Map.of(owner + "#run(II)I", new Expected("FIXPOINT_BLOCK", owner + ".run.loop0", -1, -1));
+             case "MutualBoundRingMaxPast.ir.json" -> scalarRingReasons(owner, 32, 50);
+             case "MutualBoundWidePast.ir.json" -> scalarRingReasons(owner, 24, 61);
+             case "MutualBoundWideParamsPast.ir.json" -> scalarRingReasons(owner, 6, 140);
+@@ -52,13 +89,15 @@ class GoldenDocumentsTest {
+         };
+     }
+ 
+-    private static Map<String, String> scalarRingReasons(String owner, int members, int parameters) {
+-        Map<String, String> reasons = new HashMap<>();
++    private static Map<String, Expected> scalarRingReasons(String owner, int members, int parameters) {
++        Map<String, Expected> reasons = new HashMap<>();
+         String descriptor = "(" + "I".repeat(parameters) + ")I";
++        // A member is one function with one call and one result: n = R = members, A = members x parameters squared.
++        Expected member = new Expected("FIXPOINT_BLOCK", owner + ".f0", members, (long) members * parameters * parameters);
+         for (int i = 0; i < members; i++) {
+-            reasons.put(owner + "#f" + i + descriptor, "FIXPOINT_BLOCK");
++            reasons.put(owner + "#f" + i + descriptor, member);
+         }
+-        reasons.put(owner + "#entry(II)I", "UNKNOWN_EXTERNAL");
++        reasons.put(owner + "#entry(II)I", new Expected("UNKNOWN_EXTERNAL", owner + "#f0" + descriptor, -1, -1));
+         return reasons;
+     }
+ 
+@@ -87,18 +126,29 @@ class GoldenDocumentsTest {
+             assertEquals(doc.methods().stream().map(Ir.Method::id).toList(), c.manifest().methods().stream().map(Manifest.Entry::id).toList(), f.toString());
+             Map<String, Manifest.Entry> byId = new HashMap<>();
+             c.manifest().methods().forEach(x -> byId.put(x.id(), x));
+-            Map<String, String> fixtureReasons = scalarBlockFixtureReasons(dir.relativize(f));
++            Map<String, Expected> fixtureReasons = scalarBlockFixtureReasons(dir.relativize(f));
++            Map<String, List<String>> through = new HashMap<>(); // a scalar method rejected through its callees, to the methods its reasons name
+             assertTrue(byId.keySet().containsAll(fixtureReasons.keySet()), () -> f + " is missing scalar block fixture methods");
+             for (int k = 0; k < doc.methods().size(); k++) {
+                 Ir.Method m = doc.methods().get(k);
+                 Manifest.Entry e = c.manifest().methods().get(k);
+-                String fixtureReason = fixtureReasons.get(m.id());
+-                if (fixtureReason != null) {
++                Expected expected = fixtureReasons.get(m.id());
++                if (expected != null) {
+                     String where = f + ": " + m.id();
+                     assertTrue(m instanceof Ir.Lifted l && scalar(l), where);
+                     Manifest.Rejected rejected = assertInstanceOf(Manifest.Rejected.class, e, where);
+-                    assertTrue(rejected.reasons().stream().anyMatch(r -> r.code().equals(fixtureReason)),
+-                            () -> where + " expected " + fixtureReason + ", got " + rejected.reasons());
++                    // the fixture's header: the set of codes is this one code; sections 7 and 8: one block, or one call, so one reason
++                    assertEquals(1, rejected.reasons().size(), () -> where + " expected " + expected.code() + " alone, got " + rejected.reasons());
++                    Ir.Reason only = rejected.reasons().get(0);
++                    assertEquals(expected.code(), only.code(), () -> where + " expected " + expected.code() + ", got " + rejected.reasons());
++                    assertEquals(Optional.empty(), only.at(), where);
++                    if (expected.code().equals("FIXPOINT_BLOCK")) {
++                        assertEquals(Optional.empty(), only.line(), where + ": FIXPOINT_BLOCK has no line");
++                        assertBlockDetail(expected, only.detail(), where);
++                    } else {
++                        assertEquals(Optional.of(expected.detail()), only.detail(), where + ": the callee");
++                        assertTrue(only.line().isPresent(), where + ": the line of the call");
++                    }
+                 }
+                 methods++;
+                 switch (m) {
+@@ -108,20 +158,20 @@ class GoldenDocumentsTest {
+                     }
+                     case Ir.Lifted l -> {
+                         if (scalar(l) && e instanceof Manifest.Rejected rejected) {
+-                            if ("FIXPOINT_BLOCK".equals(fixtureReason)) {
+-                                oversized++;
++                            assertFalse(rejected.reasons().isEmpty(), m.id());
++                            if (expected != null && expected.code().equals("FIXPOINT_BLOCK")) {
++                                oversized++; // its one reason is judged above
+                             } else {
++                                // no reason of its own, so it is rejected through its callees only: UNKNOWN_EXTERNAL:<callee id> for each call of a rejected method
+                                 closed++;
+-                            }
+-                            assertFalse(rejected.reasons().isEmpty(), m.id());
+-                            for (Ir.Reason why : rejected.reasons()) {
+-                                if ("FIXPOINT_BLOCK".equals(why.code())) {
+-                                    assertEquals("FIXPOINT_BLOCK", fixtureReason, () -> f + ": " + m.id() + " has unexpected " + why);
+-                                    continue;
++                                List<String> names = new ArrayList<>();
++                                for (Ir.Reason why : rejected.reasons()) {
++                                    assertEquals("UNKNOWN_EXTERNAL", why.code(), () -> f + ": " + m.id() + " has unexpected " + why);
++                                    String callee = why.detail().orElseThrow(() -> new AssertionError(m.id() + ": a reason without the callee's id"));
++                                    assertTrue(byId.get(callee) instanceof Manifest.Rejected, m.id() + " names " + callee + ", which the document does not reject");
++                                    names.add(callee);
+                                 }
+-                                assertEquals("UNKNOWN_EXTERNAL", why.code(), m.id());
+-                                String callee = why.detail().orElseThrow(() -> new AssertionError(m.id() + ": a reason without the callee's id"));
+-                                assertTrue(byId.get(callee) instanceof Manifest.Rejected, m.id() + " names " + callee + ", which the document does not reject");
++                                through.put(m.id(), names);
+                             }
+                         } else if (scalar(l)) {
+                             Manifest.Accepted a = (Manifest.Accepted) e;
+@@ -150,6 +200,43 @@ class GoldenDocumentsTest {
+                     }
+                 }
+             }
++            // Section 8: S* is the largest set. A method outside it for its callees reaches, by the methods its reasons name, one that is rejected for
++            // a reason of its own; methods that only name each other are a callable cycle that was dropped.
++            Set<String> grounded = new HashSet<>();
++            for (Manifest.Entry x : c.manifest().methods()) {
++                if (x instanceof Manifest.Rejected && !through.containsKey(x.id())) {
++                    grounded.add(x.id());
++                }
++            }
++            for (boolean grew = true; grew;) {
++                grew = false;
++                for (Map.Entry<String, List<String>> t : through.entrySet()) {
++                    if (!grounded.contains(t.getKey()) && t.getValue().stream().anyMatch(grounded::contains)) {
++                        grounded.add(t.getKey());
++                        grew = true;
++                    }
++                }
++            }
++            for (Map.Entry<String, List<String>> t : through.entrySet()) {
++                assertTrue(grounded.contains(t.getKey()), f + ": " + t.getKey() + " is rejected through " + t.getValue()
++                        + ", and none of them leads to a method rejected for a reason of its own");
++            }
++            // Section 8: an accepted method has callable callees only: accepted entries, or a marker method in S*, whose entry has the entry-only reason alone
++            Set<String> markerModels = new HashSet<>();
++            for (Ir.Method m : doc.methods()) {
++                if (m instanceof Ir.Lifted l && l.marker().isPresent() && byId.get(l.id()) instanceof Manifest.Rejected r
++                        && r.reasons().size() == 1 && r.reasons().get(0).code().equals("UNSUPPORTED_TYPE")) {
++                    markerModels.add(l.id());
++                }
++            }
++            for (Manifest.Entry x : c.manifest().methods()) {
++                if (x instanceof Manifest.Accepted a) {
++                    for (String callee : a.callees()) {
++                        assertTrue(byId.get(callee) instanceof Manifest.Accepted || markerModels.contains(callee),
++                                f + ": " + x.id() + " is accepted and calls " + callee + ", which has no callable model");
++                    }
++                }
++            }
+             // the text is JSON, and its members are in the order of section 8
+             JsonTree.Obj top = (JsonTree.Obj) JsonTree.parse(c.manifestBytes());
+             assertEquals(List.of("schema", "ir_sha256", "methods"), List.copyOf(top.members().keySet()), f.toString());
+@@ -163,6 +250,7 @@ class GoldenDocumentsTest {
+                 + " with references, " + constructors + " accepted constructors, " + closed + " scalar rejected through a callee, " + oversized
+                 + " scalar rejected by the mutual-block bound), no manifest for " + noManifest.size());
+         assertTrue(constructors > 0, "M4 goldens exercise the constructor result and receiver rules");
++        assertTrue(oversized > 0, "C2-T1x's goldens exercise the mutual-block bound");
+         // A document that docs/naming.md refuses a name in has no manifest, which is what the emitter does too: none of the goldens is such a document
+         assertEquals(List.of(), noManifest);
+     }

@@ -1,0 +1,276 @@
+# Review M3-T2: the cases both tools/Probe.java (the pinned JVM, hand-made bytecode) and tools/Runtime.lean (lean/AchatesExec) answer.
+# <probe> <int args...>: one answer; sum <probe> <lo> <hi>: acc = acc * 31 + probe(v) over lo..hi, wrapping (the exhaustive narrowings).
+# round trips through a one-element array: the store narrows, the load widens (bastore into boolean[] keeps the low bit)
+zrt 0
+zrt 1
+zrt 2
+zrt 3
+zrt -1
+zrt -2
+zrt 254
+zrt 255
+zrt 65537
+zrt -2147483647
+zrt 2147483647
+brt 0
+brt 1
+brt 127
+brt 128
+brt 129
+brt 254
+brt 255
+brt 256
+brt -1
+brt -127
+brt -128
+brt -129
+brt -256
+brt 2147483647
+brt -2147483648
+brt 65408
+crt 0
+crt 1
+crt 32767
+crt 32768
+crt 65535
+crt 65536
+crt 65537
+crt -1
+crt -32768
+crt -65536
+crt 2147483647
+crt -2147483648
+crt 1114111
+srt 0
+srt 32767
+srt 32768
+srt 65535
+srt 65536
+srt -1
+srt -32768
+srt -32769
+srt 2147483647
+srt -2147483648
+srt 98303
+irt 0
+irt -2147483648
+irt 2147483647
+lrt 0
+lrt 1
+lrt -1
+lrt 2147483647
+lrt -2147483648
+lrt 65536
+# the narrowing conversions inside a body
+i2b 0
+i2b 127
+i2b 128
+i2b 255
+i2b 256
+i2b -1
+i2b -128
+i2b -129
+i2b 2147483647
+i2b -2147483648
+i2b 1000000007
+i2s 32767
+i2s 32768
+i2s 65535
+i2s 65536
+i2s -32769
+i2s 2147483647
+i2s -2147483648
+i2s 1000000007
+i2c 65535
+i2c 65536
+i2c -1
+i2c -32768
+i2c -65536
+i2c 2147483647
+i2c -2147483648
+i2c 1000000007
+# ireturn in a method that returns byte, short, char, boolean (toByte, toShort, toChar, toBool)
+retB 200
+retB -129
+retB 384
+retB 2147483647
+retS 40000
+retS -40000
+retS 65537
+retS -2147483648
+retC -1
+retC 70000
+retC -32768
+retC 2147483647
+retZ 2
+retZ 3
+retZ -1
+retZ -2
+retZ 2147483647
+# a byte, short or char parameter entering the body (ofByte, ofShort, ofChar), the argument narrowed by the caller
+argB -56
+argB 127
+argB -128
+argB 200
+argS -25536
+argS 32767
+argS -32768
+argS 40000
+argC 65535
+argC 32768
+argC 0
+argC -1
+# the reference is tested before the index
+nullLoad 0
+nullLoad -1
+nullLoad 2147483647
+nullLoad -2147483648
+nullStore 0 1
+nullStore -1 2
+nullStore 5 300
+alenNull 0
+alenNull -1
+nullRow 0
+nullRow -1
+# the index test on arrays of length 0, 1, 2 and 3
+load 0 0
+load 0 -1
+load 0 2147483647
+load 1 0
+load 1 1
+load 1 -1
+load 1 -2147483648
+load 2 1
+load 2 2
+load 3 2
+load 3 3
+load 3 -1
+load 3 2147483647
+store 0 0 5
+store 1 0 5
+store 1 1 5
+store 1 -1 5
+store 3 2 -7
+store 3 3 -7
+store 3 -2147483648 -7
+store 2 1 2147483647
+frame 3 0 1 9
+frame 3 2 2 9
+frame 3 1 0 9
+frame 3 3 0 9
+frame 3 0 3 9
+twice 2 1 5 6
+twice 2 0 -1 0
+twice 1 1 5 6
+lstore 2 1 7
+lstore 2 1 -7
+lstore 2 2 7
+lstore 0 0 7
+# newarray: the count, the length, the zero of each type
+alen 0
+alen 1
+alen 7
+alen -1
+alen -2147483648
+newZ 1
+newZ 0
+newZ -1
+newB 2
+newB -5
+newC 1
+newC 0
+newS 3
+newS -2147483648
+newJ 1
+newJ 0
+newJ -1
+# multianewarray: every count tested first (also below a zero), then the shape; rows are different objects; a null row
+multiLen 2 3
+multiLen 0 3
+multiLen 0 0
+multiLen 0 -1
+multiLen -1 0
+multiLen 2 -1
+multiLen -1 -1
+multiLen 3 0
+multiLenJ3 2 1 2
+multiLenJ3 0 1 -1
+multiLenJ3 1 0 -1
+multiLenJ3 1 0 0
+multiLenJ3 2 3 -1
+# the operation alone, without the IR's check.newsize steps: its own test of every count (docs/naming.md, "Arrays (M3)"). Only
+# counts whose wrong answer is finite: with the test dropped, `new int[2][-1]` would build two rows of 2^31 cells (the run dies, nothing
+# to diff); `new int[0][-1]` answers 0 where the JVM throws
+multiBare 2 3
+multiBare 0 -1
+multiBare -1 3
+multiBare -1 -1
+multiBareJ3 2 1 2
+multiBareJ3 1 0 -1
+multiBareJ3 0 1 -1
+multiBareJ3 -1 0 0
+multiLenJ3 -1 2 2
+multiLenJ3 0 -1 2
+multiRow 2 3 0
+multiRow 2 3 1
+multiRow 2 3 2
+multiRow 2 3 -1
+multiRow 2 0 1
+multiRow 0 3 0
+multiElem 2 3 1 2
+multiElem 2 3 1 3
+multiElem 2 3 2 0
+multiElem 2 3 -1 0
+multiElem 2 3 0 -1
+multiElem 1 0 0 0
+multiElem 0 5 0 0
+multi3 2 3 4 1 2
+multi3 2 3 4 1 3
+multi3 2 3 4 2 0
+multi3 2 3 0 1 2
+multi3 2 0 4 1 0
+multi3 2 0 4 0 0
+zmulti 1 1 0 0
+zmulti 2 3 1 2
+zmulti 2 3 1 3
+bmulti 1 1 0 0
+bmulti 1 1 0 1
+cmulti 1 1 0 0
+cmulti 1 1 1 0
+smulti 2 2 1 1
+smulti 2 2 1 2
+rowNull 1 0
+rowNull 1 -1
+rowNull 2 5
+rowNull 0 0
+rowStore 1 0 9
+rowStore 2 1 -9
+rowStore 2 2 9
+rowStore 2 -1 9
+rowStore 0 0 9
+rows 2 3 9
+rows 2 1 -9
+rows 1 1 9
+rows 2 0 9
+isnull 0
+isnull 1
+isnull -1
+# a zero count above a huge one: the JVM allocates nothing below a zero (JVMS 6.5 multianewarray); tools/Strict.lean asks the model
+zeroOuter 0 2147483647
+zeroOuter3 3 0 2147483647
+zeroOuter3 0 2147483647 2147483647
+# exhaustive: every 16-bit pattern and beyond for the narrow stores, loads, conversions and boundaries; every byte for byte[]
+sum zrt -300 300
+sum brt -70000 70000
+sum crt -70000 70000
+sum srt -70000 70000
+sum i2b -70000 70000
+sum i2s -70000 70000
+sum i2c -70000 70000
+sum retB -70000 70000
+sum retS -70000 70000
+sum retC -70000 70000
+sum retZ -300 300
+sum argB -70000 70000
+sum argS -70000 70000
+sum argC -70000 70000

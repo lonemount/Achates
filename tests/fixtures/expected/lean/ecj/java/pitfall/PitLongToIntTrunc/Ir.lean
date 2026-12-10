@@ -1,0 +1,66 @@
+import AchatesExec.Sem
+
+-- Generated from IR achates-ir/0.1; design m12-t1 sections 1 and 7.
+set_option maxRecDepth 16384
+
+namespace Ir
+
+def «#method0» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#narrow(J)I", params := [{ name := "x", ty := .J, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.conv "l2i" (.load (.local "x")))))], outlines := [] })
+
+def «#method1» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#narrowConst()I", params := [], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.const .I "0")))], outlines := [] })
+
+def «#method2» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#narrowHigh(J)I", params := [{ name := "x", ty := .J, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.conv "l2i" (.binop "lushr" (.load (.local "x")) (.const .I "32")))))], outlines := [] })
+
+def «#method3» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#narrowLow32Mask(J)I", params := [{ name := "x", ty := .J, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.conv "l2i" (.binop "land" (.load (.local "x")) (.const .J "4294967295")))))], outlines := [] })
+
+def «#method4» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#narrowMaxPlusOne()I", params := [], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.const .I "-2147483648")))], outlines := [] })
+
+def «#method5» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#narrowPlusInt(JI)I", params := [{ name := "x", ty := .J, nullable := false, unsigned := false, kind := .ordinary }, { name := "y", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.binop "iadd" (.conv "l2i" (.load (.local "x"))) (.load (.local "y")))))], outlines := [] })
+
+def «#method6» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#narrowSum(JJ)I", params := [{ name := "x", ty := .J, nullable := false, unsigned := false, kind := .ordinary }, { name := "y", ty := .J, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.conv "l2i" (.binop "ladd" (.load (.local "x")) (.load (.local "y"))))))], outlines := [] })
+
+def «#method7» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#roundTrip(J)J", params := [{ name := "x", ty := .J, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .J, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.conv "i2l" (.conv "l2i" (.load (.local "x"))))))], outlines := [] })
+
+def «#method8» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLongToIntTrunc#roundTripMasked(J)J", params := [{ name := "x", ty := .J, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .J, nullable := false, unsigned := false }, locals := [], body := [(.ret (some (.binop "land" (.conv "i2l" (.conv "l2i" (.load (.local "x")))) (.const .J "4294967295"))))], outlines := [] })
+
+def doc : _root_.Sem.Ir.Doc := {
+  methods := [«#method0», «#method1», «#method2», «#method3», «#method4», «#method5», «#method6», «#method7», «#method8»]
+  classes := []
+  constants := []
+}
+
+def sha256 : _root_.String := "0e50f619100fa3c87b0c78de29626c0b8c3159bf6d3ffcb5cd35a705598c77b0"
+
+def entries : _root_.List (_root_.String × _root_.List _root_.Nat × _root_.List _root_.Sem.Word) :=
+  _root_.List.flatten [ []
+
+  , [("pitfall.PitLongToIntTrunc#narrow(J)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#narrowConst()I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#narrowHigh(J)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#narrowLow32Mask(J)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#narrowMaxPlusOne()I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#narrowPlusInt(JI)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#narrowSum(JJ)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#roundTrip(J)J", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLongToIntTrunc#roundTripMasked(J)J", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  ]
+
+end Ir

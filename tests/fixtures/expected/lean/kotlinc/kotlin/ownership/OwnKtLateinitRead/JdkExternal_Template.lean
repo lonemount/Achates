@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.jvm.internal.Intrinsics#throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtLateinitRead#first()I at=11 line=30
+-- model: user supplies receiver, types, reads and writes

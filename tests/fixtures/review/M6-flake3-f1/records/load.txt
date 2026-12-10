@@ -1,0 +1,31 @@
+# M6-flake3-f1 review, round 1 (reviewer, 2026-10-20): the held case under load on lane L1 (nproc 2, cpuset 8,10,
+# cpu.max 200000 100000), the branch's probe (2afbd5ff, implementation 51d67ab7) against main's (no change on mutation/ since
+# the merge base 53511791). Measurements, not fixtures: the set's check 1 is the deterministic form of the same defect.
+#
+# The case: NativeTraceProbe held-trace <record> psi-<form> java -Xint ... NativeTraceProbe psi-held-open <fifo> <mode>, launched
+# with the test's java(...) words. Busy loops: `(while :; do :; done) &` x N in this container (its quota caps them at the lane's
+# two cores), 5-10 s warm-up, killed after. Drivers: build/rv-flake3/{held.sh,loaded.sh,stamp.py,sweep.sh,slow.sh} (scratch).
+# Times are the driver's wall seconds; "ready" is when the driver printed the tracee's trace-ready line (the branch prints it on
+# arrival; main prints it after its checks). Load: /proc/loadavg's first field when the run began (host-wide).
+
+loops  form         probe   load   exit  seconds  what ended it
+0      file         branch  5.8    0     0.905    complete
+0      file         main    5.8    0     0.897    complete
+0      gone-nested  branch  5.8    0     1.328    complete
+0      gone-nested  main    5.8    0     1.305    complete
+12     gone-nested  branch  9.29   0     8.117    complete
+24     gone-nested  branch  11.65  0     10.019   complete
+32     gone-nested  branch  13.71  0     15.49    complete (ready at 12.96)
+32     gone-nested  main    19.14  0     19.13    complete
+48     gone-nested  branch  16.35  2     22.524   "held probe deadline waiting for trace-ready line (20 s)"
+48     gone-nested  main    30.93  0     26.228   complete
+48     file         branch  16.81  0     15.29    complete (ready at 12.69)
+48     file         main    27.25  0     21.29    complete
+
+# Without load, the tracee started by /bin/sh after N traced runs of /bin/sleep 0.5 (build/rv-flake3/slow.sh; check 1's form):
+steps  form         probe   exit  seconds  what ended it
+38     file         branch  0     19.966   complete
+39     file         branch  2     20.231   "held probe deadline waiting for trace-ready line (20 s)"
+42     file         branch  2     20.141   "held probe deadline waiting for trace-ready line (20 s)"
+42     file         main    0     22.032   complete (the record: 42 execve rows of /bin/sleep, then the FIFO's one row)
+60     gone-nested  main    0     31.738   complete

@@ -1,0 +1,27 @@
+--- a/tests/fixtures/CATALOG.md
++++ b/tests/fixtures/CATALOG.md
+@@ -591,4 +591,24 @@
+ | `OwnKtOpenClass` | A: an `open class` with ordinary properties (private fields, accessors): `getLevel`/`setLevel` final (`exact`), `open var step` (`cha`), nothing extends it, so a leaf class. **Was `R:UNSUPPORTED_TYPE` and M6**; since the leaf rule the reject is `OwnTypeLeafExtended.kt` (M4-F9) | M4 | K | written |
+ | `OwnKtSafeCallField` | A/R per `docs/ownership.md`: `a?.length` on an `IntArray?` parameter | M6 | K | planned |
++
++### 3.14 Access paths and callee models (M3-F1)
++
++Entries for the two rules of `docs/ownership.md` section 6 that section 3's first list (written before the rules) has no table for: `access-paths` and `callee-models`. All are static methods over array parameters.
++
++| Name | Feature | M | Lang | Status |
++|---|---|---|---|---|
++| `OwnPathStillValid` | A: a path survives a store into another slot, a dead path, a scalar write | M3 | J·K | written |
++| `OwnIndexLenParam` | A: `m[m.length - 1][0] = x`, `m[a.length & 1]`, section 11 example 9 `twoParams` (Kotlin without `last`: `m.size` of an `Array<IntArray>` is a `checkcast`) | M3 | J·K | written |
++| `OwnStaleRowMove` | R:AMBIGUOUS_PATH: `t = m[0]; m[0] = new int[2]; t[0] = 1;` | M3 | J·K | written |
++| `OwnStaleIndexInc` | R:AMBIGUOUS_PATH: `t = m[i]; i++; t[0] = 1;` | M3 | J·K | written |
++| `OwnStaleMayEqual` | R:AMBIGUOUS_PATH: `t = m[i]; m[j] = new int[2]; t[0] = 1;` | M3 | J·K | written |
++| `OwnStaleDeepPath` | R:AMBIGUOUS_PATH: `t = c[0][1]; c[0] = new int[2][2]; t[0] = 1;` | M3 | J | written |
++| `OwnIndexLenRow` | R:AMBIGUOUS_PATH: `n[t.length & 1]` with `t` a row | M3 | J·K | written |
++| `OwnMoveSlotLen` | R:AMBIGUOUS_PATH: `m[t.length & 1] = t` | M3 | J·K | written |
++| `OwnLenReassigned` | R:AMBIGUOUS_PATH: `t = m[a.length & 1]; a = b; t[0] = 1;` | M3 | J·K | written |
++| `OwnUsedAfterLen` | R:AMBIGUOUS_PATH: the join of `twoParams` and `return x.length` | M3 | J·K | written |
++| `OwnCalleeAccepted` | A: calls of methods that have a model, a mutual recursion | M3 | J·K | written |
++| `OwnCalleeRejected` | R:UNKNOWN_EXTERNAL: a call of a method rejected for `NULL_ELEMENTS`, and a call of that caller | M3 | J·K | written |
++| `OwnCalleeAfterNpe` | R:UNKNOWN_EXTERNAL: a call after a certain NPE, a call in the dead arm of a null test; the same shape with an accepted callee is an `A:` part | M3 | J·K | written |
+
+ ### 3.15 Kotlin near-misses of M4's rules (M6-F4)

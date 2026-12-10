@@ -1,0 +1,26 @@
+# M5-T2c round 1: the CLI (lint, build, ir, extract, check, lean, and with --deep diff and evidence) on the fixtures and probes of this
+# directory and on review/M5-T2a's listings (assembled by its tools/Words2a.java); the trusted validator and emitter from the install's lib.
+cli
+status milestone
+path tests/fixtures/review/M5-T2a
+path tests/fixtures/review/M2-T6a/tools/JdkTemplate.java
+# the template of every golden against the text (tools/Review2c.java templates): the IR, manifest and Lean goldens
+path tests/fixtures/expected/ir
+path tests/fixtures/expected/manifest
+path tests/fixtures/expected/lean
+# the fixtures here (they wait for the JDK tasks; run.sh passes --with-waiting)
+fixture tests/fixtures/review/M5-T2c/JdkPaths.java
+fixture tests/fixtures/review/M5-T2c/JdkObjects.java
+fixture tests/fixtures/review/M5-T2c/JdkIndexPaths.java
+# achates lean writes the package around the emitter's files: the lakefile names lean/, the toolchain is copied from it
+path lean/lakefile.toml
+path lean/lean-toolchain
+fixture tests/fixtures/review/M5-T2c/JdkRefusedCallers.java
+fixture tests/fixtures/review/M5-T2c/JdkRefusedRaw.asm
+# round 2, F4
+fixture tests/fixtures/review/M5-T2c/JdkRefusedUnverified.asm
+# --deep, F3: scripts/build-generated.sh on review/M2-T1a's Calls2 (achates fixtures lean, the runtime's build, lake build of the package)
+path scripts/build-generated.sh
+path scripts/memo.sh
+fixture tests/fixtures/review/M2-T1a/Calls2.java
+path lean

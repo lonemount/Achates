@@ -1,0 +1,80 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnReturnFieldOfParamKt#nestedW(Lownership/Cell;)[I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"c","type":"Lownership/Cell;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lownership/Box;"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"c"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":20},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"c"},"class":"ownership.Cell","name":"b"}},"line":20},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":20},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"ownership.Box","name":"w"}},"line":20},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":20}
+      ]
+    },
+    {
+      "id": "ownership.OwnReturnFieldOfParamKt#viaLocal(Lownership/Box;)[I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"o","type":"Lownership/Box;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"o"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":23},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"o"},"class":"ownership.Box","name":"w"}},"line":23},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":23},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t"}},"line":24}
+      ]
+    },
+    {
+      "id": "ownership.OwnReturnFieldOfParamKt#wOf(Lownership/Box;)[I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"o","type":"Lownership/Box;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"o"}},
+        {"k":"check.nonnull","place":{"k":"local","name":"o"},"line":18},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"o"},"class":"ownership.Box","name":"w"}},"line":18},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":18}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "ownership.Box",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":false,"nullable":false,"unsigned":false},
+        {"name":"w","type":"[I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "ownership.Cell",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"b","type":"Lownership/Box;","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

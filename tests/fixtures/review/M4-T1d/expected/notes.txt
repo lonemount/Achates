@@ -1,0 +1,14 @@
+# The prototype's differences from the product (tools/judge1d.py, step 4), pinned line by line: every `note` that the judge prints
+# must be a line here, and every line here must be printed. A line is `<group> <probe> <method id>: the prototype says <its line>;
+# the product says <its line cut to reads, writes, ret, assumes; a REJECT with its reasons sorted>`. The prototype is not under review.
+#
+# standing: what docs/reviews/M4-T1d.md records ("Notes, no fixture fails"). The prototype takes a static `<init>` for a constructor
+#   (m03b; the product follows docs/ir-spec.md 2.3, decision "M4-T1b"). N1: a method that names an open class and stores a parameter
+#   into a field is UNSUPPORTED_TYPE alone in the product and UNSUPPORTED_TYPE, ALIAS_STORE in the prototype; t06 showed it until
+#   M4-T16c made its `Base` a leaf class, t06b shows it with `Node`, open by its cycle.
+#
+# The group `until-M4-T16d` (M4-T16c's leaf rule, which the prototype had before the checker) held six lines, t01_open_Base and t03
+#   to t07, from M4-T16c's merge of main; at M4-T16d's review each became an agreement and the group was removed (the judge knows
+#   `standing` alone). docs/reviews/M4-T1d.md, "Since M4-T16c", and docs/reviews/M4-T16d.md.
+standing m03b_static_init_with_parameter_named_this p.Box#<init>(Lp/Box;)V: the prototype says ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom]; the product says ACCEPT reads=[] writes=[this] ret=void assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom]
+standing t06b_open_cycle_local_stops_the_analysis p.G#typeThenAlias(Lp/Box;[I)V: the prototype says REJECT [ALIAS_STORE@1293, UNSUPPORTED_TYPE:Lp/Node;]; the product says REJECT [UNSUPPORTED_TYPE:Lp/Node;]

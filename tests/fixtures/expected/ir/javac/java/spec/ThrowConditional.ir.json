@@ -1,0 +1,234 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.Counter#add(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/Counter;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"d"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"throw","class":"java.lang.IllegalArgumentException","line":49}
+          ],
+          "else": [],
+          "line": 49
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":50},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Counter","name":"n"}},"line":50},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":50},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Counter","name":"n"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"d"}}},"line":50},
+        {"k":"return","line":51}
+      ]
+    },
+    {
+      "id": "spec.Counter#addChecked(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/Counter;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":53},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Counter","name":"n"}},"line":53},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1000"}},
+          "then": [
+            {"k":"throw","class":"java.lang.UnsupportedOperationException","line":53}
+          ],
+          "else": [],
+          "line": 53
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":54},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Counter","name":"n"}},"line":54},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":54},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Counter","name":"n"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"d"}}},"line":54},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":55},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Counter","name":"n"}},"line":55},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t3"}},"line":55}
+      ]
+    },
+    {
+      "id": "spec.ThrowConditional#checkedStore([III)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"throw","class":"java.lang.IllegalArgumentException","line":24}
+          ],
+          "else": [],
+          "line": 24
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":25},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"throw","class":"java.lang.ArrayIndexOutOfBoundsException","line":25}
+          ],
+          "else": [],
+          "line": 25
+        },
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":26},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":26},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":26},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":27},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":27},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":27},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":27}
+      ]
+    },
+    {
+      "id": "spec.ThrowConditional#clamp(III)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"lo","type":"I","nullable":false,"unsigned":false},
+        {"name":"hi","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"lo"}},"right":{"k":"load","place":{"k":"local","name":"hi"}}},
+          "then": [
+            {"k":"throw","class":"java.lang.IllegalArgumentException","line":34}
+          ],
+          "else": [],
+          "line": 34
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"lo"}}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"lo"}},"line":35}
+          ],
+          "else": [],
+          "line": 35
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"hi"}}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":37}
+          ],
+          "else": [],
+          "line": 36
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"hi"}},"line":36}
+      ]
+    },
+    {
+      "id": "spec.ThrowConditional#divide(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"throw","class":"java.lang.ArithmeticException","line":30}
+          ],
+          "else": [],
+          "line": 30
+        },
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":31},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":31}
+      ]
+    },
+    {
+      "id": "spec.ThrowConditional#scan([I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"i","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":40},
+        {
+          "k": "block",
+          "id": 0,
+          "body": [
+            {
+              "k": "loop",
+              "id": 1,
+              "body": [
+                {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":40},
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"alen","array":{"k":"local","name":"a"}}},
+                  "then": [
+                    {"k":"break","target":1}
+                  ],
+                  "else": [],
+                  "line": 40
+                },
+                {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":41},
+                {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":41},
+                {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":41},
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+                  "then": [
+                    {"k":"break","target":0}
+                  ],
+                  "else": [],
+                  "line": 41
+                },
+                {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":40}
+              ]
+            },
+            {"k":"return","line":43}
+          ]
+        },
+        {"k":"throw","class":"java.lang.IllegalStateException","line":41}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.Counter",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"n","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

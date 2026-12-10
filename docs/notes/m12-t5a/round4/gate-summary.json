@@ -1,0 +1,34 @@
+{
+  "checkpoint": "13690edf8",
+  "command": "make gate",
+  "exit": 2,
+  "passed_rows": 43,
+  "failed_rows": 1,
+  "cancelled_rows": 2,
+  "failed_set": "M12-T4",
+  "owner": "reviewer",
+  "reason": "Authorized F8 header line moves the exact-text expectation at tests/fixtures/review/M12-T4/tools/goldens4.py:279-282.",
+  "cancelled": [
+    "gradle build",
+    "build of generated code"
+  ],
+  "cancellation_source": "scripts/gate.sh:242-248,444-460: unfinished steps are cancelled when another step fails.",
+  "wall_seconds": 711.1,
+  "cpu_seconds": 2761.3,
+  "load_factor": 1.0,
+  "judged_cpu_seconds": 2761.3,
+  "cpu_share_seconds": 2400.0,
+  "wall_limit_seconds": 1800.0,
+  "initial_load_1m": 1.44,
+  "final_load_1m": 7.71,
+  "wall_limit_ended_steps": [],
+  "step_cap_failures": [],
+  "stall_diagnostic": {
+    "step": "gradle build",
+    "message": "under 1 CPU second in 120 seconds",
+    "classification": "Diagnostic, not a step result. Gradle client waits for a detached daemon; active workers were observed advancing during the run. No MutationNativeTraceTest failure identified.",
+    "source": "scripts/GateSupervisor.java:299-301; scripts/gate.sh:444-460"
+  },
+  "request_basis": "Continuation brief step 9: only failed test row is the reviewer-owned text expectation moved solely by the intended change. This is not a passing or budget-only gate.",
+  "rerun": false
+}

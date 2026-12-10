@@ -1,0 +1,12 @@
+# M12-T5c review plant: a call's result and write-backs are bound in reverse order (the written result bound to the wrong component).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1156,7 +1156,7 @@
+             wbs.add(wb);
+             binders.add(wb);
+         }
+-        String binder = binders.isEmpty() ? "_" : binders.size() == 1 ? binders.get(0) : "(" + String.join(", ", binders) + ")";
++        String binder = binders.isEmpty() ? "_" : binders.size() == 1 ? binders.get(0) : "(" + String.join(", ", binders.reversed()) + ")";
+         // The binders have the callee's declared types; write-backs restore each caller view's type.
+         for (int j = 0; j < writes.size(); j++) {
+             Ir.Expr arg = call.args().get(writes.get(j));

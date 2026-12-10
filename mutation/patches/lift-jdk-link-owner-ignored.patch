@@ -1,0 +1,13 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Calls.java b/frontend/lift/src/main/java/achates/lift/Calls.java
+--- a/frontend/lift/src/main/java/achates/lift/Calls.java
++++ b/frontend/lift/src/main/java/achates/lift/Calls.java
+@@ -141,6 +141,9 @@
+         for (int i = 0; i < code.size(); i++) {
+             if (isStatic(code.insns[i]) && !isIntrinsic(code.insns[i], world)) { // the intrinsics of L29 are callees of no run
+                 MethodInsnNode insn = (MethodInsnNode) code.insns[i];
++                var matched = achates.ir.JdkModels.admitted().stream()
++                        .filter(row -> row.id().substring(row.id().indexOf('#') + 1).equals(insn.name + insn.desc)).findFirst();
++                if (matched.isPresent()) insn.owner = World.internal(matched.get().id().substring(0, matched.get().id().indexOf('#')));
+                 if (callee(insn).isPresent() && !insn.name.startsWith("<") && !(world.objects() && identityHash(insn))) {
+                     out.add(site(insn, false, code.offset[i], code.line[i], null));
+                 }

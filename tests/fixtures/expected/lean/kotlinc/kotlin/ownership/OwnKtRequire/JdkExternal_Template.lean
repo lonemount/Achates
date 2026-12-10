@@ -1,0 +1,7 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Object#toString()Ljava/lang/String;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtRequireKt#fail(I)I at=10 line=57
+-- site: caller=ownership.OwnKtRequireKt#need(I)I at=20 line=47
+-- site: caller=ownership.OwnKtRequireKt#needMsg(I)I at=22 line=52
+-- model: user supplies receiver, types, reads and writes

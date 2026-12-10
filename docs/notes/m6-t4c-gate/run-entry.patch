@@ -1,0 +1,26 @@
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -8071,3 +8071,23 @@
+ | Gate | Wall s (budget / limit) | CPU s | Factor | Judged CPU s (share) | Table rows |
+ |---|---:|---:|---:|---:|---:|
+ | PASS (`ae8d603b2`) | 438.7 (600 / 1800) | 1192.5 | 1.00 | 1188.9 (2400) | 155 ok (78 review sets run, 54 memoized) |
++
++## M6-T4c — gate before round 1, RED (2026-10-22)
++
++Builder-trusted, lane T: nproc 4, cpuset 0,2,4,6, Q4/1, 7 GiB;
++nothing else timed beside the once-only foreground gate. Tested
++`94481de23` (main `dae958042` merged cleanly at `35ec2080b`, separate
++rule-5 STATUS audit). Precondition: reviewer preparation `c81eae684`
++and triage's OwnKtNothing evidence regeneration `bb396f700` committed.
++
++`make gate`: FAILED, make exit 2, failing set exit 1; W369.8/1800 s,
++C1096.5/f1.00 = judged1096.5/2400 CPU s. 35 check rows ok, one failed,
++three cancelled; remaining sets not reached. Failed row:
++`review fixtures: M6-T6 FAILED (1) 37.1 1473.1 28.0`.
++Owner: reviewer, that set's step 9 (F6/F8): `sealedIf` and `sealedWhen`
++have AMBIGUOUS_PATH under all three compilers; 37 ok, 3 failed.
++An assertion failure within budget and cap. No repair or rerun, per the
++person's stop rule; task stays in progress before round 1.
++
++Full table, log, exact failing lines and load:
++`docs/notes/m6-t4c-gate.md`, `docs/notes/m6-t4c-gate/`.

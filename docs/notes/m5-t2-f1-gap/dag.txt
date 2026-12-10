@@ -1,0 +1,25 @@
+# GapProbe dag asm|methods|hash <k>, 2026-10-19; main 53511791; k levels, each with two arguments naming the level below: ASM reads it once per entry (its memo), ConstantDynamic.hashCode walks 2^k paths
+$ GapProbe dag asm 1024
+shape=dag k=1024 bytes=13648 action=asm
+outcome=read
+wall ms=16
+$ GapProbe dag methods 1024
+shape=dag k=1024 bytes=13648 action=methods
+outcome=[MethodInfo[id=p.G#f()I, access=9]]
+wall ms=43
+$ GapProbe dag hash 20
+shape=dag k=20 bytes=596 action=hash
+outcome=read; hashCode -905215293 in 16 ms
+wall ms=36
+$ GapProbe dag hash 22
+shape=dag k=22 bytes=622 action=hash
+outcome=read; hashCode -905215293 in 38 ms
+wall ms=57
+$ GapProbe dag hash 24
+shape=dag k=24 bytes=648 action=hash
+outcome=read; hashCode -905215293 in 123 ms
+wall ms=143
+$ GapProbe dag hash 26
+shape=dag k=26 bytes=674 action=hash
+outcome=read; hashCode -905215293 in 460 ms
+wall ms=480

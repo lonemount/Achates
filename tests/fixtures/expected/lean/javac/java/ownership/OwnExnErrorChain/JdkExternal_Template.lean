@@ -1,0 +1,17 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExnErrorChain#jdkAssertion(I)I at=8 line=38
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Error#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExnErrorChain#jdkError(I)I at=8 line=34
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.StackOverflowError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExnErrorChain#jdkStackOverflow(I)I at=8 line=42
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: ownership.Fatal#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExnErrorChain#chain(I)I at=8 line=30
+-- model: user supplies receiver, types, reads and writes

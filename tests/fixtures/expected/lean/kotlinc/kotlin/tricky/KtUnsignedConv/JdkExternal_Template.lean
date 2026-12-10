@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.UnsignedKt#uintToDouble(I)D
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedConvKt#toDouble-WZ4Q5Ns(I)D at=1 line=110
+-- model: user supplies receiver, types, reads and writes

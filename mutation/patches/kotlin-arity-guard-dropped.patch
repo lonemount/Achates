@@ -1,0 +1,22 @@
+diff --git a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+--- a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
++++ b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+@@ -120,7 +120,8 @@ public final class MetadataFacts {
+             if (!matches(fact, parameters, result)) { continue; }
+             List<Flags> flags = new ArrayList<>();
+             for (int i = 0; i < parameters.length; i++) {
+-                flags.add(widen(Flags.NONE, fact.parameters().get(i), parameters[i]));
++                flags.add(i < fact.parameters().size()
++                        ? widen(Flags.NONE, fact.parameters().get(i), parameters[i]) : Flags.NONE);
+             }
+             methods.put(signature, new MethodFlags((method.access & Opcodes.ACC_STATIC) == 0, flags,
+                     fact.result() == null ? Flags.NONE : widen(Flags.NONE, fact.result(), result)));
+@@ -202,6 +203,6 @@ public final class MetadataFacts {
+     private static boolean matches(Candidate fact, Type[] parameters, Type result) {
+-        if (parameters.length != fact.parameters().size()) { return false; }
+-        for (int i = 0; i < parameters.length; i++) {
++        if (parameters.length < fact.parameters().size()) { return false; }
++        for (int i = 0; i < fact.parameters().size(); i++) {
+             if (!matchesType(fact.parameters().get(i), parameters[i].getDescriptor())) { return false; }
+         }
+         return fact.result() == null || matchesType(fact.result(), result.getDescriptor());

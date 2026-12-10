@@ -1,0 +1,64 @@
+== Part A: the kernel (forced orders; the tracer holds each stop under test) ==
+A1c lone exit, read at once: T t; GETREGS orig_rax=60 rax=-38
+A1c then: 39552 exited 0; 39551 exit stop: GETREGS orig_rax=231 rax=-38; 39551 exited 3
+A1 lone exit held, then a sibling's exit_group: T was t, now Z, Tgid 39553; GETREGS refused ESRCH; GETEVENTMSG refused ESRCH; GET_SYSCALL_INFO refused ESRCH; CONT refused ESRCH; T's report pending: termination (si_code 1, status 3)
+A1 then: 39553 exit stop: GETREGS orig_rax=231 rax=-38; 39554 exited 3; 39553 exited 3
+A2 lone exit held, then SIGKILL from outside: T Z; GETREGS refused ESRCH; CONT refused ESRCH
+A2 then: 39555 exit stop: GETREGS orig_rax=0 rax=-512; 39556 killed by signal 9; 39555 killed by signal 9
+A3 group-exit exit stop held, then SIGKILL from outside: T t; GETREGS orig_rax=0 rax=-512
+A3 then: 39557 exit stop: GETREGS orig_rax=231 rax=-38; 39558 exited 3; 39557 exited 3
+A4c single thread raw exit held: GETREGS orig_rax=60 rax=-38; CONT ok
+A4c then: 39559 exited 0
+A4 single thread raw exit held, then SIGKILL: GETREGS orig_rax=60 rax=-38; CONT ok
+A4 then: 39560 exited 0
+A5c T blocked in read
+A5c T (in read) killed by E's exec, its exit stop held: T t; GETREGS orig_rax=0 rax=-512; CONT ok
+A5c then: 39561 exit stop: GETREGS orig_rax=0 rax=-512; 39562 exited 0; 39561 exec stop: GETEVENTMSG 39563; 39561 exit stop: GETREGS orig_rax=231 rax=-38; 39561 exited 0
+A5 T blocked in read
+A5 T (in read) killed by E's exec, its exit stop held, then SIGKILL from outside: T Z; GETREGS refused ESRCH; CONT refused ESRCH
+A5 then: 39564 exit stop: GETREGS orig_rax=0 rax=-512; 39566 exit stop: GETREGS orig_rax=59 rax=-11; 39565 killed by signal 9; 39566 killed by signal 9; 39564 killed by signal 9
+A5pc T blocked in openat (the FIFO, a traced call)
+A5pc T (in a traced FIFO openat) killed by E's exec, its exit stop held: T t; GETREGS orig_rax=257 rax=-512; CONT ok
+A5pc then: 39567 exit stop: GETREGS orig_rax=0 rax=-512; 39568 exited 0; 39567 exec stop: GETEVENTMSG 39569; 39567 exit stop: GETREGS orig_rax=231 rax=-38; 39567 exited 0
+A5p T blocked in openat (the FIFO, a traced call)
+A5p T (in a traced FIFO openat) killed by E's exec, its exit stop held, then SIGKILL from outside: T Z; GETREGS refused ESRCH; CONT refused ESRCH
+A5p then: 39570 exit stop: GETREGS orig_rax=0 rax=-512; 39572 exit stop: GETREGS orig_rax=59 rax=-11; 39571 killed by signal 9; 39572 killed by signal 9; 39570 killed by signal 9
+A6 lone exit stop not received: T's report pending: PTRACE_EVENT_EXIT stop; after the exit_group: pending: termination (si_code 1, status 3)
+A6 then: 39573 exit stop: GETREGS orig_rax=231 rax=-38; 39574 exited 3; 39573 exited 3
+A8 lone exit held, then a sibling's exec: T Z; GETREGS refused ESRCH; CONT refused ESRCH
+A8 then: 39575 exit stop: GETREGS orig_rax=0 rax=-512; 39576 exited 0; 39575 exec stop: GETEVENTMSG 39577; 39575 exit stop: GETREGS orig_rax=231 rax=-38; 39575 exited 0
+A7 first stop received, then SIGKILL: SETOPTIONS refused ESRCH; CONT refused ESRCH; report pending: termination (si_code 2, status 9)
+A7 then: 39578 killed by signal 9
+== Part B: the head's NativeTrace, unchanged, on the crash table (12 runs per row) ==
+B ClassFiles             12 runs, tracer stops: none
+B ControlCheck           12 runs, tracer stops: none
+B KeyCode                12 runs, tracer stops: none
+B ChangedPaths           12 runs, tracer stops: none
+B ShapeCode              12 runs, tracer stops: none
+B KeepCode               12 runs, tracer stops: none
+B NativeDomain           12 runs, tracer stops: none
+B NativeTrace            12 runs, tracer stops: {'STOP: native trace: java.io.IOException: delegation requires a new record in an existing scratch directory': 12}
+B TraceKinds             12 runs, tracer stops: {'read=ptrace 12 errno=3 fd-owner=0': 1}
+B References/check       12 runs, tracer stops: none
+B References/reflective  12 runs, tracer stops: none
+B StoreWalk/list         12 runs, tracer stops: none
+B StoreWalk/empty        12 runs, tracer stops: none
+B StoreWalk/gate-memo    12 runs, tracer stops: none
+B StoreWalk/same         12 runs, tracer stops: none
+B StoreWalk/same-times   12 runs, tracer stops: none
+B StoreWalk/layout       12 runs, tracer stops: none
+B wall 91.1 s, children CPU 195.6 s
+B2 TraceKinds            60 runs beside 20 busy loops: tracer exits {2: 60}; tracer stops: none
+== Part C: a copy that prints (the head's code; added prints and two probe switches) ==
+C1 TraceKinds missing-input, 12 natural runs: tracer exits {2: 12}; exit-stop orig_rax {'202': 156, '60': 12, '231': 12} (60 exit, 231 exit_group, 202 futex, 0 read, 7 poll, 35 nanosleep, 230 clock_nanosleep); per run (exit 60, exit_group 231, all) {(1, 1, 15): 12}; refused requests {'esrch resume 7': 12}
+C2 spin 2 ms before each exit stop's register read, 12 runs (as built, strict): tracer exits {2: 12}; runs stopped at ptrace 12 errno=3: 12; refused requests {'esrch request 12 exitStop true': 12}
+C2 spin 20 ms before each exit stop's register read, 12 runs (as built, strict): tracer exits {2: 12}; runs stopped at ptrace 12 errno=3: 12; refused requests {'esrch request 12 exitStop true': 12}
+C3 the rule as a prototype, spin 0 ms, 12 runs: tracer exits {2: 12}; tracer stops 0; unread exit stops none; records whose rows (pids masked) and end equal one of C1's 1 distinct natural records: 12
+C3 the rule as a prototype, spin 20 ms, 12 runs: tracer exits {2: 12}; tracer stops 0; unread exit stops {'held=false exec-in-group=false': 12}; records whose rows (pids masked) and end equal one of C1's 1 distinct natural records: 12
+== Part D: the domain helper's exec (the copy that prints, every exit stop with its group's pending exec) ==
+D NativeDomain -- /usr/bin/true, 12 runs: tracer exits {0: 12}; tracer stops 0; exit stops by (orig_rax, exec pending in its group) {('202', 'exec-in-group=true'): 192, ('-1', 'exec-in-group=true'): 12, ('231', 'exec-in-group=false'): 12}; per run (during an exec, outside one) {(17, 1): 12}
+probe wall 342.3 s
+
+real	5m42.372s
+user	17m52.813s
+sys	0m30.701s

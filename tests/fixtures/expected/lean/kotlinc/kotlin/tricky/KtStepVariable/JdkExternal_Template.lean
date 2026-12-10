@@ -1,0 +1,30 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.internal.ProgressionUtilKt#getProgressionLastElement(III)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepVariableKt#variableDown(II)I at=29 line=61
+-- site: caller=tricky.KtStepVariableKt#variableUp(II)I at=25 line=55
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.internal.ProgressionUtilKt#getProgressionLastElement(JJJ)J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepVariableKt#variableLong(JJ)J at=29 line=67
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.IntProgression#getFirst()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepVariableKt#variableUntil(II)I at=16 line=73
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.IntProgression#getLast()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepVariableKt#variableUntil(II)I at=22 line=73
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.IntProgression#getStep()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepVariableKt#variableUntil(II)I at=28 line=73
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.RangesKt#step(Lkotlin/ranges/IntProgression;I)Lkotlin/ranges/IntProgression;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepVariableKt#variableUntil(II)I at=11 line=73
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.RangesKt#until(II)Lkotlin/ranges/IntRange;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepVariableKt#variableUntil(II)I at=4 line=73
+-- model: user supplies receiver, types, reads and writes

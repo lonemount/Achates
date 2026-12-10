@@ -1,0 +1,755 @@
+== 0. tools and the two plants
+Note: tests/fixtures/review/M6-G3/step0/r2/tools/G3Judge.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+SF0, against the original:
+  >         // M6-G3 step 0, round 2 (reviewer's plant of SF0, from docs/notes/m6-g3.md alone): in the chain of a decided LiftFailure, a
+  >         // LinkageError is the lifter's answer when no VirtualMachineError stands in the chain or its suppressed exceptions, at any depth.
+  >         boolean lifterAnswer = failure instanceof achates.lift.LiftFailure lift && !lift.internal() && !vmFailure(failure);
+  <             if (!seen.add(cause) || cause instanceof Error || cause instanceof java.io.IOException || cause instanceof UncheckedIOException || cause instanceof InterruptedException) {
+  >             boolean machineError = cause instanceof Error && !(lifterAnswer && cause instanceof LinkageError);
+  >             if (!seen.add(cause) || machineError || cause instanceof java.io.IOException || cause instanceof UncheckedIOException || cause instanceof InterruptedException) {
+  >     }
+  > 
+  >     /** JvmVerifier.hasVmFailure's walk, made again (SF0). */
+  >     static boolean vmFailure(Throwable failure) {
+  >         var seen = Collections.newSetFromMap(new IdentityHashMap<Throwable, Boolean>());
+  >         java.util.Deque<Throwable> todo = new java.util.ArrayDeque<>();
+  >         todo.push(failure);
+  >         while (!todo.isEmpty()) {
+  >             Throwable t = todo.pop();
+  >             if (!seen.add(t)) { continue; }
+  >             if (t instanceof VirtualMachineError) { return true; }
+  >             if (t.getCause() != null) { todo.push(t.getCause()); }
+  >             for (Throwable s : t.getSuppressed()) { todo.push(s); }
+  >         }
+  >         return false;
+UD1, against the original:
+  >                 // M6-G3 step 0, round 2 (reviewer's plant of UD1, from docs/notes/m6-g3.md alone): stop before a character whose
+  >                 // bytes, by ASM 9.10.1's rule (0xxxxxxx one, 110xxxxx two, any other three), run past the entry's end.
+  >                 int lead = bytes[payload.at] & 0xff;
+  >                 if (((lead & 0x80) == 0 ? 1 : (lead & 0xe0) == 0xc0 ? 2 : 3) > payload.limit - payload.at) {
+  >                     break;
+  >                 }
+== 1. cases
+cases: 98
+ok
+cases: 52
+== 2. the judge: control, SF0, UD1, both
+control: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+sf0: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+ud1: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+both: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+-- cases whose cell moves between the four runs, and every round-2 case:
+case | control | sf0 | ud1 | both
+cf1-fieldname-four-bytes-end | M:cut | M:cut | . | .
+cf1-lone-continuation-end | M:cut | M:cut | . | .
+cf1-supplementary-four-bytes-alone | M:cut | M:cut | . | .
+cf1-supplementary-four-bytes-end | M:cut | M:cut | . | .
+cf1-three-byte-lead-end | M:cut | M:cut | . | .
+cf1-two-byte-lead-end | M:cut | M:cut | . | .
+i-f8-inside | . | . | . | .
+i-four-then-two | . | . | . | .
+i-nul-one-byte | . | . | . | .
+i-overlong-a | . | . | . | .
+l-callee-verify | END | M:L12 | END | M:L12
+l-circular | END | M:L12 | END | M:L12
+l-final-super | END | M:L12 | END | M:L12
+l-itf-as-super | END | M:L12 | END | M:L12
+l-missing-itf | END | M:L12 | END | M:L12
+l-missing-super | END | M:L12 | END | M:L12
+l-verify-49 | END | M:L12 | END | M:L12
+l-verify-49-verdict | END | x2:L12 | END | x2:L12
+l-verify-52 | END | M:L12 | END | M:L12
+p-callee-cf2 | . | . | . | .
+p-itf-cf2 | . | . | . | .
+p-super-cf2 | . | . | . | .
+s-empty | doc | doc | doc | doc
+s-standard-mixed | doc | doc | doc | doc
+u-80-80-last-52 | M:cut | M:cut | . | .
+u-80-last-52 | M:cut | M:cut | . | .
+u-bf-alone-52 | M:cut | M:cut | . | .
+u-c0-alone-52 | M:cut | M:cut | . | .
+u-c3-last-47 | M:cut | M:cut | . | .
+u-c3-last-52 | M:cut | M:cut | . | .
+u-c3-last-callee-52 | M:cut | M:cut | . | .
+u-c3-last-entry-47 | M:cut | M:cut | . | .
+u-e0-80-alone-52 | M:cut | M:cut | . | .
+u-e2-82-last-52 | M:cut | M:cut | . | .
+u-e2-alone-last-52 | M:cut | M:cut | . | .
+u-f0-9f-last-52 | M:cut | M:cut | . | .
+u-f0-alone-52 | M:cut | M:cut | . | .
+u-f8-81-last-52 | M:cut | M:cut | . | .
+u-ff-last-52 | M:cut | M:cut | . | .
+u-four-alone-52 | M:cut | M:cut | . | .
+u-four-last-52 | M:cut | M:cut | . | .
+u-four-last-entry-52 | M:cut | M:cut | . | .
+u-nul-then-e2-52 | M:cut | M:cut | . | .
+u-std-then-c3-52 | M:cut | M:cut | . | .
+w-attrname | M:cut | M:cut | . | .
+w-descriptor | M:cut | M:cut | . | .
+w-fieldname | M:cut | M:cut | . | .
+w-methodname | M:cut | M:cut | . | .
+w-signature | M:cut | M:cut | . | .
+w-string | M:cut | M:cut | . | .
+w-thisname | M:cut | M:cut | . | .
+x-dollar-cf2 | . | . | . | .
+x-java-prefix-cf2 | . | . | . | .
+x-jdk-name-cf2 | M:doc | M:doc | M:doc | M:doc
+x-meta-inf-cf2 | . | . | . | .
+x-module-descriptor-53-cf4 | END | END | END | END
+x-module-info-cf2 | END | END | END | END
+x-p-module-info-cf2 | END | END | END | END
+== 3. the patches, judged with SF0: over the original (P) and over UD1 (P+UD1)
+planted lift-cf1-compare-decoded-only-P (1 file(s))
+lift-cf1-compare-decoded-only-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf1-compare-decoded-only-PU (1 file(s))
+lift-cf1-compare-decoded-only-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf1-unused-entries-skipped-P (1 file(s))
+lift-cf1-unused-entries-skipped-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf1-unused-entries-skipped-PU (1 file(s))
+lift-cf1-unused-entries-skipped-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf2-off-P (1 file(s))
+lift-cf2-off-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf2-off-PU (1 file(s))
+lift-cf2-off-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf4-off-P (1 file(s))
+lift-cf4-off-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf4-off-PU (1 file(s))
+lift-cf4-off-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf4-nesthost-threshold-56-P (1 file(s))
+lift-cf4-nesthost-threshold-56-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf4-nesthost-threshold-56-PU (1 file(s))
+lift-cf4-nesthost-threshold-56-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf4-code-attributes-unchecked-P (1 file(s))
+lift-cf4-code-attributes-unchecked-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf4-code-attributes-unchecked-PU (1 file(s))
+lift-cf4-code-attributes-unchecked-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf3-checks-used-classes-only-P (1 file(s))
+lift-cf3-checks-used-classes-only-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf3-checks-used-classes-only-PU (1 file(s))
+lift-cf3-checks-used-classes-only-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf2-name-only-P (1 file(s))
+lift-cf2-name-only-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-cf2-name-only-PU (1 file(s))
+lift-cf2-name-only-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-const-d4-all-fields-not-fixed-P (2 file(s))
+lift-const-d4-all-fields-not-fixed-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-const-d4-all-fields-not-fixed-PU (2 file(s))
+lift-const-d4-all-fields-not-fixed-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-const-d2-writer-scan-reachable-only-P (2 file(s))
+lift-const-d2-writer-scan-reachable-only-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-const-d2-writer-scan-reachable-only-PU (2 file(s))
+lift-const-d2-writer-scan-reachable-only-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-arraycopy-merge-typed-linked-P (1 file(s))
+lift-jdk-arraycopy-merge-typed-linked-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-arraycopy-merge-typed-linked-PU (1 file(s))
+lift-jdk-arraycopy-merge-typed-linked-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-arraycopy-unequal-types-linked-P (1 file(s))
+lift-jdk-arraycopy-unequal-types-linked-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-arraycopy-unequal-types-linked-PU (1 file(s))
+lift-jdk-arraycopy-unequal-types-linked-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-link-unlisted-same-class-P (2 file(s))
+lift-jdk-link-unlisted-same-class-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-link-unlisted-same-class-PU (2 file(s))
+lift-jdk-link-unlisted-same-class-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-narrow-arg-range-unchecked-P (1 file(s))
+lift-jdk-narrow-arg-range-unchecked-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-narrow-arg-range-unchecked-PU (1 file(s))
+lift-jdk-narrow-arg-range-unchecked-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-link-interface-methodref-P (2 file(s))
+lift-jdk-link-interface-methodref-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-link-interface-methodref-PU (2 file(s))
+lift-jdk-link-interface-methodref-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-range-fill-linked-P (3 file(s))
+lift-jdk-range-fill-linked-P: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+planted lift-jdk-range-fill-linked-PU (3 file(s))
+lift-jdk-range-fill-linked-PU: mirror vs GoldenIr.unit differences: 0; P4 differences: 0
+-- the seven, with SF0 (P) and with SF0 and UD1 (PU): rows with an END, INT or IERR cell, and the rows of F1's cases
+case | both | cf1-compare-decoded-only-P | cf1-compare-decoded-only-PU | cf1-unused-entries-skipped-P | cf1-unused-entries-skipped-PU | cf2-off-P | cf2-off-PU | cf4-off-P | cf4-off-PU | cf4-nesthost-threshold-56-P | cf4-nesthost-threshold-56-PU | cf4-code-attributes-unchecked-P | cf4-code-attributes-unchecked-PU | cf3-checks-used-classes-only-P | cf3-checks-used-classes-only-PU
+callee-cf1-overlong-unused-52 | . | M:L12 | M:L12 | M:L12 | M:L12 | . | . | . | . | . | . | . | . | . | .
+callee-cf2-dupfield-52 | . | . | . | . | . | M:L12 | M:L12 | . | . | . | . | . | . | . | .
+callee-cf4-module-52 | . | . | . | . | . | . | . | M:L12 | M:L12 | . | . | . | . | . | .
+cf2-other-method-twice-entry-class | . | . | . | . | . | M:L12 | M:L12 | . | . | . | . | . | . | . | .
+cf4-Module-52.0-entry | . | . | . | . | . | . | . | M:L12 | M:L12 | . | . | . | . | . | .
+e1-overlong-attrname-entry-52 | . | M:L12 | M:L12 | M:L12 | M:L12 | . | . | . | . | . | . | . | . | . | .
+e1-overlong-methodname-entry-52 | . | M:L12 | M:L12 | . | . | . | . | . | . | . | . | . | . | . | .
+e1-overlong-unused-entry-52 | . | M:L12 | M:L12 | M:L12 | M:L12 | . | . | . | . | . | . | . | . | . | .
+q1d-dupfield-entry-class | . | . | . | . | . | M:L12 | M:L12 | . | . | . | . | . | . | . | .
+x-internal-smt-cut | INT | INT | INT | INT | INT | INT | INT | INT | INT | INT | INT | INT | INT | IERR | IERR
+x-module-descriptor-53-cf4 | END | END | END | END | END | END | END | M:doc | M:doc | END | END | END | END | END | END
+x-module-info-cf2 | END | END | END | END | END | M:doc | M:doc | END | END | END | END | END | END | END | END
+x-p-module-info-cf2 | END | END | END | END | END | M:doc | M:doc | END | END | END | END | END | END | END | END
+-- every cell where P and PU differ (UD1's effect under a patch)
+cf1-fieldname-four-bytes-end: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+cf1-fieldname-four-bytes-end: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU .
+cf1-fieldname-four-bytes-end: cf2-off-P M:cut -> cf2-off-PU .
+cf1-fieldname-four-bytes-end: cf4-off-P M:cut -> cf4-off-PU .
+cf1-fieldname-four-bytes-end: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+cf1-fieldname-four-bytes-end: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+cf1-fieldname-four-bytes-end: cf2-name-only-P M:cut -> cf2-name-only-PU .
+cf1-fieldname-four-bytes-end: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+cf1-fieldname-four-bytes-end: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+cf1-fieldname-four-bytes-end: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+cf1-fieldname-four-bytes-end: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+cf1-fieldname-four-bytes-end: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+cf1-fieldname-four-bytes-end: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+cf1-fieldname-four-bytes-end: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+cf1-fieldname-four-bytes-end: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+cf1-lone-continuation-end: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+cf1-lone-continuation-end: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+cf1-lone-continuation-end: cf2-off-P M:cut -> cf2-off-PU .
+cf1-lone-continuation-end: cf4-off-P M:cut -> cf4-off-PU .
+cf1-lone-continuation-end: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+cf1-lone-continuation-end: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+cf1-lone-continuation-end: cf2-name-only-P M:cut -> cf2-name-only-PU .
+cf1-lone-continuation-end: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+cf1-lone-continuation-end: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+cf1-lone-continuation-end: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+cf1-lone-continuation-end: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+cf1-lone-continuation-end: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+cf1-lone-continuation-end: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+cf1-lone-continuation-end: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+cf1-lone-continuation-end: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+cf1-supplementary-four-bytes-alone: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+cf1-supplementary-four-bytes-alone: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+cf1-supplementary-four-bytes-alone: cf2-off-P M:cut -> cf2-off-PU .
+cf1-supplementary-four-bytes-alone: cf4-off-P M:cut -> cf4-off-PU .
+cf1-supplementary-four-bytes-alone: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+cf1-supplementary-four-bytes-alone: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+cf1-supplementary-four-bytes-alone: cf2-name-only-P M:cut -> cf2-name-only-PU .
+cf1-supplementary-four-bytes-alone: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+cf1-supplementary-four-bytes-alone: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+cf1-supplementary-four-bytes-alone: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+cf1-supplementary-four-bytes-alone: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+cf1-supplementary-four-bytes-alone: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+cf1-supplementary-four-bytes-alone: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+cf1-supplementary-four-bytes-alone: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+cf1-supplementary-four-bytes-alone: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+cf1-supplementary-four-bytes-end: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+cf1-supplementary-four-bytes-end: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+cf1-supplementary-four-bytes-end: cf2-off-P M:cut -> cf2-off-PU .
+cf1-supplementary-four-bytes-end: cf4-off-P M:cut -> cf4-off-PU .
+cf1-supplementary-four-bytes-end: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+cf1-supplementary-four-bytes-end: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+cf1-supplementary-four-bytes-end: cf2-name-only-P M:cut -> cf2-name-only-PU .
+cf1-supplementary-four-bytes-end: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+cf1-supplementary-four-bytes-end: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+cf1-supplementary-four-bytes-end: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+cf1-supplementary-four-bytes-end: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+cf1-supplementary-four-bytes-end: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+cf1-supplementary-four-bytes-end: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+cf1-supplementary-four-bytes-end: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+cf1-supplementary-four-bytes-end: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+cf1-three-byte-lead-end: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+cf1-three-byte-lead-end: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+cf1-three-byte-lead-end: cf2-off-P M:cut -> cf2-off-PU .
+cf1-three-byte-lead-end: cf4-off-P M:cut -> cf4-off-PU .
+cf1-three-byte-lead-end: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+cf1-three-byte-lead-end: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+cf1-three-byte-lead-end: cf2-name-only-P M:cut -> cf2-name-only-PU .
+cf1-three-byte-lead-end: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+cf1-three-byte-lead-end: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+cf1-three-byte-lead-end: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+cf1-three-byte-lead-end: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+cf1-three-byte-lead-end: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+cf1-three-byte-lead-end: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+cf1-three-byte-lead-end: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+cf1-three-byte-lead-end: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+cf1-two-byte-lead-end: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+cf1-two-byte-lead-end: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+cf1-two-byte-lead-end: cf2-off-P M:cut -> cf2-off-PU .
+cf1-two-byte-lead-end: cf4-off-P M:cut -> cf4-off-PU .
+cf1-two-byte-lead-end: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+cf1-two-byte-lead-end: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+cf1-two-byte-lead-end: cf2-name-only-P M:cut -> cf2-name-only-PU .
+cf1-two-byte-lead-end: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+cf1-two-byte-lead-end: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+cf1-two-byte-lead-end: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+cf1-two-byte-lead-end: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+cf1-two-byte-lead-end: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+cf1-two-byte-lead-end: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+cf1-two-byte-lead-end: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+cf1-two-byte-lead-end: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-80-80-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-80-80-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-80-80-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-80-80-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-80-80-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-80-80-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-80-80-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-80-80-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-80-80-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-80-80-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-80-80-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-80-80-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-80-80-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-80-80-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-80-80-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-80-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-80-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-80-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-80-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-80-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-80-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-80-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-80-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-80-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-80-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-80-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-80-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-80-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-80-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-80-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-bf-alone-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-bf-alone-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-bf-alone-52: cf2-off-P M:cut -> cf2-off-PU .
+u-bf-alone-52: cf4-off-P M:cut -> cf4-off-PU .
+u-bf-alone-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-bf-alone-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-bf-alone-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-bf-alone-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-bf-alone-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-bf-alone-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-bf-alone-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-bf-alone-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-bf-alone-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-bf-alone-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-bf-alone-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-c0-alone-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-c0-alone-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-c0-alone-52: cf2-off-P M:cut -> cf2-off-PU .
+u-c0-alone-52: cf4-off-P M:cut -> cf4-off-PU .
+u-c0-alone-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-c0-alone-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-c0-alone-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-c0-alone-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-c0-alone-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-c0-alone-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-c0-alone-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-c0-alone-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-c0-alone-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-c0-alone-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-c0-alone-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-c3-last-47: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-c3-last-47: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-c3-last-47: cf2-off-P M:cut -> cf2-off-PU .
+u-c3-last-47: cf4-off-P M:cut -> cf4-off-PU .
+u-c3-last-47: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-c3-last-47: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-c3-last-47: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-c3-last-47: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-c3-last-47: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-c3-last-47: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-c3-last-47: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-c3-last-47: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-c3-last-47: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-c3-last-47: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-c3-last-47: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-c3-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-c3-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-c3-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-c3-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-c3-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-c3-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-c3-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-c3-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-c3-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-c3-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-c3-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-c3-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-c3-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-c3-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-c3-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-c3-last-callee-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:L12
+u-c3-last-callee-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:L12
+u-c3-last-callee-52: cf2-off-P M:cut -> cf2-off-PU .
+u-c3-last-callee-52: cf4-off-P M:cut -> cf4-off-PU .
+u-c3-last-callee-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-c3-last-callee-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-c3-last-callee-52: cf3-checks-used-classes-only-P M:cut -> cf3-checks-used-classes-only-PU .
+u-c3-last-callee-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-c3-last-callee-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-c3-last-callee-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-c3-last-callee-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-c3-last-callee-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-c3-last-callee-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-c3-last-callee-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-c3-last-callee-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-c3-last-callee-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-c3-last-entry-47: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:L12
+u-c3-last-entry-47: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:L12
+u-c3-last-entry-47: cf2-off-P M:cut -> cf2-off-PU .
+u-c3-last-entry-47: cf4-off-P M:cut -> cf4-off-PU .
+u-c3-last-entry-47: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-c3-last-entry-47: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-c3-last-entry-47: cf3-checks-used-classes-only-P M:cut -> cf3-checks-used-classes-only-PU .
+u-c3-last-entry-47: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-c3-last-entry-47: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-c3-last-entry-47: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-c3-last-entry-47: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-c3-last-entry-47: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-c3-last-entry-47: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-c3-last-entry-47: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-c3-last-entry-47: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-c3-last-entry-47: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-e0-80-alone-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-e0-80-alone-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-e0-80-alone-52: cf2-off-P M:cut -> cf2-off-PU .
+u-e0-80-alone-52: cf4-off-P M:cut -> cf4-off-PU .
+u-e0-80-alone-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-e0-80-alone-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-e0-80-alone-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-e0-80-alone-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-e0-80-alone-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-e0-80-alone-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-e0-80-alone-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-e0-80-alone-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-e0-80-alone-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-e0-80-alone-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-e0-80-alone-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-e2-82-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-e2-82-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-e2-82-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-e2-82-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-e2-82-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-e2-82-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-e2-82-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-e2-82-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-e2-82-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-e2-82-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-e2-82-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-e2-82-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-e2-82-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-e2-82-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-e2-82-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-e2-alone-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-e2-alone-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-e2-alone-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-e2-alone-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-e2-alone-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-e2-alone-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-e2-alone-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-e2-alone-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-e2-alone-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-e2-alone-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-e2-alone-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-e2-alone-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-e2-alone-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-e2-alone-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-e2-alone-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-f0-9f-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-f0-9f-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-f0-9f-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-f0-9f-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-f0-9f-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-f0-9f-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-f0-9f-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-f0-9f-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-f0-9f-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-f0-9f-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-f0-9f-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-f0-9f-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-f0-9f-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-f0-9f-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-f0-9f-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-f0-alone-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-f0-alone-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-f0-alone-52: cf2-off-P M:cut -> cf2-off-PU .
+u-f0-alone-52: cf4-off-P M:cut -> cf4-off-PU .
+u-f0-alone-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-f0-alone-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-f0-alone-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-f0-alone-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-f0-alone-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-f0-alone-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-f0-alone-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-f0-alone-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-f0-alone-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-f0-alone-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-f0-alone-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-f8-81-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-f8-81-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-f8-81-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-f8-81-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-f8-81-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-f8-81-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-f8-81-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-f8-81-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-f8-81-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-f8-81-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-f8-81-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-f8-81-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-f8-81-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-f8-81-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-f8-81-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-ff-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-ff-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-ff-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-ff-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-ff-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-ff-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-ff-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-ff-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-ff-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-ff-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-ff-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-ff-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-ff-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-ff-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-ff-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-four-alone-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-four-alone-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-four-alone-52: cf2-off-P M:cut -> cf2-off-PU .
+u-four-alone-52: cf4-off-P M:cut -> cf4-off-PU .
+u-four-alone-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-four-alone-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-four-alone-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-four-alone-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-four-alone-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-four-alone-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-four-alone-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-four-alone-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-four-alone-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-four-alone-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-four-alone-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-four-last-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-four-last-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-four-last-52: cf2-off-P M:cut -> cf2-off-PU .
+u-four-last-52: cf4-off-P M:cut -> cf4-off-PU .
+u-four-last-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-four-last-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-four-last-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-four-last-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-four-last-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-four-last-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-four-last-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-four-last-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-four-last-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-four-last-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-four-last-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-four-last-entry-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:L12
+u-four-last-entry-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:L12
+u-four-last-entry-52: cf2-off-P M:cut -> cf2-off-PU .
+u-four-last-entry-52: cf4-off-P M:cut -> cf4-off-PU .
+u-four-last-entry-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-four-last-entry-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-four-last-entry-52: cf3-checks-used-classes-only-P M:cut -> cf3-checks-used-classes-only-PU .
+u-four-last-entry-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-four-last-entry-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-four-last-entry-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-four-last-entry-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-four-last-entry-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-four-last-entry-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-four-last-entry-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-four-last-entry-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-four-last-entry-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-nul-then-e2-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-nul-then-e2-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-nul-then-e2-52: cf2-off-P M:cut -> cf2-off-PU .
+u-nul-then-e2-52: cf4-off-P M:cut -> cf4-off-PU .
+u-nul-then-e2-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-nul-then-e2-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-nul-then-e2-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-nul-then-e2-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-nul-then-e2-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-nul-then-e2-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-nul-then-e2-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-nul-then-e2-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-nul-then-e2-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-nul-then-e2-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-nul-then-e2-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+u-std-then-c3-52: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+u-std-then-c3-52: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+u-std-then-c3-52: cf2-off-P M:cut -> cf2-off-PU .
+u-std-then-c3-52: cf4-off-P M:cut -> cf4-off-PU .
+u-std-then-c3-52: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+u-std-then-c3-52: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+u-std-then-c3-52: cf2-name-only-P M:cut -> cf2-name-only-PU .
+u-std-then-c3-52: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+u-std-then-c3-52: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+u-std-then-c3-52: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+u-std-then-c3-52: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+u-std-then-c3-52: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+u-std-then-c3-52: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+u-std-then-c3-52: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+u-std-then-c3-52: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+w-attrname: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+w-attrname: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+w-attrname: cf2-off-P M:cut -> cf2-off-PU .
+w-attrname: cf4-off-P M:cut -> cf4-off-PU .
+w-attrname: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+w-attrname: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+w-attrname: cf2-name-only-P M:cut -> cf2-name-only-PU .
+w-attrname: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+w-attrname: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+w-attrname: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+w-attrname: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+w-attrname: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+w-attrname: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+w-attrname: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+w-attrname: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+w-descriptor: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+w-descriptor: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU .
+w-descriptor: cf2-off-P M:cut -> cf2-off-PU .
+w-descriptor: cf4-off-P M:cut -> cf4-off-PU .
+w-descriptor: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+w-descriptor: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+w-descriptor: cf2-name-only-P M:cut -> cf2-name-only-PU .
+w-descriptor: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+w-descriptor: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+w-descriptor: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+w-descriptor: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+w-descriptor: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+w-descriptor: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+w-descriptor: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+w-descriptor: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+w-fieldname: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+w-fieldname: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU .
+w-fieldname: cf2-off-P M:cut -> cf2-off-PU .
+w-fieldname: cf4-off-P M:cut -> cf4-off-PU .
+w-fieldname: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+w-fieldname: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+w-fieldname: cf2-name-only-P M:cut -> cf2-name-only-PU .
+w-fieldname: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+w-fieldname: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+w-fieldname: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+w-fieldname: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+w-fieldname: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+w-fieldname: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+w-fieldname: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+w-fieldname: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+w-methodname: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+w-methodname: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU .
+w-methodname: cf2-off-P M:cut -> cf2-off-PU .
+w-methodname: cf4-off-P M:cut -> cf4-off-PU .
+w-methodname: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+w-methodname: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+w-methodname: cf2-name-only-P M:cut -> cf2-name-only-PU .
+w-methodname: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+w-methodname: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+w-methodname: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+w-methodname: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+w-methodname: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+w-methodname: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+w-methodname: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+w-methodname: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+w-signature: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+w-signature: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+w-signature: cf2-off-P M:cut -> cf2-off-PU .
+w-signature: cf4-off-P M:cut -> cf4-off-PU .
+w-signature: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+w-signature: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+w-signature: cf2-name-only-P M:cut -> cf2-name-only-PU .
+w-signature: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+w-signature: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+w-signature: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+w-signature: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+w-signature: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+w-signature: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+w-signature: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+w-signature: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+w-string: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:doc
+w-string: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU M:doc
+w-string: cf2-off-P M:cut -> cf2-off-PU .
+w-string: cf4-off-P M:cut -> cf4-off-PU .
+w-string: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+w-string: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+w-string: cf2-name-only-P M:cut -> cf2-name-only-PU .
+w-string: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+w-string: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+w-string: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+w-string: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+w-string: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+w-string: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+w-string: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+w-string: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+w-thisname: cf1-compare-decoded-only-P M:cut -> cf1-compare-decoded-only-PU M:other
+w-thisname: cf1-unused-entries-skipped-P M:cut -> cf1-unused-entries-skipped-PU .
+w-thisname: cf2-off-P M:cut -> cf2-off-PU .
+w-thisname: cf4-off-P M:cut -> cf4-off-PU .
+w-thisname: cf4-nesthost-threshold-56-P M:cut -> cf4-nesthost-threshold-56-PU .
+w-thisname: cf4-code-attributes-unchecked-P M:cut -> cf4-code-attributes-unchecked-PU .
+w-thisname: cf2-name-only-P M:cut -> cf2-name-only-PU .
+w-thisname: const-d4-all-fields-not-fixed-P M:cut -> const-d4-all-fields-not-fixed-PU .
+w-thisname: const-d2-writer-scan-reachable-only-P M:cut -> const-d2-writer-scan-reachable-only-PU .
+w-thisname: jdk-arraycopy-merge-typed-linked-P M:cut -> jdk-arraycopy-merge-typed-linked-PU .
+w-thisname: jdk-arraycopy-unequal-types-linked-P M:cut -> jdk-arraycopy-unequal-types-linked-PU .
+w-thisname: jdk-link-unlisted-same-class-P M:cut -> jdk-link-unlisted-same-class-PU .
+w-thisname: jdk-narrow-arg-range-unchecked-P M:cut -> jdk-narrow-arg-range-unchecked-PU .
+w-thisname: jdk-link-interface-methodref-P M:cut -> jdk-link-interface-methodref-PU .
+w-thisname: jdk-range-fill-linked-P M:cut -> jdk-range-fill-linked-PU .
+-- the nine other patches (PU, with SF0): cells that differ from 'both'
+l-callee-verify: cf2-name-only-PU INT (both M:L12)
+l-circular: cf2-name-only-PU INT (both M:L12)
+l-final-super: cf2-name-only-PU INT (both M:L12)
+l-itf-as-super: cf2-name-only-PU INT (both M:L12)
+l-missing-itf: cf2-name-only-PU INT (both M:L12)
+l-missing-super: cf2-name-only-PU INT (both M:L12)
+l-verify-49: cf2-name-only-PU INT (both M:L12)
+l-verify-49-verdict: cf2-name-only-PU INT (both x2:L12)
+l-verify-52: cf2-name-only-PU INT (both M:L12)
+s-empty: cf2-name-only-PU INT (both doc)
+s-standard-mixed: cf2-name-only-PU INT (both doc)
+v-cf2-two-descriptors: cf2-name-only-PU x2:CF2 (both doc)
+v-code-45.3-entry: cf2-name-only-PU INT (both doc)
+v-nesthost-55-entry: cf2-name-only-PU INT (both doc)
+v-nesthost-55-unrelated: cf2-name-only-PU INT (both doc)
+v-nestmembers-55-entry: cf2-name-only-PU INT (both doc)
+x-jdk-name-cf2: cf2-name-only-PU INT (both M:doc)
+== 4. P1, P4, P9: synthetic throwables, control and SF0
+P1 pass: decided LiftFailure p.Bad CF2 | control: stop PASS / ordinary ir-extract-failed| SF0: stop PASS / ordinary ir-extract-failed
+P1 internal LiftFailure, same message | control: stop internal-failure / ordinary internal-failure | SF0: stop internal-failure / ordinary internal-failure 
+P1 decided LiftFailure over IOException, same message | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P1 decided StructureFailure, same message | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P1 subject of another class | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P1 entry of another class | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P1 entry of the class (pass) | control: stop PASS / ordinary ir-extract-failed| SF0: stop PASS / ordinary ir-extract-failed
+P1 another rule | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P1 empty detail | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P1 another message | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P1 detail with LF and U+2028 (pass) | control: stop PASS / ordinary ir-extract-failed| SF0: stop PASS / ordinary ir-extract-failed
+P3 EntryException | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P4 RuntimeException | control: stop internal-error / ordinary internal-error | SF0: stop internal-error / ordinary internal-error 
+P4 internal LiftFailure plain | control: stop internal-failure / ordinary internal-failure | SF0: stop internal-failure / ordinary internal-failure 
+P4 internal StructureFailure | control: stop internal-failure / ordinary internal-failure | SF0: stop internal-failure / ordinary internal-failure 
+P4 IOException | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P4 decided LiftFailure over UncheckedIOException | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P4 decided LiftFailure over InterruptedException | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over VerifyError | control: stop END / ordinary END | SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over ClassFormatError | control: stop END / ordinary END | SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over NoClassDefFoundError(CNFE) | control: stop END / ordinary END | SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over IllegalAccessException(VerifyError) | control: stop END / ordinary END | SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over CNFE alone | control: stop stop-mismatch / ordinary ir-extract-failed| SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over ExceptionInInitializerError(NPE) | control: stop END / ordinary END | SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over VerifyError over OutOfMemoryError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over StackOverflowError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over InternalError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over LinkageError over InternalError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over LinkageError, OOM suppressed in it | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over LinkageError, OOM suppressed two deep | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided, OOM suppressed in the LiftFailure itself | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over AssertionError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over LinkageError over AssertionError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over IOException | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over LinkageError over IOException | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided StructureFailure over VerifyError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 internal LiftFailure over LinkageError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 RuntimeException over LinkageError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over RuntimeException over LinkageError | control: stop END / ordinary END | SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over LinkageError over internal LiftFailure | control: stop END / ordinary END | SF0: stop stop-mismatch / ordinary ir-extract-failed
+P9 decided over a cause loop through a LinkageError | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P9 decided over ThreadDeath | control: stop END / ordinary END | SF0: stop END / ordinary END 
+P4 differences: 0| control:P4 differences: 0/| SF0:/
+control: P4 differences: 0; SF0: P4 differences: 0
+== 5. Q11 (b): the commands on a class that does not verify (an accepted method's class)
+install: extract exit 1, err 35 line(s): java.lang.IllegalStateException: pipeline aborted
+install: scan exit 1, err 38 line(s): java.lang.IllegalStateException: pipeline aborted; failures: none
+sf0: extract exit 2, err 1 line(s): achates extract: p.Bad#f()I: the class p.Bad does not verify on this JVM (21.0.12.1+1-LTS; linked in a scratch class loader, not initialized): java.lang.VerifyError: (class: p/Bad, method: g signature: ()I) Expecting to 
+sf0: scan exit 2, err 0 line(s): ; failures: ['p.Bad#f()I: the class p.Bad does not verify on this JVM (21.0.12.1+1-LTS; linked in a scratch class loader, not initiali']
+install: fixtures dump exit 1; java.lang.IllegalStateException: pipeline aborted
+sf0: fixtures dump exit 0; 0 document(s), 0 manifest(s), 0 module(s), 1 error(s) written to build/g3r2-r/root1/dump-sf0, milestone M6
+   dump-sf0/assembler/java/spec/NoVerify.error: ir-extract-failed: assembler: spec.NoVerify#f()I: the class spec.NoVerify does not verify on this JVM (21.0.12.1+1-LTS; linked in a scratch class loader, not initialized): java.lang.VerifyError: (clas
+== 6. Q13: SF1's entry rule over the stop cases
+q4-wrong-entry: p.Entry#g()I: no method of that name and descriptor with a Code attribute
+q4-wrong-entry-in-bad-class: p.Bad#nosuch()I: no method of that name and descriptor with a Code attribute
+stop cases checked: 147; entries refused: 2

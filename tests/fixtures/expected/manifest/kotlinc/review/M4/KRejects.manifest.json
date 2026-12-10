@@ -1,0 +1,216 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "4b4811f5d20e7118987a72e491d9afac905c7a0f540f2422bedc86993e2168d7",
+  "methods": [
+    {
+      "id": "review.KRBox#<init>()V",
+      "lean": "review.KRBox.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KRBox#getW()[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":46}
+      ]
+    },
+    {
+      "id": "review.KRBox#getX()I",
+      "lean": "review.KRBox.getX",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KRBox#setW([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":46}
+      ]
+    },
+    {
+      "id": "review.KRHold#<init>()V",
+      "lean": "review.KRHold.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KRHold#setP(Lreview/KRPt;)V",
+      "lean": "review.KRHold.setP",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","nonnull(_set___)","unshared(this)","unshared(_set___)","disjoint(this, _set___)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KRLate#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":41}
+      ]
+    },
+    {
+      "id": "review.KROpen#<init>(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KROpen;"}
+      ]
+    },
+    {
+      "id": "review.KROpen#getN()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KROpen;"}
+      ]
+    },
+    {
+      "id": "review.KRPair#<init>(II)V",
+      "lean": "review.KRPair.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KRPair#copy$default(Lreview/KRPair;IIILjava/lang/Object;)Lreview/KRPair;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "review.KRPair#copy(II)Lreview/KRPair;",
+      "lean": "review.KRPair.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.KRPair#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.KRPair#getY()I",
+      "lean": "review.KRPair.getY",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KRPt#<init>(ILreview/KRHold;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":39}
+      ]
+    },
+    {
+      "id": "review.KRSeal#getN()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KRSeal;"}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt#anon()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KRejectsKt$anon$o$1;"}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt#copyDefault(Lreview/KRPair;)I",
+      "lean": "review.KRejectsKt.copyDefault",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.KRPair#copy$default(Lreview/KRPair;IIILjava/lang/Object;)Lreview/KRPair;","review.KRPair#getY()I"],
+      "hazards": []
+    },
+    {
+      "id": "review.KRejectsKt#elvis(Lreview/KRBox;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":53}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt#swap(Lreview/KRBox;Lreview/KRBox;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.KRBox#getW()[I","line":54},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.KRBox#setW([I)V","line":54}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt#tickOpen(Lreview/KROpen;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNRESOLVED_DISPATCH","at":7,"line":48}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt#useOpen(Lreview/KROpen;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KROpen;"}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt#useSealed(Lreview/KRSeal;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KRSeal;"}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt$anon$o$1#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KRejectsKt$anon$o$1;"},
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KROpen;","line":51}
+      ]
+    },
+    {
+      "id": "review.KRejectsKt$anon$o$1#next()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KRejectsKt$anon$o$1;"}
+      ]
+    }
+  ]
+}

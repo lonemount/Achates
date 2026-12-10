@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+index e68d054..c715d91 100644
+--- a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
++++ b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+@@ -286,7 +286,7 @@ final class ObjectTypes {
+             }
+             out.append("\n-- ").append(LeanNames.comment(c.name())).append("\nachates_class ").append(head);
+             List<String> zeros = new ArrayList<>();
+-            for (Ir.FieldRecord f : c.fields()) {
++            for (Ir.FieldRecord f : c.fields().size() < 2 ? c.fields() : java.util.stream.Stream.concat(java.util.stream.Stream.of(c.fields().get(1), c.fields().get(0)), c.fields().stream().skip(2)).toList()) {
+                 Ir.Type type = Ir.Type.valueOf(f.type());
+                 out.append("  (").append(LeanNames.literal(f.name())).append(" : ").append(LeanEmitter.leanType(type));
+                 if (f.nullable() || f.unsigned()) {

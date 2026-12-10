@@ -1,0 +1,63 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "14e3db4e23dc3dfb189045efa18d8e2707a8131a0bd1ffe24a6e79aa2aa8cd4c",
+  "methods": [
+    {
+      "id": "review.NopCallee#callsDeadNopCallee(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.NopCallee#deadNopCallee(I)I","at":2}
+      ]
+    },
+    {
+      "id": "review.NopCallee#callsNopCallee(I)I",
+      "lean": "review.NopCallee.callsNopCallee",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.NopCallee#nopCallee(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.NopCallee#deadNopCallee(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":2}
+      ]
+    },
+    {
+      "id": "review.NopCallee#nopCallee(I)I",
+      "lean": "review.NopCallee.nopCallee",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.NopCallee#nopHeadedShape(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IRREDUCIBLE_CFG","at":9}
+      ]
+    },
+    {
+      "id": "review.NopCallee#voidCallee(I)V",
+      "lean": "review.NopCallee.voidCallee",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+== keep (F39): K (c)'s keep half reads the nest set from B's source text; host load 2.95
+   ok   KeepCode11 on the install against itself, the worktree as B's checkout: exit; M's methods (EvidenceJudge.read, run, write): 0 3
+   ok   the same with F38's comment in a copy of B's sources (one line, MutationRows.java): exit; M's methods; the M line: 0 0 M, by rule, in B: []
+      Keep17: 1 method patched (a nop before run's first instruction), access 0x30, written <scratch>/keep/cls/achates/cli/EvidenceJudge.class
+   ok   the JVM loads the planted EvidenceJudge: loaded achates.cli.EvidenceJudge, 24 declared methods
+      DIFF achates.cli.EvidenceJudge.run(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lachates/evidence/MonitorRun$Options;)Lachates/evidence/MonitorRun$Result;: instruction 0: A ACONST_NULL | B NOP
+   ok   KeepCode11, B the planted jar, the worktree as checkout: exit; DIFF lines (run's instruction 0: A's first instruction, B's nop): 1 1
+   ok   KeepCode11, B the planted jar, the checkout with the comment: exit; DIFF lines; last line: 0 0 K (c), keep code: the same
+   ok   the listing on the planted jar: exit; its counts line equal to the install's: 0 yes
+   ok   K (a) (KeyCode17) on the planted jar: exit; last line: 0 K: the code that the keys hash is the same
+   ok   K (c)'s shape half on the planted jar: exit; last line: 0 K (c), the shapes: the same, every condition holds
+   13 s
+== synth: a bracketing method with a Synthetic attribute in place of ACC_SYNTHETIC; host load 3.33
+   ok   Bracket16 compiled from round 16's Plants16.java: 0
+      synth17: operation(Lachates/conformance/Harness;Ljava/lang/String;)Lachates/conformance/OpResult; access 0x0008 unchanged, a Synthetic attribute (constant 61) added among its 2 attributes
+   ok   the JVM on the unpatched Bracket16.operation(Harness,String): operation 2 parameters: modifiers 0x8 synthetic=false bridge=false static
+   ok   the JVM on the patched one (the Synthetic attribute, flags 0x0008): synthetic: operation 2 parameters: modifiers 0x1008 synthetic=true bridge=false static
+   ok   the listing with Bracket16.operation declared bracketing: exit; its invoke allowed; synthetic noted on the line: 0 1 0
+      STOP: the bracketing method achates/cli/Bracket16.operation(Lachates/conformance/Harness;Ljava/lang/String;)Lachates/conformance/OpResult; is a bridge or synthetic method
+   ok   K (c)'s shape half against the declaration (access 0x0008; ASM folds a Synthetic attribute into ACC_SYNTHETIC): exit; the stop; 'as declared' lines (the class): 2 1 1
+   5 s
+== a4: row A4's own plant, a versioned entry of picocli's jar with other bytes; host load 3.62
+      DIFF picocli-4.7.7.jar!META-INF/versions/9/module-info.class: bytes
+      DIFF picocli-4.7.7.jar (230 entries)
+   ok   K (a): exit; the DIFF on the versioned entry's bytes; last line: 1 1 K: 1 differences
+   ok   the listing with the planted picocli among the jars (not a loaded jar: no achates/ entry): exit; stops: 0 0
+   5 s
+== mf: a CLI jar with no manifest; a local header naming an entry differently from the central directory; host load 3.49
+   ok   no manifest: entries beneath META-INF/ left: 0
+   ok   the listing and K (a) on it: exits; K (a)'s last line; the JVM: 0 0 K: the code that the keys hash is the same loaded achates.cli.EvidenceJudge, 24 declared methods
+      loc.jar: the local header of achates/cli/EvidenceJudge.class renamed to achates/cli/EvidenceJudgf.class; the central directory unchanged
+   ok   the listing: exit (a traceback, not a stop); its last stderr line's exception; K (a): exit; the JVM (the central directory's name): 1 zipfile.BadZipFile 0 loaded achates.cli.EvidenceJudge, 24 declared methods
+   13 s
+== r16: round 16's F36 and F37 shapes against round 17's checks; host load 3.59
+   ok   Sub16 judge written: 0
+      STOP: the target achates/cli/EvidenceJudge.run's owner is not a final class (access 0x0020)
+   ok   F36: the listing: exit; stops; the one on the owner: 2 1 1
+      DIFF achates/cli/EvidenceJudge: A access 0x0030, extends java/lang/Object, implements [] | B access 0x0020, extends java/lang/Object, implements []
+      DIFF achates/cli/EvidenceJudge.run(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lachates/evidence/MonitorRun$Options;)Lachates/evidence/MonitorRun$Result;: A access 0x0002 | B run(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lachates/evidence/MonitorRun$Options;)Lachates/evidence/MonitorRun$Result; access 0x0000
+      STOP: achates/cli/EvidenceJudge is not a final class in B (access 0x20)
+   ok   F36: the shape half: exit; DIFF lines (the class's flags, run's flags); the stop: 2 2 1
+   ok   Sub16 mr written: 0
+      STOP: cli-0.1.0.jar's manifest has the attribute Multi-Release (the install's manifests have Manifest-Version alone)
+      STOP: cli-0.1.0.jar holds META-INF/versions/9/achates/cli/EvidenceJudge.class (the install's jars hold nothing beneath META-INF/ but MANIFEST.MF)
+      STOP: cli-0.1.0.jar holds META-INF/versions/9/achates/cli/GoldenIr.class (the install's jars hold nothing beneath META-INF/ but MANIFEST.MF)
+   ok   F37: the listing: exit; stops (the attribute, the two versioned entries): 2 3
+      STOP: cli-0.1.0.jar's manifest has the attribute Multi-Release (the install's manifests have Manifest-Version alone)
+      STOP: cli-0.1.0.jar holds META-INF/versions/9/achates/cli/EvidenceJudge.class (the install's jars hold nothing beneath META-INF/ but MANIFEST.MF)
+      STOP: cli-0.1.0.jar holds META-INF/versions/9/achates/cli/GoldenIr.class (the install's jars hold nothing beneath META-INF/ but MANIFEST.MF)
+   ok   F37: K (a): exit; stops: 2 3
+   6 s
+   ok   left in /tmp by this run: 0
+   ok   left in /dev/shm or /dev/mqueue: 0 0
+probes17r: 0 BAD

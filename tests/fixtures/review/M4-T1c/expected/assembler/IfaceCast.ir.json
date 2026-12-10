@@ -1,0 +1,135 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.Foo#<init>()V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lreview/Foo;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return"}
+      ]
+    },
+    {
+      "id": "review.Holder#<init>()V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lreview/Holder;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return"}
+      ]
+    },
+    {
+      "id": "review.IfaceCast#castSame()I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":23}
+      ]
+    },
+    {
+      "id": "review.IfaceCast#drive()I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.IfaceCast#viaParam(Lreview/I;)I","at":7}
+      ]
+    },
+    {
+      "id": "review.IfaceCast#toObject()I",
+      "compiler": "assembler",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lreview/Holder;"},
+        {"name":"l0","type":"Lreview/Holder;"},
+        {"name":"t2","type":"Lreview/Foo;"},
+        {"name":"t3","type":"Lreview/I;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"review.Holder"}},
+        {"k":"call","target":"review.Holder#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact"},
+        {"k":"assign","local":"l0","value":{"k":"load","place":{"k":"local","name":"t1"}}},
+        {"k":"assign","local":"t2","value":{"k":"new","class":"review.Foo"}},
+        {"k":"call","target":"review.Foo#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t2"}}],"dispatch":"exact"},
+        {"k":"check.nonnull","place":{"k":"local","name":"l0"}},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"l0"},"class":"review.Holder","name":"f"},"value":{"k":"load","place":{"k":"local","name":"t2"}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"l0"}},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l0"},"class":"review.Holder","name":"f"}}},
+        {"k":"return","value":{"k":"const","type":"I","value":"1"}}
+      ]
+    },
+    {
+      "id": "review.IfaceCast#viaClass()I",
+      "compiler": "assembler",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lreview/Impl;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"review.Impl"}},
+        {"k":"call","target":"review.Impl#<init>()V","args":[{"k":"load","place":{"k":"local","name":"t1"}}],"dispatch":"exact"},
+        {"k":"return","value":{"k":"const","type":"I","value":"1"}}
+      ]
+    },
+    {
+      "id": "review.IfaceCast#viaField()I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":23}
+      ]
+    },
+    {
+      "id": "review.IfaceCast#viaParam(Lreview/I;)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":1}
+      ]
+    },
+    {
+      "id": "review.Impl#<init>()V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lreview/Impl;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return"}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "review.Foo",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": []
+    },
+    {
+      "name": "review.Holder",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"f","type":"Lreview/I;","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "review.I",
+      "kind": "interface",
+      "super": "java.lang.Object",
+      "fields": []
+    },
+    {
+      "name": "review.Impl",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": []
+    }
+  ]
+}

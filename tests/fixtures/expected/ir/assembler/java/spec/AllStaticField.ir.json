@@ -1,0 +1,46 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.AllStaticField#read(Lspec/AllStaticFieldT;)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"Lspec/AllStaticFieldT;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p0"},"class":"spec.AllStaticFieldT","name":"v"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.AllStaticFieldT#<init>(I)V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lspec/AllStaticFieldT;","nullable":false,"unsigned":false},
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"}},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.AllStaticFieldT","name":"v"},"value":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"return"}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.AllStaticFieldT",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

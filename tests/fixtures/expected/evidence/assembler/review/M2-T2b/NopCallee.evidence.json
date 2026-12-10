@@ -1,0 +1,13 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "review/M2-T2b/NopCallee.asm",
+  "compiler": "assembler",
+  "methods": [
+    {"id": "review.NopCallee#nopCallee(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.NopCallee#callsNopCallee(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.NopCallee#deadNopCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:nop"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.NopCallee#callsDeadNopCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.NopCallee#deadNopCallee(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.NopCallee#voidCallee(I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.NopCallee#nopHeadedShape(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

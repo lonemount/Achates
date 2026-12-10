@@ -1,0 +1,19 @@
+name = "demoproofs"
+defaultTargets = ["Proofs"]
+leanOptions = { autoImplicit = false }
+# The build goes under out/ (git-ignored), so that the checkout stays clean. Lake still writes lake-manifest.json
+# beside this file (git-ignored too).
+buildDir = "../out/proofs/build"
+
+# The package that `achates lean` wrote from Demo.java (run.sh builds it first): modules Types, Consts, Funs, Bridge.
+[[require]]
+name = "gen"
+path = "../out/pkg"
+
+# The runtime (AchatesExec) and the proof library (AchatesProof) of the checkout.
+[[require]]
+name = "Achates"
+path = "../../../lean"
+
+[[lean_lib]]
+name = "Proofs"

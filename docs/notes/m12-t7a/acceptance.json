@@ -1,0 +1,121 @@
+{
+  "proofs": {
+    "command": "make proofs",
+    "log": "build/m12-t7a-proofs-acceptance.log",
+    "bytes": 105103,
+    "sha256": "f8425f07982c7c059a36ea2a9e9c96717795bf183e5d503990a9278efc369330"
+  },
+  "unit_diagnostics": {
+    "command": "bash scripts/lake.sh build AchatesProof.Tv.Tests AchatesProof.Tv.TotalReaderTests AchatesProof.Tv.TotalTests AchatesProof.Tv.ClassDomainTests AchatesProof.Tv.TotalPremiseTests AchatesProof.Tv.TotalEntryTests",
+    "log": "build/m12-t7a-current-units.log",
+    "bytes": 65499,
+    "sha256": "4fbfd30b2ff4c0299dfbe1287035ae9c73add886ddad070ad8f9d26b4802228b"
+  },
+  "library_diagnostics": {
+    "command": "make proofs",
+    "log": "build/m12-t7a-proofs-current.log",
+    "bytes": 97630,
+    "sha256": "4dd6411bf8b448253e341a9d35e7e68bcc58fabefb980fffd631e15e50492957",
+    "purpose": "First library run: repaired SemTest jobs failed; full Tv.Tests passed"
+  },
+  "tricky": {
+    "command": "scripts/tv-build.sh --fixtures 'javac/*/tricky/*'",
+    "log": "build/m12-t7a-tricky-acceptance.log",
+    "bytes": 337,
+    "sha256": "168c9da2a1bf8ef5f44a84f4918d11a12425416801c572d92a11cad8261554e2"
+  },
+  "totality_plants": {
+    "command": "python3 lean/AchatesProof/Tv/Plants/totality.py",
+    "log": "build/m12-t7a-totality-plants.log",
+    "bytes": 135,
+    "sha256": "99ece975e2612952747f7fef1541b99ae228feb0ae71c070bd0790579c3d15b8"
+  },
+  "P2": {
+    "command": "python3 lean/AchatesProof/Tv/Plants/totality.py",
+    "log": "build/m12-t7a-totality-plants/P2.log",
+    "bytes": 2448,
+    "sha256": "661573290ed2707de53a7fcb4eb26567236f7b72d07ba60e4353d45aa54e87dd"
+  },
+  "P3": {
+    "command": "python3 lean/AchatesProof/Tv/Plants/totality.py",
+    "log": "build/m12-t7a-totality-plants/P3.log",
+    "bytes": 1913,
+    "sha256": "cc9f270a00922e3832a6ec274f64166e2507e39ce31803d318d6de9800bae3d7"
+  },
+  "ApplicationDomain": {
+    "command": "python3 lean/AchatesProof/Tv/Plants/totality.py",
+    "log": "build/m12-t7a-totality-plants/ApplicationDomain.log",
+    "bytes": 1118,
+    "sha256": "5ba106f0e003f57c4fa2633ab19f6ce43cd72532684c2a9ceed19be91c9e0b47"
+  },
+  "words": {
+    "command": "bash lean/AchatesProof/Tv/Plants/words.sh",
+    "log": "build/m12-t7a-word-plants-current.log",
+    "bytes": 100,
+    "sha256": "331cd9559f6d752ffe4cab0d50463b70c766979c4179a654390ea0b2896f4057"
+  },
+  "domain": {
+    "command": "bash docs/notes/m12-t7a/domain.sh",
+    "log": "build/m12-t7a-domain-current.log",
+    "bytes": 71,
+    "sha256": "c2afaedb2a8d20483f8419f8e74422f50db9056820b1c66baf22c9641747c4c9"
+  },
+  "premises": {
+    "command": "bash docs/notes/m12-t7a/premises.sh",
+    "log": "build/m12-t7a-premises-current.log",
+    "bytes": 364,
+    "sha256": "7ff7275080b0348250ac1790ddfed5293eae949e759b6829f32bd30547245722"
+  },
+  "sentences": {
+    "command": "bash scripts/sem-sentences.sh",
+    "log": "build/m12-t7a-sentences-current.log",
+    "bytes": 102,
+    "sha256": "430eec84cf72ab7549ce50c1c6a7f82563bfeadc93a27e9db9393e2fec6d2e4b"
+  },
+  "gradle": {
+    "command": "bash -c './gradlew -q -Pachates.t0=true \"$0\" :frontend:cli:installDist && rm -f frontend/cli/build/install/achates/.built && touch frontend/cli/build/install/.built' test",
+    "log": "build/m12-t7a-gradle-current.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "t0_limit": {
+    "command": "make t0",
+    "log": "build/m12-t7a-t0-current.log",
+    "bytes": 261900,
+    "sha256": "0a614e297ab5963e502bf9828baf3fcda43dfd265497eb83a4e362710e644600",
+    "purpose": "Progressing smoke rebuild reached the wall limit; no mismatch reported"
+  },
+  "smoke": {
+    "command": "bin/achates diff --method all --affected --profile smoke",
+    "log": "build/m12-t7a-smoke-current.log",
+    "bytes": 397295,
+    "sha256": "cee5f82a18481607e30970e97cb36fc3435460a33f23eaa4f14a275d17027ba9"
+  },
+  "t0": {
+    "command": "make t0",
+    "log": "build/m12-t7a-t0-commit-ready.log",
+    "purpose": "Fresh isolated pass after fixing the plant command spelling",
+    "bytes": 383840,
+    "sha256": "385f0e1ece676e533d687b0fd8763ce81236c4e95ddd01fb38a79bc4ffa4a450"
+  },
+  "t0_initial_isolated": {
+    "command": "make t0",
+    "log": "build/m12-t7a-t0-final.log",
+    "bytes": 383879,
+    "sha256": "fa5a1524f8dea85f735fd9a7cd7b4775ec728faafb8c8b71a3e5cc26adc90e71",
+    "purpose": "Isolated final pass"
+  },
+  "census": {
+    "command": "bash scripts/lake.sh --census",
+    "log": "build/m12-t7a-census-final.log",
+    "bytes": 126,
+    "sha256": "345ff4ed7dbefd0ef2664b0b046ae18cd39db2baacb293e55e43e16850aa352f"
+  },
+  "hook_census": {
+    "command": "git commit -m 'M12: sem: prove total application on typed entries (gate next)' -m 'Role: builder-trusted'",
+    "log": "build/m12-t7a-hook-census.log",
+    "purpose": "Initial normal hook refused the new plant harness; fixed in totality-tools.sh",
+    "bytes": 1323,
+    "sha256": "edd733110910a24838f5c06be00fe20acec3cd9c69a31bd17d915655df87bf46"
+  }
+}

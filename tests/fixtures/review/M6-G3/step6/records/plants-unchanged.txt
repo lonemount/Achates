@@ -1,0 +1,43 @@
+# M6-G3 reviewer step on the sets: the plants against the sets as they were before this step (ba56aac37), beside the changed ones.
+## review/M3-T6, 1b's planted copy (assembler/java/spec/ArrStoreNarrow's result moved to java/spec/StopCf1CalledClass.asm's path)
+### tools/results.py of ba56aac37 (headers.py of review/M3-T3c copied beside it): exit 1
+FAIL lines: 89
+FAIL assembler/java/spec/StopCf1CalledClass.evidence.json: no manifest golden assembler/java/spec/StopCf1CalledClass.manifest.json
+FAIL no result for the active, built fixture java/spec/ArrStoreNarrow.asm under assembler
+(and 87 'FAIL no result for the active, built fixture java/spec/Stop*.asm under assembler')
+results: 1935 files, 12372 methods, kinds {"diff+monitor": 10001, "monitor": 291, "none": 1917, "shared-vs-copied": 41, "static-read": 11, "static-write": 111}, statuses {"pass": 12372}, 88 (fixture, compiler) pairs without a result, 0 plants reported, 89 failures
+### this step's tools/results.py: exit 1
+FAIL assembler/java/spec/StopCf1CalledClass.evidence.json: a result for the stop fixture tests/fixtures/java/spec/StopCf1CalledClass.asm: stale (a stop fixture has no evidence result)
+FAIL no result for the active, built fixture java/spec/ArrStoreNarrow.asm under assembler
+results: 1935 files, 12372 methods, kinds {"diff+monitor": 10001, "monitor": 291, "none": 1917, "shared-vs-copied": 41, "static-read": 11, "static-write": 111}, statuses {"pass": 12372}, 1 (fixture, compiler) pairs without a result, 87 stop pair(s) with none wanted, 0 plants reported, 2 failures
+## review/M5-T1d-d3, 2b's scratch root (probe.Bad: a method named f0 9f 98 80; product evidence: 1 stop(s))
+### tools/ReadForm.java of ba56aac37, sweep ... --min 0 (the seam this step adds; the old sweep ignores the argument): exit 1
+Exception in thread "main" java.lang.IllegalStateException: java.io.UTFDataFormatException: malformed input around byte 0
+	at Statics5$Raw.utf8(Statics5.java:380)
+	at Statics5$Raw.<init>(Statics5.java:358)
+	at ReadForm.offsets(ReadForm.java:259)
+### this step's ReadForm: exit 0
+stop fixtures skipped: 1
+named readers: 0 of 0
+problems: 0
+
+### this step's sweep over the tree (list.json) and over the same list without the branch's 100 new files (list-main.json): the counts that differ
+1,2c1,2
+< builds: 1924
+< form fails: 15738
+---
+> builds: 1937
+> form fails: 15760
+6,8c6,9
+< methods: 15761
+< product: the form's: 15761
+< text needs none (no MUTABLE_STATIC): 15651
+---
+> methods: 15783
+> product: the form's: 15783
+> stop fixtures skipped: 87
+> text needs none (no MUTABLE_STATIC): 15673
+11c12
+< verdict agree: 15761
+---
+> verdict agree: 15783

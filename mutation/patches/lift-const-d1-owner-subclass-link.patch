@@ -1,0 +1,32 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -36,7 +36,7 @@
+         if (!world.analysed(read.owner)) {
+             return one("UNSUPPORTED_INSN", "getstatic");
+         }
+-        World.Known known = world.classFile(read.owner);
++        World.Known known = inherited(read);
+         ClassNode holder = known.node();
+         FieldNode field = holder.fields.stream().filter(f -> f.name.equals(read.name) && f.desc.equals(read.desc)).findFirst().orElse(null);
+         boolean samePackage = packageOf(reader.name).equals(packageOf(holder.name));
+@@ -87,6 +87,19 @@
+         return batch.get(key(holder.name, field.name, field.desc)).reasons().stream().map(c -> new Refusal(c, null)).toList();
+     }
+
++    private World.Known inherited(FieldInsnNode read) throws LiftFailure {
++        World.Known found = world.classFile(read.owner);
++        while (found != null) {
++            if (found.node().fields.stream().anyMatch(f -> f.name.equals(read.name) && f.desc.equals(read.desc))) {
++                read.owner = found.node().name;
++                return found;
++            }
++            if (found.node().superName == null) break;
++            found = world.classFile(found.node().superName);
++        }
++        return world.classFile(read.owner);
++    }
++
+     private static List<Refusal> one(String code, String detail) {
+         return List.of(new Refusal(code, detail));
+     }

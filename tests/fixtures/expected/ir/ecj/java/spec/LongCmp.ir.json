@@ -1,0 +1,319 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.LongCmp#bigConst(J)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"5000000000"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":59}
+          ],
+          "else": [],
+          "line": 59
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"-5000000000"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":61}
+          ],
+          "else": [],
+          "line": 60
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":60}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#eq(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":18}
+          ],
+          "else": [],
+          "line": 17
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":17}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#ge(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":30}
+          ],
+          "else": [],
+          "line": 29
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":29}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#gt(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":34}
+          ],
+          "else": [],
+          "line": 33
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":33}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#intLong(IJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"binop","op":"lcmp","left":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"a"}}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":49}
+          ],
+          "else": [],
+          "line": 49
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"binop","op":"lcmp","left":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"a"}}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":51}
+          ],
+          "else": [],
+          "line": 50
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":50}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#le(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":38}
+          ],
+          "else": [],
+          "line": 37
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":37}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#lt(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":26}
+          ],
+          "else": [],
+          "line": 25
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":25}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#ltBool(JJ)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"0"}},"line":68}
+          ],
+          "else": [],
+          "line": 68
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"1"}},"line":68}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#maxLong(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"m","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"m","value":{"k":"load","place":{"k":"local","name":"a"}},"line":64},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"load","place":{"k":"local","name":"a"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"m","value":{"k":"load","place":{"k":"local","name":"b"}},"line":65}
+          ],
+          "else": [],
+          "line": 65
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"m"}},"line":66}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#ne(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":22}
+          ],
+          "else": [],
+          "line": 21
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":21}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#viaInt(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"a"}}},"right":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":42}
+          ],
+          "else": [],
+          "line": 41
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":41}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#viaLong(JJ)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":46}
+          ],
+          "else": [],
+          "line": 45
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":45}
+      ]
+    },
+    {
+      "id": "spec.LongCmp#zeroRight(J)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":54}
+          ],
+          "else": [],
+          "line": 54
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":56}
+          ],
+          "else": [],
+          "line": 55
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":55}
+      ]
+    }
+  ]
+}

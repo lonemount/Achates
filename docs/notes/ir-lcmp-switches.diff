@@ -1,0 +1,56 @@
+diff --git a/frontend/emit/src/test/java/achates/emit/IrInterp.java b/frontend/emit/src/test/java/achates/emit/IrInterp.java
+index 22bd07f..3a82b22 100644
+--- a/frontend/emit/src/test/java/achates/emit/IrInterp.java
++++ b/frontend/emit/src/test/java/achates/emit/IrInterp.java
+@@ -105,6 +105,7 @@ final class IrInterp {
+             case lshl -> (Object) ((Long) l << (Integer) r);
+             case lshr -> (Object) ((Long) l >> (Integer) r);
+             case lushr -> (Object) ((Long) l >>> (Integer) r);
++            case lcmp -> (Object) (Long.compare((Long) l, (Long) r));
+         };
+     }
+ 
+diff --git a/frontend/lift/src/test/java/achates/lift/IrInterp.java b/frontend/lift/src/test/java/achates/lift/IrInterp.java
+index cdeb14c..13ee263 100644
+--- a/frontend/lift/src/test/java/achates/lift/IrInterp.java
++++ b/frontend/lift/src/test/java/achates/lift/IrInterp.java
+@@ -107,6 +107,7 @@ final class IrInterp {
+             case lshl -> (Object) ((Long) l << (Integer) r);
+             case lshr -> (Object) ((Long) l >> (Integer) r);
+             case lushr -> (Object) ((Long) l >>> (Integer) r);
++            case lcmp -> (Object) (Long.compare((Long) l, (Long) r));
+         };
+     }
+ 
+diff --git a/frontend/lift/src/test/java/achates/lift/Lift.java b/frontend/lift/src/test/java/achates/lift/Lift.java
+index 12408b0..1d8c750 100644
+--- a/frontend/lift/src/test/java/achates/lift/Lift.java
++++ b/frontend/lift/src/test/java/achates/lift/Lift.java
+@@ -84,6 +84,7 @@ final class Lift {
+             case ishl, lshl -> "<<";
+             case ishr, lshr -> ">>";
+             case iushr, lushr -> ">>>";
++            case lcmp -> "<=>";
+         };
+     }
+ 
+diff --git a/tests/fixtures/review/M1-T2/tools/Drive.java b/tests/fixtures/review/M1-T2/tools/Drive.java
+index a556cfc..6e977dd 100644
+--- a/tests/fixtures/review/M1-T2/tools/Drive.java
++++ b/tests/fixtures/review/M1-T2/tools/Drive.java
+@@ -964,6 +964,7 @@ public class Drive {
+             case ishl, lshl -> "<<";
+             case ishr, lshr -> ">>";
+             case iushr, lushr -> ">>>";
++            case lcmp -> "<=>";
+         };
+     }
+ 
+@@ -1067,6 +1068,7 @@ public class Drive {
+                     case lshl -> (Long) x << (Integer) y;
+                     case lshr -> (Long) x >> (Integer) y;
+                     case lushr -> (Long) x >>> (Integer) y;
++                    case lcmp -> Long.compare((Long) x, (Long) y);
+                 };
+             }
+         };

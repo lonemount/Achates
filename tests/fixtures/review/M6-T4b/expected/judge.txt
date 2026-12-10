@@ -1,0 +1,804 @@
+doc a01-tree
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#tag(Lr/A;Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a02-reach-list
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#only(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a03-reach-missing
+invalid [V-SEAL-2, V-TEST-1]
+  V-SEAL-2 /classes/2/permitted/1 no record of r.B
+  V-TEST-1 /methods/0/body/1/value the operand and tested class must belong to the same closed tree
+doc a04-unlisted-unreached
+invalid [V-CLS-2]
+  V-CLS-2 /classes/4 the record of r.U is reached from no class that a method names, by super or by the type of a field (2.6)
+doc a05-unlisted-named
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+kind r.U OPEN
+method r.Use#u(Lr/U;)I REJECT [UNSUPPORTED_TYPE:Lr/U;]
+doc a06-v1-class
+invalid [V-SEAL-1]
+  V-SEAL-1 /classes/2/kind a marked record is abstract
+doc a07-v3-lists-root
+invalid [V-SEAL-3]
+  V-SEAL-3 /classes/2/permitted/1 the listed record must name r.M as super
+doc a08-v3-two-lists
+invalid [V-SEAL-3]
+  V-SEAL-3 /classes/2/permitted/1 the listed record must name r.M as super
+doc a09-v4-entries
+invalid [V-SEAL-4]
+  V-SEAL-4 /classes/2/permitted/0 the listed record is marked or final
+  V-SEAL-4 /classes/3/permitted/1 the listed record is marked or final
+doc a10-v5-omitted
+invalid [V-SEAL-5]
+  V-SEAL-5 /classes/2/super super must be Object or a marked record that lists this record
+doc a11-v5-unmarked-super
+invalid [V-SEAL-5, V-SEAL-6]
+  V-SEAL-5 /classes/1/super super must be Object or a marked record that lists this record
+  V-SEAL-6 /classes/1/super the marked super chain must reach an Object root without a cycle
+doc a12-v6-two-cycle
+invalid [V-SEAL-6]
+  V-SEAL-6 /classes/1/super the marked super chain must reach an Object root without a cycle
+  V-SEAL-6 /classes/2/super the marked super chain must reach an Object root without a cycle
+doc a13-syn-list-alone
+invalid [V-SEAL-4, V-SEAL-SYN-1]
+  V-SEAL-SYN-1 /classes/2 sealed and permitted occur together
+  V-SEAL-4 /classes/3/permitted/0 the listed record is marked or final
+doc a14-syn-mark-alone
+invalid [V-SEAL-1, V-SEAL-2, V-SEAL-SYN-1]
+  V-SEAL-SYN-1 /classes/0 sealed and permitted occur together
+  V-SEAL-1 /classes/0/kind a marked record is abstract
+  V-SEAL-2 /classes/0/permitted a marked record lists at least one class
+doc a15-unmarked-no-tree
+invalid [V-TEST-1]
+  V-TEST-1 /methods/0/body/1/value the operand and tested class must belong to the same closed tree
+doc a16-test-forms
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a17-test-other-tree
+invalid [V-TEST-1]
+  V-TEST-1 /methods/0/body/1/value the operand and tested class must belong to the same closed tree
+doc a18-test-array
+invalid [V-TEST-1]
+  V-TEST-1 /methods/0/body/1/value the operand and tested class must belong to the same closed tree
+doc a19-test-int
+invalid [V-TEST-1]
+  V-TEST-1 /methods/0/body/1/value the operand and tested class must belong to the same closed tree
+doc a20-narrow-null
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow narrow is true on a local-to-local copy strictly down one closed tree
+doc a21-narrow-param
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow narrow is true on a local-to-local copy strictly down one closed tree
+doc a22-narrow-same
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow narrow is true on a local-to-local copy strictly down one closed tree
+doc a23-narrow-up
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow narrow is true on a local-to-local copy strictly down one closed tree
+doc a24-narrow-sibling
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow narrow is true on a local-to-local copy strictly down one closed tree
+doc a25-narrow-other-tree
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/2/then/0/narrow narrow is true on a local-to-local copy strictly down one closed tree
+doc a26-eq1-t
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a27-ne1-f
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a28-ge1-t
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a29-lt1-f
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a30-eq2-t
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow the must-analysis does not prove r.A for s
+doc a31-ne2-f
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/else/0/narrow the must-analysis does not prove r.A for s
+doc a32-r-lt0-t
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a33-r-eq1-t
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a34-r-gt1-t
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow the must-analysis does not prove r.A for s
+doc a35-r-ge1-f
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/else/0/narrow the must-analysis does not prove r.A for s
+doc a36-early-return
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a37-early-throw
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a38-both-edges-prove
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a39-m-not-a
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/1/narrow the must-analysis does not prove r.A for s
+doc a40-a-proves-m
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a41-chain
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[a] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a42-preserved
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.H OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#get()I ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#n(Lr/A;Lr/H;)I ACCEPT reads=[] writes=[a, h] assumes=[nonnull(a), nonnull(h), unshared(a), unshared(h), disjoint(a, h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#noop()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+doc a43-switch-body
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;I)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a44-loop-break-proves
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a45-loop-two-breaks
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/2/narrow the must-analysis does not prove r.A for s
+doc a46-loop-copy-back
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a47-outline-after-meet
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/outlines/0/body/0/narrow the must-analysis does not prove r.A for s
+doc a48-copy-tested
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a49-copy-tested-killed
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/2/then/1/narrow the must-analysis does not prove r.A for t
+doc a50-test-in-binop
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow the must-analysis does not prove r.A for s
+doc a51-nullcmp
+invalid [V-NARROW-1]
+  V-NARROW-1 /methods/0/body/1/then/0/narrow the must-analysis does not prove r.A for s
+doc a52-narrow-null-local
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n()I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a53-down-no-flag
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I REJECT [UNSUPPORTED_TYPE:Lr/A;]
+doc a54-order-narrow-line
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a55-order-permitted-sealed
+valid
+writer ok
+kind r.A VALUE
+kind r.B VALUE
+kind r.M VALUE
+kind r.S VALUE
+method r.Use#n(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b01-test-maybe-null
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;I)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b02-test-two-paths
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;Lr/B;I)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b03-narrow-maybe-null
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;I)I ACCEPT reads=[a] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b03c-nonnull-maybe-null
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;I)I ACCEPT reads=[a] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b04-aliases
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;I)I ACCEPT reads=[a] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b05-dead-sibling
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b06-kinds-mixed
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b07-kinds-all-value
+valid
+writer ok
+kind r.A VALUE
+kind r.B VALUE
+kind r.M VALUE
+kind r.S VALUE
+method r.Use#t(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b08-kinds-value-subtree
+valid
+writer ok
+kind r.A VALUE
+kind r.B OWNED
+kind r.M VALUE
+kind r.S OWNED
+method r.Use#t(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b09-kinds-node-field
+valid
+writer ok
+kind r.A OPEN
+kind r.B VALUE
+kind r.M OPEN
+kind r.S OPEN
+method r.Use#t(Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b10-kinds-open-variant
+valid
+writer ok
+kind r.A OPEN
+kind r.B VALUE
+kind r.M OPEN
+kind r.S OPEN
+method r.Use#t(Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b11-kinds-recursive
+valid
+writer ok
+kind r.A OPEN
+kind r.B VALUE
+kind r.M OPEN
+kind r.S OPEN
+method r.Use#t(Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b12-kinds-holder
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.G OWNED
+kind r.H OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/H;Lr/G;)I ACCEPT reads=[] writes=[] assumes=[nonnull(h), nonnull(g), unshared(h), unshared(g), disjoint(h, g), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b13-boundary
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.M#<init>()V REJECT [UNSUPPORTED_TYPE:Lr/M;]
+method r.M#h()I ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.S#g()I ACCEPT reads=[] writes=[] assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#p(Lr/S;)I ACCEPT reads=[] writes=[] assumes=[nonnull(s), unshared(s), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#r(Lr/A;)Lr/S; REJECT [ALIAS_RETURN]
+doc b14-open-node-local
+valid
+writer ok
+kind r.A OPEN
+kind r.B VALUE
+kind r.M OPEN
+kind r.S OPEN
+method r.Use#l(Lr/B;)I REJECT [UNSUPPORTED_TYPE:Lr/S;]
+method r.Use#v(Lr/A;)I REJECT [UNSUPPORTED_TYPE:Lr/A;]
+doc b15-flows-ok
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#f(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b16-flow-sibling
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#f(Lr/A;)I REJECT [UNSUPPORTED_TYPE:Lr/B;]
+doc b17-flow-unlisted
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+kind r.U OPEN
+method r.Use#f(Lr/U;)I REJECT [UNSUPPORTED_TYPE:Lr/S;, UNSUPPORTED_TYPE:Lr/U;]
+doc b18-closed-world
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#callee(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#caller(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#plain(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b19-node-method-call
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.A#own()I ACCEPT reads=[this] writes=[] assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.M#g()I ACCEPT reads=[] writes=[] assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#viaNode(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#viaOwn(Lr/A;)I ACCEPT reads=[a] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b20-same-name-join
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;)I ACCEPT reads=[a] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc b21-alias-return
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#t(Lr/A;)Lr/A; REJECT [ALIAS_RETURN]
+doc b22-value-write
+valid
+writer ok
+kind r.A VALUE
+kind r.B VALUE
+kind r.M VALUE
+kind r.S VALUE
+method r.Use#t(Lr/B;)I REJECT [NULLABLE_FIELD]
+doc b23-variant-ctor
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>(I)V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+doc b24-new-node
+invalid [V-NEW-2]
+  V-NEW-2 /methods/0/body/0/value/class the class r.M is abstract: a new makes an object of a class of kind final or class
+doc b25-value-narrow-copy
+valid
+writer ok
+kind r.A VALUE
+kind r.B VALUE
+kind r.M VALUE
+kind r.S VALUE
+method r.Use#t(Lr/B;)I ACCEPT reads=[b] writes=[] assumes=[nonnull(b), unshared(b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc c01-model
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#aliases(Lr/A;I)I ACCEPT reads=[a] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#arr(Lr/A;I)I ACCEPT reads=[a] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#bval(Lr/B;)I ACCEPT reads=[b] writes=[] assumes=[nonnull(b), unshared(b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#chain(Lr/A;)I ACCEPT reads=[a] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#dead(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#loop(Lr/A;I)I ACCEPT reads=[a] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#mid(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#nulls()I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#rewrap(Lr/A;I)I ACCEPT reads=[] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#tags(Lr/A;Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc c02-roots
+valid
+writer ok
+kind i.A OWNED
+kind i.B OWNED
+kind i.K OWNED
+kind i.M OWNED
+kind i.S OWNED
+kind kotlin.NoWhenBranchMatchedException OPEN
+kind r.A OWNED
+kind r.B OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+kind w.A VALUE
+kind w.B VALUE
+kind w.M VALUE
+kind w.S VALUE
+kind x.A VALUE
+kind x.B OWNED
+kind x.M VALUE
+kind x.S OWNED
+method i.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method i.B#<init>(I)V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method i.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method i.Use#deep2(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method i.Use#inner(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method i.Use#mkA()Li/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#bumpA(Lr/A;)V ACCEPT reads=[a] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+method r.Use#callNode(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#forms(Lr/A;I)I ACCEPT reads=[a] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#idI(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#lp(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mkAk(Lr/K;)Lr/A; ACCEPT reads=[] writes=[k] assumes=[nonnull(k), unshared(k), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mvK(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pos(Lr/A;I)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#retA(I)Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#retW(I)[I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#stK(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#stW(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#wbA(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#wr(Lr/K;I)I ACCEPT reads=[k] writes=[k] assumes=[nonnull(k), unshared(k), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method w.Use#empty(Lw/A;Lw/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method w.Use#whenA(Lw/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method w.Use#whenB(Lw/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(b), unshared(b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method w.Use#whenNull()I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method x.Use#mixed(Lx/A;)I ACCEPT reads=[a] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc c03-move
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.H OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#moveNode(Lr/H;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc c04-wb-field
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#bumpK(Lr/K;)V ACCEPT reads=[k] writes=[k] assumes=[nonnull(k), unshared(k), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#wbK()I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc c05-wb-array
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#fill([II)V ACCEPT reads=[w] writes=[w] assumes=[nonnull(w), unshared(w), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#wbW(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc c06-wb-jdk
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#jfill(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[java.util.Arrays#fill([II)V] returns=value
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+doc c07-repairs
+valid
+writer ok
+kind j.A OWNED
+kind j.B OWNED
+kind j.M OWNED
+kind j.S OWNED
+kind r.A OWNED
+kind r.B OWNED
+kind r.H OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+kind x.A VALUE
+kind x.B OWNED
+kind x.M VALUE
+kind x.S OWNED
+method j.Use#join(Lj/A;)I ACCEPT reads=[a] writes=[a] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#loopTwo(Lr/A;Lr/B;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mkAk(Lr/K;)Lr/A; ACCEPT reads=[] writes=[k] assumes=[nonnull(k), unshared(k), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mvWr(Lr/H;Lr/K;I)I ACCEPT reads=[h] writes=[h, k] assumes=[nonnull(h), nonnull(k), unshared(h), unshared(k), disjoint(h, k), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#t2(Lr/A;Lr/B;I)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#tm(Lr/A;I)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#tmv(Lr/H;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#viaM(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method x.A#<init>(I)V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method x.Use#mkA(I)Lx/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method x.Use#val(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc d01-node-ctor-call
+valid
+writer ok
+kind r.A VALUE
+kind r.B VALUE
+kind r.M VALUE
+kind r.S VALUE
+method r.A#<init>()V REJECT [UNKNOWN_EXTERNAL:r.M#<init>()V]
+method r.M#<init>()V REJECT [UNSUPPORTED_TYPE:Lr/M;]
+doc d02-alias-store
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.H OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#st(Lr/A;Lr/H;)I REJECT [ALIAS_STORE]
+doc d03-move-twice
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.H OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mv2(Lr/H;Lr/H;)I REJECT [ALIAS_STORE]
+doc d04-cw-outline
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#ol(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc d05-cw-unreachable
+valid
+writer ok
+kind r.A OWNED
+kind r.B VALUE
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#un()I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc f01-dead-arms
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.H OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#bumpK(Lr/K;)V ACCEPT reads=[k] writes=[k] assumes=[nonnull(k), unshared(k), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+method r.Use#deadEl(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#deadH(Lr/H;)I ACCEPT reads=[h] writes=[] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#deadK(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#deadR(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#deadWb(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#whenCall(I)I ACCEPT reads=[] writes=[] assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc f02-dead-same-name
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.Use#deadSame(Lr/A;)I ACCEPT reads=[] writes=[] assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc g01-dead-move
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.H OWNED
+kind r.HB OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.B#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#dmv(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#dmvM(Lr/H;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#dmvNew(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mkB()Lr/B; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+doc h01-dead-moves
+valid
+writer ok
+kind r.A OWNED
+kind r.B OWNED
+kind r.H OWNED
+kind r.HB OWNED
+kind r.K OWNED
+kind r.M OWNED
+kind r.S OWNED
+kind x.A VALUE
+kind x.B OWNED
+kind x.HA OWNED
+kind x.HB OWNED
+kind x.M VALUE
+kind x.S OWNED
+method r.A#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.B#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.K#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mkA()Lr/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#mkB()Lr/B; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.Use#pAfter(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pCopy(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pFall(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pLive(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pOut(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pOut2(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pOwn(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pTwo(Lr/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#pWhen(Lr/H;Lr/HB;)I ACCEPT reads=[] writes=[h, hb] assumes=[nonnull(h), nonnull(hb), unshared(h), unshared(hb), disjoint(h, hb), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method x.A#<init>(I)V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method x.B#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method x.Use#mkA(I)Lx/A; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method x.Use#mkB()Lx/B; ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+method x.Use#oDead(Lx/HB;I)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method x.Use#oDeadNew(Lx/HB;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method x.Use#vDead(Lx/HA;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method x.Use#vLive(Lx/HA;I)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc i01-vwrite
+valid
+writer ok
+kind v.S OWNED
+kind v.V0 OWNED
+kind v.V1 VALUE
+method v.Use#setN(Lv/V0;)V ACCEPT reads=[] writes=[x] assumes=[nonnull(x), unshared(x), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+method v.Use#vcall(Lv/V1;)I ACCEPT reads=[] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method v.Use#vlive(Lv/V0;I)I ACCEPT reads=[] writes=[p] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method v.Use#vliveV1(Lv/V1;)I ACCEPT reads=[p] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method v.Use#vread(Lv/V1;)I ACCEPT reads=[] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method v.Use#vwrite(Lv/V1;)I ACCEPT reads=[] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value

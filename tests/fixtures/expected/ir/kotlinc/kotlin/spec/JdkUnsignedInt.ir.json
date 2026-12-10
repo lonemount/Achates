@@ -1,0 +1,284 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.JdkUnsignedIntKt#atLeast(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":26},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":26}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":26}
+          ],
+          "line": 26
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":26}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#cmp(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":20},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":20}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#digits(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"d","type":"I"},
+        {"name":"x","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"d","value":{"k":"const","type":"I","value":"0"},"line":44},
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"n"}},"line":45},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 46
+            },
+            {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#divideUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"x"}},{"k":"const","type":"I","value":"10"}]},"line":47},
+            {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":47},
+            {"k":"assign","local":"d","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"d"}},"right":{"k":"const","type":"I","value":"1"}},"line":48}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"d"}},"line":50}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#div(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#divideUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":16},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#divConst(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#divideUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"10"}]},"line":28},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":28}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#divZero(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#divideUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"}]},"line":32},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":32}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#less(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":24},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":24}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":24}
+          ],
+          "line": 24
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":24}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#minU(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":41},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"b"}},"line":41}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"a"}},"line":41}
+          ],
+          "line": 41
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":41}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#quotRem(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#divideUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":37},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"java.lang.Integer#remainderUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":37},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":37}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#rem(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#remainderUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":18},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#remConst(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#remainderUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"1000000007"}]},"line":30},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":30}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#remZero(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#remainderUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"0"}]},"line":34},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":34}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#wide(I)J",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#toUnsignedLong(I)J","args":[{"k":"load","place":{"k":"local","name":"a"}}]},"line":22},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":22}
+      ]
+    },
+    {
+      "id": "spec.JdkUnsignedIntKt#widenSum(II)J",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"J"},
+        {"name":"t2","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#toUnsignedLong(I)J","args":[{"k":"load","place":{"k":"local","name":"a"}}]},"line":39},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"java.lang.Integer#toUnsignedLong(I)J","args":[{"k":"load","place":{"k":"local","name":"b"}}]},"line":39},
+        {"k":"return","value":{"k":"binop","op":"ladd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":39}
+      ]
+    }
+  ]
+}

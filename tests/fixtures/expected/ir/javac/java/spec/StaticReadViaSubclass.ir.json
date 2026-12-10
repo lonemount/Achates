@@ -1,0 +1,39 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.StaticReadViaSubclass#lengthViaSubclass()I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":0,"line":37}
+      ]
+    },
+    {
+      "id": "spec.StaticReadViaSubclass#viaDeclaring(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"i","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.StaticViaBase","name":"TABLE","type":"[I"}},"line":29},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":29},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":29},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":29},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":29}
+      ]
+    },
+    {
+      "id": "spec.StaticReadViaSubclass#viaSubclass(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":0,"line":33}
+      ]
+    }
+  ],
+  "constants": [{"class":"spec.StaticViaBase","name":"TABLE","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["5","6","7"]}]}]
+}

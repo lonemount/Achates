@@ -1,0 +1,651 @@
+review/probe/Access.asm [assembler] review/Access#priv()I
+  text:    getstatic@0 review/AccessPriv.p:I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/AccessPriv.p:I (a: not final); SR2 holds
+  jvm:     throws java.lang.IllegalAccessError: class review.Access tried to access private field review.AccessPriv.p (review.Access and review.AccessPriv are in unnamed module of loader ReadForm$Group @<hash>); review/AccessPriv.p:I: no static no-argument method writes it
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (a): getstatic @0 review/AccessPriv.p:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Access.asm [assembler] review/Access#pkgOther()I
+  text:    getstatic@0 review/other/AccessPkg.q:I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/other/AccessPkg.q:I (a: not final); SR2 holds
+  jvm:     throws java.lang.IllegalAccessError: class review.Access tried to access field review.other.AccessPkg.q (review.Access and review.other.AccessPkg are in unnamed module of loader ReadForm$Group @<hash>); review/other/AccessPkg.q:I: no static no-argument method writes it
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (a): getstatic @0 review/other/AccessPkg.q:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Access.asm [assembler] review/AccessSub#prot()I
+  text:    getstatic@0 review/other/AccessProt.r:I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/other/AccessProt.r:I (a: not final); SR2 holds
+  jvm:     returns 0; review/other/AccessProt.r:I: no static no-argument method writes it
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (a): getstatic @0 review/other/AccessProt.r:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Dead.asm [assembler] review/Dead#deadPut()I
+  text:    getstatic@0 review/Dead.c:I MUTABLE_STATIC; putstatic@5 MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 getstatic@0 review/Dead.c:I (a: not final); SR2 fails (putstatic@5 review/Dead.c:I)
+  jvm:     returns 0; review/Dead.c:I: no static no-argument method writes it
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @5 review/Dead.c:I
+  product: the form's
+review/probe/Dead.asm [assembler] review/Dead#deadGet()I
+  text:    getstatic@2 review/Dead.c:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@2 review/Dead.c:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Dead.c:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @2 review/Dead.c:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Desc2.asm [assembler] review/Desc2#fi()I
+  text:    getstatic@0 review/Desc2.X:I extracted (a constant); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Desc2.asm [assembler] review/Desc2#fj()J
+  text:    getstatic@0 review/Desc2.X:J MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Desc2.X:J (a: not final); SR2 holds
+  jvm:     returns 0; review/Desc2.X:J: review/Desc2.setJ() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Desc2.X:J (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Fat.java [javac] review/Fat#fat(I)I
+  text:    getstatic@33493 review/Fat.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@33493 review/Fat.counter:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Fat.counter:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @33493 review/Fat.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Fat.java [ecj] review/Fat#fat(I)I
+  text:    getstatic@33488 review/Fat.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@33488 review/Fat.counter:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Fat.counter:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @33488 review/Fat.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Final52.asm [assembler] review/Final52#f()I
+  text:    getstatic@0 review/Final52.X:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Final52.X:I (b: set()V writes it through review/Final52); SR2 holds
+  jvm:     returns 1; review/Final52.X:I: review/Final52.set() changes it 1 -> 2
+  verdict: agree
+  cli:     static-read pass: SR1 (b): getstatic @0 review/Final52.X:I; writer review/Final52#set()V putstatic @1 review/Final52.X:I; SR2: no putstatic
+  product: the form's
+review/probe/Final52.asm [assembler] review/Final52#g()I
+  text:    getstatic@0 review/Final52.Y:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Final52.Y:I (b: setY()V writes it through review/Final52Sub); SR2 holds
+  jvm:     returns 1; review/Final52.Y:I: review/Final52.setY() changes it 1 -> 2
+  verdict: agree
+  cli:     static-read pass: SR1 (b): getstatic @0 review/Final52.Y:I; writer review/Final52#setY()V putstatic @1 review/Final52Sub.Y:I; SR2: no putstatic
+  product: the form's
+review/probe/Final52.asm [assembler] review/Final52#h()I
+  text:    getstatic@0 review/Final52.Z:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Final52.Z:I (b: setZ()V writes it through review/Other52); SR2 holds
+  jvm:     returns 1; review/Final52.Z:I: review/Final52.setZ() leaves it 1
+  verdict: agree
+  cli:     static-read pass: SR1 (b): getstatic @0 review/Final52.Z:I; writer review/Final52#setZ()V putstatic @1 review/Other52.Z:I; SR2: no putstatic
+  product: the form's
+review/probe/Final52.asm [assembler] review/Final52#set()V
+  text:    putstatic@1 MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 fails (putstatic@1 review/Final52.X:I)
+  jvm:     returns null
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @1 review/Final52.X:I
+  product: the form's
+review/probe/Final65.asm [assembler] review/Final65#f()I
+  text:    getstatic@0 review/Final65.X:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Final65.X:I (b: set()V writes it through review/Final65); SR2 holds
+  jvm:     returns 1; review/Final65.X:I: review/Final65.set() throws java.lang.IllegalAccessError: Update to static final field review.Final65.X attempted from a different method (set) than the initializer method <clinit> , it stays 1
+  verdict: agree
+  cli:     static-read pass: SR1 (b): getstatic @0 review/Final65.X:I; writer review/Final65#set()V putstatic @1 review/Final65.X:I; SR2: no putstatic
+  product: the form's
+review/probe/Final65.asm [assembler] review/Final65#readThenWrite()I
+  text:    getstatic@0 review/Final65.X:I MUTABLE_STATIC; putstatic@4 MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 getstatic@0 review/Final65.X:I (b: set()V writes it through review/Final65); SR2 fails (putstatic@4 review/Final65.X:I)
+  jvm:     throws java.lang.IllegalAccessError: Update to static final field review.Final65.X attempted from a different method (readThenWrite) than the initializer method <clinit> ; review/Final65.X:I: review/Final65.set() throws java.lang.IllegalAccessError: Update to static final field review.Final65.X attempted from a different method (set) than the initializer method <clinit> , it stays 1
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @4 review/Final65.X:I
+  product: the form's
+review/probe/Instance.asm [assembler] review/Instance#f()I
+  text:    getstatic@0 review/Instance.x:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Instance.x:I (a: not static); SR2 holds
+  jvm:     throws java.lang.IncompatibleClassChangeError: Expected static field review.Instance.x; review/Instance.x is an instance field
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Instance.x:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Instance.asm [assembler] review/Instance#g()I
+  text:    getstatic@0 review/Instance.y:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Instance.y:I (a: not static); SR2 holds
+  jvm:     throws java.lang.IncompatibleClassChangeError: Expected static field review.Instance.y; review/Instance.y is an instance field
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Instance.y:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/KReadersKt#readTop()I
+  text:    getstatic@0 review/KReadersKt.counter:I MUTABLE_STATIC; getstatic@3 review/KReadersKt.hidden:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/KReadersKt.counter:I (a: not final); SR2 holds
+  jvm:     returns 1; review/KReadersKt.counter:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/KReadersKt.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/KReadersKt#readVol()I
+  text:    getstatic@0 review/KReadersKt.vol:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/KReadersKt.vol:I (a: not final); SR2 holds
+  jvm:     returns 2; review/KReadersKt.vol:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/KReadersKt.vol:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/KReadersKt#getCounter()I
+  text:    getstatic@0 review/KReadersKt.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/KReadersKt.counter:I (a: not final); SR2 holds
+  jvm:     returns 0; review/KReadersKt.counter:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/KReadersKt.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/KReadersKt#setCounter(I)V
+  text:    putstatic@1 MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 fails (putstatic@1 review/KReadersKt.counter:I)
+  jvm:     returns null
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @1 review/KReadersKt.counter:I
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/KReadersKt#readTable()I
+  text:    getstatic@0 review/KReadersKt.table:[I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/Comp#inClass()I
+  text:    getstatic@0 review/Comp.cv:I MUTABLE_STATIC; getstatic@3 review/Comp.jf:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Comp.cv:I (a: not final); SR2 holds
+  jvm:     returns 7; review/Comp.cv:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Comp.cv:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/Comp$Companion#inComp()I
+  text:    getstatic@4 review/Comp.jf:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@4 review/Comp.jf:I (a: not final); SR2 holds
+  jvm:     returns 7; review/Comp.jf:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @4 review/Comp.jf:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/Comp$Companion#stat()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 3
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/Comp#stat()I
+  text:    getstatic@0 review/Comp.Companion:Lreview/Comp$Companion; UNSUPPORTED_TYPE:Lreview/Comp$Companion;; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 3
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/Obj#inObj()I
+  text:    getstatic@0 review/Obj.ov:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Obj.ov:I (a: not final); SR2 holds
+  jvm:     returns 5; review/Obj.ov:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Obj.ov:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/KReaders.kt [kotlinc] review/KReadersKt#readLate()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     throws kotlin.UninitializedPropertyAccessException: lateinit property late has not been initialized
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#t0()I
+  text:    getstatic@20 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@20 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @20 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#t1()I
+  text:    getstatic@20 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@20 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @20 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#t2()I
+  text:    getstatic@20 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@20 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @20 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#t3()I
+  text:    getstatic@24 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@24 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @24 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#l0()I
+  text:    getstatic@28 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@28 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @28 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#l1()I
+  text:    getstatic@28 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@28 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @28 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#l2()I
+  text:    getstatic@28 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@28 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @28 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#l3()I
+  text:    getstatic@32 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@32 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @32 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#wides()I
+  text:    getstatic@16 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@16 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @16 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#skip()I
+  text:    getstatic@0 java/lang/System.out:Ljava/io/PrintStream; unlinked (UNSUPPORTED_INSN:getstatic); getstatic@4 review/Offsets.k:I extracted (a constant); getstatic@8 review/OffsetsSub.n:I unlinked (UNSUPPORTED_INSN:getstatic); getstatic@12 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@12 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @12 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#bFirst()I
+  text:    getstatic@0 review/Offsets.w:I MUTABLE_STATIC; getstatic@3 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Offsets.w:I (b: setW()V writes it through review/Offsets); SR2 holds
+  jvm:     returns 1; review/Offsets.w:I: review/Offsets.setW() changes it 1 -> 2
+  verdict: agree
+  cli:     static-read pass: SR1 (b): getstatic @0 review/Offsets.w:I; writer review/Offsets#setW()V putstatic @1 review/Offsets.w:I; SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#aFirst()I
+  text:    getstatic@0 review/Offsets.n:I MUTABLE_STATIC; getstatic@3 review/Offsets.w:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 1; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#kOnly()I
+  text:    getstatic@0 review/Offsets.k:I extracted (a constant); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#ov()I
+  text:    getstatic@0 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets.asm [assembler] review/Offsets#ov(I)I
+  text:    putstatic@1 MUTABLE_STATIC; getstatic@4 review/Offsets.n:I MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 getstatic@4 review/Offsets.n:I (a: not final); SR2 fails (putstatic@1 review/Offsets.n:I)
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @1 review/Offsets.n:I
+  product: the form's
+review/probe/Offsets.asm [assembler] review/OffsetsI#iread()I
+  text:    getstatic@0 review/Offsets.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Offsets.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Offsets.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets49.asm [assembler] review/Offsets49#wideRet()I
+  text:    getstatic@14 review/Offsets49.n:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@14 review/Offsets49.n:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Offsets49.n:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @14 review/Offsets49.n:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Offsets49.asm [assembler] review/Offsets49#deadWriter()I
+  text:    getstatic@0 review/Offsets49W.z:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Offsets49W.z:I (b: dead()V writes it through review/Offsets49W); SR2 holds
+  jvm:     returns 1; review/Offsets49W.z:I: review/Offsets49W.dead() leaves it 1
+  verdict: agree
+  cli:     static-read pass: SR1 (b): getstatic @0 review/Offsets49W.z:I; writer review/Offsets49W#dead()V putstatic @2 review/Offsets49W.z:I; SR2: no putstatic
+  product: the form's
+review/probe/Order.asm [assembler] review/Order#marked()I
+  text:    getstatic@0 review/OrderMarked.X:I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/OrderMarked.X:I (b: set()V writes it through review/OrderMarked); SR2 holds
+  jvm:     returns 1; review/OrderMarked.X:I: review/OrderExt.set() leaves it 1; review/OrderMarked.set() changes it 1 -> 2
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (b): getstatic @0 review/OrderMarked.X:I; writer review/OrderMarked#set()V putstatic @1 review/OrderMarked.X:I; SR2: no putstatic
+  product: the form's
+review/probe/Order.asm [assembler] review/Order#extended()I
+  text:    getstatic@0 review/OrderExt.X:I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/OrderExt.X:I (b: set()V writes it through review/OrderExt); SR2 holds
+  jvm:     returns 1; review/OrderExt.X:I: review/OrderExt.set() changes it 1 -> 2; review/OrderMarked.set() leaves it 1
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (b): getstatic @0 review/OrderExt.X:I; writer review/OrderExt#set()V putstatic @1 review/OrderExt.X:I; SR2: no putstatic
+  product: the form's
+review/probe/Order.asm [assembler] review/Order#floaty()I
+  text:    getstatic@0 review/OrderFloat.F:F FLOAT:F; needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/OrderFloat.F:F (b: set()V writes it through review/OrderFloat); SR2 holds
+  jvm:     returns 1; review/OrderFloat.F:F: review/OrderFloat.set() changes it 1.0 -> 2.0
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (b): getstatic @0 review/OrderFloat.F:F; writer review/OrderFloat#set()V putstatic @1 review/OrderFloat.F:F; SR2: no putstatic
+  product: the form's
+review/probe/Order.asm [assembler] review/Order#stringy()I
+  text:    getstatic@0 review/OrderStr.S:Ljava/lang/String; UNSUPPORTED_TYPE:Ljava/lang/String;; needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/OrderStr.S:Ljava/lang/String; (b: set()V writes it through review/OrderStr); SR2 holds
+  jvm:     returns 0; review/OrderStr.S:Ljava/lang/String;: review/OrderStr.set() changes it a -> b
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (b): getstatic @0 review/OrderStr.S:Ljava/lang/String;; writer review/OrderStr#set()V putstatic @2 review/OrderStr.S:Ljava/lang/String;; SR2: no putstatic
+  product: the form's
+review/probe/Platform.asm [assembler] review/Platform#f()I
+  text:    getstatic@0 java/lang/AchatesD3Probe.x:I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 java/lang/AchatesD3Probe.x:I (a: not final); SR2 holds
+  jvm:     throws java.lang.SecurityException: Prohibited package name: java.lang; java/lang/AchatesD3Probe.x:I: no static no-argument method writes it
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (a): getstatic @0 java/lang/AchatesD3Probe.x:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#inc()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; putstatic@5 MUTABLE_STATIC; getstatic@8 review/Readers.counter:I MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 fails (putstatic@5 review/Readers.counter:I)
+  jvm:     returns 1; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @5 review/Readers.counter:I
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#same()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; putstatic@3 MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 fails (putstatic@3 review/Readers.counter:I)
+  jvm:     returns 0; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @3 review/Readers.counter:I
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#read()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#two()I
+  text:    getstatic@0 review/Readers.other:I MUTABLE_STATIC; getstatic@3 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.other:I (a: not final); SR2 holds
+  jvm:     returns 3; review/Readers.other:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.other:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#readCallee()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 0
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#bumpThenRead()I
+  text:    getstatic@3 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@3 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     returns 1; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @3 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#arr()I
+  text:    getstatic@0 review/Readers.cache:[I MUTABLE_STATIC; getstatic@6 review/Readers.cache:[I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.cache:[I (a: not final); SR2 holds
+  jvm:     returns 0; review/Readers.cache:[I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.cache:[I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#viaFinal()I
+  text:    getstatic@0 review/Readers.TABLE:[I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#own()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     returns 1; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#ctorRead()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 0
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#asserts(I)I
+  text:    getstatic@0 review/Readers.$assertionsDisabled:Z CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 0
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#enumRead()I
+  text:    getstatic@0 review/Color.count:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Color.count:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Color.count:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Color.count:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#enumSwitch(Lreview/Color;)I
+  text:    getstatic@0 review/Readers$1.$SwitchMap$review$Color:[I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers#nestRead()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 7
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Holder#<init>()V
+  text:    getstatic@5 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@5 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     constructs; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @5 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [javac] review/Readers$In#peek()I
+  text:    getstatic@0 review/Readers.secret:I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.secret:I (a: not final); SR2 holds
+  jvm:     returns 7; review/Readers.secret:I: no static no-argument method writes it
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.secret:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#inc()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; putstatic@5 MUTABLE_STATIC; getstatic@8 review/Readers.counter:I MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 fails (putstatic@5 review/Readers.counter:I)
+  jvm:     returns 1; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @5 review/Readers.counter:I
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#same()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; putstatic@3 MUTABLE_STATIC; needs static-write
+  form:    static-read FAIL: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 fails (putstatic@3 review/Readers.counter:I)
+  jvm:     returns 0; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree (a writer: static-write)
+  cli:     static-read fail: SR2 failed: putstatic @3 review/Readers.counter:I
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#read()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#two()I
+  text:    getstatic@0 review/Readers.other:I MUTABLE_STATIC; getstatic@3 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.other:I (a: not final); SR2 holds
+  jvm:     returns 3; review/Readers.other:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.other:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#readCallee()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 0
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#bumpThenRead()I
+  text:    getstatic@3 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@3 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     returns 1; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @3 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#arr()I
+  text:    getstatic@0 review/Readers.cache:[I MUTABLE_STATIC; getstatic@6 review/Readers.cache:[I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.cache:[I (a: not final); SR2 holds
+  jvm:     returns 0; review/Readers.cache:[I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.cache:[I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#viaFinal()I
+  text:    getstatic@0 review/Readers.TABLE:[I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#own()I
+  text:    getstatic@0 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     returns 1; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#ctorRead()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 0
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#asserts(I)I
+  text:    getstatic@0 review/Readers.$assertionsDisabled:Z CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 0
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#enumRead()I
+  text:    getstatic@0 review/Color.count:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/Color.count:I (a: not final); SR2 holds
+  jvm:     returns 0; review/Color.count:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Color.count:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#enumSwitch(Lreview/Color;)I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers#nestRead()I
+  text:    (no static instruction); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 7
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Holder#<init>()V
+  text:    getstatic@5 review/Readers.counter:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@5 review/Readers.counter:I (a: not final); SR2 holds
+  jvm:     constructs; review/Readers.counter:I: review/Readers.bump() changes it 0 -> 1
+  verdict: agree
+  cli:     static-read pass: SR1 (a): getstatic @5 review/Readers.counter:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Readers.java [ecj] review/Readers$In#peek()I
+  text:    getstatic@0 review/Readers.secret:I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/Readers.secret:I (a: not final); SR2 holds
+  jvm:     returns 7; review/Readers.secret:I: no static no-argument method writes it
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (a): getstatic @0 review/Readers.secret:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+review/probe/Supers.asm [assembler] review/Supers#sub()I
+  text:    getstatic@0 review/SupersSub.x:I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 0
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Supers.asm [assembler] review/Supers#iface()I
+  text:    getstatic@0 review/SupersI.T:[I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Supers.asm [assembler] review/Supers#viaImpl()I
+  text:    getstatic@0 review/SupersImpl.T:[I unlinked (UNSUPPORTED_INSN:getstatic); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Supers.asm [assembler] review/Supers#ifaceWritten()I
+  text:    getstatic@0 review/SupersJ.Y:I CLINIT_SIDE_EFFECT; needs none (no MUTABLE_STATIC)
+  form:    static-read PASS: SR1 getstatic@0 review/SupersJ.Y:I (b: set()V writes it through review/SupersJ); SR2 holds
+  jvm:     returns 1; review/SupersJ.Y:I: review/SupersJ.set() changes it 1 -> 2
+  verdict: GAP: the form passes a method with no MUTABLE_STATIC (the reason comparison decides, decision item 5)
+  cli:     static-read pass: SR1 (b): getstatic @0 review/SupersJ.Y:I; writer review/SupersJ#set()V putstatic @1 review/SupersJ.Y:I; SR2: no putstatic
+  product: the form's
+review/probe/Writers.asm [assembler] review/Writers#viaOther()I
+  text:    getstatic@0 review/WD.X:I extracted (a constant); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 1
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  cli:     static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+review/probe/Writers.asm [assembler] review/Writers#viaInstance()I
+  text:    getstatic@0 review/WF.Y:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/WF.Y:I (b: reset()V writes it through review/WF); SR2 holds
+  jvm:     returns 1; review/WF.Y:I: no static no-argument method writes it
+  verdict: agree
+  cli:     static-read pass: SR1 (b): getstatic @0 review/WF.Y:I; writer review/WF#reset()V putstatic @1 review/WF.Y:I; SR2: no putstatic
+  product: the form's
+generated [asm] review/CV#fx()I
+  text:    getstatic@0 review/CV.x:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/CV.x:I (a: not final); SR2 holds
+  jvm:     returns 5; review/CV.x:I: no static no-argument method writes it
+  verdict: agree
+  direct:  static-read pass: SR1 (a): getstatic @0 review/CV.x:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+generated [asm] review/CV#fy()I
+  text:    getstatic@0 review/CV.y:I extracted (a constant); needs none (no MUTABLE_STATIC)
+  form:    static-read FAIL: SR1 fails (no getstatic of a field that D declares and (a) or (b) gives) SR2 holds
+  jvm:     returns 7
+  verdict: agree (no MUTABLE_STATIC; static-read fails)
+  direct:  static-read fail: SR1 failed: no getstatic of a declared field satisfying (a) or (b) in the build output; SR2: no putstatic
+  product: the form's
+generated [asm] review/CV#fz()I
+  text:    getstatic@0 review/IfaceNF.z:I MUTABLE_STATIC; needs static-read
+  form:    static-read PASS: SR1 getstatic@0 review/IfaceNF.z:I (a: not final); SR2 holds
+  jvm:     throws java.lang.ClassFormatError: Illegal field modifiers in class review/IfaceNF: 0x9; review/IfaceNF.z:I: no static no-argument method writes it
+  verdict: agree
+  direct:  static-read pass: SR1 (a): getstatic @0 review/IfaceNF.z:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic
+  product: the form's
+
+form fails: 32
+form passes: 60
+product: the form's: 92
+verdict GAP: 11
+verdict agree: 81
+problems: 0

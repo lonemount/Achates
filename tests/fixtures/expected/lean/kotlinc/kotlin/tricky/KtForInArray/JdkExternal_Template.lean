@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.collections.ArraysKt#getLastIndex([I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtForInArrayKt#fromLastIndex([I)I at=11 line=113
+-- model: user supplies receiver, types, reads and writes

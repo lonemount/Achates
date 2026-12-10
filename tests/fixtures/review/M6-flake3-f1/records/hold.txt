@@ -1,0 +1,39 @@
+# M6-flake3-f1 review, before round 2 (reviewer, 2026-10-20, lane L1): a traced call by the tracee's own VM Thread during a hold
+# (observation O5 in docs/reviews/M6-flake3-f1.md; a measurement, not a fixture). Probe of 81f7d527, units compiled as run.sh does.
+#
+# (1) check 3 (b)'s case without the guard: NativeTraceProbe held-trace <dir>/record.trace psi-file java -Xint ... psi-held-open
+# <dir>/link file, <dir>/link -> fifo, started by a python sampler (an ancestor, so yama scope 1 lets it read the tasks' syscall and
+# mem) that read every task of the tree each 0.1 s for 40 s, then killed the tree. Lines for a task first seen at t or in openat
+# (seconds since start; the tracer's tasks were all T from 0.61 s on, the hold). The second tracee task stayed so until the kill.
+0.61 pid=811 tid=830 comm=java state=t sc=257 0xffffffffffffff9c 0x7de9e0273f30 0x41 0x180 0 path=<dir>/link
+0.82 pid=811 tid=837 comm=VM Thread state=t sc=257 0xffffff9c 0x7de9d1b743f9 0x80000 0x0 0x0 0x1  path=/sys/fs/cgroup/cpu.max
+# The same case under the guard (Stall3): at 60 s the tracee's tasks were the opener at t in 257 (0x41), one more task at t in 257
+# (0x80000), every other task in futex (202), the observer among them: no task in readlinkat (267) and none running.
+#
+# (2) A normal held case (psi-file, the FIFO itself), the tracer's record, rows by tid (call, flags, result, path, type). The tracee's
+# class files open with flags 0; HotSpot's own opens with 524288 (O_CLOEXEC), as the cgroup files are. Tid 933 opens cpu.max twice
+# before the FIFO's open; nothing is opened inside the hold.
+59: 926 openat 0 7 file://<scratch>/cp/NativeTraceProbe.class regular-file
+60: 926 openat 0 7 file://<scratch>/cp/NativeTraceProbe%24HeldWait.class regular-file
+75: 933 openat 524288 7 file:///sys/fs/cgroup/cpu.max regular-file
+76: 933 openat 524288 7 file:///sys/fs/cgroup/cpu.max regular-file
+79: 926 openat 0 9 file://<scratch>/cp/NativeTraceProbe%24HeldWait%24Waiting.class regular-file
+83: 926 openat 65 9 file://<scratch>/n1/fifo unnamed
+84: end 0    0
+#
+# (3) An idle -Xint JVM (Thread.sleep(50) in a loop) traced for 10 s: cpu.max opened twice, both at start-up, by one tid; no
+# periodic read. In (1) the observer allocates on each pass (its marker and the FIFO's link have the same length, so asSlice and
+# toArray run on every pass): the read at 0.82 s is the kind a collection makes, not a timer's (a reading, not shown).
+#
+# (4) Round 2, check 3 (c)'s case once by hand under the guard (Stall3, 13:34:57 UTC, lane T): (b) in the gone-nested form. The owner
+# tracer (562) is the held one: 21 of 21 tasks T. Every task at t at the guard, from its report (pids renumbered in run.txt's runs):
+pid=586 tid=622 state=t syscall=60 0x0 0x100000 0x3c 0x8
+pid=623 tid=643 state=t syscall=257 0xffffffffffffff9c 0x7b132c24b3a0 0x41 0x180
+pid=623 tid=650 state=t syscall=56 0x3d0f00 0x7b1311613f70 0x7b1311614990 0x7b1311614990
+pid=623 tid=661 state=t syscall=56 0x3d0f00 0x7b1311613f70 0x7b1311614990 0x7b1311614990
+# The inner tracer's 622 at t in exit (60), stopped by the held owner; the tracee's 650 at t in clone (56), and 661 with the same
+# arguments (by my reading the thread it creates, at its first stop). Every other inner-tracer task is in futex or wait4. So a
+# thread made inside a hold that does not end waits for the inner tracer, which does not resume it while one of its own tasks is
+# stopped by the held owner (a reading, not shown). The same kind as (1): a stop of the hold's own making while the hold does not
+# end. In the real case the hold ends within one pass of the observer.
+# All four processes gone after the cleanup.

@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#gc()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.IrreducibleCaller#jdkVoidCallee(I)I at=11 line=-
+-- model: user supplies receiver, types, reads and writes

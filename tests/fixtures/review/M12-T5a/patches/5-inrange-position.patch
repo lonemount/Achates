@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/TvEmitter.java b/frontend/emit/src/main/java/achates/emit/TvEmitter.java
+index 9e99c649c..7ac190d8b 100644
+--- a/frontend/emit/src/main/java/achates/emit/TvEmitter.java
++++ b/frontend/emit/src/main/java/achates/emit/TvEmitter.java
+@@ -62,7 +62,7 @@ final class TvEmitter {
+             String[] args = word.substring(prefix.length(), word.length() - 1).split(", ", -1);
+             if (args.length != (name.equals("disjoint") ? 2 : 1)) break;
+             String term = "(." + (name.equals("in_range") ? "inRange" : name);
+-            for (String arg : args) term += " " + position(params, arg);
++            for (String arg : args) term += " " + (name.equals("in_range") ? Integer.parseInt(position(params, arg)) + 1 : position(params, arg));
+             return term + ")";
+         }
+         throw new EmitException("internal: unknown manifest word in semantics metadata: " + word);

@@ -1,0 +1,18 @@
+# M6-r12-f1 (scripts/review-reads.sh says the form): what the gate portion reads, a fixed list (R9). No CLI, no fixture.
+# The walks of `run.sh --deep` (every Gradle test source; gradle_left_out's greps in the checkout) are not under the gate's key.
+# Check 1: the two baselines and the READMEs beside them.
+path frontend/cli/src/test/resources/achates/cli/baselines
+path frontend/jvmrun/src/test/resources/achates/jvmrun/baselines
+# Check 2: the readers and ToolImageRoutesTest.
+path frontend/jvmrun/src/test/java/achates/jvmrun/ImmutableRoutesTest.java
+path frontend/cli/src/test/java/achates/cli/ImageRoutesTest.java
+path frontend/cli/src/test/java/achates/cli/ToolImageRoutesTest.java
+# Checks 3 and 4 source scripts/gate.sh, which sources these; gradle_tree hashes the init script and reads STATUS.md's key part.
+path scripts/gate.sh
+path scripts/gate-budget.sh
+path scripts/gradle-env.sh
+path scripts/memo.sh
+path scripts/review-reads.sh
+path scripts/review-loaded.sh
+path scripts/gradle-reads.init.gradle
+status waiting

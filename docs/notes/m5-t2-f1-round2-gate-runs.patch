@@ -1,0 +1,23 @@
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -3631,3 +3631,20 @@
+ | 02:39:27 | 14.95 | 14.73 | 13.41 |
+
+ Probe factors over the run: 1.04 to 1.55 (13 readings, quiet CPU 0.8).
++
++## M5-T2-f1: lane-T gate before round 2 (2026-10-20)
++
++Builder-trusted's gate-only continuation: repair `49f8f4fd2`, request `a1632e895`.
++Main `2e6307c69` merged cleanly as `5b70f9b82`; rule 5's separate record `06516ef92`.
++First resource check: nproc 4, cpuset `0,2,4,6`, Q4/1, 7 GiB; nothing else timed beside it.
++Required foreground root Gradle command before the rule-5 commit: exit 0, 172.177 s;
++ordinary hook t0 passed, W8.1/60 s, C/f9.8/240 CPU s.
++
++`make gate`, once in the foreground on `06516ef92`: **PASS, `total ok`, exit 0**, all **124 check rows / 101 review sets ok** (17 memoized). Wall **608.9/600 s** (limit 1,800); C **1,974.5 CPU s**, f **1.00**, judged **1,974.5/2,400 CPU s**, Q4/1. Wall over the nominal budget; judged CPU within its share, no set over its cap, nothing ended by the wall-clock limit. No rerun.
++Host 1-minute load 2.12 before, 14.12 observed during the run, 5.22 after.
++Unchanged `review/M5-T2-f1`: 35 ok, 0 failed; row W10.3 s, C10.0, f1.15, judged8.6 CPU s.
++Round 2 remains requested; the affected deep follows an approval, alone or in a stack.
++
++Full printed table: [gate-table.txt](../notes/m5-t2-f1-round2-gate/gate-table.txt).
++Complete foreground log: [gate.log.gz](../notes/m5-t2-f1-round2-gate/gate.log.gz).
++Resources, counts, command timing and validation: [builder's record](../notes/m5-t2-f1-round2-gate.md).

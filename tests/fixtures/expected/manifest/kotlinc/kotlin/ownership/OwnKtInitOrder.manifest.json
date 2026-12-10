@@ -1,0 +1,92 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "6c4a0dad1f7eaa7ea5e1b3d01d25ed5f6ff49f2d84d0c79bc45c67287142c98c",
+  "methods": [
+    {
+      "id": "ownership.Early#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":37}
+      ]
+    },
+    {
+      "id": "ownership.Early#size()I",
+      "lean": "ownership.Early.size",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Late#<init>()V",
+      "lean": "ownership.Late.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Late#size()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Late#size()I",
+      "lean": "ownership.Late.size",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Left#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":62}
+      ]
+    },
+    {
+      "id": "ownership.LeftOk#<init>()V",
+      "lean": "ownership.LeftOk.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnKtInitOrderKt#tag2(Lownership/LeftOk;)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtInitOrderKt#tag(Lownership/Left;)I",
+      "lean": "ownership.OwnKtInitOrderKt.tag",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtInitOrderKt#tag2(Lownership/LeftOk;)I",
+      "lean": "ownership.OwnKtInitOrderKt.tag2",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

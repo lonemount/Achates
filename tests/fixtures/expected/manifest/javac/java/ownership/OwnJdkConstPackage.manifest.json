@@ -1,0 +1,90 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "1d920e0bc0cbd0916d464d9243d58db5911fe1404b39c2b9f351e72de6fdb4ec",
+  "methods": [
+    {
+      "id": "ownership.Mixer#mix(I)I",
+      "lean": "ownership.Mixer.mix",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Math#abs(I)I","java.lang.Math#max(II)I"],
+      "callees": [],
+      "hazards": ["shift"]
+    },
+    {
+      "id": "ownership.OwnJdkConstPackage#load([I)V",
+      "lean": "ownership.OwnJdkConstPackage.load",
+      "status": "ACCEPTED",
+      "reads": ["dst"],
+      "writes": ["dst"],
+      "returns": {"kind":"void","updated":["dst"]},
+      "assumes": ["nonnull(dst)","unshared(dst)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnJdkConstPackage#scaled(I)[I",
+      "lean": "ownership.OwnJdkConstPackage.scaled",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Math#max(II)I","java.lang.Math#min(II)I","java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","java.util.Arrays#copyOf([II)[I"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnJdkConstPackage#score(I)I",
+      "lean": "ownership.OwnJdkConstPackage.score",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Integer#bitCount(I)I","java.lang.Math#abs(I)I"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnJdkConstPackage#viaHelper(I)I",
+      "lean": "ownership.OwnJdkConstPackage.viaHelper",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Integer#numberOfTrailingZeros(I)I","java.lang.Math#abs(I)I","java.lang.Math#max(II)I"],
+      "callees": ["ownership.Mixer#mix(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnJdkConstPackage#window([II)I",
+      "lean": "ownership.OwnJdkConstPackage.window",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Math#min(II)I"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnJdkConstPackage#wipe([II)V",
+      "lean": "ownership.OwnJdkConstPackage.wipe",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.Math#abs(I)I","java.lang.Math#min(II)I","java.util.Arrays#fill([II)V"],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

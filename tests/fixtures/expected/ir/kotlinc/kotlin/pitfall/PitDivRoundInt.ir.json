@@ -1,0 +1,96 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitDivRoundIntKt#div(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":14},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":14}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivRoundIntKt#divByNegTwo(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"-2"},"line":16},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"-2"}},"line":16}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivRoundIntKt#divNegSevenBy(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":18},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"const","type":"I","value":"-7"},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":18}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivRoundIntKt#divSevenBy(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":17},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"const","type":"I","value":"7"},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":17}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivRoundIntKt#floorHalf(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"ishr","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}},"line":19}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivRoundIntKt#half(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"2"},"line":15},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"2"}},"line":15}
+      ]
+    },
+    {
+      "id": "pitfall.PitDivRoundIntKt#halfMinusFloor(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"2"},"line":20},
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"2"}},"right":{"k":"binop","op":"ishr","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}}},"line":20}
+      ]
+    }
+  ]
+}

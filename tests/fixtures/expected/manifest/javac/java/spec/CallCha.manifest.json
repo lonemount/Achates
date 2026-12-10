@@ -1,0 +1,114 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d4525fb7d7e26885b55879a77abd01aef8f1bbe20ebfcfb4a529ed9394c3c87c",
+  "methods": [
+    {
+      "id": "spec.CallCha#areaNew(I)I",
+      "lean": "spec.CallCha.areaNew",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Sq#<init>(I)V","spec.Sq#area()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallCha#areaOf(Lspec/Sq;)I",
+      "lean": "spec.CallCha.areaOf",
+      "status": "ACCEPTED",
+      "reads": ["q"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(q)","unshared(q)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Sq#area()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallCha#callsInside(I)I",
+      "lean": "spec.CallCha.callsInside",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallCha#areaNew(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallCha#cellsOf(Lspec/Sq;)[I",
+      "lean": "spec.CallCha.cellsOf",
+      "status": "ACCEPTED",
+      "reads": ["q"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(q)","unshared(q)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Sq#cells()[I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallCha#grow(Lspec/Sq;I)I",
+      "lean": "spec.CallCha.grow",
+      "status": "ACCEPTED",
+      "reads": ["q"],
+      "writes": ["q"],
+      "returns": {"kind":"value","updated":["q"]},
+      "assumes": ["nonnull(q)","unshared(q)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Sq#area()I","spec.Sq#grow(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Sq#<init>(I)V",
+      "lean": "spec.Sq.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Sq#area()I",
+      "lean": "spec.Sq.area",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Sq#cells()[I",
+      "lean": "spec.Sq.cells",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Sq#grow(I)V",
+      "lean": "spec.Sq.grow",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

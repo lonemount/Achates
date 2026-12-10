@@ -1,0 +1,34 @@
+# Model and effort per role. ops/agent reads the [roles] table from main: keep each role on one line.
+#
+# Every role runs on Claude Code. Aliases (Claude Code 2.1.284): fable, opus, sonnet, haiku; each resolves to the
+# newest model of that family. `fallback` (optional, comma-separated) is tried when the model is overloaded or unavailable.
+# Effort: low, medium, high, xhigh, max. Haiku 4.5 takes no effort setting.
+#
+# Independence with a second vendor (the person, 2026-10-06): the builders run on Codex, so the reviewer, which checks
+#   trusted work, and the test writer run on models that wrote none of the code.
+#   The trusted builder runs on Codex gpt-6.2-sol, the builder on Codex gpt-6.2-sol; the promise second opinion on Codex gpt-6.2-astra;
+#   the reviewer, the architect and the prover on opus; the test writer and triage on sonnet. The reviewer shares opus
+#   with the architect, whose promise drafts it reviews: the second opinion, on another vendor, is the promise's review
+#   on a model the architect does not use, and its separate session does not read the first review.
+# That is why the reviewer, builder-trusted, prover and promise-second-opinion have no fallback: falling back could
+# put the checker on the builder's model. A busy model makes the session fail; ops/status shows it; continue it later.
+# Principle (PLAN §11.1): strong models where output must be judged, mid or weak where a machine checks it.
+# Keep the reviewer off every model the builders use whenever you change a model.
+# Codex is still in the image: to move a role back, give it vendor = "codex" and a slug from [tiers] (RUNBOOK §6).
+
+[tiers]
+claude = { strong = "fable or opus", mid = "sonnet", weak = "haiku" }
+codex  = { strong = "gpt-6-astra", mid = "gpt-6-sol", weak = "gpt-6-luna" }
+
+[roles]
+architect              = { vendor = "claude", model = "opus",   effort = "xhigh" }
+test-writer            = { vendor = "claude", model = "sonnet", effort = "high" }
+reviewer               = { vendor = "claude", model = "opus",   effort = "xhigh" }
+builder-trusted        = { vendor = "codex",  model = "gpt-6.2-sol", effort = "xhigh" }
+builder                = { vendor = "codex",  model = "gpt-6.2-sol", effort = "xhigh" }
+triage                 = { vendor = "claude", model = "sonnet", effort = "medium" }
+prover                 = { vendor = "claude", model = "opus",   effort = "xhigh" }
+promise-second-opinion = { vendor = "codex",  model = "gpt-6.2-astra", effort = "high", prompt = "reviewer" }
+
+# Safe default: if a model is unavailable, move the role up a tier, never down, for trusted work,
+# and never onto the model of the role it checks or is checked by.

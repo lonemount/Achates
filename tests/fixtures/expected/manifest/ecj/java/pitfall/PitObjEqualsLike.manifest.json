@@ -1,0 +1,49 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "6f1e37dc02d5b362e0d7282a7d5b562f10d52b039705a27e52fa0a27544a27ea",
+  "methods": [
+    {
+      "id": "pitfall.PitObjEqualsLike#sameObject(Lpitfall/Pt;Lpitfall/Pt;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IDENTITY","at":2,"line":49}
+      ]
+    },
+    {
+      "id": "pitfall.PitObjEqualsLike#sameSeg(Lpitfall/Seg;Lpitfall/Seg;)Z",
+      "lean": "pitfall.PitObjEqualsLike.sameSeg",
+      "status": "ACCEPTED",
+      "reads": ["s","t"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(s)","nonnull(t)","unshared(s)","unshared(t)","disjoint(s, t)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["pitfall.PitObjEqualsLike#sameValue(Lpitfall/Pt;Lpitfall/Pt;)Z"],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.PitObjEqualsLike#sameValue(Lpitfall/Pt;Lpitfall/Pt;)Z",
+      "lean": "pitfall.PitObjEqualsLike.sameValue",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.PitObjEqualsLike#sameValueOrNull(Lpitfall/Pt;Lpitfall/Pt;)Z",
+      "lean": "pitfall.PitObjEqualsLike.sameValueOrNull",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

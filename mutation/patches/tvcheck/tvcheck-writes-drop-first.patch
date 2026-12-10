@@ -1,0 +1,13 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..24656abca 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -167,7 +167,7 @@ def checkMethod (l : Layout) (types imported : Environment) (m : Method) (fn : N
+       refuse m.id "instance.constant" s!"{n} is outside the reconstructed library environment"
+   let expected := mkAppN (mkConst ``Sem.tv) #[fci.type, mkConst (l.mod `Ir ++ `doc),
+     toExpr m.id, inst, mkConst fn,
+-    listExpr (mkConst ``Nat) (m.writes.map natExpr),
++    listExpr (mkConst ``Nat) ((m.writes.drop 1).map natExpr),
+     listExpr (mkConst ``Sem.Word) (m.words.map wordExpr)]
+   unless Expr.equal ci.type expected do
+     let actualArgs := ci.type.getAppArgs

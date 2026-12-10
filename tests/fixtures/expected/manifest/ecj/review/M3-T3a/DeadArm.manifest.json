@@ -1,0 +1,106 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "1f3e3db4ab818108979069ba9f00f04fcb7331c030926fc7bbe3b96fccb959f4",
+  "methods": [
+    {
+      "id": "review.DeadArm#deadArmWrites([I[I)V",
+      "lean": "review.DeadArm.deadArmWrites",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadArm#deadNullReturn([I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":119}
+      ]
+    },
+    {
+      "id": "review.DeadArm#deadReturnArm([I[I)I",
+      "lean": "review.DeadArm.deadReturnArm",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadArm#defensive([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":87}
+      ]
+    },
+    {
+      "id": "review.DeadArm#moveBothArms([[I[I)V",
+      "lean": "review.DeadArm.moveBothArms",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","nonnull(a)","unshared(m)","unshared(a)","disjoint(m, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadArm#moveInDeadArm([[I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":61}
+      ]
+    },
+    {
+      "id": "review.DeadArm#nullAfterAssign([II)I",
+      "lean": "review.DeadArm.nullAfterAssign",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadArm#nullOfNull(I)I",
+      "lean": "review.DeadArm.nullOfNull",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadArm#nullStoreDead([[I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":78}
+      ]
+    },
+    {
+      "id": "review.DeadArm#nullTest([I)I",
+      "lean": "review.DeadArm.nullTest",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+# Reviewer step 0 of M5-cpubudget, round 2 (2026-10-09): readings taken in this session before probes2.sh was written, with the same
+# commands (scratch scripts under build/rv2/), verbatim. A record, not a pin. <root> is this worktree.
+
+## Part 1. The probe per JVM view of the container (cores mode's first form). Columns: round, kind, probe CPU ms, host load.
+## none: this container (quota 2); apcN: JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=N; mask0: taskset -c 0. Host load 1.8 to 3.1.
+## JVM ergonomics: APC=1: SerialGC, CICompilerCount 2; APC=2: G1, ParallelGCThreads 2, CICompilerCount 2; APC=4: G1, ParallelGCThreads 4,
+## CICompilerCount 3; default here as APC=2; taskset -c 0 as APC=1. openjdk version "21.0.12.1" 2026-08-18 LTS.
+1 none 1872 1.80
+1 apc1 1790 2.05
+1 apc2 1775 2.05
+1 apc4 1940 2.05
+1 mask0 1746 2.13
+2 none 1746 2.13
+2 apc1 1694 2.13
+2 apc2 1767 2.13
+2 apc4 1936 2.13
+2 mask0 1733 2.60
+3 none 1750 2.60
+3 apc1 1702 2.60
+3 apc2 1754 2.60
+3 apc4 2024 2.95
+3 mask0 1765 2.95
+4 none 1835 2.95
+4 apc1 1835 2.87
+4 apc2 1779 2.87
+4 apc4 2061 2.87
+4 mask0 1710 2.87
+5 none 1857 3.05
+5 apc1 1676 3.05
+5 apc2 1713 3.05
+5 apc4 2063 3.05
+5 mask0 1717 3.12
+
+## Part 2. A state with nothing running beside the reading: the container's page cache at memory.max (memory.max 7516192768, swap.max
+## 7516192768, anon 175 MB). A 7.6 GB file of build/ read into the page cache (full) or dropped with dd iflag=nocache count=0 (dropped);
+## three probe runs each, two rounds. "rest" is usage_usec over the run minus the probe's CPU. The file was deleted after.
+round 1, cache dropped: probe 2106 ms, wall 2285 ms, rest 11 ms, memory.current before 121 MiB, pgscan +370, refault_file +8, load 11.63
+round 1, cache dropped: probe 2004 ms, wall 2624 ms, rest 32 ms, memory.current before 146 MiB, pgscan +0, refault_file +105, load 11.90
+round 1, cache dropped: probe 1950 ms, wall 2866 ms, rest 16 ms, memory.current before 150 MiB, pgscan +0, refault_file +0, load 11.90
+round 1, cache full:    probe 2023 ms, wall 2060 ms, rest 18 ms, memory.current before 7167 MiB, pgscan +22848, refault_file +273, load 12.15
+round 1, cache full:    probe 1948 ms, wall 1906 ms, rest 21 ms, memory.current before 7091 MiB, pgscan +0, refault_file +0, load 12.46
+round 1, cache full:    probe 1965 ms, wall 1920 ms, rest 17 ms, memory.current before 7092 MiB, pgscan +0, refault_file +0, load 12.46
+round 2, cache dropped: probe 1920 ms, wall 2038 ms, rest 10 ms, memory.current before 159 MiB, pgscan +0, refault_file +0, load 12.42
+round 2, cache dropped: probe 2027 ms, wall 2774 ms, rest 10 ms, memory.current before 160 MiB, pgscan +0, refault_file +0, load 12.63
+round 2, cache dropped: probe 1869 ms, wall 2102 ms, rest 21 ms, memory.current before 161 MiB, pgscan +0, refault_file +0, load 12.63
+round 2, cache full:    probe 2062 ms, wall 2555 ms, rest 12 ms, memory.current before 7167 MiB, pgscan +18816, refault_file +1774, load 13.68
+round 2, cache full:    probe 1952 ms, wall 2404 ms, rest 8 ms, memory.current before 7101 MiB, pgscan +1344, refault_file +0, load 13.68
+round 2, cache full:    probe 2013 ms, wall 2579 ms, rest 19 ms, memory.current before 7095 MiB, pgscan +0, refault_file +0, load 14.27
+
+## Part 3. BASH_ENV and a B7 probe (env -i inside it; tools/probe-b7.sh's first form, burn-env.sh's first form).
+round 1 plain: probe 1754 ms (rc 0), wall 1878 ms, rest 15 ms (5 % of wall: 93 ms), load 13.67
+round 1 bash_env: probe 2487 ms (rc 0), wall 2691 ms, rest 16 ms (5 % of wall: 134 ms), load 13.22
+round 2 plain: probe 1921 ms (rc 0), wall 2267 ms, rest 20 ms (5 % of wall: 113 ms), load 13.22
+round 2 bash_env: probe 2727 ms (rc 0), wall 3210 ms, rest 16 ms (5 % of wall: 160 ms), load 12.88
+round 3 plain: probe 1821 ms (rc 0), wall 1946 ms, rest 18 ms (5 % of wall: 97 ms), load 12.88
+round 3 bash_env: probe 2519 ms (rc 0), wall 2906 ms, rest 19 ms (5 % of wall: 145 ms), load 12.97
+## bash 5.2.21 refuses to import an exported function whose name has a slash:
+bash: error importing function definition for `/usr/bin/env'
+## and imports one named env (a script that calls `env` by name, not /usr/bin/env, runs it):
+an imported function named env ran
+
+## Part 4. The orphan, first forms (the work was a busy loop for 1 to 2 s of wall time, so under host load it used less CPU).
+a step that detaches its work                ok                  0.0      4.9      0.0
+total                                        ok                  0.0      5.0
+verdict at 0.0 s; C 22 ms; detached:    3241    3241 bash <root>/build/rv2/orphan-body.sh <root>/build/rv2/orphan.pid 4 2 25
+9 s after the verdict: alive=yes; CPU after the verdict 1134 ms
+ended by session
+the tier under timeout 3 s (KILL 1 s later) ended rc 124 at 3.3 s; the detached process alive=yes (   3206 bash <root>/build/rv2/orphan-body.sh <root>/build/rv2/orphan.pid 30 0 0)
+ended by session
+
+## Part 5. The probe's Lean part per toolchain, a private ELAN_HOME (settings.toml override; toolchains linked to /cache/elan's).
+## The first run of v4.34.0, a toolchain no container had run lately, is cold: its files were not in the host's page cache.
+round 1 v4.34.1: the probe's Lean part 499 ms (rc 0), load 3.50
+round 1 v4.34.0: the probe's Lean part 1575 ms (rc 0), load 3.30
+round 1 v4.0.0: the probe's Lean part 183 ms (rc 1), load 3.30
+round 2 v4.34.1: the probe's Lean part 496 ms (rc 0), load 3.30
+round 2 v4.34.0: the probe's Lean part 486 ms (rc 0), load 3.30
+round 2 v4.0.0: the probe's Lean part 182 ms (rc 1), load 3.30
+round 3 v4.34.1: the probe's Lean part 496 ms (rc 0), load 3.30
+round 3 v4.34.0: the probe's Lean part 486 ms (rc 0), load 3.30
+round 3 v4.0.0: the probe's Lean part 182 ms (rc 1), load 3.30
+round 4 v4.34.1: the probe's Lean part 492 ms (rc 0), load 3.30
+round 4 v4.34.0: the probe's Lean part 484 ms (rc 0), load 3.30
+round 4 v4.0.0: the probe's Lean part 182 ms (rc 1), load 3.30
+
+## Part 6. The container (2026-10-09): /proc/self/cgroup 0::/; cpu.max 200000 100000; cpu.max.burst 0; cpuset.cpus.effective 0-3; memory.max
+## 7516192768; PATH begins <root>/bin:/cache/elan/bin:/opt/java/openjdk/bin; ELAN_HOME /cache/elan (owner agent, rw-r--r--: every agent
+## container writes it); lean/lean-toolchain leanprover/lean4:v4.34.1 (unchanged since 1ff4dace, M0); versions.toml pins jdk 21.0.12.1+1 and
+## leanprover/lean4:v4.34.1; the host: Intel Core i5-7600K, 4 CPUs, intel_pstate, governor powersave; swap 2 GB (about 1 GB used).
+
+## Part 7. F4's fix, B7's probe (tools/probe-b7.sh) under JVM option variables of the caller
+round 1, B7's probe under (none): 1758 ms (exit 0), load 5.81
+round 1, B7's probe under JAVA_TOOL_OPTIONS=-Xint: 1746 ms (exit 0), load 5.81
+round 1, B7's probe under JDK_JAVA_OPTIONS=-Xint: 1752 ms (exit 0), load 5.81
+round 1, B7's probe under _JAVA_OPTIONS=-XX:+NoSuchOption: 1734 ms (exit 0), load 5.81
+round 2, B7's probe under (none): 1728 ms (exit 0), load 5.75
+round 2, B7's probe under JAVA_TOOL_OPTIONS=-Xint: 1722 ms (exit 0), load 5.75
+round 2, B7's probe under JDK_JAVA_OPTIONS=-Xint: 1718 ms (exit 0), load 5.75
+round 2, B7's probe under _JAVA_OPTIONS=-XX:+NoSuchOption: 1738 ms (exit 0), load 5.75

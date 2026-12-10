@@ -1,0 +1,32 @@
+# toBool: Java.toBool (D10). An int that came from a boolean parameter or field is 0 or 1; the conversion of any other int is what the JVM does at a Z boundary,
+# which keeps the low bit: 2 gives false, 3 gives true, -1 gives true, MIN gives false. Edges and domain go beyond 0 and 1 on purpose.
+format: achates-conformance/0.1
+op: toBool
+operands: int
+edge.0: 0 1 -1 -2147483648 2147483647 2 -2 -2147483647 2147483646 31 32 33 63 64 65 -31 -32 -33 127 128 -128 -129 255 256 32767 32768 -32768 -32769 65535 65536 1073741824 -1073741824 1073741823 46340 46341 -46341 1431655765 -1431655766 -65536 12345 -12345 10 -10 7 -7 -8
+domain.0: -32768..65535,-2147483648,-2147483647,2147483647,2147483646
+row: 0
+row: 1
+row: 2
+row: 3
+row: -1
+row: -2147483648
+row: 2147483647
+row: -2
+row: 4
+row: 5
+row: 255
+row: 256
+row: 257
+row: 65536
+row: 65537
+row: -2147483647
+row: 2147483646
+row: -3
+row: 1073741824
+row: 1073741825
+row: 32767
+row: -32768
+row: 127
+row: 128
+row: -128

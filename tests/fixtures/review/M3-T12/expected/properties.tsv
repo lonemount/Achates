@@ -1,0 +1,67 @@
+# What each Test task passes to its test JVM (the build files after M3-T12): <task> TAB <kind> TAB <name> TAB <value>.
+#   path       a location, in achates.convention.PathProperties (not in the key); the value is relative to the checkout
+#              (`.` is the checkout). tools/keys.py check requires -D<name>=<checkout>/<value> among the JVM's arguments.
+#   flag       a value that is not a location, still a systemProperty (in the key); the task's systemProperties must be
+#              exactly its flag rows, and no value may contain a path separator.
+#   providers  how many PathProperties instances the task has (jvmArgumentProviders.$k entries of the key).
+#   environment  M5-T8-f1's record directory, which build-logic's JavaModulePlugin gives every deepTest (the task's declared
+#              output), since M5-T1-f1 by an environment variable (decision "M5-T1-f1, the tool JVM's arguments", item 5; L38.4:
+#              a harness passes its own setting by an ACHATES_ variable, never by a JVM argument). Test.environment is not an
+#              input, so the location stays out of the key as M3-T12's locations do (section 3 compares the keys across
+#              checkouts). The recorder on deepTest's class path reads it (frontend/deepverdict/src/main), not the module's
+#              tests, so it is not in test-literals.txt. tools/keys.py check requires <name>=<checkout>/<value> in the task's
+#              environment, <checkout>/<value> among its declared output files (tools/dump.gradle), and no JVM argument that
+#              carries it. (Until M5-T1-f1 the kind was `record`, a -Dachates.deep.record by one more PathProperties instance:
+#              added 2026-10-10, M5-T8-f1 after its merge of main; docs/reviews/M5-T8-f1.md. The deepTest `providers` rows
+#              are the module's build file's alone again.)
+#   source     since the census of the crash form (2026-10-12): the directory the module's census test parses, passed by
+#              Test.environment (not an input of the key) and declared as an input root of the task (roots.tsv), so the
+#              key holds it by content and relative path. tools/keys.py check requires <name>=<checkout>/<value> in the
+#              task's environment, <value>/ among the task's roots, and no JVM argument that carries it; run.sh's check 1
+#              requires the module's tests' "ACHATES_*" literals to be exactly its source rows' names.
+:frontend:emit:test	path	achates.spec	docs/ir-spec.md
+:frontend:emit:test	path	achates.lean.dir	lean
+:frontend:emit:test	path	achates.emit.m2	frontend/emit/src/test/resources/m2
+:frontend:emit:test	flag	achates.emit.regenerate	false
+:frontend:emit:test	source	ACHATES_CATCH_SOURCES	frontend/emit/src/main/java
+:frontend:emit:test	providers	-	1
+:frontend:emit:gateTest	path	achates.spec	docs/ir-spec.md
+:frontend:emit:gateTest	path	achates.lean.dir	lean
+:frontend:emit:gateTest	path	achates.emit.m2	frontend/emit/src/test/resources/m2
+:frontend:emit:gateTest	flag	achates.emit.regenerate	false
+:frontend:emit:gateTest	source	ACHATES_CATCH_SOURCES	frontend/emit/src/main/java
+:frontend:emit:gateTest	providers	-	1
+:frontend:emit:deepTest	path	achates.spec	docs/ir-spec.md
+:frontend:emit:deepTest	path	achates.lean.dir	lean
+:frontend:emit:deepTest	path	achates.emit.m2	frontend/emit/src/test/resources/m2
+:frontend:emit:deepTest	flag	achates.emit.regenerate	false
+:frontend:emit:deepTest	environment	ACHATES_DEEP_RECORD	frontend/emit/build/deep-record
+:frontend:emit:deepTest	source	ACHATES_CATCH_SOURCES	frontend/emit/src/main/java
+:frontend:emit:deepTest	providers	-	1
+:frontend:lift:test	path	achates.spec	docs/ir-spec.md
+:frontend:lift:test	path	achates.lift.reviewed	tests/fixtures/review/M1-T1a
+:frontend:lift:test	path	achates.lift.reviewed.m2	tests/fixtures/review/M2-T1a
+:frontend:lift:test	source	ACHATES_CATCH_SOURCES	frontend/lift/src/main/java
+:frontend:lift:test	providers	-	1
+:frontend:lift:gateTest	source	ACHATES_CATCH_SOURCES	frontend/lift/src/main/java
+:frontend:lift:gateTest	providers	-	0
+:frontend:lift:deepTest	environment	ACHATES_DEEP_RECORD	frontend/lift/build/deep-record
+:frontend:lift:deepTest	source	ACHATES_CATCH_SOURCES	frontend/lift/src/main/java
+:frontend:lift:deepTest	providers	-	0
+:frontend:structure:test	path	achates.spec	docs/ir-spec.md
+:frontend:structure:test	path	achates.structure.reviewed.m2	tests/fixtures/review/M2-T1a
+:frontend:structure:test	path	achates.structure.reviewed.m3	tests/fixtures/review/M3-T1a
+:frontend:structure:test	source	ACHATES_CATCH_SOURCES	frontend/structure/src/main/java
+:frontend:structure:test	providers	-	1
+:frontend:structure:gateTest	path	achates.spec	docs/ir-spec.md
+:frontend:structure:gateTest	path	achates.structure.reviewed.m2	tests/fixtures/review/M2-T1a
+:frontend:structure:gateTest	path	achates.structure.reviewed.m3	tests/fixtures/review/M3-T1a
+:frontend:structure:gateTest	source	ACHATES_CATCH_SOURCES	frontend/structure/src/main/java
+:frontend:structure:gateTest	providers	-	1
+:frontend:structure:deepTest	path	achates.spec	docs/ir-spec.md
+:frontend:structure:deepTest	path	achates.structure.reviewed.m2	tests/fixtures/review/M2-T1a
+:frontend:structure:deepTest	path	achates.structure.reviewed.m3	tests/fixtures/review/M3-T1a
+:frontend:structure:deepTest	path	achates.repo	.
+:frontend:structure:deepTest	environment	ACHATES_DEEP_RECORD	frontend/structure/build/deep-record
+:frontend:structure:deepTest	source	ACHATES_CATCH_SOURCES	frontend/structure/src/main/java
+:frontend:structure:deepTest	providers	-	2

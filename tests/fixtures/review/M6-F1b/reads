@@ -1,0 +1,222 @@
+# M6-F1b: tools/headers1b.py reads the 37 files' headers and their manifest, evidence, IR and Lean goldens, and javap of the
+# class files of the 44 builds (build/fixtures, which a declared fixture brings into the proof's copy); tools/scan1b.py the
+# class files of the 18 files of expected/derived.txt with their manifests, and javap of the CLI install's kotlin-stdlib jar
+# (`cli`) for L34's resolution of a platform callee; tools/assumes1b.py the IR and manifest goldens; check 4 runs the CLI
+# (`fixtures build --root`, `fixtures lean`) on probes/Probes1b.kt in a scratch root that holds a copy of versions.toml and
+# lean/lean-toolchain.
+cli
+path versions.toml
+path lean/lean-toolchain
+fixture tests/fixtures/java/pitfall/PitUnsignedHelper.java
+output ir javac tests/fixtures/java/pitfall/PitUnsignedHelper.java
+output manifest javac tests/fixtures/java/pitfall/PitUnsignedHelper.java
+output lean javac tests/fixtures/java/pitfall/PitUnsignedHelper.java
+path tests/fixtures/expected/evidence/javac/java/pitfall/PitUnsignedHelper.evidence.json
+output ir ecj tests/fixtures/java/pitfall/PitUnsignedHelper.java
+output manifest ecj tests/fixtures/java/pitfall/PitUnsignedHelper.java
+output lean ecj tests/fixtures/java/pitfall/PitUnsignedHelper.java
+path tests/fixtures/expected/evidence/ecj/java/pitfall/PitUnsignedHelper.evidence.json
+fixture tests/fixtures/java/spec/JdkUnsignedInt.java
+output ir javac tests/fixtures/java/spec/JdkUnsignedInt.java
+output manifest javac tests/fixtures/java/spec/JdkUnsignedInt.java
+output lean javac tests/fixtures/java/spec/JdkUnsignedInt.java
+path tests/fixtures/expected/evidence/javac/java/spec/JdkUnsignedInt.evidence.json
+output ir ecj tests/fixtures/java/spec/JdkUnsignedInt.java
+output manifest ecj tests/fixtures/java/spec/JdkUnsignedInt.java
+output lean ecj tests/fixtures/java/spec/JdkUnsignedInt.java
+path tests/fixtures/expected/evidence/ecj/java/spec/JdkUnsignedInt.evidence.json
+fixture tests/fixtures/java/spec/JdkUnsignedLong.java
+output ir javac tests/fixtures/java/spec/JdkUnsignedLong.java
+output manifest javac tests/fixtures/java/spec/JdkUnsignedLong.java
+output lean javac tests/fixtures/java/spec/JdkUnsignedLong.java
+path tests/fixtures/expected/evidence/javac/java/spec/JdkUnsignedLong.evidence.json
+output ir ecj tests/fixtures/java/spec/JdkUnsignedLong.java
+output manifest ecj tests/fixtures/java/spec/JdkUnsignedLong.java
+output lean ecj tests/fixtures/java/spec/JdkUnsignedLong.java
+path tests/fixtures/expected/evidence/ecj/java/spec/JdkUnsignedLong.evidence.json
+fixture tests/fixtures/java/spec/ObjInstanceofSealed.java
+output ir javac tests/fixtures/java/spec/ObjInstanceofSealed.java
+output manifest javac tests/fixtures/java/spec/ObjInstanceofSealed.java
+output lean javac tests/fixtures/java/spec/ObjInstanceofSealed.java
+path tests/fixtures/expected/evidence/javac/java/spec/ObjInstanceofSealed.evidence.json
+output ir ecj tests/fixtures/java/spec/ObjInstanceofSealed.java
+output manifest ecj tests/fixtures/java/spec/ObjInstanceofSealed.java
+output lean ecj tests/fixtures/java/spec/ObjInstanceofSealed.java
+path tests/fixtures/expected/evidence/ecj/java/spec/ObjInstanceofSealed.evidence.json
+fixture tests/fixtures/java/spec/ObjSealedField.java
+output ir javac tests/fixtures/java/spec/ObjSealedField.java
+output manifest javac tests/fixtures/java/spec/ObjSealedField.java
+output lean javac tests/fixtures/java/spec/ObjSealedField.java
+path tests/fixtures/expected/evidence/javac/java/spec/ObjSealedField.evidence.json
+output ir ecj tests/fixtures/java/spec/ObjSealedField.java
+output manifest ecj tests/fixtures/java/spec/ObjSealedField.java
+output lean ecj tests/fixtures/java/spec/ObjSealedField.java
+path tests/fixtures/expected/evidence/ecj/java/spec/ObjSealedField.evidence.json
+fixture tests/fixtures/java/spec/ObjSealedParam.java
+output ir javac tests/fixtures/java/spec/ObjSealedParam.java
+output manifest javac tests/fixtures/java/spec/ObjSealedParam.java
+output lean javac tests/fixtures/java/spec/ObjSealedParam.java
+path tests/fixtures/expected/evidence/javac/java/spec/ObjSealedParam.evidence.json
+output ir ecj tests/fixtures/java/spec/ObjSealedParam.java
+output manifest ecj tests/fixtures/java/spec/ObjSealedParam.java
+output lean ecj tests/fixtures/java/spec/ObjSealedParam.java
+path tests/fixtures/expected/evidence/ecj/java/spec/ObjSealedParam.evidence.json
+fixture tests/fixtures/java/spec/ObjSealedResult.java
+output ir javac tests/fixtures/java/spec/ObjSealedResult.java
+output manifest javac tests/fixtures/java/spec/ObjSealedResult.java
+output lean javac tests/fixtures/java/spec/ObjSealedResult.java
+path tests/fixtures/expected/evidence/javac/java/spec/ObjSealedResult.evidence.json
+output ir ecj tests/fixtures/java/spec/ObjSealedResult.java
+output manifest ecj tests/fixtures/java/spec/ObjSealedResult.java
+output lean ecj tests/fixtures/java/spec/ObjSealedResult.java
+path tests/fixtures/expected/evidence/ecj/java/spec/ObjSealedResult.evidence.json
+fixture tests/fixtures/kotlin/pitfall/PitUnsignedHelper.kt
+output ir kotlinc tests/fixtures/kotlin/pitfall/PitUnsignedHelper.kt
+output manifest kotlinc tests/fixtures/kotlin/pitfall/PitUnsignedHelper.kt
+output lean kotlinc tests/fixtures/kotlin/pitfall/PitUnsignedHelper.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/pitfall/PitUnsignedHelper.evidence.json
+fixture tests/fixtures/kotlin/spec/JdkUnsignedInt.kt
+output ir kotlinc tests/fixtures/kotlin/spec/JdkUnsignedInt.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/JdkUnsignedInt.kt
+output lean kotlinc tests/fixtures/kotlin/spec/JdkUnsignedInt.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/JdkUnsignedInt.evidence.json
+fixture tests/fixtures/kotlin/spec/JdkUnsignedLong.kt
+output ir kotlinc tests/fixtures/kotlin/spec/JdkUnsignedLong.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/JdkUnsignedLong.kt
+output lean kotlinc tests/fixtures/kotlin/spec/JdkUnsignedLong.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/JdkUnsignedLong.evidence.json
+fixture tests/fixtures/kotlin/spec/KtCompanionConst.kt
+output ir kotlinc tests/fixtures/kotlin/spec/KtCompanionConst.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/KtCompanionConst.kt
+output lean kotlinc tests/fixtures/kotlin/spec/KtCompanionConst.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/KtCompanionConst.evidence.json
+fixture tests/fixtures/kotlin/spec/KtDataClass.kt
+output ir kotlinc tests/fixtures/kotlin/spec/KtDataClass.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/KtDataClass.kt
+output lean kotlinc tests/fixtures/kotlin/spec/KtDataClass.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/KtDataClass.evidence.json
+fixture tests/fixtures/kotlin/spec/KtNullableOption.kt
+output ir kotlinc tests/fixtures/kotlin/spec/KtNullableOption.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/KtNullableOption.kt
+output lean kotlinc tests/fixtures/kotlin/spec/KtNullableOption.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/KtNullableOption.evidence.json
+fixture tests/fixtures/kotlin/spec/KtSealedInductive.kt
+output ir kotlinc tests/fixtures/kotlin/spec/KtSealedInductive.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/KtSealedInductive.kt
+output lean kotlinc tests/fixtures/kotlin/spec/KtSealedInductive.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/KtSealedInductive.evidence.json
+fixture tests/fixtures/kotlin/spec/KtUnsignedTypes.kt
+output ir kotlinc tests/fixtures/kotlin/spec/KtUnsignedTypes.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/KtUnsignedTypes.kt
+output lean kotlinc tests/fixtures/kotlin/spec/KtUnsignedTypes.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/KtUnsignedTypes.evidence.json
+fixture tests/fixtures/kotlin/spec/ObjInstanceofSealed.kt
+output ir kotlinc tests/fixtures/kotlin/spec/ObjInstanceofSealed.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/ObjInstanceofSealed.kt
+output lean kotlinc tests/fixtures/kotlin/spec/ObjInstanceofSealed.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ObjInstanceofSealed.evidence.json
+fixture tests/fixtures/kotlin/spec/ObjSealedField.kt
+output ir kotlinc tests/fixtures/kotlin/spec/ObjSealedField.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/ObjSealedField.kt
+output lean kotlinc tests/fixtures/kotlin/spec/ObjSealedField.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ObjSealedField.evidence.json
+fixture tests/fixtures/kotlin/spec/ObjSealedParam.kt
+output ir kotlinc tests/fixtures/kotlin/spec/ObjSealedParam.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/ObjSealedParam.kt
+output lean kotlinc tests/fixtures/kotlin/spec/ObjSealedParam.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ObjSealedParam.evidence.json
+fixture tests/fixtures/kotlin/spec/ObjSealedResult.kt
+output ir kotlinc tests/fixtures/kotlin/spec/ObjSealedResult.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/ObjSealedResult.kt
+output lean kotlinc tests/fixtures/kotlin/spec/ObjSealedResult.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ObjSealedResult.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtCompanion.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtCompanion.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtCompanion.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtCompanion.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtCompanion.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtDataComponents.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtDataComponents.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtDataComponents.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtDataComponents.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtDataComponents.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtDataCopy.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtDataCopy.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtDataCopy.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtDataCopy.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtDataCopy.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtDefaultArgs.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtDefaultArgs.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtDefaultArgs.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtDefaultArgs.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtDefaultArgs.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtElvis.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtElvis.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtElvis.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtElvis.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtElvis.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtObjectSingleton.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtObjectSingleton.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtObjectSingleton.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtObjectSingleton.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtObjectSingleton.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtSafeCall.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtSafeCall.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtSafeCall.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtSafeCall.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtSafeCall.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtSealedWhen.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtSealedWhen.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtSealedWhen.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtSealedWhen.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtSealedWhen.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtSealedWhenElse.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtSealedWhenElse.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtSealedWhenElse.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtSealedWhenElse.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtSealedWhenElse.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedAdd.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedAdd.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedAdd.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedAdd.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedAdd.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedCompare.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedCompare.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedCompare.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedCompare.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedCompare.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedConv.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedConv.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedConv.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedConv.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedConv.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedDivRem.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedDivRem.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedDivRem.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedDivRem.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedDivRem.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedForRange.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedForRange.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedForRange.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedForRange.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedForRange.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedInRange.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedInRange.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedInRange.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedInRange.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedInRange.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedMul.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedMul.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedMul.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedMul.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedMul.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedRangeOutside.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedRangeOutside.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedRangeOutside.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedRangeOutside.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedRangeOutside.evidence.json
+fixture tests/fixtures/kotlin/tricky/KtUnsignedShift.kt
+output ir kotlinc tests/fixtures/kotlin/tricky/KtUnsignedShift.kt
+output manifest kotlinc tests/fixtures/kotlin/tricky/KtUnsignedShift.kt
+output lean kotlinc tests/fixtures/kotlin/tricky/KtUnsignedShift.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/KtUnsignedShift.evidence.json

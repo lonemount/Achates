@@ -1,0 +1,578 @@
+{
+  "schema": "achates-ir/0.1",
+  "classes": [
+    {
+      "name": "r.A",
+      "kind": "final",
+      "super": "r.S",
+      "fields": [
+        {
+          "name": "x",
+          "type": "I",
+          "final": false,
+          "nullable": false,
+          "unsigned": false
+        }
+      ]
+    },
+    {
+      "name": "r.B",
+      "kind": "final",
+      "super": "r.S",
+      "fields": []
+    },
+    {
+      "name": "r.HA",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {
+          "name": "a",
+          "type": "Lr/A;",
+          "final": false,
+          "nullable": false,
+          "unsigned": false
+        }
+      ]
+    },
+    {
+      "name": "r.HH",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {
+          "name": "h",
+          "type": "Lr/HA;",
+          "final": false,
+          "nullable": false,
+          "unsigned": false
+        }
+      ]
+    },
+    {
+      "name": "r.HS",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "final": false,
+          "nullable": false,
+          "unsigned": false
+        }
+      ]
+    },
+    {
+      "name": "r.S",
+      "kind": "abstract",
+      "super": "java.lang.Object",
+      "fields": [],
+      "sealed": true,
+      "permitted": [
+        "r.A",
+        "r.B"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "r.Use#incA(Lr/A;)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "a",
+          "type": "Lr/A;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "a"
+          }
+        },
+        {
+          "k": "store",
+          "place": {
+            "k": "field",
+            "base": {
+              "k": "local",
+              "name": "a"
+            },
+            "class": "r.A",
+            "name": "x"
+          },
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "1"
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.Use#setS(Lr/S;)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "x",
+          "type": "Lr/A;"
+        }
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {
+            "k": "cmp",
+            "op": "icmpeq",
+            "left": {
+              "k": "test",
+              "class": "r.A",
+              "arg": {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "s"
+                }
+              }
+            },
+            "right": {
+              "k": "const",
+              "type": "I",
+              "value": "0"
+            }
+          },
+          "then": [
+            {
+              "k": "return",
+              "value": {
+                "k": "const",
+                "type": "I",
+                "value": "0"
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "k": "assign",
+          "local": "x",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "s"
+            }
+          },
+          "narrow": true
+        },
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "x"
+          }
+        },
+        {
+          "k": "store",
+          "place": {
+            "k": "field",
+            "base": {
+              "k": "local",
+              "name": "x"
+            },
+            "class": "r.A",
+            "name": "x"
+          },
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "1"
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.Use#viaDeep(Lr/HH;)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "g",
+          "type": "Lr/HH;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "h",
+          "type": "Lr/HA;"
+        },
+        {
+          "name": "a",
+          "type": "Lr/A;"
+        },
+        {
+          "name": "t",
+          "type": "I"
+        }
+      ],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "g"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "h",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "field",
+              "base": {
+                "k": "local",
+                "name": "g"
+              },
+              "class": "r.HH",
+              "name": "h"
+            }
+          }
+        },
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "h"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "a",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "field",
+              "base": {
+                "k": "local",
+                "name": "h"
+              },
+              "class": "r.HA",
+              "name": "a"
+            }
+          }
+        },
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "call",
+            "target": "r.Use#setS(Lr/S;)I",
+            "args": [
+              {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "a"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "t"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.Use#viaField(Lr/HA;)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "h",
+          "type": "Lr/HA;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "a",
+          "type": "Lr/A;"
+        },
+        {
+          "name": "t",
+          "type": "I"
+        }
+      ],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "h"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "a",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "field",
+              "base": {
+                "k": "local",
+                "name": "h"
+              },
+              "class": "r.HA",
+              "name": "a"
+            }
+          }
+        },
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "call",
+            "target": "r.Use#incA(Lr/A;)I",
+            "args": [
+              {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "a"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "t"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.Use#viaNode(Lr/HS;)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "h",
+          "type": "Lr/HS;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "s",
+          "type": "Lr/S;"
+        },
+        {
+          "name": "t",
+          "type": "I"
+        }
+      ],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "h"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "s",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "field",
+              "base": {
+                "k": "local",
+                "name": "h"
+              },
+              "class": "r.HS",
+              "name": "s"
+            }
+          }
+        },
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "call",
+            "target": "r.Use#setS(Lr/S;)I",
+            "args": [
+              {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "s"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "t"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.Use#viaVariantField(Lr/HA;)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "h",
+          "type": "Lr/HA;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "a",
+          "type": "Lr/A;"
+        },
+        {
+          "name": "t",
+          "type": "I"
+        }
+      ],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "h"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "a",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "field",
+              "base": {
+                "k": "local",
+                "name": "h"
+              },
+              "class": "r.HA",
+              "name": "a"
+            }
+          }
+        },
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "call",
+            "target": "r.Use#setS(Lr/S;)I",
+            "args": [
+              {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "a"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "t"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

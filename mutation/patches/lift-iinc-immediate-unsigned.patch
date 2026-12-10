@@ -1,0 +1,11 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+index 1e6bcab..76bcf1e 100644
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -968,5 +968,5 @@ final class Translator {
+         checkSlot(i, insn.var, Ir.Type.I, frame);
+         materializeReading(name);
+-        Ir.Expr sum = new Ir.Binop(Ir.BinOp.iadd, new Ir.Load(new Ir.LocalPlace(name)), new Ir.Const(Ir.Type.I, Integer.toString(insn.incr)));
++        Ir.Expr sum = new Ir.Binop(Ir.BinOp.iadd, new Ir.Load(new Ir.LocalPlace(name)), new Ir.Const(Ir.Type.I, Integer.toString(i + 1 < code.size() && code.offset[i + 1] - code.offset[i] == 3 ? insn.incr & 0xff : insn.incr)));
+         out.add(new Ir.Assign(name, sum, line()));
+     }

@@ -1,0 +1,128 @@
+P1 pass: decided LiftFailure p.Bad CF2                     | stop PASS             | ordinary ir-extract-failed
+    stop:     PASS
+    ordinary: ir-extract-failed: assembler: p.Bad: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=fail]
+P1 internal LiftFailure, same message                      | stop internal-failure | ordinary internal-failure 
+    stop:     internal-failure: assembler: p.Bad: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=error]
+    ordinary: internal-failure: assembler: p.Bad: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=error]
+P1 decided LiftFailure over IOException, same message      | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P1 decided StructureFailure, same message                  | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: p.Bad: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=fail]
+P1 subject of another class                                | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Other: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: p.Other: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=fail]
+P1 entry of another class                                  | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Entry#f()I: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: p.Entry#f()I: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=fail]
+P1 entry of the class (pass)                               | stop PASS             | ordinary ir-extract-failed
+    stop:     PASS
+    ordinary: ir-extract-failed: assembler: p.Bad#f()I: the class file cannot be read: CF2: duplicate field x:I [PartFailures.status=fail]
+P1 another rule                                            | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad: the class file cannot be read: CF1: CONSTANT_Utf8 #5 is not standard modified UTF-8 [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: p.Bad: the class file cannot be read: CF1: CONSTANT_Utf8 #5 is not standard modified UTF-8 [PartFailures.status=fail]
+P1 empty detail                                            | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad: the class file cannot be read: CF2:  [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: p.Bad: the class file cannot be read: CF2:  [PartFailures.status=fail]
+P1 another message                                         | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad: the class file cannot be read: a structure is cut short or its lengths are inconsistent [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: p.Bad: the class file cannot be read: a structure is cut short or its lengths are inconsistent [PartFailures.status=fail]
+P1 detail with LF and U+2028 (pass)                        | stop PASS             | ordinary ir-extract-failed
+    stop:     PASS
+    ordinary: ir-extract-failed: assembler: p.Bad: the class file cannot be read: CF2: duplicate field a
+b c:I [PartFailures.status=fail]
+P3 EntryException                                          | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got no such method: p.Entry#g()I [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: no such method: p.Entry#g()I [PartFailures.status=fail]
+P4 RuntimeException                                        | stop internal-error   | ordinary internal-error   
+    stop:     internal-error: assembler: java.lang.IllegalStateException at achates.cli.G3Judge$Chains.lambda$run$12: planted [PartFailures.status=error]
+    ordinary: internal-error: assembler: java.lang.IllegalStateException at achates.cli.G3Judge$Chains.lambda$run$12: planted [PartFailures.status=error]
+P4 internal LiftFailure plain                              | stop internal-failure | ordinary internal-failure 
+    stop:     internal-failure: assembler: p.Bad: the class file cannot be read: Index 127 out of bounds [PartFailures.status=error]
+    ordinary: internal-failure: assembler: p.Bad: the class file cannot be read: Index 127 out of bounds [PartFailures.status=error]
+P4 internal StructureFailure                               | stop internal-failure | ordinary internal-failure 
+    stop:     internal-failure: assembler: p.Entry#f()I: planted [PartFailures.status=error]
+    ordinary: internal-failure: assembler: p.Entry#f()I: planted [PartFailures.status=error]
+P4 IOException                                             | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P4 decided LiftFailure over UncheckedIOException           | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P4 decided LiftFailure over InterruptedException           | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over VerifyError                                | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over ClassFormatError                           | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over NoClassDefFoundError(CNFE)                 | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over IllegalAccessException(VerifyError)        | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over CNFE alone                                 | stop stop-mismatch    | ordinary ir-extract-failed
+    stop:     stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad#f()I: cannot be linked [PartFailures.status=error]
+    ordinary: ir-extract-failed: assembler: p.Bad#f()I: cannot be linked [PartFailures.status=fail]
+P9 decided over ExceptionInInitializerError(NPE)           | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over VerifyError over OutOfMemoryError          | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over StackOverflowError                         | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over InternalError                              | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over LinkageError over InternalError            | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over LinkageError, OOM suppressed in it         | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over LinkageError, OOM suppressed two deep      | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided, OOM suppressed in the LiftFailure itself       | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over AssertionError                             | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over LinkageError over AssertionError           | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over IOException                                | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over LinkageError over IOException              | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided StructureFailure over VerifyError               | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 internal LiftFailure over LinkageError                  | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 RuntimeException over LinkageError                      | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: r
+    ordinary: END java.lang.IllegalStateException: r
+P9 decided over RuntimeException over LinkageError         | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over LinkageError over internal LiftFailure     | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over a cause loop through a LinkageError        | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P9 decided over ThreadDeath                                | stop END              | ordinary END              
+    stop:     END java.lang.IllegalStateException: pipeline aborted
+    ordinary: END java.lang.IllegalStateException: pipeline aborted
+P4 differences: 0

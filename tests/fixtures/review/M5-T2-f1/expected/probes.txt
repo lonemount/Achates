@@ -1,0 +1,24 @@
+== work: step 3's analysis (main's TypeAnalysis.analyze and crossCheck) on methods that steps 1 and 2 accept
+Frames F 400, E 64, H 100: the walks crossCheck asks of World.assignable: F x E x (H + 1) = 2585600 classes; main's verdict on the method: lifted
+Frames F 800, E 64, H 100: the walks crossCheck asks of World.assignable: F x E x (H + 1) = 5171200 classes; main's verdict on the method: lifted
+Frames F 400, E 128, H 100: the walks crossCheck asks of World.assignable: F x E x (H + 1) = 5171200 classes; main's verdict on the method: lifted
+Frames F 400, E 64, H 200: the walks crossCheck asks of World.assignable: F x E x (H + 1) = 5145600 classes; main's verdict on the method: lifted
+Frames F 800, E 64, H 100, the frame naming the analysis' own class (the control: no walk)
+At the format's bound: about 21,845 frames (one per 3-byte goto), 255 parameters, and a chain of 360 classes (W_L) give 2010941475 classes walked for one method
+Slots n 2000 nop, max_locals 4000: ASM's frames hold (n + 2) x (max_locals + max_stack) = 8010002 values; main's verdict: lifted
+Slots n 4000 nop, max_locals 4000: ASM's frames hold (n + 2) x (max_locals + max_stack) = 16012002 values; main's verdict: lifted
+Slots n 2000 nop, max_locals 8000: ASM's frames hold (n + 2) x (max_locals + max_stack) = 16018002 values; main's verdict: lifted
+At the format's bound: 65,533 nop and max_locals 65,535 give 4294901760 values, 15 GiB of references
+== annotations: element values nested d deep (CF5's N_J = 1,024), main's lifter on threads of 1 MiB and 256 MiB
+Nested 1024 deep in the RuntimeInvisibleAnnotations of the class, C#m()I: on 1 MiB lifted; on 256 MiB lifted
+Nested 20000 deep in the RuntimeInvisibleAnnotations of the class, C#m()I: on 1 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024); on 256 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024)
+Nested 1024 deep in the AnnotationDefault of the method, C#m()I: on 1 MiB lifted; on 256 MiB lifted
+Nested 20000 deep in the AnnotationDefault of the method, C#m()I: on 1 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024); on 256 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024)
+Nested 1024 deep in the RuntimeInvisibleTypeAnnotations of an instruction in Code, C#m()I: on 1 MiB lifted; on 256 MiB lifted
+Nested 20000 deep in the RuntimeInvisibleTypeAnnotations of an instruction in Code, C#m()I: on 1 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024); on 256 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024)
+Nested 1024 deep in the RuntimeInvisibleAnnotations of the superclass, a class of the class path, C#m()I: on 1 MiB lifted; on 256 MiB lifted
+Nested 20000 deep in the RuntimeInvisibleAnnotations of the superclass, a class of the class path, C#m()I: on 1 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024); on 256 MiB a failure of the tool (CF5: element_value nesting exceeds N_J = 1024)
+== chain: 1000 static methods m0 -> m1 -> ... in one class, the run m0 with the closure (7.1), on a thread of 256 KiB
+Chain#m0()I with the closure: 1000 records, 1000 lifted
+== erroneous: a class whose static initializer overflowed on a thread of 256 KiB, used again in the same JVM
+First use: throws StackOverflowError; the next use, on this thread: NoClassDefFoundError over ExceptionInInitializerError; a VirtualMachineError in its chain: no

@@ -1,0 +1,10 @@
+# M6-T1e reviewer step: the parts whose verdict docs/ownership.md, as M6-T1a's text gives it (sections 4, 5.0 and 5.1; KN4 (g)),
+# moves from the v1 text's. The judge is the product: its verdict must be the header's, which gives the line's second reading (the
+# M6 reading, derived by hand in docs/reviews/M6-T1e.md, "Step before round 1"). Under -Djudge=proto (run.sh's power check) the
+# prototype of docs/notes/ownership-v1, the v1 text's literal reading, must give the line's first reading, so that its planted
+# faults are seen there as before. Fields: method id, v1 reading, M6 reading, why (TAB-separated).
+review.Callees#rejectedCallee(I)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines t, M((A(s)))
+review.Callees#caller(I)I	REJECT UNKNOWN_EXTERNAL:review.Callees#rejectedCallee(I)I	ACCEPT	section 8: the callee in S*
+review.Callees#callerOfCaller(I)I	REJECT UNKNOWN_EXTERNAL:review.Callees#caller(I)I	ACCEPT	section 8: the callee in S*
+review.OverloadScalar#h(I)I	REJECT NULL_ELEMENTS	ACCEPT	section 4: the test refines t, M((A(s)))
+review.OverloadScalar#g(II)I	REJECT UNKNOWN_EXTERNAL:review.OverloadScalar#h(I)I	ACCEPT	section 8: the callee in S*

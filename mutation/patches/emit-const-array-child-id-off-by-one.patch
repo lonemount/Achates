@@ -1,0 +1,12 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java b/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
+--- a/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
++++ b/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
+@@ -46,7 +46,7 @@
+                         for (Ir.ConstantElement element : a.elements()) {
+                             elements.add(switch (element) {
+                                 case Ir.ScalarElement s -> scalar((Ir.Prim) a.type().element(), s.value());
+-                                case Ir.ArrayElement child -> SOME + LeanNames.ROOT + node(key, child.id());
++                                case Ir.ArrayElement child -> SOME + LeanNames.ROOT + node(key, child.id() + 1);
+                             });
+                         }
+                         String type = LeanNames.ROOT + "JArray " + LeanEmitter.paren(LeanEmitter.leanType(a.type().element()));

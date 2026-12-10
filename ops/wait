@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Wait until nothing runs on the given tasks (agents, review rounds, ops/finish and ops/merge), then print their states.
+# Returns within -t seconds (default 540, under Claude Code's 10-minute limit on one command); call it again if needed.
+# Exit status: 0 when all are idle, 3 when some still run.
+#
+# Usage: ops/wait [-t <seconds>] <task-id> ...
+source "$(dirname "$0")/lib.sh"
+
+limit=540
+while getopts ":t:h" o; do
+  case "$o" in t) limit="$OPTARG" ;; *) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;; esac
+done
+shift $((OPTIND - 1))
+[ $# -ge 1 ] || { sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+for t in "$@"; do valid_task "$t"; done
+
+busy() { [ -n "$(busy_on "$1")" ]; }   # a session (starting or running), or ops/finish or ops/merge, on the task
+
+end=$((SECONDS + limit)) rc=0
+while :; do
+  running=()
+  for t in "$@"; do if busy "$t"; then running+=("$t"); fi; done
+  [ "${#running[@]}" -gt 0 ] || break
+  if [ "$SECONDS" -ge "$end" ]; then rc=3; break; fi
+  sleep 15
+done
+
+for t in "$@"; do
+  if busy "$t"; then state=RUNNING
+  elif [ -d "$(wt_path "$t")" ]; then state="$(task_state "$t")"
+  else state="no worktree (merged or removed)"; fi
+  lf="$(latest_log "$t")"; last=""
+  [ -z "$lf" ] || last="$(grep -v -e '^[[:space:]]*$' -e '^== exit ' "$lf" | tail -1 | cut -c1-100)"
+  printf '%-13s %-32s %s\n' "$t" "$state" "$last"
+done
+exit "$rc"

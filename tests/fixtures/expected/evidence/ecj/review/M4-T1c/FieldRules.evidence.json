@@ -1,0 +1,12 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "review/M4-T1c/FieldRules.java",
+  "compiler": "ecj",
+  "methods": [
+    {"id": "review.FieldRules#both(Lreview/Shadow;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Lreview/Shadow;"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.FieldRules#finalInCtor()I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.FieldRules#readInner(Lreview/FieldRules$Inner;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:getfield"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.FieldRules#writeInner(Lreview/FieldRules$Inner;I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:putfield"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.FieldRules#viaStatic()I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["MUTABLE_STATIC"], "evidence": [{"kind": "static-read", "status": "pass", "detail": "SR1 (a): getstatic @0 review/Plain.count:I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic"}]}
+  ]
+}

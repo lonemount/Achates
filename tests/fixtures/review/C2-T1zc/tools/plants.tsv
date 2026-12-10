@@ -1,0 +1,14 @@
+# Plants for tools/Plants.java: name, file under frontend/own/src/main/java, the text to find (exactly once), its
+# replacement, what it breaks (docs/ownership.md, section 7, "Mutual-block bound"). Tab-separated, one a line.
+# jn, j0, jw0 are finding F1 of round 1 (the J measure); the others are what the changed tests still notice.
+jn	achates/own/FixpointCheck.java	references().multiply(bi(n()))	references()	J = R, without the number of functions
+j0	achates/own/FixpointCheck.java	references().multiply(bi(n()))	BigInteger.ZERO	J = 0
+jw0	achates/own/FixpointCheck.java	FixpointCheck.within(j(), nodes(), q(), p(), a())	FixpointCheck.within(BigInteger.ZERO, nodes(), q(), p(), a())	the judgement without J
+n0	achates/own/FixpointCheck.java	FixpointCheck.within(j(), nodes(), q(), p(), a())	FixpointCheck.within(j(), BigInteger.ZERO, q(), p(), a())	the judgement without N
+q0	achates/own/FixpointCheck.java	FixpointCheck.within(j(), nodes(), q(), p(), a())	FixpointCheck.within(j(), nodes(), BigInteger.ZERO, p(), a())	the judgement without Q
+pbinds	achates/own/FixpointCheck.java	bi(f.binds()).multiply(bi(f.nodes()))	bi(f.binds())	P = the sum of b_f, without N_f
+aw0	achates/own/FixpointCheck.java	FixpointCheck.within(j(), nodes(), q(), p(), a())	FixpointCheck.within(j(), nodes(), q(), p(), BigInteger.ZERO)	the judgement without A
+nostep	achates/own/fixpoint/ShapeCounts.java	steps, binds, nodes + steps, references	steps, binds, nodes, references	N_f without one for each step
+first	achates/own/OwnChecker.java	for (FixpointCheck.Function f : block.functions()) {	for (FixpointCheck.Function f : block.functions().subList(0, 1)) {	FIXPOINT_BLOCK for the block's first function only
+noclose	achates/own/OwnChecker.java	survivors = closure(survivors, scans);		callers of a refused block not closed
+nomarker	achates/own/OwnChecker.java	l.marker().isPresent()) markers.add(l.id());	l.marker().isPresent() && false) markers.add(l.id());	a marker record with its own reasons not given the closure reason

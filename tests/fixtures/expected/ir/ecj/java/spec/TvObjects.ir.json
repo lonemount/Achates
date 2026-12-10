@@ -1,0 +1,469 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.Line#<init>(IIII)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Line;","nullable":false,"unsigned":false},
+        {"name":"x1","type":"I","nullable":false,"unsigned":false},
+        {"name":"y1","type":"I","nullable":false,"unsigned":false},
+        {"name":"x2","type":"I","nullable":false,"unsigned":false},
+        {"name":"y2","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"t2","type":"Lspec/Point;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Point"},"line":101},
+        {"k":"call","target":"spec.Point#<init>(II)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"x1"}},{"k":"load","place":{"k":"local","name":"y1"}}],"dispatch":"exact","line":101},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":101},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Line","name":"a"},"value":{"k":"load","place":{"k":"local","name":"t1"}},"line":101},
+        {"k":"assign","local":"t2","value":{"k":"new","class":"spec.Point"},"line":102},
+        {"k":"call","target":"spec.Point#<init>(II)V","args":[{"k":"load","place":{"k":"local","name":"t2"}},{"k":"load","place":{"k":"local","name":"x2"}},{"k":"load","place":{"k":"local","name":"y2"}}],"dispatch":"exact","line":102},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":102},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Line","name":"b"},"value":{"k":"load","place":{"k":"local","name":"t2"}},"line":102},
+        {"k":"return","line":103}
+      ]
+    },
+    {
+      "id": "spec.Line#dx()I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Line;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"Lspec/Point;"},
+        {"name":"t4","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":105},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Line","name":"b"}},"line":105},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":105},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Point","name":"x"}},"line":105},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":105},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Line","name":"a"}},"line":105},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":105},
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t3"},"class":"spec.Point","name":"x"}},"line":105},
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t4"}}},"line":105}
+      ]
+    },
+    {
+      "id": "spec.Line#grow(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Line;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":107},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Line","name":"b"}},"line":107},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":107},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Point","name":"x"}},"line":107},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":107},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Point","name":"x"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"d"}}},"line":107},
+        {"k":"return","line":107}
+      ]
+    },
+    {
+      "id": "spec.Point#<init>()V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Point;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"spec.Point#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"this"}},{"k":"const","type":"I","value":"0"}],"dispatch":"exact","line":78},
+        {"k":"return","line":78}
+      ]
+    },
+    {
+      "id": "spec.Point#<init>(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Point;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"spec.Point#<init>(II)V","args":[{"k":"load","place":{"k":"local","name":"this"}},{"k":"load","place":{"k":"local","name":"x"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}}],"dispatch":"exact","line":76},
+        {"k":"return","line":76}
+      ]
+    },
+    {
+      "id": "spec.Point#<init>(II)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Point;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":72},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"x"},"value":{"k":"load","place":{"k":"local","name":"x"}},"line":72},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":73},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"y"},"value":{"k":"load","place":{"k":"local","name":"y"}},"line":73},
+        {"k":"return","line":74}
+      ]
+    },
+    {
+      "id": "spec.Point#scale(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Point;","nullable":false,"unsigned":false},
+        {"name":"k","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":83},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"x"}},"line":83},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":83},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"x"},"value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"k"}}},"line":83},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":84},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"y"}},"line":84},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":84},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"y"},"value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"k"}}},"line":84},
+        {"k":"return","line":85}
+      ]
+    },
+    {
+      "id": "spec.Point#sum()I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Point;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":80},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"x"}},"line":80},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":80},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"y"}},"line":80},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":80}
+      ]
+    },
+    {
+      "id": "spec.Point#swap()V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/Point;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":88},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"x"}},"line":88},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":88},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":89},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"y"}},"line":89},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":89},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"x"},"value":{"k":"load","place":{"k":"local","name":"t2"}},"line":89},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":90},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Point","name":"y"},"value":{"k":"load","place":{"k":"local","name":"t"}},"line":90},
+        {"k":"return","line":91}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#chain(Lspec/Line;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"l","type":"Lspec/Line;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"q","type":"Lspec/Point;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"Lspec/Point;"},
+        {"name":"t4","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":61},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"spec.Line","name":"a"}},"line":61},
+        {"k":"assign","local":"q","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":61},
+        {"k":"check.nonnull","place":{"k":"local","name":"q"},"line":62},
+        {"k":"call","target":"spec.Point#scale(I)V","args":[{"k":"load","place":{"k":"local","name":"q"}},{"k":"const","type":"I","value":"2"}],"dispatch":"exact","line":62},
+        {"k":"check.nonnull","place":{"k":"local","name":"q"},"line":63},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.Point#sum()I","args":[{"k":"load","place":{"k":"local","name":"q"}}],"dispatch":"exact"},"line":63},
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":63},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"spec.Line","name":"b"}},"line":63},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":63},
+        {"k":"assign","local":"t4","value":{"k":"call","target":"spec.Point#sum()I","args":[{"k":"load","place":{"k":"local","name":"t3"}}],"dispatch":"exact"},"line":63},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t4"}}},"line":63}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#lineDx(Lspec/Line;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"l","type":"Lspec/Line;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"Lspec/Point;"},
+        {"name":"t4","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":37},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"spec.Line","name":"b"}},"line":37},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":37},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Point","name":"x"}},"line":37},
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":37},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"spec.Line","name":"a"}},"line":37},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":37},
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t3"},"class":"spec.Point","name":"x"}},"line":37},
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t4"}}},"line":37}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#make(II)Lspec/Point;",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Lspec/Point;","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Point"},"line":43},
+        {"k":"call","target":"spec.Point#<init>(II)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"x"}},{"k":"load","place":{"k":"local","name":"y"}}],"dispatch":"exact","line":43},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":43}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#makeLine(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Line;"},
+        {"name":"l","type":"Lspec/Line;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"Lspec/Point;"},
+        {"name":"t4","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Line"},"line":49},
+        {"k":"call","target":"spec.Line#<init>(IIII)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}},{"k":"load","place":{"k":"local","name":"b"}},{"k":"load","place":{"k":"local","name":"a"}}],"dispatch":"exact","line":49},
+        {"k":"assign","local":"l","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":49},
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":50},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.Line#dx()I","args":[{"k":"load","place":{"k":"local","name":"l"}}],"dispatch":"exact"},"line":50},
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":50},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"spec.Line","name":"a"}},"line":50},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":50},
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t3"},"class":"spec.Point","name":"y"}},"line":50},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t4"}}},"line":50}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#makeSum(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"p","type":"Lspec/Point;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Point"},"line":45},
+        {"k":"call","target":"spec.Point#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"x"}}],"dispatch":"exact","line":45},
+        {"k":"assign","local":"p","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":45},
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":46},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p"},"class":"spec.Point","name":"x"}},"line":46},
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":46},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p"},"class":"spec.Point","name":"y"}},"line":46},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t3"}}},"line":46}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#nullLocal(Z)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"z","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"z_1","type":"I"},
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"s0","type":"Lspec/Point;"},
+        {"name":"p","type":"Lspec/Point;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"z_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"z"}}}},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"z_1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Point"},"line":53},
+            {"k":"call","target":"spec.Point#<init>(II)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"const","type":"I","value":"1"},{"k":"const","type":"I","value":"2"}],"dispatch":"exact","line":53},
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":53}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"Lspec/Point;","value":"null"},"line":53}
+          ],
+          "line": 53
+        },
+        {"k":"assign","local":"p","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":53},
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":54},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.Point#sum()I","args":[{"k":"load","place":{"k":"local","name":"p"}}],"dispatch":"exact"},"line":54},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":54}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#nullLocalWrite(ZI)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"z","type":"Z","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"z_1","type":"I"},
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"s0","type":"Lspec/Point;"},
+        {"name":"p","type":"Lspec/Point;"}
+      ],
+      "body": [
+        {"k":"assign","local":"z_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"z"}}}},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"z_1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Point"},"line":57},
+            {"k":"call","target":"spec.Point#<init>(II)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"const","type":"I","value":"0"},{"k":"const","type":"I","value":"0"}],"dispatch":"exact","line":57},
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":57}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"Lspec/Point;","value":"null"},"line":57}
+          ],
+          "line": 57
+        },
+        {"k":"assign","local":"p","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":57},
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":58},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"p"},"class":"spec.Point","name":"x"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":58},
+        {"k":"return","line":59}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#setX(Lspec/Point;I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"p","type":"Lspec/Point;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":42},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"p"},"class":"spec.Point","name":"x"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":42},
+        {"k":"return","line":42}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#shift(Lspec/Line;I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"l","type":"Lspec/Line;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Point;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"Lspec/Point;"},
+        {"name":"t4","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":39},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"spec.Line","name":"a"}},"line":39},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":39},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Point","name":"x"}},"line":39},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":39},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Point","name":"x"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"d"}}},"line":39},
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":40},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l"},"class":"spec.Line","name":"b"}},"line":40},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":40},
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t3"},"class":"spec.Point","name":"y"}},"line":40},
+        {"k":"check.nonnull","place":{"k":"local","name":"t3"},"line":40},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"t3"},"class":"spec.Point","name":"y"},"value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"t4"}},"right":{"k":"load","place":{"k":"local","name":"d"}}},"line":40},
+        {"k":"return","line":41}
+      ]
+    },
+    {
+      "id": "spec.TvObjects#sumPoint(Lspec/Point;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"p","type":"Lspec/Point;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":36},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p"},"class":"spec.Point","name":"x"}},"line":36},
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":36},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p"},"class":"spec.Point","name":"y"}},"line":36},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":36}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.Line",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"a","type":"Lspec/Point;","final":false,"nullable":false,"unsigned":false},
+        {"name":"b","type":"Lspec/Point;","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Point",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":false,"nullable":false,"unsigned":false},
+        {"name":"y","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "q.Base#<init>()V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lq/Base;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":9},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"q.Base","name":"fin"},"value":{"k":"const","type":"I","value":"1"},"line":9},
+        {"k":"return","line":10}
+      ]
+    },
+    {
+      "id": "q.Base#<init>(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lq/Base;","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":14},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"q.Base","name":"fin"},"value":{"k":"load","place":{"k":"local","name":"n"}},"line":14},
+        {"k":"return","line":15}
+      ]
+    },
+    {
+      "id": "review.Sub#<init>()V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lreview/Sub;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"q.Base#<init>()V","args":[{"k":"load","place":{"k":"local","name":"this"}}],"dispatch":"exact","line":8},
+        {"k":"return","line":9}
+      ]
+    },
+    {
+      "id": "review.Sub#<init>(I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"q.Base#<init>(I)V","at":2,"line":12}
+      ]
+    },
+    {
+      "id": "review.Sub#readFin()I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lreview/Sub;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":20},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"q.Base","name":"fin"}},"line":20},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":20}
+      ]
+    },
+    {
+      "id": "review.Sub#readP()I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"getfield","at":1,"line":16}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "q.Base",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"p","type":"I","final":false,"nullable":false,"unsigned":false},
+        {"name":"fin","type":"I","final":true,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "review.Sub",
+      "kind": "class",
+      "super": "q.Base",
+      "fields": []
+    }
+  ]
+}

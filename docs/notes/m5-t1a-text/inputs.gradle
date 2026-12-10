@@ -1,0 +1,6 @@
+allprojects { plugins.withId('java') {
+  if (project.path in [':frontend:lift', ':frontend:structure', ':frontend:own', ':frontend:emit', ':frontend:cli']) {
+    sourceSets.test.java.srcDir(rootProject.file('docs/notes/m5-t1a-text'))
+    tasks.named('test') { testLogging.showStandardStreams = true }
+  }
+} }

@@ -1,0 +1,85 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "85cf21f18b559e425002edfe43dfababab4a0c2482d8d701c474e7267138b507",
+  "methods": [
+    {
+      "id": "ownership.OwnKtLocalFunKt#forEachIdx([I)I",
+      "lean": "ownership.OwnKtLocalFunKt.forEachIdx",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtLocalFunKt#indexed([I)I",
+      "lean": "ownership.OwnKtLocalFunKt.indexed",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtLocalFunKt#inlineLambda([I)I",
+      "lean": "ownership.OwnKtLocalFunKt.inlineLambda",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtLocalFunKt#viaArray$zero([II)V",
+      "lean": "ownership.OwnKtLocalFunKt.«viaArray$zero»",
+      "status": "ACCEPTED",
+      "reads": ["_a"],
+      "writes": ["_a"],
+      "returns": {"kind":"void","updated":["_a"]},
+      "assumes": ["nonnull(_a)","unshared(_a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtLocalFunKt#viaArray([I)V",
+      "lean": "ownership.OwnKtLocalFunKt.viaArray",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnKtLocalFunKt#viaArray$zero([II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnKtLocalFunKt#viaVar$add(Lkotlin/jvm/internal/Ref$IntRef;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lkotlin/jvm/internal/Ref$IntRef;"},
+        {"code":"UNSUPPORTED_INSN","detail":"getfield","at":2,"line":44},
+        {"code":"UNSUPPORTED_INSN","detail":"putfield","at":7,"line":44}
+      ]
+    },
+    {
+      "id": "ownership.OwnKtLocalFunKt#viaVar([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":6,"line":42},
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Ref$IntRef#<init>()V","at":10,"line":42},
+        {"code":"UNKNOWN_EXTERNAL","detail":"ownership.OwnKtLocalFunKt#viaVar$add(Lkotlin/jvm/internal/Ref$IntRef;I)V","at":28,"line":46},
+        {"code":"UNSUPPORTED_INSN","detail":"getfield","at":38,"line":47}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# The set builds AchatesProof (lake, under lean/) and runs two Lean tools of its own against that build through
+# scripts/lake.sh: tools/Mk.lean (the toolchain's saveModuleData) and tools/Own.lean, which imports the check's
+# modules (lean/AchatesProof/TvCheck) and calls their functions. run.sh checks the configuration first
+# (scripts/lake.sh --check reads the script, lean/'s three configuration files and their BuildConfig copies).
+path lean
+path scripts/lake.sh
+# The deep part (run.sh --deep): the CLI writes a real package from inputs/plant.ir.json and scripts/tv-check.sh,
+# the whole check's route, runs on it in a copy of the checkout.
+cli
+path scripts/tv-check.sh

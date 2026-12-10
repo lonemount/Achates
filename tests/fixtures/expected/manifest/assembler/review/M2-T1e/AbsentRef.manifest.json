@@ -1,0 +1,188 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "7da339f62de83f9f680df750c07ddeb9a8a246a19fbce03de3e3ddbde9aa28c8",
+  "methods": [
+    {
+      "id": "review.AbsentRef#absentBoth(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#make(I)Lnowhere/Thing;","at":1},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#use(Ljava/lang/Object;)V","at":4}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#absentInCycle(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IRREDUCIBLE_CFG","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#make(I)Lnowhere/Thing;","at":12}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#absentJoin(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#make(I)Lnowhere/Thing;","at":5},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#make(I)Lnowhere/Thing;","at":13},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Helper#use(Ljava/lang/Object;)V","at":16},
+        {"code":"UNSUPPORTED_INSN","detail":"invokestatic","at":16}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#absentThrough(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#make(I)Lnowhere/Thing;","at":1},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Helper#use(Ljava/lang/Object;)V","at":4}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#absentToInterface(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#make(I)Lnowhere/Thing;","at":1},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Helper#run(Ljava/lang/Runnable;)V","at":4}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#absentUnderBranch(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#a()Lnowhere/A;","at":0},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#useA(Lnowhere/A;)V","at":7},
+        {"code":"UNSUPPORTED_INSN","detail":"invokestatic","at":7},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#useA(Lnowhere/A;)V","at":12},
+        {"code":"UNSUPPORTED_INSN","detail":"invokestatic","at":12}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#arrayJoin(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Helper#use(Ljava/lang/Object;)V","at":15},
+        {"code":"UNSUPPORTED_INSN","detail":"invokestatic","at":15}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#arrayOfArrays(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Helper#rows([Ljava/lang/Object;)V","at":4}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#arrayThrough(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Helper#use(Ljava/lang/Object;)V","at":4}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#arrayToCloneable(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Helper#clone(Ljava/lang/Cloneable;)V","at":4}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#dupX1Absent(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#a()Lnowhere/A;","at":0},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#b()Lnowhere/B;","at":3},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#take3(Lnowhere/B;Lnowhere/A;Lnowhere/B;)V","at":7}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#dupX2Absent(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#a()Lnowhere/A;","at":0},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#b()Lnowhere/B;","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#take4(Lnowhere/B;Lnowhere/A;ILnowhere/B;)V","at":8}
+      ]
+    },
+    {
+      "id": "review.AbsentRef#plain(I)I",
+      "lean": "review.AbsentRef.plain",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Helper#inc(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.AbsentRef#swapAbsent(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#a()Lnowhere/A;","at":0},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#b()Lnowhere/B;","at":3},
+        {"code":"UNKNOWN_EXTERNAL","detail":"nowhere.Gone#take(Lnowhere/B;Lnowhere/A;)V","at":7}
+      ]
+    },
+    {
+      "id": "review.Helper#clone(Ljava/lang/Cloneable;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Cloneable;"}
+      ]
+    },
+    {
+      "id": "review.Helper#grid(I)[[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS"}
+      ]
+    },
+    {
+      "id": "review.Helper#inc(I)I",
+      "lean": "review.Helper.inc",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Helper#ints(I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS"}
+      ]
+    },
+    {
+      "id": "review.Helper#longs(I)[J",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS"}
+      ]
+    },
+    {
+      "id": "review.Helper#rows([Ljava/lang/Object;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"[Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "review.Helper#run(Ljava/lang/Runnable;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Runnable;"}
+      ]
+    },
+    {
+      "id": "review.Helper#use(Ljava/lang/Object;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    }
+  ]
+}

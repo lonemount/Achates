@@ -1,0 +1,16 @@
+method review.LongThenInt#f(JI)I
+params p0:J p1:I
+ret I
+locals s0:J s0_1:I
+block 0 at 0
+  assign s0 := (load p0)
+  branch (icmpeq (load p1) (const I 0)) taken 2 fall 1
+block 1 at 5
+  assign s0_1 := (l2i (load s0))
+  goto 3
+block 2 at 9
+  assign s0_1 := (iadd (l2i (load s0)) (const I 1))
+  goto 3
+block 3 at 12
+  return (load s0_1)
+  exit

@@ -1,0 +1,109 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "cbf6373b32d3f0117aeb5d77447330f11cde33ad5d8227609b08024aeab41917",
+  "methods": [
+    {
+      "id": "ownership.OwnExternalRefusedCaller#floatCopy(F[I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"F"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":73}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#handlerCopy([I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":77},
+        {"code":"EXCEPTION_HANDLER","at":11,"line":78}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeLinked(Z[I[J[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":95},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":20,"line":97}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeMixed(Z[I[JI)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":101},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":11,"line":102},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":102}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeNested(Z[I[J[[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":112},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":16,"line":113},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":19,"line":114}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#mergeNulls(Z[I[J)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":9,"line":106},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":15,"line":107},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":18,"line":108}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#plainCopy([I[II)V",
+      "lean": "ownership.OwnExternalRefusedCaller.plainCopy",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncCopy([I[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":71}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncMixed([I[J)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":83}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncNested([[I[[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":85}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncNulls()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":5,"line":87}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalRefusedCaller#syncObject(Z[I[J[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V","at":17,"line":91}
+      ]
+    }
+  ]
+}

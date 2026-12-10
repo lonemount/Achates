@@ -1,0 +1,30 @@
+--- a/lean/AchatesProof/Tv/ReferenceWalk.lean
++++ b/lean/AchatesProof/Tv/ReferenceWalk.lean
+@@ -2720,7 +2720,7 @@
+     (· ∈ [``Sem.Val.int,``Sem.Val.long,``Sem.Val.bool,``Sem.Val.byte,``Sem.Val.short,``Sem.Val.char])
+ 
+ /-- A recursive helper reserves its namespace's first component in the
+-emitter. Recognize its single-underscore spelling for a live scalar when
++emitter. Recognize its single-underscore spelling for a live local when
+ neither that spelling nor a separate parameter for the IR name is in use.
+ The point's local simulation still has to hold at every application. -/
+ private def loopParameterNames (c : Context) (fn : Expr) : MetaM (Array Name) := do
+@@ -2732,8 +2732,7 @@
+   unless names.contains renamed && !names.contains original do return names
+   let some locals := c.locals | return names
+   if locals.index.contains spelling then return names
+-  let some i := locals.index[root]? | return names
+-  unless ← isScalarLocal locals.bindings[i]!.2 do return names
++  unless locals.index.contains root do return names
+   return names.map fun name => if name == renamed then original else name
+ 
+ /-- A state's heap or statics through local bindings, optionally exposing
+@@ -5518,7 +5517,7 @@
+   let some rec := c.facts.recursion | throwError "recursive join outside its block"
+   let fn := mkConst rec.names[j]! rec.levels
+   let perm := rec.perms[j]!
+-  let paramNames ← parameterNames fn
++  let paramNames ← loopParameterNames c fn
+   let varyingNames := perm.pickVarying paramNames
+   let methodBody ← mkAppM ``Sem.Ir.Method.body #[c.method]
+   let (stores,allocates,assigned,calls) ← loopEffects methodBody c.method

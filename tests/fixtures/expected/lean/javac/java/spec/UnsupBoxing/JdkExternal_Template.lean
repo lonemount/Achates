@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#intValue()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupBoxing#unbox(Ljava/lang/Integer;)I at=1 line=20
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupBoxing#box(I)Ljava/lang/Integer; at=1 line=19
+-- model: user supplies receiver, types, reads and writes

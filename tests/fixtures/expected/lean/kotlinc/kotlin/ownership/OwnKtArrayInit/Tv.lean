@@ -1,0 +1,7 @@
+import AchatesProof
+import Ir
+import Funs
+
+set_option maxRecDepth 16384
+-- Translation validation, stage 0 (design m12-t1 sections 7 and 9).
+-- Each record has a Lean string method id, sorted construct kinds, and coverage.

@@ -1,0 +1,58 @@
+--- a/frontend/cli/src/main/java/achates/cli/DiffUnits.java
++++ b/frontend/cli/src/main/java/achates/cli/DiffUnits.java
+@@ -190,7 +190,7 @@
+                 String source = repo.relativize(f.file().toAbsolutePath().normalize()).toString().replace('\\', '/');
+                 // the manifest is an input of the result as much as the Lean is: it is part of the unit's hash (and of no package file)
+                 String manifest = new String(found.manifests().get(GoldenIr.relativeManifest(c, f)), StandardCharsets.UTF_8);
+-                units.add(new Unit(dirKey, Compilers.classPath(c, classes), hash(withManifest(modules, manifest)), new ArrayList<>(ids), prepareOf.get(dirKey), modules, source, dirKey, Lifting.calls(found.parsed().get(GoldenIr.relative(c, f))), ranges));
++                units.add(new Unit(dirKey, Compilers.classPath(c, classes), hash(withManifest(modules, manifest)), new ArrayList<>(ids), prepareOf.get(dirKey), modules, source, dirKey, Lifting.calls(found.parsed().get(GoldenIr.relative(c, f))), ranges, shapes(manifest, found.parsed().get(GoldenIr.relative(c, f)), ids)));
+             }
+         }
+         if (skipped > 0) {
+@@ -200,6 +200,46 @@
+     }
+ 
+     /**
++     * The shapes of the methods of a fixture unit that have an array parameter ({@code docs/value-format.md} section 6, {@code Diff.runMethod}): the
++     * parameters that the manifest's {@code writes} lists, as positions, in ascending order. The manifest is the checker's; its {@code writes} are the
++     * names of the IR's parameters. The array inputs keep the defaults ({@code ArrayOptions.NONE}: no {@code null}, the assumption {@code nonnull}).
++     */
++    static Map<String, Unit.Shape> shapes(String manifest, achates.ir.Ir.Document doc, java.util.Collection<String> ids) {
++        Map<String, Unit.Shape> out = new LinkedHashMap<>();
++        try {
++            achates.ir.JsonTree.Obj top = (achates.ir.JsonTree.Obj) achates.ir.JsonTree.parse(manifest.getBytes(StandardCharsets.UTF_8));
++            achates.ir.JsonTree.Arr methods = (achates.ir.JsonTree.Arr) top.members().get("methods");
++            Map<String, Set<String>> writes = new LinkedHashMap<>();
++            for (achates.ir.JsonTree.Node n : methods.items()) {
++                achates.ir.JsonTree.Obj o = (achates.ir.JsonTree.Obj) n;
++                String id = ((achates.ir.JsonTree.Str) o.members().get("id")).value();
++                if (o.members().get("writes") instanceof achates.ir.JsonTree.Arr w) {
++                    Set<String> names = new java.util.LinkedHashSet<>();
++                    for (achates.ir.JsonTree.Node x : w.items()) {
++                        names.add(((achates.ir.JsonTree.Str) x).value());
++                    }
++                    writes.put(id, names);
++                }
++            }
++            for (achates.ir.Ir.Method m : doc.methods()) {
++                if (m instanceof achates.ir.Ir.Lifted l && ids.contains(l.id()) && l.params().stream().anyMatch(p -> p.type().isArray())) {
++                    Set<String> names = writes.getOrDefault(l.id(), Set.of());
++                    List<Integer> idx = new ArrayList<>();
++                    for (int i = 0; i < l.params().size(); i++) {
++                        if (names.contains(l.params().get(i).name())) {
++                            idx.add(i);
++                        }
++                    }
++                    out.put(l.id(), new Unit.Shape(idx, DiffInputs.ArrayOptions.NONE));
++                }
++            }
++        } catch (Exception e) {
++            throw new IllegalStateException(e);
++        }
++        return out;
++    }
++
++    /**
+      * Adds the ranges that the bounds of a part put on the parameters of {@code e} (docs/fixture-format.md section 9.2). A method that two parts select
+      * gets the hull of their ranges, and none for a parameter that one of them leaves unbounded. A {@code len(...)} bound is for an array parameter, which
+      * the differential does not take before M3.

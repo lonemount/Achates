@@ -1,0 +1,147 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "918743b20736b10f293b90c992239d9e5928c81db5c6159e1256c48aeb6e593e",
+  "methods": [
+    {
+      "id": "spec.Circle#<init>(I)V",
+      "lean": "spec.Circle.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Counter#<init>(I)V",
+      "lean": "spec.Counter.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjSealedResult#makeCircle(I)Lspec/Shape;",
+      "lean": "spec.ObjSealedResult.makeCircle",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Circle#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjSealedResult#makeCounter(I)Lspec/Item;",
+      "lean": "spec.ObjSealedResult.makeCounter",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Counter#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjSealedResult#makeLocal(I)Lspec/Shape;",
+      "lean": "spec.ObjSealedResult.makeLocal",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Circle#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjSealedResult#makeRect(II)Lspec/Shape;",
+      "lean": "spec.ObjSealedResult.makeRect",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Rect#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjSealedResult#makeTwo(IZ)Lspec/Shape;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":94}
+      ]
+    },
+    {
+      "id": "spec.ObjSealedResult#pick(Lspec/Shape;Lspec/Shape;Z)Lspec/Shape;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":95}
+      ]
+    },
+    {
+      "id": "spec.ObjSealedResult#same(Lspec/Shape;)Lspec/Shape;",
+      "lean": "spec.ObjSealedResult.same",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjSealedResult#sameItem(Lspec/Item;)Lspec/Item;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":96}
+      ]
+    },
+    {
+      "id": "spec.ObjSealedResult#useResult(I)I",
+      "lean": "spec.ObjSealedResult.useResult",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.ObjSealedResult#makeCircle(I)Lspec/Shape;"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjSealedResult#viaCallee(I)Lspec/Shape;",
+      "lean": "spec.ObjSealedResult.viaCallee",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.ObjSealedResult#makeCircle(I)Lspec/Shape;"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Rect#<init>(II)V",
+      "lean": "spec.Rect.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

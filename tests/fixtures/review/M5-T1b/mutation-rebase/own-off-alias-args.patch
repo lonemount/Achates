@@ -1,0 +1,13 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+index 843e6f6..81ecad8 100644
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -550,7 +550,7 @@ final class MethodAnalysis {
+                 if (summary.staticReads().stream().anyMatch(key -> key.type().isArray())) { rep("ALIAS_ARGS", line); }
+             }
+         }
+-        independence(callee, summary, refs, line);
++        // Planted: omit both clauses of call-site independence.
+         State out = st;
+         for (Shape r : summary.reads()) {
+             Path p = refs.get(r.param());

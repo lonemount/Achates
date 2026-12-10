@@ -1,0 +1,82 @@
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -5157,3 +5157,79 @@
+ total FAILED, over budget wall=836.3 budget=600 limit=1800.0 C=2725.4 f=1.00 judged=2725.4 Q=4/1 S=2400.0 (wall over the budget)
+ make: *** [Makefile:22: gate] Error 1
+ ```
++
++
++## M6-T2b — 2026-10-21 lane-T gate, reviewer-owned stop
++
++Builder-trusted on clean commit `007a83e1c6920a5fdf15ac47caa2979fc999c1f3`,
++main `068797b70`; lane T, nproc 4, cpuset 0,2,4,6, memory.max
++12884901888, Q4/1. Main merged cleanly at `05b47cd45`; rule-5 reading
++committed separately. Nothing else timed beside the gate.
++
++Once-only foreground `make gate`, 06:13:58–06:19:28 UTC: **exit 2,
++total FAILED**, W329.6/1800 s, C/f1082.8/2400 CPU s, f1.00. The failing
++row is `review fixtures: M3-D2spike FAILED (1) 33.3 1510.8 24.6`.
++Owner: reviewer. `tools/Library.lean:237` reports 42 problems rejecting
++`Jdk.Kotlin` as outside its five-class model list; 21 failed checks follow.
++Lean acceptance (`AchatesExec AchatesProof conformance`, 69 jobs) and
++quick conformance passed; Gradle build, generated-code build and
++`review fixtures: M4-T4a` cancelled. No budget/cap/wall-limit failure.
++No repair or rerun; affected deep not run, pending round 1 and the gate
++prerequisite. No Done move. Load start/end 2.55/9.95, under 600 s.
++
++Full log, exact diagnostics, preflight, timestamps and table:
++`docs/notes/m6-t2b-lane-t-gate-20261021/`; narrative:
++`docs/notes/m6-t2b-lane-t-gate.md`. This entry is supplied as a patch
++for triage because builder-trusted cannot edit `docs/runs/**`.
++
++```text
++tier gate: step                              result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.6        -        -
++install the achates command                  ok                  0.1   1797.3      0.2
++achates fixtures lint                        ok                  0.3   1795.9      0.5
++achates fixtures build                       ok                  1.2   1795.6      2.0
++achates fixtures list                        ok                  0.5   1794.3      0.6
++no forbidden keyword in AchatesExec          ok                  0.0   1793.8      0.0
++mutation runner self-test                    ok                 42.5   1793.7     53.2
++deep verdict judge self-test                 ok                  0.8   1751.2      1.2
++make check-promise                           ok                  0.0   1750.3      0.0
++lake build AchatesExec AchatesProof conformance ok                  0.1   1797.8      0.0
++review fixtures: M3-D2spike                  FAILED (1)         33.3   1510.8     24.6
++gradle build                                 cancelled             -        -        -
++review fixtures: M0-T5                       ok                 13.5   1614.6      9.6     1.14      8.3        10/6ms
++review fixtures: M0-T6                       ok                 13.2   1652.0     11.7     1.12     10.5         6/3ms
++review fixtures: M1-T1d                      ok                  0.1   1652.2      0.1
++review fixtures: M1-T3                       ok                  8.6   1571.7      6.7     1.14      5.9        11/5ms
++review fixtures: M2-T1d                      ok                  0.2   1659.2      0.1
++review fixtures: M2-T1e                      ok                  0.1   1672.6      0.1
++review fixtures: M2-T3a                      ok                 10.8   1600.9      9.0     none      9.0         5/2ms
++review fixtures: M2-T3b                      ok                 20.2   1672.6     21.8     1.06     20.4         8/4ms
++review fixtures: M3-T13a                     ok                 44.0   1658.7     28.2     1.12     25.2       40/20ms
++review fixtures: M4-T4a                      cancelled             -        -        -
++review fixtures: M4-T4b                      ok                 34.8   1529.4     24.6     1.10     22.3       46/23ms
++review fixtures: M5-T2c                      ok                 34.8   1638.6     27.8     1.12     24.7       42/21ms
++review fixtures: M6-T1d                      ok                 35.1   1546.2     25.7     1.10     23.2       45/22ms
++review fixtures: M6-T2a                      ok                 33.3   1562.9     26.0     1.12     23.1       38/19ms
++review fixtures: M6-T4b                      ok                 43.4   1589.8     36.2     1.14     31.7       43/18ms
++build of generated code                      cancelled             -        -        -
++conformance --profile quick                  ok                 13.1   1672.4     25.6
++determinism check (extract, lean twice, cmp) ok                 31.9   1603.7     19.8
++coverage rule (achates coverage)             ok                  2.0   1793.8      0.9
++licenses of the public fixtures (achates licenses check) ok                  4.4   1793.8      2.3
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -    722.9
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
++  at      0.0  took   0.5  cpu   0.8  factor 1.00
++  at    127.3  took   0.8  cpu   0.9  factor 1.06
++  at    148.1  took   1.0  cpu   0.9  factor 1.12
++  at    169.2  took   1.2  cpu   0.9  factor 1.12
++  at    190.4  took   1.2  cpu   0.9  factor 1.14
++  at    211.7  took   1.3  cpu   0.9  factor 1.15
++  at    233.0  took   1.2  cpu   0.9  factor 1.14
++  at    254.3  took   1.4  cpu   0.9  factor 1.12
++  at    275.8  took   1.3  cpu   0.9  factor 1.10
++  at    297.2  took   1.1  cpu   0.9  factor 1.12
++  at    318.4  took   1.6  cpu   0.9  factor 1.16
++total FAILED wall=329.6 budget=600 limit=1800.0 C=1082.8 f=1.00 judged=1082.8 Q=4/1 S=2400.0
++```

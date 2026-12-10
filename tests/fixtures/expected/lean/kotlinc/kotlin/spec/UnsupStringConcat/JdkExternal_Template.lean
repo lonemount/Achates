@@ -1,0 +1,6 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.String#length()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupStringConcatKt#concatInt(I)I at=6 line=14
+-- site: caller=spec.UnsupStringConcatKt#concatLong(JI)I at=7 line=15
+-- model: user supplies receiver, types, reads and writes

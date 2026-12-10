@@ -1,0 +1,25 @@
+# The accepted records of M6-F1's two accepted files, derived by hand from the source and docs/ownership.md sections 4, 5.1 and 8
+# (reads: the parameters whose arrays or objects the method or a callee reads; writes: those written; returns: value or fresh;
+# updated: the written parameters, in the order of the parameters; callees: the summaries read; assumes: the promise's words,
+# nonnull/unshared for each reference parameter, then clinit_ok, no_stack_overflow, no_oom). `-` is the empty list.
+# id	reads	writes	returns	updated	callees	assumes
+tricky.Cell#<init>(I)V	-	-	fresh	-	-	clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#alsoAccumulate([I)I	a	-	value	-	-	nonnull(a),unshared(a),clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#alsoWrite([II)I	a	a	value	a	-	nonnull(a),unshared(a),clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#applyCell(I)I	-	-	value	-	tricky.Cell#<init>(I)V	clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#applyFresh(I)[I	-	-	fresh	-	-	clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#letArray([I)I	a	-	value	-	-	nonnull(a),unshared(a),clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#letInt(I)I	-	-	value	-	-	clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#letLong(JI)J	-	-	value	-	-	clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#letNested([I)I	a	a	value	a	-	nonnull(a),unshared(a),clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#runBlock([II)I	a	-	value	-	-	nonnull(a),unshared(a),clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#runLocalsTwice([II)I	a	-	value	-	-	nonnull(a),unshared(a),clinit_ok,no_stack_overflow,no_oom
+tricky.KtLetApplyAlsoKt#runReceiver([I)I	a	-	value	-	-	nonnull(a),unshared(a),clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#namedEvalOrder([I)I	t	t	value	t	tricky.KtNamedArgsKt#tick([II)I,tricky.KtNamedArgsKt#weigh(III)I	nonnull(t),unshared(t),clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#namedEvalOrderSecond([I)I	t	t	value	t	tricky.KtNamedArgsKt#tick([II)I,tricky.KtNamedArgsKt#weigh(III)I	nonnull(t),unshared(t),clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#namedLong(JI)J	-	-	value	-	tricky.KtNamedArgsKt#scale(JI)J	clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#namedMixed(III)I	-	-	value	-	tricky.KtNamedArgsKt#weigh(III)I	clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#namedReorder(III)I	-	-	value	-	tricky.KtNamedArgsKt#weigh(III)I	clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#scale(JI)J	-	-	value	-	-	clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#tick([II)I	t	t	value	t	-	nonnull(t),unshared(t),clinit_ok,no_stack_overflow,no_oom
+tricky.KtNamedArgsKt#weigh(III)I	-	-	value	-	-	clinit_ok,no_stack_overflow,no_oom

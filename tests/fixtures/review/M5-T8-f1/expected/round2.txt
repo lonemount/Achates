@@ -1,0 +1,432 @@
+# probes2.sh all, 2026-10-10 (reviewer, step 0 round 2): 642 s on a host at 1-minute load 23 to 33 (4 CPUs); every mode but predelete.
+== green: round 1's passing shapes (templates, a repeated test, a class template, a nested class, overloads), a full factory, ids with brackets
+  gradle deep -> exit 0
+  selection of green-3:
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$B$X)]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class-template:p.ParamClass]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.Params]/[test-template:p(java.lang.String)]
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.Params]/[test-template:r()]
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+  record of green-3:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]/[dynamic-test:#1]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]/[dynamic-test:#2]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FullFactory]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]/[dynamic-container:#1]/[dynamic-test:#1]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]/[dynamic-container:#1]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]/[test-template-invocation:#1]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]/[test-template-invocation:#1]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Ids]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Outer]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]/[test-template-invocation:#1]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$B$X)]/[test-template-invocation:#1]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$B$X)]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Overloads]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ParamClass]/[class-template-invocation:#1]/[method:m()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ParamClass]/[class-template-invocation:#1]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ParamClass]/[class-template-invocation:#2]/[method:m()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ParamClass]/[class-template-invocation:#2]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ParamClass]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Params]/[test-template:p(java.lang.String)]/[test-template-invocation:#1]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Params]/[test-template:p(java.lang.String)]/[test-template-invocation:#2]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Params]/[test-template:p(java.lang.String)]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Params]/[test-template:r()]/[test-template-invocation:#1]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Params]/[test-template:r()]/[test-template-invocation:#2]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Params]/[test-template:r()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Params]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+  R3: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  repair: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+== round1: round 1's red shapes under R3 (each must stay red)
+-- shapes (BeforeAllAbort, Skips, the empty factory, Stale among the green ones)
+  gradle deep -> exit 0
+  R3: entries=15 results=17 passes=11 events=36 exit=0 -> RED (5)
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()]
+      shapes-1: CONTAINER ABORTED: [engine:junit-jupiter]/[class:p.BeforeAllAbort]
+      shapes-1: TEST ABORTED: [engine:junit-jupiter]/[class:p.Skips]/[method:aborted()]
+      shapes-1: TEST SKIPPED: [engine:junit-jupiter]/[class:p.Skips]/[method:disabled()]
+  repair: entries=15 results=17 passes=11 events=36 exit=0 -> RED (6)
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()]
+      shapes-1: CONTAINER ABORTED: [engine:junit-jupiter]/[class:p.BeforeAllAbort]
+      shapes-1: TEST ABORTED: [engine:junit-jupiter]/[class:p.Skips]/[method:aborted()]
+      shapes-1: TEST SKIPPED: [engine:junit-jupiter]/[class:p.Skips]/[method:disabled()]
+      shapes-1: no finished event of [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()]
+-- shapes, run --tests p.Plain
+  gradle deep --tests p.Plain -> exit 0
+  R3: entries=15 results=1 passes=1 events=3 exit=0 -> RED (14)
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:fullFactory()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+  repair: entries=15 results=1 passes=1 events=3 exit=0 -> RED (36)
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:fullFactory()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      shapes-1: entry without a result: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+-- zero (a zero-invocation template beside a full one)
+  gradle deep -> exit 0
+  R3: entries=14 results=18 passes=13 events=41 exit=0 -> RED (1)
+      zero-1: entry without a result: [engine:junit-jupiter]/[class:p.TwoTemplates]/[test-template:verifiesNothing(java.lang.String)]
+  repair: entries=14 results=18 passes=13 events=41 exit=0 -> RED (1)
+      zero-1: entry without a result: [engine:junit-jupiter]/[class:p.TwoTemplates]/[test-template:verifiesNothing(java.lang.String)]
+-- listener (M5-T1b's shape)
+  gradle deep -> exit 1
+  R3: entries=14 results=17 passes=13 events=38 exit=1 -> RED (3)
+      gradle exit 1
+      listener-1: entry without a result: [engine:junit-jupiter]/[class:p.ListenerThrow]/[method:failsUnreportably()]
+      listener-1: CONTAINER FAILED: [engine:junit-jupiter]/[class:p.ListenerThrow]
+  repair: entries=14 results=17 passes=13 events=38 exit=1 -> RED (4)
+      gradle exit 1
+      listener-1: entry without a result: [engine:junit-jupiter]/[class:p.ListenerThrow]/[method:failsUnreportably()]
+      listener-1: CONTAINER FAILED: [engine:junit-jupiter]/[class:p.ListenerThrow]
+      listener-1: no finished event of [engine:junit-jupiter]/[class:p.ListenerThrow]/[method:failsUnreportably()]
+-- halt (Runtime.halt(0) in a plain test, with the green shapes)
+  gradle deep -> exit 0
+  R3: entries=13 results=2 passes=1 events=4 exit=0 -> RED (12)
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.HaltH]/[method:haltsTheJvm()]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+  repair: entries=13 results=2 passes=1 events=4 exit=0 -> RED (32)
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.HaltH]/[method:haltsTheJvm()]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      halt-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+-- exit (System.exit(0) in a plain test, with the green shapes)
+  gradle deep -> exit 0
+  R3: entries=13 results=2 passes=1 events=4 exit=0 -> RED (12)
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.HaltE]/[method:exitsTheJvm()]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+  repair: entries=13 results=2 passes=1 events=4 exit=0 -> RED (32)
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.HaltE]/[method:exitsTheJvm()]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      exit-1: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+== late (X2): the JVM ends with status 0 after every entry has one passing test event
+-- LateTemplate
+  gradle deep -> exit 0
+  selection of late-LateTemplate-2:
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+  record of late-LateTemplate-2:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+  R3: entries=1 results=1 passes=1 events=1 exit=0 -> ok
+  repair: entries=1 results=1 passes=1 events=1 exit=0 -> RED (3)
+      late-LateTemplate-2: no finished event of [engine:junit-jupiter]
+      late-LateTemplate-2: no finished event of [engine:junit-jupiter]/[class:p.LateTemplate]
+      late-LateTemplate-2: no finished event of [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+-- LateFactory
+  gradle deep -> exit 0
+  selection of late-LateFactory-2:
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]
+  record of late-LateFactory-2:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#1]
+  R3: entries=1 results=1 passes=1 events=1 exit=0 -> ok
+  repair: entries=1 results=1 passes=1 events=1 exit=0 -> RED (3)
+      late-LateFactory-2: no finished event of [engine:junit-jupiter]
+      late-LateFactory-2: no finished event of [engine:junit-jupiter]/[class:p.LateFactory]
+      late-LateFactory-2: no finished event of [engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]
+-- LateClassTemplate
+  gradle deep -> exit 0
+  selection of late-LateClassTemplate-2:
+    leaf	CONTAINER	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]
+  record of late-LateClassTemplate-2:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]/[method:m()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]
+  R3: entries=1 results=1 passes=1 events=2 exit=0 -> ok
+  repair: entries=1 results=1 passes=1 events=2 exit=0 -> RED (2)
+      late-LateClassTemplate-2: no finished event of [engine:junit-jupiter]
+      late-LateClassTemplate-2: no finished event of [engine:junit-jupiter]/[class-template:p.LateClassTemplate]
+-- LateAfterAll
+  gradle deep -> exit 0
+  selection of late-LateAfterAll-2:
+    leaf	TEST	[engine:junit-jupiter]/[class:p.LateAfterAll]/[method:agrees()]
+  record of late-LateAfterAll-2:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateAfterAll]/[method:agrees()]
+  R3: entries=1 results=1 passes=1 events=1 exit=0 -> ok
+  repair: entries=1 results=1 passes=1 events=1 exit=0 -> RED (2)
+      late-LateAfterAll-2: no finished event of [engine:junit-jupiter]
+      late-LateAfterAll-2: no finished event of [engine:junit-jupiter]/[class:p.LateAfterAll]
+-- LateUnreportable
+  gradle deep -> exit 1
+  selection of late-LateUnreportable:
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]
+  record of late-LateUnreportable:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    CONTAINER	FAILED	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateUnreportable]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+  R3: entries=1 results=1 passes=1 events=4 exit=1 -> RED (2)
+      gradle exit 1
+      late-LateUnreportable: CONTAINER FAILED: [engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]
+  repair: entries=1 results=1 passes=1 events=4 exit=1 -> RED (2)
+      gradle exit 1
+      late-LateUnreportable: CONTAINER FAILED: [engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]
+-- LateTemplate as ZLast, beside the green shapes: the worker runs the classes in name order, so it is last
+  gradle deep -> exit 0
+  classes in the record: [class:p.FullFactory] [class:p.Ids] [class:p.Outer] [class:p.Overloads] [class-template:p.ParamClass] [class:p.Params] [class:p.Plain] [class:p.ZLast] 
+  R3: entries=13 results=17 passes=13 events=36 exit=0 -> ok
+  repair: entries=13 results=17 passes=13 events=36 exit=0 -> RED (3)
+      late-mixed-2: no finished event of [engine:junit-jupiter]
+      late-mixed-2: no finished event of [engine:junit-jupiter]/[class:p.ZLast]
+      late-mixed-2: no finished event of [engine:junit-jupiter]/[class:p.ZLast]/[test-template:everyMethodAgrees(java.lang.String)]
+== oom: the second invocation throws OutOfMemoryError (JUnit rethrows it as unrecoverable)
+  gradle deep -> exit 1
+  log: BUILD FAILED in 23s
+  selection of oom-1:
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]
+  record of oom-1:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+  R3: entries=1 results=1 passes=1 events=1 exit=1 -> RED (1)
+      gradle exit 1
+  repair: entries=1 results=1 passes=1 events=1 exit=1 -> RED (4)
+      gradle exit 1
+      oom-1: no finished event of [engine:junit-jupiter]
+      oom-1: no finished event of [engine:junit-jupiter]/[class:p.LateOom]
+      oom-1: no finished event of [engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]
+== kill: the second invocation's JVM is killed by SIGKILL
+  gradle deep -> exit 1
+  log: > Process 'Gradle Test Executor 43' finished with non-zero exit value 137
+  selection of kill-1:
+    leaf	CONTAINER	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]
+  record of kill-1:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+  R3: entries=1 results=1 passes=1 events=1 exit=1 -> RED (1)
+      gradle exit 1
+  repair: entries=1 results=1 passes=1 events=1 exit=1 -> RED (4)
+      gradle exit 1
+      kill-1: no finished event of [engine:junit-jupiter]
+      kill-1: no finished event of [engine:junit-jupiter]/[class:p.LateKill]
+      kill-1: no finished event of [engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]
+== union (X3): one class name in modules a and b; b's test ends its JVM with status 0
+  gradle :a:deep :b:deep -> exit 0
+  selection of a:
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Same]/[method:m()]
+  record of a:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Same]/[method:m()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Same]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+  selection of b:
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Same]/[method:m()]
+  record of b:
+  -- each module against its own record
+  R3: entries=2 results=1 passes=1 events=3 exit=0 -> RED (1)
+      b: entry without a result: [engine:junit-jupiter]/[class:p.Same]/[method:m()]
+  repair: entries=2 results=1 passes=1 events=3 exit=0 -> RED (4)
+      b: entry without a result: [engine:junit-jupiter]/[class:p.Same]/[method:m()]
+      b: no finished event of [engine:junit-jupiter]
+      b: no finished event of [engine:junit-jupiter]/[class:p.Same]
+      b: no finished event of [engine:junit-jupiter]/[class:p.Same]/[method:m()]
+  -- the union of the selections against the union of the records
+  R3: entries=1 results=1 passes=1 events=3 exit=0 -> ok
+  repair: entries=1 results=1 passes=1 events=3 exit=0 -> ok
+== disabled (X4): a green run, then a test made to fail and the task disabled; then the same as a dry run
+  gradle deep -> exit 0
+  R3: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  repair: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  -- Plain.ok() now fails; deep { enabled = false }
+  gradle deep -> exit 0
+    -rw-r--r-- 1 agent agent  974 04:01:40 /home/wenye/projects/codetrans/achates/wt/M5-T8-f1/build/rv8f1r2/disabled-1/build/deep-selection.tsv
+    
+    /home/wenye/projects/codetrans/achates/wt/M5-T8-f1/build/rv8f1r2/disabled-1/build/deep-record:
+    total 4
+    -rw-r--r-- 1 agent agent 3362 04:01:26 8856-512285497211347.tsv
+  R3: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  repair: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  -- the task enabled again, run as a dry run (-m)
+  gradle -m deep -> exit 0
+  R3: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  repair: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  -- the task enabled, a real run
+  gradle deep -> exit 1
+  R3: entries=12 results=16 passes=11 events=36 exit=1 -> RED (2)
+      gradle exit 1
+      disabled-1: TEST FAILED: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+  repair: entries=12 results=16 passes=11 events=36 exit=1 -> RED (2)
+      gradle exit 1
+      disabled-1: TEST FAILED: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+== nested: a deep test runs a launcher of its own over a class that is not deep
+  gradle deep -> exit 0
+  selection of nested-1:
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Nester]/[method:runsANestedPlan()]
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+  record of nested-1:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Nester]/[method:runsANestedPlan()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Nester]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.NestedOnly]/[method:x()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.NestedOnly]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+  R3: entries=2 results=3 passes=2 events=8 exit=0 -> RED (1)
+      nested-1: a result at or below 0 entries: [engine:junit-jupiter]/[class:p.NestedOnly]/[method:x()]
+  repair: entries=2 results=3 passes=2 events=8 exit=0 -> RED (1)
+      nested-1: a result at or below 0 entries: [engine:junit-jupiter]/[class:p.NestedOnly]/[method:x()]
+== issues: deep test methods JUnit does not run, reported at discovery (R1: an issue fails the task)
+  gradle deep -> exit 1
+  issue	WARNING	Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated with @Nested. It will not be executed.
+  issue	WARNING	@Nested class 'p.Issues$StaticNested' must not be static. It will only be executed if discovered as a standalone test class. You should remove the annotation or make it non-static to resolve this warning.
+  issue	WARNING	@Test method 'int p.Issues.returnsAValue()' must not return a value. It will not be executed.
+  issue	WARNING	@Test method 'private void p.Issues.privateTest()' must not be private. It will not be executed.
+  issue	WARNING	Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test class but will not be executed. It must be static or annotated with @Nested.
+  selection of issues-1:
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Issues]/[method:runs()]
+    issue	WARNING	Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated with @Nested. It will not be executed.
+    issue	WARNING	@Nested class 'p.Issues$StaticNested' must not be static. It will only be executed if discovered as a standalone test class. You should remove the annotation or make it non-static to resolve this warning.
+    issue	WARNING	@Test method 'int p.Issues.returnsAValue()' must not return a value. It will not be executed.
+    issue	WARNING	@Test method 'private void p.Issues.privateTest()' must not be private. It will not be executed.
+    issue	WARNING	Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test class but will not be executed. It must be static or annotated with @Nested.
+  record of issues-1:
+  R3: entries=1 results=0 passes=0 events=0 exit=1 -> RED (8)
+      issues-1: the selection reported an issue: WARNING Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated with @Nes
+      issues-1: the selection reported an issue: WARNING @Nested class 'p.Issues$StaticNested' must not be static. It will only be executed if disc
+      issues-1: the selection reported an issue: WARNING @Test method 'int p.Issues.returnsAValue()' must not return a value. It will not be execut
+      issues-1: the selection reported an issue: WARNING @Test method 'private void p.Issues.privateTest()' must not be private. It will not be exe
+      issues-1: the selection reported an issue: WARNING Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test class but wi
+      issues-1: no record
+  repair: entries=1 results=0 passes=0 events=0 exit=1 -> RED (11)
+      issues-1: the selection reported an issue: WARNING Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated with @Nes
+      issues-1: the selection reported an issue: WARNING @Nested class 'p.Issues$StaticNested' must not be static. It will only be executed if disc
+      issues-1: the selection reported an issue: WARNING @Test method 'int p.Issues.returnsAValue()' must not return a value. It will not be execut
+      issues-1: the selection reported an issue: WARNING @Test method 'private void p.Issues.privateTest()' must not be private. It will not be exe
+      issues-1: the selection reported an issue: WARNING Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test class but wi
+      issues-1: no record
+  -- the narrower reading (the selection stops only on JUnit's critical issues: -Pissues=critical)
+  gradle deep -Pissues=critical -> exit 0
+  selection of issues-1:
+    leaf	TEST	[engine:junit-jupiter]/[class:p.Issues]/[method:runs()]
+    issue	WARNING	Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated with @Nested. It will not be executed.
+    issue	WARNING	@Nested class 'p.Issues$StaticNested' must not be static. It will only be executed if discovered as a standalone test class. You should remove the annotation or make it non-static to resolve this warning.
+    issue	WARNING	@Test method 'int p.Issues.returnsAValue()' must not return a value. It will not be executed.
+    issue	WARNING	@Test method 'private void p.Issues.privateTest()' must not be private. It will not be executed.
+    issue	WARNING	Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test class but will not be executed. It must be static or annotated with @Nested.
+  record of issues-1:
+    TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Issues]/[method:runs()]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Issues]
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+  R3: entries=1 results=1 passes=1 events=3 exit=0 -> RED (5)
+      issues-1: the selection reported an issue: WARNING Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated with @Nes
+      issues-1: the selection reported an issue: WARNING @Nested class 'p.Issues$StaticNested' must not be static. It will only be executed if disc
+      issues-1: the selection reported an issue: WARNING @Test method 'int p.Issues.returnsAValue()' must not return a value. It will not be execut
+      issues-1: the selection reported an issue: WARNING @Test method 'private void p.Issues.privateTest()' must not be private. It will not be exe
+      issues-1: the selection reported an issue: WARNING Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test class but wi
+  repair: entries=1 results=1 passes=1 events=3 exit=0 -> RED (5)
+      issues-1: the selection reported an issue: WARNING Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated with @Nes
+      issues-1: the selection reported an issue: WARNING @Nested class 'p.Issues$StaticNested' must not be static. It will only be executed if disc
+      issues-1: the selection reported an issue: WARNING @Test method 'int p.Issues.returnsAValue()' must not return a value. It will not be execut
+      issues-1: the selection reported an issue: WARNING @Test method 'private void p.Issues.privateTest()' must not be private. It will not be exe
+      issues-1: the selection reported an issue: WARNING Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test class but wi
+-- a class that is not deep with a private @Test, beside a deep test
+  gradle deep -> exit 1
+  issue	WARNING	@Test method 'private void p.NotDeepIssue.hidden()' must not be private. It will not be executed.
+  R3: entries=1 results=0 passes=0 events=0 exit=1 -> RED (4)
+      issues-notdeep-1: the selection reported an issue: WARNING @Test method 'private void p.NotDeepIssue.hidden()' must not be private. It will not be ex
+      issues-notdeep-1: no record
+      gradle exit 1
+      issues-notdeep-1: entry without a result: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+  repair: entries=1 results=0 passes=0 events=0 exit=1 -> RED (7)
+      issues-notdeep-1: the selection reported an issue: WARNING @Test method 'private void p.NotDeepIssue.hidden()' must not be private. It will not be ex
+      issues-notdeep-1: no record
+      gradle exit 1
+      issues-notdeep-1: entry without a result: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+      issues-notdeep-1: no finished event of [engine:junit-jupiter]
+      issues-notdeep-1: no finished event of [engine:junit-jupiter]/[class:p.Plain]
+== empty: a module with no deep test (R1: its plan's one identifier without children is the engine root)
+  gradle deep -> exit 0
+  selection of empty-1:
+    root	CONTAINER	[engine:junit-jupiter]
+  record of empty-1:
+    CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+  -- the engine root is no entry (R1's last sentence)
+  R3: entries=0 results=0 passes=0 events=1 exit=0 -> RED (1)
+      the union of the selections is empty
+  repair: entries=0 results=0 passes=0 events=1 exit=0 -> RED (1)
+      the union of the selections is empty
+  -- the engine root is an entry (R1's "an identifier with no children")
+  R3: entries=1 results=0 passes=0 events=1 exit=0 -> RED (1)
+      empty-1: entry without a result: [engine:junit-jupiter]
+  repair: entries=1 results=0 passes=0 events=1 exit=0 -> RED (1)
+      empty-1: entry without a result: [engine:junit-jupiter]
+== repo: R1's selection of every module of this checkout (Select.java on each deepTest's class path, classes and options)
+  gradle rv8f1Selection -> exit 0
+  :frontend:adapter:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:affected:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:cli:rv8f1Selection leaves=7   tests=7   templates/factories/class templates=0   issues=0
+  :frontend:conformance:rv8f1Selection leaves=5   tests=5   templates/factories/class templates=0   issues=0
+  :frontend:coverage:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:diff:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:emit:rv8f1Selection leaves=8   tests=8   templates/factories/class templates=0   issues=0
+  :frontend:evidence:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:fixture:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:ir:rv8f1Selection  leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:jdkclosure:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:jvmrun:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:license:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:lift:rv8f1Selection leaves=4   tests=4   templates/factories/class templates=0   issues=0
+  :frontend:own:rv8f1Selection leaves=3   tests=3   templates/factories/class templates=0   issues=0
+  :frontend:scan:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:structure:rv8f1Selection leaves=23  tests=19  templates/factories/class templates=4   issues=0
+  :frontend:value:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :frontend:verify:rv8f1Selection leaves=0   tests=0   templates/factories/class templates=0   issues=0
+  :generator:rv8f1Selection    leaves=4   tests=4   templates/factories/class templates=0   issues=0
+
+# probes2.sh predelete, run alone afterwards (the mode was added after the run above)
+== predelete (X4's repair): the step removes the record before Gradle; the build cache restores it for the same inputs, a skipped task leaves none
+  gradle deep -> exit 0
+  record file: 11221-512645659568744.tsv
+  R3: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  repair: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  -- the record removed, the same inputs again
+  gradle deep -> exit 0
+  > Task :deep FROM-CACHE
+  record file: 11221-512645659568744.tsv
+  R3: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  repair: entries=12 results=16 passes=12 events=36 exit=0 -> ok
+  -- the record removed, the task disabled
+  gradle deep -> exit 0
+  R3: entries=12 results=0 passes=0 events=0 exit=0 -> RED (13)
+      predelete-2: no record
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+  repair: entries=12 results=0 passes=0 events=0 exit=0 -> RED (33)
+      predelete-2: no record
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      predelete-2: entry without a result: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]

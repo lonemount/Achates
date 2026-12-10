@@ -1,0 +1,54 @@
+# Reviewer step 0, round 3 (revision 3): the record of this session's probes and rule3.py.
+# Host loads are the 1-minute load of /proc/loadavg (4 CPUs); nothing here is a gate set (no run.sh).
+
+## rule3.py (revision 3, B0 to B9, read from the text alone): the table after B9 and round 1's scenarios
+$ python3 tools/rule3.py
+rule3: Q of this container (B3): cpuset 0-3, cpu.max 200000 100000: S gate 1200.0, S t0 120.0
+rule3: HONEST probe 1650 ms -> factor 1.000 against the committed quiet CPU 1966 (F7, F8: no inflation, no Q-dependence)
+
+# Round 1's scenarios stand under revision 3 (the note: 'the verdicts of revision 2's table stand'):
+PASS    FAILED, over budget        1 (F2): gate quiet, R_0 alone, C 1250 (S 1200)
+PASS    FAILED, over budget        3 (F3): t0 150 quiet, R_end beside four JVMs (S 120) (wall over the budget)
+PASS    FAILED, over budget        4 (F1): quota max, cpuset 0-3, gate 3000 in 1500 s (wall over the budget)
+PASS    ok                         6 (B6): no usage_usec at T_0, W 590 (<=B)
+PASS    FAILED, over budget        6 (B6): no usage_usec at T_0, W 601 (>B) (wall over the budget)
+PASS    FAILED, wall-clock limit   7 (F5): t0 steps end 175, W 200 (>L 180) (wall over the budget)
+
+# The table after B9, revision 3's column (section 6's question f for round 3):
+PASS    FAILED, over budget        r3-F7 BASH_ENV: t0 150, probe reads as plain -> f=1 (S 120) (wall over the budget)
+PASS    FAILED, over budget        r3-F7 awk on PATH: none found via PATH, f=1, t0 150 (wall over the budget)
+PASS    FAILED, over budget        r3-F7 sed P=600s: P bounded to ~2s, C = 150 - 2 = 148 (wall over the budget)
+PASS    FAILED, over budget        r3-F8 merge gate (Q 4, S 2400), quiet, C 2550 (wall over the budget)
+PASS    ok                         r3-F8 merge gate (Q 4, S 2400), quiet, C 2300 (fits) (wall over the budget)
+PASS    ok                         r3-F9 t0, detached step: 1 CPU s before E in C, C 21 (S 120)
+PASS    FAILED, wall-clock limit   r3-F9 t0, end past T_0+L (limit ends the detached process) (wall over the budget)
+PASS    ok                         r3-N5 gate busy ends (1.05), quiet middle, C 1220
+PASS    FAILED, over budget        r3-N6 t0, C at E 120.050 > S, quiet end -> f=1 (wall over the budget)
+PASS    ok                         r3-N6 t0, C at E 120.050 > S, end as busy as start (1.05) (wall over the budget)
+PASS    FAILED, no verdict         r3-N11 exit/unbound: supervisor prints FAILED, no verdict (wall over the budget)
+
+rule3: 17 of 17 checks pass
+
+## subreaper.sh (F9's mechanic): a step orphans a sleeper; where it reparents, and which walk finds it
+$ bash tools/subreaper.sh
+== with the supervisor (python3 -I -S, prctl PR_SET_CHILD_SUBREAPER=36, forks the tier bash as a separate child):
+  sleeper=734 parent=729  supervisor=729  tier=730  (parent==supervisor: yes)
+  walk from supervisor: FOUND   walk from tier: MISSED
+== without a supervisor (a plain bash tier):
+  sleeper=766 parent=1  supervisor=725  tier=762  (parent==supervisor: no)
+  walk from supervisor: MISSED   walk from tier: MISSED
+  (PID 1 is /usr/bin/tini -- achates-run-agent )
+
+## F8: -XX:ActiveProcessorCount=1 -XX:MaxRAM=2g -XX:+UseSerialGC pins the JVM's view (vs the caller's CPU mask)
+$ java <constants> -XX:+PrintFlagsFinal -version    | normal vs taskset -c 0
+normal :  int ActiveProcessorCount = 1 {product} {command line} size_t MaxHeapSize = 536870912 {product} {ergonomic} uint ParallelGCThreads = 0 {product} {default} size_t SoftMaxHeapSize = 536870912 {manageable} {ergonomic} bool UseSerialGC = true {product} {command line} 
+ts0 -c0:  int ActiveProcessorCount = 1 {product} {command line} size_t MaxHeapSize = 536870912 {product} {ergonomic} uint ParallelGCThreads = 0 {product} {default} size_t SoftMaxHeapSize = 536870912 {manageable} {ergonomic} bool UseSerialGC = true {product} {command line} 
+no flags (what F8 exploited):  int ActiveProcessorCount = -1 {product} {default} size_t MaxHeapSize = 1879048192 {product} {ergonomic} uint ParallelGCThreads = 2 {product} {default} size_t SoftMaxHeapSize = 1879048192 {manageable} {ergonomic} bool UseG1GC = true {product} {ergonomic} 
+
+## Q1: the locale reaching the clock (EPOCHREALTIME) and the CPU parse (times)
+locales installed: C C.utf8 en_US.utf8 POSIX 
+EPOCHREALTIME under C          : 1791533956.952728
+times is a bash builtin; its format is period-radix regardless of LC_NUMERIC:
+  0m0.000s 0m0.001s
+  0m0.500s 0m0.002s
+no comma-decimal locale is installed; a custom one via localedef+LOCPATH did not flip the radix (LC_ALL=en_US.UTF-8 is set).

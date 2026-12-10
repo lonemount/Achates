@@ -1,0 +1,19 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -597,6 +597,15 @@
+     /** Both clauses of section 5.1, rule 3: writes vs another argument's reads/writes, and overlapping written trees. */
+     private void independence(List<Ir.Type> params, Summary summary, Map<Integer, Path> refs, boolean arraycopy, Optional<Integer> line) {
+         for (var first : refs.entrySet()) {
++            for (var second : refs.entrySet()) {
++                int k0 = first.getKey(), j0 = second.getKey();
++                if (k0 != j0 && classes.isTracked(params.get(k0)) && classes.isTracked(params.get(j0))
++                        && java.util.stream.Stream.concat(summary.reads().stream(), summary.writes().stream()).anyMatch(s -> s.param() == k0)
++                        && java.util.stream.Stream.concat(summary.reads().stream(), summary.writes().stream()).anyMatch(s -> s.param() == j0)
++                        && new CallAccess(first.getValue(), List.of()).overlaps(new CallAccess(second.getValue(), List.of()))) {
++                    rep("ALIAS_ARGS", line); // Planted: overlapping reached trees rejected regardless of writes.
++                }
++            }
+             int k = first.getKey();
+             if (!classes.isTracked(params.get(k)) || !summary.writes(k)) {
+                 continue;

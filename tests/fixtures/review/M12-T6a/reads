@@ -1,0 +1,14 @@
+# M12-T6a: the plants run the proof suite's scripts (scripts/proofs.sh, proof-models.sh, proof-suite.sh, tv-build.sh,
+# check-proof-statements.sh and what they source) on copies, and the census reads every scripts/*.sh and scripts/*.lean: the
+# directory. The suite is lean/ whole (AchatesExec, AchatesProof, ProofRegression and its Models) through scripts/lake.sh; the
+# models' sources are the javac goldens of java/tricky; the template text is docs/promise/proof-templates.md; the CLI is driven
+# on the set's own tools/X.java (`cli`).
+path lean
+path scripts/lake.sh
+path scripts
+path docs/promise/proof-templates.md
+# the CLI that scripts/proof-models.sh starts in the plants' scratch roots finds the checkout, and so lean/, by versions.toml
+path versions.toml
+path tests/fixtures/expected/ir/javac/java/tricky
+path tests/fixtures/expected/manifest/javac/java/tricky
+cli

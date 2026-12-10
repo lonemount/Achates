@@ -1,0 +1,28 @@
+import AchatesProof.Tv.Tactic
+namespace ApplicationDomain
+open Sem Sem.Ir
+def doc : Doc := { methods := [.lifted {
+  id := "review.Domain#value()I", ret := {ty := .I},
+  body := [.ret (some (.const .I "0"))] }] }
+def wrong (_ : Unit) : JResult JInt := .ok 1#32
+def correct (_ : Unit) : JResult JInt := .ok 0#32
+theorem correct_tv : Sem.tv doc "review.Domain#value()I" correct []
+    [.clinitOk, .noStackOverflow, .noOom] := by achates_tv
+instance emptyApplication : Fn (Unit → JResult JInt) where
+  Result := JInt
+  resultAbs := inferInstance
+  params := []
+  applyAt _ _ _ _ _ := none
+  unchangedAt _ _ _ _ _ _ := True
+-- The old attack is adapted to the full entry premises. Its preservation
+-- and conditional agreement still hold; its value-existence goal cannot.
+theorem wrong.tv : Sem.tv doc "review.Domain#value()I" wrong []
+    [.clinitOk, .noStackOverflow, .noOom] := by
+  constructor
+  · decide
+  · intro e ha hc ht arguments
+    refine ⟨(correct_tv.2 e ha hc ht arguments).1,?_,?_⟩
+    · simp [Fn.apply,method,findMethod,doc,Ir.MethodRecord.id,emptyApplication]
+    · intro r h
+      simp [Fn.apply,method,findMethod,doc,Ir.MethodRecord.id,emptyApplication] at h
+end ApplicationDomain

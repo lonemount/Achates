@@ -1,0 +1,21 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "review/M2-T1e/AbsentRef.asm",
+  "compiler": "assembler",
+  "methods": [
+    {"id": "review.AbsentRef#plain(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.AbsentRef#absentThrough(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#make(I)Lnowhere/Thing;", "UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#absentBoth(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#make(I)Lnowhere/Thing;", "UNKNOWN_EXTERNAL:nowhere.Gone#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#absentToInterface(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#make(I)Lnowhere/Thing;", "UNKNOWN_EXTERNAL:review.Helper#run(Ljava/lang/Runnable;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#absentJoin(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#make(I)Lnowhere/Thing;", "UNKNOWN_EXTERNAL:nowhere.Gone#make(I)Lnowhere/Thing;", "UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#swapAbsent(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#a()Lnowhere/A;", "UNKNOWN_EXTERNAL:nowhere.Gone#b()Lnowhere/B;", "UNKNOWN_EXTERNAL:nowhere.Gone#take(Lnowhere/B;Lnowhere/A;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#dupX1Absent(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#a()Lnowhere/A;", "UNKNOWN_EXTERNAL:nowhere.Gone#b()Lnowhere/B;", "UNKNOWN_EXTERNAL:nowhere.Gone#take3(Lnowhere/B;Lnowhere/A;Lnowhere/B;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#dupX2Absent(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#a()Lnowhere/A;", "UNKNOWN_EXTERNAL:nowhere.Gone#b()Lnowhere/B;", "UNKNOWN_EXTERNAL:nowhere.Gone#take4(Lnowhere/B;Lnowhere/A;ILnowhere/B;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#absentUnderBranch(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#a()Lnowhere/A;", "UNKNOWN_EXTERNAL:nowhere.Gone#useA(Lnowhere/A;)V", "UNSUPPORTED_INSN:invokestatic", "UNKNOWN_EXTERNAL:nowhere.Gone#useA(Lnowhere/A;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#absentInCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:nowhere.Gone#make(I)Lnowhere/Thing;"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#arrayThrough(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#arrayJoin(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#arrayToCloneable(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#clone(Ljava/lang/Cloneable;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.AbsentRef#arrayOfArrays(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#rows([Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

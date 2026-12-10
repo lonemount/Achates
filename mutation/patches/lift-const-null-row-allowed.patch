@@ -1,0 +1,13 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantValues.java b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantValues.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+@@ -61,7 +61,8 @@
+             for (int i = 0; i < length; i++) {
+                 Object child = Array.get(node.array, i);
+                 if (child == null) {
+-                    node.hasNull = true;
++                    Node next = encounter(Array.newInstance(node.array.getClass().componentType().componentType(), 0), identities, todo);
++                    node.children.add(next);
+                 } else {
+                     Node next = encounter(child, identities, todo);
+                     node.children.add(next);

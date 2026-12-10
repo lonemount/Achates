@@ -1,0 +1,53 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "e08b78ddc12fe4d396e9a68ac99f2a79e26c4cce6aa9e941e463597e6345b6e6",
+  "methods": [
+    {
+      "id": "review.Refusals#afterReturnTarget(I)I",
+      "lean": "review.Refusals.afterReturnTarget",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Refusals#deadAfterGoto(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iload","at":4}
+      ]
+    },
+    {
+      "id": "review.Refusals#deadNotReported(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iload","at":8}
+      ]
+    },
+    {
+      "id": "review.Refusals#deadSwitchArm(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_m1","at":30}
+      ]
+    },
+    {
+      "id": "review.Refusals#innerIrreducible(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    },
+    {
+      "id": "review.Refusals#lowestBlock(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    }
+  ]
+}

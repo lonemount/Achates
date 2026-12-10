@@ -1,0 +1,779 @@
+== K00 ''
+-- entries (rc 0)
+
+sel tests/fixtures/review/K00
+-- errors
+
+-- key c6be072516b426597c5c0589ebb8146ac065e0f634971c476e619e54756968bf
+== K01 \#\ only\ a\ comment
+-- entries (rc 0)
+
+sel tests/fixtures/review/K01
+-- errors
+
+-- key 848874a481851a375da4e28b0d77d80e7ef41595e5c5add435e0ca044ee23cc1
+== K02 $'\n\n   '
+-- entries (rc 0)
+
+sel tests/fixtures/review/K02
+-- errors
+
+-- key 177ea404e55d5b3c8db46528c1252145a72030cabbc633cd9dea85ca4cf49a01
+== K03 cli
+-- entries (rc 0)
+cli
+sel bin/achates
+sel tests/fixtures/review/K03
+-- errors
+
+-- key f6ce8f4d6f2b4e0520f3b261a61031a6017c3449c9ac6d6d2b8115fe1a970a51
+== K04 cli
+-- entries (rc 0)
+cli
+sel bin/achates
+sel tests/fixtures/review/K04
+-- errors
+
+-- key 5936f109f18c70c9bf6654e2ddf85d4512eae3b31be3f0faa6fc0fd771416ea9
+== K05 path\ docs/a.md
+-- entries (rc 0)
+
+sel docs/a.md
+sel tests/fixtures/review/K05
+-- errors
+
+-- key 4beef1d79a33495d5c76235e9cedd5fffd6fd14be6f7f43f9ffd7575cd29773f
+== K06 path\ docs
+-- entries (rc 0)
+
+sel docs
+sel tests/fixtures/review/K06
+-- errors
+
+-- key 90da45e7b9552aa6b44b22bdfde87ab26accad1f3d3bd9aeb22c801d577112e7
+== K07 path\ docs/
+-- entries (rc 0)
+
+sel docs
+sel tests/fixtures/review/K07
+-- errors
+
+-- key 7bdb2e569a6523376c5dd211be80102a44818a179e7c73e84aa70101908e2753
+== K08 path\ docs//
+-- entries (rc 1)
+
+-- errors
+reads: K08: line 1: path 'docs//' names no file of the checkout
+-- key invalid-reads
+== K09 path\ docs/sub
+-- entries (rc 0)
+
+sel docs/sub
+sel tests/fixtures/review/K09
+-- errors
+
+-- key def131ac23b89c156f00ee14b0d156658be1295f70c13c3a9e1491872df400fa
+== K10 path\ docs/sub/
+-- entries (rc 0)
+
+sel docs/sub
+sel tests/fixtures/review/K10
+-- errors
+
+-- key 4076a1e33b6ca98b0d56b423a4ea7ba247e02d1714ecacbad1ad4960e8425090
+== K11 path\ doc
+-- entries (rc 0)
+
+sel doc
+sel tests/fixtures/review/K11
+-- errors
+
+-- key 587cc63be69178fbc90bae4368ea87bd10e65d310f6bcad043950cd138dcec2f
+== K12 path\ docs2
+-- entries (rc 0)
+
+sel docs2
+sel tests/fixtures/review/K12
+-- errors
+
+-- key ce5673f02431d432f7eb786b9199673e12cfc279ecf307a920ddda0eb5e741b7
+== K13 path\ do
+-- entries (rc 1)
+
+-- errors
+reads: K13: line 1: path 'do' names no file of the checkout
+-- key invalid-reads
+== K14 path\ docs/a
+-- entries (rc 1)
+
+-- errors
+reads: K14: line 1: path 'docs/a' names no file of the checkout
+-- key invalid-reads
+== K15 path\ docs/gone.md
+-- entries (rc 0)
+
+sel docs/gone.md
+sel tests/fixtures/review/K15
+-- errors
+
+-- key 92afdf5b6cb25cecdbf61bff5da71c69bfc3b3f513c49a1da5d0a49e61a32fad
+== K16 path\ gone-dir
+-- entries (rc 0)
+
+sel gone-dir
+sel tests/fixtures/review/K16
+-- errors
+
+-- key dd50ae696a5e73bb2d20941ebc29c715d04ae1bf48fef0f58611e7314d6a3577
+== K17 path\ gone-dir/old.txt
+-- entries (rc 0)
+
+sel gone-dir/old.txt
+sel tests/fixtures/review/K17
+-- errors
+
+-- key cc9e5b322d382aa8602a8321934586134a1829f7c70ea11fb246746fb5a9b3a5
+== K18 path\ PLAN.md
+-- entries (rc 0)
+
+sel PLAN.md
+sel tests/fixtures/review/K18
+-- errors
+
+-- key 985447fb7919af1b6f7f8977c64bc71ea23b4c8a73e0c8008d767b5d03d6aadd
+== K19 path\ STATUS.md
+-- entries (rc 0)
+
+sel STATUS.md
+sel tests/fixtures/review/K19
+-- errors
+
+-- key ec7db873737e65a1c700ab35c7ce8b2cfacf480a61bb914b2d96b583a18683f2
+== K20 path\ tests/fixtures/review/K07
+-- entries (rc 0)
+
+sel tests/fixtures/review/K07
+sel tests/fixtures/review/K20
+-- errors
+
+-- key de3d06c660c7fd9758ca3b4175d1f939651a83d48d31a900947681e907a48f4a
+== K21 path\ tests/fixtures/review
+-- entries (rc 0)
+
+sel tests/fixtures/review
+sel tests/fixtures/review/K21
+-- errors
+
+-- key b4e2e42af2d86860ac16f83dc8b18707c971a7a8b8c87b3d89f8f30432916916
+== K22 path\ sp\ ace/f.md
+-- entries (rc 1)
+
+-- errors
+reads: K22: line 1: path takes one path
+-- key invalid-reads
+== K23 path\ docs/q\"uote.md
+-- entries (rc 0)
+
+sel docs/q"uote.md
+sel tests/fixtures/review/K23
+-- errors
+
+-- key a88b48ed96ae10626aeea2bb45d19dd569ffb03f6779f7f3ec5a1a458ad0c97b
+== K24 path\ docs/x#y.md
+-- entries (rc 1)
+
+-- errors
+reads: K24: line 1: path 'docs/x' names no file of the checkout
+-- key invalid-reads
+== K25 path\ docs/x
+-- entries (rc 1)
+
+-- errors
+reads: K25: line 1: path 'docs/x' names no file of the checkout
+-- key invalid-reads
+== K26 path\ docs\\/a.md
+-- entries (rc 1)
+
+-- errors
+reads: K26: line 1: path 'docs\/a.md' names no file of the checkout
+-- key invalid-reads
+== K27 path\ docs\\057a.md
+-- entries (rc 0)
+
+sel docs\057a.md
+sel tests/fixtures/review/K27
+-- errors
+
+-- key 1318989dbaa80d0fe8e6ce286952f148025ac344e260de905d2de6f1d17633a4
+== K28 path\ docs\\qa.md
+-- entries (rc 1)
+
+-- errors
+reads: K28: line 1: path 'docs\qa.md' names no file of the checkout
+-- key invalid-reads
+== K29 path\ docs\\\\a.md
+-- entries (rc 1)
+
+-- errors
+reads: K29: line 1: path 'docs\\a.md' names no file of the checkout
+-- key invalid-reads
+== K30 path\ docs\\
+-- entries (rc 1)
+
+-- errors
+reads: K30: line 1: path 'docs\' names no file of the checkout
+-- key invalid-reads
+== K31 path\ docs\\000a.md
+-- entries (rc 1)
+
+-- errors
+reads: K31: line 1: path 'docs\000a.md' names no file of the checkout
+-- key invalid-reads
+== K32 path\ docs\\na.md
+-- entries (rc 1)
+
+-- errors
+reads: K32: line 1: path 'docs\na.md' names no file of the checkout
+-- key invalid-reads
+== K33 path\ docs/back\\\\slash.md
+-- entries (rc 1)
+
+-- errors
+reads: K33: line 1: path 'docs/back\\slash.md' names no file of the checkout
+-- key invalid-reads
+== K34 path\ docs/back\\slash.md
+-- entries (rc 1)
+
+-- errors
+reads: K34: line 1: path 'docs/back\slash.md' names no file of the checkout
+-- key invalid-reads
+== K35 $'path docs\r'
+-- entries (rc 1)
+
+-- errors
+reads: K35: line 1: path 'docs' names no file of the checkout
+-- key invalid-reads
+== K36 $'path docs/a.md\r'
+-- entries (rc 1)
+
+-- errors
+reads: K36: line 1: path 'docs/a.md' names no file of the checkout
+-- key invalid-reads
+== K37 path\ /docs
+-- entries (rc 1)
+
+-- errors
+reads: K37: line 1: path '/docs' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K38 path\ ../x
+-- entries (rc 1)
+
+-- errors
+reads: K38: line 1: path '../x' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K39 path\ docs/../a
+-- entries (rc 1)
+
+-- errors
+reads: K39: line 1: path 'docs/../a' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K40 path\ docs/..
+-- entries (rc 1)
+
+-- errors
+reads: K40: line 1: path 'docs/..' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K41 path\ .
+-- entries (rc 1)
+
+-- errors
+reads: K41: line 1: path '.' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K42 path\ ..
+-- entries (rc 1)
+
+-- errors
+reads: K42: line 1: path '..' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K43 path\ ./docs
+-- entries (rc 1)
+
+-- errors
+reads: K43: line 1: path './docs' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K44 path\ docs/\*
+-- entries (rc 1)
+
+-- errors
+reads: K44: line 1: path 'docs/*' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K45 path\ \*
+-- entries (rc 1)
+
+-- errors
+reads: K45: line 1: path '*' is not a path inside the checkout (no leading /, no .., no *)
+-- key invalid-reads
+== K46 path
+-- entries (rc 1)
+
+-- errors
+reads: K46: line 1: path takes one path
+-- key invalid-reads
+== K47 path\ a\ b
+-- entries (rc 1)
+
+-- errors
+reads: K47: line 1: path takes one path
+-- key invalid-reads
+== K48 path\ nonexistent
+-- entries (rc 1)
+
+-- errors
+reads: K48: line 1: path 'nonexistent' names no file of the checkout
+-- key invalid-reads
+== K49 path\ tests/fixtures/expected/ir/javac/java/spec
+-- entries (rc 0)
+
+sel tests/fixtures/expected/ir/javac/java/spec
+sel tests/fixtures/review/K49
+-- errors
+
+-- key 822505b7c4c48fa61bb8abd4879964471cb15bcc1b9fa5267889088c5ef892cc
+== K50 path\ tests/fixtures/expected/ir/javac/java/spec/Arith.ir.json
+-- entries (rc 0)
+
+sel tests/fixtures/expected/ir/javac/java/spec/Arith.ir.json
+sel tests/fixtures/review/K50
+-- errors
+
+-- key 4aaa58b645cfd6ca5d96bc37f2d6e11cf02efa4f8dc731f6afb59a3267b6f68e
+== K51 fixture\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K51
+sel versions.toml
+-- errors
+
+-- key af59cb6af34e4bbd93a78e13b34c842ae1c6c9a7707168e2609992e164373d8a
+== K52 fixture\ tests/fixtures/java/spec/Arith.kt
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.kt
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/java/spec/Arith.kt
+sel tests/fixtures/review/K52
+sel versions.toml
+-- errors
+
+-- key b4bd09f653766c89ca624a6b873f455fa7b496942b37007b6cacc99651b00270
+== K53 fixture\ tests/fixtures/java/spec/Gone.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Gone.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/java/spec/Gone.java
+sel tests/fixtures/review/K53
+sel versions.toml
+-- errors
+
+-- key dbc177ae320f10ac22c82874fc3c4090836f3e28733fe85246a034e3b67bbb45
+== K54 fixture\ tests/fixtures/java/spec
+-- entries (rc 1)
+
+-- errors
+reads: K54: line 1: fixture 'tests/fixtures/java/spec' is not a file of the checkout
+-- key invalid-reads
+== K55 fixture\ docs/a.md
+-- entries (rc 1)
+
+-- errors
+reads: K55: line 1: fixture 'docs/a.md' is not under tests/fixtures/
+-- key invalid-reads
+== K56 fixture\ tests/fixtures/java/spec/Missing.java
+-- entries (rc 1)
+
+-- errors
+reads: K56: line 1: fixture 'tests/fixtures/java/spec/Missing.java' is not a file of the checkout
+-- key invalid-reads
+== K57 fixture
+-- entries (rc 1)
+
+-- errors
+reads: K57: line 1: fixture takes one path
+-- key invalid-reads
+== K58 fixture\ a\ b
+-- entries (rc 1)
+
+-- errors
+reads: K58: line 1: fixture takes one path
+-- key invalid-reads
+== K59 fixture\ tests/fixtures/
+-- entries (rc 1)
+
+-- errors
+reads: K59: line 1: fixture 'tests/fixtures/' is not a file of the checkout
+-- key invalid-reads
+== K60 output\ ir\ javac\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/ir/javac/java/spec/Arith
+sel tests/fixtures/expected/ir/javac/java/spec/Arith.*
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K60
+sel versions.toml
+-- errors
+
+-- key d0757078db0ee1fee65360c804f93cdcc8fa81835fd37ef68558b6d04ea1b374
+== K61 output\ ir\ ecj\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/ir/ecj/java/spec/Arith
+sel tests/fixtures/expected/ir/ecj/java/spec/Arith.*
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K61
+sel versions.toml
+-- errors
+
+-- key b801c3a5325d747c3f5d49f7b2b2ae0fdd362be9107f11d80af01770febbd5a9
+== K62 output\ lean\ javac\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/lean/javac/java/spec/Arith
+sel tests/fixtures/expected/lean/javac/java/spec/Arith.*
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K62
+sel versions.toml
+-- errors
+
+-- key 4a20bdc6efc7ce440343f6de2796caf2385682e7eaacebe4df71f9efce95c9db
+== K63 output\ manifest\ javac\ tests/fixtures/java/a.b/C.v2.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/a.b/C.v2.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/manifest/javac/java/a.b/C.v2
+sel tests/fixtures/expected/manifest/javac/java/a.b/C.v2.*
+sel tests/fixtures/java/a.b/C.v2.java
+sel tests/fixtures/review/K63
+sel versions.toml
+-- errors
+
+-- key f2f4fb9f7247701b5921d27547bb9a324e96df0d7caa2a9ea6db68965a1f4b58
+== K64 output\ ir\ kotlinc\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/ir/kotlinc/java/spec/Arith
+sel tests/fixtures/expected/ir/kotlinc/java/spec/Arith.*
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K64
+sel versions.toml
+-- errors
+
+-- key fd42a8f296b352cb2c51106a23f26d229f1aff67a1cb020495a77b50a81e97ca
+== K65 output\ ir\ assembler\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 1)
+
+-- errors
+reads: K65: line 1: output ir assembler tests/fixtures/java/spec/Arith.java: the checkout holds no golden tests/fixtures/expected/ir/assembler/java/spec/Arith*
+-- key invalid-reads
+== K66 output\ ir\ javac\ tests/fixtures/java/spec/Gone.java
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Gone.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/ir/javac/java/spec/Gone
+sel tests/fixtures/expected/ir/javac/java/spec/Gone.*
+sel tests/fixtures/java/spec/Gone.java
+sel tests/fixtures/review/K66
+sel versions.toml
+-- errors
+
+-- key 0754bd6cd068cb30fcbda418834315fb12285817e2cf77f096ec70ab3bb40d61
+== K67 output\ manifest\ ecj\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 1)
+
+-- errors
+reads: K67: line 1: output manifest ecj tests/fixtures/java/spec/Arith.java: the checkout holds no golden tests/fixtures/expected/manifest/ecj/java/spec/Arith*
+-- key invalid-reads
+== K68 output\ ir\ javac\ tests/fixtures/kotlin/spec/Other.kt
+-- entries (rc 0)
+
+fixture tests/fixtures/kotlin/spec/Other.kt
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/ir/javac/kotlin/spec/Other
+sel tests/fixtures/expected/ir/javac/kotlin/spec/Other.*
+sel tests/fixtures/kotlin/spec/Other.kt
+sel tests/fixtures/review/K68
+sel versions.toml
+-- errors
+
+-- key 50d4581580af1e43c94f3fb41c31884e9ff05d9fe5886fd8219f5c99bd49c98b
+== K69 output\ ir\ javac\ tests/fixtures/java/spec/Arithmetic.java
+-- entries (rc 1)
+
+-- errors
+reads: K69: line 1: output fixture 'tests/fixtures/java/spec/Arithmetic.java' is not a file of the checkout
+-- key invalid-reads
+== K70 output\ ir\ javac\ tests/fixtures/java/spec/Arith.kt
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.kt
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/ir/javac/java/spec/Arith
+sel tests/fixtures/expected/ir/javac/java/spec/Arith.*
+sel tests/fixtures/java/spec/Arith.kt
+sel tests/fixtures/review/K70
+sel versions.toml
+-- errors
+
+-- key 8fd66b3e8c9ffc937e82150e9e6699cc182bb0624d7d9e83a7a27c29e06e26ac
+== K71 output\ bad\ javac\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 1)
+
+-- errors
+reads: K71: line 1: output kind 'bad' is not one of: ir lean manifest 
+-- key invalid-reads
+== K72 output\ ir\ bad\ tests/fixtures/java/spec/Arith.java
+-- entries (rc 1)
+
+-- errors
+reads: K72: line 1: output compiler 'bad' is not one of: javac ecj kotlinc assembler 
+-- key invalid-reads
+== K73 output\ ir\ javac\ docs/a.md
+-- entries (rc 1)
+
+-- errors
+reads: K73: line 1: output fixture 'docs/a.md' is not under tests/fixtures/
+-- key invalid-reads
+== K74 output\ ir\ javac
+-- entries (rc 1)
+
+-- errors
+reads: K74: line 1: output takes <ir|lean|manifest> <compiler> <fixture path>
+-- key invalid-reads
+== K75 output
+-- entries (rc 1)
+
+-- errors
+reads: K75: line 1: output takes <ir|lean|manifest> <compiler> <fixture path>
+-- key invalid-reads
+== K76 output\ ir\ javac\ x\ y
+-- entries (rc 1)
+
+-- errors
+reads: K76: line 1: output takes <ir|lean|manifest> <compiler> <fixture path>
+-- key invalid-reads
+== K77 output\ ir\ javac\ tests/fixtures/java/spec/Arith.java\ extra
+-- entries (rc 1)
+
+-- errors
+reads: K77: line 1: output takes <ir|lean|manifest> <compiler> <fixture path>
+-- key invalid-reads
+== K78 cli\ x
+-- entries (rc 1)
+
+-- errors
+reads: K78: line 1: cli takes nothing
+-- key invalid-reads
+== K79 status\ milestone
+-- entries (rc 0)
+sel tests/fixtures/review/K79
+status milestone
+-- errors
+
+-- key b0329927b1cea70d2208d06315806e4e705c456c29091f9844afeb62cac850e9
+== K80 status\ waiting
+-- entries (rc 0)
+sel tests/fixtures/review/K80
+status waiting
+-- errors
+
+-- key 974777e359f495745b39e72fb2d963f0c52e11b72784cd9207b80243295daea7
+== K81 status
+-- entries (rc 1)
+
+-- errors
+reads: K81: line 1: status '' is not milestone or waiting
+-- key invalid-reads
+== K82 status\ bad
+-- entries (rc 1)
+
+-- errors
+reads: K82: line 1: status 'bad' is not milestone or waiting
+-- key invalid-reads
+== K83 status\ milestone\ x
+-- entries (rc 1)
+
+-- errors
+reads: K83: line 1: status takes milestone or waiting
+-- key invalid-reads
+== K84 frobnicate
+-- entries (rc 1)
+
+-- errors
+reads: K84: line 1: 'frobnicate' is not path, fixture, output, cli or status
+-- key invalid-reads
+== K85 Path\ docs
+-- entries (rc 1)
+
+-- errors
+reads: K85: line 1: 'Path' is not path, fixture, output, cli or status
+-- key invalid-reads
+== K86 path\ \ docs
+-- entries (rc 0)
+
+sel docs
+sel tests/fixtures/review/K86
+-- errors
+
+-- key 7e16e2df7161be991226d3af6c2b1e5dae6e3273b140d582872746d59ede49bf
+== K87 $'path\tdocs'
+-- entries (rc 0)
+
+sel docs
+sel tests/fixtures/review/K87
+-- errors
+
+-- key 3c625f5676d7edcf2b14a065a65a0a9682881d798ba0b473430eadea6b351017
+== K88 $'cli\npath docs\nfixture tests/fixtures/java/spec/Arith.java\nstatus waiting'
+-- entries (rc 0)
+cli
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel docs
+sel gradle/libs.versions.toml
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K88
+sel versions.toml
+status waiting
+-- errors
+
+-- key 77f41d089677c37e716f90721dc04d4c9b44726e3855314abed9aa01d0cc3d26
+== K89 $'path docs\npath docs/a.md\npath docs\nfixture tests/fixtures/java/spec/Arith.java\nfixture tests/fixtures/java/spec/Arith.java'
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel docs
+sel docs/a.md
+sel gradle/libs.versions.toml
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K89
+sel versions.toml
+-- errors
+
+-- key bafadf04900f096ef05115d4acc9e52d1c127f8308ae7c07b135ec75168f54e4
+== K90 $'  path docs # a comment\n\tcli\n\n# another\nstatus milestone'
+-- entries (rc 0)
+cli
+sel bin/achates
+sel docs
+sel tests/fixtures/review/K90
+status milestone
+-- errors
+
+-- key 6ad06dc81c519f45b0fbfd32242f29e688b0ccad56932fb56983dc3261c7a57f
+== K91 $'path nope\ncli x\nzzz\nstatus q\noutput ir javac docs/a.md\nfixture docs/a.md\npath docs'
+-- entries (rc 1)
+
+-- errors
+reads: K91: line 1: path 'nope' names no file of the checkout
+reads: K91: line 2: cli takes nothing
+reads: K91: line 3: 'zzz' is not path, fixture, output, cli or status
+reads: K91: line 4: status 'q' is not milestone or waiting
+reads: K91: line 5: output fixture 'docs/a.md' is not under tests/fixtures/
+reads: K91: line 6: fixture 'docs/a.md' is not under tests/fixtures/
+-- key invalid-reads
+== K92 $'output ir javac tests/fixtures/java/spec/Arith.java\noutput ir javac tests/fixtures/java/spec/Arith.java\noutput lean javac tests/fixtures/java/spec/Arith.java'
+-- entries (rc 0)
+
+fixture tests/fixtures/java/spec/Arith.java
+sel bin/achates
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/ir/javac/java/spec/Arith
+sel tests/fixtures/expected/ir/javac/java/spec/Arith.*
+sel tests/fixtures/expected/lean/javac/java/spec/Arith
+sel tests/fixtures/expected/lean/javac/java/spec/Arith.*
+sel tests/fixtures/java/spec/Arith.java
+sel tests/fixtures/review/K92
+sel versions.toml
+-- errors
+
+-- key 2ce191cfa4e3bbb0ca1f980776e04b89b134b6b68768d86068d995680b63dab8
+== K93 $'status milestone\nstatus waiting'
+-- entries (rc 0)
+sel tests/fixtures/review/K93
+status milestone
+status waiting
+-- errors
+
+-- key 0a8172fac1bc0a9840a42c310b9a0a3dd3ce94b4d9da10de8f60823832ab64ca
+== K94 $'status waiting\nstatus milestone\ncli\ncli'
+-- entries (rc 0)
+cli
+sel bin/achates
+sel tests/fixtures/review/K94
+status milestone
+status waiting
+-- errors
+
+-- key 349b8334d234b72fe08d0530c2cd9eb4c17ca6d809b5b144c501101a13c6f5b8
+== K95 $'path docs/sub\npath docs'
+-- entries (rc 0)
+
+sel docs
+sel docs/sub
+sel tests/fixtures/review/K95
+-- errors
+
+-- key 8231060584e4ea3d93206eb3307cee54017ca863a8a92d9311cfa1dcc70d71a0
+== K96 $'path docs2\npath docs/sub/deep/c.md\noutput manifest javac tests/fixtures/java/a.b/C.v2.java'
+-- entries (rc 0)
+
+fixture tests/fixtures/java/a.b/C.v2.java
+sel bin/achates
+sel docs/sub/deep/c.md
+sel docs2
+sel gradle/libs.versions.toml
+sel tests/fixtures/expected/manifest/javac/java/a.b/C.v2
+sel tests/fixtures/expected/manifest/javac/java/a.b/C.v2.*
+sel tests/fixtures/java/a.b/C.v2.java
+sel tests/fixtures/review/K96
+sel versions.toml
+-- errors
+
+-- key ef4a5913f8f7463af3f1a30fa54b80a3e1c1312553310ce005ca7bd5f58d2005
+== U00 (no reads)
+-- entries (rc 0)
+
+-- errors
+
+-- key e1fc6ba79189fcb3bc46f9f788f457549e984cf26344b2910ceaededbb9367e3
+== U01 (no reads)
+-- entries (rc 0)
+
+-- errors
+
+-- key 69f51973e1ec3c87c9caa5c50c41618be0ba13751de3b8eaa3c2e7c869c42da9

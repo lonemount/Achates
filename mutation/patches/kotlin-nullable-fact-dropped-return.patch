@@ -1,0 +1,13 @@
+diff --git a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+--- a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
++++ b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+@@ -124,7 +124,8 @@ public final class MetadataFacts {
+                 flags.add(widen(Flags.NONE, fact.parameters().get(i), parameters[i]));
+             }
+             methods.put(signature, new MethodFlags((method.access & Opcodes.ACC_STATIC) == 0, flags,
+-                    fact.result() == null ? Flags.NONE : widen(Flags.NONE, fact.result(), result)));
++                    fact.result() == null ? Flags.NONE
++                            : new Flags(false, widen(Flags.NONE, fact.result(), result).unsigned())));
+         }
+         Map<Signature, Flags> fields = new HashMap<>();
+         for (var field : cls.fields) {

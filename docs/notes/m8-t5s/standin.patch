@@ -1,0 +1,15 @@
+--- a/tests/fixtures/review/M5-F3b-f2/tools/standin.py
++++ b/tests/fixtures/review/M5-F3b-f2/tools/standin.py
+@@ -397,6 +397,12 @@
+     write(root / "lean/AchatesProof/Present.lean", "-- a proof module that is there\n")
+     write(root / "lean/lean-toolchain", PIN + "\n")
+     write(root / "lean/lake-manifest.json", MANIFEST)
++    # the Lake route (M8-T5s): the runner's snapshot check runs `scripts/lake.sh --root <tree> -C <tree>/lean --version`, which checks the checkout first: the checkout's own
++    # script (the runner is <checkout>/mutation/RunCatalog.java), a lakefile.toml, and the copies of the three configuration files under lean/AchatesProof/BuildConfig/
++    write(root / "scripts/lake.sh", (runner.parent.parent / "scripts/lake.sh").read_text(), True)
++    write(root / "lean/lakefile.toml", 'name = "Standin"\n')
++    for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
++        write(root / "lean/AchatesProof/BuildConfig" / name, (root / "lean" / name).read_text())
+     write(root / "tests/values/int.txt", "0\n")
+     for op in ["okop", "failop", "nostart", "silent", "absI"]:
+         write(root / "conformance/cases" / (op + ".case"), "# stand-in case of " + op + "\n")

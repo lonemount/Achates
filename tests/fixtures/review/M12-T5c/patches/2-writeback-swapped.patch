@@ -1,0 +1,12 @@
+# M12-T5c review plant: the write-backs of a call are bound to the written parameters in reverse order (the wrong parameter).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1169,7 +1169,7 @@
+         if (heap.resolved(s)) {
+             for (int j = 0; j < writes.size(); j++) {
+                 Ir.Expr arg = call.args().get(writes.get(j));
+-                if (arg instanceof Ir.Load l && l.place() instanceof Ir.LocalPlace p) writeBack(s, p.name(), wbs.get(j), steps, line);
++                if (arg instanceof Ir.Load l && l.place() instanceof Ir.LocalPlace p) writeBack(s, p.name(), wbs.get(writes.size() - 1 - j), steps, line);
+             }
+         }
+         if (target != null && result) {

@@ -1,0 +1,26 @@
+# The Lean that the control and each emitter variant emit for the groups `emit` and `emit-two` (tools/runs.txt), elaborated in order
+# (Types, Consts, Funs) by `lake env lean` under lean/ (run.sh --deep): `builds`, or the first module that fails and its first error.
+# Each line from the entry: arraycopy-no-writeback, equal-path-reads-after-rebind and elements-reversed change values, not types (they
+# build); fill-narrow-no-conversion and scalar-no-width-conversion pass an int where the model or the read wants a narrow type, and
+# child-id-off-by-one names a node that is not the child (the entries say the build may fail); name-from-class-only gives BTwoT's two
+# fields T one name. copyof-writes-back-source is pinned as its entry reads (finding F3, docs/reviews/M5-F3b.md): the result of a
+# copyOf whose value is dropped is still written back as a value, so the Lean builds; round 1's patch wrote back `_`, round 2's
+# (f152a852) binds the result to a fresh name and builds.
+control emit: builds
+control emit-two: builds
+emit-jdk-arraycopy-no-writeback emit: builds
+emit-jdk-arraycopy-no-writeback emit-two: builds
+emit-jdk-arraycopy-equal-path-reads-after-rebind emit: builds
+emit-jdk-arraycopy-equal-path-reads-after-rebind emit-two: builds
+emit-jdk-fill-narrow-no-conversion emit: Funs fails: Application type mismatch
+emit-jdk-fill-narrow-no-conversion emit-two: builds
+emit-jdk-copyof-writes-back-source emit: builds
+emit-jdk-copyof-writes-back-source emit-two: builds
+emit-const-scalar-no-width-conversion emit: Funs fails: Application type mismatch
+emit-const-scalar-no-width-conversion emit-two: builds
+emit-const-array-child-id-off-by-one emit: Consts fails: Unknown identifier <name>
+emit-const-array-child-id-off-by-one emit-two: builds
+emit-const-array-elements-reversed emit: builds
+emit-const-array-elements-reversed emit-two: builds
+emit-const-name-from-class-only emit: builds
+emit-const-name-from-class-only emit-two: Consts fails: <name> has already been declared

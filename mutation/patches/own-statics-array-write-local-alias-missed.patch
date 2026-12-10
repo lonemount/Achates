@@ -1,0 +1,37 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -124,6 +124,7 @@ final class MethodAnalysis {
+     private final SortedSet<Shape> reads = new TreeSet<>();
+     private final SortedSet<Shape> writes = new TreeSet<>();
+     private final SortedMap<StmtAddr, Facts> facts = new TreeMap<>();
++    private final Set<String> staticAliases = new LinkedHashSet<>();
+ 
+     private MethodAnalysis(Ir.Lifted method, Map<String, Ir.Type> types, Map<StmtAddr, Integer> allocations, TypeClasses classes,
+             Map<String, Ir.Lifted> callees, Map<String, Summary> summaries, Budget budget, int maxDepth, boolean classFlowsOnly) {
+@@ -805,6 +806,7 @@ final class MethodAnalysis {
+                     return st;
+                 }
+                 if (!narrow) flow(types.get(x), types.get(y.name()), line);
++                if (st.get(y.name()).paths().stream().anyMatch(q -> q.root().frozen())) staticAliases.add(x);
+                 return st.copy(x, y.name());
+             }
+             case Ir.ElemPlace e -> {
+@@ -819,6 +821,7 @@ final class MethodAnalysis {
+                     return st;
+                 }
+                 // A row: x is the binding of the array with the index added to every path, not nullable.
++                if (staticAliases.contains(array)) staticAliases.add(x);
+                 Binding nb;
+                 if (ba.isRef()) {
+                     read(ba.path().plus(PathStep.index(index)));
+@@ -936,7 +939,8 @@ final class MethodAnalysis {
+         Binding value = reference ? storeValue(s.value(), st, a, line, false, "NULL_ELEMENTS") : null;
+         if (!reference) alens(s.value(), st, a, line);
+         Path slot = base.isRef() ? base.path().plus(PathStep.index(index)) : null;
+-        State out = slot == null ? st : write(st, new CallAccess(slot, List.of()), line);
++        State out = slot == null ? st : slot.root().frozen() && staticAliases.contains(array)
++                ? st.invalidate(q -> covered(slot, q)) : write(st, new CallAccess(slot, List.of()), line);
+         if (!reference || value.isNull() || !value.isRef()) return out;
+         Path p = value.path();
+         if (!p.root().allocation() || !p.parts().isEmpty()) {

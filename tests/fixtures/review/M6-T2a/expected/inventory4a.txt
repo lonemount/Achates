@@ -1,0 +1,14 @@
+# Written constructs that the class-path rules of docs/ir-spec.md 2.6 (CP1 to CP4, P2k, the module descriptor) read, found by the
+# reviewer's search of the text's round 1 and not named by docs/notes/kotlin-unsigned.md section 3 at ee9467fe (tools/text4a.py, check 2).
+# token	where	what the text reads of it
+S26	review/M4-T2a (tools/Scenarios.java; expected/S26-backslash-in-jar.ir.json)	a jar entry p\Sub.class holding the class p\Sub, a backslash inside its binary name: CP4's spelling sentence (finding F1); the JVM defines p\Sub from it
+I1	review/M4-T2a (tools/Scenarios.java)	a directory's p/Junk.class that is no class file: CP4's "a file without that magic", CF3's failure
+I2	review/M4-T2a (tools/Scenarios.java)	the same in a jar
+I3	review/M4-T2a (expected/I3-module-info.ir.json)	a root module-info.class that is a module descriptor: no class
+I4	review/M4-T2a (tools/Scenarios.java)	p/Wrong.class holding q/Other: CP4's member (a stop today and under CP4)
+S8	review/M4-T2a (expected/S8-shadowed-subclass.ir.json)	a name in two elements, the subclass behind the first hit: CP4 at every position, "entries that lose to an earlier element"
+S9	review/M4-T2a (expected/S9-first-hit-subclass.ir.json)	the same with the subclass first
+D20	review/M4-T2a (tools/Scenarios.java)	p/B with ACC_MODULE at version 52, a dispatch target: 2.6's "at version 52 or below that flag does not identify a module descriptor"
+D21	review/M4-T2a (tools/Scenarios.java)	the same at version 45.3
+review/M5-T1-f1	tools/Form2f1.java; expected/form2.txt	a class-path module-info.class with ACC_MODULE (a module descriptor: no class, not linked)
+review/M5-F3b-f3	tools/lift/ReviewF3.java; expected/checks.txt (L18.cf2, L18.asm, L18.crash)	the index's read of a root module-info.class that breaks CF2, that ASM refuses, and a crash: CP4's read stop and the message it names

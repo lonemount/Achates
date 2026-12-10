@@ -1,0 +1,24 @@
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -2552,3 +2552,21 @@
+ Standalone pre-commit `make t0`: PASS, exit 0, W6.1/60 s,
+ C/f7.4/240 CPU s, f1.00, Q4/1;
+ `docs/runs/M6-flake-f1/t0-lane-t.log`. Normal hook required.
++
++
++## M6-T4b — round-1 repair continuation (2026-10-19, builder-trusted, lane T)
++
++Five-module tests: 1,620 pass, no failures/errors/skips. Selected planting
++for every patch touching changed sources: exit 0, wall440.080 s, CPU1375.043 s;
++34 change the dump and three retain their previously recorded not-applicable
++result; no newly broken patch or port. Alone review/M6-T4b: exit 1, wall15.338 s,
++CPU23.696 s; F2/F3/F4 and b01/b02 STALE, b03 still requires KN4; the sole FAIL
++is the unchanged raw judge pin disagreeing with the intended repaired answers.
++
++One foreground gate: exit 2, W270.2/600 s, C854.6, f1.02, judged834.6/2400 CPU s,
++Q4/1, wall limit1800 s. Failed row review/M6-P1-f1-p7: batch SIGQUIT has five
++correct rows, no crashes/timeouts, but the required diagnostic marker is absent.
++Gradle build and two review rows cancelled; later queued rows unrun. No gate
++rerun or affected deep (that run remains a stack's). Task stays in progress;
++no round-2 request. Full table, logs, load and source fingerprint:
++`docs/notes/m6-t4b-repair-round2.md` and its sibling artifact directory.

@@ -1,0 +1,42 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "ed6ae582b59aa9bfa9e3165b769bed293dd499764ae730b070ed387fdee0ce75",
+  "methods": [
+    {
+      "id": "ownership.MutualBoundCheckedLongAtKt#a(III[I)I",
+      "lean": "ownership.MutualBoundCheckedLongAtKt.a",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedLongAtKt#b(III[I)I"],
+      "hazards": ["division"]
+    },
+    {
+      "id": "ownership.MutualBoundCheckedLongAtKt#b(III[I)I",
+      "lean": "ownership.MutualBoundCheckedLongAtKt.b",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedLongAtKt#a(III[I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.MutualBoundCheckedLongAtKt#entry(III[I)I",
+      "lean": "ownership.MutualBoundCheckedLongAtKt.entry",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedLongAtKt#a(III[I)I"],
+      "hazards": []
+    }
+  ]
+}

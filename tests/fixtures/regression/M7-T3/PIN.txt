@@ -1,0 +1,18 @@
+source: promoted:corpus-M7 (triage, 2026-10-24; shrunk by hand from docs/runs/M7-quick.md and docs/runs/M7-deep.md, `achates eval-corpus`, profiles quick and deep, seed 20260930; the case files under build/eval-corpus/<library>/cases/ are not committed)
+class: resource-limit divergence on a parameter that reaches `new T[n]` (the assumption `no_oom`, docs/promise/assumptions.md; PLAN 9.6 has no row for it). Not a lifter, structurer or emitter difference: the model's answer is a timeout or a crash, the JVM's is `fail: out-of-memory`, and value-format section 7 makes every `fail` a mismatch. Decision "M5-deeprow" is the same shape in a fixture, closed there by a header bound.
+owner: none for trusted code. A per-method bounds file for library methods (a library method has no header to bound `n`) is a design question for the architect at M7-T4, then a builder's task (the corpus harness: frontend/cli eval-corpus, frontend/diff inputs). The comparison is not loosened.
+
+The three methods (one cause)
+  org.apache.commons.codec.digest.Blake3#unpackInts([BI)[I       `new int[n]`, n = second parameter       (commons-codec 1.23.0)
+  org.apache.commons.codec.digest.Blake3#access$000([BI)[I       the synthetic accessor of unpackInts, same rows
+  org.apache.commons.lang3.text.StrBuilder#lambda$ensureCapacity$0(I)[C   `new char[2 * n]`        (commons-lang3 3.21.0)
+
+Shrunk rows (input lines in docs/value-format.md's form)
+  Blake3-unpackInts.ndjson                  rows 7 and 9 of the run, then a count of 2^30: jvm out-of-memory; model crash (2147483647), timeout (2147483646, 2^30)
+  StrBuilder-lambda-ensureCapacity-0.ndjson 2^30-1 and -2^30-1 (2*n = 2^31-2, and a wrap to a negative-then-huge count): jvm out-of-memory; model crash
+
+Counts
+  quick: codec 2 mismatches (119 of 160 rows each), lang3 1 (94 of 387 rows). deep: codec 2 mismatches (5019 of 5060 rows each); the lang3 method's JVM worker died (exit 137, a SIGKILL, likely the container cap) and is one of the 19 failures, not a mismatch.
+  Every other accepted method that the differential could run: pass. Violations of the monitor: 0 in both runs. Timeouts: 0.
+
+Not reduced further: these are library methods, not generated programs (`achates reduce` takes a generated source); one input line is the reduction, and the array contents do not matter (the count decides).

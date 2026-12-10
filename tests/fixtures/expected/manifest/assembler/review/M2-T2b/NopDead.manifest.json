@@ -1,0 +1,58 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "33f15f6181dd844c02307ac2eca796a4c0aef115f52579298ed294b74f14c35f",
+  "methods": [
+    {
+      "id": "review.NopDead#deadConstBeforeNop(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_1","at":2}
+      ]
+    },
+    {
+      "id": "review.NopDead#deadNop(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":2}
+      ]
+    },
+    {
+      "id": "review.NopDead#deadNopAfterGoto(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"nop","at":3}
+      ]
+    },
+    {
+      "id": "review.NopDead#liveNopDeadLater(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_1","at":3}
+      ]
+    },
+    {
+      "id": "review.NopDead#liveNopsOnly(I)I",
+      "lean": "review.NopDead.liveNopsOnly",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.NopDead#nopBesideRefused(I)I",
+      "lean": "review.NopDead.nopBesideRefused",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing"]
+    }
+  ]
+}

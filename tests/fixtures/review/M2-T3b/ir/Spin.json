@@ -1,0 +1,545 @@
+{
+ "schema": "achates-ir/0.1",
+ "methods": [
+  {
+   "id": "q.S#forever()I",
+   "compiler": "javac",
+   "params": [],
+   "ret": {
+    "type": "I",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [],
+   "body": [
+    {
+     "k": "loop",
+     "id": 0,
+     "body": []
+    }
+   ]
+  },
+  {
+   "id": "q.S#outSpin(I)I",
+   "compiler": "javac",
+   "params": [
+    {
+     "name": "n",
+     "type": "I",
+     "nullable": false,
+     "unsigned": false
+    }
+   ],
+   "ret": {
+    "type": "I",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [
+    {
+     "name": "i",
+     "type": "I"
+    }
+   ],
+   "body": [
+    {
+     "k": "assign",
+     "local": "i",
+     "value": {
+      "k": "load",
+      "place": {
+       "k": "local",
+       "name": "n"
+      }
+     }
+    },
+    {
+     "k": "outlined",
+     "outline": 0
+    }
+   ],
+   "outlines": [
+    {
+     "id": 0,
+     "body": [
+      {
+       "k": "if",
+       "cond": {
+        "k": "cmp",
+        "op": "icmpgt",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "const",
+         "type": "I",
+         "value": "3"
+        }
+       },
+       "then": [
+        {
+         "k": "return",
+         "value": {
+          "k": "binop",
+          "op": "imul",
+          "left": {
+           "k": "load",
+           "place": {
+            "k": "local",
+            "name": "i"
+           }
+          },
+          "right": {
+           "k": "const",
+           "type": "I",
+           "value": "2"
+          }
+         }
+        }
+       ],
+       "else": []
+      },
+      {
+       "k": "loop",
+       "id": 0,
+       "body": [
+        {
+         "k": "assign",
+         "local": "i",
+         "value": {
+          "k": "binop",
+          "op": "iadd",
+          "left": {
+           "k": "load",
+           "place": {
+            "k": "local",
+            "name": "i"
+           }
+          },
+          "right": {
+           "k": "const",
+           "type": "I",
+           "value": "1"
+          }
+         }
+        },
+        {
+         "k": "if",
+         "cond": {
+          "k": "cmp",
+          "op": "icmpgt",
+          "left": {
+           "k": "load",
+           "place": {
+            "k": "local",
+            "name": "i"
+           }
+          },
+          "right": {
+           "k": "const",
+           "type": "I",
+           "value": "3"
+          }
+         },
+         "then": [
+          {
+           "k": "return",
+           "value": {
+            "k": "load",
+            "place": {
+             "k": "local",
+             "name": "i"
+            }
+           }
+          }
+         ],
+         "else": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q.S#spin(I)I",
+   "compiler": "javac",
+   "params": [
+    {
+     "name": "n",
+     "type": "I",
+     "nullable": false,
+     "unsigned": false
+    }
+   ],
+   "ret": {
+    "type": "I",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [],
+   "body": [
+    {
+     "k": "if",
+     "cond": {
+      "k": "cmp",
+      "op": "icmpeq",
+      "left": {
+       "k": "load",
+       "place": {
+        "k": "local",
+        "name": "n"
+       }
+      },
+      "right": {
+       "k": "const",
+       "type": "I",
+       "value": "0"
+      }
+     },
+     "then": [
+      {
+       "k": "return",
+       "value": {
+        "k": "const",
+        "type": "I",
+        "value": "1"
+       }
+      }
+     ],
+     "else": []
+    },
+    {
+     "k": "loop",
+     "id": 0,
+     "body": []
+    }
+   ]
+  },
+  {
+   "id": "q.S#spinCont(I)I",
+   "compiler": "javac",
+   "params": [
+    {
+     "name": "n",
+     "type": "I",
+     "nullable": false,
+     "unsigned": false
+    }
+   ],
+   "ret": {
+    "type": "I",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [
+    {
+     "name": "i",
+     "type": "I"
+    }
+   ],
+   "body": [
+    {
+     "k": "assign",
+     "local": "i",
+     "value": {
+      "k": "const",
+      "type": "I",
+      "value": "0"
+     }
+    },
+    {
+     "k": "if",
+     "cond": {
+      "k": "cmp",
+      "op": "icmplt",
+      "left": {
+       "k": "load",
+       "place": {
+        "k": "local",
+        "name": "n"
+       }
+      },
+      "right": {
+       "k": "const",
+       "type": "I",
+       "value": "0"
+      }
+     },
+     "then": [
+      {
+       "k": "return",
+       "value": {
+        "k": "load",
+        "place": {
+         "k": "local",
+         "name": "i"
+        }
+       }
+      }
+     ],
+     "else": []
+    },
+    {
+     "k": "loop",
+     "id": 0,
+     "body": [
+      {
+       "k": "assign",
+       "local": "i",
+       "value": {
+        "k": "binop",
+        "op": "iadd",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "const",
+         "type": "I",
+         "value": "1"
+        }
+       }
+      },
+      {
+       "k": "if",
+       "cond": {
+        "k": "cmp",
+        "op": "icmpgt",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "n"
+         }
+        }
+       },
+       "then": [
+        {
+         "k": "return",
+         "value": {
+          "k": "load",
+          "place": {
+           "k": "local",
+           "name": "i"
+          }
+         }
+        }
+       ],
+       "else": []
+      },
+      {
+       "k": "continue",
+       "target": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q.S#ten()I",
+   "compiler": "javac",
+   "params": [],
+   "ret": {
+    "type": "I",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [
+    {
+     "name": "i",
+     "type": "I"
+    },
+    {
+     "name": "s",
+     "type": "I"
+    }
+   ],
+   "body": [
+    {
+     "k": "assign",
+     "local": "i",
+     "value": {
+      "k": "const",
+      "type": "I",
+      "value": "0"
+     }
+    },
+    {
+     "k": "assign",
+     "local": "s",
+     "value": {
+      "k": "const",
+      "type": "I",
+      "value": "0"
+     }
+    },
+    {
+     "k": "loop",
+     "id": 0,
+     "body": [
+      {
+       "k": "if",
+       "cond": {
+        "k": "cmp",
+        "op": "icmpge",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "const",
+         "type": "I",
+         "value": "10"
+        }
+       },
+       "then": [
+        {
+         "k": "break",
+         "target": 0
+        }
+       ],
+       "else": []
+      },
+      {
+       "k": "assign",
+       "local": "s",
+       "value": {
+        "k": "binop",
+        "op": "iadd",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "s"
+         }
+        },
+        "right": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        }
+       }
+      },
+      {
+       "k": "assign",
+       "local": "i",
+       "value": {
+        "k": "binop",
+        "op": "iadd",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "const",
+         "type": "I",
+         "value": "1"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "k": "return",
+     "value": {
+      "k": "load",
+      "place": {
+       "k": "local",
+       "name": "s"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q.S#viaOutline()I",
+   "compiler": "javac",
+   "params": [],
+   "ret": {
+    "type": "I",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [
+    {
+     "name": "x",
+     "type": "I"
+    }
+   ],
+   "body": [
+    {
+     "k": "assign",
+     "local": "x",
+     "value": {
+      "k": "const",
+      "type": "I",
+      "value": "5"
+     }
+    },
+    {
+     "k": "outlined",
+     "outline": 0
+    }
+   ],
+   "outlines": [
+    {
+     "id": 0,
+     "body": [
+      {
+       "k": "check.divisor",
+       "divisor": {
+        "k": "load",
+        "place": {
+         "k": "local",
+         "name": "x"
+        }
+       }
+      },
+      {
+       "k": "return",
+       "value": {
+        "k": "binop",
+        "op": "idiv",
+        "left": {
+         "k": "const",
+         "type": "I",
+         "value": "100"
+        },
+        "right": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "x"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

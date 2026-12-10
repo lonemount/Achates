@@ -1,0 +1,107 @@
+text: run AliasPair {f}: review.AliasPair#f(I)I REFUSED [CLINIT_SIDE_EFFECT]
+text: run AliasPair {f, g}: review.AliasPair#f(I)I REFUSED [CLINIT_SIDE_EFFECT]
+text: run AliasPair {f, g}: review.AliasPair#g(I)I REFUSED [CLINIT_SIDE_EFFECT]
+text: run AliasPair {f, h}: review.AliasPair#f(I)I REFUSED [CLINIT_SIDE_EFFECT]
+text: run AliasPair {f, h}: review.AliasPair#h(I)F REFUSED [CLINIT_SIDE_EFFECT, FLOAT]
+check ok   T1: AliasPair#f has one verdict whatever else the run reads (entries {f}, {f, g}, {f, h})
+check ok   T1: 2.7's own example: AliasPair's A and B are refused (CLINIT_SIDE_EFFECT) even with just entry f
+text: run NoAliasPair {f}: review.NoAliasPair#f(I)I ACCEPT (as far as L38 and FLOAT)
+text: run NoAliasPair {f}: constant {"class":"review.NoAliasPair","name":"A","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1","2"]}]}
+text: run NoAliasPair {f, g}: review.NoAliasPair#f(I)I ACCEPT (as far as L38 and FLOAT)
+text: run NoAliasPair {f, g}: review.NoAliasPair#g(I)I ACCEPT (as far as L38 and FLOAT)
+text: run NoAliasPair {f, g}: constant {"class":"review.NoAliasPair","name":"A","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1","2"]}]}
+text: run NoAliasPair {f, g}: constant {"class":"review.NoAliasPair","name":"B","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1","2"]}]}
+text: run NoAliasPair {f, h}: review.NoAliasPair#f(I)I ACCEPT (as far as L38 and FLOAT)
+text: run NoAliasPair {f, h}: review.NoAliasPair#h(I)F REFUSED [FLOAT]
+text: run NoAliasPair {f, h}: constant {"class":"review.NoAliasPair","name":"A","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1","2"]}]}
+check ok   T1 (power): NoAliasPair#f (two arrays of equal values) is in the form in every run
+text: run Baseline {f}: review.Baseline#f()I ACCEPT (as far as L38 and FLOAT)
+text: run Baseline {f}: constant {"class":"review.Baseline","name":"B","type":"[[B","root":2,"arrays":[{"id":0,"type":"[B","elements":["-128","127"]},{"id":1,"type":"[B","elements":[]},{"id":2,"type":"[[B","elements":[0,1]}]}
+text: run Baseline {f}: constant {"class":"review.Baseline","name":"C","type":"[C","root":0,"arrays":[{"id":0,"type":"[C","elements":["97","65535"]}]}
+text: run Baseline {f}: constant {"class":"review.Baseline","name":"G","type":"[[J","root":3,"arrays":[{"id":0,"type":"[J","elements":["0","0","0","0"]},{"id":1,"type":"[J","elements":["0","0","0","0"]},{"id":2,"type":"[J","elements":["0","0","0","0"]},{"id":3,"type":"[[J","elements":[0,1,2]}]}
+text: run Baseline {f}: constant {"class":"review.Baseline","name":"S","type":"[S","root":0,"arrays":[{"id":0,"type":"[S","elements":["-32768","32767"]}]}
+text: run Baseline {f}: constant {"class":"review.Baseline","name":"T","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["3","1","4"]}]}
+text: run Baseline {f}: constant {"class":"review.Baseline","name":"Z","type":"[Z","root":0,"arrays":[{"id":0,"type":"[Z","elements":["1","0","1"]}]}
+check ok   T4: Baseline#f (javac's byte[][] literal: anewarray, aastore) is in the form
+text: L38.3's list names 96 opcodes as ASM reads them; this reading admits 96
+check ok   T4: L38.3's closed list is this reading's opcode set (96)
+check ok   T4: L38.3's list names each array load and store and arraylength, aaload and aastore included
+text: run SharedRows {f}: review.SharedRows#f()I REFUSED [CLINIT_SIDE_EFFECT]
+check ok   control: SharedRows#f (A40's rows are one array) is CLINIT_SIDE_EFFECT
+text: run Scalars1 {f}: review.Scalars1#f()J ACCEPT (as far as L38 and FLOAT)
+text: run Scalars1 {f}: constant {"class":"review.Scalars1","name":"VB","type":"B","value":"-128"}
+text: run Scalars1 {f}: constant {"class":"review.Scalars1","name":"VC","type":"C","value":"65535"}
+text: run Scalars1 {f}: constant {"class":"review.Scalars1","name":"VI","type":"I","value":"-2147483648"}
+text: run Scalars1 {f}: constant {"class":"review.Scalars1","name":"VJ","type":"J","value":"9223372036854775807"}
+text: run Scalars1 {f}: constant {"class":"review.Scalars1","name":"VS","type":"S","value":"32767"}
+text: run Scalars1 {f}: constant {"class":"review.Scalars1","name":"VZ","type":"Z","value":"1"}
+check ok   control: Scalars1#f reads six scalar constants (Z, B, S, C, I, J)
+text: run NullShare {f}: review.NullShare#f()I REFUSED [CLINIT_SIDE_EFFECT]
+text: run NullShare {g}: review.NullShare#g()I REFUSED [CLINIT_SIDE_EFFECT, NULL_ELEMENTS]
+text: run NullShare {h}: review.NullShare#h()I REFUSED [NULL_ELEMENTS]
+text: run NullShare {k}: review.NullShare#k()I ACCEPT (as far as L38 and FLOAT)
+text: run NullShare {k}: constant {"class":"review.NullShare","name":"Y","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["2"]}]}
+text: run NullShare {f, g, h, k}: review.NullShare#f()I REFUSED [CLINIT_SIDE_EFFECT]
+text: run NullShare {f, g, h, k}: review.NullShare#g()I REFUSED [CLINIT_SIDE_EFFECT, NULL_ELEMENTS]
+text: run NullShare {f, g, h, k}: review.NullShare#h()I REFUSED [NULL_ELEMENTS]
+text: run NullShare {f, g, h, k}: review.NullShare#k()I ACCEPT (as far as L38 and FLOAT)
+text: run NullShare {f, g, h, k}: constant {"class":"review.NullShare","name":"Y","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["2"]}]}
+check ok   round 2: review.NullShare#f()I is REFUSED [CLINIT_SIDE_EFFECT] alone and beside the other three (2.7: the reasons at every field that reaches the null or the shared array; both when it reaches both)
+check ok   round 2: review.NullShare#g()I is REFUSED [CLINIT_SIDE_EFFECT, NULL_ELEMENTS] alone and beside the other three (2.7: the reasons at every field that reaches the null or the shared array; both when it reaches both)
+check ok   round 2: review.NullShare#h()I is REFUSED [NULL_ELEMENTS] alone and beside the other three (2.7: the reasons at every field that reaches the null or the shared array; both when it reaches both)
+check ok   round 2: review.NullShare#k()I is ACCEPT (as far as L38 and FLOAT) alone and beside the other three (2.7: the reasons at every field that reaches the null or the shared array; both when it reaches both)
+text: run Batch2 {f}: review.Batch2#f()I REFUSED [CLINIT_SIDE_EFFECT]
+check ok   round 2: Batch2#f's A is one array with a field named "a b", which a record cannot name and no lifted method reads: refused
+text: run Batch2 {g}: review.Batch2#g()I REFUSED [CLINIT_SIDE_EFFECT]
+check ok   round 2: Batch2#g reads the field named "a b": refused by the name rule
+text: run Batch2c {f}: review.Batch2c#f()I ACCEPT (as far as L38 and FLOAT)
+text: run Batch2c {f}: constant {"class":"review.Batch2c","name":"A","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1"]}]}
+check ok   round 2 (power): Batch2c#f, the same class with two arrays, is in the form
+text: run Batch4 {f}: review.Batch4#f()I REFUSED [CLINIT_SIDE_EFFECT]
+check ok   round 2: Batch4#f's A is one array with G, whose reads are MUTABLE_STATIC (reset() writes G, version 52): refused
+text: run Batch4 {g}: review.Batch4#g()I REFUSED [MUTABLE_STATIC]
+check ok   round 2: Batch4#g's read of G is MUTABLE_STATIC
+text: run Batch4c {f}: review.Batch4c#f()I ACCEPT (as far as L38 and FLOAT)
+text: run Batch4c {f}: constant {"class":"review.Batch4c","name":"A","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1"]}]}
+check ok   round 2 (power): Batch4c#f, the same class with two arrays, is in the form
+text: run Batch3 {f}: the extraction of review/Batch3 is refused: java.lang.NoSuchFieldException (cause java.lang.NoSuchFieldError) before any getter
+text: run Batch3 {f}: review.Batch3#f()I REFUSED [CLINIT_SIDE_EFFECT]
+check ok   round 2: Batch3#f is refused: the batch holds a static final int named <clinit>, whose getter fails (L38.4)
+text: run BadCV {f}: the extraction of review/BadCV is refused: java.lang.ClassFormatError before any getter
+text: run BadCV {f}: review.BadCV#f()I REFUSED [CLINIT_SIDE_EFFECT]
+check ok   round 2 (T-N1): BadCV#f is refused: an int field's ConstantValue is a CONSTANT_Long, so the definition fails (ClassFormatError)
+text: run Batch3c {f}: review.Batch3c#f()I ACCEPT (as far as L38 and FLOAT)
+text: run Batch3c {f}: constant {"class":"review.Batch3c","name":"A","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1"]}]}
+check ok   round 2 (power): Batch3c#f, with an int named x whose ConstantValue is an Integer, is in the form
+text: run Floats {f}: review.Floats#f()F REFUSED [FLOAT, FLOAT:[F]
+check ok   round 2 (T-N4): Floats#f's read of a float[] is FLOAT:[F at L38.2
+text: run Floats {g}: review.Floats#g()I REFUSED [CLINIT_SIDE_EFFECT]
+check ok   round 2 (T-N4): Floats#g's int[] passes L38.2, and the initializer's fconst_1 and fastore are outside the grammar
+text: GotoW's <clinit> holds 1 goto_w
+check ok   round 2 (power): GotoW's <clinit> holds a goto_w in its bytes
+text: run GotoW {f}: review.GotoW#f()I ACCEPT (as far as L38 and FLOAT)
+text: run GotoW {f}: constant {"class":"review.GotoW","name":"A","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1"]}]}
+check ok   round 2 (T-N3): GotoW#f is in the form: a forward goto_w is goto
+check ok   2.7 has its two example records
+check ok   2.7's example records meet V-CST-1 to V-CST-4 as 9a writes them (10d until c87b1c97)
+check ok   the records of this reading meet V-CST-1 to V-CST-4 (19 records)
+check ok   every recorded constant (19) equals the field read in a loader over all the probe's classes
+text: ir-spec.md section 7, the codes the lifter writes from M5: [CLINIT_SIDE_EFFECT]
+text: the reason codes of 2.7, L38, section 7's L38 rows and ownership.md's L38 rows: [CLINIT_SIDE_EFFECT, FLOAT, MUTABLE_STATIC, NULL_ELEMENTS, STATIC_ARRAY_WRITE, UNSUPPORTED_INSN, UNSUPPORTED_TYPE, VERIFIER_CHOICE]
+text: fixture-format.md 6.1 rows: 23; of those codes without a row: []
+check ok   T2: every code that the M5 text writes is a row of fixture-format.md 6.1
+text: the header parser on a REJECT header with reason CLINIT_SIDE_EFFECT: takes the code
+text: the header parser on a REJECT header with reason FLOAT: takes the code
+text: the header parser on a REJECT header with reason MUTABLE_STATIC: takes the code
+text: the header parser on a REJECT header with reason NULL_ELEMENTS: takes the code
+text: the header parser on a REJECT header with reason STATIC_ARRAY_WRITE: takes the code
+text: the header parser on a REJECT header with reason UNSUPPORTED_INSN: takes the code
+text: the header parser on a REJECT header with reason UNSUPPORTED_TYPE: takes the code
+text: the header parser on a REJECT header with reason VERIFIER_CHOICE: takes the code
+check ok   T2: the fixture header parser takes a REJECT header with each code that the M5 text writes
+text: naming.md, Extracted constants, Scalar: the reads at the access width use [Java.ofBool, Java.ofByte, Java.ofShort, Java.ofChar]
+check ok   naming.md names four conversions for a read of Z, B, S and C
+text: wrote Consts1.lean (naming.md's names) and Consts1ctl.lean (the field-read table's: Java.ofByte, Java.ofShort, Java.ofChar) for 12 constants
+text: checks 32 ok, 0 FAIL
+lean: Consts1ctl.lean elaborates
+lean: Consts1.lean elaborates

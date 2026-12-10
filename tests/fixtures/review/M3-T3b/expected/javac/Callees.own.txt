@@ -1,0 +1,6 @@
+review.Callees#callee(JI)J ACCEPT lean=review.Callees.callee reads=[] writes=[] ret=value callees=[] assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[division]
+review.Callees#caller(I)I ACCEPT lean=review.Callees.caller reads=[] writes=[] ret=value callees=[review.Callees#rejectedCallee(I)I] assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[]
+review.Callees#callerInLoop([II)I ACCEPT lean=review.Callees.callerInLoop reads=[a] writes=[] ret=value callees=[review.Callees#callee(JI)J] assumes=[nonnull(a), unshared(a), clinit_ok, no_stack_overflow, no_oom] hazards=[narrowing]
+review.Callees#callerOfCaller(I)I ACCEPT lean=review.Callees.callerOfCaller reads=[] writes=[] ret=value callees=[review.Callees#caller(I)I] assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[]
+review.Callees#callerOk(I)I ACCEPT lean=review.Callees.callerOk reads=[] writes=[] ret=value callees=[review.Callees#callee(JI)J] assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[]
+review.Callees#rejectedCallee(I)I ACCEPT lean=review.Callees.rejectedCallee reads=[] writes=[] ret=value callees=[] assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[]

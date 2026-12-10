@@ -1,0 +1,32 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "a11f011c525d86213c75162f89da03b8f5a1f3638e1fb319862a736103c9c61c",
+  "methods": [
+    {
+      "id": "ownership.OwnArgsSelf#add(Lownership/OwnArgsSelf;I)V",
+      "lean": "ownership.OwnArgsSelf.add",
+      "status": "ACCEPTED",
+      "reads": ["this","o"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","nonnull(o)","unshared(this)","unshared(o)","disjoint(this, o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsSelf#twice(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":33}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsSelfKt#doubleIt(Lownership/OwnArgsSelf;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":38}
+      ]
+    }
+  ]
+}

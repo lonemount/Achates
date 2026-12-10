@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "aa6b9cb355a11a43fea1c510dd9a7a87d612371f74ca151600dfcbac9d4e4f90",
+  "methods": [
+    {
+      "id": "spec.Item#<init>(I)V",
+      "lean": "spec.Item.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Item#get()I",
+      "lean": "spec.Item.get",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjNewGetKt#make(I)Lspec/Item;",
+      "lean": "spec.ObjNewGetKt.make",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Item#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjNewGetKt#roundTrip(I)I",
+      "lean": "spec.ObjNewGetKt.roundTrip",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Item#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjNewGetKt#twoObjects(II)I",
+      "lean": "spec.ObjNewGetKt.twoObjects",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Item#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.ObjNewGetKt#viaParam(Lspec/Item;)I",
+      "lean": "spec.ObjNewGetKt.viaParam",
+      "status": "ACCEPTED",
+      "reads": ["o"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(o)","unshared(o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

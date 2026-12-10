@@ -1,0 +1,57 @@
+== 1. the shapes: partial_fixpoint definitions whose bind argument is an operation of a variable and a large or negative constant
+ok   shape s01-check-lshl-neg-by-var builds (sealed runtime)
+ok   shape s04-switch-hash-constant builds (sealed runtime)
+ok   shape s05-mutual-four builds (sealed runtime)
+ok   shape s06-callee-chain-divides builds (sealed runtime)
+ok   shape s07-conversions-in-bind builds (sealed runtime)
+ok   shape s08-bool-in-bind builds (sealed runtime)
+ok   shape s09-lcmp-then-divide builds (sealed runtime)
+ok   shape s13-join-divides builds (sealed runtime)
+ok   shape s14-idiv-by-imul-constant builds (sealed runtime)
+ok   shape s15-array-index-by-large-constant builds (sealed runtime)
+ok   shape s16-newsize-by-hash-constant builds (sealed runtime)
+ok   shape s17-multianewarray-rows builds (sealed runtime)
+ok   shape s18-field-loop-by-large-constant builds (sealed runtime)
+ok   shape s19-jdk-models-in-binds builds (sealed runtime)
+     14 of 19 shapes ran (the gate part; --deep runs all 19)
+== 2. the library: holders, theorems, the compiler's table and the kernel on all 130 operations (87 Java, 43 JDK models)
+ok   M3-D2spike Library: ok, 130 sealed operations, 130 opaque constants, 610 theorems in the library
+ok   the 43 sealed JDK models are exactly the Lean models of docs/naming.md's two tables ("JDK models (M5)", 29; "Unsigned boundaries and external rows (M6)", 14)
+ok   planted: naming.md without the UShort constructor's row (13 M6 models) is caught
+ok   every Java name the goldens' Funs write (85) is a sealed operation
+ok   every Jdk name the goldens' Funs write (29) is a sealed JDK model
+== 3. the compiled code, the statements and the assumptions
+ok   the IR of the 154 wrappers calls Java.<f>.real for 72 operations and Jdk.<Class>.<f>.real for 33 JDK models, and inlines the body of [ aaload aastore getfield iaload iand iastore icmpeq ior ixor laload land lastore lor lxor putfield Arrays.fill_b Arrays.fill_c Arrays.fill_i Arrays.fill_j Arrays.fill_s Arrays.fill_z Kotlin.ubyteConstructor Kotlin.uintConstructor Kotlin.ulongConstructor Kotlin.ushortConstructor ]; no holder, no bare Java.<f> or Jdk.<Class>.<f>; the guards pass
+ok   every pinned statement of AchatesProof (285) is in the dump (285)
+ok   every pinned assumption list (546 theorems and Java constants) is in the dump
+== 4. D2Shapes.java through javac, achates extract, achates check, achates lean and lake build against lean/
+ok   D2Shapes.java: /tmp/tmp.PgINbPGgq7/ir.json: 14 method(s), 0 refused, compiler javac; /tmp/tmp.PgINbPGgq7/pkg: 14 method(s) modeled, 0 not emitted (refused by the lifter or the checker)
+ok   the package of D2Shapes (14 partial_fixpoint functions) builds against lean/
+== 5. the goldens of D2Shapes.java against the second reading, the second emitter and the JVM (the M2-T6a review's judge)
+ok   every review fixture of milestone at most M6 has its IR document and five Lean modules under each compiler it lists (244 pairs; 0 fixture(s) under a waiting entry of STATUS.md skipped; 0 stop fixture(s), with no golden, as docs/fixture-format.md 14 has it)
+ok   (a)'s plant: a stop fixture with no golden passes by the list's stop field (without it, 6 missing goldens), a golden at its path is stale
+ok   the IR goldens differ only in nonZero: ECJ returns from each arm, javac joins the constants in s0 (expected/ecj-vs-javac.ir.diff)
+ok   Funs.lean differs only by the compiler in the comment lines and in nonZero (expected/ecj-vs-javac.funs.diff)
+ok   the ecj goldens name their compiler
+     the javac goldens as a Lake package: with --deep (check 4 built the same Funs.lean live)
+ok   the ecj goldens of review/M3-D2spike/D2Shapes build as a Lake package with no warning under -M 3500, the fixpoint check counts their 14 partial_fixpoint functions, the registry lists the document's 14 methods
+ok   the 12 goldens: IR = the second reading (14 records, 8 judged), canonical, valid, the header's verdicts, section 4 = the JVM at 30 inputs a method; Lean = the second emitter; the judge read milestone M6 from STATUS.md (2 goldens judged (ecj 1, javac 1), 0 missing, 820 JVM runs, 0 failures)
+ok   under -Dmilestone=M2 the M3 header selects no judged method and both goldens fail (the round-2 report); at M6 they are judged
+ok   planted the hash constant 1000000007#32 written 1000000008#32 (javac): the judge reports it
+ok   planted the negative long constant -1 written -2 (the second reading) (javac): the judge reports it
+ok   planted the negative long constant -1 written -2 (the JVM) (javac): the judge reports it
+ok   planted the checkDivisor of the hash multiplication dropped (ecj): the judge reports it
+ok   planted the partial_fixpoint of mutualA dropped (ecj): the judge reports it
+ok   planted lshl written lshr in the check and the division (javac): the judge reports it
+ok   planted javac's document and modules in place of ECJ's (ecj): the judge reports it
+== 6. M4-T4b reviewer step: the names the emitter writes for objects against the sealed set (plan/M4.md, "Carried from M3-D2")
+ok   every Java name the product writes for documents of M4 (51) is a sealed operation
+ok   no other global of the runtime is written (19 names: types, Option, Bool, JExn's values)
+ok   power: a sealed list without putfieldZ is caught
+== 7. M5-T1c reviewer step: the names the emitter writes for extracted constants against the sealed set
+ok   every Java name the product writes for documents with constants (32) is a sealed operation
+ok   no other global is written: the constants are the package's own declarations (14 runtime names: types, Option, Bool)
+ok   power: without Consts in the model the 58 constant names the documents read are undeclared
+M3-D2spike review: 0 failed
+M3-D2spike review fixtures: all ok
+TIME 34.439 39.326 7.763

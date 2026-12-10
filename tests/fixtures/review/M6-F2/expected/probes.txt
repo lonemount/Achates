@@ -1,0 +1,33 @@
+# probes/Probes8.kt through the CLI (extract --closure, check) in a scratch root: each line `<id> TAB <status> TAB <reasons JSON or ->`,
+# written by hand from the texts before the run (a line of the probe is its line in Probes8.kt plus the 10 header lines that run.sh
+# writes first), and `<id> TAB derive` for the records that tools/scan8.py derives from javap too.
+# "The way to be accepted is a copy": the field holds Arrays.copyOf's fresh result (7.2's row), moved once (fresh-allocations).
+ownership.CopyCells#<init>([I)V	ACCEPTED	-
+# A getter that returns a copy returns a fresh array.
+ownership.CopyView#getView()[I	ACCEPTED	-
+# A setter that stores a copy is accepted; the default getter beside it returns the field (line 20 + 10).
+ownership.CopySet#setW([I)V	ACCEPTED	-
+ownership.CopySet#getW()[I	REJECTED	[{"code":"ALIAS_RETURN","line":30}]
+# `private set`: no setter method; reset stores a fresh array into the field; the getter is ALIAS_RETURN (line 29 + 10).
+ownership.PrivSet#reset(I)V	ACCEPTED	-
+ownership.PrivSet#getW()[I	REJECTED	[{"code":"ALIAS_RETURN","line":39}]
+# @JvmField: the constructor still stores the parameter (line 38 + 10); a reader of an element through the field is accepted.
+ownership.Exposed#<init>([I)V	REJECTED	[{"code":"ALIAS_STORE","line":48}]
+ownership.Probes8Kt#firstOf(Lownership/Exposed;)I	ACCEPTED	-
+# Two stores of parameters on the constructor's one line (43 + 10): one reason, the reasons being a set of (code, detail, line).
+ownership.TwoCells#<init>([I[I)V	REJECTED	[{"code":"ALIAS_STORE","line":53}]
+# The caller of a constructor outside S*: UNKNOWN_EXTERNAL for it, at the call's line (46 + 10), no `at` (the checker's).
+ownership.Probes8Kt#makeTwo(I)Lownership/TwoCells;	REJECTED	[{"code":"UNKNOWN_EXTERNAL","detail":"ownership.TwoCells#<init>([I[I)V","line":56}]
+# A predefined exception class is a throwable class, not an object class: the parameter's type row (step 1), no `at`.
+ownership.Probes8Kt#rethrowIse(Ljava/lang/IllegalStateException;)V	REJECTED	[{"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/IllegalStateException;"}]
+ownership.Probes8Kt#rethrowOrZero(Ljava/lang/RuntimeException;I)I	REJECTED	[{"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/RuntimeException;"}]
+# A throw of a fresh predefined exception (L35) is lifted and accepted.
+ownership.Probes8Kt#throwFresh(I)I	ACCEPTED	-
+ownership.CopyCells#<init>([I)V	derive
+ownership.CopyView#getView()[I	derive
+ownership.CopySet#setW([I)V	derive
+ownership.PrivSet#reset(I)V	derive
+ownership.Probes8Kt#firstOf(Lownership/Exposed;)I	derive
+ownership.Probes8Kt#rethrowIse(Ljava/lang/IllegalStateException;)V	derive
+ownership.Probes8Kt#rethrowOrZero(Ljava/lang/RuntimeException;I)I	derive
+ownership.Probes8Kt#throwFresh(I)I	derive

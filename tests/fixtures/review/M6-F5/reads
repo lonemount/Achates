@@ -1,0 +1,147 @@
+# M6-F5: tools/headers9.py, scan9.py, ir9.py and lean9.py read the 17 group-none files' headers and their manifest, evidence, IR and
+# Lean goldens under every compiler of their headers (and UnsupNelDetail's two, group N, since M6-T1c's activation removed its lines),
+# and javap of their class files (build/fixtures, which a declared fixture brings into the proof's copy), with the CLI install's
+# kotlin-stdlib jar for platform calls; tools/Batch9.java loads the same class files on the JVM (L38.4); tools/catalog9.py reads
+# tests/fixtures/CATALOG.md, docs/ownership.md (section 3's class-name guard), STATUS.md's waiting entries, the headers of all 21 files
+# of M6-F5, and which of them have goldens (UnsupNelDetail's are declared since M6-T1c's activation: until then it waited and had
+# none); step 6 runs the CLI (`fixtures build --root`, `extract --closure`, `check`) on probes/ in a scratch root that holds a copy of
+# versions.toml and lean/lean-toolchain.
+# --deep runs `fixtures golden --no-cache` and `evidence` on the 21 judged files.
+cli
+status waiting
+path versions.toml
+path lean/lean-toolchain
+path tests/fixtures/CATALOG.md
+path docs/ownership.md
+fixture tests/fixtures/java/ownership/OwnJdkStaticFill.java
+output ir javac tests/fixtures/java/ownership/OwnJdkStaticFill.java
+output manifest javac tests/fixtures/java/ownership/OwnJdkStaticFill.java
+output lean javac tests/fixtures/java/ownership/OwnJdkStaticFill.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnJdkStaticFill.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnJdkStaticFill.java
+output manifest ecj tests/fixtures/java/ownership/OwnJdkStaticFill.java
+output lean ecj tests/fixtures/java/ownership/OwnJdkStaticFill.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnJdkStaticFill.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnJdkStaticFill.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnJdkStaticFill.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnJdkStaticFill.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnJdkStaticFill.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnJdkStaticFill.evidence.json
+fixture tests/fixtures/java/ownership/OwnJdkCopyOfFresh.java
+output ir javac tests/fixtures/java/ownership/OwnJdkCopyOfFresh.java
+output manifest javac tests/fixtures/java/ownership/OwnJdkCopyOfFresh.java
+output lean javac tests/fixtures/java/ownership/OwnJdkCopyOfFresh.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnJdkCopyOfFresh.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnJdkCopyOfFresh.java
+output manifest ecj tests/fixtures/java/ownership/OwnJdkCopyOfFresh.java
+output lean ecj tests/fixtures/java/ownership/OwnJdkCopyOfFresh.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnJdkCopyOfFresh.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnJdkCopyOfFresh.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnJdkCopyOfFresh.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnJdkCopyOfFresh.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnJdkCopyOfFresh.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnJdkCopyOfFresh.evidence.json
+fixture tests/fixtures/java/ownership/OwnJdkConstPackage.java
+output ir javac tests/fixtures/java/ownership/OwnJdkConstPackage.java
+output manifest javac tests/fixtures/java/ownership/OwnJdkConstPackage.java
+output lean javac tests/fixtures/java/ownership/OwnJdkConstPackage.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnJdkConstPackage.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnJdkConstPackage.java
+output manifest ecj tests/fixtures/java/ownership/OwnJdkConstPackage.java
+output lean ecj tests/fixtures/java/ownership/OwnJdkConstPackage.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnJdkConstPackage.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnJdkConstPackage.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnJdkConstPackage.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnJdkConstPackage.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnJdkConstPackage.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnJdkConstPackage.evidence.json
+fixture tests/fixtures/java/ownership/OwnExternalRefusedCaller.java
+output ir javac tests/fixtures/java/ownership/OwnExternalRefusedCaller.java
+output manifest javac tests/fixtures/java/ownership/OwnExternalRefusedCaller.java
+output lean javac tests/fixtures/java/ownership/OwnExternalRefusedCaller.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnExternalRefusedCaller.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnExternalRefusedCaller.java
+output manifest ecj tests/fixtures/java/ownership/OwnExternalRefusedCaller.java
+output lean ecj tests/fixtures/java/ownership/OwnExternalRefusedCaller.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnExternalRefusedCaller.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnExternalRefusedCaller.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnExternalRefusedCaller.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnExternalRefusedCaller.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnExternalRefusedCaller.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnExternalRefusedCaller.evidence.json
+fixture tests/fixtures/java/ownership/OwnIdentityCopyLinked.java
+output ir javac tests/fixtures/java/ownership/OwnIdentityCopyLinked.java
+output manifest javac tests/fixtures/java/ownership/OwnIdentityCopyLinked.java
+output lean javac tests/fixtures/java/ownership/OwnIdentityCopyLinked.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnIdentityCopyLinked.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnIdentityCopyLinked.java
+output manifest ecj tests/fixtures/java/ownership/OwnIdentityCopyLinked.java
+output lean ecj tests/fixtures/java/ownership/OwnIdentityCopyLinked.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnIdentityCopyLinked.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnIdentityCopyLinked.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnIdentityCopyLinked.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnIdentityCopyLinked.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnIdentityCopyLinked.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnIdentityCopyLinked.evidence.json
+fixture tests/fixtures/java/ownership/OwnStaticNonFinalRead.java
+output ir javac tests/fixtures/java/ownership/OwnStaticNonFinalRead.java
+output manifest javac tests/fixtures/java/ownership/OwnStaticNonFinalRead.java
+output lean javac tests/fixtures/java/ownership/OwnStaticNonFinalRead.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnStaticNonFinalRead.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnStaticNonFinalRead.java
+output manifest ecj tests/fixtures/java/ownership/OwnStaticNonFinalRead.java
+output lean ecj tests/fixtures/java/ownership/OwnStaticNonFinalRead.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnStaticNonFinalRead.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnStaticNonFinalRead.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnStaticNonFinalRead.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnStaticNonFinalRead.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnStaticNonFinalRead.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnStaticNonFinalRead.evidence.json
+fixture tests/fixtures/java/spec/StaticBatchMix.java
+output ir javac tests/fixtures/java/spec/StaticBatchMix.java
+output manifest javac tests/fixtures/java/spec/StaticBatchMix.java
+output lean javac tests/fixtures/java/spec/StaticBatchMix.java
+path tests/fixtures/expected/evidence/javac/java/spec/StaticBatchMix.evidence.json
+output ir ecj tests/fixtures/java/spec/StaticBatchMix.java
+output manifest ecj tests/fixtures/java/spec/StaticBatchMix.java
+output lean ecj tests/fixtures/java/spec/StaticBatchMix.java
+path tests/fixtures/expected/evidence/ecj/java/spec/StaticBatchMix.evidence.json
+fixture tests/fixtures/kotlin/spec/StaticBatchMix.kt
+output ir kotlinc tests/fixtures/kotlin/spec/StaticBatchMix.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/StaticBatchMix.kt
+output lean kotlinc tests/fixtures/kotlin/spec/StaticBatchMix.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/StaticBatchMix.evidence.json
+fixture tests/fixtures/java/spec/UnsupArraycopyDead.asm
+output ir assembler tests/fixtures/java/spec/UnsupArraycopyDead.asm
+output manifest assembler tests/fixtures/java/spec/UnsupArraycopyDead.asm
+output lean assembler tests/fixtures/java/spec/UnsupArraycopyDead.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/UnsupArraycopyDead.evidence.json
+fixture tests/fixtures/java/spec/UnsupNelDetailLifter.asm
+output ir assembler tests/fixtures/java/spec/UnsupNelDetailLifter.asm
+output manifest assembler tests/fixtures/java/spec/UnsupNelDetailLifter.asm
+output lean assembler tests/fixtures/java/spec/UnsupNelDetailLifter.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/UnsupNelDetailLifter.evidence.json
+fixture tests/fixtures/kotlin/spec/UnsupNelDetailLifter.kt
+output ir kotlinc tests/fixtures/kotlin/spec/UnsupNelDetailLifter.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/UnsupNelDetailLifter.kt
+output lean kotlinc tests/fixtures/kotlin/spec/UnsupNelDetailLifter.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupNelDetailLifter.evidence.json
+fixture tests/fixtures/java/spec/UnsupNelDetail.asm
+output ir assembler tests/fixtures/java/spec/UnsupNelDetail.asm
+output manifest assembler tests/fixtures/java/spec/UnsupNelDetail.asm
+output lean assembler tests/fixtures/java/spec/UnsupNelDetail.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/UnsupNelDetail.evidence.json
+fixture tests/fixtures/kotlin/spec/UnsupNelDetail.kt
+output ir kotlinc tests/fixtures/kotlin/spec/UnsupNelDetail.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/UnsupNelDetail.kt
+output lean kotlinc tests/fixtures/kotlin/spec/UnsupNelDetail.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupNelDetail.evidence.json
+# round 2: the class-name files (tools/names9.py, and headers9, ir9, lean9, catalog9), with their goldens and evidence results
+output ir assembler tests/fixtures/java/spec/UnsupClassNameGrammar.asm
+output manifest assembler tests/fixtures/java/spec/UnsupClassNameGrammar.asm
+output lean assembler tests/fixtures/java/spec/UnsupClassNameGrammar.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/UnsupClassNameGrammar.evidence.json
+output ir kotlinc tests/fixtures/kotlin/spec/UnsupClassNameGrammar.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/UnsupClassNameGrammar.kt
+output lean kotlinc tests/fixtures/kotlin/spec/UnsupClassNameGrammar.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupClassNameGrammar.evidence.json

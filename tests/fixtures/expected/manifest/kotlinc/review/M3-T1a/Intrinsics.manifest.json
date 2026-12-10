@@ -1,0 +1,329 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "e471e3d07f1e3ac9a24c6063de47d82a5b6c16f4895f08a5f67b16d63dd1a0cc",
+  "methods": [
+    {
+      "id": "review.IntrinsicsKt#bools([ZI)I",
+      "lean": "review.IntrinsicsKt.bools",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.IntrinsicsKt#box([Ljava/lang/Integer;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"[Ljava/lang/Integer;"}
+      ]
+    },
+    {
+      "id": "review.IntrinsicsKt#bump([BI)V",
+      "lean": "review.IntrinsicsKt.bump",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-array"]
+    },
+    {
+      "id": "review.IntrinsicsKt#byteParam(B[B)I",
+      "lean": "review.IntrinsicsKt.byteParam",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"value","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","in_range(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.IntrinsicsKt#callPriv([I)I",
+      "lean": "review.IntrinsicsKt.callPriv",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.IntrinsicsKt#priv([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#chars([CI)C",
+      "lean": "review.IntrinsicsKt.chars",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-array"]
+    },
+    {
+      "id": "review.IntrinsicsKt#fill([JJ)V",
+      "lean": "review.IntrinsicsKt.fill",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#firstOrNull([I)I",
+      "lean": "review.IntrinsicsKt.firstOrNull",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#flags([ZI)Z",
+      "lean": "review.IntrinsicsKt.flags",
+      "status": "ACCEPTED",
+      "reads": ["f"],
+      "writes": ["f"],
+      "returns": {"kind":"value","updated":["f"]},
+      "assumes": ["nonnull(f)","unshared(f)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.IntrinsicsKt#grid(I)[[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","at":3,"line":99}
+      ]
+    },
+    {
+      "id": "review.IntrinsicsKt#idx([I)I",
+      "lean": "review.IntrinsicsKt.idx",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#last([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.collections.ArraysKt#getLastIndex([I)I","at":8,"line":97}
+      ]
+    },
+    {
+      "id": "review.IntrinsicsKt#letSize([I)I",
+      "lean": "review.IntrinsicsKt.letSize",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#lit()[I",
+      "lean": "review.IntrinsicsKt.lit",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#longs([JI)J",
+      "lean": "review.IntrinsicsKt.longs",
+      "status": "ACCEPTED",
+      "reads": ["l"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(l)","unshared(l)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#maybe([I)I",
+      "lean": "review.IntrinsicsKt.maybe",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#mk(I)[I",
+      "lean": "review.IntrinsicsKt.mk",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#narrow(BCS)I",
+      "lean": "review.IntrinsicsKt.narrow",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(b)","in_range(c)","in_range(s)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#nested([I[I)I",
+      "lean": "review.IntrinsicsKt.nested",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#priv([I)I",
+      "lean": "review.IntrinsicsKt.priv",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#retByte(I)B",
+      "lean": "review.IntrinsicsKt.retByte",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.IntrinsicsKt#shorts([SII)V",
+      "lean": "review.IntrinsicsKt.shorts",
+      "status": "ACCEPTED",
+      "reads": ["s"],
+      "writes": ["s"],
+      "returns": {"kind":"void","updated":["s"]},
+      "assumes": ["nonnull(s)","unshared(s)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-array"]
+    },
+    {
+      "id": "review.IntrinsicsKt#size([I)I",
+      "lean": "review.IntrinsicsKt.size",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#sumExt([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.collections.ArraysKt#sum([I)I","at":7,"line":112}
+      ]
+    },
+    {
+      "id": "review.IntrinsicsKt#total([I)I",
+      "lean": "review.IntrinsicsKt.total",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#twoD([[II)I",
+      "lean": "review.IntrinsicsKt.twoD",
+      "status": "ACCEPTED",
+      "reads": ["g"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(g)","unshared(g)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#ub-GBYM_sE([B)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.UByteArray#getSize-impl([B)I","at":7,"line":119}
+      ]
+    },
+    {
+      "id": "review.IntrinsicsKt#varargs([I)I",
+      "lean": "review.IntrinsicsKt.varargs",
+      "status": "ACCEPTED",
+      "reads": ["v"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(v)","unshared(v)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IntrinsicsKt#whenNull([I)I",
+      "lean": "review.IntrinsicsKt.whenNull",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

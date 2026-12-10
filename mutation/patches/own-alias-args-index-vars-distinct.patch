@@ -1,0 +1,34 @@
+diff --git a/frontend/own/src/main/java/achates/own/CallAccess.java b/frontend/own/src/main/java/achates/own/CallAccess.java
+index 101baece..707ae0a5 100644
+--- a/frontend/own/src/main/java/achates/own/CallAccess.java
++++ b/frontend/own/src/main/java/achates/own/CallAccess.java
+@@ -37,10 +37,20 @@ record CallAccess(Path argument, List<Shape.Step> suffix) {
+     }
+ 
+     boolean overlaps(CallAccess other) {
++        return overlaps(other, true);
++    }
++
++    private boolean overlaps(CallAccess other, boolean distinctVariables) {
+         if (!argument.root().equals(other.argument.root())) {
+             return false;
+         }
+         for (int i = 0; i < Math.min(size(), other.size()); i++) {
++            if (distinctVariables && step(i) instanceof PathStep.Index x && other.step(i) instanceof PathStep.Index y
++                    && x.expr() instanceof achates.ir.Ir.Load lx && lx.place() instanceof achates.ir.Ir.LocalPlace px
++                    && y.expr() instanceof achates.ir.Ir.Load ly && ly.place() instanceof achates.ir.Ir.LocalPlace py
++                    && !px.name().equals(py.name())) {
++                return false; // Planted: different index variables cannot be equal.
++            }
+             if (!mayEqual(step(i), other.step(i))) {
+                 return false;
+             }
+@@ -49,7 +59,7 @@ record CallAccess(Path argument, List<Shape.Step> suffix) {
+     }
+ 
+     boolean covers(Path binding) {
+-        return binding.parts().size() >= size() && overlaps(new CallAccess(binding, List.of()));
++        return binding.parts().size() >= size() && overlaps(new CallAccess(binding, List.of()), false);
+     }
+ 
+     Shape shape() {

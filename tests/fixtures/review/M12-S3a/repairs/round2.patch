@@ -1,0 +1,47 @@
+diff --git a/scripts/gate.sh b/scripts/gate.sh
+index b641e0c8..a48f5072 100755
+--- a/scripts/gate.sh
++++ b/scripts/gate.sh
+@@ -36,7 +36,9 @@ tier_term() {
+   # The supervisor may stop a tier while its shell is waiting in the pool.
+   # Keep every pass that finished before the stop; the supervisor owns the
+   # remaining processes and ends them after this handler returns.
+-  if declare -F bg_settle_finished > /dev/null; then bg_settle_finished; fi
++  # A capped pool step is not judged here: the stop ends the sampler too, inside a reading that overlaps the step's run for all
++  # this handler can tell (bg_settle, TIER_STOPPED).
++  if declare -F bg_settle_finished > /dev/null; then TIER_STOPPED=1; bg_settle_finished; fi
+   exit 1
+ }
+ cd "${BASH_SOURCE[0]%/*}/.."
+@@ -469,7 +471,7 @@ bg_settle() {
+   [ ! -f "$slot.cpu" ] || read -r cpu_ms < "$slot.cpu"
+   if [ -n "$cap" ]; then
+     read -r after < "$slot.after"; read -r sstart < "$slot.start"; send="$sstart"; [ ! -f "$slot.end" ] || read -r send < "$slot.end"
+-    [ "$after" = 1 ] || ! probe_open || return 0
++    [ "$after" = 1 ] || { [ "${TIER_STOPPED:-0}" != 1 ] && ! probe_open; } || return 0
+     if [ "$after" = 1 ]; then
+       if [ "$rc" = 0 ] && [ "$cpu_ms" -gt "$cap" ]; then
+         rm -f "$BG_DIR/probe.after"; probe_reading "$BG_DIR/probe.after" 2> "$BG_DIR/probe.err" || { echo "the probe (scripts/gate-probe.sh) failed: $(tail -n 5 "$BG_DIR/probe.err" 2>/dev/null)" > "$BG_DIR/probe.fail"; probe_failed; }
+@@ -944,10 +946,19 @@ review_left_out() {
+   done
+ }
+ 
+-# review_milestone: the milestone value of STATUS.md, the one thing of it that a set reads (M1-T2's run.sh).
++# review_milestone: the milestone of STATUS.md for a key. Its readers differ. A set's own sed or regular expression takes the first line that
++# starts "**Milestone:** M<n>" (M1-T2's and M3-D2spike's run.sh, M4-T3b's index3b.py, M2-T6a's M2Goldens.java); the tools take the first
++# **Milestone:**\s*M<n> anywhere in the file (Milestone.current); and the lines are cut at \n by some readers and at \r too by others
++# (Files.readAllLines, Python's text mode, review_status). In a plain file (its first "**Milestone:**" starts a line and is followed by one
++# space and M<n>, n without a leading zero; no \r and no NUL byte in the file) every reader takes that token and cuts the same lines: the
++# number is printed. For any other file the number and the hash of the whole file are printed, so the key moves with every change to it.
+ review_milestone() {
+-  [ -f "${1:-.}/STATUS.md" ] || return 0
+-  LC_ALL=C tr '\n\t\r\f\v' '     ' < "${1:-.}/STATUS.md" | LC_ALL=C grep -oE '\*\*Milestone:\*\* *M[0-9]+' | sed -n '1{s/.*M//;p;}'
++  local f="${1:-.}/STATUS.md" n first
++  [ -f "$f" ] || return 0
++  n="$(LC_ALL=C sed -n 's/^\*\*Milestone:\*\* M\([0-9][0-9]*\).*/\1/p' "$f" | sed -n 1p)"
++  first="$(LC_ALL=C grep -a -m 1 -F '**Milestone:**' "$f" | tr -d '\0')"
++  if [[ "$first" == '**Milestone:** M'[1-9]* ]] && ! LC_ALL=C grep -aq $'\r' "$f" && LC_ALL=C tr -d '\0' < "$f" | cmp -s - "$f"; then printf '%s\n' "$n"
++  else printf '%s (STATUS.md %s)\n' "$n" "$(sha256sum < "$f" | cut -d' ' -f1)"; fi
+ }
+ 
+ # review_status <key|copy> [dir]: what the tools read of STATUS.md besides the milestone (M2-T12; docs/fixture-format.md section 3.1): the entries of

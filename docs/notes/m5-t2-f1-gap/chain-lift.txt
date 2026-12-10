@@ -1,0 +1,23 @@
+# GapProbe chain methods|blocks|jvm <k> [<stack KiB>], 2026-10-19; main 53511791 through Lifter.methods and Lifter.liftBlocks (assembler), and the pinned JVM; each block one JVM
+$ GapProbe chain methods 8192 0
+shape=chain k=8192 bytes=90448 action=methods
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+$ GapProbe chain blocks 8192 0
+shape=chain k=8192 bytes=90448 action=blocks
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+$ GapProbe chain methods 8192 32768
+shape=chain k=8192 bytes=90448 action=methods stackKiB=32768
+outcome=[MethodInfo[id=p.G#f()I, access=9]]
+$ GapProbe chain blocks 8192 32768
+shape=chain k=8192 bytes=90448 action=blocks stackKiB=32768
+outcome=[Refused[record=Refused[id=p.G#f()I, compiler=assembler, reasons=[Reason[code=UNSUPPORTED_INSN, detail=Optional[ldc], at=Optional[0], line=Optional.empty]]]]]
+$ GapProbe chain blocks 1024
+shape=chain k=1024 bytes=11600 action=blocks
+outcome=[Refused[record=Refused[id=p.G#f()I, compiler=assembler, reasons=[Reason[code=UNSUPPORTED_INSN, detail=Optional[ldc], at=Optional[0], line=Optional.empty]]]]]
+$ GapProbe chain jvm 1024
+shape=chain k=1024 bytes=11600 action=jvm
+outcome=loaded, initialized; f() throws java.lang.StackOverflowError

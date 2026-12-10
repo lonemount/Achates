@@ -1,0 +1,37 @@
+method review.NameOrder#flushOrder(I)I
+params p0:I
+ret I
+locals s0:J s0_1:I
+block 0 at 0
+  branch (icmpeq (load p0) (const I 0)) taken 2 fall 1
+block 1 at 4
+  assign s0 := (const J 1)
+  goto 4
+block 2 at 8
+  assign s0_1 := (const I 1)
+  goto 3
+block 3 at 12
+  return (iadd (load s0_1) (load p0))
+  exit
+block 4 at 15
+  return (l2i (load s0))
+  exit
+method review.NameOrder#twoPositions(IJ)J
+params p0:I p1:J
+ret J
+locals s0:J s0_1:I s1:J
+block 0 at 0
+  branch (icmpeq (load p0) (const I 0)) taken 2 fall 1
+block 1 at 4
+  assign s0 := (load p1)
+  goto 3
+block 2 at 8
+  assign s0_1 := (load p0)
+  assign s1 := (load p1)
+  goto 4
+block 3 at 13
+  return (load s0)
+  exit
+block 4 at 14
+  return (i2l (iadd (load s0_1) (l2i (load s1))))
+  exit

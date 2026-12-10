@@ -1,0 +1,13 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -38,7 +38,8 @@
+         }
+         World.Known known = world.classFile(read.owner);
+         ClassNode holder = known.node();
+-        FieldNode field = holder.fields.stream().filter(f -> f.name.equals(read.name) && f.desc.equals(read.desc)).findFirst().orElse(null);
++        FieldNode field = holder.fields.stream().filter(f -> f.name.equals(read.name)).findFirst().orElse(null);
++        if (field != null) read.desc = field.desc;
+         boolean samePackage = packageOf(reader.name).equals(packageOf(holder.name));
+         if (field == null || (holder.access & Opcodes.ACC_PUBLIC) == 0 && !samePackage
+                 || !access(reader.name, holder.name, field.access, samePackage)) {

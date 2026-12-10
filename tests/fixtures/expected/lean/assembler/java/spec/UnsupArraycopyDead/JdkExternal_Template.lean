@@ -1,0 +1,7 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupArraycopyDead#deadCopy([I[I)V at=6 line=-
+-- site: caller=spec.UnsupArraycopyDead#deadMixed([I[J)V at=6 line=-
+-- site: caller=spec.UnsupArraycopyDead#deadNulls()V at=6 line=-
+-- model: user supplies receiver, types, reads and writes

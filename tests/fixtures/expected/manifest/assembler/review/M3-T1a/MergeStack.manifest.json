@@ -1,0 +1,77 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "ad606cc5773e499843101ac1a648d7fc872589668ca4fda738642fd1b674f9da",
+  "methods": [
+    {
+      "id": "review.MergeStack#lenAtJoin(Z[[I[[J)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"arraylength","at":9}
+      ]
+    },
+    {
+      "id": "review.MergeStack#loopStack(I[[I[[J)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iload","at":1},
+        {"code":"UNSUPPORTED_INSN","detail":"pop","at":5},
+        {"code":"UNSUPPORTED_INSN","detail":"arraylength","at":13}
+      ]
+    },
+    {
+      "id": "review.MergeStack#mergedDropped(Z[[I[[J)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"pop","at":9}
+      ]
+    },
+    {
+      "id": "review.MergeStack#mergedOrNull(ZZ[[I[[J)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":21},
+        {"code":"UNSUPPORTED_INSN","detail":"aload","at":23}
+      ]
+    },
+    {
+      "id": "review.MergeStack#nullsJoin(Z)I",
+      "lean": "review.MergeStack.nullsJoin",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.MergeStack#rowOfMerged(Z[[[I[[[J)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_0","at":9}
+      ]
+    },
+    {
+      "id": "review.MergeStack#sameAtJoin(Z[[I[[I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH"}
+      ]
+    },
+    {
+      "id": "review.MergeStack#sameLoopStack(I[[I[[I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH"}
+      ]
+    },
+    {
+      "id": "review.MergeStack#storeMerged(Z[[I[[J[[[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"aastore","at":11}
+      ]
+    }
+  ]
+}

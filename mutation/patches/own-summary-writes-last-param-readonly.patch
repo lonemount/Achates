@@ -1,0 +1,14 @@
+diff --git a/frontend/own/src/main/java/achates/own/OwnChecker.java b/frontend/own/src/main/java/achates/own/OwnChecker.java
+index cf28cb1..20a419c 100644
+--- a/frontend/own/src/main/java/achates/own/OwnChecker.java
++++ b/frontend/own/src/main/java/achates/own/OwnChecker.java
+@@ -254,6 +254,9 @@ public final class OwnChecker {
+                 writes.add(p.name());
+             }
+         }
++        if (writes.size() >= 2) {
++            writes.remove(writes.size() - 1);
++        }
+         // `void` for a method with no result; `fresh` for a constructor (its result is the object that it builds) and for an array or an object of an owned
+         // class (the checker accepts only a fresh one); `value` for a scalar and for an object of a value class (a copy of its tree).
+         String kind = l.ret().type() == Ir.Type.V ? (ctor ? "fresh" : "void") : classes.isTracked(l.ret().type()) ? "fresh" : "value";

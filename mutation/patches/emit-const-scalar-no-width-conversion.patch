@@ -1,0 +1,15 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java b/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
+--- a/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
++++ b/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
+@@ -83,10 +83,7 @@
+         String ref = reference(key);
+         if (!(key.type() instanceof Ir.Prim type)) return ref;
+         return switch (type) {
+-            case Z -> LeanNames.ROOT + "Java.ofBool " + ref;
+-            case B -> LeanNames.ROOT + "Java.ofByte " + ref;
+-            case S -> LeanNames.ROOT + "Java.ofShort " + ref;
+-            case C -> LeanNames.ROOT + "Java.ofChar " + ref;
++            case Z, B, S, C -> ref;
+             case I, J -> ref;
+             case V -> throw new IllegalStateException("internal: a void constant field");
+         };

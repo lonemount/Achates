@@ -1,0 +1,87 @@
+== p25: java --class-path 'frontend/cli/build/install/achates/lib/*' docs/notes/m5-mutdeep-f2-r10/Provenance10.java
+   ok   P25 exit: 0
+   ok   P25's output is p25.out, line for line (11 ok)
+== p26: bash docs/notes/m5-mutdeep-f2-r10/p26.sh (TMPDIR=<scratch>/tmp)
+   ok   P26 exit: 0
+   ok   P26's output is p26.out, line for line, but for wall times: 4583 ms wall 1295 ms wall 11846 ms wall 
+   the private store's entries holding an absolute path of the scratch or the checkout: 0
+== defaults: the differential's --generated and --gen-chunk, which K (d)'s D4 sets and the tier, the controls and the mutants leave to the defaults (F19 (a))
+   gate.sh's lines: 2 tier diff lines with no --generated or --gen-chunk; RunCatalog's diff commands passing either: 0
+   Plant10 annot achates/cli/DiffCommand.class: 1 replaced
+-- B6: DiffCommand's --gen-chunk default 10 -> 5
+   K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   KeyCode A B6: 0
+   IA: diff --help: --gen-chunk Default: 10
+   IB6: diff --help: --gen-chunk Default: 5
+-- B9: EvidenceCommand's --profile default quick -> smoke (gate.sh's tier line: 'bin/achates evidence --all', no --profile; K (d)'s D5 passes --profile smoke)
+   Plant10 annot achates/cli/EvidenceCommand.class: 1 replaced
+   K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   KeyCode A B9: 0
+   IA: evidence --help: --profile Default: quick
+   IB9: evidence --help: --profile Default: smoke
+-- K (d)'s form (--gen-chunk 5)
+   IA --gen-chunk 5: exit 2 (achates diff: no judged ACCEPT method or generated method has the id gen.none); extract/ 6, compile/ 70, top 1
+   IB6 --gen-chunk 5: exit 2 (achates diff: no judged ACCEPT method or generated method has the id gen.none); extract/ 6, compile/ 70, top 1
+   ok   B6 over A's store, K (d)'s form: entries added: 0
+-- the tier's form (no --gen-chunk); the store starts with K (d)'s compile/ and top, no extract/
+   IA (defaults): exit 2 (achates diff: no judged ACCEPT method or generated method has the id gen.none); extract/ 3, compile/ 70, top 1
+   IB6 (defaults): exit 2 (achates diff: no judged ACCEPT method or generated method has the id gen.none); extract/ 9, compile/ 70, top 1
+   B6 over A's store, the tier's form: 6 entries added:       6 extract 
+   ok   the tier's generated keys moved, with K (d)'s form unchanged
+== deepline: the control kinds of the acceptance's deep line, and the mutants' conformance commands (F19 (b), F21)
+   catalog: caught_by = "conformance:ishl"
+   --targets runtime --tier deep --only rt-ishl-mask6: 1 entry; control kinds run: [conformance]
+   --targets all --tier deep: 242 entries; control kinds run: [conformance, diff:deep, jp:emit:diff:deep, jp:ir:diff:deep, jp:ir:evidence:all, jp:lift:diff:deep, jp:lift:evidence:all, jp:own:diff:deep, jp:own:evidence:all, proofs]
+   --targets runtime --tier quick --only rt-ishl-mask6,rt-ishl-nomask,rt-ishl-mask4: 3 entries; control kinds run: [conformance]
+   --tier quick, runtime entries: the mutants' conformance commands (count of entry runs by form): {conformance --ops <one op> --profile quick=98, conformance --ops <one op> --profile smoke=98}
+   --tier quick: the conformance control's command: conformance --ops all --profile quick (RunCatalog.java:905-906)
+   ok   Deep10 exit: 0
+   ok   the deep line's control kinds: [conformance]
+== bounds: length and element bounds, which F lacks (F19 (c))
+   scalar  bounds: listing  967 in 247 fixture(s); F 11 in 2 fixture(s)
+   len()   bounds: listing   22 in   6 fixture(s); F  0 in 0 fixture(s)
+   elem()  bounds: listing    1 in   1 fixture(s); F  0 in 0 fixture(s)
+   len() fixtures: tests/fixtures/java/tricky/RecursionArray.java, tests/fixtures/kotlin/tricky/RecursionArray.kt, tests/fixtures/review/M4-T1c/Casts.java, tests/fixtures/review/M4-T3a/Calls.java, tests/fixtures/review/M4-T3a/Paths.java, tests/fixtures/review/M4-T3a/WriteBackIndex.java
+   Plant10 ldc achates/cli/DiffUnits.class: 1 replaced
+-- B7: DiffUnits' "len(" -> "lex(" (DiffUnits.addBoundRanges: length bounds no longer read)
+   K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   KeyCode A B7: 0
+   fixtures build of F and tests/fixtures/java/tricky/RecursionArray.java: exit 0 (28 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5)
+   Units10 under B0: exit 0 (units 20, methods 184, DiffUnits.fixtures exit 0)
+   Units10 under B7: exit 0 (units 20, methods 184, DiffUnits.fixtures exit 0)
+   F's methods: 170; with a non-empty lengths field under A: 0
+   ok   F's key fields, A against B7: 6d58f22a4b55
+   tests/fixtures/java/tricky/RecursionArray.java under A:  14 method(s) with lengths; e.g. tricky.RecursionArray#copyRec([I[II)V	lengths=[Range[lo=0, hi=100], Range[lo=0, hi=100], null]
+   tests/fixtures/java/tricky/RecursionArray.java under B7: 0 method(s) with lengths; e.g. tricky.RecursionArray#copyRec([I[II)V	lengths=[]
+   ok   tests/fixtures/java/tricky/RecursionArray.java's key fields that move under B7 (unit-methods with a len() bound under A): 14
+== kept: whether a result that does not pass is kept, which K (d) never runs (F20)
+   Plant10 ldc achates/cli/EvidenceJudge.class: 1 replaced
+-- B8: EvidenceJudge's storable keeps a witness that did not finish (EvidenceJudge.java:345)
+   K: the code that the keys hash is the same
+   KeyCode exit 0
+   ok   KeyCode A B8: 0
+-- K (d)'s view: the fixture's witnesses finish (REJECT only: no differential, no Lean)
+   IA: exit 0; evidence/ 6; evidence: 6 method(s) judged, 6 pass, 0 pending, 0 fail, milestone M5, 0 differe
+   IB8: exit 0; evidence/ 6; evidence: 6 method(s) judged, 6 pass, 0 pending, 0 fail, milestone M5, 0 differe
+   ok   B8 over A's store: entries added: 0
+-- the same fixture with a driver that sleeps 25 s when R10_SLEEP is set (a witness that the machine stops, as under load)
+   fixtures build (no R10_SLEEP): exit 0 (1 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5)
+   IA R10_SLEEP=25000: exit 1; evidence/ 0; did not finish in 20 s
+   IB8 R10_SLEEP=25000: exit 1; evidence/ 3; did not finish in 20 s
+   ok   A keeps no entry for a witness run that did not finish: 0
+   ok   B8 keeps every one (one per judged method): 3
+   B8's entries' failure lines:  3 failure !did not finish in 20 s
+   IA: exit 1; evidence/ 3; did not finish in 20 s
+   IA: exit 0; evidence/ 3; evidence: 3 method(s) judged, 3 pass, 0 pending, 0 fail, milestone M5, 0 differe
+   ok   A, no sleep, over B8's store: the kept machine failure is read (exit): 1
+   ok   A, no sleep, on a fresh store (exit): 0
+== 0 unexpected
+
+real	3m23.442s
+user	3m12.066s
+sys	0m8.833s
+
+(load 0.30 at the start, 2.39 at the end; one foreground run, all sections; P25 and P26 also each once alone before it: identical to p25.out, and to p26.out but for wall times)

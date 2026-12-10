@@ -1,0 +1,395 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "fd61afe3107448b34da979e2d1999c3510bae797dc2a4a97efe7d51c095c2e3f",
+  "methods": [
+    {
+      "id": "tricky.Cell#<init>(IJ)V",
+      "lean": "tricky.Cell.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Cell#copy$default(Ltricky/Cell;IJILjava/lang/Object;)Ltricky/Cell;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "tricky.Cell#copy(IJ)Ltricky/Cell;",
+      "lean": "tricky.Cell.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Cell#<init>(IJ)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Cell#getV()I",
+      "lean": "tricky.Cell.getV",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Cell#getW()J",
+      "lean": "tricky.Cell.getW",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Cell#setV(I)V",
+      "lean": "tricky.Cell.setV",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#cellBump(Ltricky/Cell;)I",
+      "lean": "tricky.KtDataCopyKt.cellBump",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Cell#copy$default(Ltricky/Cell;IJILjava/lang/Object;)Ltricky/Cell;","tricky.Cell#getV()I","tricky.Cell#getW()J","tricky.Cell#setV(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#cellV(Ltricky/Cell;)Ltricky/Cell;",
+      "lean": "tricky.KtDataCopyKt.cellV",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Cell#copy$default(Ltricky/Cell;IJILjava/lang/Object;)Ltricky/Cell;"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#chain(Ltricky/Pt;)Ltricky/Pt;",
+      "lean": "tricky.KtDataCopyKt.chain",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#copy$default(Ltricky/Pt;IIILjava/lang/Object;)Ltricky/Pt;"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#copyBoth(Ltricky/Pt;II)Ltricky/Pt;",
+      "lean": "tricky.KtDataCopyKt.copyBoth",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#copy(II)Ltricky/Pt;"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#copyNone(Ltricky/Pt;)Ltricky/Pt;",
+      "lean": "tricky.KtDataCopyKt.copyNone",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#copy$default(Ltricky/Pt;IIILjava/lang/Object;)Ltricky/Pt;"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#loopCopy(Ltricky/Pt;I)Ltricky/Pt;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":113},
+        {"code":"AMBIGUOUS_PATH","line":116}
+      ]
+    },
+    {
+      "id": "tricky.KtDataCopyKt#loopCopyX(Ltricky/Pt;I)Ltricky/Pt;",
+      "lean": "tricky.KtDataCopyKt.loopCopyX",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#copy$default(Ltricky/Pt;IIILjava/lang/Object;)Ltricky/Pt;","tricky.Pt#getX()I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#moveRight(Ltricky/Pt;I)Ltricky/Pt;",
+      "lean": "tricky.KtDataCopyKt.moveRight",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#copy$default(Ltricky/Pt;IIILjava/lang/Object;)Ltricky/Pt;","tricky.Pt#getX()I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#nestedCopy(Ltricky/Seg;I)Ltricky/Seg;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":137}
+      ]
+    },
+    {
+      "id": "tricky.KtDataCopyKt#replaceA(Ltricky/Seg;Ltricky/Pt;)Ltricky/Seg;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":133}
+      ]
+    },
+    {
+      "id": "tricky.KtDataCopyKt#replaceB(Ltricky/Seg;Ltricky/Pt;)Ltricky/Seg;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":131}
+      ]
+    },
+    {
+      "id": "tricky.KtDataCopyKt#replaceBoth(Ltricky/Seg;Ltricky/Pt;Ltricky/Pt;)Ltricky/Seg;",
+      "lean": "tricky.KtDataCopyKt.replaceBoth",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(s)","nonnull(a)","nonnull(b)","unshared(s)","unshared(a)","unshared(b)","disjoint(s, a)","disjoint(s, b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Seg#copy(Ltricky/Pt;Ltricky/Pt;)Ltricky/Seg;"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#replaceNone(Ltricky/Seg;)Ltricky/Seg;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":135}
+      ]
+    },
+    {
+      "id": "tricky.KtDataCopyKt#swapAxes(Ltricky/Pt;)Ltricky/Pt;",
+      "lean": "tricky.KtDataCopyKt.swapAxes",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#copy(II)Ltricky/Pt;","tricky.Pt#getX()I","tricky.Pt#getY()I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#wideFlag(Ltricky/Wide;)Ltricky/Wide;",
+      "lean": "tricky.KtDataCopyKt.wideFlag",
+      "status": "ACCEPTED",
+      "reads": ["w"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(w)","unshared(w)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Wide#copy$default(Ltricky/Wide;IJZBSCILjava/lang/Object;)Ltricky/Wide;","tricky.Wide#getOk()Z"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#wideN(Ltricky/Wide;)Ltricky/Wide;",
+      "lean": "tricky.KtDataCopyKt.wideN",
+      "status": "ACCEPTED",
+      "reads": ["w"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(w)","unshared(w)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Wide#copy$default(Ltricky/Wide;IJZBSCILjava/lang/Object;)Ltricky/Wide;"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.KtDataCopyKt#withY(Ltricky/Pt;I)Ltricky/Pt;",
+      "lean": "tricky.KtDataCopyKt.withY",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#copy$default(Ltricky/Pt;IIILjava/lang/Object;)Ltricky/Pt;"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Pt#<init>(II)V",
+      "lean": "tricky.Pt.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Pt#copy$default(Ltricky/Pt;IIILjava/lang/Object;)Ltricky/Pt;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "tricky.Pt#copy(II)Ltricky/Pt;",
+      "lean": "tricky.Pt.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Pt#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Pt#getX()I",
+      "lean": "tricky.Pt.getX",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Pt#getY()I",
+      "lean": "tricky.Pt.getY",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Seg#<init>(Ltricky/Pt;Ltricky/Pt;)V",
+      "lean": "tricky.Seg.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Seg#copy$default(Ltricky/Seg;Ltricky/Pt;Ltricky/Pt;ILjava/lang/Object;)Ltricky/Seg;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH"},
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "tricky.Seg#copy(Ltricky/Pt;Ltricky/Pt;)Ltricky/Seg;",
+      "lean": "tricky.Seg.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","nonnull(a)","nonnull(b)","unshared(this)","unshared(a)","unshared(b)","disjoint(this, a)","disjoint(this, b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Seg#<init>(Ltricky/Pt;Ltricky/Pt;)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Seg#getB()Ltricky/Pt;",
+      "lean": "tricky.Seg.getB",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Wide#<init>(IJZBSC)V",
+      "lean": "tricky.Wide.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["in_range(ok)","in_range(b)","in_range(s)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "tricky.Wide#copy$default(Ltricky/Wide;IJZBSCILjava/lang/Object;)Ltricky/Wide;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "tricky.Wide#copy(IJZBSC)Ltricky/Wide;",
+      "lean": "tricky.Wide.copy",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","in_range(ok)","in_range(b)","in_range(s)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Wide#<init>(IJZBSC)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Wide#getOk()Z",
+      "lean": "tricky.Wide.getOk",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    }
+  ]
+}

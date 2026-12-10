@@ -1,0 +1,330 @@
+# M6-S1-f3, the reviewer's step on the diff: runs recorded in docs/reviews/M6-S1-f3.md (2026-10-20)
+# kernel 6.14.0-37-generic, OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS), branch M6-S1-f3 at a30d7dc0e; helper blob 09f02010d, main's (53511791) 284516ff1
+# nproc 4, cpuset 0,2,4,6, open-files limit 524288
+
+## 1. run.sh (the gate's mode): the 17 cases on the checkout's helper
+== the command's table is 0, 1 and 2, and every stop is exit 2 (tools/Table.java check)
+   ok   restore1
+          another thread puts the outside file on 1 after the start check and puts the old 1 back after step 1: the copy holds the outside file, so step 2 stops (/proc/thread-self, not the leader's /proc/self)
+          exit 2, stdout <>, stderr <domain: abi 6, {read=38, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted restore1 restrict\nrv: acted restore1 step1\nSTOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /var/tmp/rv-s1f3-SGQTgg/work/check/runs/restore1-1/outside\n>, outside <>, target <>
+   ok   closed1
+          another thread closes 1 after the start check: the copy has no 1, so step 2 stops
+          exit 2, stdout <>, stderr <domain: abi 6, {read=39, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted closed1 restrict\nSTOP: domain helper failed: java.nio.file.NoSuchFileException: /proc/thread-self/fd/1\n>, outside <>, target <>
+   ok   tmp1
+          another thread puts a /tmp file on 1 after the start check, no --tmp: step 2 stops (the re-check has the run's tmp)
+          exit 2, stdout <>, stderr <domain: abi 6, {read=40, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\nSTOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /tmp/rv-s1f3-8635130322595226335.out\n>, outside <>, target <>
+   ok   tmp1-granted
+          the same with --tmp: 1 is beneath a write grant, so the command runs and writes its table there
+          exit 0, stdout <>, stderr <domain: abi 6, {read=41, withheld=1, write=2, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\n>, outside <>, target <0\n1\n2\nreached\n>
+   ok   scratch1
+          another thread puts a scratch file on 1 after the start check: allowed (the re-check has the run's scratch), the command writes there
+          exit 0, stdout <>, stderr <domain: abi 6, {read=42, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\n>, outside <>, target <0\n1\n2\nreached\n>
+   ok   before200
+          another thread outside the domain opens the denied file without O_CLOEXEC and dup2s it to 200 after the start check, before step 1 (U2)
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=43, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted before200 restrict\n>, outside <>, target <>
+   ok   high
+          the same at the open-files soft limit less one: step 1's range reaches the table's last slot
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=44, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted high restrict\n>, outside <>, target <>
+   ok   after3-200
+          the same after step 3 (U1, Psi4's member): it lands in the old table only
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=45, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted after3-200 step3\n>, outside <>, target <>
+   ok   own-between
+          the exec'ing thread itself opens a scratch file without O_CLOEXEC and dup2s it to 202 between step 2 and step 3 (U4: step 3 marks it)
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=46, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted own-between before3\n>, outside <>, target <>
+   ok   p8
+          a thread the exec'ing thread starts after step 1 opens a scratch file without O_CLOEXEC onto 201 after step 3 (U4, O2: step 3 leaves it on the first copy)
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=47, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted p8 step3\n>, outside <>, target <>
+   ok   refused
+          the command lies in the denied store: Landlock refuses the execve, and the helper stops with exit 2 on a whole JVM (U6, O1)
+          exit 2, stdout <>, stderr <domain: abi 6, {read=48, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nSTOP: domain helper failed: java.io.IOException: execve: errno 13\n>, outside <>, target <>
+   ok   churn
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=49, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1979\nrv: churn at step 3, 2924\n>, outside <>, target <>
+   ok   churn
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=50, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 2520\nrv: churn at step 3, 3226\n>, outside <>, target <>
+   ok   churn
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=51, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 3725\nrv: churn at step 3, 4912\n>, outside <>, target <>
+   ok   churn
+          exit 2, stdout <>, stderr <domain: abi 6, {read=52, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1477\nSTOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /var/tmp/rv-s1f3-SGQTgg/work/check/runs/churn-15/outside\n>, outside <>, target <>
+   ok   churn
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=53, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 937\nrv: churn at step 3, 1773\n>, outside <>, target <>
+   ok   churn
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=54, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1945\nrv: churn at step 3, 2017\n>, outside <>, target <>
+        churn outcomes {ran=5, stopped=1}
+   another thread outside the domain makes descriptors without close-on-exec for the whole run (open, pipe2, socketpair, eventfd2, dup2 to 1000-1015) and, from "restrict self" on, flips 1 between the outside file and the old 1: every run either stops at step 2 naming descriptor 1 or gives the command 0, 1, 2 only; the outside file is never written
+   cases: all ok
+M6-S1-f3 review set (check): all ok
+
+real	0m2.567s
+user	0m4.566s
+sys	0m0.445s
+
+## 2. run.sh --plants: the nine wrong forms
+== the command's table is 0, 1 and 2, and every stop is exit 2 (tools/Table.java plants)
+   FAIL W1-self restore1: exit 0
+          exit 0, stdout <>, stderr <domain: abi 6, {read=38, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted restore1 restrict\nrv: acted restore1 step1\n>, outside <0\n1\n2\nreached\n>, target <>
+   red  W1-self (the re-check reads /proc/self/fd (the leader's, old table)): 1 of its cases [restore1] FAIL
+   FAIL W2-nounshare after3-200: the command's table is not 0, 1, 2
+          exit 0, stdout <0\n1\n2\n200\nreached\n>, stderr <domain: abi 6, {read=39, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted after3-200 step3\n>, outside <>, target <>
+   FAIL W2-nounshare churn: the command's table is not 0, 1, 2
+          exit 0, stdout <0\n1\n10\n1000\n1001\n1002\n1003\n1004\n1005\n1006\n1007\n1008\n1009\n1010\n1011\n1012\n1013\n1014\n1015\n11\n12\n13\n15\n16\n19\n2\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n6\n7\n8\n9\nreached\n>, stderr <domain: abi 6, {read=40, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1541\nrv: churn at step 3, 2489\n>, outside <>, target <>
+   FAIL W2-nounshare churn: the command's table is not 0, 1, 2
+          exit 0, stdout <0\n1\n10\n1000\n1001\n1002\n1003\n1004\n1005\n1006\n1007\n1008\n1009\n1010\n1011\n1012\n1013\n1014\n1015\n11\n12\n13\n14\n15\n16\n17\n18\n19\n2\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n6\n7\nreached\n>, stderr <domain: abi 6, {read=41, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1632\nrv: churn at step 3, 2504\n>, outside <>, target <>
+   FAIL W2-nounshare churn: the outside file was written
+          exit 0, stdout <>, stderr <domain: abi 6, {read=42, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1500\nrv: churn at step 3, 2323\n>, outside <0\n1\n1000\n1001\n1002\n1003\n1004\n1005\n1006\n1007\n1008\n1009\n1010\n1011\n1012\n1013\n1014\n1015\n14\n15\n16\n17\n18\n19\n2\n20\n21\n22\n23\n24\n25\n26\n28\n29\n30\n6\n7\n8\nreached\n>, target <>
+   FAIL W2-nounshare churn: the outside file was written
+          exit 0, stdout <>, stderr <domain: abi 6, {read=44, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 2480\nrv: churn at step 3, 3739\n>, outside <0\n1\n10\n1000\n1001\n1002\n1003\n1004\n1005\n1006\n1007\n1008\n1009\n1010\n1011\n1012\n1013\n1014\n1015\n11\n12\n13\n14\n15\n16\n17\n18\n19\n2\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n6\n7\n8\n9\nreached\n>, target <>
+   red  W2-nounshare (both steps mark without CLOSE_RANGE_UNSHARE (flags 4)): 5 of its cases [after3-200, churn] FAIL
+   FAIL W3-norecheck restore1: exit 0
+          exit 0, stdout <>, stderr <domain: abi 6, {read=40, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted restore1 restrict\nrv: acted restore1 step1\n>, outside <0\n1\n2\nreached\n>, target <>
+   FAIL W3-norecheck closed1: exit 1
+          exit 1, stdout <>, stderr <domain: abi 6, {read=41, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted closed1 restrict\nls: write error: Bad file descriptor\n/usr/bin/bash: line 1: echo: write error: Bad file descriptor\n>, outside <>, target <>
+   FAIL W3-norecheck tmp1: exit 0
+          exit 0, stdout <>, stderr <domain: abi 6, {read=42, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\n>, outside <>, target <0\n1\n2\nreached\n>
+   red  W3-norecheck (no re-check of 0, 1 and 2 between the steps): 3 of its cases [restore1, closed1, tmp1] FAIL
+   FAIL W4-tmpalways tmp1: exit 0
+          exit 0, stdout <>, stderr <domain: abi 6, {read=41, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\n>, outside <>, target <0\n1\n2\nreached\n>
+   red  W4-tmpalways (the re-check always allows /tmp): 1 of its cases [tmp1] FAIL
+   FAIL W5-narrow high: the command's table is not 0, 1, 2
+          exit 0, stdout <0\n1\n2\n524287\nreached\n>, stderr <domain: abi 6, {read=42, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted high restrict\n>, outside <>, target <>
+   red  W5-narrow (the steps' range ends at 65535): 1 of its cases [high] FAIL
+   FAIL W6-nostep3 own-between: the command's table is not 0, 1, 2
+          exit 0, stdout <0\n1\n2\n202\nreached\n>, stderr <domain: abi 6, {read=43, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted own-between before3\n>, outside <>, target <>
+   red  W6-nostep3 (no step 3: step 1 alone marks): 1 of its cases [own-between] FAIL
+   FAIL W7-step3shared p8: the command's table is not 0, 1, 2
+          exit 0, stdout <0\n1\n2\n201\nreached\n>, stderr <domain: abi 6, {read=44, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted p8 step3\n>, outside <>, target <>
+   red  W7-step3shared (step 3 marks without CLOSE_RANGE_UNSHARE): 1 of its cases [p8] FAIL
+   FAIL W8-close1 restore1: exit 139
+          exit 139, stdout <>, stderr <domain: abi 6, {read=45, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted restore1 restrict\nrv: acted restore1 step1\nSTOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /var/tmp/rv-s1f3-yYUPAC/work/W8-close1/runs/restore1-16/outside\n>, outside <>, target <>
+   FAIL W8-close1 refused: exit 139
+          exit 139, stdout <>, stderr <domain: abi 6, {read=46, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nSTOP: domain helper failed: java.io.IOException: execve: errno 13\n>, outside <>, target <>
+   red  W8-close1 (step 1 closes (flags 2, round 1's form)): 2 of its cases [restore1, refused] FAIL
+   FAIL W9-close3 refused: exit 139
+          exit 139, stdout <>, stderr <domain: abi 6, {read=46, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nSTOP: domain helper failed: java.io.IOException: execve: errno 13\n>, outside <>, target <>
+   red  W9-close3 (step 3 closes (flags 2)): 1 of its cases [refused] FAIL
+   plants: every wrong form is red
+M6-S1-f3 review set (plants): all ok
+
+real	0m7.737s
+user	0m5.391s
+sys	0m0.825s
+
+## 3. run.sh --record: (p4) on both helpers, then the cases on main's helper
+== the command's table is 0, 1 and 2, and every stop is exit 2 (tools/Table.java record)
+   -- branch p4: (p4) U5 (ii): ADDFD at 203 on the execve's notification, filter attached after step 1 (main: after its close)
+      exit 0, stdout <READ-203 DENIED BYTES\n>, stderr <domain: abi 6, {read=40, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted p4 step1\n>, outside <>, target <>
+   -- main p4: (p4) U5 (ii): ADDFD at 203 on the execve's notification, filter attached after step 1 (main: after its close)
+      exit 0, stdout <READ-203 DENIED BYTES\n>, stderr <domain: abi 6, {read=40, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted p4 step1\n>, outside <>, target <>
+   -- branch p4-before: (p4) the filter attached after "restrict self", before step 1
+      exit 0, stdout <READ-203 DENIED BYTES\n>, stderr <domain: abi 6, {read=41, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted p4-before restrict\n>, outside <>, target <>
+   -- main p4-before: (p4) the filter attached after "restrict self", before step 1
+      exit 139, stdout <>, stderr <domain: abi 6, {read=41, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted p4-before restrict\nSTOP: domain helper failed: java.io.IOException: execve: errno 38\n>, outside <>, target <>
+   -- main's helper against the cases (a record: main has no re-check and one close)
+   FAIL main restore1: exit 139
+          another thread puts the outside file on 1 after the start check and puts the old 1 back after step 1: the copy holds the outside file, so step 2 stops (/proc/thread-self, not the leader's /proc/self)
+          exit 139, stdout <>, stderr <domain: abi 6, {read=42, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted restore1 restrict\nSTOP: domain helper failed: java.io.IOException: rv syscall 33: errno 9\n>, outside <>, target <>
+   FAIL main closed1: exit 1
+          another thread closes 1 after the start check: the copy has no 1, so step 2 stops
+          exit 1, stdout <>, stderr <domain: abi 6, {read=43, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted closed1 restrict\nls: write error: Bad file descriptor\n/usr/bin/bash: line 1: echo: write error: Bad file descriptor\n>, outside <>, target <>
+   FAIL main tmp1: exit 0
+          another thread puts a /tmp file on 1 after the start check, no --tmp: step 2 stops (the re-check has the run's tmp)
+          exit 0, stdout <>, stderr <domain: abi 6, {read=44, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\n>, outside <>, target <0\n1\n2\nreached\n>
+   ok   main tmp1-granted
+          the same with --tmp: 1 is beneath a write grant, so the command runs and writes its table there
+          exit 0, stdout <>, stderr <domain: abi 6, {read=45, withheld=1, write=2, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\n>, outside <>, target <0\n1\n2\nreached\n>
+   ok   main scratch1
+          another thread puts a scratch file on 1 after the start check: allowed (the re-check has the run's scratch), the command writes there
+          exit 0, stdout <>, stderr <domain: abi 6, {read=46, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted dup1 restrict\n>, outside <>, target <0\n1\n2\nreached\n>
+   ok   main before200
+          another thread outside the domain opens the denied file without O_CLOEXEC and dup2s it to 200 after the start check, before step 1 (U2)
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=47, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted before200 restrict\n>, outside <>, target <>
+   ok   main high
+          the same at the open-files soft limit less one: step 1's range reaches the table's last slot
+          exit 0, stdout <0\n1\n2\nreached\n>, stderr <domain: abi 6, {read=48, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted high restrict\n>, outside <>, target <>
+   FAIL main after3-200: the command's table is not 0, 1, 2
+          the same after step 3 (U1, Psi4's member): it lands in the old table only
+          exit 0, stdout <0\n1\n2\n200\nreached\n>, stderr <domain: abi 6, {read=49, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted after3-200 step3\n>, outside <>, target <>
+   FAIL main own-between: the command's table is not 0, 1, 2
+          the exec'ing thread itself opens a scratch file without O_CLOEXEC and dup2s it to 202 between step 2 and step 3 (U4: step 3 marks it)
+          exit 0, stdout <0\n1\n2\n202\nreached\n>, stderr <domain: abi 6, {read=50, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: acted own-between before3\n>, outside <>, target <>
+   FAIL main p8: exit 139
+          a thread the exec'ing thread starts after step 1 opens a scratch file without O_CLOEXEC onto 201 after step 3 (U4, O2: step 3 leaves it on the first copy)
+          exit 139, stdout <>, stderr <domain: abi 6, {read=51, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\n>, outside <>, target <>
+   FAIL main refused: exit 139
+          the command lies in the denied store: Landlock refuses the execve, and the helper stops with exit 2 on a whole JVM (U6, O1)
+          exit 139, stdout <>, stderr <domain: abi 6, {read=52, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nSTOP: domain helper failed: java.io.IOException: execve: errno 13\n>, outside <>, target <>
+   FAIL main churn: exit 1
+          exit 1, stdout <>, stderr <domain: abi 6, {read=53, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1188\nrv: churn at step 3, 2050\nls: write error: Bad file descriptor\n/usr/bin/bash: line 1: echo: write error: Bad file descriptor\n>, outside <>, target <>
+   FAIL main churn: the command's table is not 0, 1, 2
+          exit 0, stdout <>, stderr <domain: abi 6, {read=54, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1897\nrv: churn at step 3, 3308\nls: write error: Invalid argument\n>, outside <>, target <>
+   FAIL main churn: exit 1
+          exit 1, stdout <>, stderr <domain: abi 6, {read=55, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 2377\nrv: churn at step 3, 3681\nls: write error: Bad file descriptor\n/usr/bin/bash: line 1: echo: write error: Bad file descriptor\n>, outside <>, target <>
+   FAIL main churn: exit 1
+          exit 1, stdout <>, stderr <domain: abi 6, {read=56, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 7757\nrv: churn at step 3, 9440\nls: write error: Bad file descriptor\n/usr/bin/bash: line 1: echo: write error: Bad file descriptor\n>, outside <>, target <>
+   FAIL main churn: the command's table is not 0, 1, 2
+          exit 0, stdout <>, stderr <domain: abi 6, {read=57, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 3273\nrv: churn at step 3, 5738\nls: write error: Invalid argument\n>, outside <>, target <>
+   FAIL main churn: the command's table is not 0, 1, 2
+          exit 0, stdout <>, stderr <domain: abi 6, {read=58, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes\nrv: churn flips 1 from 1504\nrv: churn at step 3, 3200\nls: write error: Invalid argument\n>, outside <>, target <>
+        main churn outcomes {exit 1=3, ran=3}
+   main: 13 of 17 not as the branch's cases say
+M6-S1-f3 review set (record): all ok
+
+real	0m11.757s
+user	0m5.485s
+sys	0m0.993s
+
+## 4. the builder's own plants run again (mutation/DomainTablePlants.java record, main's helper at 53511791 and the checkout's)
+-- main directory p1: exit 0
+DENIED BYTES
+READ-200
+domain: abi 6, {read=182, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p1
+outside=
+-- main directory p2a: exit 0
+domain: abi 6, {read=183, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p2a
+outside=reached\n
+-- main directory p2b: exit 0
+domain: abi 6, {read=184, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p2b
+outside=reached\n
+-- main directory p3-before: exit 0
+NO-202
+domain: abi 6, {read=185, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+/usr/bin/bash: line 1: 202: Bad file descriptor
+outside=
+-- main directory p3-after: exit 0
+own bytes
+READ-202
+domain: abi 6, {read=186, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+outside=
+-- main directory p5: exit 139
+domain: abi 6, {read=187, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+STOP: domain helper failed: java.io.IOException: planted stop after step 1
+outside=
+-- main directory p6: exit 139
+domain: abi 6, {read=188, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+STOP: domain helper failed: java.io.IOException: execve: errno 13
+outside=
+-- main directory p7: exit 139
+domain: abi 6, {read=189, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+outside=
+-- main directory p8: exit 139
+domain: abi 6, {read=190, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+outside=
+-- main directory p8-denied: exit 139
+domain: abi 6, {read=191, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+outside=
+-- main directory census: exit 139
+domain: abi 6, {read=192, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+outside=
+-- branch directory p1: exit 0
+NO-200
+domain: abi 6, {read=183, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p1
+/usr/bin/bash: line 1: 200: Bad file descriptor
+outside=
+-- branch directory p2a: exit 2
+domain: abi 6, {read=184, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p2a
+STOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bplants/branch/dir-p2a/outside
+outside=
+-- branch directory p2b: exit 0
+reached
+domain: abi 6, {read=185, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p2b
+outside=
+-- branch directory p3-before: exit 0
+NO-202
+domain: abi 6, {read=186, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+/usr/bin/bash: line 1: 202: Bad file descriptor
+outside=
+-- branch directory p3-after: exit 0
+own bytes
+READ-202
+domain: abi 6, {read=187, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+outside=
+-- branch directory p5: exit 2
+domain: abi 6, {read=188, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+STOP: domain helper failed: java.io.IOException: planted stop after step 1
+outside=
+-- branch directory p6: exit 2
+domain: abi 6, {read=189, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+STOP: domain helper failed: java.io.IOException: execve: errno 13
+outside=
+-- branch directory p7: exit 0
+reached
+domain: abi 6, {read=190, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: loaded Exchanger
+outside=
+-- branch directory p8: exit 0
+NO-201
+domain: abi 6, {read=191, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p8
+/usr/bin/bash: line 1: 201: Bad file descriptor
+outside=
+-- branch directory p8-denied: exit 0
+NO-201
+domain: abi 6, {read=192, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: inherited domain refused open: errno 13
+/usr/bin/bash: line 1: 201: Bad file descriptor
+outside=
+-- branch directory census: exit 0
+reached
+domain: abi 6, {read=193, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+census: clean [0=/dev/null:0100000, 1=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bplants/branch/dir-census/owner/stdout:0100001, 2=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bplants/branch/dir-census/owner/stderr:0100001, 3=/opt/java/openjdk/lib/modules:02100000]
+outside=
+domain table plants: ok, wall 9.753 s
+
+## 5. the builder's module case (DomainTablePlants module) on the checkout's helper
+-- branch directory p1: exit 0
+NO-200
+domain: abi 6, {read=184, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p1
+/usr/bin/bash: line 1: 200: Bad file descriptor
+outside=
+-- branch directory p2a: exit 2
+domain: abi 6, {read=185, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p2a
+STOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bmodule/dir-p2a/outside
+outside=
+-- branch directory p6: exit 2
+domain: abi 6, {read=186, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+STOP: domain helper failed: java.io.IOException: execve: errno 13
+outside=
+-- branch directory census: exit 0
+reached
+domain: abi 6, {read=187, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+census: clean [0=/dev/null:0100000, 1=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bmodule/dir-census/owner/stdout:0100001, 2=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bmodule/dir-census/owner/stderr:0100001, 3=/opt/java/openjdk/lib/modules:02100000]
+outside=
+-- branch jar p1: exit 0
+NO-200
+domain: abi 6, {read=188, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p1
+/usr/bin/bash: line 1: 200: Bad file descriptor
+outside=
+-- branch jar p2a: exit 2
+domain: abi 6, {read=189, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+plant: acted p2a
+STOP: domain helper failed: java.io.IOException: descriptor 1 is outside the allowed pipe/socket/null/write grants: /home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bmodule/jar-p2a/outside
+outside=
+-- branch jar p6: exit 2
+domain: abi 6, {read=190, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+STOP: domain helper failed: java.io.IOException: execve: errno 13
+outside=
+-- branch jar census: exit 0
+reached
+domain: abi 6, {read=191, withheld=1, write=1, write-file=1}; no TCP; abstract UNIX/signal scopes
+census: clean [0=/dev/null:0100000, 1=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bmodule/jar-census/owner/stdout:0100001, 2=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bmodule/jar-census/owner/stderr:0100001, 3=/opt/java/openjdk/lib/modules:02100000, 4=/home/wenye/projects/codetrans/achates/wt/M6-S1-f3/build/rv-s1f3-s2/try4/bmodule/helper.jar:02100000]
+outside=
+domain table plants: ok, wall 1.329 s
+
+## 6. the builder's module case on each wrong form of run.sh --plants (Table forms): exit and first assertion
+W1-self: PASSES the module case (domain table plants: ok, wall 1.286 s)
+W2-nounshare: red in the module case: Exception in thread "main" java.lang.AssertionError: p1: Result[exit=0, out=DENIED BYTES
+W3-norecheck: red in the module case: Exception in thread "main" java.lang.AssertionError: p2a: Result[exit=0, out=, err=domain:
+W4-tmpalways: PASSES the module case (domain table plants: ok, wall 1.283 s)
+W5-narrow: PASSES the module case (domain table plants: ok, wall 1.318 s)
+W6-nostep3: PASSES the module case (domain table plants: ok, wall 1.280 s)
+W7-step3shared: PASSES the module case (domain table plants: ok, wall 1.302 s)
+W8-close1: red in the module case: Exception in thread "main" java.lang.AssertionError: p2a: Result[exit=139, out=, err=domai
+W9-close3: red in the module case: Exception in thread "main" java.lang.AssertionError: p6: Result[exit=139, out=, err=domain

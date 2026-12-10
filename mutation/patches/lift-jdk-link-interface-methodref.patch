@@ -1,0 +1,24 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -335,7 +335,7 @@
+                     }
+                     Scanned callee = run.get(site.callee());
+                     achates.ir.JdkModels.Row row = world.objects() && callee == null ? achates.ir.JdkModels.lookup(site.callee()) : null;
+-                    boolean external = row != null && !site.instance() && !site.itf();
++                    boolean external = row != null && !site.instance();
+                     if (external && row.arraycopy()) {
+                         // L12/E2(3): only step 3 supplies analysis types. A caller refused by steps 1 or 2 has none.
+                         // Read the frame at the original instruction, never a descriptor's Object.
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -860,7 +860,7 @@
+             args[k] = bounded(args[k]); // L13: the call counts one level, so an argument of depth 64 is stored; the left one first
+             values.add(args[k].form == Form.NULL ? new Ir.Const(world.irType(parameters[k]).orElse(NULL_TEST_TYPE), NULL_VALUE) : args[k].expr);
+         }
+-        var row = world.objects() && !instance && !insn.itf ? achates.ir.JdkModels.lookup(World.binary(insn.owner) + "#" + insn.name + insn.desc) : null;
++        var row = world.objects() && !instance ? achates.ir.JdkModels.lookup(World.binary(insn.owner) + "#" + insn.name + insn.desc) : null;
+         if (row != null) {
+             Ir.Type copyType = null;
+             if (row.arraycopy()) {

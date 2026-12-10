@@ -1,0 +1,42 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "21cc66bec5a1b0de10c5d2453757f2c741a56984d781ee0d36fa9a353f768eb8",
+  "methods": [
+    {
+      "id": "ownership.OwnTypeImmutableValue#dot(Lownership/Pt;Lownership/Pt;)I",
+      "lean": "ownership.OwnTypeImmutableValue.dot",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeImmutableValue#shift(Lownership/Pt;I)Lownership/Pt;",
+      "lean": "ownership.OwnTypeImmutableValue.shift",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Pt#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Pt#<init>(II)V",
+      "lean": "ownership.Pt.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

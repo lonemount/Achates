@@ -1,0 +1,449 @@
+{
+  "schema": "achates-ir/0.1",
+  "classes": [
+    {
+      "name": "r.A",
+      "kind": "final",
+      "super": "r.S",
+      "fields": [
+        {
+          "name": "w",
+          "type": "[[I",
+          "final": false,
+          "nullable": false,
+          "unsigned": false
+        }
+      ]
+    },
+    {
+      "name": "r.B",
+      "kind": "final",
+      "super": "r.S",
+      "fields": []
+    },
+    {
+      "name": "r.S",
+      "kind": "abstract",
+      "super": "java.lang.Object",
+      "fields": [],
+      "sealed": true,
+      "permitted": [
+        "r.A",
+        "r.B"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "r.E#fill([[I)V",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "w",
+          "type": "[[I",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "V",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "q",
+          "type": "[I"
+        }
+      ],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "w"
+          }
+        },
+        {
+          "k": "check.index",
+          "array": {
+            "k": "local",
+            "name": "w"
+          },
+          "index": {
+            "k": "const",
+            "type": "I",
+            "value": "0"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "q",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "elem",
+              "array": {
+                "k": "local",
+                "name": "w"
+              },
+              "index": {
+                "k": "const",
+                "type": "I",
+                "value": "0"
+              }
+            }
+          }
+        },
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "q"
+          }
+        },
+        {
+          "k": "check.index",
+          "array": {
+            "k": "local",
+            "name": "q"
+          },
+          "index": {
+            "k": "const",
+            "type": "I",
+            "value": "0"
+          }
+        },
+        {
+          "k": "store",
+          "place": {
+            "k": "elem",
+            "array": {
+              "k": "local",
+              "name": "q"
+            },
+            "index": {
+              "k": "const",
+              "type": "I",
+              "value": "0"
+            }
+          },
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "1"
+          }
+        },
+        {
+          "k": "return"
+        }
+      ]
+    },
+    {
+      "id": "r.E#fillW(Lr/S;)V",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "V",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "x",
+          "type": "Lr/A;"
+        },
+        {
+          "name": "t",
+          "type": "[[I"
+        }
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {
+            "k": "cmp",
+            "op": "icmpeq",
+            "left": {
+              "k": "test",
+              "class": "r.A",
+              "arg": {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "s"
+                }
+              }
+            },
+            "right": {
+              "k": "const",
+              "type": "I",
+              "value": "0"
+            }
+          },
+          "then": [
+            {
+              "k": "return"
+            }
+          ],
+          "else": []
+        },
+        {
+          "k": "assign",
+          "local": "x",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "s"
+            }
+          },
+          "narrow": true
+        },
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "x"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "field",
+              "base": {
+                "k": "local",
+                "name": "x"
+              },
+              "class": "r.A",
+              "name": "w"
+            }
+          }
+        },
+        {
+          "k": "call",
+          "target": "r.E#fill([[I)V",
+          "args": [
+            {
+              "k": "load",
+              "place": {
+                "k": "local",
+                "name": "t"
+              }
+            }
+          ]
+        },
+        {
+          "k": "return"
+        }
+      ]
+    },
+    {
+      "id": "r.E#row(Lr/S;I)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "nullable": false,
+          "unsigned": false
+        },
+        {
+          "name": "i",
+          "type": "I",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "x",
+          "type": "Lr/A;"
+        },
+        {
+          "name": "t",
+          "type": "[[I"
+        },
+        {
+          "name": "q",
+          "type": "[I"
+        }
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {
+            "k": "cmp",
+            "op": "icmpeq",
+            "left": {
+              "k": "test",
+              "class": "r.A",
+              "arg": {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "s"
+                }
+              }
+            },
+            "right": {
+              "k": "const",
+              "type": "I",
+              "value": "0"
+            }
+          },
+          "then": [
+            {
+              "k": "return",
+              "value": {
+                "k": "const",
+                "type": "I",
+                "value": "0"
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "k": "assign",
+          "local": "x",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "s"
+            }
+          },
+          "narrow": true
+        },
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "x"
+          }
+        },
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "field",
+              "base": {
+                "k": "local",
+                "name": "x"
+              },
+              "class": "r.A",
+              "name": "w"
+            }
+          }
+        },
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "t"
+          }
+        },
+        {
+          "k": "check.index",
+          "array": {
+            "k": "local",
+            "name": "t"
+          },
+          "index": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "i"
+            }
+          }
+        },
+        {
+          "k": "assign",
+          "local": "q",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "elem",
+              "array": {
+                "k": "local",
+                "name": "t"
+              },
+              "index": {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "i"
+                }
+              }
+            }
+          }
+        },
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "q"
+          }
+        },
+        {
+          "k": "check.index",
+          "array": {
+            "k": "local",
+            "name": "q"
+          },
+          "index": {
+            "k": "const",
+            "type": "I",
+            "value": "0"
+          }
+        },
+        {
+          "k": "store",
+          "place": {
+            "k": "elem",
+            "array": {
+              "k": "local",
+              "name": "q"
+            },
+            "index": {
+              "k": "const",
+              "type": "I",
+              "value": "0"
+            }
+          },
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "7"
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -941,12 +941,12 @@ final class MethodAnalysis {
+     /** Operands are classified before write(q), even for a refused value (ownership 4, R3-N4). */
+     private Binding storeValue(Ir.Expr value, State st, StmtAddr a, Optional<Integer> line, boolean nullable, String code) {
+         if (value instanceof Ir.Const) {
+-            if (!nullable) rep(code, line);
++            if (!nullable && !code.equals("NULL_ELEMENTS")) rep(code, line);
+             return Binding.NULL;
+         }
+         if (value instanceof Ir.Load l && l.place() instanceof Ir.LocalPlace p) {
+             Binding binding = use(p.name(), st, a, line, code, nullable);
+-            if (binding.isNull() && !nullable) rep(code, line);
++            if (binding.isNull() && !nullable && !code.equals("NULL_ELEMENTS")) rep(code, line);
+             return binding;
+         }
+         throw new IllegalStateException("a reference store value that is neither null nor a local (V-HEAP-1): " + value);

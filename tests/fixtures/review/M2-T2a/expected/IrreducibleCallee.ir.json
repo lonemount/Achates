@@ -1,0 +1,225 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.IrreducibleCallee#boolArg(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"}}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"}}
+          ]
+        },
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.IrreducibleCallee#flag(Z)I","args":[{"k":"load","place":{"k":"local","name":"s0"}}]}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#callsAbs(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": []
+            },
+            {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#abs(I)I","args":[{"k":"load","place":{"k":"local","name":"p0"}}]}},
+            {"k":"assign","local":"p0","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"2"}}}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#callsCaller(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.IrreducibleCallee#callsCycle(II)I","at":2}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#callsCycle(II)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.IrreducibleCallee#cycle(I)I","at":5}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#callsTwiceInLoop(II)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false},
+        {"name":"p1","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"p1"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": []
+            },
+            {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"3"}},
+            {
+              "k": "switch",
+              "selector": {"k":"binop","op":"irem","left":{"k":"load","place":{"k":"local","name":"p1"}},"right":{"k":"const","type":"I","value":"3"}},
+              "cases": [
+                {
+                  "keys": ["0"],
+                  "body": [
+                    {"k":"assign","local":"t1","value":{"k":"call","target":"review.IrreducibleCallee#twice(I)I","args":[{"k":"load","place":{"k":"local","name":"p0"}}]}},
+                    {"k":"assign","local":"p0","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+                  ]
+                },
+                {
+                  "keys": ["1"],
+                  "body": [
+                    {"k":"assign","local":"t2","value":{"k":"call","target":"review.IrreducibleCallee#twice(I)I","args":[{"k":"load","place":{"k":"local","name":"p0"}}]}},
+                    {"k":"assign","local":"p0","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"p0"}}}}
+                  ]
+                }
+              ],
+              "default": [
+                {"k":"assign","local":"p0","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"1"}}}
+              ]
+            },
+            {"k":"assign","local":"p1","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"p1"}},"right":{"k":"const","type":"I","value":"-1"}}}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#cycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#cycleCallsCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.IrreducibleCallee#cycle(I)I","at":5}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#cycleCallsTwice(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#flag(Z)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"p0_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"p0_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"p0"}}}},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"p0_1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"}}
+          ],
+          "else": []
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"}}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#nothing()V",
+      "compiler": "assembler",
+      "params": [],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return"}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#twice(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"2"}}}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCallee#voidInLoop(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": []
+            },
+            {"k":"call","target":"review.IrreducibleCallee#nothing()V","args":[]},
+            {"k":"assign","local":"p0","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"-1"}}}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+== frontend/emit/build.gradle.kts
+}
+tasks.withType<Test>().configureEach {
+inputs.file(spec).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.dir(leanDir.dir("AchatesExec")).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.file(leanDir.file("AchatesExec.lean")).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.file(leanDir.file("lakefile.toml")).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.file(leanDir.file("lean-toolchain")).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.dir(m2).withPathSensitivity(PathSensitivity.RELATIVE)
+jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
+"achates.spec" to spec.asFile.absolutePath,
+"achates.lean.dir" to leanDir.asFile.absolutePath,
+"achates.emit.m2" to m2.asFile.absolutePath
+)))
+systemProperty("achates.emit.regenerate", providers.gradleProperty("regenerate").isPresent.toString())
+}
+tasks.withType<Test>().configureEach {
+inputs.dir(catchSources).withPathSensitivity(PathSensitivity.RELATIVE)
+environment("ACHATES_CATCH_SOURCES", catchSources.asFile.absolutePath)
+}
+tasks.named<Test>("gateTest") {
+inputs.dir(goldens.dir("ir")).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.dir(goldens.dir("lean")).withPathSensitivity(PathSensitivity.RELATIVE)
+}
+== frontend/lift/build.gradle.kts
+}
+tasks.test {
+inputs.file(spec).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.dir(reviewed).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.files(reviewedM2).withPathSensitivity(PathSensitivity.RELATIVE)
+jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
+"achates.spec" to spec.asFile.absolutePath,
+"achates.lift.reviewed" to reviewed.asFile.absolutePath,
+"achates.lift.reviewed.m2" to reviewedM2.asFile.absolutePath
+)))
+}
+tasks.withType<Test>().configureEach {
+inputs.dir(catchSources).withPathSensitivity(PathSensitivity.RELATIVE)
+environment("ACHATES_CATCH_SOURCES", catchSources.asFile.absolutePath)
+}
+== frontend/structure/build.gradle.kts
+}
+tasks.withType<Test>().configureEach {
+inputs.file(spec).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.files(reviewedM2).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.files(reviewedM3).withPathSensitivity(PathSensitivity.RELATIVE)
+jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
+"achates.spec" to spec.asFile.absolutePath,
+"achates.structure.reviewed.m2" to reviewedM2.asFile.absolutePath,
+"achates.structure.reviewed.m3" to reviewedM3.asFile.absolutePath
+)))
+}
+tasks.named<Test>("deepTest") {
+inputs.dir(rootProject.layout.projectDirectory.dir("tests/fixtures/java")).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.dir(rootProject.layout.projectDirectory.dir("tests/fixtures/kotlin")).withPathSensitivity(PathSensitivity.RELATIVE)
+inputs.file(rootProject.layout.projectDirectory.file("STATUS.md")).withPathSensitivity(PathSensitivity.RELATIVE)
+jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
+"achates.repo" to rootProject.layout.projectDirectory.asFile.absolutePath
+)))
+}
+tasks.withType<Test>().configureEach {
+inputs.dir(catchSources).withPathSensitivity(PathSensitivity.RELATIVE)
+environment("ACHATES_CATCH_SOURCES", catchSources.asFile.absolutePath)
+}

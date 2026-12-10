@@ -1,0 +1,29 @@
+# The checker's own reasons (docs/ownership.md section 6, `statics`: "At a call, any summary write to an actual argument rooted at S(F)
+# is the same code at the call"; 5.2, "Writes into statics", for `fill` and `arraycopy`'s `dst[*]`, transitively through the lifted
+# wrapper `fillAny`'s W = {a[*]}), in section 7's form: no `at`, the line of the call statement. Derived by hand from the sources:
+# the Java methods are one line each; in the Kotlin file the call is the line under the `fun`. The equal-path exception of 5.2 lets
+# `shiftTable`/`shiftRow` through rule 3a (one path twice), so STATIC_ARRAY_WRITE is their only reason. Columns: compiler, fixture
+# (relative to tests/fixtures), id, reasons (JSON). Since M6-T1c's activation (group N active: UnsupNelDetail's two builds judged
+# too) also the callee `g<U+0085>` of UnsupNelDetail: section 5's `return load x` with `x` the parameter `a`, an `[I` (an owned type),
+# is `ALIAS_RETURN`; the listing has no line table, so no `line`; in the Kotlin file the `fun` is one line, line 20. No other lifted
+# method of the 26 documents has an own reason.
+javac	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#clearViaWrapper(I)V	[{"code":"STATIC_ARRAY_WRITE","line":82}]
+javac	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#copyInto(I)V	[{"code":"STATIC_ARRAY_WRITE","line":74}]
+javac	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#fillRow(II)V	[{"code":"STATIC_ARRAY_WRITE","line":72}]
+javac	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#fillTable(I)V	[{"code":"STATIC_ARRAY_WRITE","line":70}]
+javac	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#shiftRow(II)V	[{"code":"STATIC_ARRAY_WRITE","line":78}]
+javac	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#shiftTable(I)V	[{"code":"STATIC_ARRAY_WRITE","line":76}]
+ecj	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#clearViaWrapper(I)V	[{"code":"STATIC_ARRAY_WRITE","line":82}]
+ecj	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#copyInto(I)V	[{"code":"STATIC_ARRAY_WRITE","line":74}]
+ecj	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#fillRow(II)V	[{"code":"STATIC_ARRAY_WRITE","line":72}]
+ecj	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#fillTable(I)V	[{"code":"STATIC_ARRAY_WRITE","line":70}]
+ecj	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#shiftRow(II)V	[{"code":"STATIC_ARRAY_WRITE","line":78}]
+ecj	java/ownership/OwnJdkStaticFill.java	ownership.OwnJdkStaticFill#shiftTable(I)V	[{"code":"STATIC_ARRAY_WRITE","line":76}]
+kotlinc	kotlin/ownership/OwnJdkStaticFill.kt	ownership.OwnJdkStaticFillKt#clearViaWrapper(I)V	[{"code":"STATIC_ARRAY_WRITE","line":79}]
+kotlinc	kotlin/ownership/OwnJdkStaticFill.kt	ownership.OwnJdkStaticFillKt#copyInto(I)V	[{"code":"STATIC_ARRAY_WRITE","line":63}]
+kotlinc	kotlin/ownership/OwnJdkStaticFill.kt	ownership.OwnJdkStaticFillKt#fillRow(II)V	[{"code":"STATIC_ARRAY_WRITE","line":59}]
+kotlinc	kotlin/ownership/OwnJdkStaticFill.kt	ownership.OwnJdkStaticFillKt#fillTable(I)V	[{"code":"STATIC_ARRAY_WRITE","line":55}]
+kotlinc	kotlin/ownership/OwnJdkStaticFill.kt	ownership.OwnJdkStaticFillKt#shiftRow(II)V	[{"code":"STATIC_ARRAY_WRITE","line":71}]
+kotlinc	kotlin/ownership/OwnJdkStaticFill.kt	ownership.OwnJdkStaticFillKt#shiftTable(I)V	[{"code":"STATIC_ARRAY_WRITE","line":67}]
+assembler	java/spec/UnsupNelDetail.asm	spec.NelCallee#g([I)[I	[{"code":"ALIAS_RETURN"}]
+kotlinc	kotlin/spec/UnsupNelDetail.kt	spec.UnsupNelDetailKt#g([I)[I	[{"code":"ALIAS_RETURN","line":20}]

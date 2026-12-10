@@ -1,0 +1,22 @@
+diff --git a/docs/runs/M6.md b/docs/runs/M6.md
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -7511,3 +7511,18 @@
+ - **One `make gate`**, foreground-awaited (detached with setsid, `tail --pid`; started 13:18:19Z at 1-minute load 5.96): **`total ok`, exit 0.** `total ok wall=648.9 budget=600 limit=1800.0 C=1936.1 f=1.00 judged=1930.3 Q=4/1 S=2400.0 (wall over the budget)`. 154 step rows: 128 ran ok, 26 memoized ok; none failed, no set over its cap, nothing ended by the limit, no rerun. The wall passes the budget by 48.9 s (not counted: the share is CPU over the probe's factor, 1,930.3 of 2,400); `gradle build` took 339.4 s wall of it. Probe factors 1.00 to 1.20 (23 readings, quiet CPU 0.8). `review fixtures: M6-F6` ok (15.4 s, CPU 20.6), `review fixtures: M3-T18` ok (0.1 s), `mutation runner self-test` ok (34.7 s, CPU 48.8). Table: `docs/runs/M6-F6-gate-table.txt`; log `docs/runs/M6-F6-gate.log.gz`. The table has no row for the generator at scale, a review set's `--deep`, mutation analysis, real-world corpora or proof regression, as the other gates of this milestone; no mutant run was made (C2 measures them).
+
+ Record: `docs/notes/m6-f6-builder.md`, "Item 7 again, from R6".
++
++## M6-T2c — lane-T gate before round 1 (2026-10-22)
++
++Builder-trusted, clean tested head `4a14db911`, main `ddae3a8cc` merged
++at `c204f1454`; rule-5 reading in its own commit. Lane T: nproc 4,
++cpuset `0,2,4,6`, Q4/1, memory 7 GiB. Once-only foreground `make gate`:
++PASS, exit 0, all 154 check rows / 131 review sets ok (24 memoized).
++W746.1/1800 s, C2273.5, f1.00, judged2273.5/2400 CPU s; wall over 600 s,
++CPU within share. No cap failure, cancellation, wall-limit end or rerun.
++The Gradle diagnostic did not fail or end the step; its row completed ok.
++No native-trace stop. Full table, log, loads and scoped counts:
++`docs/notes/m6-t2c-gate.md` and `docs/notes/m6-t2c-gate/`.
++Task remains in progress: round 1 next; dry run, activation and affected
++deep later. T1/T2 output recorded here by the builder-trusted run-entry
++patch supplied for triage; no new tier run is needed to apply it.

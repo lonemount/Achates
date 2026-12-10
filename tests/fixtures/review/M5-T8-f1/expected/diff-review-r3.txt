@@ -1,0 +1,273 @@
+# M5-T8-f1, reviewer step on the diff, round 3 (2026-10-10), at 19d75c78. A record, not a pin: keys, pids, instants and scratch names vary.
+
+## probes5.sh green plat2 (the branch's build-logic)
+# probes5.sh green plat2, 19d75c78, build-logic build-logic, expect hit, 2026-10-10T13:35:02Z, 1-minute load 3.11, 4 CPUs
+# scratch build/rv8f1r3p5.jcQNbz
+== green
+  x/proj: step exit 0; key 7f88a77a9ca5201470be5970c07259bf; > Task :a:deepTest
+    1 record file(s); deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+  y/a-longer-directory/proj: step exit 0; key 7f88a77a9ca5201470be5970c07259bf; > Task :a:deepTest FROM-CACHE
+    1 record file(s); deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+== plat2
+  x/proj: step exit 1; key 88d687b719d04f8cc6776a6dcaafd9a2; > Task :a:deepTest
+    2 record file(s); deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 6236 2026-10-10T13:35:10.850Z
+  y/a-longer-directory/proj: step exit 1; key 88d687b719d04f8cc6776a6dcaafd9a2; > Task :a:deepTest FROM-CACHE
+    2 record file(s); deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 6236 2026-10-10T13:35:10.850Z
+# end 2026-10-10T13:35:15Z, 1-minute load 3.81; 0 failure(s)
+
+## PROBES5_LOGIC=<round 2's build-logic, git archive 7f4b3ceb> PROBES5_EXPECT=miss probes5.sh green plat2 (the control)
+# probes5.sh green plat2, 19d75c78, build-logic <7f4b3ceb>/build-logic, expect miss, 2026-10-10T13:35:18Z, 1-minute load 3.67, 4 CPUs
+# scratch build/rv8f1r3p5.zIzBPl
+== green
+  x/proj: step exit 0; key de34c71871e92374116158197e2d0b09; > Task :a:deepTest
+    1 record file(s); deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+  y/a-longer-directory/proj: step exit 0; key d0557ff02f041010a70433bffb06389f; > Task :a:deepTest
+    1 record file(s); deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+== plat2
+  x/proj: step exit 1; key 777170e06f60e46886c765d71e2234db; > Task :a:deepTest
+    2 record file(s); deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 7002 2026-10-10T13:35:29.040Z
+  y/a-longer-directory/proj: step exit 1; key d1c31865a37af0614843b191c78ce5ec; > Task :a:deepTest
+    2 record file(s); deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 7152 2026-10-10T13:35:33.140Z
+# end 2026-10-10T13:35:36Z, 1-minute load 5.48; 0 failure(s)
+
+## run.sh (wall 7.1 s, user 3.3 s, sys 0.3 s)
+ok   pin forkhalt: deep verdict: modules=1 entries=13 files=13 passing-tests=16 exit=0 -> RED (c) a: 2244-537081502964052.tsv: no plan end
+ok   pin forks1: deep verdict: modules=1 entries=12 files=12 passing-tests=16 exit=0 -> ok
+ok   pin forks2: deep verdict: modules=1 entries=12 files=2 passing-tests=16 exit=0 -> ok
+ok   pin green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   pin icpt: deep verdict: modules=1 entries=12 files=0 passing-tests=0 exit=0 -> RED (c) a: no worker record
+ok   pin plat1: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (e) a: identifier outside selection: [engine:junit-jupiter]/[class:p.NestedOnly]
+ok   pin plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1071 2026-10-10T10:52:21.510Z
+ok   pin plat3: deep verdict: modules=1 entries=1 files=2 passing-tests=1 exit=1 -> RED (a) Gradle exited 1
+ok   pin plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 1425 2026-10-10T10:52:39.570Z
+ok   pin plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   pin plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+ok   pin two: deep verdict: modules=2 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   harness green: Select on the case's classes equals deepSelection's in probes4.sh: 14 lines
+ok   harness green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   harness plat2: Select on the case's classes equals deepSelection's in probes4.sh: 3 lines
+ok   harness plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 336 2026-10-10T13:27:31.330Z
+ok   harness plat4: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> RED (c) a: second file from worker JVM: 336 2026-10-10T13:27:31.330Z
+ok   harness plat5-filter: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   harness plat5-whole: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+drive4: 22 checks, 0 failed
+
+## run.sh --power (wall 6.5 s, user 3.3 s, sys 0.3 s)
+ok   pin forkhalt: deep verdict: modules=1 entries=13 files=13 passing-tests=16 exit=0 -> RED (c) a: 2244-537081502964052.tsv: no plan end
+ok   pin forks1: deep verdict: modules=1 entries=12 files=12 passing-tests=16 exit=0 -> ok
+ok   pin forks2: deep verdict: modules=1 entries=12 files=2 passing-tests=16 exit=0 -> ok
+ok   pin green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   pin icpt: deep verdict: modules=1 entries=12 files=0 passing-tests=0 exit=0 -> RED (c) a: no worker record
+ok   pin plat1: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> RED (e) a: identifier outside selection: [engine:junit-jupiter]/[class:p.NestedOnly]
+ok   pin plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> ok
+ok   pin plat3: deep verdict: modules=1 entries=1 files=2 passing-tests=1 exit=1 -> RED (a) Gradle exited 1
+ok   pin plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   pin plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   pin plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+ok   pin two: deep verdict: modules=2 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   harness green: Select on the case's classes equals deepSelection's in probes4.sh: 14 lines
+ok   harness green: deep verdict: modules=1 entries=12 files=1 passing-tests=16 exit=0 -> ok
+ok   harness plat2: Select on the case's classes equals deepSelection's in probes4.sh: 3 lines
+ok   harness plat2: deep verdict: modules=1 entries=1 files=2 passing-tests=2 exit=0 -> ok
+ok   harness plat4: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat4: deep verdict: modules=1 entries=2 files=2 passing-tests=2 exit=0 -> ok
+ok   harness plat5-filter: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-filter: deep verdict: modules=1 entries=2 files=1 passing-tests=1 exit=0 -> RED (f) a: entry incomplete in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+ok   harness plat5-whole: Select on the case's classes equals deepSelection's in probes4.sh: 4 lines
+ok   harness plat5-whole: deep verdict: modules=1 entries=2 files=1 passing-tests=2 exit=0 -> ok
+drive4: 22 checks, 0 failed (--power: the Judge without the one-file-per-JVM rule)
+
+## review/M3-T12/run.sh . under the gate's Gradle environment (wall 216.7 s, user 25.8 s, sys 3.9 s; load 8.7 to 22.7)
+== 1. the build files and the tests' literals
+== 2. the probe in the checkout (/home/wenye/projects/codetrans/achates/wt/M5-T8-f1)
+  KEY :frontend:emit:deepTest 01853729bbb3078a7ea8f6d6e0cfe21c
+  KEY :frontend:emit:gateTest fba3c8e66e6185ddb3b657b4f4073e41
+  KEY :frontend:emit:test ada2108d2d53f36fd5e20514d9dc467a
+  KEY :frontend:lift:test debfd6a18c7aac82e599750521675e9e
+  KEY :frontend:structure:deepTest 8446565c4b0943be65c22691a4b97e22
+  KEY :frontend:structure:gateTest 28281964c5319c1e3d60d3d759288e10
+  KEY :frontend:structure:test d399a19f42c80fa50a247d21d392338d
+== 3. the same probe in a copy at another path
+  every key is the same at /tmp/tmp.<x>/copy
+== 4. each declared root changed in turn (in the copy)
+  docs/ir-spec.md (docs/ir-spec.md): the keys of its tasks changed, the others did not
+  lean/AchatesExec/ (lean/AchatesExec/Bridge/Json.lean): the keys of its tasks changed, the others did not
+  lean/AchatesExec.lean (lean/AchatesExec.lean): the keys of its tasks changed, the others did not
+  lean/lakefile.toml (lean/lakefile.toml): the keys of its tasks changed, the others did not
+  lean/lean-toolchain (lean/lean-toolchain): the keys of its tasks changed, the others did not
+  frontend/emit/src/test/resources/m2/ (frontend/emit/src/test/resources/m2/m2-branch.fixpoint.Bridge.lean): the keys of its tasks changed, the others did not
+  tests/fixtures/review/M1-T1a/ (tests/fixtures/review/M1-T1a/Bools.java): the keys of its tasks changed, the others did not
+  tests/fixtures/review/M2-T1a/ (tests/fixtures/review/M2-T1a/Calls2.java): the keys of its tasks changed, the others did not
+  tests/fixtures/review/M3-T1a/ (tests/fixtures/review/M3-T1a/Calls.java): the keys of its tasks changed, the others did not
+  tests/fixtures/java/ (tests/fixtures/java/ownership/OwnAmbigIfJoin.java): the keys of its tasks changed, the others did not
+  tests/fixtures/kotlin/ (tests/fixtures/kotlin/ownership/OwnAmbigIfJoin.kt): the keys of its tasks changed, the others did not
+  STATUS.md (STATUS.md): the keys of its tasks changed, the others did not
+
+M3-T12 review: all checks pass (7 tasks, 12 roots, 15 Gradle runs)
+
+## review/M3-T12/run.sh --deep . (wall 55.9 s, user 27.2 s, sys 4.1 s; load 23.2 to 17.5)
+== 1. the build files and the tests' literals
+== 2. the probe in the checkout (/home/wenye/projects/codetrans/achates/wt/M5-T8-f1)
+  KEY :frontend:emit:deepTest 01853729bbb3078a7ea8f6d6e0cfe21c
+  KEY :frontend:emit:gateTest fba3c8e66e6185ddb3b657b4f4073e41
+  KEY :frontend:emit:test ada2108d2d53f36fd5e20514d9dc467a
+  KEY :frontend:lift:test debfd6a18c7aac82e599750521675e9e
+  KEY :frontend:structure:deepTest 8446565c4b0943be65c22691a4b97e22
+  KEY :frontend:structure:gateTest 28281964c5319c1e3d60d3d759288e10
+  KEY :frontend:structure:test d399a19f42c80fa50a247d21d392338d
+== 3. the same probe in a copy at another path
+  every key is the same at /tmp/tmp.<x>/copy
+== 4. each declared root changed in turn (in the copy)
+  docs/ir-spec.md (docs/ir-spec.md): the keys of its tasks changed, the others did not
+  lean/AchatesExec/ (lean/AchatesExec/Bridge/Json.lean): the keys of its tasks changed, the others did not
+  lean/AchatesExec.lean (lean/AchatesExec.lean): the keys of its tasks changed, the others did not
+  lean/lakefile.toml (lean/lakefile.toml): the keys of its tasks changed, the others did not
+  lean/lean-toolchain (lean/lean-toolchain): the keys of its tasks changed, the others did not
+  frontend/emit/src/test/resources/m2/ (frontend/emit/src/test/resources/m2/m2-branch.fixpoint.Bridge.lean): the keys of its tasks changed, the others did not
+  tests/fixtures/review/M1-T1a/ (tests/fixtures/review/M1-T1a/Bools.java): the keys of its tasks changed, the others did not
+  tests/fixtures/review/M2-T1a/ (tests/fixtures/review/M2-T1a/Calls2.java): the keys of its tasks changed, the others did not
+  tests/fixtures/review/M3-T1a/ (tests/fixtures/review/M3-T1a/Calls.java): the keys of its tasks changed, the others did not
+  tests/fixtures/java/ (tests/fixtures/java/ownership/OwnAmbigIfJoin.java): the keys of its tasks changed, the others did not
+  tests/fixtures/kotlin/ (tests/fixtures/kotlin/ownership/OwnAmbigIfJoin.kt): the keys of its tasks changed, the others did not
+  STATUS.md (STATUS.md): the keys of its tasks changed, the others did not
+== 5. --deep: the real test tasks of the three modules in the copy, against the build cache
+  :frontend:emit:test: key e2aac50765a6413303ea28db04f109ca, in the copy FROM-CACHE
+  :frontend:emit:gateTest: key ae1fb7988c2a5c34ae265278743bbff5, in the copy FROM-CACHE
+  :frontend:lift:test: key 09467c1298e2f7d53229bf0f501d4828, in the copy FROM-CACHE
+  :frontend:structure:test: key 3cf6fa0da12d4a5ac8a83bc86b3ad205, in the copy FROM-CACHE
+  :frontend:structure:gateTest: key 797becf18b30ddc6669dfdd2da781e60, in the copy FROM-CACHE
+  the copy's test results came from the build cache
+
+M3-T12 review: all checks pass (7 tasks, 12 roots, 17 Gradle runs)
+
+## main's deep-route checks (self_test, M5-mutdeep-f1) on tier_deep of a trial merge of main e1cbf1de (git merge-tree: fd67649f)
+## conflicts: docs/testing.md, plan/M5-tasks.md (text); scripts/gate.sh merges cleanly
+== AFFECTED=1
+AFFECTED=1: deep checks limited to what changed since self-test-revision.
+gradle deepTest (affected since self-test-revision) step deep_modules self-test-revision
+conformance --profile deep --affected step bin/achates conformance --ops all --affected --since self-test-revision --profile deep
+diff --profile deep --affected step bin/achates diff --method all --affected --since self-test-revision --profile deep
+generator at scale (nothing generated affected) skipped (AFFECTED)
+review fixtures, left-out paths and --deep skipped (AFFECTED)
+near-miss suite (50 programs, fresh seed) step bin/achates near-miss --seed <now> --count 50 --out build/near-miss-deep
+mutation analysis skipped (AFFECTED)
+real-world corpora skipped (M7)
+proof regression (make proofs) skipped (M8)
+rc=0
+== AFFECTED=0
+gradle deepTest (tag deep) step deep_all_modules
+conformance --profile deep step bin/achates conformance --ops all --profile deep
+diff --profile deep, fixtures + generated step bin/achates diff --method all --profile deep
+generator at scale (9999 programs, fresh seed) step bash scripts/gen-step.sh
+near-miss suite (50 programs, fresh seed) step bin/achates near-miss --seed <now> --count 50 --out build/near-miss-deep
+mutation analysis step bin/achates mutate --targets all --tier deep --report build/mutation-deep.md
+real-world corpora skipped (M7)
+proof regression (make proofs) skipped (M8)
+rc=0
+
+## make gate at 19d75c78 plus this round's set files (uncommitted), started 2026-10-10 ~13:37Z, 1-minute load 4.8 at start, 4.3 at end; make exit 2
+tier gate: step                              result          seconds    limit      cpu   factor   judged     throttled
+content hash of the checkout                 ok                  2.2        -        -
+install the achates command                  ok                  0.4   1795.2      0.4
+achates fixtures lint                        ok                  1.1   1792.9      0.9
+achates fixtures build                       ok                  3.1   1791.8      3.6
+achates fixtures list                        ok                  1.2   1788.6      1.2
+no forbidden keyword in AchatesExec          ok                  0.0   1787.3      0.0
+mutation runner self-test                    ok                  4.6   1787.2      4.5
+deep verdict judge self-test                 ok                  1.6   1782.5      1.9
+make check-promise                           ok                  0.0   1780.9      0.0
+lake build AchatesExec AchatesProof conformance ok                  0.1   1796.0      0.0
+gradle build                                 ok                  2.5   1793.0      0.8
+golden IR and Lean of the fixtures           ok                  4.9    797.4      3.9
+JDK model closure (35 roots)                 ok                  3.7    797.1      1.8
+make check-roles                             ok                  3.5    846.9      1.3
+review fixtures: M0-T3b                      ok (memoized)       0.0        -        -
+review fixtures: M0-T4                       ok (memoized)       0.0        -        -
+review fixtures: M0-T5                       ok                 55.6   1190.1     22.4     1.00     22.4   543/43491ms
+review fixtures: M0-T6                       ok (memoized)       0.0        -        -
+review fixtures: M1-S1                       ok                 84.4   1078.0     31.1     1.00     31.1   708/57891ms
+review fixtures: M1-S2                       ok (memoized)       0.0        -        -
+review fixtures: M1-T1a                      ok (memoized)       0.0        -        -
+review fixtures: M1-T1d                      ok                 41.7   1103.6     21.4     1.00     21.4   335/22109ms
+review fixtures: M1-T2                       ok                 38.1   1394.1     17.0     1.00     17.0   324/22027ms
+review fixtures: M1-T3                       ok (memoized)       0.0        -        -
+review fixtures: M1-T6                       ok                102.3   1586.8     37.5     1.00     37.5  979/112916ms
+review fixtures: M2-S1                       ok                 22.4    848.2     18.1     1.00     18.1   225/29675ms
+review fixtures: M2-T1a                      ok                 65.7   1297.4     31.3     1.00     31.3   611/57011ms
+review fixtures: M2-T1c                      ok                 23.8    870.8     11.4     1.00     11.4   239/29657ms
+review fixtures: M2-T1d                      ok                 43.6   1061.7     31.1     1.01     30.7   390/32234ms
+review fixtures: M2-T1e                      ok                 37.6   1177.4     25.1     1.00     25.1   368/31104ms
+review fixtures: M2-T2a                      ok                 35.6   1139.5     21.6     1.00     21.6   312/21824ms
+review fixtures: M2-T2b                      ok                 83.3   1589.1     30.7     1.00     30.7   805/97787ms
+review fixtures: M2-T3a                      ok (memoized)       0.0        -        -
+review fixtures: M2-T3b                      ok                 89.8   1484.1     43.5     1.00     43.5   773/78918ms
+review fixtures: M2-T6a                      ok                 56.7   1008.0     26.7     1.00     26.7   555/59631ms
+review fixtures: M3-D2spike                  ok                 83.4   1134.1     41.4     1.00     41.4   703/47218ms
+review fixtures: M3-R2                       ok                134.0   1723.4     49.7     1.00     49.7 1288/121727ms
+review fixtures: M3-S1                       ok                 32.4    933.3     20.8     1.00     20.8   324/37031ms
+review fixtures: M3-T11                      ok                 46.8   1125.2     18.3     1.00     18.3   380/21558ms
+review fixtures: M3-T12                      ok                 96.4   1419.1     18.6     1.00     18.6   670/42909ms
+review fixtures: M3-T13a                     ok                 68.6   1129.2     24.8     1.00     24.8   560/36803ms
+review fixtures: M3-T16b                     ok (memoized)       0.0        -        -
+review fixtures: M3-T18                      ok                  0.4    794.8      0.1     none      0.1       4/398ms
+review fixtures: M3-T1a                      ok                 58.5   1582.0     34.5     1.00     34.5   584/79730ms
+review fixtures: M3-T1c                      ok                 37.5    885.9     26.4     1.00     26.4   374/43332ms
+review fixtures: M3-T3a                      ok                 55.0   1637.3     24.1     1.00     24.0   537/46433ms
+review fixtures: M3-T3b                      ok                 59.8    993.3     37.5     1.00     37.5   586/64868ms
+review fixtures: M3-T3c                      ok                 81.3   1206.8     33.1     1.00     33.1   791/60977ms
+review fixtures: M3-T4a                      ok                136.3   1723.3     52.0     1.00     52.0 1311/123646ms
+review fixtures: M3-T6                       ok                 55.4    998.4     24.6     1.00     24.6   543/59614ms
+review fixtures: M4-F2                       ok                 13.2    810.9      6.4     1.00      6.4   132/12858ms
+review fixtures: M4-F4                       ok                 31.7    891.8     12.0     1.00     12.0   310/34218ms
+review fixtures: M4                          ok                 13.1    817.1      6.3     1.00      6.3   131/12589ms
+review fixtures: M4-T15a                     ok                 17.0    826.8      5.7     1.00      5.7   162/14406ms
+review fixtures: M4-T15b                     ok                 19.7    846.6      7.2     1.00      7.2   198/26837ms
+review fixtures: M4-T16b                     ok                 12.3    809.4      6.1     1.00      6.1   122/12046ms
+review fixtures: M4-T16c                     ok                 41.1    975.1     15.6     1.00     15.6   400/46286ms
+review fixtures: M4-T16d                     ok                 58.2   1418.1     25.4     1.00     25.4   445/29087ms
+review fixtures: M4-T1a                      ok                  8.1    803.6      3.9     none      3.9     82/8530ms
+review fixtures: M4-T1c                      ok                 13.6    823.0      6.2     1.00      6.2   128/11121ms
+review fixtures: M4-T1d                      ok                 45.7   1231.3     20.8     1.00     20.8   432/34142ms
+review fixtures: M4-T1e                      ok                 24.2    859.8      8.9     1.00      8.9   243/29956ms
+review fixtures: M4-T2a                      ok                 42.2   1050.5     16.1     1.00     16.1   342/28560ms
+review fixtures: M4-T2b                      ok                 91.8   1322.4     34.7     1.00     34.7   792/71121ms
+review fixtures: M4-T3a                      ok                 61.7   1060.4     25.1     1.00     25.1   530/43561ms
+review fixtures: M4-T3b                      ok                 17.8    835.1      7.2     1.00      7.2   170/18902ms
+review fixtures: M4-T4a                      ok                 87.1   1505.4     37.0     1.00     37.0   840/88153ms
+review fixtures: M4-T4b                      ok                 85.8   1723.2     39.6     1.00     39.6   819/80403ms
+review fixtures: M4-T6                       ok                 31.5    914.4     14.0     1.00     14.0   300/28275ms
+review fixtures: M4-T8e                      ok                103.6   1523.1     31.9     1.00     31.9  980/100001ms
+review fixtures: M5-cpubudget                ok (memoized)       0.0        -        -
+review fixtures: M5-deeprow-f1               ok                 42.2   1185.3     17.1     1.00     17.1   414/34350ms
+review fixtures: M5-diffmemo                 ok                 34.8    926.9     15.2     1.00     15.2   338/36822ms
+review fixtures: M5-F3a                      ok                 56.5    942.6     22.8     1.00     22.8   540/56671ms
+review fixtures: M5-F4                       ok                 35.4    882.7     13.5     1.00     13.5   353/41942ms
+review fixtures: M5-t0warm                   ok                 19.8    843.2      2.7     1.00      2.7   198/26978ms
+review fixtures: M5-T10a                     ok                 92.9   1359.5     24.2     1.00     24.2   652/47712ms
+review fixtures: M5-T1a                      ok                 42.5   1017.9     17.5     1.00     17.5   373/33414ms
+review fixtures: M5-T1b                      ok                 11.9    809.3      5.7     1.00      5.7   119/11818ms
+review fixtures: M5-T1c                      ok                 52.8   1230.4     25.4     1.00     25.4   501/38297ms
+review fixtures: M5-T1d-d3                   ok                 36.4    951.1     15.2     1.00     15.2   351/39113ms
+review fixtures: M5-T1-f2                    ok                 29.6    900.6     11.9     1.00     11.9   279/25764ms
+review fixtures: M5-T2a                      ok                 76.0   1266.3     29.2     1.00     29.2   730/65793ms
+review fixtures: M5-T2b                      ok (memoized)       0.0        -        -
+review fixtures: M5-T2d                      ok                 14.5    825.6      6.4     1.00      6.4   136/11829ms
+review fixtures: M5-T7b                      ok                  0.1    795.2      0.0     none      0.0       2/196ms
+review fixtures: M5-T8-f1                    ok                  6.7    933.8      3.6     none      3.6     68/6519ms
+build of generated code                      ok                109.4   1723.4     71.6
+conformance --profile quick                  ok                 13.2   1142.8      6.9
+determinism check (extract, lean twice, cmp) ok                111.8   1409.5     39.0
+near-miss quick (11 programs, all compilers) ok                  2.8    796.8      1.4
+diff --profile quick, fixtures + generated   ok                203.9   1613.8    132.9
+evidence --all                               ok                148.6   1355.8    105.8
+coverage rule (achates coverage)             ok                  3.1   1787.3      1.7
+licenses of the public fixtures (achates licenses check) ok                  7.0   1787.3      4.3
+review fixtures: M1-T4b                      ok (memoized)       0.0        -        -
+review fixtures: M3-T2                       ok (memoized)       0.0        -        -
+gradle daemons                               accounting            -        -      4.4
+the gate's own shell                         accounting            -        -    149.7
+Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=200000 100000
+total FAILED, over budget wall=1015.9 budget=600 limit=1800.0 C=1857.0 f=1.00 judged=1857.0 Q=200000/100000 S=1200.0 (wall over the budget)

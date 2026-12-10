@@ -1,0 +1,42 @@
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -254,11 +254,25 @@
+                 firstStore.putIfAbsent(new SlotKey(slot, op == Opcodes.ISTORE ? Ir.Type.I : Ir.Type.J), i);
+             } else if (op == Opcodes.ASTORE) {
+                 int store = i;
+-                storedReferenceType(i, slot).ifPresent(type -> firstStore.putIfAbsent(new SlotKey(slot, type), store));
++                storedReferenceType(i, slot).ifPresent(type -> {
++                    firstStore.putIfAbsent(new SlotKey(slot, type), store);
++                    try { for (Ir.Type d : injections(slot, type)) firstStore.putIfAbsent(new SlotKey(slot, d), store); }
++                    catch (LiftFailure e) { throw new IllegalStateException(e); }
++                });
+             }
+         }
+     }
+ 
++    /** PROTOTYPE (review M6-T4c F1): the node types of the slot that a class value stored into it flows into (L30's injection). */
++    private List<Ir.Type> injections(int slot, Ir.Type type) throws LiftFailure {
++        List<Ir.Type> out = new ArrayList<>();
++        if (!(type instanceof Ir.ClassType c) || !world.objects()) return out;
++        for (Ir.Type d : slotReferences.getOrDefault(slot, Set.of())) {
++            if (d instanceof Ir.ClassType n && !n.equals(c) && world.trees().below(world, World.internal(c.name()), World.internal(n.name()))) out.add(d);
++        }
++        return out;
++    }
++
+     /**
+      * The array or class type of the local that the {@code astore} at instruction {@code i} assigns, when it assigns one (L22): the type of
+      * the entry it stores, or, for a {@code null}, the one array or class type that the slot has in the method. A {@code null} stored to a
+@@ -1243,6 +1257,12 @@
+             materializeReading(name);
+         }
+         out.add(new Ir.Assign(name, typed.expr, line()));
++        for (Ir.Type d : injections(slot, type.get())) {
++            boolean there = variables.containsKey(new SlotKey(slot, d));
++            String other = variable(i, slot, d, "an injection into slot " + slot + " as " + d);
++            if (there) materializeReading(other);
++            out.add(new Ir.Assign(other, new Ir.Load(new Ir.LocalPlace(name)), line()));
++        }
+     }
+ 
+     /**

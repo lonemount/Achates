@@ -1,0 +1,42 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "dcf914f84eff4d770b422636d964f710adb00537d2506af2614f32ee03896df6",
+  "methods": [
+    {
+      "id": "ownership.MutualBoundCheckedDivAtKt#a(III[I)I",
+      "lean": "ownership.MutualBoundCheckedDivAtKt.a",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedDivAtKt#b(III[I)I"],
+      "hazards": ["division"]
+    },
+    {
+      "id": "ownership.MutualBoundCheckedDivAtKt#b(III[I)I",
+      "lean": "ownership.MutualBoundCheckedDivAtKt.b",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedDivAtKt#a(III[I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.MutualBoundCheckedDivAtKt#entry(III[I)I",
+      "lean": "ownership.MutualBoundCheckedDivAtKt.entry",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.MutualBoundCheckedDivAtKt#a(III[I)I"],
+      "hazards": []
+    }
+  ]
+}

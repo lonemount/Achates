@@ -1,0 +1,35 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -335,5 +335,5 @@
+                     }
+                     Scanned callee = run.get(site.callee());
+-                    achates.ir.JdkModels.Row row = world.objects() && callee == null ? achates.ir.JdkModels.lookup(site.callee()) : null;
++                    achates.ir.JdkModels.Row row = world.objects() && callee == null ? Calls.unlistedRow(site.callee()) : null;
+                     boolean external = row != null && !site.instance() && !site.itf();
+                     if (external && row.arraycopy()) {
+diff --git a/frontend/lift/src/main/java/achates/lift/Calls.java b/frontend/lift/src/main/java/achates/lift/Calls.java
+--- a/frontend/lift/src/main/java/achates/lift/Calls.java
++++ b/frontend/lift/src/main/java/achates/lift/Calls.java
+@@ -50,4 +50,21 @@
+     }
+
++    static achates.ir.JdkModels.Row unlistedRow(String id) {
++        var listed = achates.ir.JdkModels.lookup(id);
++        if (listed != null) return listed;
++        int split = id.indexOf('#');
++        if (split < 0 || !java.util.Set.of("java.lang.Math", "java.lang.Integer", "java.lang.Long", "java.util.Arrays").contains(id.substring(0, split))) return null;
++        String descriptor = id.substring(id.indexOf('('));
++        java.util.List<achates.ir.Ir.Type> params = new java.util.ArrayList<>();
++        for (Type type : Type.getArgumentTypes(descriptor)) {
++            var ir = achates.ir.Ir.Type.of(type.getDescriptor());
++            if (ir.isEmpty() || !(ir.get() instanceof achates.ir.Ir.Prim) && !(ir.get() instanceof achates.ir.Ir.ArrayType)) return null;
++            params.add(ir.get());
++        }
++        var ret = achates.ir.Ir.Type.of(Type.getReturnType(descriptor).getDescriptor());
++        if (ret.isEmpty()) return null;
++        return new achates.ir.JdkModels.Row(id, params, ret.get(), "Jdk.Math.abs_i", java.util.List.of(), java.util.List.of(id));
++    }
++
+     /** The class of the three Kotlin functions that test for {@code null} (L29). */
+     static final String INTRINSICS = "kotlin/jvm/internal/Intrinsics";

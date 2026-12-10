@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "achates-ir/0.1",
+  "description": "The shape rules of docs/ir-spec.md (V-SYN-2, V-SYN-3, V-KIND-1, V-DOC-1, V-CMP-1, V-METH-1, V-TYP-1 as far as the spelling of a type goes, V-ID-1, V-NAME-1 and V-CONST-1 as far as a pattern goes, V-CLS-1 as far as the members of a class record go, V-COND-1 and V-NULL-1 as far as the operation goes, V-SWITCH-1 as far as the spelling of a key goes, V-CALL-3 as far as the spelling of a dispatch goes, V-RSN-1, V-RSN-3, V-RSN-4). The semantic rules (V-FLAG-1 slot/compiler restrictions, types, uses, guards, order, signature, labels, outlines, nesting, calls, the records of classes and what names them, the heap rules V-ELEM-1, V-HEAP-1, V-NN-1, V-IDX-1, V-NEW-1, V-STORE-1, V-FIELD-1, V-NEW-2, V-THROW-1, V-CLS-2) are the validator's. Where this file and the spec differ, the spec wins.",
+  "type": "object",
+  "required": ["schema", "methods"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "achates-ir/0.1"},
+    "methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"oneOf": [{"$ref": "#/$defs/liftedMethod"}, {"$ref": "#/$defs/refusedMethod"}]}
+    },
+    "classes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/classRecord"}},
+    "constants": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/constantRecord"}}
+  },
+  "$defs": {
+    "constantType": {"type": "string", "pattern": "^\\[{0,255}[ZBSCIJ]$"},
+    "scalarString": {"type": "string", "pattern": "^(0|-?[1-9][0-9]*)$"},
+    "constantRecord": {"oneOf": [
+      {"type":"object","required":["class","name","type","value"],"additionalProperties":false,
+       "properties":{"class":{"$ref":"#/$defs/className"},"name":{"$ref":"#/$defs/memberName"},"type":{"enum":["Z","B","S","C","I","J"]},"value":{"$ref":"#/$defs/scalarString"}}},
+      {"type":"object","required":["class","name","type","root","arrays"],"additionalProperties":false,
+       "properties":{"class":{"$ref":"#/$defs/className"},"name":{"$ref":"#/$defs/memberName"},"type":{"$ref":"#/$defs/arrayType"},"root":{"type":"integer","minimum":0,"maximum":2147483647},"arrays":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/constantArray"}}}}
+    ]},
+    "constantArray": {"type":"object","required":["id","type","elements"],"additionalProperties":false,
+      "properties":{"id":{"type":"integer","minimum":0,"maximum":2147483647},"type":{"$ref":"#/$defs/arrayType"},"elements":{"type":"array","maxItems":2147483647,"items":{"oneOf":[{"$ref":"#/$defs/scalarString"},{"type":"integer","minimum":0,"maximum":2147483647}]}}}},
+    "staticPlace": {"type":"object","required":["k","class","name","type"],"additionalProperties":false,
+      "properties":{"k":{"const":"static"},"class":{"$ref":"#/$defs/className"},"name":{"$ref":"#/$defs/memberName"},"type":{"$ref":"#/$defs/constantType"}}},
+    "id": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u0020\\u007f.;\\[/#()<>\"\\\\]+(\\.[^\\u0000-\\u0020\\u007f.;\\[/#()<>\"\\\\]+)*#([^\\u0000-\\u0020\\u007f.;\\[/#()<>\"\\\\]+|<init>|<clinit>)\\((\\[{0,255}([ZBCSIJFD]|L[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\]+(/[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\]+)*;))*\\)(V|\\[{0,255}([ZBCSIJFD]|L[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\]+(/[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\]+)*;))$"
+    },
+    "compiler": {"enum": ["javac", "ecj", "kotlinc", "assembler"]},
+    "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+    "className": {"type": "string", "pattern": "^[^\\u0000-\\u0020\\u007f.;\\[/#()<>\"\\\\]+(\\.[^\\u0000-\\u0020\\u007f.;\\[/#()<>\"\\\\]+)*$"},
+    "fieldDescriptor": {"type": "string", "pattern": "^\\[{0,255}([ZBCSIJFD]|L[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+(/[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+)*;)$"},
+    "memberName": {"type": "string", "pattern": "^[^\\u0000-\\u0020\\u007f.;\\[/#()<>\"\\\\]+$"},
+    "paramType": {"type": "string", "pattern": "^(\\[{0,255}[ZBSCIJ]|L[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+(/[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+)*;)$"},
+    "retType": {"type": "string", "pattern": "^(V|\\[{0,255}[ZBSCIJ]|L[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+(/[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+)*;)$"},
+    "localType": {"type": "string", "pattern": "^(I|J|\\[{1,255}[ZBSCIJ]|L[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+(/[^\\u0000-\\u0020\\u007f.;\\[#()<>\"\\\\/]+)*;)$"},
+    "dispatch": {"enum": ["exact", "cha"]},
+    "flag": {"type": "boolean"},
+    "line": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "offset": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "classRecord": {
+      "type": "object",
+      "dependentRequired": {"sealed": ["permitted"], "permitted": ["sealed"]},
+      "required": ["name", "kind", "super", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/className"},
+        "kind": {"enum": ["final", "class", "abstract", "interface"]},
+        "super": {"$ref": "#/$defs/className"},
+        "fields": {"type": "array", "items": {"$ref": "#/$defs/fieldRecord"}},
+        "sealed": {"const": true},
+        "permitted": {"type": "array", "items": {"$ref": "#/$defs/className"}}
+      }
+    },
+    "fieldRecord": {
+      "type": "object",
+      "required": ["name", "type", "final", "nullable", "unsigned"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/memberName"},
+        "type": {"$ref": "#/$defs/fieldDescriptor"},
+        "final": {"type": "boolean"},
+        "nullable": {"$ref": "#/$defs/flag"},
+        "unsigned": {"$ref": "#/$defs/flag"}
+      }
+    },
+    "liftedMethod": {
+      "type": "object",
+      "required": ["id", "compiler", "params", "ret", "locals", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "compiler": {"$ref": "#/$defs/compiler"},
+        "params": {"type": "array", "items": {"$ref": "#/$defs/param"}},
+        "ret": {"$ref": "#/$defs/ret"},
+        "locals": {"type": "array", "items": {"$ref": "#/$defs/local"}},
+        "body": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stmt"}},
+        "outlines": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/outline"}}
+      }
+    },
+    "refusedMethod": {
+      "type": "object",
+      "required": ["id", "compiler", "refused"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "compiler": {"$ref": "#/$defs/compiler"},
+        "refused": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/reason"}}
+      }
+    },
+    "param": {
+      "type": "object",
+      "required": ["name", "type", "nullable", "unsigned"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "type": {"$ref": "#/$defs/paramType"},
+        "nullable": {"$ref": "#/$defs/flag"},
+        "unsigned": {"$ref": "#/$defs/flag"},
+        "kind": {"const": "marker"}
+      }
+    },
+    "ret": {
+      "type": "object",
+      "required": ["type", "nullable", "unsigned"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"$ref": "#/$defs/retType"},
+        "nullable": {"$ref": "#/$defs/flag"},
+        "unsigned": {"$ref": "#/$defs/flag"}
+      }
+    },
+    "local": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "properties": {"name": {"$ref": "#/$defs/name"}, "type": {"$ref": "#/$defs/localType"}}
+    },
+    "reason": {
+      "dependentRequired": {"line": ["at"]},
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"const": "CTOR_EARLY_STORE"},
+            "detail": {"type": "string", "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"enum": ["UNSUPPORTED_INSN", "FLOAT", "UNSUPPORTED_TYPE"]},
+            "detail": {"type": "string", "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"},
+            "at": {"$ref": "#/$defs/offset"},
+            "line": {"$ref": "#/$defs/line"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["code"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"enum": ["INVOKEDYNAMIC", "EXCEPTION_HANDLER", "MONITOR", "VERIFIER_CHOICE"]},
+            "at": {"$ref": "#/$defs/offset"},
+            "line": {"$ref": "#/$defs/line"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["code", "detail", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"const": "UNKNOWN_EXTERNAL"},
+            "detail": {"$ref": "#/$defs/id"},
+            "at": {"$ref": "#/$defs/offset"},
+            "line": {"$ref": "#/$defs/line"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["code", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"enum": ["IRREDUCIBLE_CFG", "NULL_ELEMENTS", "IDENTITY", "MUTABLE_STATIC", "STATIC_ARRAY_WRITE", "UNRESOLVED_DISPATCH", "CLINIT_SIDE_EFFECT"]},
+            "at": {"$ref": "#/$defs/offset"},
+            "line": {"$ref": "#/$defs/line"}
+          }
+        }
+      ]
+    },
+    "stmt": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["k", "local", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "k": {"const": "assign"},
+            "local": {"$ref": "#/$defs/name"},
+            "value": {"oneOf": [{"$ref": "#/$defs/expr"}, {"$ref": "#/$defs/callNode"}]},
+            "narrow": {"const": true},
+            "line": {"$ref": "#/$defs/line"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "divisor"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "check.divisor"}, "divisor": {"$ref": "#/$defs/expr"}, "line": {"$ref": "#/$defs/line"}}
+        },
+        {
+          "type": "object",
+          "required": ["k"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "return"}, "value": {"$ref": "#/$defs/expr"}, "line": {"$ref": "#/$defs/line"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "place", "value"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "store"}, "place": {"oneOf": [{"$ref": "#/$defs/elemPlace"}, {"$ref": "#/$defs/fieldPlace"}]}, "value": {"$ref": "#/$defs/expr"}, "line": {"$ref": "#/$defs/line"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "class"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "throw"}, "class": {"$ref": "#/$defs/className"}, "line": {"$ref": "#/$defs/line"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "place"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "check.nonnull"}, "place": {"$ref": "#/$defs/place"}, "line": {"$ref": "#/$defs/line"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "array", "index"],
+          "additionalProperties": false,
+          "properties": {
+            "k": {"const": "check.index"},
+            "array": {"$ref": "#/$defs/place"},
+            "index": {"$ref": "#/$defs/expr"},
+            "line": {"$ref": "#/$defs/line"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "length"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "check.newsize"}, "length": {"$ref": "#/$defs/expr"}, "line": {"$ref": "#/$defs/line"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "target", "args"],
+          "additionalProperties": false,
+          "properties": {
+            "target": {"$ref": "#/$defs/id"},
+            "args": {"type": "array", "items": {"$ref": "#/$defs/expr"}},
+            "dispatch": {"$ref": "#/$defs/dispatch"},
+            "line": {"$ref": "#/$defs/line"},
+            "k": {"const": "call"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "cond", "then", "else"],
+          "additionalProperties": false,
+          "properties": {
+            "cond": {"$ref": "#/$defs/cond"},
+            "then": {"type": "array", "items": {"$ref": "#/$defs/stmt"}},
+            "else": {"type": "array", "items": {"$ref": "#/$defs/stmt"}},
+            "line": {"$ref": "#/$defs/line"},
+            "k": {"const": "if"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "selector", "cases", "default"],
+          "additionalProperties": false,
+          "properties": {
+            "selector": {"$ref": "#/$defs/expr"},
+            "cases": {"type": "array", "items": {"$ref": "#/$defs/case"}},
+            "default": {"type": "array", "items": {"$ref": "#/$defs/stmt"}},
+            "line": {"$ref": "#/$defs/line"},
+            "k": {"const": "switch"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "id", "body"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {"$ref": "#/$defs/label"},
+            "body": {"type": "array", "items": {"$ref": "#/$defs/stmt"}},
+            "k": {"const": "loop"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "id", "body"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {"$ref": "#/$defs/label"},
+            "body": {"type": "array", "items": {"$ref": "#/$defs/stmt"}},
+            "k": {"const": "block"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "target"],
+          "additionalProperties": false,
+          "properties": {"target": {"$ref": "#/$defs/label"}, "k": {"const": "break"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "target"],
+          "additionalProperties": false,
+          "properties": {"target": {"$ref": "#/$defs/label"}, "k": {"const": "continue"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "outline"],
+          "additionalProperties": false,
+          "properties": {"outline": {"$ref": "#/$defs/label"}, "k": {"const": "outlined"}}
+        }
+      ]
+    },
+    "localPlace": {
+      "type": "object",
+      "required": ["k", "name"],
+      "additionalProperties": false,
+      "properties": {"k": {"const": "local"}, "name": {"$ref": "#/$defs/name"}}
+    },
+    "elemPlace": {
+      "type": "object",
+      "required": ["k", "array", "index"],
+      "additionalProperties": false,
+      "properties": {"k": {"const": "elem"}, "array": {"$ref": "#/$defs/place"}, "index": {"$ref": "#/$defs/expr"}}
+    },
+    "fieldPlace": {
+      "type": "object",
+      "required": ["k", "base", "class", "name"],
+      "additionalProperties": false,
+      "properties": {"k": {"const": "field"}, "base": {"$ref": "#/$defs/place"}, "class": {"$ref": "#/$defs/className"}, "name": {"$ref": "#/$defs/memberName"}}
+    },
+    "place": {"oneOf": [{"$ref": "#/$defs/localPlace"}, {"$ref": "#/$defs/elemPlace"}, {"$ref": "#/$defs/fieldPlace"}, {"$ref": "#/$defs/staticPlace"}]},
+    "expr": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["k", "class", "arg"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "test"}, "class": {"$ref": "#/$defs/className"}, "arg": {"$ref": "#/$defs/expr"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "type", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "k": {"const": "const"},
+            "type": {"$ref": "#/$defs/localType"},
+            "value": {"type": "string", "pattern": "^(0|-?[1-9][0-9]*|null)$"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "place"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "load"}, "place": {"$ref": "#/$defs/place"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "array"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "alen"}, "array": {"$ref": "#/$defs/place"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "class"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "new"}, "class": {"$ref": "#/$defs/className"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "type", "length"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "newarray"}, "type": {"$ref": "#/$defs/arrayType"}, "length": {"$ref": "#/$defs/expr"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "type", "lengths"],
+          "additionalProperties": false,
+          "properties": {
+            "k": {"const": "multianewarray"},
+            "type": {"$ref": "#/$defs/arrayType"},
+            "lengths": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/expr"}}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "op", "arg"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "unop"}, "op": {"enum": ["ineg", "lneg"]}, "arg": {"$ref": "#/$defs/expr"}}
+        },
+        {
+          "type": "object",
+          "required": ["k", "op", "arg"],
+          "additionalProperties": false,
+          "properties": {
+            "k": {"const": "conv"},
+            "op": {"enum": ["i2l", "l2i", "i2b", "i2s", "i2c", "ofBool", "ofByte", "ofShort", "ofChar", "toBool", "toByte", "toShort", "toChar"]},
+            "arg": {"$ref": "#/$defs/expr"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "op", "left", "right"],
+          "additionalProperties": false,
+          "properties": {
+            "k": {"const": "binop"},
+            "op": {
+              "enum": [
+                "iadd",
+                "isub",
+                "imul",
+                "idiv",
+                "irem",
+                "iand",
+                "ior",
+                "ixor",
+                "ishl",
+                "ishr",
+                "iushr",
+                "ladd",
+                "lsub",
+                "lmul",
+                "ldiv",
+                "lrem",
+                "land",
+                "lor",
+                "lxor",
+                "lshl",
+                "lshr",
+                "lushr",
+                "lcmp"
+              ]
+            },
+            "left": {"$ref": "#/$defs/expr"},
+            "right": {"$ref": "#/$defs/expr"}
+          }
+        }
+      ]
+    },
+    "arrayType": {"type": "string", "pattern": "^\\[{1,255}[ZBSCIJ]$"},
+    "label": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "outline": {
+      "type": "object",
+      "required": ["id", "body"],
+      "additionalProperties": false,
+      "properties": {"id": {"$ref": "#/$defs/label"}, "body": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stmt"}}}
+    },
+    "callNode": {
+      "type": "object",
+      "required": ["k", "target", "args"],
+      "additionalProperties": false,
+      "properties": {
+        "target": {"$ref": "#/$defs/id"},
+        "args": {"type": "array", "items": {"$ref": "#/$defs/expr"}},
+        "dispatch": {"$ref": "#/$defs/dispatch"},
+        "k": {"const": "call"}
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": ["keys", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "keys": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(0|-?[1-9][0-9]*)$"}},
+        "body": {"type": "array", "items": {"$ref": "#/$defs/stmt"}}
+      }
+    },
+    "cond": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["k", "op", "left", "right"],
+          "additionalProperties": false,
+          "properties": {
+            "op": {"enum": ["icmpeq", "icmpne", "icmplt", "icmpge", "icmpgt", "icmple"]},
+            "left": {"$ref": "#/$defs/expr"},
+            "right": {"$ref": "#/$defs/expr"},
+            "k": {"const": "cmp"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["k", "op", "arg"],
+          "additionalProperties": false,
+          "properties": {"k": {"const": "nullcmp"}, "op": {"enum": ["isnull", "notnull"]}, "arg": {"$ref": "#/$defs/expr"}}
+        }
+      ]
+    }
+  }
+}

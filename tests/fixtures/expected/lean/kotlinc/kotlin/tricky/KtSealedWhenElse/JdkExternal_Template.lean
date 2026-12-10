@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtSealedWhenElseKt#eqEmpty(Ltricky/Shape;)I at=10 line=115
+-- model: user supplies receiver, types, reads and writes

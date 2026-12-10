@@ -1,0 +1,12 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java b/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
+--- a/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
++++ b/frontend/emit/src/main/java/achates/emit/ConstantEmitter.java
+@@ -43,7 +43,7 @@
+                     // Child ids precede their parents. Each node has its own declaration, including empty nodes.
+                     for (Ir.ConstantArray a : array.arrays()) {
+                         StringJoiner elements = new StringJoiner(", ");
+-                        for (Ir.ConstantElement element : a.elements()) {
++                        for (Ir.ConstantElement element : a.elements().reversed()) {
+                             elements.add(switch (element) {
+                                 case Ir.ScalarElement s -> scalar((Ir.Prim) a.type().element(), s.value());
+                                 case Ir.ArrayElement child -> SOME + LeanNames.ROOT + node(key, child.id());

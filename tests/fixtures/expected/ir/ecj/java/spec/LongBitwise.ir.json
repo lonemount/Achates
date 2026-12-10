@@ -1,0 +1,158 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.LongBitwise#and(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":14}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#andInt(JI)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"b"}}}},"line":22}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#andNot(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"binop","op":"lxor","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"J","value":"-1"}}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#maskHigh32(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"-4294967296"}},"line":20}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#maskLow32(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"4294967295"}},"line":19}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#mixed(JJJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false},
+        {"name":"c","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lor","left":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"binop","op":"lxor","left":{"k":"binop","op":"land","left":{"k":"binop","op":"lxor","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"-1"}},"right":{"k":"load","place":{"k":"local","name":"c"}}},"right":{"k":"binop","op":"lor","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"load","place":{"k":"local","name":"c"}}}}},"line":25}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#not(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lxor","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"-1"}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#or(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lor","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":15}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#orInt(IJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lor","left":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"a"}}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":23}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#setSign(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lor","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"-9223372036854775808"}},"line":21}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#xor(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lxor","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.LongBitwise#xorInt(JI)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"lxor","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"b"}}}},"line":24}
+      ]
+    }
+  ]
+}

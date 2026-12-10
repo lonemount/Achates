@@ -1,0 +1,128 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "ad28791d87307b1240a26a954c9adb2b60e5751544e3a770739f5def0bcdd5cf",
+  "methods": [
+    {
+      "id": "tricky.ObjectBuilderStyle#build()Ltricky/Span;",
+      "lean": "tricky.ObjectBuilderStyle.build",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.Span#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#fluentLow(I)Ltricky/ObjectBuilderStyle;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":100}
+      ]
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#fluentRange(II)Ltricky/ObjectBuilderStyle;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"tricky.ObjectBuilderStyle#fluentLow(I)Ltricky/ObjectBuilderStyle;","line":103}
+      ]
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#high(I)V",
+      "lean": "tricky.ObjectBuilderStyle.high",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#low(I)V",
+      "lean": "tricky.ObjectBuilderStyle.low",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#mark(II)V",
+      "lean": "tricky.ObjectBuilderStyle.mark",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#range(II)V",
+      "lean": "tricky.ObjectBuilderStyle.range",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectBuilderStyle#high(I)V","tricky.ObjectBuilderStyle#low(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#run(IIII)I",
+      "lean": "tricky.ObjectBuilderStyle.run",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"value","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["tricky.ObjectBuilderStyle#mark(II)V","tricky.ObjectBuilderStyle#range(II)V","tricky.ObjectBuilderStyle#width()I"],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#snapshot()[I",
+      "lean": "tricky.ObjectBuilderStyle.snapshot",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.ObjectBuilderStyle#width()I",
+      "lean": "tricky.ObjectBuilderStyle.width",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "tricky.Span#<init>(II)V",
+      "lean": "tricky.Span.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

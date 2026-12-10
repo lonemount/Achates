@@ -1,0 +1,35 @@
+== 1. F1: a broken module-info
+fixtures dump, without the broken module-info.class in the unit's directory: exit 0; 1 document(s), 1 manifest(s), 5 module(s), 0 error(s) written to build/g3r2-rx2/root/dump-without, milestone M6
+fixtures dump, with the broken module-info.class in the unit's directory: exit 1; java.lang.IllegalStateException: pipeline aborted
+   Caused by: achates.lift.LiftFailure: class path: the class path cannot be read: the class file cannot be read: module-info
+   Caused by: java.io.IOException: the class file cannot be read: module-info
+   Caused by: achates.lift.LiftFailure: module-info: the class file cannot be read: CF2: duplicate field x:I
+x-module-info-cf2: extract exit 1 (pipeline aborted; innermost: Caused by: achates.lift.ClassFiles$Malformed: CF2: duplicate field x:I); scan exit 0
+x-p-module-info-cf2: extract exit 1 (pipeline aborted; innermost: Caused by: achates.lift.ClassFiles$Malformed: CF2: duplicate field x:I); scan exit 0
+x-module-descriptor-53-cf4: extract exit 1 (pipeline aborted; innermost: Caused by: achates.lift.ClassFiles$Malformed: CF4: attribute NestHost in CLASS at 53.0 predates 55.0); scan exit 0
+== 2. F1: a legal module descriptor beside a fixture class, and CONSTANT_Module outside one
+classes [p.W]: failure null, seen 1
+classes [module-info, p.W]: failure could not run: java.lang.NoClassDefFoundError: module-info is not a class because access_flag ACC_MODULE is set, seen 1
+52 tag 19 unused: java.lang.ClassFormatError: Unknown constant tag 19 in class file p/T52false
+52 with Module attribute: java.lang.ClassFormatError: Unknown constant tag 19 in class file p/T52true
+53 tag 19 unused: java.lang.ClassFormatError: Unknown constant tag 19 in class file p/T53false
+53 with Module attribute: java.lang.ClassFormatError: Unknown constant tag 19 in class file p/T53true
+61 tag 19 unused: java.lang.ClassFormatError: Unknown constant tag 19 in class file p/T61false
+61 with Module attribute: java.lang.ClassFormatError: Unknown constant tag 19 in class file p/T61true
+== 3. F2: review/M5-T1-f2's Probe1f2, control and UD1
+control: exit 0, 63 ok, 0 FAIL, 3 note line(s)
+   the summary is expected/summary.txt
+ud1: exit 0, 63 ok, 0 FAIL, 0 note line(s)
+   the summary differs from expected/summary.txt:
+   -mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4174 parsed by both, 4082 stopped by both, 159 accepted by the second reading that ASM alone cannot read, 19 stopped under another rule than the second reading's first, 0 judged otherwise
+   +mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4174 parsed by both, 4082 stopped by both, 159 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+   control: note mutation javac11:q/Shapes$Nested.class #6: the second reading's first is Verdict[kind=CF1, detail=CONSTANT_Utf8 #29], the product stops: x.M#*: the class file cannot be read: a structure is cut short or its lengths are incons
+   control: note mutation javac11:q/Shapes$Nested.class #43: the second reading's first is Verdict[kind=CF1, detail=CONSTANT_Utf8 #13], the product stops: x.M#*: the class file cannot be read: a structure is cut short or its lengths are incon
+   control: note mutation javac17:q/Shapes$Inner.class #30: the second reading's first is Verdict[kind=CF1, detail=CONSTANT_Utf8 #6], the product stops: x.M#*: the class file cannot be read: a structure is cut short or its lengths are inconsi
+== 4. O1: which loader failures HotSpot wraps in a LinkageError
+define, super's loadClass throws ISE: IllegalStateException(the reader failed during a link) <- 
+link (findStatic), verifier's loadClass throws ISE: IllegalStateException(the reader failed during a link) <- 
+link at 49 (old verifier), loadClass throws ISE: IllegalStateException(the reader failed during a link) <- 
+define, super's loadClass throws CNFE(cause ISE): NoClassDefFoundError(p/B) <- ClassNotFoundException(p.B) <- IllegalStateException(the reader failed during a link) <- 
+link (findStatic), verifier's loadClass throws CNFE(cause ISE): IllegalAccessException(no such method: p.C.achates;link()void/invokeStatic) <- NoClassDefFoundError(p/D) <- ClassNotFoundException(p.D) <- IllegalStateException(the reader failed during a link) <- 
+link at 49 (old verifier), loadClass throws CNFE(cause ISE): IllegalAccessException(no such method: p.C.achates;link()void/invokeStatic) <- NoClassDefFoundError(p/D) <- ClassNotFoundException(p.D) <- IllegalStateException(the reader failed during a link) <- 

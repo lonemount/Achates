@@ -1,0 +1,138 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "813aeaa73bc4f6b4a8d9f8a2cb41d780ad34fa52ffc0f869f4041ec110aabb91",
+  "methods": [
+    {
+      "id": "spec.CallPrivate#<init>(I)V",
+      "lean": "spec.CallPrivate.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivate#addBumped(I)V",
+      "lean": "spec.CallPrivate.addBumped",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallPrivate#bump(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivate#bump(I)V",
+      "lean": "spec.CallPrivate.bump",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivate#twice()I",
+      "lean": "spec.CallPrivate.twice",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivate#viaTwice()I",
+      "lean": "spec.CallPrivate.viaTwice",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallPrivate#twice()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivate$Inner#<init>(I)V",
+      "lean": "spec.«CallPrivate$Inner».new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivate$Inner#open()I",
+      "lean": "spec.«CallPrivate$Inner».«open»",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallPrivate$Inner#secret()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivate$Inner#secret()I",
+      "lean": "spec.«CallPrivate$Inner».secret",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivateKt#callSq(I)I",
+      "lean": "spec.CallPrivateKt.callSq",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallPrivateKt#sq(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivateKt#sq(I)I",
+      "lean": "spec.CallPrivateKt.sq",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallPrivateKt#staticCaller(Lspec/CallPrivate;)I",
+      "lean": "spec.CallPrivateKt.staticCaller",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallPrivate#viaTwice()I"],
+      "hazards": []
+    }
+  ]
+}

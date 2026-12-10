@@ -1,0 +1,63 @@
+# M6-T1c round 1: the CLI install gives kotlinc, the reader (kotlin-0.1.0.jar with the pinned kotlin-metadata-jvm), the assembler,
+# kotlin-stdlib and `achates extract`; the probes are this directory's.
+cli
+
+# Check 4 (tools/goldens1c.py): every IR golden, against expected/flags-fx.tsv.
+path tests/fixtures/expected/ir
+
+# Check 5: review/M6-T5's assembler driver, compiled with the tools.
+path tests/fixtures/review/M6-T5/tools/Asm5.java
+
+# Check 7 (round 3): the text's reading of docs/naming.md's M6 entries, review/M4-T4a's Reemit4 driven by review/M3-T4a's Flow, with
+# what they compile with (as review/M3-T4a declares them).
+path tests/fixtures/review/M2-T1a/tools/Spec2.java
+path tests/fixtures/review/M1-S1/tools/Reemit.java
+path tests/fixtures/review/M2-T6a/tools/Reemit2.java
+path tests/fixtures/review/M4-T4a/tools/Reemit4.java
+path tests/fixtures/review/M1-S1/tools/m4/ObjectsBlocks.java
+path tests/fixtures/review/M3-T4a/tools/Reemit3.java
+path tests/fixtures/review/M3-T4a/tools/Flow.java
+path tests/fixtures/review/M3-T4a/tools/CheckerFacts.java
+path frontend/emit/src/main/resources/achates/emit/lean-reserved.txt
+path frontend/emit/src/test/java/achates/emit/RandomFlow.java
+path frontend/emit/src/test/java/achates/emit/Rng.java
+path frontend/emit/src/test/java/achates/emit/Samples.java
+
+# M6-F1b reviewer step, check 4: tools/decl1b.py reads the declarations of M6-F1b's Kotlin fixtures (expected/decl1b.txt) and their class
+# files under build/fixtures/kotlinc.
+fixture tests/fixtures/kotlin/pitfall/PitUnsignedHelper.kt
+fixture tests/fixtures/kotlin/spec/JdkUnsignedInt.kt
+fixture tests/fixtures/kotlin/spec/JdkUnsignedLong.kt
+fixture tests/fixtures/kotlin/spec/KtCompanionConst.kt
+fixture tests/fixtures/kotlin/spec/KtDataClass.kt
+fixture tests/fixtures/kotlin/spec/KtNullableOption.kt
+fixture tests/fixtures/kotlin/spec/KtSealedInductive.kt
+fixture tests/fixtures/kotlin/spec/KtUnsignedTypes.kt
+fixture tests/fixtures/kotlin/spec/ObjInstanceofSealed.kt
+fixture tests/fixtures/kotlin/spec/ObjSealedField.kt
+fixture tests/fixtures/kotlin/spec/ObjSealedParam.kt
+fixture tests/fixtures/kotlin/spec/ObjSealedResult.kt
+fixture tests/fixtures/kotlin/tricky/KtCompanion.kt
+fixture tests/fixtures/kotlin/tricky/KtDataComponents.kt
+fixture tests/fixtures/kotlin/tricky/KtDataCopy.kt
+fixture tests/fixtures/kotlin/tricky/KtDefaultArgs.kt
+fixture tests/fixtures/kotlin/tricky/KtElvis.kt
+fixture tests/fixtures/kotlin/tricky/KtObjectSingleton.kt
+fixture tests/fixtures/kotlin/tricky/KtSafeCall.kt
+fixture tests/fixtures/kotlin/tricky/KtSealedWhen.kt
+fixture tests/fixtures/kotlin/tricky/KtSealedWhenElse.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedAdd.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedCompare.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedConv.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedDivRem.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedForRange.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedInRange.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedMul.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedRangeOutside.kt
+fixture tests/fixtures/kotlin/tricky/KtUnsignedShift.kt
+# M8-T5w: run.sh checks the configuration first (scripts/lake.sh --check reads the script, lean/'s three configuration files and their BuildConfig copies).
+path scripts/lake.sh
+path lean/lakefile.toml
+path lean/lake-manifest.json
+path lean/lean-toolchain
+path lean/AchatesProof/BuildConfig

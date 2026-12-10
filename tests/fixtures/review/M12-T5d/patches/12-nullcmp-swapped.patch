@@ -1,0 +1,12 @@
+# M12-T5d review plant: a null comparison is written with the other operator (a nullable value's null path).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1238,7 +1238,7 @@
+                 yield new Text(java(cmp.op().name()) + " " + left.arg() + " " + right.arg(), false);
+             }
+             // a test of a reference reads no object (L27): the snapshot is null or it is not
+-            case Ir.NullCmp n -> app(java(n.op().name()), expr(n.arg(), steps, line));
++            case Ir.NullCmp n -> app(java(n.op() == Ir.NullOp.isnull ? "notnull" : "isnull"), expr(n.arg(), steps, line));
+         };
+     }
+ 

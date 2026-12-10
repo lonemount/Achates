@@ -1,0 +1,185 @@
+a01_leaf_Ctr p.G#use(Lp/Ctr;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+a01_leaf_LL p.G#use(Lp/LL;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+a01_leaf_LPt p.G#use(Lp/LPt;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+a01_leaf_LWrap p.G#use(Lp/LWrap;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+a01_leaf_Z p.G#use(Lp/Z;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+a02_open_A0sub_its_subclass_sorts_first p.G#use(Lp/A0sub;)I REJECT [UNSUPPORTED_TYPE:Lp/A0sub;]
+a02_open_Abs_abstract p.G#use(Lp/Abs;)I REJECT [UNSUPPORTED_TYPE:Lp/Abs;]
+a02_open_Ext2_abstract_subclass_no_method_names p.G#use(Lp/Ext2;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext2;]
+a02_open_Ext3_C_middle_of_a_chain p.G#use(Lp/Ext3$C;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext3$C;]
+a02_open_Ext3_D_end_of_a_chain p.G#use(Lp/Ext3$D;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext3$D;]
+a02_open_Ext3_subclass_chain p.G#use(Lp/Ext3;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext3;]
+a02_open_Ext_F_final_with_a_class_super p.G#use(Lp/Ext$F;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext$F;]
+a02_open_Ext_final_subclass_no_method_names p.G#use(Lp/Ext;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext;]
+a02_open_FExt_final_with_extended_field p.G#use(Lp/FExt;)I REJECT [UNSUPPORTED_TYPE:Lp/FExt;]
+a02_open_Ifc_interface p.G#use(Lp/Ifc;)I REJECT [UNSUPPORTED_TYPE:Lp/Ifc;]
+a02_open_LCyc_leaf_shape_cycle p.G#use(Lp/LCyc;)I REJECT [UNSUPPORTED_TYPE:Lp/LCyc;]
+a02_open_LStr_leaf_shape_string_field p.G#use(Lp/LStr;)I REJECT [UNSUPPORTED_TYPE:Lp/LStr;]
+a02_open_Oth_super_without_record p.G#use(Lp/Oth;)I REJECT [UNSUPPORTED_TYPE:Lp/Oth;]
+a02_open_RecC_class_with_record_super p.G#use(Lp/RecC;)I REJECT [UNSUPPORTED_TYPE:Lp/RecC;]
+a02_open_Zbase_subclass_sorts_first p.G#use(Lp/Zbase;)I REJECT [UNSUPPORTED_TYPE:Lp/Zbase;]
+a03_super_differs_in_case p.G#use(Lp/Lcase;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+a04_extended_class_beside_a_scalar_method p.G#other(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+a04_extended_class_beside_a_scalar_method p.G#use(Lp/Ext;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext;]
+a05_result_of_an_extended_class p.G#retExt()Lp/Ext; REJECT [UNSUPPORTED_TYPE:Lp/Ext;]
+a06_local_of_an_extended_class p.G#localExt(I)I REJECT [UNSUPPORTED_TYPE:Lp/Ext;]
+a07_const_of_an_extended_class p.G#constExt(I)I REJECT [UNSUPPORTED_TYPE:Lp/Ext;]
+a08_const_of_a_leaf_class_only p.G#constCtr(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b01_parameter p.G#p(Lp/Ctr;)I ACCEPT reads=[c] writes=[] ret=value assumes=[nonnull(c), unshared(c), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.n] W=[]
+b01_parameter FACTS p.G#p(Lp/Ctr;)I body[0] uses={c=P(0)}
+b01_parameter FACTS p.G#p(Lp/Ctr;)I body[1] uses={c=P(0)}
+b02_result_only p.G#boom(I)Lp/Ctr; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b02b_result_only_value_class p.G#boomLPt(I)Lp/LPt; ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b02c_result_only_final_class p.G#boomBox(I)Lp/Box; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b03_local_only p.G#loc(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b04_new_and_constructor p.Ctr#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n, P0.w]
+b04_new_and_constructor FACTS p.Ctr#<init>(I)V body[0] uses={this=P(0)}
+b04_new_and_constructor FACTS p.Ctr#<init>(I)V body[1] uses={this=P(0)}
+b04_new_and_constructor FACTS p.Ctr#<init>(I)V body[3] uses={} alloc=A(0)
+b04_new_and_constructor FACTS p.Ctr#<init>(I)V body[4] uses={this=P(0)}
+b04_new_and_constructor FACTS p.Ctr#<init>(I)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+b04_new_and_constructor p.G#mk(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Ctr#<init>(I)V] R=[] W=[]
+b04_new_and_constructor FACTS p.G#mk(I)I body[0] uses={} alloc=A(0)
+b04_new_and_constructor FACTS p.G#mk(I)I body[1] uses={t=A(0)}
+b04_new_and_constructor FACTS p.G#mk(I)I body[2] uses={t=A(0)}
+b04_new_and_constructor FACTS p.G#mk(I)I body[3] uses={t=A(0)}
+b05_new_returned p.Ctr#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n, P0.w]
+b05_new_returned FACTS p.Ctr#<init>(I)V body[0] uses={this=P(0)}
+b05_new_returned FACTS p.Ctr#<init>(I)V body[1] uses={this=P(0)}
+b05_new_returned FACTS p.Ctr#<init>(I)V body[3] uses={} alloc=A(0)
+b05_new_returned FACTS p.Ctr#<init>(I)V body[4] uses={this=P(0)}
+b05_new_returned FACTS p.Ctr#<init>(I)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+b05_new_returned p.G#mkRet(I)Lp/Ctr; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Ctr#<init>(I)V] R=[] W=[]
+b05_new_returned FACTS p.G#mkRet(I)Lp/Ctr; body[0] uses={} alloc=A(0)
+b05_new_returned FACTS p.G#mkRet(I)Lp/Ctr; body[1] uses={t=A(0)}
+b05_new_returned FACTS p.G#mkRet(I)Lp/Ctr; body[2] uses={t=A(0)}
+b06_field_depth_1 p.G#frameK(Lp/Frame;)I ACCEPT reads=[f] writes=[] ret=value assumes=[nonnull(f), unshared(f), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+b06_field_depth_1 FACTS p.G#frameK(Lp/Frame;)I body[0] uses={f=P(0)}
+b06_field_depth_1 FACTS p.G#frameK(Lp/Frame;)I body[1] uses={f=P(0)}
+b07_field_depth_2 p.G#outerZ(Lp/Outer;)I ACCEPT reads=[o] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.z] W=[]
+b07_field_depth_2 FACTS p.G#outerZ(Lp/Outer;)I body[0] uses={o=P(0)}
+b07_field_depth_2 FACTS p.G#outerZ(Lp/Outer;)I body[1] uses={o=P(0)}
+b08_field_depth_4_through_a_final_value_field p.G#d1k(Lp/D1;)I ACCEPT reads=[d] writes=[] ret=value assumes=[nonnull(d), unshared(d), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+b08_field_depth_4_through_a_final_value_field FACTS p.G#d1k(Lp/D1;)I body[0] uses={d=P(0)}
+b08_field_depth_4_through_a_final_value_field FACTS p.G#d1k(Lp/D1;)I body[1] uses={d=P(0)}
+b09_field_of_a_final_value_class p.G#segIn(Lp/VSeg;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(s), unshared(s), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b10_component_of_a_record p.G#recQ(Lp/Rec;)I ACCEPT reads=[r] writes=[] ret=value assumes=[nonnull(r), unshared(r), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.q] W=[]
+b10_component_of_a_record FACTS p.G#recQ(Lp/Rec;)I body[0] uses={r=P(0)}
+b10_component_of_a_record FACTS p.G#recQ(Lp/Rec;)I body[1] uses={r=P(0)}
+b11_final_chain_without_a_leaf p.G#holdK(Lp/Hold;)I ACCEPT reads=[h] writes=[] ret=value assumes=[nonnull(h), unshared(h), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+b11_final_chain_without_a_leaf FACTS p.G#holdK(Lp/Hold;)I body[0] uses={h=P(0)}
+b11_final_chain_without_a_leaf FACTS p.G#holdK(Lp/Hold;)I body[1] uses={h=P(0)}
+b12_leaf_with_a_leaf_field p.G#llk(Lp/LL;)I ACCEPT reads=[l] writes=[] ret=value assumes=[nonnull(l), unshared(l), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+b12_leaf_with_a_leaf_field FACTS p.G#llk(Lp/LL;)I body[0] uses={l=P(0)}
+b12_leaf_with_a_leaf_field FACTS p.G#llk(Lp/LL;)I body[1] uses={l=P(0)}
+b13_instance_method_of_a_final_class_with_a_leaf_field p.Frame#getK()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+b13_instance_method_of_a_final_class_with_a_leaf_field FACTS p.Frame#getK()I body[0] uses={this=P(0)}
+b13_instance_method_of_a_final_class_with_a_leaf_field FACTS p.Frame#getK()I body[1] uses={this=P(0)}
+b14_static_method_of_a_final_class_with_a_leaf_field p.Frame#twice(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b15_static_method_of_a_leaf_class p.Ctr#plus(II)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b16_instance_method_of_a_leaf_class p.Ctr#next()I ACCEPT reads=[this] writes=[this] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.n] W=[P0.n]
+b16_instance_method_of_a_leaf_class FACTS p.Ctr#next()I body[0] uses={this=P(0)}
+b16_instance_method_of_a_leaf_class FACTS p.Ctr#next()I body[1] uses={this=P(0)}
+b16_instance_method_of_a_leaf_class FACTS p.Ctr#next()I body[3] uses={this=P(0)}
+b16_instance_method_of_a_leaf_class FACTS p.Ctr#next()I body[4] uses={this=P(0)}
+b17_instance_method_of_a_leaf_class_with_no_field p.Z#one()I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b18_instance_method_of_a_final_class p.Box#getX()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x] W=[]
+b18_instance_method_of_a_final_class FACTS p.Box#getX()I body[0] uses={this=P(0)}
+b18_instance_method_of_a_final_class FACTS p.Box#getX()I body[1] uses={this=P(0)}
+b19_static_init_named_this_noproto p.Ctr#<init>(Lp/Ctr;)V ACCEPT reads=[] writes=[] ret=void assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+b20_order_of_the_words p.G#order(Lp/Ctr;ZLp/Box;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(c), nonnull(b), unshared(c), unshared(b), disjoint(c, b), in_range(z), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c01_direct_callee p.G#direct(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#leafy(I)I] R=[] W=[]
+c01_direct_callee p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c02_three_levels_up p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c02_three_levels_up p.G#up1(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#leafy(I)I] R=[] W=[]
+c02_three_levels_up p.G#up2(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#up1(I)I] R=[] W=[]
+c02_three_levels_up p.G#up3(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#up2(I)I] R=[] W=[]
+c03_caller_of_a_static_method_of_a_leaf_class p.Ctr#plus(II)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c03_caller_of_a_static_method_of_a_leaf_class p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c03_caller_of_a_static_method_of_a_leaf_class p.G#plain(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Ctr#plus(II)I] R=[] W=[]
+c04_dead_arm p.G#deadArm(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#leafy(I)I] R=[] W=[]
+c04_dead_arm p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c05_call_after_a_certain_npe p.G#afterNpe(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#leafy(I)I] R=[] W=[]
+c05_call_after_a_certain_npe FACTS p.G#afterNpe(I)I body[1] uses={a=null}
+c05_call_after_a_certain_npe p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c06_dropped_result p.Ctr#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n, P0.w]
+c06_dropped_result FACTS p.Ctr#<init>(I)V body[0] uses={this=P(0)}
+c06_dropped_result FACTS p.Ctr#<init>(I)V body[1] uses={this=P(0)}
+c06_dropped_result FACTS p.Ctr#<init>(I)V body[3] uses={} alloc=A(0)
+c06_dropped_result FACTS p.Ctr#<init>(I)V body[4] uses={this=P(0)}
+c06_dropped_result FACTS p.Ctr#<init>(I)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+c06_dropped_result p.G#drop(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#mkC(I)Lp/Ctr;] R=[] W=[]
+c06_dropped_result p.G#mkC(I)Lp/Ctr; ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Ctr#<init>(I)V] R=[] W=[]
+c06_dropped_result FACTS p.G#mkC(I)Lp/Ctr; body[0] uses={} alloc=A(0)
+c06_dropped_result FACTS p.G#mkC(I)Lp/Ctr; body[1] uses={t=A(0)}
+c06_dropped_result FACTS p.G#mkC(I)Lp/Ctr; body[2] uses={t=A(0)}
+c07_cycle p.G#cycA(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#cycB(I)I] R=[] W=[]
+c07_cycle p.G#cycB(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#cycA(I)I] R=[] W=[]
+c07_cycle p.G#cycTop()I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#cycA(I)I] R=[] W=[]
+c08_cycle_without_a_leaf_beside_one p.G#evn(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#odd(I)I] R=[] W=[]
+c08_cycle_without_a_leaf_beside_one p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+c08_cycle_without_a_leaf_beside_one p.G#odd(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.G#evn(I)I] R=[] W=[]
+c09_cha_and_leaf_once p.Ctr#next()I ACCEPT reads=[this] writes=[this] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.n] W=[P0.n]
+c09_cha_and_leaf_once FACTS p.Ctr#next()I body[0] uses={this=P(0)}
+c09_cha_and_leaf_once FACTS p.Ctr#next()I body[1] uses={this=P(0)}
+c09_cha_and_leaf_once FACTS p.Ctr#next()I body[3] uses={this=P(0)}
+c09_cha_and_leaf_once FACTS p.Ctr#next()I body[4] uses={this=P(0)}
+c09_cha_and_leaf_once p.G#tick(Lp/Ctr;)I ACCEPT reads=[c] writes=[c] ret=value assumes=[nonnull(c), unshared(c), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Ctr#next()I] R=[P0.n] W=[P0.n]
+c09_cha_and_leaf_once FACTS p.G#tick(Lp/Ctr;)I body[0] uses={c=P(0)}
+c09_cha_and_leaf_once FACTS p.G#tick(Lp/Ctr;)I body[1] uses={c=P(0)}
+c10_exact_call_of_a_final_class p.Box#getX()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x] W=[]
+c10_exact_call_of_a_final_class FACTS p.Box#getX()I body[0] uses={this=P(0)}
+c10_exact_call_of_a_final_class FACTS p.Box#getX()I body[1] uses={this=P(0)}
+c10_exact_call_of_a_final_class p.G#boxX(Lp/Box;)I ACCEPT reads=[b] writes=[] ret=value assumes=[nonnull(b), unshared(b), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[p.Box#getX()I] R=[P0.x] W=[]
+c10_exact_call_of_a_final_class FACTS p.G#boxX(Lp/Box;)I body[0] uses={b=P(0)}
+c10_exact_call_of_a_final_class FACTS p.G#boxX(Lp/Box;)I body[1] uses={b=P(0)}
+c11_caller_of_an_open_callee p.G#callsOpen(I)I REJECT [UNSUPPORTED_TYPE:Lp/Ext;]
+c11_caller_of_an_open_callee p.G#useExt(Lp/Ext;)I REJECT [UNSUPPORTED_TYPE:Lp/Ext;]
+d01_call_in_an_outline_noproto p.G#callInOutline(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#leafy(I)I] R=[] W=[]
+d01_call_in_an_outline_noproto p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+d02_new_in_an_outline_noproto p.Ctr#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n, P0.w]
+d02_new_in_an_outline_noproto FACTS p.Ctr#<init>(I)V body[0] uses={this=P(0)}
+d02_new_in_an_outline_noproto FACTS p.Ctr#<init>(I)V body[1] uses={this=P(0)}
+d02_new_in_an_outline_noproto FACTS p.Ctr#<init>(I)V body[3] uses={} alloc=A(0)
+d02_new_in_an_outline_noproto FACTS p.Ctr#<init>(I)V body[4] uses={this=P(0)}
+d02_new_in_an_outline_noproto FACTS p.Ctr#<init>(I)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+d02_new_in_an_outline_noproto p.G#newInOutline(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.Ctr#<init>(I)V] R=[] W=[]
+d02_new_in_an_outline_noproto FACTS p.G#newInOutline(I)I outline0[0] uses={} alloc=A(0)
+d02_new_in_an_outline_noproto FACTS p.G#newInOutline(I)I outline0[1] uses={t=A(0)}
+d03_call_in_a_switch_arm_noproto p.G#callInSwitch(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#leafy(I)I] R=[] W=[]
+d03_call_in_a_switch_arm_noproto p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+d04_call_in_a_block_noproto p.G#callInBlock(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.G#leafy(I)I] R=[] W=[]
+d04_call_in_a_block_noproto p.G#leafy(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+d05_local_assigned_in_an_outline_noproto p.G#localInOutline(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+e01_owned_leaf_footprint p.G#copyN(Lp/Ctr;Lp/Ctr;)V ACCEPT reads=[b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P1.n] W=[P0.n]
+e01_owned_leaf_footprint FACTS p.G#copyN(Lp/Ctr;Lp/Ctr;)V body[0] uses={b=P(1)}
+e01_owned_leaf_footprint FACTS p.G#copyN(Lp/Ctr;Lp/Ctr;)V body[1] uses={b=P(1)}
+e01_owned_leaf_footprint FACTS p.G#copyN(Lp/Ctr;Lp/Ctr;)V body[2] uses={a=P(0)}
+e01_owned_leaf_footprint FACTS p.G#copyN(Lp/Ctr;Lp/Ctr;)V body[3] uses={a=P(0)}
+e01_owned_leaf_footprint p.G#same(Lp/Ctr;)V REJECT [ALIAS_ARGS@215] R=[P0.n] W=[P0.n]
+e02_leaf_value_copied_twice p.G#shareLPt(Lp/LWrap;Lp/LWrap;Lp/LPt;)V ACCEPT reads=[] writes=[w, v] ret=void assumes=[nonnull(w), nonnull(v), nonnull(p), unshared(w), unshared(v), unshared(p), disjoint(w, v), disjoint(w, p), disjoint(v, p), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.pt, P1.pt]
+e02_leaf_value_copied_twice FACTS p.G#shareLPt(Lp/LWrap;Lp/LWrap;Lp/LPt;)V body[0] uses={w=P(0)}
+e02_leaf_value_copied_twice FACTS p.G#shareLPt(Lp/LWrap;Lp/LWrap;Lp/LPt;)V body[1] uses={p=P(2), w=P(0)} copy
+e02_leaf_value_copied_twice FACTS p.G#shareLPt(Lp/LWrap;Lp/LWrap;Lp/LPt;)V body[2] uses={v=P(1)}
+e02_leaf_value_copied_twice FACTS p.G#shareLPt(Lp/LWrap;Lp/LWrap;Lp/LPt;)V body[3] uses={p=P(2), v=P(1)} copy
+e03_fresh_owned_leaf_stored_twice p.Ctr#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n, P0.w]
+e03_fresh_owned_leaf_stored_twice FACTS p.Ctr#<init>(I)V body[0] uses={this=P(0)}
+e03_fresh_owned_leaf_stored_twice FACTS p.Ctr#<init>(I)V body[1] uses={this=P(0)}
+e03_fresh_owned_leaf_stored_twice FACTS p.Ctr#<init>(I)V body[3] uses={} alloc=A(0)
+e03_fresh_owned_leaf_stored_twice FACTS p.Ctr#<init>(I)V body[4] uses={this=P(0)}
+e03_fresh_owned_leaf_stored_twice FACTS p.Ctr#<init>(I)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+e03_fresh_owned_leaf_stored_twice p.G#shareCtr(Lp/LL;Lp/LL;I)V REJECT [ALIAS_STORE@227] R=[] W=[P0.m, P1.m]
+e04_owned_leaf_parameter_returned p.G#retParam(Lp/Ctr;)Lp/Ctr; REJECT [ALIAS_RETURN@236] R=[] W=[]
+e05_leaf_value_parameter_returned p.G#retLPt(Lp/LPt;)Lp/LPt; ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+e05_leaf_value_parameter_returned FACTS p.G#retLPt(Lp/LPt;)Lp/LPt; body[0] uses={p=P(0)}
+e06_fresh_leaf_value_returned p.G#mkLPt(I)Lp/LPt; ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[p.LPt#<init>(II)V] R=[] W=[]
+e06_fresh_leaf_value_returned FACTS p.G#mkLPt(I)Lp/LPt; body[0] uses={} alloc=A(0)
+e06_fresh_leaf_value_returned FACTS p.G#mkLPt(I)Lp/LPt; body[1] uses={t=A(0)}
+e06_fresh_leaf_value_returned FACTS p.G#mkLPt(I)Lp/LPt; body[2] uses={t=A(0)}
+e06_fresh_leaf_value_returned p.LPt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+e06_fresh_leaf_value_returned FACTS p.LPt#<init>(II)V body[0] uses={this=P(0)}
+e06_fresh_leaf_value_returned FACTS p.LPt#<init>(II)V body[1] uses={this=P(0)}
+e06_fresh_leaf_value_returned FACTS p.LPt#<init>(II)V body[2] uses={this=P(0)}
+e06_fresh_leaf_value_returned FACTS p.LPt#<init>(II)V body[3] uses={this=P(0)}
+e07_flow_from_a_leaf_class_to_another p.G#flow(Lp/Ctr;)V REJECT [UNSUPPORTED_TYPE:Lp/LL;@246] R=[] W=[]
+e08_leaf_constructor_leaves_a_field_unset p.Ctr#<init>()V REJECT [NULLABLE_FIELD@248] R=[] W=[]

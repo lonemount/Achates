@@ -1,0 +1,13 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..d918c0992 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -168,7 +168,7 @@ def checkMethod (l : Layout) (types imported : Environment) (m : Method) (fn : N
+   let expected := mkAppN (mkConst ``Sem.tv) #[fci.type, mkConst (l.mod `Ir ++ `doc),
+     toExpr m.id, inst, mkConst fn,
+     listExpr (mkConst ``Nat) (m.writes.map natExpr),
+-    listExpr (mkConst ``Sem.Word) (m.words.map wordExpr)]
++    listExpr (mkConst ``Sem.Word) (m.words.dropLast.map wordExpr)]
+   unless Expr.equal ci.type expected do
+     let actualArgs := ci.type.getAppArgs
+     let expectedArgs := expected.getAppArgs

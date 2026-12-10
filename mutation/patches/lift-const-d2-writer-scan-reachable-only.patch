@@ -1,0 +1,63 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -253,6 +253,7 @@
+             boolean closure, World world, java.util.function.BiFunction<String, MethodNode, Statics.Writes> staticFlow)
+             throws EntryException, LiftFailure, IOException {
+         Entries prepared = prepare(classPath, entries, compiler);
++        world.constants.entries(entries);
+         Map<String, ClassNode> classes = new HashMap<>(prepared.classes());
+         Map<String, byte[]> bytes = new HashMap<>(prepared.bytes());
+         for (Map.Entry<String, ClassNode> e : prepared.classes().entrySet()) {
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -22,6 +22,9 @@
+             .thenComparing(Ir.FieldKey::name, MethodIds::compareUtf8)
+             .thenComparing(k -> k.type().descriptor(), MethodIds::compareUtf8);
+     private final World world;
++    private Collection<String> entryIds = List.of();
++
++    void entries(Collection<String> entries) { entryIds = List.copyOf(entries); }
+     private final Map<String, Boolean> grammar = new HashMap<>();
+     private final Map<String, Map<Ir.FieldKey, ConstantValues.Result>> batches = new HashMap<>();
+
+@@ -56,7 +59,7 @@
+             return one("CLINIT_SIDE_EFFECT", null);
+         }
+         for (MethodNode mn : holder.methods) {
+-            if (mn.name.equals("<clinit>")) {
++            if (mn.name.equals("<clinit>") || !reachable(holder.name, mn)) {
+                 continue;
+             }
+             for (var n : mn.instructions) {
+@@ -90,6 +93,29 @@
+         return batch.get(key(holder.name, field.name, field.desc)).reasons().stream().map(c -> new Refusal(c, null)).toList();
+     }
+
++    private boolean reachable(String holder, MethodNode target) throws LiftFailure {
++        java.util.Set<String> seen = new java.util.HashSet<>();
++        Deque<String> todo = new ArrayDeque<>(entryIds);
++        String wanted = World.binary(holder) + "#" + target.name + target.desc;
++        while (!todo.isEmpty()) {
++            String id = todo.remove();
++            if (!seen.add(id)) continue;
++            if (id.equals(wanted)) return true;
++            var parsed = MethodIds.parse(id);
++            if (parsed.isEmpty() || !world.analysed(parsed.get().internalName())) continue;
++            ClassNode owner = world.classFile(parsed.get().internalName()).node();
++            for (MethodNode method : owner.methods) {
++                if (!method.name.equals(parsed.get().name()) || !method.desc.equals(parsed.get().descriptor())) continue;
++                for (var instruction : method.instructions) {
++                    if (instruction instanceof org.objectweb.asm.tree.MethodInsnNode call) {
++                        todo.add(World.binary(call.owner) + "#" + call.name + call.desc);
++                    }
++                }
++            }
++        }
++        return false;
++    }
++
+     private static List<Refusal> one(String code, String detail) {
+         return List.of(new Refusal(code, detail));
+     }

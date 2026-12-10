@@ -1,0 +1,12 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -281,7 +281,7 @@ final class MethodAnalysis {
+         if (slot.argument().root().frozen()) rep("STATIC_ARRAY_WRITE", line);
+         Shape shape = slot.shape();
+         if (report && !classFlowsOnly && shape != null) writes.add(shape);
+-        return st.invalidate(slot::covers);
++        return st.transform(b -> b, p -> slot.covers(p) ? null : p);
+     }
+ 
+     // ---- uses (section 4) --------------------------------------------------------------------------------------------------

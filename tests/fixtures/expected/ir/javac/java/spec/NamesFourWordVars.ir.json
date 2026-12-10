@@ -1,0 +1,94 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.NamesFourWordVars#camel(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"unsafeSorry","type":"I","nullable":false,"unsigned":false},
+        {"name":"getUnsafe","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"unsafeSorry"}},"right":{"k":"const","type":"I","value":"5"}},"right":{"k":"load","place":{"k":"local","name":"getUnsafe"}}},"line":25}
+      ]
+    },
+    {
+      "id": "spec.NamesFourWordVars#divSorry(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"sorry","type":"I","nullable":false,"unsigned":false},
+        {"name":"unsafe","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"unsafe"}},"line":14},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"sorry"}},"right":{"k":"load","place":{"k":"local","name":"unsafe"}}},"line":14}
+      ]
+    },
+    {
+      "id": "spec.NamesFourWordVars#fourParams(IIII)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"sorry","type":"I","nullable":false,"unsigned":false},
+        {"name":"unsafe","type":"I","nullable":false,"unsigned":false},
+        {"name":"axiom","type":"I","nullable":false,"unsigned":false},
+        {"name":"implemented_by","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"binop","op":"iadd","left":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"sorry"}},"right":{"k":"binop","op":"imul","left":{"k":"const","type":"I","value":"2"},"right":{"k":"load","place":{"k":"local","name":"unsafe"}}}},"right":{"k":"binop","op":"imul","left":{"k":"const","type":"I","value":"3"},"right":{"k":"load","place":{"k":"local","name":"axiom"}}}},"right":{"k":"binop","op":"imul","left":{"k":"const","type":"I","value":"4"},"right":{"k":"load","place":{"k":"local","name":"implemented_by"}}}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.NamesFourWordVars#locals(JJ)J",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"sorry","type":"J"},
+        {"name":"unsafe","type":"J"},
+        {"name":"Axiom","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"sorry","value":{"k":"binop","op":"lmul","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"3"}},"line":20},
+        {"k":"assign","local":"unsafe","value":{"k":"binop","op":"lsub","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"load","place":{"k":"local","name":"sorry"}}},"line":21},
+        {"k":"assign","local":"Axiom","value":{"k":"binop","op":"lxor","left":{"k":"load","place":{"k":"local","name":"sorry"}},"right":{"k":"load","place":{"k":"local","name":"unsafe"}}},"line":22},
+        {"k":"return","value":{"k":"binop","op":"ladd","left":{"k":"load","place":{"k":"local","name":"Axiom"}},"right":{"k":"load","place":{"k":"local","name":"a"}}},"line":23}
+      ]
+    },
+    {
+      "id": "spec.NamesFourWordVars#remAxiom(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"axiom","type":"I","nullable":false,"unsigned":false},
+        {"name":"implemented_by","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"implemented_by"}},"line":15},
+        {"k":"return","value":{"k":"binop","op":"irem","left":{"k":"load","place":{"k":"local","name":"axiom"}},"right":{"k":"load","place":{"k":"local","name":"implemented_by"}}},"line":15}
+      ]
+    },
+    {
+      "id": "spec.NamesFourWordVars#upper(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"SORRY","type":"I","nullable":false,"unsigned":false},
+        {"name":"UNSAFE","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"SORRY"}},"right":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"UNSAFE"}},"right":{"k":"const","type":"I","value":"2"}}},"line":26}
+      ]
+    }
+  ]
+}

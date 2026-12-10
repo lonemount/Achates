@@ -1,0 +1,102 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "8a38fb069c87deafef98a1c5be338527cc888058e58a7860d88495cf40c48bd1",
+  "methods": [
+    {
+      "id": "review.Refuse#arrays([I[I)I",
+      "lean": "review.Refuse.arrays",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Refuse#fl(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"i2f","at":1,"line":66},
+        {"code":"FLOAT","detail":"fstore","at":2,"line":66},
+        {"code":"FLOAT","detail":"fload","at":3,"line":66},
+        {"code":"FLOAT","detail":"f2i","at":4,"line":66}
+      ]
+    },
+    {
+      "id": "review.Refuse#floats(FF)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"F"}
+      ]
+    },
+    {
+      "id": "review.Refuse#inst(Lreview/Refuse;)I",
+      "lean": "review.Refuse.inst",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","nonnull(other)","unshared(this)","unshared(other)","disjoint(this, other)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Refuse#mixedRefuse([I)D",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"D"},
+        {"code":"FLOAT","detail":"dconst_0","at":0,"line":60},
+        {"code":"FLOAT","detail":"dreturn","at":1,"line":60}
+      ]
+    },
+    {
+      "id": "review.Refuse#nb(Z)I",
+      "lean": "review.Refuse.nb",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Refuse#str(I)Ljava/lang/String;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"},
+        {"code":"INVOKEDYNAMIC","at":1,"line":65}
+      ]
+    },
+    {
+      "id": "review.Refuse#sync(II)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MONITOR"}
+      ]
+    },
+    {
+      "id": "review.Refuse#tryDiv(II)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"EXCEPTION_HANDLER","at":4,"line":64}
+      ]
+    },
+    {
+      "id": "review.Refuse#v()V",
+      "lean": "review.Refuse.v",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

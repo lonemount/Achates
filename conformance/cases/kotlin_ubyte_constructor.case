@@ -1,0 +1,29 @@
+# kotlin_ubyte_constructor: UByte.constructor-impl(byte x) returns x unchanged: the 8 bits are the same, no object is made. The byte is the JVM carrier (-128 for the unsigned 128, -1 for 255).
+# Operands: x as a byte value, -128 to 127.
+# Corners: the identity on 0, 1, 127, -128 (the high bit set), -1 (all bits set) and their neighbours; no widening and no masking is applied to the result.
+# Domain: every byte: 256 rows
+format: achates-conformance/0.1
+op: kotlin_ubyte_constructor
+operands: byte
+edge.0: 0 1 2 7 127 -128 -127 -2 -1 3 64 63 65 -65 -64 100 -56 10 -10 -3
+domain.0: byte
+row: 0
+row: 1
+row: 2
+row: 7
+row: 127
+row: -128
+row: -127
+row: -2
+row: -1
+row: 3
+row: 64
+row: 63
+row: 65
+row: -65
+row: -64
+row: 100
+row: -56
+row: 10
+row: -10
+row: -3

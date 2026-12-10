@@ -1,0 +1,125 @@
+# F43 sweep, launch probes (helper of the architect, 2026-10-16 UTC), on a private clone of the head (cbad5808) with the worktree's install copied in.
+# Each part ran alone, in the foreground, as: LIMIT=300 timeout 360 nice -n 10 bash docs/notes/m5-mutdeep-f2-n29/f43/launch-probe.sh <clone> <scratch> <part> [<set>]
+# (wall of each invocation: i 27.2 s; ii M3-T18 308.1 s; ii M4-F4 221.0 s; ii M5-F3a 288.4 s; iii 195.7 s; rp 46.6 s; rj 0.8 s; du 2.5 s; rd 0.1 s). No part was cut by the 360 s timeout;
+# part ii M3-T18 was stopped by the script's own LIMIT (300 s) before its first entry line. Host: 4 cores, load 0.2 to 5.5 (other sessions).
+# Part iii ran before the script removed what its stop leaves; the runner's own scratch /tmp/achates-mutants-<n> (2.3 GB: control, m, shared) and
+# MutateCommand's /tmp/achates-mutate-launch-<n> (cp, RunCatalog.java) were then removed by hand with python's shutil.rmtree; the script now does it.
+# Part rj ran before the script set PYTHONDONTWRITEBYTECODE: its import wrote tests/fixtures/review/M5-F3a/tools/__pycache__/ (untracked) into the
+# worktree, which was removed with shutil.rmtree; the script now writes no bytecode.
+
+##### part i: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 2.16 1.40 1.93
+M3-T18's --deep launch form: exit 2: RunCatalog: mutation launch must use its private directory and the source launcher's arguments only
+  scratch made: no
+M4-F4's --deep launch form: exit 2: RunCatalog: mutation launch must use its private directory and the source launcher's arguments only
+  scratch made: no
+M5-F3a's --deep launch form: exit 2: RunCatalog: mutation launch must use its private directory and the source launcher's arguments only
+  scratch made: no
+   (three launches, 7.1 s; store made beneath the part: no)
+   M3-T18: output, every line: RunCatalog: mutation launch must use its private directory and the source launcher's arguments only|
+   M4-F4: output, every line: RunCatalog: mutation launch must use its private directory and the source launcher's arguments only|
+   M5-F3a: output, every line: RunCatalog: mutation launch must use its private directory and the source launcher's arguments only|
+-- M3-T18 run.sh:53: tools/checkpatches.py <the merged output> 2 <root> <set> <scratch>/jp
+   checkpatches.py exit 1: 105 FAIL line(s); the first three and the last:
+   | FAIL a line that is no entry's: RunCatalog: mutation launch must use its private directory and the source launcher's arguments only
+   | FAIL lift-drop-check-index: no line
+   | FAIL lift-drop-check-index-store: no line
+   | checkpatches: 0 of 103 entries printed, 0 fail the check (0 not applicable, 0 other), exit 2; 105 failure(s)
+-- M4-F4 run.sh: [ -d <scratch>/jp ]: no: FAIL "no <tmp>/scratch/jp"
+-- M5-F3a run.sh: [ -d <scratch>/jp ]: no: FAIL "no <tmp>/scratch/jp"
+
+##### part ii M3-T18: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 3.03 1.69 2.01
+   arguments: --root <clone> --check-patches --with-waiting --keep --scratch <scratch>/ii-M3-T18/scratch --source-digest 1e3e7f8de4cb4bf139a57d19a139d45c84582d0599100598b9db1f8f6135224b --result-store <scratch>/ii-M3-T18/store --toolchains <toolchains-home>/toolchains
+   environment: env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; program /opt/java/openjdk/bin/java, no JVM option; working directory D (mode 700)
+== M3-T18 by table L: stopped at LIMIT (300 s), 306.1 s wall (load at the end 5.35 4.66 3.27); processes of its session left: 0 in its session, 0 naming the part's directory
+   every line it printed (1):
+   | mutation-snapshot	83274a9a0a91ad3123aa8717a19d00257c4f88f3b62c305630937698b31512e3
+   its scratch: ./control ./control/env ./control/root ./m ./m/lift-drop-check-index ./shared ./shared/cli ./shared/dump ./shared/fixtures ./shared/plants ./shared/tree 
+   shared/plants: emit ir lift own ; each: emit=[dump install tree ] ir=[dump install tree ] lift=[dump install tree ] own=[dump install tree ] 
+   m: lift-drop-check-index ; each: lift-drop-check-index=[env install root store tree ] 
+   store made: yes, 08 compile extract 
+   the set reads <scratch>/jp: absent
+   the set reads <scratch>/jp/control-lift/dump: absent
+   the set reads <scratch>/jp/control-own/dump: absent
+   the set reads <scratch>/jp/control-own/install/bin/achates: absent
+   the set reads <scratch>/jp/own-off-alias-store-params-borrowed/install/bin/achates: absent
+   the set reads <scratch>/jp/lift-cf2-name-only/dump: absent
+-- run.sh:53's reader: no entry printed a line before the stop; its line test (LINE, then the id) is applied to what was printed:
+   | FAIL a line that is no entry's: mutation-snapshot	83274a9a0a91ad3123aa8717a19d00257c4f88f3b62c305630937698b31512e3
+
+##### part ii M4-F4: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 1.05 3.27 2.94
+   arguments: --root <clone> --check-patches --with-waiting --keep --only own-off-alias-args,own-off-alias-args-write-read,own-off-alias-args-both-written,own-alias-args-index-vars-distinct,own-alias-args-receiver-skipped,own-alias-args-read-only-rejected,own-summary-drop-callee-writes,own-summary-drop-receiver-writes,own-summary-scc-single-round,emit-tuple-drop-this,emit-return-entry-this,emit-ca
+   environment: env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; program /opt/java/openjdk/bin/java, no JVM option; working directory D (mode 700)
+== M4-F4 by table L: stopped at its first entry line, 220.9 s wall (load at the end 4.72 4.20 3.39); processes of its session left: 0 in its session, 0 naming the part's directory
+   every line it printed (2):
+   | mutation-snapshot	83274a9a0a91ad3123aa8717a19d00257c4f88f3b62c305630937698b31512e3
+   | own-off-alias-args                       applies, compiles, changed 39 (41 s)
+   its scratch: ./control ./control/env ./control/root ./m ./m/own-off-alias-args ./m/own-off-alias-args-write-read ./shared ./shared/cli ./shared/dump ./shared/fixtures ./shared/plants ./shared/tree 
+   shared/plants: emit own ; each: emit=[dump install tree ] own=[dump install tree ] 
+   m: own-off-alias-args own-off-alias-args-write-read ; each: own-off-alias-args=[dump env install root store tree ] own-off-alias-args-write-read=[env install root tree ] 
+   store made: yes, 08 compile extract 
+   the set reads <scratch>/jp: absent
+   the set reads <scratch>/jp/control-own/dump: absent
+   the set reads <scratch>/jp/control-emit/dump: absent
+   the set reads <scratch>/jp/own-off-alias-args/dump: absent
+
+##### part ii M5-F3a: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 4.00 4.06 3.35
+   arguments: --root <clone> --check-patches --with-waiting --keep --only ir-reader-long-const-wraps-32,ir-reader-switch-key-sign-dropped,ir-reader-field-final-from-nullable,ir-writer-switch-keys-text-order,ir-validator-nn1-adjacent-only,ir-validator-div1-kill-by-read,lift-no-freshness-store,lift-iinc-immediate-unsigned,lift-icmp-operands-swapped,lift-iushr-as-ishr,own-off-alias-return-params-borr
+   environment: env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; program /opt/java/openjdk/bin/java, no JVM option; working directory D (mode 700)
+== M5-F3a by table L: stopped at its first entry line, 288.3 s wall (load at the end 4.77 4.95 3.95); processes of its session left: 0 in its session, 0 naming the part's directory
+   every line it printed (2):
+   | mutation-snapshot	83274a9a0a91ad3123aa8717a19d00257c4f88f3b62c305630937698b31512e3
+   | ir-reader-long-const-wraps-32            applies, compiles, changed 141 (10 s)
+   its scratch: ./control ./control/env ./control/root ./m ./m/ir-reader-long-const-wraps-32 ./m/ir-reader-switch-key-sign-dropped ./shared ./shared/cli ./shared/dump ./shared/fixtures ./shared/plants ./shared/tree 
+   shared/plants: ir lift own ; each: ir=[dump install tree ] lift=[dump install tree ] own=[dump install tree ] 
+   m: ir-reader-long-const-wraps-32 ir-reader-switch-key-sign-dropped ; each: ir-reader-long-const-wraps-32=[dump env install root store tree ] ir-reader-switch-key-sign-dropped=[env install root store tree ] 
+   store made: yes, 08 compile extract 
+   the set reads <scratch>/jp: absent
+   the set reads <scratch>/jp/control-ir/dump: absent
+   the set reads <scratch>/jp/ir-reader-long-const-wraps-32/install/bin/achates: absent
+   the set reads <scratch>/jp/lift-no-freshness-store/install/bin/achates: absent
+
+##### part iii: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 3.94 4.76 3.90
+== mutate --check-planting --one-per-path --tier quick: stopped at its first entry line, 195.6 s wall (load at the end 4.97 5.47 4.38); processes of its session left: 0 in its session, 0 naming the part's directory
+   RunCatalog's launch, as /proc showed it: cwd <D>; mode of cwd 700; command line: /opt/java/openjdk/bin/java --class-path <D>/cp <D>/RunCatalog.java --root <clone> --targets all --tier quick --jobs 1 --check-planting --one-per-path --source-digest 1e3e7f8de4cb4bf139a57d19a139d45c84582d0599100598b9db1f8f6135224b --result-store <scratch>/iii/store --toolchains <toolchains-home>/toolchains ; environment names: LANG LC_ALL PATH 
+   every line it printed (4):
+   | mutation-snapshot	83274a9a0a91ad3123aa8717a19d00257c4f88f3b62c305630937698b31512e3
+   | planting rt-ishl-mask6 (replace-def, runtime)
+   | planting rt-ishl-mask6                            ok: step=apply/build/suite:smoke status=caught:  (5.6 s)
+   | planting ir-break-outer (ir-rewrite, structure)
+   store made: yes, 08 compile extract 
+
+##### part rp: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 1.75 4.01 4.00
+   driver: cd <clone> || exit 2|export ACHATES_CACHE=<scratch>/rp/store TMPDIR=<scratch>/rp/tmp|set --|. scripts/gate.sh|eval "$(declare -f reads_scratch_make | sed s\|/tmp/achates-reads\\.\|<scratch>/rp/achates-reads.\|)"|MEMO_FILES="$(tree_files "$PWD")"|reads_prove tests/fixtures/review/M5-F3b-f2/run.sh|echo "reads_prove exit $?"|
+== reads_prove M5-F3b-f2: exit 0, 46.5 s wall (load at the end 3.05 4.05 4.01); processes of its session left: 0 in its session, 0 naming the part's directory
+   its lines (169): 151 ok, 0 FAIL; check 3's run lines and the summary:
+   | -- run 1: RunCatalog --check-planting (exit 2)
+   | -- run 2: RunCatalog --check-planting --one-per-path --tier deep (exit 0)
+   | -- run 3: RunCatalog --check-planting --only rd-ok,rd-no-definition (exit 2)
+   | M5-F3b-f2 review set: all ok
+   | reads_prove exit 0
+   the reads scratch left: 0; store made: no
+
+##### part rj: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 0.40 2.68 3.51
+-- M5-F3a tools/dumps5.py irl_judge, IRL = [ir-reader-long-const-wraps-32], on f2's dumps through <view>/jp:
+ok   ir-reader-long-const-wraps-32                141 part(s) change, each with the construct the bug reads
+   dumps5 FAIL lines: 0; changed parts 141, of them gen/ 15
+-- M4-F4 tools/dumps4.py own_changes and main()'s rule for own-off-alias-args, on f2's dumps through <view>/jp:
+   dumps4 FAIL lines: 0; 79 method(s) change in 39 part(s), of them gen/ 0
+
+##### part du: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 0.20 2.11 3.24
+   plant no-unwrap: changes 1 line(s); javac exit 0
+   plant no-receiver: changes 1 line(s); javac exit 0
+   plant last-part-wins: changes 1 line(s); javac exit 0
+   plant len-as-elem: changes 1 line(s); javac exit 0
+   plant ctor-receiver: changes 1 line(s); javac exit 0
+
+##### part rd: head cbad5808, clone clean: yes, java /opt/java/openjdk, runner sha256 1e3e7f8de4cb4bf1..., load 3.32 4.99 4.29
+-- M3-T18's part ii: no entry printed a line; the reader is not run
+-- M3-T18's tools/checkpatches.py on M4-F4's part ii lines: <output> 0 <clone> <set> <scratch>/jp --only own-off-alias-args
+   checkpatches.py exit 1:
+   | FAIL a line that is no entry's: mutation-snapshot	83274a9a0a91ad3123aa8717a19d00257c4f88f3b62c305630937698b31512e3
+   | checkpatches: 1 of 1 entries printed, 0 fail the check (0 not applicable, 0 other), exit 0; 1 failure(s)
+-- M3-T18's tools/checkpatches.py on M5-F3a's part ii lines: <output> 0 <clone> <set> <scratch>/jp --only ir-reader-long-const-wraps-32
+   checkpatches.py exit 1:
+   | FAIL a line that is no entry's: mutation-snapshot	83274a9a0a91ad3123aa8717a19d00257c4f88f3b62c305630937698b31512e3
+   | checkpatches: 1 of 1 entries printed, 0 fail the check (0 not applicable, 0 other), exit 0; 1 failure(s)

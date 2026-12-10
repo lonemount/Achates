@@ -1,0 +1,17 @@
+# M6-G4: run.sh drives the CLI (fixtures build, dump and evidence with --built on a scratch build, fixtures lint and build --root on
+# scratch roots that hold copies of versions.toml and lean/lean-toolchain, check on probes/selfmove.json) on the fixture DocStaticAlias.ir,
+# compares the control's dump with its two goldens, and plants copies of four product sources against the install's jars: the IR reader,
+# the validator and the checker's MethodAnalysis (the last two by the catalog's patches), and, for --deep's check 6, the validator and
+# DF2's DocumentInput by text plants.
+cli
+path versions.toml
+path lean/lean-toolchain
+fixture tests/fixtures/java/document/DocStaticAlias.ir
+path tests/fixtures/expected/ir/document/java/document/DocStaticAlias.ir.json
+path tests/fixtures/expected/manifest/document/java/document/DocStaticAlias.manifest.json
+path frontend/ir/src/main/java/achates/ir/IrReader.java
+path frontend/ir/src/main/java/achates/ir/IrValidator.java
+path frontend/own/src/main/java/achates/own/MethodAnalysis.java
+path frontend/cli/src/main/java/achates/cli/DocumentInput.java
+path mutation/patches/ir-validator-nn1-adjacent-only.patch
+path mutation/patches/own-statics-store-into-owned-tree-allowed.patch

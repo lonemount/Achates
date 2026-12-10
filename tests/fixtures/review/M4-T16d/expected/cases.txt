@@ -1,0 +1,188 @@
+cases16 review.Box#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x]
+cases16 FACTS review.Box#<init>(I)V body[0] uses={this=P(0)}
+cases16 FACTS review.Box#<init>(I)V body[1] uses={this=P(0)}
+cases16 review.Box#get()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x] W=[]
+cases16 FACTS review.Box#get()I body[0] uses={this=P(0)}
+cases16 FACTS review.Box#get()I body[1] uses={this=P(0)}
+cases16 review.Ctr#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n, P0.w]
+cases16 FACTS review.Ctr#<init>(I)V body[0] uses={this=P(0)}
+cases16 FACTS review.Ctr#<init>(I)V body[1] uses={this=P(0)}
+cases16 FACTS review.Ctr#<init>(I)V body[3] uses={} alloc=A(0)
+cases16 FACTS review.Ctr#<init>(I)V body[4] uses={this=P(0)}
+cases16 FACTS review.Ctr#<init>(I)V body[5] uses={t=A(0), this=P(0)} moves=A(0)
+cases16 review.Ctr#next()I ACCEPT reads=[this] writes=[this] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.n] W=[P0.n]
+cases16 FACTS review.Ctr#next()I body[0] uses={this=P(0)}
+cases16 FACTS review.Ctr#next()I body[1] uses={this=P(0)}
+cases16 FACTS review.Ctr#next()I body[3] uses={this=P(0)}
+cases16 FACTS review.Ctr#next()I body[4] uses={this=P(0)}
+cases16 review.Ctr#plus(II)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+cases16 review.Ext#<init>()V REJECT [UNSUPPORTED_TYPE:Lreview/Ext;]
+cases16 review.Ext#get()I REJECT [UNSUPPORTED_TYPE:Lreview/Ext;]
+cases16 review.Frame#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Ctr#<init>(I)V] R=[] W=[P0.c, P0.k]
+cases16 FACTS review.Frame#<init>(I)V body[0] uses={} alloc=A(0)
+cases16 FACTS review.Frame#<init>(I)V body[1] uses={t=A(0)}
+cases16 FACTS review.Frame#<init>(I)V body[2] uses={this=P(0)}
+cases16 FACTS review.Frame#<init>(I)V body[3] uses={t=A(0), this=P(0)} moves=A(0)
+cases16 FACTS review.Frame#<init>(I)V body[4] uses={this=P(0)}
+cases16 FACTS review.Frame#<init>(I)V body[5] uses={this=P(0)}
+cases16 review.Frame#getK()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+cases16 FACTS review.Frame#getK()I body[0] uses={this=P(0)}
+cases16 FACTS review.Frame#getK()I body[1] uses={this=P(0)}
+cases16 review.Hold#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[review.Box#<init>(I)V] R=[] W=[P0.b, P0.k]
+cases16 FACTS review.Hold#<init>(I)V body[0] uses={} alloc=A(0)
+cases16 FACTS review.Hold#<init>(I)V body[1] uses={t=A(0)}
+cases16 FACTS review.Hold#<init>(I)V body[2] uses={this=P(0)}
+cases16 FACTS review.Hold#<init>(I)V body[3] uses={t=A(0), this=P(0)} moves=A(0)
+cases16 FACTS review.Hold#<init>(I)V body[4] uses={this=P(0)}
+cases16 FACTS review.Hold#<init>(I)V body[5] uses={this=P(0)}
+cases16 review.KCtr#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n]
+cases16 FACTS review.KCtr#<init>(I)V body[0] uses={this=P(0)}
+cases16 FACTS review.KCtr#<init>(I)V body[1] uses={this=P(0)}
+cases16 review.KCtr#next()I ACCEPT reads=[this] writes=[this] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.n] W=[P0.n]
+cases16 FACTS review.KCtr#next()I body[0] uses={this=P(0)}
+cases16 FACTS review.KCtr#next()I body[1] uses={this=P(0)}
+cases16 FACTS review.KCtr#next()I body[3] uses={this=P(0)}
+cases16 FACTS review.KCtr#next()I body[4] uses={this=P(0)}
+cases16 review.KFrame#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.KCtr#<init>(I)V] R=[] W=[P0.c, P0.k]
+cases16 FACTS review.KFrame#<init>(I)V body[0] uses={} alloc=A(0)
+cases16 FACTS review.KFrame#<init>(I)V body[1] uses={t=A(0)}
+cases16 FACTS review.KFrame#<init>(I)V body[2] uses={this=P(0)}
+cases16 FACTS review.KFrame#<init>(I)V body[3] uses={t=A(0), this=P(0)} moves=A(0)
+cases16 FACTS review.KFrame#<init>(I)V body[4] uses={this=P(0)}
+cases16 FACTS review.KFrame#<init>(I)V body[5] uses={this=P(0)}
+cases16 review.KFrame#k2()I ACCEPT reads=[this] writes=[] ret=value assumes=[nonnull(this), unshared(this), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+cases16 FACTS review.KFrame#k2()I body[0] uses={this=P(0)}
+cases16 FACTS review.KFrame#k2()I body[1] uses={this=P(0)}
+cases16 review.KLeafRoutesKt#frameK(Lreview/KFrame;)I ACCEPT reads=[f] writes=[] ret=value assumes=[nonnull(f), unshared(f), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+cases16 FACTS review.KLeafRoutesKt#frameK(Lreview/KFrame;)I body[0] uses={f=P(0)}
+cases16 FACTS review.KLeafRoutesKt#frameK(Lreview/KFrame;)I body[1] uses={f=P(0)}
+cases16 review.KLeafRoutesKt#tickK(Lreview/KCtr;)I ACCEPT reads=[c] writes=[c] ret=value assumes=[nonnull(c), unshared(c), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.KCtr#next()I] R=[P0.n] W=[P0.n]
+cases16 FACTS review.KLeafRoutesKt#tickK(Lreview/KCtr;)I body[0] uses={c=P(0)}
+cases16 FACTS review.KLeafRoutesKt#tickK(Lreview/KCtr;)I body[1] uses={c=P(0)}
+cases16 review.KLeafRoutesKt#useKCtr(Lreview/KCtr;)I ACCEPT reads=[c] writes=[] ret=value assumes=[nonnull(c), unshared(c), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.n] W=[]
+cases16 FACTS review.KLeafRoutesKt#useKCtr(Lreview/KCtr;)I body[0] uses={c=P(0)}
+cases16 FACTS review.KLeafRoutesKt#useKCtr(Lreview/KCtr;)I body[1] uses={c=P(0)}
+cases16 review.KLeafRoutesKt#useKOpen(Lreview/KOpen;)I REJECT [UNSUPPORTED_TYPE:Lreview/KOpen;]
+cases16 review.KLeafRoutesKt#useKSub(Lreview/KSub;)I REJECT [UNSUPPORTED_TYPE:Lreview/KSub;]
+cases16 review.LH#s(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+cases16 review.LPt#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.x, P0.y]
+cases16 FACTS review.LPt#<init>(II)V body[0] uses={this=P(0)}
+cases16 FACTS review.LPt#<init>(II)V body[1] uses={this=P(0)}
+cases16 FACTS review.LPt#<init>(II)V body[2] uses={this=P(0)}
+cases16 FACTS review.LPt#<init>(II)V body[3] uses={this=P(0)}
+cases16 review.LeafOpenShapes#mkAnon()V REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1;]
+cases16 review.LeafOpenShapes#mkLoc()V REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1L2;]
+cases16 review.LeafOpenShapes#tickExt(Lreview/Ext;)I REJECT [UNSUPPORTED_TYPE:Lreview/Ext;]
+cases16 review.LeafOpenShapes#useAbs(Lreview/Abs;)I REJECT [UNSUPPORTED_TYPE:Lreview/Abs;]
+cases16 review.LeafOpenShapes#useAnon(Lreview/Anon;)I REJECT [UNSUPPORTED_TYPE:Lreview/Anon;]
+cases16 review.LeafOpenShapes#useBase2(Lreview/Base2;)I REJECT [UNSUPPORTED_TYPE:Lreview/Base2;]
+cases16 review.LeafOpenShapes#useExt(Lreview/Ext;)I REJECT [UNSUPPORTED_TYPE:Lreview/Ext;]
+cases16 review.LeafOpenShapes#useExtSub(Lreview/ExtSub;)I REJECT [UNSUPPORTED_TYPE:Lreview/ExtSub;]
+cases16 review.LeafOpenShapes#useLoc(Lreview/Loc;)I REJECT [UNSUPPORTED_TYPE:Lreview/Loc;]
+cases16 review.LeafOpenShapes#useMid(Lreview/Mid;)I REJECT [UNSUPPORTED_TYPE:Lreview/Mid;]
+cases16 review.LeafOpenShapes#useShape(Lreview/Shape;)I REJECT [UNSUPPORTED_TYPE:Lreview/Shape;]
+cases16 review.LeafOpenShapes#useTail(Lreview/Tail;)I REJECT [UNSUPPORTED_TYPE:Lreview/Tail;]
+cases16 review.LeafOpenShapes$1#<init>()V REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1;]
+cases16 review.LeafOpenShapes$1L2#<init>()V REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1L2;]
+cases16 review.LeafRecordSuper#useQ(Lreview/Q;)I ACCEPT reads=[q] writes=[] ret=value assumes=[nonnull(q), unshared(q), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.v] W=[]
+cases16 FACTS review.LeafRecordSuper#useQ(Lreview/Q;)I body[0] uses={q=P(0)}
+cases16 FACTS review.LeafRecordSuper#useQ(Lreview/Q;)I body[1] uses={q=P(0)}
+cases16 review.LeafRecordSuper#useR(Lreview/R;)I REJECT [UNSUPPORTED_TYPE:Lreview/R;]
+cases16 review.LeafRoutes#callsDeep(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.LeafRoutes#callsInside(I)I] R=[] W=[]
+cases16 review.LeafRoutes#callsInside(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.LeafRoutes#ctrSumNew(I)I] R=[] W=[]
+cases16 review.LeafRoutes#copyCtr(Lreview/Ctr;Lreview/Ctr;)V ACCEPT reads=[b] writes=[a] ret=void assumes=[nonnull(a), nonnull(b), unshared(a), unshared(b), disjoint(a, b), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P1.n] W=[P0.n]
+cases16 FACTS review.LeafRoutes#copyCtr(Lreview/Ctr;Lreview/Ctr;)V body[0] uses={b=P(1)}
+cases16 FACTS review.LeafRoutes#copyCtr(Lreview/Ctr;Lreview/Ctr;)V body[1] uses={b=P(1)}
+cases16 FACTS review.LeafRoutes#copyCtr(Lreview/Ctr;Lreview/Ctr;)V body[2] uses={a=P(0)}
+cases16 FACTS review.LeafRoutes#copyCtr(Lreview/Ctr;Lreview/Ctr;)V body[3] uses={a=P(0)}
+cases16 review.LeafRoutes#ctrSumNew(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Ctr#<init>(I)V] R=[] W=[]
+cases16 FACTS review.LeafRoutes#ctrSumNew(I)I body[0] uses={} alloc=A(0)
+cases16 FACTS review.LeafRoutes#ctrSumNew(I)I body[1] uses={t=A(0)}
+cases16 FACTS review.LeafRoutes#ctrSumNew(I)I body[2] uses={t=A(0)}
+cases16 FACTS review.LeafRoutes#ctrSumNew(I)I body[3] uses={t=A(0)}
+cases16 review.LeafRoutes#frameK(Lreview/Frame;)I ACCEPT reads=[f] writes=[] ret=value assumes=[nonnull(f), unshared(f), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+cases16 FACTS review.LeafRoutes#frameK(Lreview/Frame;)I body[0] uses={f=P(0)}
+cases16 FACTS review.LeafRoutes#frameK(Lreview/Frame;)I body[1] uses={f=P(0)}
+cases16 review.LeafRoutes#holdK(Lreview/Hold;)I ACCEPT reads=[h] writes=[] ret=value assumes=[nonnull(h), unshared(h), clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+cases16 FACTS review.LeafRoutes#holdK(Lreview/Hold;)I body[0] uses={h=P(0)}
+cases16 FACTS review.LeafRoutes#holdK(Lreview/Hold;)I body[1] uses={h=P(0)}
+cases16 review.LeafRoutes#mutA(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.LeafRoutes#mutB(I)I] R=[] W=[]
+cases16 review.LeafRoutes#mutB(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Ctr#<init>(I)V, review.LeafRoutes#mutA(I)I] R=[] W=[]
+cases16 FACTS review.LeafRoutes#mutB(I)I body[0] uses={} alloc=A(0)
+cases16 FACTS review.LeafRoutes#mutB(I)I body[1] uses={t=A(0)}
+cases16 FACTS review.LeafRoutes#mutB(I)I body[2] uses={t=A(0)}
+cases16 FACTS review.LeafRoutes#mutB(I)I body[3] uses={t=A(0)}
+cases16 review.LeafRoutes#outerZ(Lreview/Outer;)I ACCEPT reads=[o] writes=[] ret=value assumes=[nonnull(o), unshared(o), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.z] W=[]
+cases16 FACTS review.LeafRoutes#outerZ(Lreview/Outer;)I body[0] uses={o=P(0)}
+cases16 FACTS review.LeafRoutes#outerZ(Lreview/Outer;)I body[1] uses={o=P(0)}
+cases16 review.LeafRoutes#retLPt(Lreview/LPt;)Lreview/LPt; ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+cases16 FACTS review.LeafRoutes#retLPt(Lreview/LPt;)Lreview/LPt; body[0] uses={p=P(0)}
+cases16 review.LeafRoutes#sameCtr(Lreview/Ctr;)V REJECT [ALIAS_ARGS@57] R=[P0.n] W=[P0.n]
+cases16 review.LeafRoutes#scalar(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+cases16 review.LeafRoutes#segX(Lreview/Seg;)I ACCEPT reads=[s] writes=[] ret=value assumes=[nonnull(s), unshared(s), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.a, P0.a.x] W=[]
+cases16 FACTS review.LeafRoutes#segX(Lreview/Seg;)I body[0] uses={s=P(0)}
+cases16 FACTS review.LeafRoutes#segX(Lreview/Seg;)I body[1] uses={s=P(0)}
+cases16 FACTS review.LeafRoutes#segX(Lreview/Seg;)I body[2] uses={a=P(0).a}
+cases16 FACTS review.LeafRoutes#segX(Lreview/Seg;)I body[3] uses={a=P(0).a}
+cases16 review.LeafRoutes#setCtr(Lreview/Ctr;I)V ACCEPT reads=[] writes=[c] ret=void assumes=[nonnull(c), unshared(c), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.n]
+cases16 FACTS review.LeafRoutes#setCtr(Lreview/Ctr;I)V body[0] uses={c=P(0)}
+cases16 FACTS review.LeafRoutes#setCtr(Lreview/Ctr;I)V body[1] uses={c=P(0)}
+cases16 review.LeafRoutes#sumLPt(Lreview/LPt;)I ACCEPT reads=[p] writes=[] ret=value assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.x, P0.y] W=[]
+cases16 FACTS review.LeafRoutes#sumLPt(Lreview/LPt;)I body[0] uses={p=P(0)}
+cases16 FACTS review.LeafRoutes#sumLPt(Lreview/LPt;)I body[1] uses={p=P(0)}
+cases16 FACTS review.LeafRoutes#sumLPt(Lreview/LPt;)I body[2] uses={p=P(0)}
+cases16 FACTS review.LeafRoutes#sumLPt(Lreview/LPt;)I body[3] uses={p=P(0)}
+cases16 review.LeafRoutes#tick(Lreview/Ctr;)I ACCEPT reads=[c] writes=[c] ret=value assumes=[nonnull(c), unshared(c), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Ctr#next()I] R=[P0.n] W=[P0.n]
+cases16 FACTS review.LeafRoutes#tick(Lreview/Ctr;)I body[0] uses={c=P(0)}
+cases16 FACTS review.LeafRoutes#tick(Lreview/Ctr;)I body[1] uses={c=P(0)}
+cases16 review.LeafRoutes#useCtr(Lreview/Ctr;)I ACCEPT reads=[c] writes=[] ret=value assumes=[nonnull(c), unshared(c), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.n] W=[]
+cases16 FACTS review.LeafRoutes#useCtr(Lreview/Ctr;)I body[0] uses={c=P(0)}
+cases16 FACTS review.LeafRoutes#useCtr(Lreview/Ctr;)I body[1] uses={c=P(0)}
+cases16 review.Only#callsNewExt()I REJECT [UNKNOWN_EXTERNAL:review.Only#newExt()I@225] R=[] W=[]
+cases16 review.Only#callsRetNewLPt(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Only#retNewLPt(I)Lreview/LPt;] R=[] W=[]
+cases16 FACTS review.Only#callsRetNewLPt(I)I body[0] uses={} alloc=A(0)
+cases16 FACTS review.Only#callsRetNewLPt(I)I body[1] uses={t=A(0)}
+cases16 FACTS review.Only#callsRetNewLPt(I)I body[2] uses={t=A(0)}
+cases16 review.Only#chaFinal(Lreview/Box;)I ACCEPT reads=[b] writes=[] ret=value assumes=[nonnull(b), unshared(b), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Box#get()I] R=[P0.x] W=[]
+cases16 FACTS review.Only#chaFinal(Lreview/Box;)I body[0] uses={b=P(0)}
+cases16 FACTS review.Only#chaFinal(Lreview/Box;)I body[1] uses={b=P(0)}
+cases16 review.Only#ctrThenCall(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Ctr#<init>(I)V, review.Ctr#next()I] R=[] W=[]
+cases16 FACTS review.Only#ctrThenCall(I)I body[0] uses={} alloc=A(0)
+cases16 FACTS review.Only#ctrThenCall(I)I body[1] uses={t=A(0)}
+cases16 FACTS review.Only#ctrThenCall(I)I body[2] uses={t=A(0)}
+cases16 FACTS review.Only#ctrThenCall(I)I body[3] uses={t=A(0)}
+cases16 review.Only#deadArm(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.LeafRoutes#ctrSumNew(I)I] R=[] W=[]
+cases16 review.Only#deadCallee(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.LeafRoutes#ctrSumNew(I)I] R=[] W=[]
+cases16 FACTS review.Only#deadCallee(I)I body[1] uses={r=null}
+cases16 review.Only#localBox(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+cases16 review.Only#localOnly(I)I ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+cases16 review.Only#newExt()I REJECT [UNSUPPORTED_TYPE:Lreview/Ext;]
+cases16 review.Only#retNewLPt(I)Lreview/LPt; ACCEPT reads=[] writes=[] ret=value assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.LPt#<init>(II)V] R=[] W=[]
+cases16 FACTS review.Only#retNewLPt(I)Lreview/LPt; body[0] uses={} alloc=A(0)
+cases16 FACTS review.Only#retNewLPt(I)Lreview/LPt; body[1] uses={t=A(0)}
+cases16 FACTS review.Only#retNewLPt(I)Lreview/LPt; body[2] uses={t=A(0)}
+cases16 review.Only#useAbsSub(Lreview/AbsSub;)I REJECT [UNSUPPORTED_TYPE:Lreview/AbsSub;]
+cases16 review.Only#useLC(Lreview/LC;)I REJECT [UNSUPPORTED_TYPE:Lreview/LC;]
+cases16 review.Only#useLH(Lreview/LH;)I ACCEPT reads=[l] writes=[] ret=value assumes=[nonnull(l), unshared(l), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.h] W=[]
+cases16 FACTS review.Only#useLH(Lreview/LH;)I body[0] uses={l=P(0)}
+cases16 FACTS review.Only#useLH(Lreview/LH;)I body[1] uses={l=P(0)}
+cases16 review.Only#useLL(Lreview/LL;)I ACCEPT reads=[l] writes=[] ret=value assumes=[nonnull(l), unshared(l), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[P0.k] W=[]
+cases16 FACTS review.Only#useLL(Lreview/LL;)I body[0] uses={l=P(0)}
+cases16 FACTS review.Only#useLL(Lreview/LL;)I body[1] uses={l=P(0)}
+cases16 review.Only#useLX(Lreview/LX;)I REJECT [UNSUPPORTED_TYPE:Lreview/LX;]
+cases16 review.Only#useZ(Lreview/Z;)I ACCEPT reads=[] writes=[] ret=value assumes=[nonnull(z), unshared(z), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]
+cases16 review.Outer#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[review.Frame#<init>(I)V] R=[] W=[P0.f, P0.z]
+cases16 FACTS review.Outer#<init>(I)V body[0] uses={} alloc=A(0)
+cases16 FACTS review.Outer#<init>(I)V body[1] uses={t=A(0)}
+cases16 FACTS review.Outer#<init>(I)V body[2] uses={this=P(0)}
+cases16 FACTS review.Outer#<init>(I)V body[3] uses={t=A(0), this=P(0)} moves=A(0)
+cases16 FACTS review.Outer#<init>(I)V body[4] uses={this=P(0)}
+cases16 FACTS review.Outer#<init>(I)V body[5] uses={this=P(0)}
+cases16 review.Q#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.v]
+cases16 FACTS review.Q#<init>(I)V body[0] uses={this=P(0)}
+cases16 FACTS review.Q#<init>(I)V body[1] uses={this=P(0)}
+cases16 review.R#<init>(I)V REJECT [UNSUPPORTED_TYPE:Lreview/R;]
+cases16 review.Seg#<init>(Lreview/LPt;)V ACCEPT reads=[] writes=[] ret=fresh assumes=[nonnull(a), unshared(a), clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[P0.a]
+cases16 FACTS review.Seg#<init>(Lreview/LPt;)V body[0] uses={this=P(0)}
+cases16 FACTS review.Seg#<init>(Lreview/LPt;)V body[1] uses={a=P(1), this=P(0)} copy
+cases16 review.Z#<init>()V ACCEPT reads=[] writes=[] ret=fresh assumes=[clinit_ok, closed_world, no_stack_overflow, no_oom] hazards=[] callees=[] R=[] W=[]

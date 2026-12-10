@@ -1,0 +1,215 @@
+diff --git a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+index e4ffefdcf..9f86eb8ea 100644
+--- a/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
++++ b/frontend/own/src/test/java/achates/own/GoldenDocumentsTest.java
+@@ -31,12 +31,16 @@ import org.junit.jupiter.api.Test;
+  * about a method that has no reference type is what docs/ownership.md says: no rule of sections 4 to 6 applies to a scalar, so a lifted method is accepted
+  * (its callees are lifted too, V-CALL-2) and reads and writes nothing, with two exceptions.
+  * A method with a function in a mutual block above the bound (section 7, "Mutual-block bound"; decision "C2-T1v", item (b)) has exactly one reason,
+- * FIXPOINT_BLOCK without a line: its detail names the block's first function and gives counts that lie above the bound. The reason passes only on
+- * the methods that the fixtures' headers and tests/fixtures/CATALOG.md section 3.17 give it to.
+- * A method with a callee outside S* (section 8, "Callees") has UNKNOWN_EXTERNAL reasons only, each naming a rejected method of the document, and by
+- * the methods it names it reaches one that is rejected for a reason of its own (a refused record, a method with references, a method of a block
+- * above the bound): S* is the largest set, so methods that only name each other are a callable cycle and do not pass.
+- * An accepted method calls accepted methods, or a marker method whose entry has the entry-only reason alone (section 5.1).
++ * FIXPOINT_BLOCK without a line: its detail names the block's first function and gives counts that lie above the bound. This one rule is held on
++ * every method, with references or without: the reason passes only on the methods that the fixtures' headers and tests/fixtures/CATALOG.md
++ * section 3.17 give it to, and each of them has it.
++ * A method with a callee outside S* (section 8, "Callees") has UNKNOWN_EXTERNAL reasons only, each naming a method of the document that has no
++ * callable model. A method has a callable model when it is accepted, or is a marker method whose entry has the entry-only reason alone (section
++ * 5.1: a marker in S*). S* is the largest set: every method that is rejected through its callees only, with references or without (its reasons,
++ * a marker's entry-only reason aside, are all UNKNOWN_EXTERNAL naming methods of the document), reaches by the methods it names one that is
++ * rejected for a reason of its own (a refused record, or a lifted method with another reason); methods that only name each other, or a callable
++ * method, are a callable cycle or a callable callee and do not pass.
++ * An accepted method calls methods with a callable model only.
+  * A refused method is rejected with the lifter's reasons as they are.
+  * From M4, an accepted constructor returns fresh, and its receiver is the result rather than a borrowed parameter (section 8).
+  */
+@@ -47,8 +51,10 @@ class GoldenDocumentsTest {
+                 && !l.ret().type().isReference();
+     }
+ 
+-    // C2-T1x's fixture headers and CATALOG.md section 3.17 give the verdict and shape independently of the manifest.
+-    // The loop blocks belong to run. In each ring f0 through the last fN are in the same block, and entry calls f0 from outside it.
++    // C2-T1x's fixture headers and CATALOG.md section 3.17 give the verdict and shape independently of the manifest: the fifteen fixtures with a
++    // block above the bound, six without a reference type and nine with an array parameter.
++    // The loop blocks belong to run. In each ring or cycle its members are in the same block, and entry calls the first from outside it
++    // (in MutualBoundThroughPast through mid).
+     // One method of such a fixture has one reason: its code, and what its detail says. For FIXPOINT_BLOCK, the block's first function; n and a are
+     // the block's n (and R) and A where the catalog's shape gives them, or -1. For UNKNOWN_EXTERNAL, the callee's id.
+     private record Expected(String code, String detail, long n, long a) {}
+@@ -75,29 +81,50 @@ class GoldenDocumentsTest {
+         }
+     }
+ 
+-    private static Map<String, Expected> scalarBlockFixtureReasons(Path golden) {
++    private static Map<String, Expected> blockFixtureReasons(Path golden) {
+         String file = golden.getFileName().toString();
+         String stem = file.replace(".ir.json", "");
+         String owner = "ownership." + stem + (golden.startsWith("kotlinc") ? "Kt" : "");
+         return switch (file) {
+             case "MutualBoundLocalsChgPast.ir.json", "MutualBoundLocalsRoPast.ir.json", "MutualBoundOutputsPast.ir.json" ->
+                     Map.of(owner + "#run(II)I", new Expected("FIXPOINT_BLOCK", owner + ".run.loop0", -1, -1));
+-            case "MutualBoundRingMaxPast.ir.json" -> scalarRingReasons(owner, 32, 50);
+-            case "MutualBoundWidePast.ir.json" -> scalarRingReasons(owner, 24, 61);
+-            case "MutualBoundWideParamsPast.ir.json" -> scalarRingReasons(owner, 6, 140);
++            case "MutualBoundLoopJoinsPast.ir.json" -> Map.of(owner + "#run(II[I)I", new Expected("FIXPOINT_BLOCK", owner + ".run.loop0", -1, -1));
++            // A member of a scalar ring is one function with one call and one result: n = R = members, A = members x parameters squared.
++            case "MutualBoundRingMaxPast.ir.json" -> cycleReasons(owner, ring(32), "(" + "I".repeat(50) + ")I", "(II)I", 32, 32L * 50 * 50);
++            case "MutualBoundWidePast.ir.json" -> cycleReasons(owner, ring(24), "(" + "I".repeat(61) + ")I", "(II)I", 24, 24L * 61 * 61);
++            case "MutualBoundWideParamsPast.ir.json" -> cycleReasons(owner, ring(6), "(" + "I".repeat(140) + ")I", "(II)I", 6, 6L * 140 * 140);
++            case "MutualBoundBetweenPast.ir.json" -> cycleReasons(owner, ring(8), "(" + "I".repeat(56) + "[I)I", "(II[I)I", -1, -1);
++            case "MutualBoundRingPast.ir.json", "MutualBoundExprsPast.ir.json", "MutualBoundExprsOnePast.ir.json" ->
++                    cycleReasons(owner, ring(3), "(II[I)I", "(II[I)I", -1, -1);
++            case "MutualBoundThroughPast.ir.json" -> {
++                Map<String, Expected> reasons = cycleReasons(owner, ring(3), "(II[I)I", "(II[I)I", -1, -1);
++                reasons.put(owner + "#mid(II[I)I", new Expected("UNKNOWN_EXTERNAL", owner + "#f0(II[I)I", -1, -1));
++                reasons.put(owner + "#entry(II[I)I", new Expected("UNKNOWN_EXTERNAL", owner + "#mid(II[I)I", -1, -1));
++                yield reasons;
++            }
++            case "MutualBoundCheckedArrPast.ir.json" -> cycleReasons(owner, List.of("a", "b"), "(II[I)I", "(II[I)I", -1, -1);
++            case "MutualBoundCheckedDivPast.ir.json", "MutualBoundCheckedLongPast.ir.json" ->
++                    cycleReasons(owner, List.of("a", "b"), "(III[I)I", "(III[I)I", -1, -1);
+             default -> Map.of();
+         };
+     }
+ 
+-    private static Map<String, Expected> scalarRingReasons(String owner, int members, int parameters) {
+-        Map<String, Expected> reasons = new HashMap<>();
+-        String descriptor = "(" + "I".repeat(parameters) + ")I";
+-        // A member is one function with one call and one result: n = R = members, A = members x parameters squared.
+-        Expected member = new Expected("FIXPOINT_BLOCK", owner + ".f0", members, (long) members * parameters * parameters);
++    private static List<String> ring(int members) {
++        List<String> names = new ArrayList<>();
+         for (int i = 0; i < members; i++) {
+-            reasons.put(owner + "#f" + i + descriptor, member);
++            names.add("f" + i);
++        }
++        return names;
++    }
++
++    // The members, each with the descriptor, are one block whose first function is the first member's; entry calls the first member.
++    private static Map<String, Expected> cycleReasons(String owner, List<String> members, String descriptor, String entryDescriptor, long n, long a) {
++        Map<String, Expected> reasons = new HashMap<>();
++        Expected member = new Expected("FIXPOINT_BLOCK", owner + "." + members.get(0), n, a);
++        for (String name : members) {
++            reasons.put(owner + "#" + name + descriptor, member);
+         }
+-        reasons.put(owner + "#entry(II)I", new Expected("UNKNOWN_EXTERNAL", owner + "#f0" + descriptor, -1, -1));
++        reasons.put(owner + "#entry" + entryDescriptor, new Expected("UNKNOWN_EXTERNAL", owner + "#" + members.get(0) + descriptor, -1, -1));
+         return reasons;
+     }
+ 
+@@ -126,16 +153,24 @@ class GoldenDocumentsTest {
+             assertEquals(doc.methods().stream().map(Ir.Method::id).toList(), c.manifest().methods().stream().map(Manifest.Entry::id).toList(), f.toString());
+             Map<String, Manifest.Entry> byId = new HashMap<>();
+             c.manifest().methods().forEach(x -> byId.put(x.id(), x));
+-            Map<String, Expected> fixtureReasons = scalarBlockFixtureReasons(dir.relativize(f));
+-            Map<String, List<String>> through = new HashMap<>(); // a scalar method rejected through its callees, to the methods its reasons name
+-            assertTrue(byId.keySet().containsAll(fixtureReasons.keySet()), () -> f + " is missing scalar block fixture methods");
++            Map<String, Expected> fixtureReasons = blockFixtureReasons(dir.relativize(f));
++            assertTrue(byId.keySet().containsAll(fixtureReasons.keySet()), () -> f + " is missing block fixture methods");
++            // Sections 5.1 and 8: a method has a callable model when it is accepted, or is a marker method in S*, whose entry has the entry-only reason alone
++            Set<String> callable = new HashSet<>();
++            for (Ir.Method m : doc.methods()) {
++                Manifest.Entry e = byId.get(m.id());
++                if (e instanceof Manifest.Accepted || m instanceof Ir.Lifted l && l.marker().isPresent() && e instanceof Manifest.Rejected r
++                        && r.reasons().size() == 1 && r.reasons().get(0).code().equals("UNSUPPORTED_TYPE")) {
++                    callable.add(m.id());
++                }
++            }
+             for (int k = 0; k < doc.methods().size(); k++) {
+                 Ir.Method m = doc.methods().get(k);
+                 Manifest.Entry e = c.manifest().methods().get(k);
+                 Expected expected = fixtureReasons.get(m.id());
+                 if (expected != null) {
+                     String where = f + ": " + m.id();
+-                    assertTrue(m instanceof Ir.Lifted l && scalar(l), where);
++                    assertTrue(m instanceof Ir.Lifted, where);
+                     Manifest.Rejected rejected = assertInstanceOf(Manifest.Rejected.class, e, where);
+                     // the fixture's header: the set of codes is this one code; sections 7 and 8: one block, or one call, so one reason
+                     assertEquals(1, rejected.reasons().size(), () -> where + " expected " + expected.code() + " alone, got " + rejected.reasons());
+@@ -150,6 +185,11 @@ class GoldenDocumentsTest {
+                         assertTrue(only.line().isPresent(), where + ": the line of the call");
+                     }
+                 }
++                if (e instanceof Manifest.Rejected rejected && !(expected != null && expected.code().equals("FIXPOINT_BLOCK"))) {
++                    // section 7: with references or without, a refused record too: the reason is on the methods of the table only
++                    assertTrue(rejected.reasons().stream().noneMatch(why -> why.code().equals("FIXPOINT_BLOCK")),
++                            () -> f + ": " + m.id() + " has unexpected FIXPOINT_BLOCK: " + rejected.reasons());
++                }
+                 methods++;
+                 switch (m) {
+                     case Ir.Refused r -> {
+@@ -164,14 +204,12 @@ class GoldenDocumentsTest {
+                             } else {
+                                 // no reason of its own, so it is rejected through its callees only: UNKNOWN_EXTERNAL:<callee id> for each call of a rejected method
+                                 closed++;
+-                                List<String> names = new ArrayList<>();
+                                 for (Ir.Reason why : rejected.reasons()) {
+                                     assertEquals("UNKNOWN_EXTERNAL", why.code(), () -> f + ": " + m.id() + " has unexpected " + why);
+                                     String callee = why.detail().orElseThrow(() -> new AssertionError(m.id() + ": a reason without the callee's id"));
+-                                    assertTrue(byId.get(callee) instanceof Manifest.Rejected, m.id() + " names " + callee + ", which the document does not reject");
+-                                    names.add(callee);
++                                    assertTrue(byId.get(callee) instanceof Manifest.Rejected && !callable.contains(callee),
++                                            m.id() + " names " + callee + ", which the document does not reject or which has a callable model");
+                                 }
+-                                through.put(m.id(), names);
+                             }
+                         } else if (scalar(l)) {
+                             Manifest.Accepted a = (Manifest.Accepted) e;
+@@ -200,12 +238,27 @@ class GoldenDocumentsTest {
+                     }
+                 }
+             }
+-            // Section 8: S* is the largest set. A method outside it for its callees reaches, by the methods its reasons name, one that is rejected for
+-            // a reason of its own; methods that only name each other are a callable cycle that was dropped.
++            // Section 8: S* is the largest set. A lifted method, with references or without, is rejected through its callees only when its reasons (a
++            // marker's entry-only reason aside) are all UNKNOWN_EXTERNAL naming methods of the document. Such a method reaches, by the methods it
++            // names, one that is rejected for a reason of its own; methods that only name each other are a callable cycle that was dropped, and a
++            // method that names only callable methods (a marker in S* is one) was dropped for nothing.
++            Map<String, List<String>> through = new HashMap<>();
+             Set<String> grounded = new HashSet<>();
+-            for (Manifest.Entry x : c.manifest().methods()) {
+-                if (x instanceof Manifest.Rejected && !through.containsKey(x.id())) {
+-                    grounded.add(x.id());
++            for (Ir.Method m : doc.methods()) {
++                if (callable.contains(m.id())) {
++                    continue;
++                }
++                List<Ir.Reason> rest = new ArrayList<>(((Manifest.Rejected) byId.get(m.id())).reasons());
++                if (m instanceof Ir.Lifted l && l.marker().isPresent()) {
++                    String marker = l.marker().orElseThrow().type().descriptor();
++                    rest.removeIf(why -> why.code().equals("UNSUPPORTED_TYPE") && why.detail().equals(Optional.of(marker)) && why.at().isEmpty()
++                            && why.line().isEmpty());
++                }
++                if (m instanceof Ir.Lifted
++                        && rest.stream().allMatch(why -> why.code().equals("UNKNOWN_EXTERNAL") && why.detail().filter(byId::containsKey).isPresent())) {
++                    through.put(m.id(), rest.stream().map(why -> why.detail().orElseThrow()).toList());
++                } else {
++                    grounded.add(m.id());
+                 }
+             }
+             for (boolean grew = true; grew;) {
+@@ -221,19 +274,11 @@ class GoldenDocumentsTest {
+                 assertTrue(grounded.contains(t.getKey()), f + ": " + t.getKey() + " is rejected through " + t.getValue()
+                         + ", and none of them leads to a method rejected for a reason of its own");
+             }
+-            // Section 8: an accepted method has callable callees only: accepted entries, or a marker method in S*, whose entry has the entry-only reason alone
+-            Set<String> markerModels = new HashSet<>();
+-            for (Ir.Method m : doc.methods()) {
+-                if (m instanceof Ir.Lifted l && l.marker().isPresent() && byId.get(l.id()) instanceof Manifest.Rejected r
+-                        && r.reasons().size() == 1 && r.reasons().get(0).code().equals("UNSUPPORTED_TYPE")) {
+-                    markerModels.add(l.id());
+-                }
+-            }
++            // Section 8: an accepted method has callable callees only
+             for (Manifest.Entry x : c.manifest().methods()) {
+                 if (x instanceof Manifest.Accepted a) {
+                     for (String callee : a.callees()) {
+-                        assertTrue(byId.get(callee) instanceof Manifest.Accepted || markerModels.contains(callee),
+-                                f + ": " + x.id() + " is accepted and calls " + callee + ", which has no callable model");
++                        assertTrue(callable.contains(callee), f + ": " + x.id() + " is accepted and calls " + callee + ", which has no callable model");
+                     }
+                 }
+             }

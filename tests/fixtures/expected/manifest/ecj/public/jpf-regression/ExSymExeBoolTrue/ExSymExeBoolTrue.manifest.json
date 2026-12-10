@@ -1,0 +1,39 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "b72edfb406813e019e2b3dcb28e838c914c41494fe3a9758c9f67b75b7deb814",
+  "methods": [
+    {
+      "id": "jpf_regression.ExSymExeBoolTrue#<init>()V",
+      "lean": "jpf_regression.ExSymExeBoolTrue.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.ExSymExeBoolTrue#entry()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExSymExeBoolTrue#test(ZI)V","at":15,"line":53}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeBoolTrue#test(ZI)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":0,"line":60},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":3,"line":60},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":5,"line":60},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":15,"line":62},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":18,"line":62},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":20,"line":62},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":26,"line":64},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":30,"line":64}
+      ]
+    }
+  ]
+}

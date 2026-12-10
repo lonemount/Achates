@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "b4d363ba01655a803c04e294726c3e75cfba7ac193f4194947fdbcf693640e03",
+  "methods": [
+    {
+      "id": "review.Callees#callee(JI)J",
+      "lean": "review.Callees.callee",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["division"]
+    },
+    {
+      "id": "review.Callees#caller(I)I",
+      "lean": "review.Callees.caller",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Callees#rejectedCallee(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Callees#callerInLoop([II)I",
+      "lean": "review.Callees.callerInLoop",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Callees#callee(JI)J"],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.Callees#callerOfCaller(I)I",
+      "lean": "review.Callees.callerOfCaller",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Callees#caller(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Callees#callerOk(I)I",
+      "lean": "review.Callees.callerOk",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Callees#callee(JI)J"],
+      "hazards": []
+    },
+    {
+      "id": "review.Callees#rejectedCallee(I)I",
+      "lean": "review.Callees.rejectedCallee",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

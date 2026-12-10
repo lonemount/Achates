@@ -1,0 +1,68 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "bc1cc1ae4a3e94a8b11f3436589919d92699a53a6d281ac324ee276482be9c2f",
+  "methods": [
+    {
+      "id": "ownership.OwnStaticTablePassedToReader#mix([I[I)I",
+      "lean": "ownership.OwnStaticTablePassedToReader.mix",
+      "status": "ACCEPTED",
+      "reads": ["a","w"],
+      "writes": ["w"],
+      "returns": {"kind":"value","updated":["w"]},
+      "assumes": ["nonnull(a)","nonnull(w)","unshared(a)","unshared(w)","disjoint(a, w)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassedToReader#mixM([I[I)I",
+      "lean": "ownership.OwnStaticTablePassedToReader.mixM",
+      "status": "ACCEPTED",
+      "reads": ["a","w"],
+      "writes": ["w"],
+      "returns": {"kind":"value","updated":["w"]},
+      "assumes": ["nonnull(a)","nonnull(w)","unshared(a)","unshared(w)","disjoint(a, w)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassedToReader#mixT([I[I)I",
+      "lean": "ownership.OwnStaticTablePassedToReader.mixT",
+      "status": "ACCEPTED",
+      "reads": ["a","w"],
+      "writes": ["w"],
+      "returns": {"kind":"value","updated":["w"]},
+      "assumes": ["nonnull(a)","nonnull(w)","unshared(a)","unshared(w)","disjoint(a, w)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassedToReader#passClean([I)I",
+      "lean": "ownership.OwnStaticTablePassedToReader.passClean",
+      "status": "ACCEPTED",
+      "reads": ["w"],
+      "writes": ["w"],
+      "returns": {"kind":"value","updated":["w"]},
+      "assumes": ["nonnull(w)","unshared(w)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnStaticTablePassedToReader#mix([I[I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassedToReader#passOther([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":54}
+      ]
+    },
+    {
+      "id": "ownership.OwnStaticTablePassedToReader#passSame([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":52}
+      ]
+    }
+  ]
+}

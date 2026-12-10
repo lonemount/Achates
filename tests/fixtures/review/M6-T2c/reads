@@ -1,0 +1,12 @@
+# M6-T2c round 1: the CLI install gives javac's and kotlinc's class path (the tools compile against its lib), ECJ, kotlinc, the
+# assembler, kotlin-stdlib, the product's admitted table (Probe2c table) and `achates extract`, `check`, `validate-ir` and `lean`;
+# the probes are this directory's. achates lean finds the library by lean/ (lakefile.toml, lean-toolchain); --deep builds the
+# emitted packages with lake against lean/.
+cli
+path lean/
+
+# Check 1 (tools/judge2c.py table): the E3 listing and docs/naming.md's M6 table.
+path docs/jdk-model-closure.txt
+path docs/naming.md
+# M8-T5w: run.sh checks the configuration first (scripts/lake.sh --check reads the script, lean/'s three configuration files and their BuildConfig copies).
+path scripts/lake.sh

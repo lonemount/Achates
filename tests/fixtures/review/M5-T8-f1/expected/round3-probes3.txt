@@ -1,0 +1,459 @@
+# probes3.sh all (reviewer rerun, round 3), 2026-10-10T05:09:30Z, load 15.51, 4 CPUs
+== green (round 2's control)
+  gradle deep -> exit 0
+  plan	started	2839	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+  plan	finished
+  round3: modules=1 entries=12 files=1 lines=88 passed-tests=16 exit=0 -> ok
+== round1: round 1's shapes
+-- shapes
+  gradle deep -> exit 0
+  round3: modules=1 entries=15 files=1 lines=83 passed-tests=15 exit=0 -> RED (8)
+      (d) shapes-2: CONTAINER ABORTED: [engine:junit-jupiter]/[class:p.BeforeAllAbort]
+      (d) shapes-2: TEST ABORTED: [engine:junit-jupiter]/[class:p.Skips]/[method:aborted()]
+      (d) shapes-2: TEST SKIPPED: [engine:junit-jupiter]/[class:p.Skips]/[method:disabled()]
+      (g) shapes-2: a container that ran no test: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Skips]/[method:aborted()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Skips]/[method:disabled()]
+-- shapes, --tests p.Plain
+  gradle deep --tests p.Plain -> exit 0
+  round3: modules=1 entries=15 files=1 lines=6 passed-tests=1 exit=0 -> RED (14)
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Factories]/[test-factory:fullFactory()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$B$X)]
+      (f) shapes-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class-template:p.ParamClass]
+-- zero
+  gradle deep -> exit 0
+  round3: modules=1 entries=14 files=1 lines=100 passed-tests=18 exit=0 -> RED (2)
+      (g) zero-2: a container that ran no test: [engine:junit-jupiter]/[class:p.TwoTemplates]/[test-template:verifiesNothing(java.lang.String)]
+      (f) zero-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.TwoTemplates]/[test-template:verifiesNothing(java.lang.String)]
+-- listener (M5-T1b's shape)
+  gradle deep -> exit 1
+  round3: modules=1 entries=14 files=1 lines=93 passed-tests=17 exit=1 -> RED (4)
+      (a) gradle exit 1
+      (d) listener-2: CONTAINER FAILED: [engine:junit-jupiter]/[class:p.ListenerThrow]
+      (c) listener-2/3311-516437842835141.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ListenerThrow]/[method:failsUnreportably()]
+      (f) listener-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.ListenerThrow]/[method:failsUnreportably()]
+-- halt
+  gradle deep -> exit 0
+  round3: modules=1 entries=13 files=1 lines=13 passed-tests=2 exit=0 -> RED (17)
+      (c) halt-2/3428-516445583039917.tsv: no "plan finished" last: the execution did not end
+      (c) halt-2/3428-516445583039917.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) halt-2/3428-516445583039917.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.HaltH]
+      (c) halt-2/3428-516445583039917.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.HaltH]/[method:haltsTheJvm()]
+      (f) halt-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) halt-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.HaltH]/[method:haltsTheJvm()]
+      (f) halt-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) halt-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+-- exit
+  gradle deep -> exit 0
+  round3: modules=1 entries=13 files=1 lines=13 passed-tests=2 exit=0 -> RED (17)
+      (c) exit-2/3543-516453002337802.tsv: no "plan finished" last: the execution did not end
+      (c) exit-2/3543-516453002337802.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) exit-2/3543-516453002337802.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.HaltE]
+      (c) exit-2/3543-516453002337802.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.HaltE]/[method:exitsTheJvm()]
+      (f) exit-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) exit-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.HaltE]/[method:exitsTheJvm()]
+      (f) exit-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) exit-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+== stale (round 1): a run with Stale.java, then the class removed and the step run again
+  gradle deep -> exit 0
+  round3: modules=1 entries=13 files=1 lines=92 passed-tests=17 exit=0 -> ok
+  gradle deep -> exit 0
+  Stale in selection or record: /home/wenye/projects/codetrans/achates/wt/M5-T8-f1/build/rv8f1-arch3/runs/stale-2/build/deep-selection.tsv:0 /home/wenye/projects/codetrans/achates/wt/M5-T8-f1/build/rv8f1-arch3/runs/stale-2/build/deep-record/3770-516473742799320.tsv:0 
+  round3: modules=1 entries=12 files=1 lines=88 passed-tests=16 exit=0 -> ok
+== load (round 1): a deep class whose superclass is absent at run time
+  gradle deep -> exit 1
+  log: SEVERE: TestEngine with ID 'junit-jupiter' encountered a critical issue during test discovery:
+  log: (1) [ERROR] ClassSelector [className = 'p.Ref', classLoader = null] resolution failed
+  round3: modules=1 entries=0 files=0 lines=0 passed-tests=0 exit=1 -> RED (3)
+      (a) gradle exit 1
+      (b) load-2: no selection
+      (h) the union of the selections is empty
+== late (X2)
+-- LateTemplate
+  gradle deep -> exit 0
+  record of late-LateTemplate-2:
+    plan	started	3981	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateTemplate]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+  round3: modules=1 entries=1 files=1 lines=8 passed-tests=1 exit=0 -> RED (6)
+      (c) late-LateTemplate-2/3981-516489710885104.tsv: no "plan finished" last: the execution did not end
+      (c) late-LateTemplate-2/3981-516489710885104.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) late-LateTemplate-2/3981-516489710885104.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]
+      (c) late-LateTemplate-2/3981-516489710885104.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) late-LateTemplate-2/3981-516489710885104.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) late-LateTemplate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateTemplate]/[test-template:everyMethodAgrees(java.lang.String)]
+-- LateFactory
+  gradle deep -> exit 0
+  record of late-LateFactory-2:
+    plan	started	4095	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateFactory]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#1]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#1]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#1]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#2]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#2]
+  round3: modules=1 entries=1 files=1 lines=8 passed-tests=1 exit=0 -> RED (6)
+      (c) late-LateFactory-2/4095-516498446628465.tsv: no "plan finished" last: the execution did not end
+      (c) late-LateFactory-2/4095-516498446628465.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) late-LateFactory-2/4095-516498446628465.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateFactory]
+      (c) late-LateFactory-2/4095-516498446628465.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]
+      (c) late-LateFactory-2/4095-516498446628465.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]/[dynamic-test:#2]
+      (f) late-LateFactory-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateFactory]/[test-factory:perFile()]
+-- LateClassTemplate
+  gradle deep -> exit 0
+  record of late-LateClassTemplate-2:
+    plan	started	4209	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]
+    registered	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]
+    registered	TEST	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]/[method:m()]
+    started	TEST	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]/[method:m()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]/[method:m()]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#1]
+    registered	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]
+    registered	TEST	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]/[method:m()]
+    started	TEST	-	[engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]/[method:m()]
+  round3: modules=1 entries=1 files=1 lines=12 passed-tests=1 exit=0 -> RED (6)
+      (c) late-LateClassTemplate-2/4209-516509933462696.tsv: no "plan finished" last: the execution did not end
+      (c) late-LateClassTemplate-2/4209-516509933462696.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) late-LateClassTemplate-2/4209-516509933462696.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.LateClassTemplate]
+      (c) late-LateClassTemplate-2/4209-516509933462696.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]
+      (c) late-LateClassTemplate-2/4209-516509933462696.tsv: started or registered, never ended: [engine:junit-jupiter]/[class-template:p.LateClassTemplate]/[class-template-invocation:#2]/[method:m()]
+      (f) late-LateClassTemplate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class-template:p.LateClassTemplate]
+-- LateAfterAll
+  gradle deep -> exit 0
+  record of late-LateAfterAll-2:
+    plan	started	4335	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateAfterAll]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateAfterAll]/[method:agrees()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateAfterAll]/[method:agrees()]
+  round3: modules=1 entries=1 files=1 lines=4 passed-tests=1 exit=0 -> RED (4)
+      (c) late-LateAfterAll-2/4335-516520520963175.tsv: no "plan finished" last: the execution did not end
+      (c) late-LateAfterAll-2/4335-516520520963175.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) late-LateAfterAll-2/4335-516520520963175.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateAfterAll]
+      (f) late-LateAfterAll-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateAfterAll]/[method:agrees()]
+-- LateUnreportable
+  gradle deep -> exit 1
+  record of late-LateUnreportable-2:
+    plan	started	4449	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateUnreportable]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+    finished	CONTAINER	FAILED	[engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateUnreportable]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+    plan	finished
+  round3: modules=1 entries=1 files=1 lines=11 passed-tests=1 exit=1 -> RED (3)
+      (a) gradle exit 1
+      (d) late-LateUnreportable-2: CONTAINER FAILED: [engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) late-LateUnreportable-2/4449-516529982351811.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateUnreportable]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+-- ZLast beside the green shapes
+  gradle deep -> exit 0
+  round3: modules=1 entries=13 files=1 lines=94 passed-tests=17 exit=0 -> RED (18)
+      (c) late-mixed-2/4581-516544246551865.tsv: no "plan finished" last: the execution did not end
+      (c) late-mixed-2/4581-516544246551865.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) late-mixed-2/4581-516544246551865.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ZLast]
+      (c) late-mixed-2/4581-516544246551865.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ZLast]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) late-mixed-2/4581-516544246551865.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.ZLast]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) late-mixed-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) late-mixed-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) late-mixed-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+== oom
+  gradle deep -> exit 1
+  record of oom-2:
+    plan	started	4690	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateOom]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+  round3: modules=1 entries=1 files=1 lines=8 passed-tests=1 exit=1 -> RED (7)
+      (a) gradle exit 1
+      (c) oom-2/4690-516554004700982.tsv: no "plan finished" last: the execution did not end
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateOom]
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) oom-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]
+  -- the same record with Gradle's exit read as 0:
+  round3: modules=1 entries=1 files=1 lines=8 passed-tests=1 exit=0 -> RED (6)
+      (c) oom-2/4690-516554004700982.tsv: no "plan finished" last: the execution did not end
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateOom]
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) oom-2/4690-516554004700982.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) oom-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateOom]/[test-template:everyMethodAgrees(java.lang.String)]
+== kill
+  gradle deep -> exit 1
+  record of kill-2:
+    plan	started	4806	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateKill]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#1]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+  round3: modules=1 entries=1 files=1 lines=8 passed-tests=1 exit=1 -> RED (7)
+      (a) gradle exit 1
+      (c) kill-2/4806-516568835354357.tsv: no "plan finished" last: the execution did not end
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateKill]
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) kill-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]
+  -- the same record with Gradle's exit read as 0:
+  round3: modules=1 entries=1 files=1 lines=8 passed-tests=1 exit=0 -> RED (6)
+      (c) kill-2/4806-516568835354357.tsv: no "plan finished" last: the execution did not end
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateKill]
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]
+      (c) kill-2/4806-516568835354357.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]/[test-template-invocation:#2]
+      (f) kill-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.LateKill]/[test-template:everyMethodAgrees(java.lang.String)]
+== union (X3): p.Same in modules a and b; b's JVM ends with status 0 at it
+  gradle :a:deep :b:deep -> exit 0
+  record of a:
+    plan	started	4927	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.Same]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.Same]/[method:m()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Same]/[method:m()]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Same]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+    plan	finished
+  record of b:
+    plan	started	4980	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.Same]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.Same]/[method:m()]
+  round3: modules=2 entries=2 files=2 lines=9 passed-tests=1 exit=0 -> RED (5)
+      (c) b/4980-516586829354522.tsv: no "plan finished" last: the execution did not end
+      (c) b/4980-516586829354522.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) b/4980-516586829354522.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.Same]
+      (c) b/4980-516586829354522.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.Same]/[method:m()]
+      (f) b: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Same]/[method:m()]
+== disabled (X4)
+  gradle deep -> exit 0
+  round3: modules=1 entries=12 files=1 lines=88 passed-tests=16 exit=0 -> ok
+  -- Plain.ok() fails; deep { enabled = false }
+  gradle deep -> exit 0
+  round3: modules=1 entries=12 files=0 lines=0 passed-tests=0 exit=0 -> RED (13)
+      (c) disabled-2: no record (the selection read 12 class files)
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+  -- a dry run of the build (-m)
+  gradle -m deep -> exit 0
+  round3: modules=1 entries=0 files=0 lines=0 passed-tests=0 exit=0 -> RED (2)
+      (b) disabled-2: no selection
+      (h) the union of the selections is empty
+  -- -x deep
+  gradle deep -x deep -> exit 0
+  round3: modules=1 entries=0 files=0 lines=0 passed-tests=0 exit=0 -> RED (2)
+      (b) disabled-2: no selection
+      (h) the union of the selections is empty
+  -- a real run
+  gradle deep -> exit 1
+  round3: modules=1 entries=12 files=1 lines=88 passed-tests=15 exit=1 -> RED (3)
+      (a) gradle exit 1
+      (d) disabled-2: TEST FAILED: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+      (f) disabled-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+== cache (X4's repair): the step deletes; the build cache restores the record of the same inputs
+  gradle deep -> exit 0
+  record file: 6259-516835433738108.tsv
+  round3: modules=1 entries=12 files=1 lines=88 passed-tests=16 exit=0 -> ok
+  -- the step again, same inputs
+  gradle deep -> exit 0
+  > Task :deep FROM-CACHE
+  record file: 6259-516835433738108.tsv
+  round3: modules=1 entries=12 files=1 lines=88 passed-tests=16 exit=0 -> ok
+  -- the same inputs without the deletion (round 2's step): Gradle keeps the earlier outputs
+  > Task :deep UP-TO-DATE
+== nested (N1): a deep test runs a launcher of its own
+-- over a class that is not deep
+  gradle deep -> exit 0
+  record files: 1
+  record of nested-2:
+    plan	started	7471	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.Nester]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.Nester]/[method:runsANestedPlan()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Nester]/[method:runsANestedPlan()]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Nester]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.Plain]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+    plan	finished
+  round3: modules=1 entries=2 files=1 lines=10 passed-tests=2 exit=0 -> ok
+-- over the module's deep class p.Plain
+  gradle deep -> exit 0
+  record files: 1
+  round3: modules=1 entries=2 files=1 lines=10 passed-tests=2 exit=0 -> ok
+-- the same, then the JVM ends with status 0 (-Dnester.halt=true)
+  gradle deep -> exit 0
+  record of nested-deep-2:
+    plan	started	8046	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.NesterDeep]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.NesterDeep]/[method:runsTheDeepClassAgain()]
+  round3: modules=1 entries=2 files=1 lines=3 passed-tests=0 exit=0 -> RED (6)
+      (c) nested-deep-2/8046-517304085988489.tsv: no "plan finished" last: the execution did not end
+      (c) nested-deep-2/8046-517304085988489.tsv: started or registered, never ended: [engine:junit-jupiter]
+      (c) nested-deep-2/8046-517304085988489.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.NesterDeep]
+      (c) nested-deep-2/8046-517304085988489.tsv: started or registered, never ended: [engine:junit-jupiter]/[class:p.NesterDeep]/[method:runsTheDeepClassAgain()]
+      (f) nested-deep-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.NesterDeep]/[method:runsTheDeepClassAgain()]
+      (f) nested-deep-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+== issues (round 2's P5, N2)
+  gradle deep -> exit 1
+  round3: modules=1 entries=1 files=0 lines=0 passed-tests=0 exit=1 -> RED (8)
+      (a) gradle exit 1
+      (b) issues-2: the selection reported an issue: WARNING Test class 'p.Issues$InnerNotNested' must not be an inner class unless annotated
+      (b) issues-2: the selection reported an issue: WARNING @Nested class 'p.Issues$StaticNested' must not be static. It will only be execut
+      (b) issues-2: the selection reported an issue: WARNING @Test method 'int p.Issues.returnsAValue()' must not return a value. It will not
+      (b) issues-2: the selection reported an issue: WARNING @Test method 'private void p.Issues.privateTest()' must not be private. It will 
+      (b) issues-2: the selection reported an issue: WARNING Inner class 'p.Issues$InnerNotNested' looks like it was intended to be a test cl
+      (c) issues-2: no record (the selection read 3 class files)
+      (f) issues-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Issues]/[method:runs()]
+  gradle deep -> exit 1
+  round3: modules=1 entries=1 files=0 lines=0 passed-tests=0 exit=1 -> RED (4)
+      (a) gradle exit 1
+      (b) issues-notdeep-2: the selection reported an issue: WARNING @Test method 'private void p.NotDeepIssue.hidden()' must not be private. It will
+      (c) issues-notdeep-2: no record (the selection read 2 class files)
+      (f) issues-notdeep-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+== empty (N3): a module with no deep test
+  gradle deep -> exit 0
+  selection: classes	1
+  selection: root	CONTAINER	[engine:junit-jupiter]
+  record of empty-3:
+    plan	started	8811	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+    plan	finished
+  round3: modules=1 entries=0 files=1 lines=2 passed-tests=0 exit=0 -> RED (1)
+      (h) the union of the selections is empty
+  -- beside the green copy
+  gradle deep -> exit 0
+  round3: modules=2 entries=12 files=2 lines=90 passed-tests=16 exit=0 -> ok
+== vacuity (new): a container below an entry that ran no test
+-- ClassTemplateZero
+  gradle deep -> exit 0
+  record of vac-ClassTemplateZero-2:
+    plan	started	9325	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]
+    registered	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]
+    registered	TEST	-	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]/[method:m()]
+    registered	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]/[test-template:verifiesNothing(java.lang.String)]
+    started	TEST	-	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]/[method:m()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]/[method:m()]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]/[test-template:verifiesNothing(java.lang.String)]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]/[test-template:verifiesNothing(java.lang.Stri
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class-template:p.ClassTemplateZero]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.Plain]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+    plan	finished
+  round3: modules=1 entries=2 files=1 lines=17 passed-tests=2 exit=0 -> RED (1)
+      (g) vac-ClassTemplateZero-2: a container that ran no test: [engine:junit-jupiter]/[class-template:p.ClassTemplateZero]/[class-template-invocation:#1]/[test-template:verifiesNothing(java.lang.String)]
+-- FactoryEmptyContainer
+  gradle deep -> exit 0
+  record of vac-FactoryEmptyContainer-2:
+    plan	started	9573	org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor
+    started	CONTAINER	-	[engine:junit-jupiter]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]
+    registered	TEST	-	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]/[dynamic-test:#1]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]/[dynamic-test:#1]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]/[dynamic-test:#1]
+    registered	CONTAINER	-	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]/[dynamic-container:#2]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]/[dynamic-container:#2]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]/[dynamic-container:#2]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.FactoryEmptyContainer]
+    started	CONTAINER	-	[engine:junit-jupiter]/[class:p.Plain]
+    started	TEST	-	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    finished	TEST	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]/[class:p.Plain]
+    finished	CONTAINER	SUCCESSFUL	[engine:junit-jupiter]
+    plan	finished
+  round3: modules=1 entries=2 files=1 lines=16 passed-tests=2 exit=0 -> RED (1)
+      (g) vac-FactoryEmptyContainer-2: a container that ran no test: [engine:junit-jupiter]/[class:p.FactoryEmptyContainer]/[test-factory:perCompiler()]/[dynamic-container:#2]
+== r2vacuity: the vacuity plants under round 2's text, with the reviewer's own recorder and judge2.py (no deletion: round 2's step)
+-- ClassTemplateZero: gradle deep -> exit 0
+  R3: entries=2 results=2 passes=2 events=7 exit=0 -> ok
+  repair: entries=2 results=2 passes=2 events=7 exit=0 -> ok
+-- FactoryEmptyContainer: gradle deep -> exit 0
+  R3: entries=2 results=2 passes=2 events=7 exit=0 -> ok
+  repair: entries=2 results=2 passes=2 events=7 exit=0 -> ok
+== dryrun (new)
+-- Gradle's --test-dry-run
+  gradle deep --test-dry-run -> exit 0
+  round3: modules=1 entries=12 files=0 lines=0 passed-tests=0 exit=0 -> RED (13)
+      (c) dryrun-2: no record (the selection read 12 class files)
+      (f) dryrun-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) dryrun-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) dryrun-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      (f) dryrun-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      (f) dryrun-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      (f) dryrun-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      (f) dryrun-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+-- JUnit's junit.platform.execution.dryRun.enabled=true
+  gradle deep -> exit 0
+  round3: modules=1 entries=12 files=1 lines=37 passed-tests=0 exit=0 -> RED (24)
+      (d) dryrun-2: TEST SKIPPED: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      (d) dryrun-2: TEST SKIPPED: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      (d) dryrun-2: TEST SKIPPED: [engine:junit-jupiter]/[class:p.Plain]/[method:ok()]
+      (g) dryrun-2: a container that ran no test: [engine:junit-jupiter]/[class-template:p.ParamClass]
+      (g) dryrun-2: a container that ran no test: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (g) dryrun-2: a container that ran no test: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (g) dryrun-2: a container that ran no test: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      (g) dryrun-2: a container that ran no test: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+== deactivate (new): junit.platform.execution.listeners.deactivate names the recorder
+  gradle deep -> exit 0
+  round3: modules=1 entries=12 files=0 lines=0 passed-tests=0 exit=0 -> RED (13)
+      (c) deactivate-2: no record (the selection read 12 class files)
+      (f) deactivate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.FullFactory]/[test-factory:fullFactory()]
+      (f) deactivate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-factory:nested()]
+      (f) deactivate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:arr(%5BLjava.lang.String;)]
+      (f) deactivate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Ids]/[test-template:list(java.util.List)]
+      (f) deactivate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[method:m()]
+      (f) deactivate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()]
+      (f) deactivate-2: an entry not run to its end, with a test, in one file: [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)]
+# end 2026-10-10T05:32:37Z, load 22.24

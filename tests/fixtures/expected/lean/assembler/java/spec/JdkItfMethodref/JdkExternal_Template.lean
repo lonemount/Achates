@@ -1,0 +1,17 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#bitCount(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkItfMethodref#bitCountItf(I)I at=1 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#abs(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkItfMethodref#absItf(I)I at=1 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#max(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkItfMethodref#maxItf(II)I at=2 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkItfMethodref#copyItf([I[II)V at=5 line=-
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,80 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "ddd1f15dac375285891f503cc0bdec0a4a5136ba4f4e11d2211da85468f50d39",
+  "methods": [
+    {
+      "id": "review.Base#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Base;"}
+      ]
+    },
+    {
+      "id": "review.Casts#arr(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":5,"line":70}
+      ]
+    },
+    {
+      "id": "review.Casts#down(Lreview/Base;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":1,"line":58}
+      ]
+    },
+    {
+      "id": "review.Casts#iface(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Sub;"}
+      ]
+    },
+    {
+      "id": "review.Casts#nul()I",
+      "lean": "review.Casts.nul",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Casts#other(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":9,"line":64}
+      ]
+    },
+    {
+      "id": "review.Casts#rows([[I)I",
+      "lean": "review.Casts.rows",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Casts#up(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Sub;"}
+      ]
+    },
+    {
+      "id": "review.Sub#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Sub;"},
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Base;","line":85}
+      ]
+    }
+  ]
+}

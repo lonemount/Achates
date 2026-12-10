@@ -1,0 +1,321 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ObjInstanceofSealed#afterJoin(Lspec/Shape;Z)I",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":14,"line":146}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#area(Lspec/Shape;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Circle;"},
+        {"name":"c","type":"Lspec/Circle;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"},
+        {"name":"t4","type":"Lspec/Rect;"},
+        {"name":"r","type":"Lspec/Rect;"},
+        {"name":"t5","type":"I"},
+        {"name":"t6","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"test","class":"spec.Circle","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"local","name":"s"}},"narrow":true,"line":117},
+            {"k":"assign","local":"c","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":117},
+            {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":117},
+            {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.Circle","name":"r"}},"line":117},
+            {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":117},
+            {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.Circle","name":"r"}},"line":117},
+            {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t3"}}},"right":{"k":"const","type":"I","value":"3"}},"line":117}
+          ],
+          "else": [],
+          "line": 117
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"test","class":"spec.Rect","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":119}
+          ],
+          "else": [],
+          "line": 118
+        },
+        {"k":"assign","local":"t4","value":{"k":"load","place":{"k":"local","name":"s"}},"narrow":true,"line":118},
+        {"k":"assign","local":"r","value":{"k":"load","place":{"k":"local","name":"t4"}},"line":118},
+        {"k":"check.nonnull","place":{"k":"local","name":"r"},"line":118},
+        {"k":"assign","local":"t5","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"r"},"class":"spec.Rect","name":"w"}},"line":118},
+        {"k":"check.nonnull","place":{"k":"local","name":"r"},"line":118},
+        {"k":"assign","local":"t6","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"r"},"class":"spec.Rect","name":"h"}},"line":118},
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t5"}},"right":{"k":"load","place":{"k":"local","name":"t6"}}},"line":118}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#both(Lspec/Shape;Lspec/Shape;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false},
+        {"name":"t","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"n","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"n","value":{"k":"const","type":"I","value":"0"},"line":132},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"test","class":"spec.Circle","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"n","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"1"}},"line":133}
+          ],
+          "else": [],
+          "line": 133
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"test","class":"spec.Circle","arg":{"k":"load","place":{"k":"local","name":"t"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"n","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"2"}},"line":134}
+          ],
+          "else": [],
+          "line": 134
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"n"}},"line":135}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#forced(Lspec/Shape;)I",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":1,"line":139}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#isBlank(Lspec/Shape;)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"test","class":"spec.Blank","arg":{"k":"load","place":{"k":"local","name":"s"}}}},"line":106}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#isCircle(Lspec/Shape;)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"test","class":"spec.Circle","arg":{"k":"load","place":{"k":"local","name":"s"}}}},"line":105}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#isDog(Lspec/Animal;)Z",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":1,"line":137}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#isLeaf1(Lspec/Base;)Z",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":1,"line":138}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#isShape(Lspec/Shape;)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"test","class":"spec.Shape","arg":{"k":"load","place":{"k":"local","name":"s"}}}},"line":107}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#kind(Lspec/Shape;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"test","class":"spec.Circle","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":122}
+          ],
+          "else": [],
+          "line": 122
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"test","class":"spec.Rect","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"2"},"line":123}
+          ],
+          "else": [],
+          "line": 123
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"test","class":"spec.Blank","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":125}
+          ],
+          "else": [],
+          "line": 124
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"3"},"line":124}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#negated(Lspec/Shape;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Rect;"},
+        {"name":"l1","type":"Lspec/Rect;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"test","class":"spec.Rect","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":128}
+          ],
+          "else": [],
+          "line": 128
+        },
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"local","name":"s"}},"narrow":true,"line":128},
+        {"k":"assign","local":"l1","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":128},
+        {"k":"check.nonnull","place":{"k":"local","name":"l1"},"line":129},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l1"},"class":"spec.Rect","name":"w"}},"line":129},
+        {"k":"check.nonnull","place":{"k":"local","name":"l1"},"line":129},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"l1"},"class":"spec.Rect","name":"h"}},"line":129},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"load","place":{"k":"local","name":"t3"}}},"line":129}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#radius(Lspec/Shape;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Circle;"},
+        {"name":"c","type":"Lspec/Circle;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"test","class":"spec.Circle","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":110}
+          ],
+          "else": [],
+          "line": 109
+        },
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"local","name":"s"}},"narrow":true,"line":109},
+        {"k":"assign","local":"c","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":109},
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":109},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.Circle","name":"r"}},"line":109},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":109}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#radiusCast(Lspec/Shape;)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"s","type":"Lspec/Shape;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Circle;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"test","class":"spec.Circle","arg":{"k":"load","place":{"k":"local","name":"s"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"-2"},"line":114}
+          ],
+          "else": [],
+          "line": 113
+        },
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"local","name":"s"}},"narrow":true,"line":113},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":113},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Circle","name":"r"}},"line":113},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":113}
+      ]
+    },
+    {
+      "id": "spec.ObjInstanceofSealed#wrongArm(Lspec/Shape;)I",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"checkcast","at":8,"line":141}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.Blank",
+      "kind": "final",
+      "super": "spec.Shape",
+      "fields": []
+    },
+    {
+      "name": "spec.Circle",
+      "kind": "final",
+      "super": "spec.Shape",
+      "fields": [
+        {"name":"r","type":"I","final":true,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Rect",
+      "kind": "final",
+      "super": "spec.Shape",
+      "fields": [
+        {"name":"w","type":"I","final":true,"nullable":false,"unsigned":false},
+        {"name":"h","type":"I","final":true,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Shape",
+      "kind": "abstract",
+      "super": "java.lang.Object",
+      "fields": [],
+      "sealed": true,
+      "permitted": ["spec.Circle","spec.Rect","spec.Blank"]
+    }
+  ]
+}

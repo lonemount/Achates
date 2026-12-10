@@ -1,0 +1,68 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.Cell#step(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lownership/Cell;","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"y"}},"right":{"k":"const","type":"I","value":"2"}},"line":25}
+      ]
+    },
+    {
+      "id": "ownership.Cell#twice(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lownership/Cell;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":24},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"ownership.Cell#step(I)I","args":[{"k":"load","place":{"k":"local","name":"this"}},{"k":"load","place":{"k":"local","name":"x"}}],"dispatch":"exact"},"line":24},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":24},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"ownership.Cell","name":"base"}},"line":24},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":24},
+        {"k":"assign","local":"t3","value":{"k":"call","target":"ownership.Cell#step(I)I","args":[{"k":"load","place":{"k":"local","name":"this"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}}],"dispatch":"exact"},"line":24},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t3"}}},"line":24}
+      ]
+    },
+    {
+      "id": "ownership.OwnDispatchPrivate#run(Lownership/Cell;I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"c","type":"Lownership/Cell;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":19},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"ownership.Cell#twice(I)I","args":[{"k":"load","place":{"k":"local","name":"c"}},{"k":"load","place":{"k":"local","name":"x"}}],"dispatch":"exact"},"line":19},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":19}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "ownership.Cell",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"base","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# M12-T5b review plant: an assigned call's result is dropped (the local keeps its earlier value).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1147,7 +1147,7 @@
+         String res = null;
+         List<String> binders = new ArrayList<>();
+         if (result) {
+-            res = target == null ? "_" : writes.isEmpty() ? conversion == null && !classConversion ? scope.get(target) : scope.fresh("b") : scope.fresh("res");
++            res = target == null ? "_" : writes.isEmpty() ? conversion == null && !classConversion ? "_" : scope.fresh("b") : scope.fresh("res");
+             binders.add(res);
+         }
+         List<String> wbs = new ArrayList<>();

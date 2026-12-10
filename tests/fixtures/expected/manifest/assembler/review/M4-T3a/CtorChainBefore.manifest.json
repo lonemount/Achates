@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "63ccc124fcc457b88bdf04aca010ad67b0cb5593fa2675dd8b23f57d5433ef6d",
+  "methods": [
+    {
+      "id": "review.Box#<init>(I)V",
+      "lean": "review.Box.new_I_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Box#<init>(J)V",
+      "lean": "review.Box.new_J_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Box#<init>(I)V"],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.CtorChainBefore#boxBefore(I)I",
+      "lean": "review.CtorChainBefore.boxBefore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Box#<init>(J)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.CtorChainBefore#ptBefore(Lreview/Wrap;I)I",
+      "lean": "review.CtorChainBefore.ptBefore",
+      "status": "ACCEPTED",
+      "reads": ["p0"],
+      "writes": ["p0"],
+      "returns": {"kind":"value","updated":["p0"]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Pt#<init>(JLreview/Wrap;)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;B)V",
+      "lean": "review.Pt.«new_ILreview/Wrap;B_V»",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["p1"],
+      "returns": {"kind":"fresh","updated":["p1"]},
+      "assumes": ["nonnull(p1)","unshared(p1)","in_range(p2)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Pt#<init>(JLreview/Wrap;)V",
+      "lean": "review.Pt.«new_JLreview/Wrap;_V»",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["p1"],
+      "returns": {"kind":"fresh","updated":["p1"]},
+      "assumes": ["nonnull(p1)","unshared(p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Pt#<init>(ILreview/Wrap;B)V"],
+      "hazards": ["narrowing"]
+    }
+  ]
+}

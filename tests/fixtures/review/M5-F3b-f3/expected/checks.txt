@@ -1,0 +1,110 @@
+L1.cf2	ok   LiftFailure internal=false "p.T: the class file cannot be read: CF2: duplicate field x:I" cause Malformed
+L1.asm	ok   LiftFailure internal=true "p.T: the class file cannot be read: Unsupported class file major version 32767" cause IllegalArgumentException
+L1.check-crash	ok   LiftFailure internal=true "p.T: the class file cannot be read: planted crash" cause IllegalStateException
+L2.asm	ok   LiftFailure internal=true "p.T: the class file cannot be read: <ASM's index exception>" cause ArrayIndexOutOfBoundsException
+L2.cf2	ok   LiftFailure internal=false "p.T: the class file cannot be read: CF2: duplicate field x:I" cause Malformed
+L3.lnt	ok   LiftFailure internal=false "p.T#f()I: the Code attribute is cut short or its lengths are inconsistent" cause CutShort
+L3.crash	ok   LiftFailure internal=true "p.T#f()I: the Code attribute is cut short or its lengths are inconsistent" cause IndexOutOfBoundsException
+L4.decided	ok   LiftFailure internal=false "p.T#f()I: the LineNumberTable has an entry at offset 1, which is not the start of an instruction" cause -
+L4.crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L5.decided	ok   LiftFailure internal=false "p.T#f()I: the class p.T does not verify on this JVM (<jdk>; linked in a scratch class loader, not initialized): java.lang.VerifyError: (class: p/T, method: bad signature: ()I) Illegal local variable number" cause IllegalAccessException < VerifyError
+L5.crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L6.decided	ok   LiftFailure internal=false "p.T#f()I: the class p.T does not verify on this JVM (<jdk>; linked in a scratch class loader, not initialized): java.lang.VerifyError: (class: p/T, method: bad signature: ()I) Illegal local variable number" cause IllegalAccessException < VerifyError
+L6.crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L7.decided	ok   LiftFailure internal=false "p.T#f()I: the lifted document is invalid (a bug of the lifter): V-TYPE-1 p.T#f()I /methods/0: planted" cause -
+L7.crash	ok   LiftFailure internal=true "p.T#f()I: the lifted document cannot be written and checked: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L8.decided	ok   LiftFailure internal=false "p.T#b()I: the lifted document is invalid (a bug of the lifter): V-SYN-1 - (root): planted" cause -
+L8.crash	ok   LiftFailure internal=true "p.T#a()I: the lifted document is invalid (a bug of the lifter): V-SYN-1 - (root): planted" cause IllegalStateException
+L9.decided	ok   LiftFailure internal=false "p.T#f()I: at offset 1: the analysis cannot execute the last instruction of a block: planted check at the end of a block" cause AnalyzerException
+L9.crash	ok   LiftFailure internal=true "p.T#f()I: at offset 1: the analysis cannot execute the last instruction of a block: planted crash" cause IllegalStateException
+L10.decided	ok   LiftFailure internal=false "p.T#f()I: the method does not verify: Error at instruction 1: planted check" cause AnalyzerException < AnalyzerException
+L10.dup	ok   LiftFailure internal=false "p.T#f()I: the method does not verify: Error at instruction 1: Illegal use of DUP" cause AnalyzerException < AnalyzerException
+L10.crash	ok   LiftFailure internal=true "p.T#f()I: the method does not verify: Error at instruction 1: planted crash" cause AnalyzerException < IllegalStateException
+L10.bounds	ok   LiftFailure internal=true "p.T#f()I: the method does not verify: Error at instruction 0: Insufficient maximum stack size." cause AnalyzerException < IndexOutOfBoundsException
+L10.world-decided	ok   the same object (decided): LiftFailure internal=false "p.Q: planted decided world failure" cause -
+L10.world-internal	ok   the same object (internal): LiftFailure internal=true "p.Q: planted internal world failure" cause IllegalStateException
+L11.crash	ok   LiftFailure internal=true "p.T#f()I: constant extraction's measurements failed: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L11.worker-crash	ok   LiftFailure internal=true "p.T#f()I: constant extraction's 65535-local/stack measurement failed: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L11.measured	ok   requireMeasurements: no failure
+L11.define-linkage	ok   LiftFailure internal=false "p.T#f()I: constant extraction's 65535-local/stack measurement failed: java.lang.ClassFormatError: planted at OnlyD.define" cause -
+L11.define-crash	ok   LiftFailure internal=true "p.T#f()I: constant extraction's 65535-local/stack measurement failed: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L12.interrupt	ok   LiftFailure internal=true "p.T#f()I: interrupted while waiting for constant extraction" cause InterruptedException
+L12.vm	ok   LiftFailure internal=true "p.T#f()I: VM failure during constant extraction: java.lang.StackOverflowError: planted VM error" cause StackOverflowError | LiftFailure internal=true "p.T#f()I: VM failure during constant extraction: java.lang.StackOverflowError: planted VM error" cause StackOverflowError
+L13.clinit-runtime	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+L13.clinit-error	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+L13.verify	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+L13.getter	ok   the batch: [MISSING [CLINIT_SIDE_EFFECT]]
+L13.walk	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L13.bookkeeping	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+F1.java-package	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+L13.value	ok   the batch: [F value 7]
+L13.define-name	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+L13.define-format	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+L13.getter-instance	ok   the batch: [G [CLINIT_SIDE_EFFECT]]
+L13.getter-type	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+L13.loader-crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L13.name-crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L13.type-crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L13.list-crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L13.clinit-vm	ok   LiftFailure internal=true "p.T#f()I: VM failure during constant extraction: java.lang.StackOverflowError" cause StackOverflowError
+F1.java	ok   the batch: [F [CLINIT_SIDE_EFFECT]]
+F1.javax	ok   the batch: [F value 7]
+L14.vm	ok   LiftFailure internal=true "p.T#f()I: VM failure reading the verification closure: java.lang.StackOverflowError: planted at verifierChoice" cause StackOverflowError
+L14.decided	ok   the same decided object: LiftFailure internal=false "p.T: planted decided closure failure" cause -
+L14.choice	ok   reasons [VERIFIER_CHOICE]
+L15.linked	ok   require: no failure
+L15.not-linked	ok   LiftFailure internal=false "p.T#f()I: the class p.T does not verify on this JVM (<jdk>; linked in a scratch class loader, not initialized): java.lang.VerifyError: (class: p/T, method: bad signature: ()I) Illegal local variable number" cause IllegalAccessException < VerifyError
+L15.tool	ok   LiftFailure internal=true "p.T#f()I: the class p.T cannot be linked on this JVM (<jdk>; linked in a scratch class loader, not initialized): java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L15.java-package	ok   LiftFailure internal=false "p.T#f()I: the class java.review.T cannot be linked on this JVM (<jdk>; linked in a scratch class loader, not initialized): java.lang.ClassNotFoundException: java.review.T" cause ClassNotFoundException
+L15.java-super	ok   LiftFailure internal=false "p.T#f()I: the class p.S cannot be linked on this JVM (<jdk>; linked in a scratch class loader, not initialized): java.lang.NoClassDefFoundError: java/review/Base" cause NoClassDefFoundError < ClassNotFoundException
+L16.premise	ok   ClassFormatError: none; no throwable: decided "the JVM defines a class that declares a method named achates;link, so G5's link could resolve a member" cause -
+L16.crash	ok   measurement: internal "the JVM's check of the forbidden method name failed for another reason than ClassFormatError: java.lang.IllegalStateException: planted crash" cause IllegalStateException | LiftFailure internal=true "p.T#f()I: the JVM's check of the forbidden method name failed for another reason than ClassFormatError: java.lang.IllegalStateException: planted crash" cause MeasurementFailure < IllegalStateException
+L17.crash	ok   measurement: internal "the check of the JVM's verifier could not run: java.lang.IllegalStateException: planted crash" cause IllegalStateException | LiftFailure internal=true "p.T#f()I: the check of the JVM's verifier could not run: java.lang.IllegalStateException: planted crash" cause MeasurementFailure < IllegalStateException
+L18.cf2	ok   LiftFailure internal=false "module-info: the class file cannot be read: CF2: duplicate field x:I" cause Malformed
+L18.asm	ok   LiftFailure internal=true "module-info: the class file cannot be read: Unsupported class file major version 32767" cause IllegalArgumentException
+L18.crash	ok   LiftFailure internal=true "module-info: the class file cannot be read: planted crash" cause IllegalStateException
+L18.cp4	ok   LiftFailure internal=false "class path: CP4: <tmp>/l18-cp4!/p/Wrong.class: class file says q/Other, not its path name" cause -
+L18.p2k	ok   LiftFailure internal=false "class path: P2k: <tmp>/l18-p2k!/kotlin/jvm/internal/Intrinsics.class: class file in a package of the pinned Kotlin standard library" cause -
+L19.decided	ok   permits = false
+L19.internal	ok   the same object: LiftFailure internal=true "p.T#f()I: planted internal reader failure" cause IllegalStateException
+L19.crash	ok   LiftFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+L20.decided	ok   leaders = null
+L20.internal	ok   the same object: LiftFailure internal=true "p.T#f()I: planted internal leaders failure" cause IllegalStateException
+L21.decided	ok   known(java/lang/Object) = null
+L21.internal	ok   the same object: LiftFailure internal=true "java.lang.Object: planted internal image failure" cause IllegalStateException
+V1.rows	ok   f: p.T#f()V refused [UNSUPPORTED_INSN:goto@7, UNSUPPORTED_INSN:pop@10]
+V1.crash	ok   LiftFailure internal=true "p.T#f()V: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+V2.write	ok   w: p.R#w()V refused [STATIC_ARRAY_WRITE@5]
+V2.linked	ok   g: p.R#g()I lifted
+V2.linked-crash	ok   LiftFailure internal=true "p.R#g()I: internal error: org.objectweb.asm.tree.analysis.AnalyzerException: Error at instruction 0: planted crash" cause AnalyzerException < IllegalStateException | the flow ran 1 time(s)
+V2.refused-crash	ok   h without the throw: p.R#h()V refused [FLOAT:fconst_0@4]; with it: p.R#h()V refused [FLOAT:fconst_0@4]; the flow asked of h: no
+V2.not-linked-crash	ok   without the throw: LiftFailure internal=false "p.R#g()I: the class p.R does not verify on this JVM (<jdk>; linked in a scratch class loader, not initialized): java.lang.VerifyError: (class: p/R, method: bad signature: ()I) Illegal local variable number" cause IllegalAccessException < VerifyError; with it: LiftFailure internal=true "p.R#g()I: internal error: org.objectweb.asm.tree.analysis.AnalyzerException: Error at instruction 0: planted crash" cause AnalyzerException < IllegalStateException
+V2.not-verified	ok   g: LiftFailure internal=true "p.R#g()I: the method does not verify: Error at instruction 0: Insufficient maximum stack size." cause AnalyzerException < IndexOutOfBoundsException
+V3.found	ok   the pin is lib/kotlin-stdlib-2.4.20.jar, ClassPath's the same: true
+V3.no-unit	ok   IllegalStateException "cannot locate kotlin-stdlib: java.lang.ClassNotFoundException: kotlin.Unit" cause ClassNotFoundException
+V3.no-source	ok   IllegalStateException "cannot locate kotlin-stdlib: java.lang.IllegalStateException: kotlin.Unit has no code source or location" cause IllegalStateException
+V3.no-location	ok   IllegalStateException "cannot locate kotlin-stdlib: java.lang.IllegalStateException: kotlin.Unit has no code source or location" cause IllegalStateException
+V3.not-a-file	ok   IllegalStateException "cannot locate kotlin-stdlib: java.nio.file.FileSystemNotFoundException: Provider "http" not installed" cause FileSystemNotFoundException
+V3.directory	ok   IllegalStateException "cannot locate kotlin-stdlib: java.lang.IllegalStateException: kotlin.Unit's code source is not an existing regular file: <tmp>" cause IllegalStateException
+V3.missing	ok   IllegalStateException "cannot locate kotlin-stdlib: java.lang.IllegalStateException: kotlin.Unit's code source is not an existing regular file: <tmp>/no-such.jar" cause IllegalStateException
+V3.linkage	ok   IllegalStateException "cannot locate kotlin-stdlib: java.lang.LinkageError: planted linkage error" cause LinkageError
+V3.runtime	ok   IllegalStateException "cannot locate kotlin-stdlib: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+S1.decided	ok   StructureFailure internal=false "p.T#f()I: the local v is listed twice" cause -
+S1.crash	ok   StructureFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+S2.runtime	ok   StructureFailure internal=true "p.T#f()I: internal error: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+S2.stack	ok   StructureFailure internal=true "p.T#f()I: internal error: java.lang.StackOverflowError: planted" cause StackOverflowError
+S2.checked	ok   StructureFailure internal=true "p.T#f()I: internal error: java.lang.Exception: planted checked" cause Exception
+S2.error	ok   the same Error: AssertionError "planted error" cause -
+S2.decided	ok   the same object: StructureFailure internal=false "p.T#f()I: planted decided" cause -
+S2.internal	ok   the same object: StructureFailure internal=true "p.T#f()I: planted internal" cause IllegalStateException
+S2.interrupt	ok   StructureFailure internal=true "p.T#f()I: interrupted" cause InterruptedException
+S3.decided	ok   StructureFailure internal=false "p.T#f()I: the structured document is invalid (a bug of the structurer or the lifter): V-RET-1 p.T#f()I /methods/0/body/0/value: the value has type J, the method returns I" cause -
+S3.crash	ok   StructureFailure internal=true "p.T#f()I: the structured document cannot be written and checked: java.lang.IllegalStateException: planted crash" cause IllegalStateException
+O1.decided	ok   OwnException internal=false "p.T#_f()I: the method name starts with `_`: Lean's compiler names the auxiliary definitions of a function f as `f._cstage1`, `f._closed_1`, ..., so a function with such a name could be one of them, and the emitter does not guess another spelling (docs/naming.md)" cause -
+O1.crash	ok   OwnException internal=true "a method nests statements more deeply than the checker follows: no manifest" cause StackOverflowError
+O1.runtime	ok   the same unchecked throwable: IllegalStateException "planted crash" cause -
+O2.interrupt	ok   OwnException internal=true "interrupted while checking" cause InterruptedException
+E1.decided	ok   the same object: EmitException internal=false "planted decided" cause -
+E1.crash	ok   EmitException internal=true "a method nests or chains more deeply than the emitter follows" cause StackOverflowError
+E2.decided	ok   EmitException internal=false "the checker gives the document no manifest, nothing is emitted: p.T#_f()I: the method name starts with `_`: Lean's compiler names the auxiliary definitions of a function f as `f._cstage1`, `f._closed_1`, ..., so a function with such a name could be one of them, and the emitter does not guess another spelling (docs/naming.md)" cause -
+E2.crash	ok   EmitException internal=true "the checker gives the document no manifest, nothing is emitted: a method nests statements more deeply than the checker follows: no manifest" cause OwnException < StackOverflowError

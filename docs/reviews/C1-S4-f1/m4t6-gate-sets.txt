@@ -1,0 +1,138 @@
+# C1-S4-f1 reviewer, M4-T6 at the gate (2026-10-21, lane L1, cores 8,10; branch C1-S4-f1 at 7eb435c8d plus the set's change)
+#
+# 1. review/M4-T6 alone, before the change (the builder's red, reproduced): exit 1, "FAIL 2 of 141 expected lines are missing";
+#    the two lines are probe.Calls5#platform([I)V under javac and ECJ: want "monitor fail: no violation of check [5] (ALIAS_ARGS)
+#    in 1 activation(s)", got "monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]"; 6.4 s wall, 8.4 CPU s.
+# 2. review/M4-T6 alone, after (the two lines brought to fixture-format 6.2, tools/probes/Jdk5.java added, floor 159):
+#    gate part ok, 159 lines, 6.4 s wall, 8.4 CPU s; --deep ok (kotlinc 7, 63 ownership witnesses, seven plants), 249.3 s wall,
+#    440.1 CPU s.
+# 3. The gate part with a planted monitor (frontend/evidence or jvmrun compiled ahead of the install, evidence on the set's root):
+#    jdk-closed (Weave: no token at a JDK call, main's monitor): exit 1, 8 of 159 missing: Calls5#platform, Jdk5#shift, rows, refs
+#      (javac, ECJ), each "monitor fail: no violation of check [5]";
+#    jdk-count (Probe: a JDK token credits [5] when two arguments are one object, no comparison, no forest): exit 1, 8 of 159
+#      missing: Jdk5#equalCells, samePath, atEntry, bounds (javac, ECJ), each "monitor pass ... checks [5]"; Calls5#platform passes
+#      under it as under the branch, so the set before this change could not tell the text's witness from a count;
+#    reach-any (jvmrun HeapMonitor.CallOverlap: every reached object compared once any overlaps; scratch only): exit 1, 6 of 159
+#      missing: Calls5#rowOther, rowRebind and Jdk5#fillRows (javac, ECJ).
+# 4. Every set under tests/fixtures/review/ alone, one after another, as the gate gives them (build/rv-s4f1/sweep.sh: scripts/gate.sh
+#    sourced, short_jvm, ACHATES_NO_REBUILD=1, the gate's memo neither read nor written; plain, gradle and timed sets `bash run.sh .`;
+#    `cli loaded` sets reads_loaded_gate with GATE_FRESH=1 on their selected tree, the whole run then the cut by its trace; the gate's
+#    queue order, the four timed sets last): 116 of 116 rc=0; 1,476.1 s wall, 1,730.9 CPU s; the most CPU in one run 32.8 s
+#    (M3-T3b; the cap 60); 1-minute load 3.20 to 11.01 (other sessions on the host). Columns: set, exit, kind, wall s, CPU s
+#    (user + sys of the whole step, both runs for a loaded set), 1-minute load before/after, each loaded run's exit, wall and CPU.
+M6-T5 rc=0 kind=plain wall=1.9 cpu=2.3 load=3.71/3.71 
+M6-T4b rc=0 kind=plain wall=22.8 cpu=32.1 load=3.71/3.60 
+M6-T4b-f1 rc=0 kind=plain wall=11.5 cpu=15.9 load=3.60/3.66 
+M6-T4a rc=0 kind=plain wall=10.7 cpu=13.9 load=3.66/3.84 
+M6-T3a rc=0 kind=plain wall=5.5 cpu=7.1 load=3.84/3.78 
+M6-T2h rc=0 kind=plain wall=1.8 cpu=2.3 load=3.78/3.78 
+M6-T2d rc=0 kind=plain wall=14.8 cpu=17.7 load=3.78/4.05 
+M6-T2a rc=0 kind=plain wall=18.7 cpu=23.0 load=4.05/3.97 
+M6-T1e rc=0 kind=plain wall=5.5 cpu=7.6 load=3.97/4.05 
+M6-T1d rc=0 kind=plain wall=19.9 cpu=23.1 load=4.05/3.59 
+M6-T1b rc=0 kind=plain wall=10.2 cpu=13.8 load=3.59/3.50 
+M6-T1a rc=0 kind=plain/loaded wall=30.0 cpu=42.7 load=3.50/3.90 whole: exit=0 W=11.2 C=17.7;trace: exit=0 W=11.5 C=17.8;
+M6-S1-f3 rc=0 kind=plain wall=3.1 cpu=4.8 load=3.90/4.55 
+M6-r12-f1 rc=0 kind=plain wall=0.3 cpu=0.3 load=4.55/4.55 
+M6-P1-f1 rc=0 kind=plain wall=18.1 cpu=20.9 load=4.55/5.28 
+M6-P1-f1-p7 rc=0 kind=plain wall=15.5 cpu=16.2 load=5.28/5.28 
+M6-P1-f1-mw rc=0 kind=plain wall=0.5 cpu=0.6 load=5.28/5.18 
+M6-G7 rc=0 kind=plain wall=10.8 cpu=14.7 load=5.18/5.16 
+M6-G5 rc=0 kind=plain wall=4.3 cpu=5.0 load=5.16/4.99 
+M6-G3 rc=0 kind=plain wall=22.8 cpu=27.1 load=4.99/5.02 
+M6-flake-f1 rc=0 kind=plain wall=1.0 cpu=1.3 load=5.02/5.02 
+M6-flake5 rc=0 kind=plain wall=10.4 cpu=16.5 load=5.02/4.72 
+M6-flake3-f1 rc=0 kind=plain wall=31.6 cpu=2.3 load=4.72/6.93 
+M6-flake2-f1 rc=0 kind=plain wall=13.9 cpu=13.3 load=6.93/8.09 
+M6-F4 rc=0 kind=plain wall=12.7 cpu=17.4 load=8.09/9.53 
+M6-F2 rc=0 kind=plain wall=12.0 cpu=16.4 load=9.53/10.65 
+M6-F1 rc=0 kind=plain wall=7.3 cpu=11.1 load=10.65/10.68 
+M5-T8-f1 rc=0 kind=plain wall=1.4 cpu=1.9 load=10.68/10.68 
+M5-T7b rc=0 kind=plain wall=0.1 cpu=0.0 load=10.71/10.71 
+M5-T2-f1 rc=0 kind=plain wall=14.2 cpu=17.4 load=10.71/10.12 
+M5-T2d rc=0 kind=plain/loaded wall=8.9 cpu=9.3 load=10.12/9.88 whole: exit=0 W=3.0 C=3.3;trace: exit=0 W=4.4 C=4.7;
+M5-T2c rc=0 kind=plain wall=18.0 cpu=24.6 load=9.88/11.01 
+M5-T2b rc=0 kind=plain wall=5.8 cpu=5.8 load=11.01/10.93 
+M5-T2a rc=0 kind=plain/loaded wall=29.4 cpu=34.9 load=10.93/9.75 whole: exit=0 W=13.7 C=16.6;trace: exit=0 W=13.6 C=16.4;
+M5-T1-f2 rc=0 kind=plain/loaded wall=14.3 cpu=16.4 load=9.75/10.21 whole: exit=0 W=6.3 C=7.4;trace: exit=0 W=6.2 C=7.3;
+M5-T1-f1 rc=0 kind=plain wall=20.4 cpu=24.2 load=10.21/9.40 
+M5-T1d rc=0 kind=plain wall=7.9 cpu=10.3 load=9.43/9.27 
+M5-T1d-d3 rc=0 kind=plain wall=6.2 cpu=8.4 load=9.27/9.25 
+M5-T1c rc=0 kind=plain wall=10.9 cpu=13.5 load=9.25/10.24 
+M5-T1b rc=0 kind=plain wall=2.2 cpu=3.1 load=10.24/10.22 
+M5-T1a rc=0 kind=plain wall=7.0 cpu=8.2 load=10.22/9.96 
+M5-T10b-port rc=0 kind=plain wall=9.5 cpu=12.2 load=9.96/9.82 
+M5-T10a rc=0 kind=plain wall=20.5 cpu=9.6 load=9.82/10.17 
+M5-t0warm rc=0 kind=gradle wall=6.1 cpu=1.4 load=10.17/10.23 
+M5-F4 rc=0 kind=plain/loaded wall=21.5 cpu=26.6 load=10.23/10.29 whole: exit=0 W=4.8 C=6.9;trace: exit=0 W=4.7 C=6.8;
+M5-F3b rc=0 kind=plain wall=18.2 cpu=22.3 load=10.29/10.33 
+M5-F3b-f3 rc=0 kind=plain wall=14.1 cpu=22.2 load=10.33/10.62 
+M5-F3b-f2 rc=0 kind=plain wall=8.7 cpu=14.7 load=10.62/10.92 
+M5-F3b-f1 rc=0 kind=plain wall=2.4 cpu=3.0 load=10.92/10.92 
+M5-F3a rc=0 kind=plain wall=9.5 cpu=12.8 load=10.92/10.98 
+M5-diffmemo rc=0 kind=plain wall=8.8 cpu=11.6 load=10.98/10.22 
+M5-deeprow-f1 rc=0 kind=plain wall=7.4 cpu=8.8 load=10.22/9.94 
+M4-T8e rc=0 kind=plain/loaded wall=27.3 cpu=28.9 load=9.94/8.39 whole: exit=0 W=13.3 C=14.2;trace: exit=0 W=12.4 C=13.3;
+M4-T6 rc=0 kind=plain/loaded wall=13.9 cpu=17.6 load=8.39/7.12 whole: exit=0 W=6.4 C=8.3;trace: exit=0 W=5.7 C=7.6;
+M4-T4b rc=0 kind=plain wall=18.4 cpu=22.0 load=7.12/6.15 
+M4-T4a rc=0 kind=plain wall=12.3 cpu=16.5 load=6.15/5.98 
+M4-T3b rc=0 kind=plain wall=2.9 cpu=3.1 load=5.98/5.66 
+M4-T3a rc=0 kind=plain wall=10.8 cpu=12.5 load=5.66/5.18 
+M4-T2b rc=0 kind=plain/loaded wall=58.3 cpu=63.7 load=5.18/3.84 whole: exit=0 W=28.4 C=31.2;trace: exit=0 W=28.4 C=31.2;
+M4-T2a rc=0 kind=plain/loaded wall=17.0 cpu=18.9 load=3.84/3.58 whole: exit=0 W=7.7 C=8.6;trace: exit=0 W=6.1 C=7.0;
+M4-T1e rc=0 kind=plain wall=3.8 cpu=4.2 load=3.58/3.53 
+M4-T1d rc=0 kind=plain/loaded wall=15.2 cpu=22.1 load=3.53/3.39 whole: exit=0 W=6.9 C=10.4;trace: exit=0 W=6.7 C=10.3;
+M4-T1c rc=0 kind=plain/loaded wall=5.9 cpu=7.3 load=3.39/3.36 whole: exit=0 W=2.4 C=3.2;trace: exit=0 W=1.8 C=2.6;
+M4-T1a rc=0 kind=plain/loaded wall=3.9 cpu=4.9 load=3.36/3.25 whole: exit=0 W=1.2 C=1.8;trace: exit=0 W=1.2 C=1.8;
+M4-T16d rc=0 kind=plain wall=9.4 cpu=12.8 load=3.25/3.30 
+M4-T16c rc=0 kind=plain wall=6.7 cpu=7.4 load=3.30/3.20 
+M4-T16b rc=0 kind=plain/loaded wall=5.8 cpu=7.0 load=3.20/3.26 whole: exit=0 W=2.2 C=2.9;trace: exit=0 W=2.1 C=2.8;
+M4-T15b rc=0 kind=plain/loaded wall=6.6 cpu=8.4 load=3.26/3.36 whole: exit=0 W=2.6 C=3.5;trace: exit=0 W=2.5 C=3.5;
+M4-T15a rc=0 kind=plain/loaded wall=5.5 cpu=6.6 load=3.36/3.25 whole: exit=0 W=2.0 C=2.6;trace: exit=0 W=2.0 C=2.6;
+M4 rc=0 kind=plain/loaded wall=10.8 cpu=12.7 load=3.25/3.37 whole: exit=0 W=2.2 C=3.2;trace: exit=0 W=2.2 C=3.3;
+M4-F4 rc=0 kind=plain/loaded wall=11.9 cpu=15.7 load=3.37/3.55 whole: exit=0 W=4.9 C=6.8;trace: exit=0 W=4.1 C=6.1;
+M4-F2 rc=0 kind=plain/loaded wall=7.0 cpu=9.5 load=3.55/3.76 whole: exit=0 W=2.3 C=3.6;trace: exit=0 W=2.3 C=3.6;
+M3-T6 rc=0 kind=plain wall=15.6 cpu=20.6 load=3.57/3.46 
+M3-T4a rc=0 kind=plain wall=19.0 cpu=22.9 load=3.46/3.49 
+M3-T3c rc=0 kind=plain/loaded wall=30.4 cpu=37.1 load=3.49/4.18 whole: exit=0 W=10.3 C=14.3;trace: exit=0 W=12.6 C=14.1;
+M3-T3b rc=0 kind=gradle wall=25.3 cpu=32.8 load=4.18/5.01 
+M3-T3a rc=0 kind=gradle/loaded wall=17.0 cpu=24.2 load=5.01/6.06 whole: exit=0 W=7.7 C=11.4;trace: exit=0 W=7.6 C=11.3;
+M3-T1c rc=0 kind=gradle wall=7.7 cpu=14.2 load=6.06/5.83 
+M3-T1a rc=0 kind=gradle/loaded wall=22.9 cpu=39.1 load=5.83/5.28 whole: exit=0 W=10.5 C=18.7;trace: exit=0 W=10.6 C=18.7;
+M3-T18 rc=0 kind=plain wall=0.3 cpu=0.2 load=5.28/5.28 
+M3-T16b rc=0 kind=plain wall=10.3 cpu=12.5 load=5.28/4.92 
+M3-T13a rc=0 kind=plain wall=30.0 cpu=28.0 load=4.92/6.93 
+M3-T12 rc=0 kind=gradle wall=21.4 cpu=11.5 load=6.93/6.16 
+M3-T11 rc=0 kind=plain wall=9.7 cpu=9.8 load=6.16/5.91 
+M3-S1 rc=0 kind=plain wall=7.0 cpu=10.3 load=5.91/6.08 
+M3-R2 rc=0 kind=gradle wall=11.4 cpu=10.9 load=6.07/5.89 
+M3-D2spike rc=0 kind=plain wall=17.2 cpu=21.9 load=5.89/5.33 
+M2-T6a rc=0 kind=plain wall=10.9 cpu=14.4 load=5.33/5.12 
+M2-T3b rc=0 kind=plain wall=16.3 cpu=22.0 load=5.12/5.71 
+M2-T3a rc=0 kind=plain wall=7.5 cpu=8.5 load=5.71/5.49 
+M2-T2b rc=0 kind=gradle wall=15.1 cpu=20.8 load=5.49/4.99 
+M2-T2a rc=0 kind=gradle wall=6.8 cpu=10.8 load=4.99/5.06 
+M2-T1e rc=0 kind=plain/loaded wall=19.7 cpu=31.3 load=5.06/6.62 whole: exit=0 W=8.8 C=14.6;trace: exit=0 W=8.9 C=14.8;
+M2-T1d rc=0 kind=plain/loaded wall=22.2 cpu=35.3 load=6.62/5.86 whole: exit=0 W=10.1 C=16.6;trace: exit=0 W=10.1 C=16.8;
+M2-T1c rc=0 kind=gradle wall=3.5 cpu=5.5 load=5.86/5.79 
+M2-T1a rc=0 kind=gradle/loaded wall=25.5 cpu=36.6 load=5.79/5.17 whole: exit=0 W=11.9 C=17.5;trace: exit=0 W=11.6 C=17.3;
+M2-S1 rc=0 kind=plain/loaded wall=16.2 cpu=25.3 load=5.17/5.19 whole: exit=0 W=5.3 C=9.5;trace: exit=0 W=5.3 C=9.6;
+M1-T6 rc=0 kind=gradle wall=12.6 cpu=17.6 load=5.19/5.57 
+M1-T3 rc=0 kind=plain wall=5.3 cpu=6.2 load=5.57/5.61 
+M1-T2 rc=0 kind=gradle wall=5.1 cpu=8.7 load=5.61/5.80 
+M1-T1d rc=0 kind=plain/loaded wall=18.4 cpu=27.0 load=5.80/6.59 whole: exit=0 W=8.2 C=12.5;trace: exit=0 W=8.1 C=12.6;
+M1-T1a rc=0 kind=plain wall=7.5 cpu=10.9 load=7.32/8.50 
+M1-S2 rc=0 kind=plain wall=3.9 cpu=6.6 load=8.50/8.54 
+M1-S1 rc=0 kind=plain wall=10.9 cpu=12.8 load=8.54/9.12 
+M0-T6 rc=0 kind=plain wall=9.4 cpu=10.6 load=9.12/8.41 
+M0-T5 rc=0 kind=plain wall=8.8 cpu=9.3 load=8.41/8.68 
+M0-T4 rc=0 kind=plain wall=3.6 cpu=4.2 load=8.68/8.68 
+M0-T3b rc=0 kind=plain wall=2.1 cpu=1.8 load=8.23/8.23 
+C1-S5-f1 rc=0 kind=plain wall=12.5 cpu=18.1 load=8.23/9.25 
+C1-S4 rc=0 kind=plain wall=5.5 cpu=7.0 load=9.25/8.60 
+C1-S2-f2 rc=0 kind=plain wall=3.9 cpu=4.1 load=8.60/8.60 
+C1-codecache-f1 rc=0 kind=plain wall=17.6 cpu=22.5 load=8.60/9.77 
+M5-T10b rc=0 kind=timed wall=53.4 cpu=20.5 load=9.77/7.04 
+M5-cpubudget rc=0 kind=timed wall=44.7 cpu=23.4 load=7.04/4.79 
+M3-T2 rc=0 kind=timed wall=4.1 cpu=4.1 load=4.79/4.79 
+M1-T4b rc=0 kind=timed wall=13.5 cpu=14.6 load=4.79/4.35 

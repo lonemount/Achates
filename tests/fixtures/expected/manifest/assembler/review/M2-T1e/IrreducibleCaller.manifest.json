@@ -1,0 +1,47 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "bafe24d4f1934d4856f051b23c9865381ff619dbccabca9133b39a8d345eb511",
+  "methods": [
+    {
+      "id": "review.IrreducibleCaller#deadAndVoid(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"iconst_0","at":2}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCaller#intCallee(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCaller#jdkVoidCallee(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IRREDUCIBLE_CFG","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.System#gc()V","at":11}
+      ]
+    },
+    {
+      "id": "review.IrreducibleCaller#nothing()V",
+      "lean": "review.IrreducibleCaller.nothing",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.IrreducibleCaller#voidCallee(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    }
+  ]
+}

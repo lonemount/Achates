@@ -1,0 +1,133 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "70fec62c5a0b223a0e0105a2c20821a0843002234954e3e6a5261fd9b6861db2",
+  "methods": [
+    {
+      "id": "review.Closure#bad(I)I",
+      "lean": "review.Closure.bad",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#badRet(I)I",
+      "lean": "review.Closure.badRet",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#callerOfNullArm(I)I",
+      "lean": "review.Closure.callerOfNullArm",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Closure#nullArmCall(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#cycA(I)I",
+      "lean": "review.Closure.cycA",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Closure#cycB(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#cycB(I)I",
+      "lean": "review.Closure.cycB",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Closure#cycA(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#fact(I)I",
+      "lean": "review.Closure.fact",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Closure#fact(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#good(I)I",
+      "lean": "review.Closure.good",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#nullArmCall(I)I",
+      "lean": "review.Closure.nullArmCall",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Closure#bad(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#nullArmGood(I)I",
+      "lean": "review.Closure.nullArmGood",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Closure#good(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Closure#ownAndDead([[II)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":81}
+      ]
+    },
+    {
+      "id": "review.Closure#twoDead(I)I",
+      "lean": "review.Closure.twoDead",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Closure#bad(I)I","review.Closure#badRet(I)I"],
+      "hazards": []
+    }
+  ]
+}

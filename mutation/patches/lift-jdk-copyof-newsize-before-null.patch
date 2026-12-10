@@ -1,0 +1,11 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -881,6 +881,7 @@
+                     arrays.add(local.place());
+                 }
+             }
++            if (row.ret().isReference()) out.add(new Ir.CheckNewSize(values.get(1), line()));
+             for (Ir.LocalPlace array : arrays) {
+                 out.add(new Ir.CheckNonNull(array, line()));
+             }

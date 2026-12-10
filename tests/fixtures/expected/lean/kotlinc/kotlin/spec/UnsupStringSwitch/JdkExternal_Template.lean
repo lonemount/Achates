@@ -1,0 +1,6 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupStringSwitchKt#code(Ljava/lang/String;)I at=11 line=17
+-- site: caller=spec.UnsupStringSwitchKt#code(Ljava/lang/String;)I at=24 line=18
+-- model: user supplies receiver, types, reads and writes

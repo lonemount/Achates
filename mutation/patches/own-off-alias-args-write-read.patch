@@ -1,0 +1,13 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+index 1e815743..046e40ab 100644
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -519,7 +519,7 @@ final class MethodAnalysis {
+ 
+     private void alias(CallAccess written, Shape reached, int param, Path argument, Optional<Integer> line) {
+         if (reached.param() == param && written.overlaps(new CallAccess(argument, reached.steps()))) {
+-            rep("ALIAS_ARGS", line); // 3a: a written place is reached through another parameter
++            // Planted: clause 3a is not reported; clause 3b still is.
+         }
+     }
+ 

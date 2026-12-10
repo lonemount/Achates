@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "699c1c9f70cd61c81ea447e0564ce16707e6ac45b00fd6ceb8fcc286b4fee741",
+  "methods": [
+    {
+      "id": "ownership.Box#<init>()V",
+      "lean": "ownership.Box.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsFreshAndParam#copy([I[I)V",
+      "lean": "ownership.OwnArgsFreshAndParam.copy",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsFreshAndParam#copyX(Lownership/Box;Lownership/Box;)V",
+      "lean": "ownership.OwnArgsFreshAndParam.copyX",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsFreshAndParam#freshAndParam([I)V",
+      "lean": "ownership.OwnArgsFreshAndParam.freshAndParam",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsFreshAndParam#copy([I[I)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsFreshAndParam#freshBox(Lownership/Box;)I",
+      "lean": "ownership.OwnArgsFreshAndParam.freshBox",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Box#<init>()V","ownership.OwnArgsFreshAndParam#copyX(Lownership/Box;Lownership/Box;)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsFreshAndParam#useFresh([I)I",
+      "lean": "ownership.OwnArgsFreshAndParam.useFresh",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsFreshAndParam#copy([I[I)V"],
+      "hazards": []
+    }
+  ]
+}

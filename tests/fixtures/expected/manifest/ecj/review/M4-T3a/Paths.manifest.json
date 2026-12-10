@@ -1,0 +1,51 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "7f85d0dca585ffb6a7ac9fc8ede6b4ddc098fe9357371d4bffe446f0fd522ee4",
+  "methods": [
+    {
+      "id": "review.Paths#lenRow([[I[[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":39}
+      ]
+    },
+    {
+      "id": "review.Paths#may([IZ)I",
+      "lean": "review.Paths.may",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Paths#moveThenWrite([[I)V",
+      "lean": "review.Paths.moveThenWrite",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Paths#moveTwice([[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":37}
+      ]
+    },
+    {
+      "id": "review.Paths#retRow([[I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":36}
+      ]
+    }
+  ]
+}

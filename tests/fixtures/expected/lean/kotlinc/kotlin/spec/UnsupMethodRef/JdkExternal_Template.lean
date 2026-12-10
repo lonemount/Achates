@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.util.function.IntBinaryOperator#applyAsInt(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupMethodRefKt#viaSum(II)I at=9 line=29
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.function.IntUnaryOperator#applyAsInt(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupMethodRefKt#viaAbs(I)I at=8 line=25
+-- model: user supplies receiver, types, reads and writes

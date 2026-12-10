@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.MatchException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupSwitchPattern#area(Lspec/UnsupSwitchPattern$Shape;)I at=78 line=35
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Objects#requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupSwitchPattern#area(Lspec/UnsupSwitchPattern$Shape;)I at=2 line=35
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,100 @@
+# C2 step 1 (C2-T1l): the trusted components at the hashes C2's runs are measured on.
+# Written by triage at the head of step 1's run 4 (C2-T1l; the deep tier red at one stale review pin, M6-F6, line 3 green; docs/runs/C2.md, "C2-T1l", "Run 4"). It supersedes run 3's file.
+# `tree` is `git rev-parse <commit>:<path>`; `src_main` is the tree of <path>/src/main. Records are
+# keyed on `tree` (everything that can change a verdict, tests and build file included); `src_main`
+# is what runs and is kept so a change confined to tests or the build file can be told from one to the code.
+# Every part of PLAN section 13's list that has a path, and the proof suite's build configuration.
+# A repair that merges before the next whole run moves a tree here: that run's triage rewrites this file at its head.
+commit = "0718d91e0643dcf804faf0a16904c4ee709b8a81"   # main's head, Merge C2-T1l (the head of C2-T1l's run 4)
+tag = "c2-trusted"   # made by the operator after the merge
+
+[[component]]
+name = "IR"
+path = "frontend/ir"
+tree = "62d2c288538869df3f7b015dbe829b53af923e91"
+src_main = "a9ff490dd126643ca53b687ef6ac8053ad171963"
+
+[[component]]
+name = "lifter"
+path = "frontend/lift"
+tree = "14b6dfe1f9ed8188046c3ba25db5f748fb898163"
+src_main = "3a2fa07ccf5b502455294a28b65f074179ad65ad"
+
+[[component]]
+name = "structurer"
+path = "frontend/structure"
+tree = "5638bf4d6f656d3e03da44b396dc27812e3507d5"
+src_main = "3ea5047110423a10202596ef7995d276cff34699"
+
+[[component]]
+name = "checker"
+path = "frontend/own"
+tree = "108f7faee4518e2b3ff85a2ab963958ff8014650"
+src_main = "b54637c08731a541287d25f4c81ed1d0bd47dce6"
+
+[[component]]
+name = "emitter"
+path = "frontend/emit"
+tree = "b2cd86a3e750f871680ab8c66297c7764ce7b9b2"
+src_main = "cf0af29a126014ca57e291d4e9e697a242e91dd5"
+
+[[component]]
+name = "Kotlin reader"
+path = "frontend/kotlin"
+tree = "d1c258ed335abf5997fa2681a4f7a14e22b7e1a5"
+src_main = "dc60fec10e7217c38eb91b6d5a0a09054ff33ac7"
+
+[[component]]
+name = "runtime (file)"
+path = "lean/AchatesExec.lean"
+tree = "cb4af1238896a20c55662b06517ced11f1d9a38c"   # blob
+
+[[component]]
+name = "runtime"
+path = "lean/AchatesExec"
+tree = "29f59dc2ae199672cd336b8bfceb0057a22f8d15"
+
+[[component]]
+name = "JDK models"
+path = "lean/AchatesExec/Jdk"
+tree = "6dd2403271d573de27f7484eaddaeb33a71639f4"   # also inside the runtime tree above
+
+[[component]]
+name = "IR semantics"
+path = "lean/AchatesExec/Sem"
+tree = "05ec2092aaf367b57e76292fc441adb2fd24ba82"   # also inside the runtime tree above
+
+[[component]]
+name = "proof suite (file)"
+path = "lean/AchatesProof.lean"
+tree = "f4034f62b322a3bad59d29b115112d1d5e3d45dc"   # blob
+
+[[component]]
+name = "proof suite"
+path = "lean/AchatesProof"
+tree = "a6970b7e436cb538f48f137b187c7c44339c44f8"
+
+[[component]]
+name = "validation check"
+path = "lean/AchatesProof/TvCheck"
+tree = "e21686033c2994d46480fcc8fae4aa5a07bf57e2"   # also inside the proof suite tree above
+
+[[component]]
+name = "proof suite build configuration (dir)"
+path = "lean/AchatesProof/BuildConfig"
+tree = "f2863a2013ef03c5d3f468b90a2e2b39b27131b3"   # the pinned copies; also inside the proof suite tree above
+
+[[component]]
+name = "proof suite build configuration (lakefile)"
+path = "lean/lakefile.toml"
+tree = "f0c4453c02ae0acb10f584adde32a1b4a990bb9d"   # blob
+
+[[component]]
+name = "proof suite build configuration (manifest)"
+path = "lean/lake-manifest.json"
+tree = "87532e69db5567197b9995f2c0667a7da1764708"   # blob
+
+[[component]]
+name = "proof suite build configuration (toolchain)"
+path = "lean/lean-toolchain"
+tree = "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"   # blob

@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.String#charAt(I)C
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupStringOps#at(Ljava/lang/String;I)I at=2 line=22
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.String#equals(Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupStringOps#same(Ljava/lang/String;Ljava/lang/String;)Z at=2 line=23
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.String#length()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupStringOps#len(Ljava/lang/String;)I at=1 line=21
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,35 @@
+# jdk_arrays_fill_z: Arrays.fill(boolean[] a, boolean v), the whole-array form (the range forms have no model, docs/naming.md). Every element becomes v; the result is the array after the call.
+# Operands: array, value. A null array throws NullPointerException; an empty array succeeds and stays empty. No range form is covered (docs/ir-spec.md 7.2).
+# Edges: null, the empty array, lengths 1 to 5, and 7, 8, 9, 15, 16, 17, 31, 32, 33 (around the unrolling and vector widths of a compiled fill), each holding distinct old values; values: the extremes of the type and the old values themselves.
+# The domain is every curated array against false and true.
+format: achates-conformance/0.1
+op: jdk_arrays_fill_z
+operands: boolean[] boolean
+edge.0: null [] [true] [false,true] [false,false,false] [true,false,false,false] [false,true,true,true,true] [true,false,false,false,false,false,true] [true,true,false,false,false,true,true,false] [false,true,true,true,true,true,false,false,true] [true,true,false,false,false,true,true,false,true,false,true,false,false,false,false] [false,true,true,true,true,true,false,false,true,false,false,true,true,false,false,true] [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false] [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false,false,true,false,true,false,false,false,false,false,false,false,true,false,true] [true,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false,true,false,false,false,true] [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true]
+edge.1: true false
+domain.0: edge
+domain.1: bool
+row: null true
+row: null false
+row: [] true
+row: [] false
+row: [true] true
+row: [false,true] false
+row: [false,false,false] true
+row: [true,false,false,false] false
+row: [false,true,true,true,true] true
+row: [true,false,false,false,false,false,true] false
+row: [true,true,false,false,false,true,true,false] true
+row: [false,true,true,true,true,true,false,false,true] false
+row: [true,true,false,false,false,true,true,false,true,false,true,false,false,false,false] true
+row: [false,true,true,true,true,true,false,false,true,false,false,true,true,false,false,true] false
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false] true
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false,false,true,false,true,false,false,false,false,false,false,false,true,false,true] false
+row: [true,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false,true,false,false,false,true] true
+row: [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true] false
+row: [true,true,true,true,true] true
+row: [false,false,false,false,false] true
+row: [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true] false
+row: [true,false,false,false,false,false,true,false,false] false
+row: [false,false,true,true,true,false,false,true,false,true,false,true,true,true,true,true,true,false,true,false,true,false,false,true,true,true,false,false,true,false,true,false,true] false
+row: [false,false,true,true,true,false,false,true,false,true,false,true,true,true,true,true,true,false,true,false,true,false,false,true,true,true,false,false,true,false,true,false,true] true

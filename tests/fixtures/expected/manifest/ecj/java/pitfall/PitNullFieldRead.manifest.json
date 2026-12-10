@@ -1,0 +1,68 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "6bc6a735d444da992503caeb49c536dab82943a0054f77978873b95a4f958cc5",
+  "methods": [
+    {
+      "id": "pitfall.Late#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":89}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#first(Lpitfall/Holder;)I",
+      "lean": "pitfall.PitNullFieldRead.first",
+      "status": "ACCEPTED",
+      "reads": ["h"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(h)","unshared(h)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#guarded(Lpitfall/Holder;)I",
+      "lean": "pitfall.PitNullFieldRead.guarded",
+      "status": "ACCEPTED",
+      "reads": ["h"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(h)","unshared(h)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#lazy(Lpitfall/Holder;)I",
+      "lean": "pitfall.PitNullFieldRead.lazy",
+      "status": "ACCEPTED",
+      "reads": ["h"],
+      "writes": ["h"],
+      "returns": {"kind":"value","updated":["h"]},
+      "assumes": ["nonnull(h)","unshared(h)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#lengthOrZero(Lpitfall/Holder;)I",
+      "lean": "pitfall.PitNullFieldRead.lengthOrZero",
+      "status": "ACCEPTED",
+      "reads": ["h"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(h)","unshared(h)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.PitNullFieldRead#readUnset()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"pitfall.Late#<init>()V","line":69}
+      ]
+    }
+  ]
+}

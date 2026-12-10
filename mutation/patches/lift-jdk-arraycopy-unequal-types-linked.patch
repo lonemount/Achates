@@ -1,0 +1,12 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -352,7 +352,7 @@
+                                 boolean dn = dst != null && dst.equals(TypeAnalysis.NULL_TYPE);
+                                 var type = sn ? dst : src;
+                                 // Match E2's six descriptors directly, without parsing an unsupported type into the IR.
+-                                external = type != null && (sn || dn || type.equals(dst)) && switch (type.getDescriptor()) {
++                                external = type != null && (sn || dn || dst != null && java.util.Set.of("[I", "[J", "[B", "[S", "[C", "[Z").contains(dst.getDescriptor())) && switch (type.getDescriptor()) {
+                                     case "[I", "[J", "[B", "[S", "[C", "[Z" -> true;
+                                     default -> false;
+                                 };

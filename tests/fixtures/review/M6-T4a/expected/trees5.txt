@@ -1,0 +1,24 @@
+mutation sweep: forests of 8 names, each judged before and after 1 to 3 mutations: documents 400000, V valid 166036 (164800 with a mark; deepest node 5)
+  W disagrees with V on 0; W with N on 0; N with V on 0
+mutation sweep: forests of 12 names, each judged before and after 1 to 3 mutations: documents 400000, V valid 156681 (155918 with a mark; deepest node 7)
+  W disagrees with V on 0; W with N on 0; N with V on 0
+random sweep: 8 names, lists of up to 5: documents 150000, V valid 1478 (1 with a mark; deepest node 0)
+  W disagrees with V on 0; W with N on 0; N with V on 0
+random sweep: 12 names, lists of up to 5: documents 150000, V valid 148 (0 with a mark; deepest node 0)
+  W disagrees with V on 0; W with N on 0; N with V on 0
+plant deep chain of 8 nodes and a variant: N0(abstract super Object marked [N1]) N1(abstract super N0 marked [N2]) N2(abstract super N1 marked [N3]) N3(abstract super N2 marked [N4]) N4(abstract super N3 marked [N5]) N5(abstract super N4 marked [N6]) N6(abstract super N5 marked [N7]) N7(abstract super N6 marked [N8]) N8(abstract super N7 marked [N9]) N9(final super N8)
+  V valid; W holds; N holds (as V)
+plant the same, the deepest node also lists the root: N0(abstract super Object marked [N1]) N1(abstract super N0 marked [N2]) N2(abstract super N1 marked [N3]) N3(abstract super N2 marked [N4]) N4(abstract super N3 marked [N5]) N5(abstract super N4 marked [N6]) N6(abstract super N5 marked [N7]) N7(abstract super N6 marked [N8]) N8(abstract super N7 marked [N9 N0]) N9(final super N8)
+  V fails 4; W fails; N fails (as V)
+plant two closed trees, one root lists the other root: N0(abstract super Object marked [N1 N3]) N1(final super N0) N2(final super N3) N3(abstract super Object marked [N2]) N4(class super Object) N5(final super Object)
+  V fails 4; W fails; N fails (as V)
+plant two closed trees, a node of one lists a variant of the other: N0(abstract super Object marked [N1 N2]) N1(final super N0) N2(abstract super N0 marked [N5 N4]) N3(abstract super Object marked [N5]) N4(final super N2) N5(final super N3)
+  V fails 4; W fails; N fails (as V)
+plant a wide root of 11 variants: N0(abstract super Object marked [N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 N11]) N1(final super N0) N2(final super N0) N3(final super N0) N4(final super N0) N5(final super N0) N6(final super N0) N7(final super N0) N8(final super N0) N9(final super N0) N10(final super N0) N11(final super N0)
+  V valid; W holds; N holds (as V)
+plant a cycle of 5 marked records below a closed root's node: N0(abstract super Object marked [N1 N2]) N1(final super N0) N2(abstract super N0 marked [N3]) N3(abstract super N7 marked [N4]) N4(abstract super N3 marked [N5]) N5(abstract super N4 marked [N6]) N6(abstract super N5 marked [N7]) N7(abstract super N6 marked [N3])
+  V fails 36; W fails; N fails (as V)
+plant a marked interface record listed by nothing, beside a closed tree: N0(abstract super Object marked [N1]) N1(final super N0) N2(interface super Object marked [N3]) N3(final super N2)
+  V fails 1; W fails; N fails (as V)
+plant a closed tree whose variant is also the super of an unmarked class record: N0(abstract super Object marked [N1]) N1(final super N0) N2(class super N1) N3(class super N2)
+  V valid; W holds; N holds (as V)

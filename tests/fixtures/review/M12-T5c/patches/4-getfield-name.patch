@@ -1,0 +1,12 @@
+# M12-T5c review plant: a read of the field x reads the field y (a field's name).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -676,7 +676,7 @@
+                 boolean convert = field instanceof Ir.ClassType && !field.equals(heap.typeOf(a.local()));
+                 String read = convert ? scope.fresh("fld") : x;
+                 String op = fieldOp("getfield", field);
+-                step(steps, "let " + read + " ← " + java(op) + " " + where.arg() + " (fun c => c." + ObjectTypes.field(f.name()) + ")", line);
++                step(steps, "let " + read + " ← " + java(op) + " " + where.arg() + " (fun c => c." + ObjectTypes.field(f.name().equals("x") ? "y" : f.name()) + ")", line);
+                 if (convert) step(steps, "let " + x + " := " + objects.convert(field, heap.typeOf(a.local()), read, false), line);
+             }
+             case Ir.New n -> {

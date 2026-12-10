@@ -1,0 +1,17 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -928,7 +928,12 @@ final class MethodAnalysis {
+         Binding value = reference ? storeValue(s.value(), st, a, line, false, "NULL_ELEMENTS") : null;
+         if (!reference) alens(s.value(), st, a, line);
+         Path slot = base.isRef() ? base.path().plus(PathStep.index(index)) : null;
+-        State out = slot == null ? st : write(st, new CallAccess(slot, List.of()), line);
++        State out;
++        if (slot != null && slot.root().frozen()) {
++            Shape shape = new CallAccess(slot, List.of()).shape();
++            if (report && !classFlowsOnly && shape != null) writes.add(shape);
++            out = st.invalidate(q -> covered(slot, q));
++        } else out = slot == null ? st : write(st, new CallAccess(slot, List.of()), line);
+         if (!reference || value.isNull() || !value.isRef()) return out;
+         Path p = value.path();
+         if (!p.root().allocation() || !p.parts().isEmpty()) {

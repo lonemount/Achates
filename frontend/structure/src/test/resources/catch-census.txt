@@ -1,0 +1,6 @@
+# JDK parser census: file, enclosing method, caught types as written. No line numbers.
+achates/structure/Structurer.java method RuntimeException | StackOverflowError	crash form: S1 runtime/stack failure; component checks throw StructureFailure.
+achates/structure/Structurer.java onLargeStack InterruptedException	crash form: S2 interruption is internal.
+achates/structure/Structurer.java onLargeStack Throwable	preserved: S2 worker keeps StructureFailure form; unexpected throwables are internal.
+achates/structure/Structurer.java onLargeStack VirtualMachineError	crash form: S2 a VM error starting the structurer's own thread is the tool's, never a run on the caller's stack (M5-T2-f1, J4); inside a lift call the work runs in place on the analysis thread (J1).
+achates/structure/Structurer.java validate RuntimeException | StackOverflowError	crash form: S3 throwable, distinct from returned validation errors.

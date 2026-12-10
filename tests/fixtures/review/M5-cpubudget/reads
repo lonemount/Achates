@@ -1,0 +1,15 @@
+# M5-cpubudget, the diff review: run.sh compiles and runs scripts/GateSupervisor.java (as scripts/gate-supervise.sh starts it) on
+# tools/tier.sh, which sources scripts/gate-budget.sh. It drives no CLI and reads no fixture; the JDK and python3 are the image's.
+path scripts/GateSupervisor.java
+path scripts/gate-budget.sh
+# M5-cpubudget-f1's reviewer step: tools/limit.sh sources scripts/gate.sh (which sources gate-budget.sh, gradle-env.sh, memo.sh and
+# review-reads.sh, and reads gate-costs.tsv); checks 8 and 9 copy those files and the probe's (gate-probe.sh --hash reads probe/).
+path scripts/gate.sh
+path scripts/gradle-env.sh
+path scripts/memo.sh
+path scripts/review-reads.sh
+path scripts/gate-costs.tsv
+path scripts/gate-probe.sh
+path scripts/probe/
+# M5-T10b (the port to main): scripts/review-reads.sh sources scripts/review-loaded.sh, which checks 8 to 10 copy too
+path scripts/review-loaded.sh

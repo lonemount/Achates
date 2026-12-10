@@ -1,0 +1,313 @@
+# review/M5-F3b-f2: probe/plants.sh, round 2 (step 1r-c), on the branch at bd53d91e (2026-10-12), with the set as committed after it. A plant
+# bites when run.sh fails a check that passes unplanted (lines compared with tmp paths and class paths normalized). The 1 unplanted failure
+# is round 2's finding F4 (ir-internal-beside). Round 1's 17 plants are rerun as they were; round 2 adds 14: four CLI variants (decides by
+# the cause, writes the crash form by its root, forgets EmitException's or StructureFailure's internal()), round 1's MutateCommand
+# (5aa75230, F3), seven runner variants (reads the payload, keeps the harness error at the dump or in a suite, takes CF2's decided lines
+# beside the part as a catch, passes the preflight on it, F2's evidence as tail(out) alone, no status on the line) and one inverse: the
+# one-line repair of F4 (repair-evidence-internal), under which run.sh passes whole. judge-without-parts (round 1) bites nothing on the
+# merged runner: M5-mutdeep-f6's suiteOutcome already reads every diff run with a non-L1 error as a harness error before judge reaches
+# suiteProblem, so the removed lines are dead for the diff suites the preflight runs (an equivalent plant; ir-crash-beside-mismatch pins
+# the behaviour all the same).
+== unplanted: 1 check(s) fail (the findings)
+== plant main-goldenir: run.sh exit 1, 34 check(s) fail that pass unplanted
+   FAIL a control's dump with it stops the run (ABC): reads null
+   FAIL a control's dump with it stops the run (CAB): reads null
+   FAIL a diff run of a emit patch with that part line reads harness: reads catch
+   FAIL a diff run of a emit patch with that part line reads harness: reads catch
+   FAIL a diff run of a ir patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a own patch with that part line reads harness: reads catch
+   FAIL a diff run of a own patch with that part line reads harness: reads catch
+   FAIL a diff run of a structure patch with that part line reads harness: reads catch
+   FAIL a diff run of a structure patch with that part line reads harness: reads catch
+   FAIL a diff run with CF2's decided parts beside an internal-failure part reads harness: reads null
+   FAIL crash form (L15's TOOL over CF2's decided failure (lift-cf2-name-only's path), no "internal error" in its words): an internal-failure part with the failure's own words, never its root: ir-extract-failed: javac: spec.ArrStoreNarrow#boolStore(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link
+   FAIL crash form (the checker's crash form): an internal-failure part with the failure's own words, never its root: manifest-failed: javac: internal: java.lang.IllegalStateException: missing allocation
+   FAIL crash form (the emitter's crash form): an internal-failure part with the failure's own words, never its root: lean-emit-failed: javac: internal: java.lang.IllegalStateException: guard
+   FAIL crash form (the lifter's wrapper, root in the lifter): an internal-failure part with the failure's own words, never its root: ir-extract-failed: javac: review.LiftCrash#f(I)I: internal error: java.lang.IllegalStateException: planted
+   FAIL crash form (the lifter's wrapper, root's frame in the emitter): an internal-failure part with the failure's own words, never its root: ir-extract-failed: javac: review.LiftCrashOther#f(I)I: internal error: java.lang.IllegalStateException: planted
+   FAIL crash form (the structurer's wrapper, root's frame in the checker): an internal-failure part with the failure's own words, never its root: ir-extract-failed: javac: review.StructureCrashOther#f(I)I: internal error: java.lang.IllegalArgumentException: arm
+   FAIL crash form (the structurer's wrapper, root (the last cause) in the structurer): an internal-failure part with the failure's own words, never its root: ir-extract-failed: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm
+   FAIL the dump of a emit patch with the part "ir-extract-failed: javac: review.LiftCrashOther#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a emit patch with the part "lean-emit-failed: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+   FAIL the dump of a ir patch with the part "lean-emit-failed: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+   FAIL the dump of a lift patch with CF2's decided parts (A, B) beside an internal-failure part (C) is a harness error by that part: reads null
+   FAIL the dump of a lift patch with CF2's decided parts (C, A) beside an internal-failure part (B) is a harness error by that part: reads null
+   FAIL the dump of a lift patch with the part "ir-extract-failed: javac: review.LiftCrash#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "ir-extract-failed: javac: review.LiftCrashOther#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "ir-extract-failed: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "ir-extract-failed: javac: spec.ArrStoreNarrow#boolStore(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link" reads harness: reads changed
+   FAIL the dump of a own patch with the part "ir-extract-failed: javac: review.StructureCrashOther#f(I)I: internal error: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+   FAIL the dump of a own patch with the part "manifest-failed: javac: internal: java.lang.IllegalStateException: missing allocation" reads harness: reads changed
+   FAIL the dump of a structure patch with the part "ir-extract-failed: javac: review.LiftCrash#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a structure patch with the part "ir-extract-failed: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+== plant main-irrewrites: run.sh exit 1, 4 check(s) fail that pass unplanted
+   FAIL P3: drop-else on a with one else reading the constant, then b with two: the input is valid, the output is valid with its classes and constants, 2 place(s) and 1 skipped: input [], output [V-CST-1 - /constants/0: constant is read by no lifted method], classes and constants kept true, places 3, skipped 0
+   FAIL P3: drop-else on f, g, h each reading the constant only in its else (V-CST-1): the input is valid, the output is valid with its classes and constants, 2 place(s) and 1 skipped: input [], output [V-CST-1 - /constants/0: constant is read by no lifted method], classes and constants kept true, places 3, skipped 0
+   FAIL P3: drop-else on f, g whose only use of a class record is a throw in each else (V-CLS-2): the input is valid, the output is valid with its classes and constants, 1 place(s) and 1 skipped: input [], output [V-CLS-2 - /classes/0: the record of p.Plain is reached from no class that a method names, by super or by the type of a field (2.6)], classes and constants kept true, places 2, skipped 0
+   FAIL P3: drop-else on f with two elses reading the constant, then g with one: the input is valid, the output is valid with its classes and constants, 2 place(s) and 1 skipped: input [], output [V-CST-1 - /constants/0: constant is read by no lifted method], classes and constants kept true, places 3, skipped 0
+== plant main-mutatecommand: run.sh exit 1, 0 check(s) fail that pass unplanted
+== plant one-per-kind: run.sh exit 1, 3 check(s) fail that pass unplanted
+   FAIL each entry's planting path is named before it runs: got ['planting rd-ok (replace-def, runtime)', 'planting ir-caught (ir-rewrite, structure)', 'planting lean-caught (lean-rewrite, emit)', 'planting jp-change (java-patch, own)']
+   FAIL --one-per-path takes the first entry of each of the catalog's 8 (kind, component) pairs, in catalog order (242 entries): got ['replace-def runtime rt-ishl-mask6', 'ir-rewrite structure ir-break-outer', 'lean-rewrite emit lean-exit-tag-swap', 'java-patch lift lift-drop-check-index'], want ['replace-def runtime rt-ishl-mask6', 'ir-rewrite structure ir-break-outer', 'lean-rewrite emit lean-exit-tag-swap', 'java-patch lift lift-drop-check-index', 'java-patch own own-off-alias-store-params-borrowed', 'java-patch emit emit-tuple-drop-this', 'replace-def jdk rt-jdk-abs-i-saturate', 'java-patch ir ir-reader-long-const-wraps-32']
+   FAIL the entries run are the --one-per-path selection: got ['rd-ok', 'ir-caught', 'lean-caught', 'jp-change']
+== plant one-per-path-seven: run.sh exit 1, 1 check(s) fail that pass unplanted
+   FAIL --one-per-path takes the first entry of each of the catalog's 8 (kind, component) pairs, in catalog order (242 entries): got ['replace-def runtime rt-ishl-mask6', 'ir-rewrite structure ir-break-outer', 'lean-rewrite emit lean-exit-tag-swap', 'java-patch lift lift-drop-check-index', 'java-patch own own-off-alias-store-params-borrowed', 'java-patch emit emit-tuple-drop-this', 'replace-def jdk rt-jdk-abs-i-saturate'], want ['replace-def runtime rt-ishl-mask6', 'ir-rewrite structure ir-break-outer', 'lean-rewrite emit lean-exit-tag-swap', 'java-patch lift lift-drop-check-index', 'java-patch own own-off-alias-store-params-borrowed', 'java-patch emit emit-tuple-drop-this', 'replace-def jdk rt-jdk-abs-i-saturate', 'java-patch ir ir-reader-long-const-wraps-32']
+== plant exit-zero: run.sh exit 1, 2 check(s) fail that pass unplanted
+   FAIL exit 0 (want 2)
+   FAIL exit 0 (want 2)
+== plant exception-passes: run.sh exit 1, 1 check(s) fail that pass unplanted
+   FAIL exit 0 (want 2)
+== plant scratch-kept: run.sh exit 1, 3 check(s) fail that pass unplanted
+   FAIL the scratch directory <tmp>/s/scratch-all is left
+   FAIL the scratch directory <tmp>/s/scratch-one is left
+   FAIL the scratch directory <tmp>/s/scratch-throws is left
+== plant memo-made: run.sh exit 1, 3 check(s) fail that pass unplanted
+   FAIL a memo store was made
+   FAIL a memo store was made
+   FAIL a memo store was made
+== plant report-written: run.sh exit 1, 3 check(s) fail that pass unplanted
+   FAIL a mutation report was written
+   FAIL a mutation report was written
+   FAIL a mutation report was written
+== plant declared-profile: run.sh exit 1, 1 check(s) fail that pass unplanted
+   FAIL ir-declared-quick: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:quick, exit 2: stand-in: the preflight runs suites at smoke, not quick
+== plant no-stop: run.sh exit 1, 26 check(s) fail that pass unplanted
+   FAIL exit 2 (want 0)
+   FAIL ir-caught: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-caught: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-changes-nothing-and-fails: FAILED, step rewrite/diff:smoke, the cause names /no place, and the run fails/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-changes-nothing: not applicable, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-crash-beside-mismatch: FAILED, step rewrite/diff:smoke, status harness error, the cause names /internal-error: .*achates\.cli\.IrRewrites\.apply/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-declared-quick: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-emitter-refuses: FAILED, step rewrite/diff:smoke, the cause names /lean-emit-failed|refused|does not compile/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-exit0-no-summary: FAILED, step rewrite/diff:smoke, the cause names /summary|closing line|no output|without/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-internal-beside: FAILED, step rewrite/diff:smoke, status harness error, the cause names /internal-failure: /: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-lake-fails: FAILED, step rewrite/diff:smoke, the cause names /L2/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-lean-refuses: FAILED, step rewrite/diff:smoke, the cause names /type mismatch/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-lift: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-lift: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-no-summary: FAILED, step rewrite/diff:smoke, the cause names /summary|closing line|no output|without/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-own-crash: FAILED, step rewrite/diff:smoke, the cause names /internal-error: .*achates\.structure\.Regions\.arm/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-stops-before-any-run: FAILED, step rewrite/diff:smoke, the cause names /before any run|ir-extract-failed: .*the rewritten document is invalid: V-CST-1/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-survives: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-unknown-name: FAILED, step rewrite/diff:smoke, the cause names /no ir-rewrite plant-unknown/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL ir-untrusted-crash: FAILED, step rewrite/diff:smoke, the cause names /internal-error: .*achates\.cli\.IrRewrites\.apply/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL lean-caught: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL lean-caught: ok, step rewrite/diff:smoke: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL lean-refuses: FAILED, step rewrite/diff:smoke, the cause names /type mismatch/: got: FAILED: step=rewrite/diff:smoke status=harness error: diff:smoke, exit 2: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL rd-diff-internal: FAILED, step apply/build/suite:smoke, status harness error, the cause names /internal-failure: /: got: FAILED: step=apply/build/suite:smoke status=harness error: suite exits 1 without its summary or a part's error line: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL rd-diff: ok, step apply/build/suite:smoke: got: FAILED: step=apply/build/suite:smoke status=harness error: suite exits 1 without its summary or a part's error line: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   FAIL rd-diff-untrusted: FAILED, step apply/build/suite:smoke, the cause names /internal-error: .*achates\.cli\.DiffUnits\.generated/: got: FAILED: step=apply/build/suite:smoke status=harness error: suite exits 1 without its summary or a part's error line: stand-in: a mutant's differential runs with --stop-at-first-mismatch
+   (1 of the unplanted failures pass under this plant)
+== plant refusal-passes: run.sh exit 1, 4 check(s) fail that pass unplanted
+   FAIL ir-lean-refuses: FAILED, step rewrite/diff:smoke, the cause names /type mismatch/: got: ok: step=rewrite/diff:smoke status=does not compile: L1: `lake build` failed in /scratch/p: error: p/A.lean:3:2: type mismatch
+   FAIL jp-does-not-compile: FAILED, step apply/compile/dump, the cause names /A\.java:8: ';' expected/: got: ok: step=apply/compile/dump status=does not compile: A.java:8: ';' expected
+   FAIL lean-refuses: FAILED, step rewrite/diff:smoke, the cause names /type mismatch/: got: ok: step=rewrite/diff:smoke status=does not compile: L1: `lake build` failed in /scratch/p: error: p/A.lean:3:2: type mismatch
+   FAIL rd-lean-refuses: FAILED, step apply/build/suite:smoke, the cause names /type mismatch/: got: ok: step=apply/build/suite:smoke status=does not compile: AchatesExec/Java.lean:3:2: type mismatch
+== plant build-ignored: run.sh exit 1, 2 check(s) fail that pass unplanted
+   FAIL rd-lake-fails: FAILED, step apply/build/suite:smoke, the cause names /L2/: got: ok: step=apply/build/suite:smoke status=survived: 
+   FAIL rd-lean-refuses: FAILED, step apply/build/suite:smoke, the cause names /type mismatch/: got: ok: step=apply/build/suite:smoke status=survived: 
+== plant dump-unread: run.sh exit 1, 4 check(s) fail that pass unplanted
+   FAIL jp-error-root: FAILED, step apply/compile/dump, the cause names /^F4: .*OutOfMemoryError/: got: ok: step=apply/compile/dump status=survived: applies, compiles, changed 1
+   FAIL jp-lift-internal: FAILED, step apply/compile/dump, status harness error, the cause names /^harness error: javac/p/C\.error:1: internal-failure: /: got: ok: step=apply/compile/dump status=survived: applies, compiles, changed 2
+   FAIL jp-own-crash: FAILED, step apply/compile/dump, the cause names /^F3: .*achates\.own\.A\.run/: got: ok: step=apply/compile/dump status=survived: applies, compiles, changed 1
+   FAIL jp-untrusted-crash: FAILED, step apply/compile/dump, the cause names /^F4: .*achates\.cli\.GoldenIr/: got: ok: step=apply/compile/dump status=survived: applies, compiles, changed 1
+== plant stale-passes: run.sh exit 1, 2 check(s) fail that pass unplanted
+   FAIL jp-does-not-compile: FAILED, step apply/compile/dump, the cause names /A\.java:8: ';' expected/: got: ok: step=apply/compile/dump status=survived: A.java:8: ';' expected
+   FAIL jp-stale: FAILED, step apply/compile/dump, the cause names /does not apply|stale/: got: ok: step=apply/compile/dump status=survived: patch failed: frontend/own/src/main/java/achates/own/A.java:5; frontend/own/src/main/java/achates/own/A.java: patch does not apply
+== plant judge-without-parts: run.sh exit 1, 0 check(s) fail that pass unplanted
+== plant none-fails-passes: run.sh exit 1, 1 check(s) fail that pass unplanted
+   FAIL ir-changes-nothing-and-fails: FAILED, step rewrite/diff:smoke, the cause names /no place, and the run fails/: got: not applicable: step=rewrite/diff:smoke status=not applicable: 
+== plant cli-by-cause: run.sh exit 1, 17 check(s) fail that pass unplanted
+   FAIL a control's dump with it stops the run (ABC): reads control dump has javac/review/A.error:1: internal-failure: javac: review.Cf2Method#f(I)I: the class file cannot be read: CF2: duplicate method m:()V
+   FAIL a control's dump with it stops the run (CAB): reads control dump has javac/review/A.error:1: internal-failure: javac: review.Cf2Field#f(I)I: the class file cannot be read: CF2: duplicate field x:J
+   FAIL a decided lift failure with a cause whose frame is in the lifter (TypeAnalysis' form) stays ir-extract-failed with its words: internal-failure: javac: review.DecidedLift#f(I)I: the method does not verify: java.lang.IllegalStateException: stack underflow
+   FAIL a decided structure failure with a cause stays ir-extract-failed with its words: internal-failure: javac: review.DecidedStructure#f(I)I: irreducible: java.lang.IllegalArgumentException: arm
+   FAIL a diff run of a lift patch with that part line reads catch: reads harness
+   FAIL a diff run of a lift patch with that part line reads catch: reads harness
+   FAIL a diff run of a lift patch with that part line reads catch: reads harness
+   FAIL a diff run of a structure patch with that part line reads catch: reads harness
+   FAIL a diff run with CF2's decided parts beside an internal-failure part reads harness: reads harness error: tests/fixtures/review/x/A.java:1: internal-failure: javac: review.Cf2Method#f(I)I: the class file cannot be read: CF2: duplicate method m:()V
+   FAIL P2: a class that breaks CF2 (duplicate field x:J) ends its part as a reason-coded failure of the lifter, F1, with CF2 in its words: internal-failure: javac: review.Cf2Field#f(I)I: the class file cannot be read: CF2: duplicate field x:J
+   FAIL P2: a class that breaks CF2 (duplicate method m:()V) ends its part as a reason-coded failure of the lifter, F1, with CF2 in its words: internal-failure: javac: review.Cf2Method#f(I)I: the class file cannot be read: CF2: duplicate method m:()V
+   FAIL the dump of a lift patch with CF2's decided parts (A, B) beside an internal-failure part (C) is a harness error by that part: reads harness error: javac/review/A.error:1: internal-failure: javac: review.Cf2Method#f(I)I: the class file cannot be read: CF2: duplicate method m:()V
+   FAIL the dump of a lift patch with CF2's decided parts (C, A) beside an internal-failure part (B) is a harness error by that part: reads harness error: javac/review/A.error:1: internal-failure: javac: review.Cf2Field#f(I)I: the class file cannot be read: CF2: duplicate field x:J
+   FAIL the dump of a lift patch with the part "internal-failure: javac: review.Cf2Field#f(I)I: the class file cannot be read: CF2: duplicate field x:J" reads changed: reads harness
+   FAIL the dump of a lift patch with the part "internal-failure: javac: review.Cf2Method#f(I)I: the class file cannot be read: CF2: duplicate method m:()V" reads changed: reads harness
+   FAIL the dump of a lift patch with the part "internal-failure: javac: review.DecidedLift#f(I)I: the method does not verify: java.lang.IllegalStateException: stack underflow" reads changed: reads harness
+   FAIL the dump of a structure patch with the part "internal-failure: javac: review.DecidedStructure#f(I)I: irreducible: java.lang.IllegalArgumentException: arm" reads changed: reads harness
+== plant cli-by-root: run.sh exit 1, 24 check(s) fail that pass unplanted
+   FAIL a diff run of a emit patch with that part line reads harness: reads F3
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads F3
+   FAIL a diff run of a lift patch with that part line reads harness: reads F4: tests/fixtures/review/x/LinkTool.java:1: internal-error: javac: java.lang.IllegalArgumentException at achates.cli.Cause7.crashes: CF2: duplicate method wait:()V
+   FAIL a diff run of a own patch with that part line reads harness: reads F3
+   FAIL a diff run of a structure patch with that part line reads harness: reads catch
+   FAIL a diff run of a structure patch with that part line reads harness: reads F3
+   FAIL a diff run with CF2's decided parts beside an internal-failure part reads harness: reads F4: tests/fixtures/review/x/C.java:1: internal-error: javac: java.lang.IllegalArgumentException at achates.cli.Cause7.crashes: CF2: duplicate method wait:()V
+   FAIL crash form (L15's TOOL over CF2's decided failure (lift-cf2-name-only's path), no "internal error" in its words): an internal-failure part with the failure's own words, never its root: internal-error: javac: java.lang.IllegalArgumentException at achates.cli.Cause7.crashes: CF2: duplicate method wait:()V
+   FAIL crash form (the lifter's wrapper, root in the lifter): an internal-failure part with the failure's own words, never its root: internal-error: javac: java.lang.IllegalStateException at achates.lift.Translator.translate: planted
+   FAIL crash form (the lifter's wrapper, root's frame in the emitter): an internal-failure part with the failure's own words, never its root: internal-error: javac: java.lang.IllegalStateException at achates.emit.Flow.refuseFrozenWrite: planted
+   FAIL crash form (the structurer's wrapper, root's frame in the checker): an internal-failure part with the failure's own words, never its root: internal-error: javac: java.lang.IllegalArgumentException at achates.own.OwnChecker.check: arm
+   FAIL crash form (the structurer's wrapper, root (the last cause) in the structurer): an internal-failure part with the failure's own words, never its root: internal-error: javac: java.lang.IllegalArgumentException at achates.structure.Regions.arm: arm
+   FAIL the dump of a emit patch with the part "internal-error: javac: java.lang.IllegalStateException at achates.emit.Flow.refuseFrozenWrite: planted" reads harness: reads F3
+   FAIL the dump of a lift patch with CF2's decided parts (A, B) beside an internal-failure part (C) is a harness error by that part: reads F4: javac/review/C.error:1: internal-error: javac: java.lang.IllegalArgumentException at achates.cli.Cause7.crashes: CF2: duplicate method wait:()V
+   FAIL the dump of a lift patch with CF2's decided parts (C, A) beside an internal-failure part (B) is a harness error by that part: reads F4: javac/review/B.error:1: internal-error: javac: java.lang.IllegalArgumentException at achates.cli.Cause7.crashes: CF2: duplicate method wait:()V
+   FAIL the dump of a lift patch with the part "internal-error: javac: java.lang.IllegalArgumentException at achates.cli.Cause7.crashes: CF2: duplicate method wait:()V" reads harness: reads F4: javac/review/LinkTool.error:1: internal-error: javac: java.lang.IllegalArgumentException at achates.cli.Cause7.crashes: CF2: duplicate method wait:()V
+   FAIL the dump of a lift patch with the part "internal-error: javac: java.lang.IllegalArgumentException at achates.structure.Regions.arm: arm" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "internal-error: javac: java.lang.IllegalStateException at achates.emit.Flow.refuseFrozenWrite: planted" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "internal-error: javac: java.lang.IllegalStateException at achates.lift.Translator.translate: planted" reads harness: reads F3
+   FAIL the dump of a own patch with the part "internal-error: javac: java.lang.IllegalArgumentException at achates.own.OwnChecker.check: arm" reads harness: reads F3
+   FAIL the dump of a structure patch with the part "internal-error: javac: java.lang.IllegalArgumentException at achates.structure.Regions.arm: arm" reads harness: reads F3
+   FAIL the dump of a structure patch with the part "internal-error: javac: java.lang.IllegalStateException at achates.lift.Translator.translate: planted" reads harness: reads changed
+== plant cli-forgets-emit: run.sh exit 1, 5 check(s) fail that pass unplanted
+   FAIL a diff run of a emit patch with that part line reads harness: reads catch
+   FAIL a diff run of a ir patch with that part line reads harness: reads catch
+   FAIL crash form (the emitter's crash form): an internal-failure part with the failure's own words, never its root: lean-emit-failed: javac: internal: java.lang.IllegalStateException: guard
+   FAIL the dump of a emit patch with the part "lean-emit-failed: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+   FAIL the dump of a ir patch with the part "lean-emit-failed: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+== plant cli-forgets-structure: run.sh exit 1, 8 check(s) fail that pass unplanted
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a own patch with that part line reads harness: reads catch
+   FAIL a diff run of a structure patch with that part line reads harness: reads catch
+   FAIL crash form (the structurer's wrapper, root's frame in the checker): an internal-failure part with the failure's own words, never its root: ir-extract-failed: javac: review.StructureCrashOther#f(I)I: internal error: java.lang.IllegalArgumentException: arm
+   FAIL crash form (the structurer's wrapper, root (the last cause) in the structurer): an internal-failure part with the failure's own words, never its root: ir-extract-failed: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm
+   FAIL the dump of a lift patch with the part "ir-extract-failed: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+   FAIL the dump of a own patch with the part "ir-extract-failed: javac: review.StructureCrashOther#f(I)I: internal error: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+   FAIL the dump of a structure patch with the part "ir-extract-failed: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+== plant f3-round1-mutatecommand: run.sh exit 1, 2 check(s) fail that pass unplanted
+   FAIL agrees with main's runner (M5-mutdeep-f6): the --check-planting launch names one empty directory as its class path: no --class-path: [/opt/java/openjdk/bin/java, <tmp>/cause/repo/mutation/RunCatalog.java, --root, <tmp>/cause/repo, --targets, all, --tier, quick, --jobs, 1, --check-planting]
+   FAIL agrees with main's runner (M5-mutdeep-f6): the self-test's launch names one empty directory as its class path: --class-path <cp>
+== plant reads-payload: run.sh exit 1, 14 check(s) fail that pass unplanted
+   FAIL a control's dump with it stops the run (ABC): reads null
+   FAIL a control's dump with it stops the run (CAB): reads null
+   FAIL a diff run of a emit patch with that part line reads harness: reads catch
+   FAIL a diff run of a ir patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a own patch with that part line reads harness: reads catch
+   FAIL a diff run with CF2's decided parts beside an internal-failure part reads harness: reads null
+   FAIL jp-lift-internal: FAILED, step apply/compile/dump, status harness error, the cause names /^harness error: javac/p/C\.error:1: internal-failure: /: got: ok: step=apply/compile/dump status=survived: applies, compiles, changed 2
+   FAIL the dump of a emit patch with the part "internal-failure: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+   FAIL the dump of a ir patch with the part "internal-failure: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+   FAIL the dump of a lift patch with CF2's decided parts (A, B) beside an internal-failure part (C) is a harness error by that part: reads null
+   FAIL the dump of a lift patch with CF2's decided parts (C, A) beside an internal-failure part (B) is a harness error by that part: reads null
+   FAIL the dump of a lift patch with the part "internal-failure: javac: spec.ArrStoreNarrow#boolStore(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link" reads harness: reads changed
+   FAIL the dump of a own patch with the part "internal-failure: javac: internal: java.lang.IllegalStateException: missing allocation" reads harness: reads changed
+== plant dump-keeps: run.sh exit 1, 16 check(s) fail that pass unplanted
+   FAIL a control's dump with it stops the run (ABC): reads null
+   FAIL a control's dump with it stops the run (CAB): reads null
+   FAIL jp-lift-internal: FAILED, step apply/compile/dump, status harness error, the cause names /^harness error: javac/p/C\.error:1: internal-failure: /: got: ok: step=apply/compile/dump status=survived: applies, compiles, changed 2
+   FAIL the dump of a emit patch with the part "internal-failure: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+   FAIL the dump of a emit patch with the part "internal-failure: javac: review.LiftCrashOther#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a ir patch with the part "internal-failure: javac: internal: java.lang.IllegalStateException: guard" reads harness: reads changed
+   FAIL the dump of a lift patch with CF2's decided parts (A, B) beside an internal-failure part (C) is a harness error by that part: reads null
+   FAIL the dump of a lift patch with CF2's decided parts (C, A) beside an internal-failure part (B) is a harness error by that part: reads null
+   FAIL the dump of a lift patch with the part "internal-failure: javac: review.LiftCrash#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "internal-failure: javac: review.LiftCrashOther#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "internal-failure: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+   FAIL the dump of a lift patch with the part "internal-failure: javac: spec.ArrStoreNarrow#boolStore(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link" reads harness: reads changed
+   FAIL the dump of a own patch with the part "internal-failure: javac: internal: java.lang.IllegalStateException: missing allocation" reads harness: reads changed
+   FAIL the dump of a own patch with the part "internal-failure: javac: review.StructureCrashOther#f(I)I: internal error: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+   FAIL the dump of a structure patch with the part "internal-failure: javac: review.LiftCrash#f(I)I: internal error: java.lang.IllegalStateException: planted" reads harness: reads changed
+   FAIL the dump of a structure patch with the part "internal-failure: javac: review.StructureCrash#f(I)I: internal error: java.lang.RuntimeException: java.lang.IllegalArgumentException: arm" reads harness: reads changed
+== plant suite-keeps: run.sh exit 1, 12 check(s) fail that pass unplanted
+   FAIL a diff run of a emit patch with that part line reads harness: reads catch
+   FAIL a diff run of a emit patch with that part line reads harness: reads catch
+   FAIL a diff run of a ir patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a lift patch with that part line reads harness: reads catch
+   FAIL a diff run of a own patch with that part line reads harness: reads catch
+   FAIL a diff run of a own patch with that part line reads harness: reads catch
+   FAIL a diff run of a structure patch with that part line reads harness: reads catch
+   FAIL a diff run of a structure patch with that part line reads harness: reads catch
+   FAIL a diff run with CF2's decided parts beside an internal-failure part reads harness: reads null
+== plant cf2-beside-catch: run.sh exit 1, 6 check(s) fail that pass unplanted
+   FAIL a control's dump with it stops the run (ABC): reads null
+   FAIL a control's dump with it stops the run (CAB): reads null
+   FAIL a diff run with CF2's decided parts beside an internal-failure part reads harness: reads null
+   FAIL jp-lift-internal: FAILED, step apply/compile/dump, status harness error, the cause names /^harness error: javac/p/C\.error:1: internal-failure: /: got: ok: step=apply/compile/dump status=survived: applies, compiles, changed 2
+   FAIL the dump of a lift patch with CF2's decided parts (A, B) beside an internal-failure part (C) is a harness error by that part: reads null
+   FAIL the dump of a lift patch with CF2's decided parts (C, A) beside an internal-failure part (B) is a harness error by that part: reads null
+== plant preflight-passes: run.sh exit 1, 4 check(s) fail that pass unplanted
+   FAIL jp-error-root: FAILED, step apply/compile/dump, the cause names /^F4: .*OutOfMemoryError/: got: ok: step=apply/compile/dump status=harness error: F4: javac/p/A.error:1: internal-error: javac: java.lang.OutOfMemoryError at achates.own.A.run: planted
+   FAIL jp-lift-internal: FAILED, step apply/compile/dump, status harness error, the cause names /^harness error: javac/p/C\.error:1: internal-failure: /: got: ok: step=apply/compile/dump status=harness error: harness error: javac/p/C.error:1: internal-failure: javac: p.C#g(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link
+   FAIL jp-own-crash: FAILED, step apply/compile/dump, the cause names /^F3: .*achates\.own\.A\.run/: got: ok: step=apply/compile/dump status=harness error: F3: javac/p/A.error:1: internal-error: javac: java.lang.IllegalStateException at achates.own.A.run: planted
+   FAIL jp-untrusted-crash: FAILED, step apply/compile/dump, the cause names /^F4: .*achates\.cli\.GoldenIr/: got: ok: step=apply/compile/dump status=harness error: F4: javac/p/A.error:1: internal-error: javac: java.lang.IllegalStateException at achates.cli.GoldenIr.unit: planted
+== plant evidence-tail: run.sh exit 1, 10 check(s) fail that pass unplanted
+   FAIL ir-crash-beside-mismatch: FAILED, step rewrite/diff:smoke, status harness error, the cause names /internal-error: .*achates\.cli\.IrRewrites\.apply/: got: FAILED: step=rewrite/diff:smoke status=harness error: 3 method(s) in 1 unit(s): 1 pass, 1 fail, 0 not modeled, 1 error(s); 40 row(s), 3 mismatch(es); 0 memoized
+   FAIL ir-emitter-refuses: FAILED, step rewrite/diff:smoke, the cause names /lean-emit-failed|refused|does not compile/: got: FAILED: step=rewrite/diff:smoke status=harness error: 1 method(s) in 1 unit(s): 0 pass, 0 fail, 0 not modeled, 1 error(s); 40 row(s), 0 mismatch(es); 0 memoized
+   FAIL ir-exit0-no-summary: FAILED, step rewrite/diff:smoke, the cause names /summary|closing line|no output|without/: got: FAILED: step=rewrite/diff:smoke status=harness error: 
+   FAIL ir-internal-beside: FAILED, step rewrite/diff:smoke, status harness error, the cause names /internal-failure: /: got: FAILED: step=rewrite/diff:smoke status=harness error: 3 method(s) in 1 unit(s): 0 pass, 1 fail, 0 not modeled, 2 error(s); 40 row(s), 3 mismatch(es); 0 memoized
+   FAIL ir-lake-fails: FAILED, step rewrite/diff:smoke, the cause names /L2/: got: FAILED: step=rewrite/diff:smoke status=harness error: 1 method(s) in 1 unit(s): 0 pass, 0 fail, 0 not modeled, 1 error(s); 40 row(s), 0 mismatch(es); 0 memoized
+   FAIL ir-no-summary: FAILED, step rewrite/diff:smoke, the cause names /summary|closing line|no output|without/: got: FAILED: step=rewrite/diff:smoke status=harness error: 
+   FAIL ir-own-crash: FAILED, step rewrite/diff:smoke, the cause names /internal-error: .*achates\.structure\.Regions\.arm/: got: FAILED: step=rewrite/diff:smoke status=harness error: 1 method(s) in 1 unit(s): 0 pass, 0 fail, 0 not modeled, 1 error(s); 40 row(s), 0 mismatch(es); 0 memoized
+   FAIL ir-untrusted-crash: FAILED, step rewrite/diff:smoke, the cause names /internal-error: .*achates\.cli\.IrRewrites\.apply/: got: FAILED: step=rewrite/diff:smoke status=harness error: 1 method(s) in 1 unit(s): 0 pass, 0 fail, 0 not modeled, 1 error(s); 40 row(s), 0 mismatch(es); 0 memoized
+   FAIL jp-class-missing: FAILED, step apply/compile/dump, the cause names /`fixtures dump` fails|^fixtures dump, exit 1: /: got: FAILED: step=apply/compile/dump status=harness error: at achates.cli.Main.main(Main.java:1)
+   FAIL rd-suite-silent: FAILED, step apply/build/suite:smoke, the cause names /summary|closing line|no output|without/: got: FAILED: step=apply/build/suite:smoke status=harness error: 
+   (1 of the unplanted failures pass under this plant)
+== plant no-status: run.sh exit 1, 54 check(s) fail that pass unplanted
+   FAIL a well-formed line (id, step, status, evidence): planting ir-caught                                ok: step=rewrite/diff:smoke: p.A#f(I)I
+   FAIL a well-formed line (id, step, status, evidence): planting ir-caught                                ok: step=rewrite/diff:smoke: p.A#f(I)I
+   FAIL a well-formed line (id, step, status, evidence): planting ir-changes-nothing-and-fails             FAILED: step=rewrite/diff:smoke: no place, and the run fails: 2 method(s) in 1 unit(s): 1 pass, 1 fail, 0 not modeled, 0 error(s); 40 row(s), 3 mismatch(es); 0 memoized
+   FAIL a well-formed line (id, step, status, evidence): planting ir-changes-nothing                       not applicable: step=rewrite/diff:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting ir-crash-beside-mismatch                 FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: tests/fixtures/java/p/A.java:1: internal-error: javac: java.lang.IllegalStateException at achates.cli.IrRewrites.apply: planted
+   FAIL a well-formed line (id, step, status, evidence): planting ir-declared-quick                        ok: step=rewrite/diff:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting ir-emitter-refuses                       FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: tests/fixtures/java/p/A.java:1: lean-emit-failed: javac: refused
+   FAIL a well-formed line (id, step, status, evidence): planting ir-exit0-no-summary                      FAILED: step=rewrite/diff:smoke: diff:smoke, exit 0: no output
+   FAIL a well-formed line (id, step, status, evidence): planting ir-internal-beside                       FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: tests/fixtures/java/p/A.java:1: ir-extract-failed: javac: p.A#f(I)I: the class file cannot be read: CF2: duplicate method wait:()V
+   FAIL a well-formed line (id, step, status, evidence): planting ir-lake-fails                            FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: p.A#f(I)I (javac/p): error: L2: `lake build` failed in /scratch/p: error: unknown package
+   FAIL a well-formed line (id, step, status, evidence): planting ir-lean-refuses                          FAILED: step=rewrite/diff:smoke: L1: `lake build` failed in /scratch/p: error: p/A.lean:3:2: type mismatch
+   FAIL a well-formed line (id, step, status, evidence): planting ir-lift                                  ok: step=rewrite/diff:smoke: p.A#f(I)I
+   FAIL a well-formed line (id, step, status, evidence): planting ir-lift                                  ok: step=rewrite/diff:smoke: p.A#f(I)I
+   FAIL a well-formed line (id, step, status, evidence): planting ir-no-summary                            FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: no output
+   FAIL a well-formed line (id, step, status, evidence): planting ir-own-crash                             FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: tests/fixtures/java/p/A.java:1: internal-error: javac: java.lang.IllegalStateException at achates.structure.Regions.arm: planted
+   FAIL a well-formed line (id, step, status, evidence): planting ir-stops-before-any-run                  FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: tests/fixtures/java/p/A.java:1: ir-extract-failed: javac: p.A#f(I)I: the rewritten document is invalid: V-CST-1
+   FAIL a well-formed line (id, step, status, evidence): planting ir-survives                              ok: step=rewrite/diff:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting ir-unknown-name                          FAILED: step=rewrite/diff:smoke: diff:smoke, exit 2: no ir-rewrite plant-unknown
+   FAIL a well-formed line (id, step, status, evidence): planting ir-untrusted-crash                       FAILED: step=rewrite/diff:smoke: diff:smoke, exit 1: tests/fixtures/java/p/A.java:1: internal-error: javac: java.lang.IllegalStateException at achates.cli.IrRewrites.apply: planted
+   FAIL a well-formed line (id, step, status, evidence): planting jp-change                                ok: step=apply/compile/dump: applies, compiles, changed 1
+   FAIL a well-formed line (id, step, status, evidence): planting jp-change                                ok: step=apply/compile/dump: applies, compiles, changed 1
+   FAIL a well-formed line (id, step, status, evidence): planting jp-changes-nothing                       not applicable: step=apply/compile/dump: applies, compiles, changed 0
+   FAIL a well-formed line (id, step, status, evidence): planting jp-class-missing                         FAILED: step=apply/compile/dump: fixtures dump, exit 1: at achates.cli.Main.main(Main.java:1)
+   FAIL a well-formed line (id, step, status, evidence): planting jp-does-not-compile                      FAILED: step=apply/compile/dump: A.java:8: ';' expected
+   FAIL a well-formed line (id, step, status, evidence): planting jp-error-root                            FAILED: step=apply/compile/dump: F4: javac/p/A.error:1: internal-error: javac: java.lang.OutOfMemoryError at achates.own.A.run: planted
+   FAIL a well-formed line (id, step, status, evidence): planting jp-lift-internal                         FAILED: step=apply/compile/dump: harness error: javac/p/C.error:1: internal-failure: javac: p.C#g(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link
+   FAIL a well-formed line (id, step, status, evidence): planting jp-lift                                  ok: step=apply/compile/dump: applies, compiles, changed 1
+   FAIL a well-formed line (id, step, status, evidence): planting jp-lift                                  ok: step=apply/compile/dump: applies, compiles, changed 1
+   FAIL a well-formed line (id, step, status, evidence): planting jp-no-patch                              FAILED: step=apply/compile/dump: no patch: mutation/patches/jp-no-patch.patch
+   FAIL a well-formed line (id, step, status, evidence): planting jp-other-component-crash                 ok: step=apply/compile/dump: applies, compiles, changed 1 (1 ended by another component: javac/p/A.error:1: internal-error: javac: java.lang.IllegalStateException at achates.emit.Flow.refuseFrozenWrite: internal: guard)
+   FAIL a well-formed line (id, step, status, evidence): planting jp-other-module                          FAILED: step=apply/compile/dump: mutation/patches/jp-other-module.patch touches frontend/lift/src/main/java/achates/lift/B.java, which is not a source of frontend/own/src/main/java/
+   FAIL a well-formed line (id, step, status, evidence): planting jp-own-crash                             FAILED: step=apply/compile/dump: F3: javac/p/A.error:1: internal-error: javac: java.lang.IllegalStateException at achates.own.A.run: planted
+   FAIL a well-formed line (id, step, status, evidence): planting jp-refused                               ok: step=apply/compile/dump: applies, compiles, changed 1
+   FAIL a well-formed line (id, step, status, evidence): planting jp-stale                                 FAILED: step=apply/compile/dump: patch failed: frontend/own/src/main/java/achates/own/A.java:5; frontend/own/src/main/java/achates/own/A.java: patch does not apply
+   FAIL a well-formed line (id, step, status, evidence): planting jp-untrusted-crash                       FAILED: step=apply/compile/dump: F4: javac/p/A.error:1: internal-error: javac: java.lang.IllegalStateException at achates.cli.GoldenIr.unit: planted
+   FAIL a well-formed line (id, step, status, evidence): planting lean-caught                              ok: step=rewrite/diff:smoke: p.A#f(I)I
+   FAIL a well-formed line (id, step, status, evidence): planting lean-caught                              ok: step=rewrite/diff:smoke: p.A#f(I)I
+   FAIL a well-formed line (id, step, status, evidence): planting lean-refuses                             FAILED: step=rewrite/diff:smoke: L1: `lake build` failed in /scratch/p: error: p/A.lean:3:2: type mismatch
+   FAIL a well-formed line (id, step, status, evidence): planting rd-caught                                ok: step=apply/build/suite:smoke: failop
+   FAIL a well-formed line (id, step, status, evidence): planting rd-diff-internal                         FAILED: step=apply/build/suite:smoke: harness error: tests/fixtures/java/p/C.java:1: internal-failure: javac: internal: java.lang.IllegalStateException: guard
+   FAIL a well-formed line (id, step, status, evidence): planting rd-diff-no-summary                       FAILED: step=apply/build/suite:smoke: suite exits 1 without its summary or a part's error line: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-diff                                  ok: step=apply/build/suite:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-diff-untrusted                        FAILED: step=apply/build/suite:smoke: F4: tests/fixtures/java/p/A.java:1: internal-error: javac: java.lang.IllegalStateException at achates.cli.DiffUnits.generated: planted
+   FAIL a well-formed line (id, step, status, evidence): planting rd-jdk                                   ok: step=apply/build/suite:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-jdk                                   ok: step=apply/build/suite:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-lake-fails                            FAILED: step=apply/build/suite:smoke: L2: error: unknown package 'Mathlib'
+   FAIL a well-formed line (id, step, status, evidence): planting rd-lean-refuses                          FAILED: step=apply/build/suite:smoke: AchatesExec/Java.lean:3:2: type mismatch
+   FAIL a well-formed line (id, step, status, evidence): planting rd-ok                                    ok: step=apply/build/suite:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-ok                                    ok: step=apply/build/suite:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-ok                                    ok: step=apply/build/suite:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-proof-module-absent                   FAILED: step=apply/build/suite:smoke: proofs:AchatesProof.Absent, exit 2: no module AchatesProof.Absent in lean/ (a `proofs:<module>` names a module of AchatesProof)
+   FAIL a well-formed line (id, step, status, evidence): planting rd-proof-module                          ok: step=apply/build/suite:smoke: 
+   FAIL a well-formed line (id, step, status, evidence): planting rd-suite-cannot-start                    FAILED: step=apply/build/suite:smoke: conformance:nostart, exit 1: Error: Could not find or load main class achates.cli.Main
+   FAIL a well-formed line (id, step, status, evidence): planting rd-suite-silent                          FAILED: step=apply/build/suite:smoke: conformance:silent, exit 0: no output
+   (1 of the unplanted failures pass under this plant)
+== plant repair-evidence-internal: run.sh exit 0, 0 check(s) fail that pass unplanted
+   (1 of the unplanted failures pass under this plant)
+== 28 of 31 plants make run.sh fail a check that passes unplanted (main-mutatecommand and repair-evidence-internal are inverses)

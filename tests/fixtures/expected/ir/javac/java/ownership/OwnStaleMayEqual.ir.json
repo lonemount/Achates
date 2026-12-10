@@ -1,0 +1,35 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnStaleMayEqual#mayEqual([[III)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false},
+        {"name":"j","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t","type":"[I"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":16},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":16},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":16},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":16},
+        {"k":"check.newsize","length":{"k":"const","type":"I","value":"2"},"line":16},
+        {"k":"assign","local":"t2","value":{"k":"newarray","type":"[I","length":{"k":"const","type":"I","value":"2"}},"line":16},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":16},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"j"}},"line":16},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"j"}}},"value":{"k":"load","place":{"k":"local","name":"t2"}},"line":16},
+        {"k":"check.nonnull","place":{"k":"local","name":"t"},"line":16},
+        {"k":"check.index","array":{"k":"local","name":"t"},"index":{"k":"const","type":"I","value":"0"},"line":16},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"t"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":16},
+        {"k":"return","line":16}
+      ]
+    }
+  ]
+}

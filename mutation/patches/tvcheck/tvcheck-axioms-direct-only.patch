@@ -1,0 +1,14 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..75d462490 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -120,7 +120,8 @@ partial def axiomClosure (env : Environment) (n : Name) : StateT NameSet IO (Arr
+   let mut deps := ci.type.getUsedConstants
+   if let some value := ci.value? (allowOpaque := true) then deps := deps ++ value.getUsedConstants
+   if let .inductInfo info := ci then deps := deps ++ info.ctors.toArray
+-  for dep in deps do result := result ++ (← axiomClosure env dep)
++  for dep in deps do
++    if let some (.axiomInfo _) := env.checked.get.find? dep then result := result.push dep
+   return result
+ 
+ def checkAxioms (id : String) (env : Environment) (n : Name) : IO Unit := do

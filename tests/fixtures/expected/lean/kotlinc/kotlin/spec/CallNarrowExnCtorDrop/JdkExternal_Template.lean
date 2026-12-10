@@ -1,0 +1,11 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.IllegalStateException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.CallNarrowExnCtorDropKt#dropThenByteMsg(I)I at=7 line=70
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.CallNarrowExnCtorDropKt#dropThenBool(I)I at=5 line=59
+-- site: caller=spec.CallNarrowExnCtorDropKt#dropThenBoth(I)I at=11 line=65
+-- site: caller=spec.CallNarrowExnCtorDropKt#dropThenByte(I)I at=5 line=54
+-- model: user supplies receiver, types, reads and writes

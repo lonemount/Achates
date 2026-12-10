@@ -1,0 +1,28 @@
+diff --git a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+--- a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
++++ b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+@@ -4,5 +4,6 @@ import achates.ir.Ir;
+ import java.util.ArrayList;
+ import java.util.HashMap;
++import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
+@@ -116,12 +117,15 @@ public final class MetadataFacts {
+             return empty;
+         }
+-        Map<Signature, List<Candidate>> methodCandidates = new HashMap<>();
++        Map<Signature, List<Candidate>> methodCandidates = new LinkedHashMap<>();
+         Map<Signature, List<Candidate>> fieldCandidates = new HashMap<>();
+         collect(declarations, methodCandidates, fieldCandidates);
+         Map<Signature, MethodFlags> methods = new HashMap<>();
+         for (var method : cls.methods) {
+             Signature signature = new Signature(method.name, method.desc);
+-            Candidate fact = unique(methodCandidates.get(signature));
++            Candidate fact = unique(methodCandidates.entrySet().stream()
++                    .filter(entry -> entry.getKey().name().equals(signature.name()))
++                    .map(Map.Entry::getValue)
++                    .findFirst().orElse(null));
+             if (fact == null) { continue; }
+             Type[] parameters = Type.getArgumentTypes(method.desc);
+             Type result = Type.getReturnType(method.desc);

@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "551d42cc522105003f790b18d3de87436c9204f95658cf1d87b114d90f417366",
+  "methods": [
+    {
+      "id": "spec.CallLeaf#dotTwo(Lspec/Vec;Lspec/Vec;)J",
+      "lean": "spec.CallLeaf.dotTwo",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Vec#dot(Lspec/Vec;)J"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallLeaf#scaleBy(Lspec/Vec;I)V",
+      "lean": "spec.CallLeaf.scaleBy",
+      "status": "ACCEPTED",
+      "reads": ["v"],
+      "writes": ["v"],
+      "returns": {"kind":"void","updated":["v"]},
+      "assumes": ["nonnull(v)","unshared(v)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Vec#scale(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallLeaf#selfDot(Lspec/Vec;)J",
+      "lean": "spec.CallLeaf.selfDot",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Vec#dot(Lspec/Vec;)J"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Vec#<init>(II)V",
+      "lean": "spec.Vec.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Vec#dot(Lspec/Vec;)J",
+      "lean": "spec.Vec.dot",
+      "status": "ACCEPTED",
+      "reads": ["this","o"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","nonnull(o)","unshared(this)","unshared(o)","disjoint(this, o)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Vec#scale(I)V",
+      "lean": "spec.Vec.scale",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

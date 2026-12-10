@@ -1,0 +1,75 @@
+A (merge base) a8f36156ea52f2074182d6f9a3144982ebc15520
+B (HEAD)       af2282cf369f6cc36b0f28edda15e24070086cf0
+== 1. names the pattern finds outside a comment, each against its own tree's scripts/
+A scripts/fetch-sv-benchmarks.sh     exists
+A scripts/jar-complete.sh            exists
+B scripts/build-generated.sh         exists
+B scripts/deep-verdict.sh            exists
+B scripts/determinism.sh             exists
+B scripts/exec-keywords.sh           exists
+B scripts/fetch-sv-benchmarks.sh     exists
+B scripts/gate.sh                    exists
+B scripts/gen-step.sh                exists
+B scripts/jar-complete.sh            exists
+B scripts/other.sh                   ABSENT
+B scripts/prove-deep-verdict.sh      exists
+B scripts/review-loaded-run.sh       exists
+-- named on B only, where (file:line, outside a comment):
+   scripts/build-generated.sh  mutation/GateListing.java:133
+   scripts/deep-verdict.sh  mutation/GateListing.java:133
+   scripts/determinism.sh  mutation/GateListing.java:133
+   scripts/exec-keywords.sh  mutation/GateListing.java:133
+   scripts/gate.sh  frontend/cli/src/test/java/achates/cli/MutationChangedPathsTest.java:44
+   scripts/gate.sh  frontend/cli/src/test/java/achates/cli/MutationGateListingTest.java:32
+   scripts/gate.sh  mutation/K0Cases.java:16
+   scripts/gate.sh  mutation/K0Cases.java:20
+   scripts/gate.sh  mutation/K0Cases.java:66
+   scripts/gate.sh  mutation/GateListing.java:127
+   scripts/gate.sh  mutation/GateListing.java:128
+   scripts/gen-step.sh  mutation/GateListing.java:133
+   scripts/other.sh  frontend/cli/src/test/java/achates/cli/MutationGateListingTest.java:69
+   scripts/prove-deep-verdict.sh  mutation/GateListing.java:140
+   scripts/review-loaded-run.sh  mutation/GateListing.java:135
+== 2. the plant's word by the rule
+pinned by name in memo-inputs.sh: scripts/jar-complete.sh 
+-- each name of A, and the controls (a family member; B's absent name), through B's GateListing.family:
+   scripts/fetch-sv-benchmarks.sh	throws: line in no family: plant [bash, scripts/fetch-sv-benchmarks.sh]
+   scripts/jar-complete.sh	throws: line in no family: plant [bash, scripts/jar-complete.sh]
+   scripts/gen-step.sh	family S
+   scripts/other.sh	throws: line in no family: plant [bash, scripts/other.sh]
+the rule gives: scripts/fetch-sv-benchmarks.sh
+== 3. R: B with the literal at frontend/cli/src/test/java/achates/cli/MutationGateListingTest.java:69 replaced by it
+R's line 69:        var error=assertThrows(InvocationTargetException.class,()->family.invoke(null,line("plant","bash","scripts/fetch-sv-benchmarks.sh"),false));
+   69c69
+   <         var error=assertThrows(InvocationTargetException.class,()->family.invoke(null,line("plant","bash","scripts/other.sh"),false));
+   ---
+   >         var error=assertThrows(InvocationTargetException.class,()->family.invoke(null,line("plant","bash","scripts/fetch-sv-benchmarks.sh"),false));
+-- named on B and not on R: scripts/other.sh 
+-- named on R and not on B: 
+-- memo-inputs.sh, B (the branch's head): exit 1
+   the build files name: scripts/build-generated.sh scripts/deep-verdict.sh scripts/determinism.sh scripts/exec-keywords.sh scripts/fetch-sv-benchmarks.sh scripts/gate.sh scripts/gen-step.sh scripts/jar-complete.sh scripts/other.sh scripts/prove-deep-verdict.sh scripts/review-loaded-run.sh
+   FAIL scripts/other.sh is named by a build file and does not exist
+   ok   the build files name scripts/jar-complete.sh the way the keys read them (gate.sh named_scripts)
+-- memo-inputs.sh, R (the repair): exit 0
+   the build files name: scripts/build-generated.sh scripts/deep-verdict.sh scripts/determinism.sh scripts/exec-keywords.sh scripts/fetch-sv-benchmarks.sh scripts/gate.sh scripts/gen-step.sh scripts/jar-complete.sh scripts/prove-deep-verdict.sh scripts/review-loaded-run.sh
+   ok   the build files name scripts/jar-complete.sh the way the keys read them (gate.sh named_scripts)
+plant (p1), build-logic names an absent script:        File script = project.getRootProject().file("scripts/jar-complet.sh");
+-- memo-inputs.sh, R + (p1): exit 1
+   the build files name: scripts/build-generated.sh scripts/deep-verdict.sh scripts/determinism.sh scripts/exec-keywords.sh scripts/fetch-sv-benchmarks.sh scripts/gate.sh scripts/gen-step.sh scripts/jar-complet.sh scripts/prove-deep-verdict.sh scripts/review-loaded-run.sh
+   FAIL the build files name scripts/jar-complete.sh the way the keys read them (gate.sh named_scripts)
+   FAIL scripts/jar-complet.sh is named by a build file and does not exist
+   FAIL gradle_tree (the key of the gate's and t0's Gradle steps) holds scripts/jar-complete.sh
+   FAIL install_key (the key of the CLI's install) holds scripts/jar-complete.sh
+plant (p2), build-logic joins the pinned name from parts:        File script = project.getRootProject().file("scripts/"+"jar-complete.sh");
+-- memo-inputs.sh, R + (p2): exit 1
+   the build files name: scripts/build-generated.sh scripts/deep-verdict.sh scripts/determinism.sh scripts/exec-keywords.sh scripts/fetch-sv-benchmarks.sh scripts/gate.sh scripts/gen-step.sh scripts/prove-deep-verdict.sh scripts/review-loaded-run.sh
+   FAIL the build files name scripts/jar-complete.sh the way the keys read them (gate.sh named_scripts)
+   FAIL gradle_tree (the key of the gate's and t0's Gradle steps) holds scripts/jar-complete.sh
+   FAIL install_key (the key of the CLI's install) holds scripts/jar-complete.sh
+-- memo-inputs.sh, (p2) with the pinned name as the word (excluded by the rule): exit 0
+   the build files name: scripts/build-generated.sh scripts/deep-verdict.sh scripts/determinism.sh scripts/exec-keywords.sh scripts/fetch-sv-benchmarks.sh scripts/gate.sh scripts/gen-step.sh scripts/jar-complete.sh scripts/prove-deep-verdict.sh scripts/review-loaded-run.sh
+   ok   the build files name scripts/jar-complete.sh the way the keys read them (gate.sh named_scripts)
+== 4. gate.sh's left-out lists on B and on R
+gradle: B 50 lines, R 50 lines, equal
+install: B 48 lines, R 48 lines, equal
+end

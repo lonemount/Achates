@@ -1,0 +1,86 @@
+import AchatesExec.Sem
+
+-- Generated from IR achates-ir/0.1; design m12-t1 sections 1 and 7.
+set_option maxRecDepth 16384
+
+namespace Ir
+
+def «#method0» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#clamp(III)I", params := [{ name := "x", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "lo", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "hi", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmplt" (.load (.local "x")) (.load (.local "lo"))) [(.ret (some (.load (.local "lo"))))] []), (.ite (.cmp "icmple" (.load (.local "x")) (.load (.local "hi"))) [(.ret (some (.load (.local "x"))))] []), (.ret (some (.load (.local "hi"))))], outlines := [] })
+
+def «#method1» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#cmp3(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmplt" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "-1")))] []), (.ite (.cmp "icmple" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "0")))] []), (.ret (some (.const .I "1")))], outlines := [] })
+
+def «#method2» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#constLeft(I)I", params := [{ name := "x", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpgt" (.const .I "7") (.load (.local "x"))) [(.ret (some (.const .I "0")))] []), (.ret (some (.const .I "1")))], outlines := [] })
+
+def «#method3» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#constRight(I)I", params := [{ name := "x", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpgt" (.load (.local "x")) (.const .I "100000")) [(.ret (some (.const .I "1")))] []), (.ite (.cmp "icmpge" (.load (.local "x")) (.const .I "-100000")) [(.ret (some (.const .I "0")))] []), (.ret (some (.const .I "-1")))], outlines := [] })
+
+def «#method4» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#diffLess(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpge" (.binop "isub" (.load (.local "a")) (.load (.local "b"))) (.const .I "0")) [(.ret (some (.const .I "0")))] []), (.ret (some (.const .I "1")))], outlines := [] })
+
+def «#method5» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#eq(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpne" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "20")))] []), (.ret (some (.const .I "10")))], outlines := [] })
+
+def «#method6» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#exprBoth(III)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "c", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpgt" (.binop "iadd" (.load (.local "a")) (.load (.local "b"))) (.binop "iadd" (.load (.local "b")) (.load (.local "c")))) [(.ret (some (.const .I "1")))] []), (.ite (.cmp "icmpne" (.binop "imul" (.load (.local "a")) (.const .I "2")) (.load (.local "c"))) [(.ret (some (.const .I "3")))] []), (.ret (some (.const .I "2")))], outlines := [] })
+
+def «#method7» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#ge(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmplt" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "20")))] []), (.ret (some (.const .I "10")))], outlines := [] })
+
+def «#method8» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#gt(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmple" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "20")))] []), (.ret (some (.const .I "10")))], outlines := [] })
+
+def «#method9» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#le(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpgt" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "20")))] []), (.ret (some (.const .I "10")))], outlines := [] })
+
+def «#method10» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#lt(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpge" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "20")))] []), (.ret (some (.const .I "10")))], outlines := [] })
+
+def «#method11» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#max(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "m", ty := .I }], body := [(.assign "m" (.load (.local "a")) false), (.ite (.cmp "icmpgt" (.load (.local "b")) (.load (.local "a"))) [(.assign "m" (.load (.local "b")) false)] []), (.ret (some (.load (.local "m"))))], outlines := [] })
+
+def «#method12» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "spec.IfIcmp#ne(II)I", params := [{ name := "a", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [], body := [(.ite (.cmp "icmpeq" (.load (.local "a")) (.load (.local "b"))) [(.ret (some (.const .I "20")))] []), (.ret (some (.const .I "10")))], outlines := [] })
+
+def doc : _root_.Sem.Ir.Doc := {
+  methods := [«#method0», «#method1», «#method2», «#method3», «#method4», «#method5», «#method6», «#method7», «#method8», «#method9», «#method10», «#method11», «#method12»]
+  classes := []
+  constants := []
+}
+
+def sha256 : _root_.String := "a087b192f81cb23d366e4d5cea9ad565380bfa038e0c4c3347049497d1bfcd09"
+
+def entries : _root_.List (_root_.String × _root_.List _root_.Nat × _root_.List _root_.Sem.Word) :=
+  _root_.List.flatten [ []
+
+  , [("spec.IfIcmp#clamp(III)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#cmp3(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#constLeft(I)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#constRight(I)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#diffLess(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#eq(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#exprBoth(III)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#ge(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#gt(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#le(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#lt(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#max(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("spec.IfIcmp#ne(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  ]
+
+end Ir

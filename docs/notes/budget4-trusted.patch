@@ -1,0 +1,87 @@
+diff --git a/frontend/emit/build.gradle.kts b/frontend/emit/build.gradle.kts
+index 465fa90..4f1832e 100644
+--- a/frontend/emit/build.gradle.kts
++++ b/frontend/emit/build.gradle.kts
+@@ -14,15 +14,17 @@ val leanDir = rootProject.layout.projectDirectory.dir("lean")
+ val m2 = layout.projectDirectory.dir("src/test/resources/m2")
+ 
+ tasks.withType<Test>().configureEach {
+-    inputs.file(spec)
++    inputs.file(spec).withPathSensitivity(PathSensitivity.RELATIVE)
+     // The Lean runtime and its toolchain pin: a change to either reruns the tests that build and run generated code.
+-    inputs.dir(leanDir.dir("AchatesExec"))
+-    inputs.file(leanDir.file("AchatesExec.lean"))
+-    inputs.file(leanDir.file("lakefile.toml"))
+-    inputs.file(leanDir.file("lean-toolchain"))
+-    inputs.dir(m2)
+-    systemProperty("achates.spec", spec.asFile.absolutePath)
+-    systemProperty("achates.lean.dir", leanDir.asFile.absolutePath)
+-    systemProperty("achates.emit.m2", m2.asFile.absolutePath)
++    inputs.dir(leanDir.dir("AchatesExec")).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.file(leanDir.file("AchatesExec.lean")).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.file(leanDir.file("lakefile.toml")).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.file(leanDir.file("lean-toolchain")).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.dir(m2).withPathSensitivity(PathSensitivity.RELATIVE)
++    jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
++        "achates.spec" to spec.asFile.absolutePath,
++        "achates.lean.dir" to leanDir.asFile.absolutePath,
++        "achates.emit.m2" to m2.asFile.absolutePath
++    )))
+     systemProperty("achates.emit.regenerate", providers.gradleProperty("regenerate").isPresent.toString())
+ }
+diff --git a/frontend/lift/build.gradle.kts b/frontend/lift/build.gradle.kts
+index 2d993a1..2f170b7 100644
+--- a/frontend/lift/build.gradle.kts
++++ b/frontend/lift/build.gradle.kts
+@@ -20,10 +20,12 @@ val reviewed = rootProject.layout.projectDirectory.dir("tests/fixtures/review/M1
+ val reviewedM2 = rootProject.layout.projectDirectory.dir("tests/fixtures/review/M2-T1a")
+ 
+ tasks.test {
+-    inputs.file(spec)
+-    inputs.dir(reviewed)
+-    inputs.files(reviewedM2) // not inputs.dir: see ExpectedDocumentsTest on a missing directory
+-    systemProperty("achates.spec", spec.asFile.absolutePath)
+-    systemProperty("achates.lift.reviewed", reviewed.asFile.absolutePath)
+-    systemProperty("achates.lift.reviewed.m2", reviewedM2.asFile.absolutePath)
++    inputs.file(spec).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.dir(reviewed).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.files(reviewedM2).withPathSensitivity(PathSensitivity.RELATIVE) // not inputs.dir: see ExpectedDocumentsTest on a missing directory
++    jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
++        "achates.spec" to spec.asFile.absolutePath,
++        "achates.lift.reviewed" to reviewed.asFile.absolutePath,
++        "achates.lift.reviewed.m2" to reviewedM2.asFile.absolutePath
++    )))
+ }
+diff --git a/frontend/structure/build.gradle.kts b/frontend/structure/build.gradle.kts
+index 8ead28a..2d33037 100644
+--- a/frontend/structure/build.gradle.kts
++++ b/frontend/structure/build.gradle.kts
+@@ -17,16 +17,20 @@ val spec = rootProject.layout.projectDirectory.file("docs/ir-spec.md")
+ val reviewedM2 = rootProject.layout.projectDirectory.dir("tests/fixtures/review/M2-T1a")
+ 
+ tasks.withType<Test>().configureEach {
+-    inputs.file(spec)
+-    inputs.files(reviewedM2) // not inputs.dir: the tests skip the reviewer's documents when the directory is absent
+-    systemProperty("achates.spec", spec.asFile.absolutePath)
+-    systemProperty("achates.structure.reviewed.m2", reviewedM2.asFile.absolutePath)
++    inputs.file(spec).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.files(reviewedM2).withPathSensitivity(PathSensitivity.RELATIVE) // not inputs.dir: the tests skip the reviewer's documents when the directory is absent
++    jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
++        "achates.spec" to spec.asFile.absolutePath,
++        "achates.structure.reviewed.m2" to reviewedM2.asFile.absolutePath
++    )))
+ }
+ 
+ // FixtureTreeTest (deep tier) reads the whole fixture tree and the pending-work lines of STATUS.md, as `achates fixtures` does.
+ tasks.named<Test>("deepTest") {
+-    inputs.dir(rootProject.layout.projectDirectory.dir("tests/fixtures/java"))
+-    inputs.dir(rootProject.layout.projectDirectory.dir("tests/fixtures/kotlin"))
+-    inputs.file(rootProject.layout.projectDirectory.file("STATUS.md"))
+-    systemProperty("achates.repo", rootProject.layout.projectDirectory.asFile.absolutePath)
++    inputs.dir(rootProject.layout.projectDirectory.dir("tests/fixtures/java")).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.dir(rootProject.layout.projectDirectory.dir("tests/fixtures/kotlin")).withPathSensitivity(PathSensitivity.RELATIVE)
++    inputs.file(rootProject.layout.projectDirectory.file("STATUS.md")).withPathSensitivity(PathSensitivity.RELATIVE)
++    jvmArgumentProviders.add(achates.convention.PathProperties(mapOf(
++        "achates.repo" to rootProject.layout.projectDirectory.asFile.absolutePath
++    )))
+ }

@@ -1,0 +1,60 @@
+# M8-T5h (plan/M8-tasks.md, "M8-T5h", item 4): the evaluation sites of Lean v4.34.1's core (build/m8-t5h-enum/sites-*.tsv, from enumerate.sh), each classified by
+# what it evaluates and by the surface syntax that reaches it. compare.sh holds this table to the sites (every site is in a row), to the attributes of the core
+# (every attribute token exists) and to the deny lists of scripts/check-proof-statements.sh (every listed or added token is in its list).
+# columns: class TAB kind TAB tokens TAB sites TAB decision TAB reason
+#   class     M  evaluates a term or constant of a monad over the elaboration state (CommandElabM, TermElabM, TacticM, MetaM, CoreM, DocM, ...): code that can
+#                set an attribute or add a declaration, so a file that reaches it can write a tag
+#             P  evaluates a pure value (Bool, Nat, FilePath, a configuration record, Syntax, a parser, JavaScript text): no handle on the environment
+#             N  no surface syntax a file can write, or not an elaboration-time evaluation
+#   kind      command | term | tactic | attr | none
+#   tokens    the words a file writes (an attribute: the first word after @[; a `<category>_parser` attribute: the suffix rule)
+#   sites     <file>:<line>,<line>... or <file>:* (every site of the file) or <dir>/** (every site under it), relative to the toolchain's src/lean
+#   decision  listed (in the list before M8-T5h) | added (M8-T5h) | explained (not listed, with the reason)
+M	command	#eval run_cmd run_elab run_meta	Lean/Elab/BuiltinEvalCommand.lean:194,200,226	listed	elabEvalCoreUnsafe runs `m Unit` for CommandElabM, TermElabM, MetaM or CoreM; `#eval!` is the token `#eval` followed by `!`
+M	tactic	run_tac	Lean/Elab/Tactic/BuiltinTactic.lean:683	listed	evalRunTac: TacticM Unit
+M	term	by_elab	Lean/Elab/BuiltinNotation.lean:588,594	added	elabRunElab: TermElabM Expr, a term, written anywhere a term is; the scan found no `by_elab` before
+M	command	postprocess_traces #postprocess_traces	Lean/PostprocessTraces/Basic.lean:245	added	evalPostprocessor: a TracePostprocessor is `Array TraceTree -> CoreM (Array TraceTree)`, CoreM code run on any message with traces
+M	attr	init builtin_init	Lean/Compiler/InitAttr.lean:*	listed	runInit and runInitAttrForMod run the IO action of the declaration
+M	attr	command_elab term_elab tactic macro delab app_unexpander	Lean/KeyedDeclsAttribute.lean:125,166	listed	the keyed attributes of the elaborators: the constant is evaluated when the attribute is applied
+M	attr	app_delab formatter parenthesizer category_parenthesizer grind_tactic doElem_control_info doElem_elab sym_simproc sym_discharger sym_dsimproc inductive_elab quot_precheck try_tactic	Lean/KeyedDeclsAttribute.lean:125,166	added	the other KeyedDeclsAttribute.init and mkElabAttribute attributes of the core (app_delab is delab's token in the attr category)
+M	attr	combinator_formatter combinator_parenthesizer	Lean/ParserCompiler/Attribute.lean:*	added	runDeclFor evaluates the named constant as a formatter or parenthesizer
+N	attr	formatter parenthesizer	Lean/PrettyPrinter/Basic.lean:*	added	runForNodeKind looks the node kind's formatter up; the keyed attributes above register it
+M	attr	cpass	Lean/Compiler/LCNF/PassManager.lean:*	added	getPassInstallerUnsafe evaluates a PassInstaller (CoreM) for a declaration with `@[cpass]`
+M	attr	doc_role doc_code_block doc_code_suggestions doc_code_block_suggestions doc_directive doc_command	Lean/Elab/DocString.lean:*	added	the expanders and suggestion providers of the doc-string elaborator (DocM, TermElabM)
+M	attr	deferred_doc_check	Lean/Elab/DocString/Builtin/Postponed.lean:*	added	getHandlerUnsafe: a DeferredCheckHandler (CoreM)
+M	attr	doc_inline_md doc_block_md	Lean/DocString/Markdown.lean:*	added	the Markdown renderers (CoreM)
+M	attr	try_suggestion	Lean/Elab/Tactic/Try.lean:*	added	mkTryEvalSuggestStxUnsafe: a TrySuggestionGenerator (MetaM)
+M	attr	frameproc	Lean/Elab/Tactic/Do/Internal/VCGen/FrameProcAttr.lean:*	added	getFrameProcFromDeclImpl: a FrameProc (MetaM)
+M	attr	library_suggestions	Lean/LibrarySuggestions/Basic.lean:*	added	getSelectorImpl: a Selector (MetaM)
+M	attr	missing_docs_handler	Lean/Linter/MissingDocs.lean:*	added	mkHandlerUnsafe: a Handler (CommandElabM), run by the linter on each command
+M	attr	unused_variables_ignore_fn	Lean/Linter/UnusedVariables.lean:*	added	mkIgnoreFnImpl: an IgnoreFunction (pure, run by the linter on each command; registered code, so listed with its kin)
+M	attr	package_code_quality_check	Lean/Linter/CodeQuality/Frontend.lean:*	added	getPackageCheck: a PackageCheck (CoreM)
+M	attr	builtin_env_linter	Lean/Linter/EnvLinter/Basic.lean:*	listed	getEnvLinter; the token is builtin_*, which the scan refuses by prefix
+M	attr	simproc	Lean/Meta/Tactic/Simp/Simproc.lean:*	listed	getSimprocFromDeclImpl: a Simproc or DSimproc (SimpM); `dsimproc` is a command (listed), and no attribute token of the core
+M	attr	sevalproc	Lean/Meta/Tactic/Simp/Simproc.lean:*	added	the same file's `seval` simprocs (the token of the attr category is `sevalproc`)
+M	attr	cbv_simproc	Lean/Meta/Tactic/Cbv/CbvSimproc.lean:*	added	getCbvSimprocFromDeclImpl: a Simproc
+M	attr	hole_code_action command_code_action	Lean/Server/CodeActions/Attr.lean:*	added	code actions, run by the language server
+M	attr	code_action_provider	Lean/Server/CodeActions/Basic.lean:*	added	a CodeActionProvider, run by the language server
+M	attr	server_rpc_method	Lean/Server/Rpc/RequestHandling.lean:*	added	an RpcProcedure, run by the language server
+P	attr	term_parser command_parser tactic_parser level_parser prio_parser prec_parser attr_parser doElem_parser	Lean/Parser/Extension.lean:*	added	mkParserOfConstantUnsafe evaluates a Parser or ParserDescr (pure, ParserState to ParserState); registering one extends the syntax as `syntax` does, which is listed; the scan refuses every attribute ending `_parser`
+P	attr	_parser	Lean/ParserCompiler.lean:*	added	registerParserCompiler evaluates the ParserDescr of a parser attribute's constant: the same suffix rule
+N	none	-	Lean/Compiler/LCNF/Simp/ConstantFold.lean:*	explained	getFolderCoreUnsafe is reached through registerFolder, a CoreM function with no attribute or command of its own: only code that runs (`run_cmd`, `elab`: listed) calls it
+N	none	-	Lean/Attributes.lean:*	explained	mkAttributeImplOfConstant loads an AttributeImpl constant for an attribute builder that an `initialize` registered (listed)
+P	command	#guard	Lean/Elab/Tactic/Guard.lean:*	explained	evalGuardCmd evaluates a Bool: a pure, safe value (the keyword `unsafe` is refused by scripts/exec-keywords.sh); a proof may check a model on a concrete input with it
+P	command	register_error_explanation	Lean/Elab/ErrorExplanation.lean:*	explained	evaluates an ErrorExplanation.Metadata, a record of strings; the command needs `import Lean.ErrorExplanation`
+P	command	test_extern	Lean/Util/TestExtern.lean:*	explained	evaluates a Bool (the native implementation against the reference one); a pure value
+P	term	include_str	Lean/Elab/BuiltinTerm.lean:432	explained	evalFilePath evaluates a System.FilePath: a pure value, the path whose bytes become a string
+P	tactic	(config := ...) +opt -opt	Lean/Elab/ConfigEval/**	explained	the configuration terms of simp, omega, decide, grind, ...: a record of Bool, Nat and enumerations; Tactic/Config.lean:151 compiles with safety .unsafe, so a term naming a core `unsafe` function (`unsafeBaseIO`) compiles there, but it holds no handle on the elaboration state, so it can neither tag nor add a declaration
+P	tactic	(config := ...) +opt -opt	Lean/Elab/Tactic/Config.lean:*	explained	mkConfigElaborator: the same
+P	tactic	native_decide bv_decide decide	Lean/Meta/Native.lean:*	explained	nativeEqTrue evaluates a Bool through `Lean.ofReduceBool`: the proofs use `bv_decide`, which needs it; the axiom audit lists `Lean.ofReduceBool` and the certificates apart, by name and type
+P	tactic	native_decide bv_decide decide	Lean/Meta/WHNF.lean:*	explained	reduceBoolNative and reduceNatNative: the same
+P	none	-	Lean/Elab/Util.lean:*	explained	evalSyntaxConstant reads a Syntax value (the autoParam tactic of a structure field or an argument): data
+P	none	-	Lean/PrettyPrinter/Delaborator/Builtins.lean:*	explained	evalSyntaxConstant, again: data
+P	none	-	Lean/Elab/DocString/Builtin/Keywords.lean:*	explained	namedParserHasAtomPrefix and parserDescrNameHasAtoms evaluate the Parser or ParserDescr named in a doc string's `{syntax}`-like role: parser data
+P	attr	widget_module	Lean/Widget/UserWidget.lean:*	explained	evaluates a Widget.Module and a WidgetInstance, the JavaScript text and its properties: data, for the language server's client
+N	none	-	Lean/Elab/Idbg.lean:*	explained	idbgCompileAndEval runs in the compiled program's `idbg` client loop (a debug session over TCP), not while Lean elaborates
+N	none	-	Lean/Elab/Eval.lean:*	explained	the primitive Term.evalTerm: it is a definition; its callers are the rows above
+N	none	-	Lean/Meta/Eval.lean:*	explained	the primitives Meta.evalExpr and evalExpr': definitions; their callers are the rows above
+N	none	-	Lean/MonadEnv.lean:*	explained	the primitives evalConst and evalConstCheck: definitions
+N	none	-	Lean/Environment.lean:*	explained	the primitives Environment.evalConst and evalConstCheck: definitions
+N	none	-	Lean/Meta/Tactic/BVDecide/Reflect/**	explained	a local variable named evalExpr (a term of the reflected semantics), not a call of the primitive

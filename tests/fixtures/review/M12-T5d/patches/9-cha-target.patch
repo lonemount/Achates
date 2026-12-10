@@ -1,0 +1,12 @@
+# M12-T5d review plant: a cha call's target: the call of area() runs perim().
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1103,7 +1103,7 @@
+     }
+ 
+     private Callee callee(Ir.Call c) {
+-        Callee callee = callees.get(c.target());
++        Callee callee = callees.get(c.dispatch().filter(d -> d == Ir.Dispatch.cha).map(d -> c.target().replace("#area()", "#perim()")).orElse(c.target()));
+         if (callee == null) {
+             throw new IllegalStateException("internal: " + method.id() + " calls " + c.target() + ", which is not a method of the document");
+         }

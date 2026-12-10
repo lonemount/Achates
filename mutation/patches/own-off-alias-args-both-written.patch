@@ -1,0 +1,12 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -608,7 +608,7 @@
+                 }
+                 if (arraycopy && first.getValue().equals(second.getValue())) continue; // 5.2: one destination write-back, saved source value.
+                 if (summary.writes(j) && new CallAccess(first.getValue(), List.of()).overlaps(new CallAccess(second.getValue(), List.of()))) {
+-                    rep("ALIAS_ARGS", line); // 3b: two overlapping write-backs
++                    // Planted: clause 3b is not reported; clause 3a still is.
+                 }
+                 for (Shape w : summary.writes()) {
+                     if (w.param() != k) {

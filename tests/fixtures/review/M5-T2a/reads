@@ -1,0 +1,19 @@
+# M5-T2a step 0: the CLI install gives the test assembler (achates.fixture.Assembler), the pinned ASM jars and `achates extract`;
+# bin/achates --version builds it when stale. The G reading reads the running JDK's own image (jrt:/), which the tool versions key.
+# Round 2 compares it with the redesign's note: the gate part reads the note's g-closure.txt, and run.sh --deep runs the note's
+# GClosure.java over java.base (the directory holds both). The probes, the tools and the pins are in this directory.
+# M12-T2d (2026-11-12): `cli`, no longer `cli loaded`. bin/achates now starts `extract` in an environment built from nothing
+# (LANG, TZ, JAVA_HOME), so the gate's class-loading trace (JAVA_OPTS) does not reach the JVMs of this set's `bin/achates extract`
+# runs: a world cut by the set's own trace lacks the classes they load (review/M5-T10b-port, README.md, "M12-T2d").
+cli
+path docs/notes/m5-t2a-redesign
+# The text's round 1: the audit of naming.md's JDK table and ir-spec 7.2's dropped rows against G's reading, and F1's check of the
+# template's entry rule in both (the pinned kotlin-stdlib jar of F1's first class path is the CLI install's, under `cli`).
+path docs/naming.md
+path docs/ir-spec.md
+# M8-T5w: run.sh checks the configuration first (scripts/lake.sh --check reads the script, lean/'s three configuration files and their BuildConfig copies).
+path scripts/lake.sh
+path lean/lakefile.toml
+path lean/lake-manifest.json
+path lean/lean-toolchain
+path lean/AchatesProof/BuildConfig

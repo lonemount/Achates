@@ -1,0 +1,50 @@
+# M6-G3 reviewer step on the sets: review/M5-T1-f2's pins after UD1 (step6/m5t1f2-pre.sh . build/<scratch> <ClassFiles of fbc3c8e6 compiled> [--deep])
+## gate form
+control : exit 0, 5 s wall, ok 63, FAIL 0, notes 19
+mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4173 parsed by both, 4092 stopped by both, 150 accepted by the second reading that ASM alone cannot read, 19 stopped under another rule than the second reading's first, 0 judged otherwise
+ud1 : exit 0, 5 s wall, ok 63, FAIL 0, notes 0
+mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4173 parsed by both, 4092 stopped by both, 150 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+-- control vs the pin (no line should differ):
+   same
+-- UD1 vs the pin (the lines UD1 moves):
+22c22
+< mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4173 parsed by both, 4092 stopped by both, 150 accepted by the second reading that ASM alone cannot read, 19 stopped under another rule than the second reading's first, 0 judged otherwise
+---
+> mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4173 parsed by both, 4092 stopped by both, 150 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+-- every 'another rule' mutant, read (tools/cut.py):
+control: 19 mutants stopped under another rule
+      19  second reading CF1, cut entry, product: cut short
+UD1: 0 mutants stopped under another rule
+left the count with UD1: 19; of them not a cut CF1 entry: 0
+still in the count: 0; of them a cut CF1 entry: 0
+joined the count with UD1: 0
+the product's message on the control for those that left: {'cut short': 19}
+verdict: each mutant that left is a cut CF1 entry, none still in it is one, none joined
+## --deep
+control --deep: exit 0, 42 s wall, ok 63, FAIL 0, notes 559
+mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44707 parsed by both, 66774 stopped by both, 5064 accepted by the second reading that ASM alone cannot read, 559 stopped under another rule than the second reading's first, 0 judged otherwise
+ud1 --deep: exit 0, 41 s wall, ok 63, FAIL 0, notes 0
+mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44707 parsed by both, 66774 stopped by both, 5064 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+-- control vs the pin (no line should differ):
+   same
+-- UD1 vs the pin (the lines UD1 moves):
+22c22
+< mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44707 parsed by both, 66774 stopped by both, 5064 accepted by the second reading that ASM alone cannot read, 559 stopped under another rule than the second reading's first, 0 judged otherwise
+---
+> mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44707 parsed by both, 66774 stopped by both, 5064 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+-- every 'another rule' mutant, read (tools/cut.py):
+control: 559 mutants stopped under another rule
+     559  second reading CF1, cut entry, product: cut short
+UD1: 0 mutants stopped under another rule
+left the count with UD1: 559; of them not a cut CF1 entry: 0
+still in the count: 0; of them a cut CF1 entry: 0
+joined the count with UD1: 0
+the product's message on the control for those that left: {'cut short': 559}
+verdict: each mutant that left is a cut CF1 entry, none still in it is one, none joined
+## the pins written from the ud1 runs (cmp: equal), then run.sh and run.sh --deep once each
+t1f2-gate.txt:   ok   the summary is expected/summary.txt line for line
+t1f2-deep.txt:   ok   the summary is expected/summary-deep.txt line for line
+t1f2-deep.txt:== 7b. the plants: the probes fail on each of thirteen copies of the reader with one rule changed (tools/plants.py; the thirteenth, UD1 off, moves the summary)
+t1f2-deep.txt:   ok   plant ud1-off seen: the summary leaves expected/summary.txt at 1 line(s), the first line 22: mutations: 51 bases, 8415 mutants (5865 of the version sweep): 4173 parsed by both, 4092 stopped by both, 150 accepted by the second reading that ASM 
+t1f2-deep.txt:   plants: 13 seen, 0 missed
+t1f2-deep.txt:TIME 114.606 110.295 22.487

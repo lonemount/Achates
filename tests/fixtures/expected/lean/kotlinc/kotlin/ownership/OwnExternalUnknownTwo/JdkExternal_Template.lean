@@ -1,0 +1,14 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Math#floorMod(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExternalUnknownTwoKt#maxOfMod(II)I at=3 line=28
+-- site: caller=ownership.OwnExternalUnknownTwoKt#modInt(II)I at=2 line=22
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#floorMod(JI)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExternalUnknownTwoKt#modLongInt(JI)I at=2 line=26
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#floorMod(JJ)J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExternalUnknownTwoKt#modLong(JJ)J at=2 line=24
+-- model: user supplies receiver, types, reads and writes

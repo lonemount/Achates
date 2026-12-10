@@ -1,0 +1,65 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.CallNarrowExnCtorRaw#dropThenInRange(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":5}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#dropThenRaw(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":5},
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.CallNarrowExnCtorRaw#takeByte(B)I","at":12}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#modeledDropThenInRange(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallNarrowExnCtorRaw#takeByte(B)I","args":[{"k":"const","type":"I","value":"100"}]}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#modeledDropThenRaw(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.CallNarrowExnCtorRaw#takeByte(B)I","at":13}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#rawThenDrop(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.CallNarrowExnCtorRaw#takeByte(B)I","at":3},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":11}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#takeByte(B)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"B","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"p0_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"p0_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"p0"}}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0_1"}}}
+      ]
+    }
+  ]
+}

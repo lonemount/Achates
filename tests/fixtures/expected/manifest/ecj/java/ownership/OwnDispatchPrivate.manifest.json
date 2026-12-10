@@ -1,0 +1,42 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d372eb51b79f6dc57816b6086c4331f8fc12f857b27c3b6680986204d1818289",
+  "methods": [
+    {
+      "id": "ownership.Cell#step(I)I",
+      "lean": "ownership.Cell.step",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Cell#twice(I)I",
+      "lean": "ownership.Cell.twice",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Cell#step(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnDispatchPrivate#run(Lownership/Cell;I)I",
+      "lean": "ownership.OwnDispatchPrivate.run",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Cell#twice(I)I"],
+      "hazards": []
+    }
+  ]
+}

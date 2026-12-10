@@ -1,0 +1,136 @@
+doc a01-deadloop-tail
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;Lr/H;)I ACCEPT reads=[h] writes=[h] assumes=[nonnull(p), nonnull(h), unshared(p), unshared(h), disjoint(p, h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a02-deadoutline
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;Lr/H;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(p), nonnull(h), unshared(p), unshared(h), disjoint(p, h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a03-deadswitch
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;Lr/H;I)I ACCEPT reads=[h] writes=[h] assumes=[nonnull(p), nonnull(h), unshared(p), unshared(h), disjoint(p, h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a04-deadblock
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;Lr/H;)I ACCEPT reads=[h] writes=[h] assumes=[nonnull(p), nonnull(h), unshared(p), unshared(h), disjoint(p, h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a05-prewrite
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;Lr/H;Lr/H;)I ACCEPT reads=[] writes=[g] assumes=[nonnull(p), nonnull(h), nonnull(g), unshared(p), unshared(h), unshared(g), disjoint(p, h), disjoint(p, g), disjoint(h, g), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a06-argdead
+valid
+writer ok
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;)I ACCEPT reads=[] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#m2(Lr/V2;)I ACCEPT reads=[p] writes=[p] assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#take(Lr/V2;)V ACCEPT reads=[q] writes=[q] assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+doc a07-valuevariant
+valid
+writer ok
+kind v.S OWNED
+kind v.V0 OWNED
+kind v.V1 VALUE
+method v.Use#m(Lv/V0;)I ACCEPT reads=[p] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a08-deadreceiver
+valid
+writer ok
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;)I ACCEPT reads=[] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.V2#get()I ACCEPT reads=[this] writes=[] assumes=[nonnull(this), unshared(this), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc a09-livefieldarg
+valid
+writer ok
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#bump(Lr/V1;)V ACCEPT reads=[] writes=[q] assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=void
+method r.Use#m(Lr/V2;)I ACCEPT reads=[p] writes=[p] assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc a10-deepshape
+valid
+writer ok
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#deep(Lr/V2;)I ACCEPT reads=[q] writes=[] assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#m(Lr/V2;)I ACCEPT reads=[p] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#m2(Lr/V2;)I ACCEPT reads=[p] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+doc a11-ctor
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.H#<init>(Lr/V1;)V ACCEPT reads=[] writes=[] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=fresh
+method r.V1#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+doc b01-asq-maybe-arg
+valid
+writer ok
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#f(Lr/V1;)I ACCEPT reads=[] writes=[p] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#fw(Lr/V1;)I ACCEPT reads=[] writes=[p] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#rec(Lr/V2;)I ACCEPT reads=[] writes=[] assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#recw(Lr/V2;)I ACCEPT reads=[] writes=[q] assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b02-asq-ref-arg
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V1;Lr/H;)I ACCEPT reads=[] writes=[p] assumes=[nonnull(p), nonnull(h), unshared(p), unshared(h), disjoint(p, h), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#m2(Lr/V2;Lr/H;)I ACCEPT reads=[] writes=[p, h] assumes=[nonnull(p), nonnull(h), unshared(p), unshared(h), disjoint(p, h), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#recw(Lr/V2;)I ACCEPT reads=[] writes=[q] assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b03-asq-maybe-typed
+valid
+writer ok
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/V2;)I ACCEPT reads=[] writes=[p] assumes=[nonnull(p), unshared(p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.Use#recw(Lr/V2;)I ACCEPT reads=[] writes=[q] assumes=[nonnull(q), unshared(q), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+doc b04-group-slot-move
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/H;)I ACCEPT reads=[] writes=[h] assumes=[nonnull(h), unshared(h), clinit_ok, no_stack_overflow, no_oom] externals=[] returns=value
+method r.V1#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh
+doc b05-group-untyped-move
+valid
+writer ok
+kind r.H OWNED
+kind r.S OWNED
+kind r.V1 OWNED
+kind r.V2 OWNED
+method r.Use#m(Lr/H;Lr/V2;)I ACCEPT reads=[] writes=[h, p] assumes=[nonnull(h), nonnull(p), unshared(h), unshared(p), disjoint(h, p), clinit_ok, closed_world, no_stack_overflow, no_oom] externals=[] returns=value
+method r.V2#<init>()V ACCEPT reads=[] writes=[] assumes=[clinit_ok, no_stack_overflow, no_oom] externals=[] returns=fresh

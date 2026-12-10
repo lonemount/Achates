@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+index f6b164ed0..3c56c0c37 100644
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1307,7 +1307,7 @@ final class Translator {
+         String v = c.value();
+         // A negative constant is the negation of the bit vector of its magnitude: -MIN = MIN at the width, so the
+         // values at both ends of the range are right (checked in the tests, by running them).
+-        return v.startsWith("-") ? new Text("(-" + v.substring(1) + "#" + width + ")", true) : new Text(v + "#" + width, true);
++        return v.startsWith("-") ? new Text(v.substring(1) + "#" + width, true) : new Text(v + "#" + width, true);
+     }
+ 
+     /** The Lean type of the elements of an array of type {@code t}. */

@@ -1,0 +1,109 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "83b6cd755dc515a18bb868df4c1dda93944bea818dedfac3e3ed45e359b28202",
+  "methods": [
+    {
+      "id": "review.ArrsKt#bytes([BI)I",
+      "lean": "review.ArrsKt.bytes",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"value","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-array"]
+    },
+    {
+      "id": "review.ArrsKt#early([II)I",
+      "lean": "review.ArrsKt.early",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"value","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ArrsKt#fillTwo([I[II)V",
+      "lean": "review.ArrsKt.fillTwo",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a","b"],
+      "returns": {"kind":"void","updated":["a","b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ArrsKt#fresh(I)[I",
+      "lean": "review.ArrsKt.fresh",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ArrsKt#rows([[II)I",
+      "lean": "review.ArrsKt.rows",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"value","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ArrsKt#sizeOrNeg([I)I",
+      "lean": "review.ArrsKt.sizeOrNeg",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ArrsKt#swapRows([[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":40}
+      ]
+    },
+    {
+      "id": "review.ArrsKt#unitWrite([II)V",
+      "lean": "review.ArrsKt.unitWrite",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ArrsKt#whenElem([II)I",
+      "lean": "review.ArrsKt.whenElem",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"value","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

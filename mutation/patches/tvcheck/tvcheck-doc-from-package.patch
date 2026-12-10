@@ -1,0 +1,13 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..0609f73da 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -287,8 +287,6 @@ def validateTerms (l : Layout) (types : Environment) (methods : Array Method)
+   for (n, ci) in moduleConstants imported (l.mod `Tv) l.origins do
+     if (← isTv l imported n ci) && !validatedNames.contains n then
+       refuse n.toString "theorem.extra" s!"{n} is not a validated manifest theorem"
+-  let expected := moduleConstants types (l.mod `Ir)
+-  compareIr expected imported
+   let lines := (validated.map fun id => s!"ok\t{id}\n") ++
+     (skipped.map fun id => s!"uncovered\t{id}\tcoverage.record\n")
+   return String.join lines.toList ++

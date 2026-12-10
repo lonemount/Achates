@@ -1,0 +1,59 @@
+import AchatesExec.Sem
+
+-- Generated from IR achates-ir/0.1; design m12-t1 sections 1 and 7.
+set_option maxRecDepth 16384
+
+namespace Ir
+
+def «#method0» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.SBox#<init>()V", params := [{ name := "this", ty := (.cls "review.SBox"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr .I) }], body := [(.checkNewsize (.const .I "2")), (.assign "t1" (.newarray (.arr .I) (.const .I "2")) false), (.checkNonnull (.local "this")), (.store (.field (.local "this") "review.SBox" "w") (.load (.local "t1"))), (.ret none)], outlines := [] })
+
+def «#method1» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.SBox#<init>([I)V", params := [{ name := "this", ty := (.cls "review.SBox"), nullable := false, unsigned := false, kind := .ordinary }, { name := "a", ty := (.arr .I), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [], body := [(.checkNonnull (.local "this")), (.store (.field (.local "this") "review.SBox" "w") (.load (.local "a"))), (.ret none)], outlines := [] })
+
+def «#method2» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#dupStore(Lreview/SCell;)V", params := [{ name := "c", ty := (.cls "review.SCell"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr .I) }, { name := "r", ty := (.arr .I) }, { name := "t2", ty := (.arr (.arr .I)) }, { name := "t3", ty := (.arr (.arr .I)) }], body := [(.checkNewsize (.const .I "2")), (.assign "t1" (.newarray (.arr .I) (.const .I "2")) false), (.assign "r" (.load (.local "t1")) false), (.checkNonnull (.local "c")), (.assign "t2" (.load (.field (.local "c") "review.SCell" "m")) false), (.checkNonnull (.local "t2")), (.checkIndex (.local "t2") (.const .I "0")), (.store (.elem (.local "t2") (.const .I "0")) (.load (.local "r"))), (.checkNonnull (.local "c")), (.assign "t3" (.load (.field (.local "c") "review.SCell" "m")) false), (.checkNonnull (.local "t3")), (.checkIndex (.local "t3") (.const .I "1")), (.store (.elem (.local "t3") (.const .I "1")) (.load (.local "r"))), (.ret none)], outlines := [] })
+
+def «#method3» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#fieldOfLeaf(Lreview/SCtr;Lreview/SCtr;)V", params := [{ name := "a", ty := (.cls "review.SCtr"), nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := (.cls "review.SCtr"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr .I) }], body := [(.checkNonnull (.local "b")), (.assign "t1" (.load (.field (.local "b") "review.SCtr" "w")) false), (.checkNonnull (.local "a")), (.store (.field (.local "a") "review.SCtr" "w") (.load (.local "t1"))), (.ret none)], outlines := [] })
+
+def «#method4» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#localAndRow([[I)V", params := [{ name := "m", ty := (.arr (.arr .I)), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr .I) }, { name := "t", ty := (.arr .I) }], body := [(.checkNewsize (.const .I "2")), (.assign "t1" (.newarray (.arr .I) (.const .I "2")) false), (.checkNonnull (.local "m")), (.checkIndex (.local "m") (.const .I "0")), (.store (.elem (.local "m") (.const .I "0")) (.load (.local "t1"))), (.assign "t" (.load (.local "t1")) false), (.checkNonnull (.local "t")), (.checkIndex (.local "t") (.const .I "0")), (.store (.elem (.local "t") (.const .I "0")) (.const .I "1")), (.checkNonnull (.local "m")), (.checkIndex (.local "m") (.const .I "1")), (.store (.elem (.local "m") (.const .I "1")) (.load (.local "t"))), (.ret none)], outlines := [] })
+
+def «#method5» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#nested(Lreview/SCell;)V", params := [{ name := "c", ty := (.cls "review.SCell"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.cls "review.SBox") }, { name := "t2", ty := (.arr (.arr .I)) }, { name := "t3", ty := (.arr .I) }], body := [(.checkNonnull (.local "c")), (.assign "t1" (.load (.field (.local "c") "review.SCell" "b")) false), (.checkNonnull (.local "c")), (.assign "t2" (.load (.field (.local "c") "review.SCell" "m")) false), (.checkNewsize (.const .I "2")), (.assign "t3" (.newarray (.arr .I) (.const .I "2")) false), (.checkNonnull (.local "t2")), (.checkIndex (.local "t2") (.const .I "0")), (.store (.elem (.local "t2") (.const .I "0")) (.load (.local "t3"))), (.checkNonnull (.local "t1")), (.store (.field (.local "t1") "review.SBox" "w") (.load (.local "t3"))), (.ret none)], outlines := [] })
+
+def «#method6» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#rowAndField(Lreview/SCell;)V", params := [{ name := "c", ty := (.cls "review.SCell"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr (.arr .I)) }, { name := "t2", ty := (.cls "review.SBox") }, { name := "t3", ty := (.arr .I) }], body := [(.checkNonnull (.local "c")), (.assign "t1" (.load (.field (.local "c") "review.SCell" "m")) false), (.checkNonnull (.local "c")), (.assign "t2" (.load (.field (.local "c") "review.SCell" "b")) false), (.checkNewsize (.const .I "2")), (.assign "t3" (.newarray (.arr .I) (.const .I "2")) false), (.checkNonnull (.local "t2")), (.store (.field (.local "t2") "review.SBox" "w") (.load (.local "t3"))), (.checkNonnull (.local "t1")), (.checkIndex (.local "t1") (.const .I "0")), (.store (.elem (.local "t1") (.const .I "0")) (.load (.local "t3"))), (.ret none)], outlines := [] })
+
+def «#method7» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#storeParamLeaf(Lreview/SFrame;Lreview/SCtr;)V", params := [{ name := "f", ty := (.cls "review.SFrame"), nullable := false, unsigned := false, kind := .ordinary }, { name := "c", ty := (.cls "review.SCtr"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [], body := [(.checkNonnull (.local "f")), (.store (.field (.local "f") "review.SFrame" "c") (.load (.local "c"))), (.ret none)], outlines := [] })
+
+def «#method8» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#twoFields(Lreview/SBox;Lreview/SBox;)V", params := [{ name := "a", ty := (.cls "review.SBox"), nullable := false, unsigned := false, kind := .ordinary }, { name := "b", ty := (.cls "review.SBox"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr .I) }], body := [(.checkNewsize (.const .I "2")), (.assign "t1" (.newarray (.arr .I) (.const .I "2")) false), (.checkNonnull (.local "b")), (.store (.field (.local "b") "review.SBox" "w") (.load (.local "t1"))), (.checkNonnull (.local "a")), (.store (.field (.local "a") "review.SBox" "w") (.load (.local "t1"))), (.ret none)], outlines := [] })
+
+def «#method9» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#twoObjs(Lreview/SCell;Lreview/SCell;)V", params := [{ name := "c", ty := (.cls "review.SCell"), nullable := false, unsigned := false, kind := .ordinary }, { name := "d", ty := (.cls "review.SCell"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.cls "review.SBox") }], body := [(.assign "t1" (.new "review.SBox") false), (.call "review.SBox#<init>()V" [(.load (.local "t1"))] (some "exact")), (.checkNonnull (.local "d")), (.store (.field (.local "d") "review.SCell" "b") (.load (.local "t1"))), (.checkNonnull (.local "c")), (.store (.field (.local "c") "review.SCell" "b") (.load (.local "t1"))), (.ret none)], outlines := [] })
+
+def «#method10» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores#twoRows([[I)V", params := [{ name := "m", ty := (.arr (.arr .I)), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [{ name := "t1", ty := (.arr .I) }], body := [(.checkNewsize (.const .I "2")), (.assign "t1" (.newarray (.arr .I) (.const .I "2")) false), (.checkNonnull (.local "m")), (.checkIndex (.local "m") (.const .I "1")), (.store (.elem (.local "m") (.const .I "1")) (.load (.local "t1"))), (.checkNonnull (.local "m")), (.checkIndex (.local "m") (.const .I "0")), (.store (.elem (.local "m") (.const .I "0")) (.load (.local "t1"))), (.ret none)], outlines := [] })
+
+def «#method11» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "review.ShareStores$In#<init>(Lreview/ShareStores;)V", params := [{ name := "this", ty := (.cls "review.ShareStores$In"), nullable := false, unsigned := false, kind := .ordinary }, { name := "p0", ty := (.cls "review.ShareStores"), nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .V, nullable := false, unsigned := false }, locals := [], body := [(.checkNonnull (.local "this")), (.store (.field (.local "this") "review.ShareStores$In" "this$0") (.load (.local "p0"))), (.ret none)], outlines := [] })
+
+def doc : _root_.Sem.Ir.Doc := {
+  methods := [«#method0», «#method1», «#method2», «#method3», «#method4», «#method5», «#method6», «#method7», «#method8», «#method9», «#method10», «#method11»]
+  classes := [{ name := "review.SBox", kind := "final", super := "java.lang.Object", fields := [{ name := "x", ty := .I, isFinal := false, nullable := false, unsigned := false }, { name := "w", ty := (.arr .I), isFinal := false, nullable := false, unsigned := false }], «sealed» := none }, { name := "review.SCell", kind := "final", super := "java.lang.Object", fields := [{ name := "b", ty := (.cls "review.SBox"), isFinal := false, nullable := false, unsigned := false }, { name := "m", ty := (.arr (.arr .I)), isFinal := false, nullable := false, unsigned := false }, { name := "k", ty := .I, isFinal := false, nullable := false, unsigned := false }], «sealed» := none }, { name := "review.SCtr", kind := "class", super := "java.lang.Object", fields := [{ name := "n", ty := .I, isFinal := false, nullable := false, unsigned := false }, { name := "w", ty := (.arr .I), isFinal := false, nullable := false, unsigned := false }], «sealed» := none }, { name := "review.SFrame", kind := "final", super := "java.lang.Object", fields := [{ name := "c", ty := (.cls "review.SCtr"), isFinal := false, nullable := false, unsigned := false }, { name := "k", ty := .I, isFinal := false, nullable := false, unsigned := false }], «sealed» := none }, { name := "review.ShareStores", kind := "final", super := "java.lang.Object", fields := [{ name := "w", ty := (.arr .I), isFinal := false, nullable := false, unsigned := false }], «sealed» := none }, { name := "review.ShareStores$In", kind := "final", super := "java.lang.Object", fields := [{ name := "k", ty := .I, isFinal := false, nullable := false, unsigned := false }, { name := "this$0", ty := (.cls "review.ShareStores"), isFinal := true, nullable := false, unsigned := false }], «sealed» := none }]
+  constants := []
+}
+
+def sha256 : _root_.String := "10f760dc59466062678ff3ee3a6e2470504c15ac20851eb042a7bbc6418482c6"
+
+def entries : _root_.List (_root_.String × _root_.List _root_.Nat × _root_.List _root_.Sem.Word) :=
+  _root_.List.flatten [ []
+
+  , [("review.SBox#<init>()V", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  ]
+
+end Ir

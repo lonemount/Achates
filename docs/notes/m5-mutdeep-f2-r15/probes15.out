@@ -1,0 +1,293 @@
+# probes15.sh, 2026-10-12, this branch at 2a2bd604 with round 15's files (its install current by the launcher's own rule), every section once in the foreground in two invocations: 'refs tmp before rows costs' 20:24:20 to 20:27:19 UTC (179 s), exit 0; 'gate deep' 20:14:23 to 20:22:45 UTC (502 s; those sections unchanged since), exit 0; 0 BAD
+== refs (P40, F31): host load 1.47
+   ok   between the merge base and HEAD, the files changed outside the CLI module's sources (so every other jar is main's): 0
+   ok   the merge base's CLI, compiled by the pinned javac: 0
+   -- this branch's install (HEAD's code), the rule with no bracketing method (none is built yet)
+      hashed nests of the CLI's jar (K (a)'s rule): DocumentDerivation ExtractionMemo GoldenIr Lifting NearMissCommand NodeFailures PackagePlan
+      R, the result code (the targets, and the hashed methods that reference R, to a fixpoint): Diff.run EvidenceJudge.run Harness.runOperation Harness.runVectors | Harness.lambda$run$1 Harness.run
+      refused (a target by a handle, invokedynamic indy argument handle, not an invoke)	cli-0.1.0.jar	achates/cli/ConformanceCommand	harness	invokedynamic indy argument handle	Harness.runOperation
+      refused (a target by a handle, invokedynamic indy argument handle, not an invoke)	cli-0.1.0.jar	achates/cli/ConformanceCommand	harness	invokedynamic indy argument handle	Harness.runVectors
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/DiffCommand	call	invoke	Diff.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceCommand	call	invoke	Diff.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceJudge	monitor	invoke	EvidenceJudge.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceJudge	witness	invoke	EvidenceJudge.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceJudge	witness	invoke	EvidenceJudge.run
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.lambda$run$1
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.runVectors
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	lambda$run$1	invoke	Harness.runOperation
+      counts: allowed hashed 3, refused caller 7
+   ok   HEAD: references to result code allowed on the hashed side; refused on the caller side (today's call sites, which the builder brackets): 3 7
+   ok   HEAD: R, the result code, by rule: Diff.run EvidenceJudge.run Harness.runOperation Harness.runVectors | Harness.lambda$run$1 Harness.run
+   -- the merge base (main's side): its CLI from its sources, every other jar the install's
+      hashed nests of the CLI's jar (K (a)'s rule): DocumentDerivation ExtractionMemo GoldenIr Lifting NearMissCommand NodeFailures PackagePlan
+      R, the result code (the targets, and the hashed methods that reference R, to a fixpoint): Diff.run EvidenceJudge.run Harness.runOperation Harness.runVectors | Harness.lambda$run$1 Harness.run
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.lambda$run$1
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.runVectors
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	lambda$run$1	invoke	Harness.runOperation
+      refused (the caller side references result code that is not a target)	cli-0.1.0.jar	achates/cli/ConformanceCommand	harness	invoke	Harness.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/DiffCommand	call	invoke	Diff.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceCommand	call	invoke	Diff.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceJudge	monitor	invoke	EvidenceJudge.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceJudge	witness	invoke	EvidenceJudge.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/EvidenceJudge	witness	invoke	EvidenceJudge.run
+      counts: allowed hashed 3, refused caller 6
+   ok   the merge base: allowed on the hashed side; refused on the caller side: 3 6
+   ok   the merge base: main's ConformanceCommand calls Harness.run itself (F31's case, on main's own CLI): refused as result code that is not a target: 1
+   -- round 14's rule as written (an invoke in the CLI's jar), on HEAD's install, for comparison (the reviewer's 9 and 4)
+   ok   round 14's rule: references, refused, refused in the hashed conformance jar: 9 4 2
+   -- a stand-in of the built caller side: HEAD's CLI sources, each call into result code through a bracketing method
+   ok   stand15.py: each edit found once: 0
+   ok   the stand-in compiles: 0
+      hashed nests of the CLI's jar (K (a)'s rule): DocumentDerivation ExtractionMemo GoldenIr Lifting NearMissCommand NodeFailures PackagePlan
+      R, the result code (the targets, and the hashed methods that reference R, to a fixpoint): Diff.run EvidenceJudge.run Harness.runOperation Harness.runVectors | Harness.lambda$run$1 Harness.run
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.lambda$run$1
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.runVectors
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	lambda$run$1	invoke	Harness.runOperation
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/Bracket15	operation	invoke	Harness.runOperation
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/Bracket15	vectors	invoke	Harness.runVectors
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/Bracket15	diff	invoke	Diff.run
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/EvidenceJudge	bracketed	invoke	EvidenceJudge.run
+      counts: allowed caller 4, allowed hashed 3
+   ok   the stand-in: allowed on the hashed side, allowed in the bracketing methods, refused: 3 4 0
+   -- plants in the CLI's jar beside the stand-in (Plants15.java by javac, Gen15.java by ASM); BracketBad15's two methods named as bracketing
+   ok   the plants compile: 0
+      hashed nests of the CLI's jar (K (a)'s rule): DocumentDerivation ExtractionMemo GoldenIr Lifting NearMissCommand NodeFailures PackagePlan
+      R, the result code (the targets, and the hashed methods that reference R, to a fixpoint): Diff.run EvidenceJudge.run Harness.runOperation Harness.runVectors | Harness.lambda$run$1 Harness.run
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.lambda$run$1
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	run	invokedynamic indy argument handle	Harness.runVectors
+      allowed (hashed: main's code, held by K (a))	conformance-0.1.0.jar	achates/conformance/Harness	lambda$run$1	invoke	Harness.runOperation
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/Bracket15	operation	invoke	Harness.runOperation
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/Bracket15	vectors	invoke	Harness.runVectors
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/Bracket15	diff	invoke	Diff.run
+      refused (the caller side references result code that is not a target)	cli-0.1.0.jar	achates/cli/BracketBad15	run	invoke	Harness.run
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/BracketBad15	lambda$deferred$0	invoke	Harness.runOperation
+      allowed (a bracketing method's invoke of a target)	cli-0.1.0.jar	achates/cli/EvidenceJudge	bracketed	invoke	EvidenceJudge.run
+      refused (a target by a handle, ldc handle, not an invoke)	cli-0.1.0.jar	achates/cli/Gen15	plant	ldc handle	Harness.runOperation
+      refused (a target by a handle, invokedynamic indy argument handle, not an invoke)	cli-0.1.0.jar	achates/cli/Gen15	plant	invokedynamic indy argument handle	Diff.run
+      refused (a target by a handle, ldc condy argument handle, not an invoke)	cli-0.1.0.jar	achates/cli/Gen15	plant	ldc condy argument handle	Harness.runVectors
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/Plants15	unbracketedInvoke	invoke	Harness.runOperation
+      refused (the caller side references result code that is not a target)	cli-0.1.0.jar	achates/cli/Plants15	throughRun	invoke	Harness.run
+      refused (a target by a handle, invokedynamic indy argument handle, not an invoke)	cli-0.1.0.jar	achates/cli/Plants15	methodReference	invokedynamic indy argument handle	Harness.runVectors
+      refused (an invoke of a target outside every bracketing method)	cli-0.1.0.jar	achates/cli/Plants15	lambda$lambdaBody$0	invoke	Diff.run
+      refused (an unreached constant)	cli-0.1.0.jar	achates/cli/Gen15	-	unreached constant	Harness.run
+      refused (a string equal to a name of R)	cli-0.1.0.jar	achates/cli/Gen15	-	string	"runVectors"
+      refused (a string equal to a name of R)	cli-0.1.0.jar	achates/cli/Plants15	-	string	"runOperation"
+      counts: allowed caller 4, allowed hashed 3, refused caller 12
+   ok   with the plants: allowed (hashed, bracketing), refused: each of the 12 plants' references: 3 4 12
+   ok   the plants refused, by form: invoke outside a bracketing method 3; result code not a target 2; a handle 4; an unreached constant 1; a string 2
+   -- a plant in a hashed jar (a class of the conformance jar that calls runOperation): the listing allows it; K (a) does not
+   ok   the listing: Sneak15's invoke of runOperation, allowed on the hashed side: 1
+   ok   K (a) (KeyCode.java) with the planted conformance jar against the install: exit; the difference: 1 DIFF conformance-0.1.0.jar!achates/conformance/Sneak15.class: only in B
+   -- the hit rule on the call the listing cannot see by itself: Harness.run with no bracket (Hit15 f31)
+ -- f31: Harness.run (result code that is not a target) called outside every bracket, over a store that holds its results
+    ok   Harness.run outside every bracket: its results, flags: [iadd true, value-vectors true]
+    ok   its reads of conformance/ served below with no open bracket (red under round 14's item 2 (e)): 2
+    ok   its results shown read under the rule (no bracket holds a read): false false
+ Hit15 f31: 0 BAD
+   ok   Hit15 f31: exit: 0
+   19 s
+== tmp (P41, F32): host load 2.34
+   ok   a run ended by SIGKILL once its first store entry existed: its scratch left in /tmp, holding a store's layout: yes 1
+   ok   round 14's scan of /tmp (every entry in a store's layout) with it there: exit (F32): 1
+   ok   round 15's scan: a listing at the check's start, the check (one that makes nothing), the scan: exit: 0
+   ok   the same after a leftover entry's times were set back (same path, same inode): exit (no file time is read): 0
+   ok   a line of the check that keeps a store in /tmp: the scan's exit (inconclusive, named); entries named: 2 1
+      new entry in a store's layout   r15-<x>/store/0d/<64 hex>
+   ok   a leftover entry replaced during the check (same path, a new inode): exit; named: 2 1
+   ok   another process beside the check writing store entries in /tmp for 1 s: the scan's exit (2: inconclusive, never red, never a pass): 2
+   ok   another process beside the check writing plain entries in /tmp for 1 s: the scan's exit (2: inconclusive, never red, never a pass): 0
+   ok   B reads its result from the store left in /tmp (case 2's), keeping nothing in S_B: the scan's exit; K4's walks of S_A and S_B (1: red); B's output equals A's: 0 1 same
+   7 s
+== before (P42, F32's table): each check's prototype, clean and with the four conditions; host load 2.89
+    the stand-in of S2, filled: {<root>: <other>=1, conformance: <number>=1, conformance: achates-conformance-result/2=2, diff: achates-diff-result/2=1, evidence: achates-evidence-witness/2=1}
+ Hit15 fill: 0 BAD
+   ok   K0, clean: its verdict: K0: t0's route listed: 8 lines; the stub's log 0; its store by the gate memo's pattern: exit 0; its scratch outside the store, the exact layout: exit 0; lines naming S2's path 0
+   ok   K0: with a store left in /tmp, a scratch left beside, stale <key>.<pid> files and three writers beside it: its verdict lines: the same
+   ok   K1, clean: its verdict: K1: jvm-run (a line of A) into a new store: exit 0; lines 2; entries kept 1
+   ok   K1: with the four conditions: every verdict line the same but the /tmp scan's, which is inconclusive (exit 2) under a writer of a store's layout in /tmp: the /tmp scan (round 15): exit 0|the /tmp scan (round 15): exit 2
+   ok   K2, clean: its verdict: K2: A's line exit 0, then B's over a copy of S_A exit 0; S_A's entries 1; the walks compared whole: exit 0
+   ok   K2: with the four conditions: every verdict line the same but the /tmp scan's, which is inconclusive (exit 2) under a writer of a store's layout in /tmp: the /tmp scan (round 15): exit 0|the /tmp scan (round 15): exit 2
+   ok   K3, clean: its verdict: K3 (P34's hit rule): exit 0; 26 ok, 0 BAD
+   ok   K3: with the four conditions: every verdict line the same but the /tmp scan's, which is inconclusive (exit 2) under a writer of a store's layout in /tmp: the /tmp scan (round 15): exit 0|the /tmp scan (round 15): exit 2
+   ok   K4, clean: its verdict: K4: A's line exit 0, B's exit 0, each into a new store (1 and 1 entries); the walks compared whole: exit 0
+   ok   K4: with the four conditions: every verdict line the same but the /tmp scan's, which is inconclusive (exit 2) under a writer of a store's layout in /tmp: the /tmp scan (round 15): exit 0|the /tmp scan (round 15): exit 2
+   ok   K5, clean: its verdict: K5d (P35's read-back): exit 0; 5 ok, 0 BAD
+   ok   K5: with the four conditions: every verdict line the same but the /tmp scan's, which is inconclusive (exit 2) under a writer of a store's layout in /tmp: the /tmp scan (round 15): exit 0|the /tmp scan (round 15): exit 2
+   ok   pass, clean: its verdict: the pass (Hit15 pass), below a stand-in of S2: exit 0
+   ok   pass, clean: shown read; the upper; reads of a result sub-store with no open bracket; the upper walked: true true true true|0|0|0
+   ok   pass: with the four conditions: every verdict line the same but the /tmp scan's, which is inconclusive (exit 2) under a writer of a store's layout in /tmp: the /tmp scan (round 15): exit 0|the /tmp scan (round 15): exit 2
+   ok   Ka, clean: its verdict: K (a): exit 0; K: the code that the keys hash is the same
+   ok   Ka: with a store left in /tmp, a scratch left beside, stale <key>.<pid> files and three writers beside it: its verdict lines: the same
+   ok   K1 with the four conditions, the writer in /tmp making plain files: every line the same, the /tmp scan's included: the same
+   ok   the stand-in of S2 after the writer beside the pass: it holds entries the pass never read, the stale pair among them: yes
+   123 s
+== rows (P44): the parts of round 14's M rows that their probes did not cover; host load 4.06
+   -- N66: two results of the same bytes in one bracket (Hit15 n66)
+ -- n66: one Diff.run bracket over two not-modeled methods (results of the same bytes), one read and one computed
+    ok   A: the two statuses; their serializations the same bytes: NOT_MODELED NOT_MODELED true
+    B's bracket [none:diff, below:diff:achates-diff-result/2]; flags false true
+    ok   B: one read, one computed: true false
+    ok   judged the forged one first: results shown read, of 2 (every one must be: red): 1
+    ok   judged the read one first: results shown read, of 2 (every one must be: red): 1
+ Hit15 n66: 0 BAD
+   ok   Hit15 n66: exit: 0
+   -- rows 33 and 44: each outcome made by a plant in each suite; what A keeps, and whether B shows it read (Hit15 outcomes)
+ -- outcomes: each made by a plant in a fresh store by A (main's hashed keep rules), then read back by B above a copy
+    conformance, failing: A's status FAIL (timeouts 0, crashes 0, not run 0); results A kept: 1; B shown read: true (FAIL)
+    ok   conformance, failing: kept by A; shown read by B: 1 true
+    conformance, limit-ended: A's status FAIL (timeouts 4, crashes 0, not run 56); results A kept: 0; B shown read: false (FAIL)
+    ok   conformance, limit-ended: kept by A; shown read by B: 0 false
+    conformance, crashed: A's status ERROR (timeouts 0, crashes 4, not run 56); results A kept: 0; B shown read: false (ERROR)
+    ok   conformance, crashed: kept by A; shown read by B: 0 false
+    diff, error: A's status ERROR (model timeouts 0, crashes 0); results A kept: 0; B shown read: false
+    ok   diff, error: kept by A; shown read by B: 0 false
+    diff, crash: A's status FAIL (model timeouts 0, crashes 60); results A kept: 0; B shown read: false
+    ok   diff, crash: kept by A; shown read by B: 0 false
+    diff, limit: A's status FAIL (model timeouts 60, crashes 0); results A kept: 0; B shown read: false
+    ok   diff, limit: kept by A; shown read by B: 0 false
+    evidence, a witness that throws: A's failure "threw java.lang.IllegalStateException"; runs A kept: 1; B shown read: true
+    ok   evidence, a witness that throws: kept by A; shown read by B (main's rule keeps all but "did not finish" and "interrupted"): 1 true
+    evidence, a witness class that is not there: A's failure "could not run"; runs A kept: 1; B shown read: true
+    ok   evidence, a witness class that is not there: kept by A; shown read by B (main's rule keeps all but "did not finish" and "interrupted"): 1 true
+ Hit15 outcomes: 0 BAD
+   ok   Hit15 outcomes: exit: 0
+   -- row 28: a result with no key in B that A keeps: K4's walks (Hit15 row28, then walk14.py same)
+ -- row28: A keeps iadd's result under its key into a fresh S_A; B computes it with no key into a fresh S_B
+    B: status PASS; entries kept: S_A 2, S_B 1
+ Hit15 row28: 0 BAD
+   ok   Hit15 row28: exit; K4's walks of the fresh S_A and S_B (1: red): 0 1
+        only in the first:
+         file         conformance/<aa>/<64 hex>
+         dir          conformance/e2 
+         file         conformance/<aa>/<64 hex>
+        only in the second:
+         file         conformance/<aa>/<64 hex>
+   -- rows 36 and 51: beneath the denied path, and from a readable place outside the grants (attack15.py under confine14.py)
+      beneath the denied path: create a file: refused (EACCES)
+      beneath the denied path: make a directory: refused (EACCES)
+      beneath the denied path: make a symbolic link: refused (EACCES)
+      beneath the denied path: make a fifo: refused (EACCES)
+      beneath the denied path: rename an entry within it: refused (EACCES)
+      beneath the denied path: rename a scratch file into it: refused (EACCES)
+      beneath the denied path: rename an entry out into the scratch: refused (EACCES)
+      beneath the denied path: remove an entry: refused (EACCES)
+      beneath the denied path: truncate an entry by its path: refused (EACCES)
+      beneath the denied path: remove its directory: refused (EACCES)
+      the readable place (the pass's S2): open a file for writing: refused (EACCES)
+      the readable place: hard link a file into the scratch: refused (EXDEV)
+      the readable place: rename a file into the scratch: refused (EACCES)
+      the readable place: truncate a file by its path: refused (EACCES)
+   ok   every attempt refused: 14 0
+   ok   after: the denied entry's bytes; the readable file's bytes; entries beneath the denied path: s r 1
+   -- row 65: ptrace to a process outside (a victim that allows any tracer of its user, past Yama's scope 1)
+   ok   outside the domain (the control): attach: ptrace attach to a process outside: ok
+   ok   inside the domain: attach: ptrace attach to a process outside: refused (EPERM)
+   -- row 69: the launcher, run, with a stale stamp (a stand-in install and a gradlew that logs)
+   ok   with ACHATES_NO_REBUILD=1: the install runs, gradlew is not called; without it: gradlew is called: the install ran 0|the install ran 1
+   12 s
+== costs (P43, F33): each "not claimed" row's cost, measured against the code that reads what it leaves open; host load 4.53
+   -- row 57: S2's entries' mode, times and attributes (what a process of the domain may change at ABI 6), each reader of the CLI's
+      result (MemoCache), file mode 000: get error UncheckedIOException; put again not kept (an entry is there); the next run's get error UncheckedIOException
+      result (MemoCache), directory mode 000: get error UncheckedIOException; put again error UncheckedIOException; the next run's get error UncheckedIOException
+      result (MemoCache), times set back 20 days: get read, the same bytes; put again not kept (an entry is there); the next run's get read
+      result (MemoCache), times set forward 20 days: get read, the same bytes; put again not kept (an entry is there); the next run's get read
+      result (MemoCache), an extended attribute: get read, the same bytes; put again not kept (an entry is there); the next run's get read
+      extraction (ExtractionMemo), file mode 000: read miss; write again returned; the next run's read miss; the entry still there (looked at once its mode is undone)
+      extraction (ExtractionMemo), directory mode 000: read miss; write again returned; the next run's read miss; the entry still there (looked at once its mode is undone)
+      extraction (ExtractionMemo), times set back 20 days: read read; write again returned; the next run's read read; the entry still there (looked at once its mode is undone)
+      extraction (ExtractionMemo), times set forward 20 days: read read; write again returned; the next run's read read; the entry still there (looked at once its mode is undone)
+      extraction (ExtractionMemo), an extended attribute: read read; write again returned; the next run's read read; the entry still there (looked at once its mode is undone)
+      compiled classes (CompileCache), file mode 000: restore error UncheckedIOException; store again returned; the next run's restore error UncheckedIOException
+      compiled classes (CompileCache), directory mode 000: restore error UncheckedIOException; store again returned; the next run's restore error UncheckedIOException
+      compiled classes (CompileCache), times set back 20 days: restore restored, its class file there; store again returned; the next run's restore restored
+      compiled classes (CompileCache), times set forward 20 days: restore restored, its class file there; store again returned; the next run's restore restored
+      compiled classes (CompileCache), an extended attribute: restore restored, its class file there; store again returned; the next run's restore restored
+   ok   Costs15 meta: exit: 0
+   ok   a result entry, file mode 000: the next run's lookup: get error UncheckedIOException; put again not kept (an entry is there); the next run's get error UncheckedIOException
+   ok   a result entry's directory, mode 000: lookup and keep: get error UncheckedIOException; put again error UncheckedIOException; the next run's get error UncheckedIOException
+   ok   an extraction entry, file mode 000: a silent miss in every run, never healed (F33): read miss; write again returned; the next run's read miss; the entry still there (looked at once its mode is undone)
+   ok   an extraction entry's directory, mode 000: a silent miss in every run, nothing kept: read miss; write again returned; the next run's read miss; the entry still there (looked at once its mode is undone)
+   ok   times set back 20 days: a result's lookup; an extraction's; compiled classes': get read, the same bytes|read read|restore restored, its class file there
+   ok   times set forward 20 days: a result's lookup; an extraction's; compiled classes': get read, the same bytes|read read|restore restored, its class file there
+   ok   an extended attribute: a result's lookup; an extraction's; compiled classes': get read, the same bytes|read read|restore restored, its class file there
+ -- row57: each suite's own lookup of a result entry made mode 000 (what a process of the domain may do at ABI 6)
+    conformance (Harness.runOperation): throws UncheckedIOException
+    the differential (Diff.run): throws UncheckedIOException
+    evidence (EvidenceJudge.run): throws UncheckedIOException
+ Hit15 row57: 0 BAD
+   ok   each suite's own lookup of its result entry made mode 000: conformance, the differential, evidence (each an error of the command): throws UncheckedIOException|throws UncheckedIOException|throws UncheckedIOException
+      compiled classes, file mode 000: restore error UncheckedIOException; store again returned; the next run's restore error UncheckedIOException
+      compiled classes, directory mode 000: restore error UncheckedIOException; store again returned; the next run's restore error UncheckedIOException
+   ok   a gate memo record, file mode 000: the next memo_step (memo_step tests the file's presence, -f): memoized
+   ok   a gate memo record's directory, mode 000: the step in the next run, and in the run after it (memo_record fails, silently): ran ran
+   ok   a cost record (90 s), file mode 000: step_cost (the queue's order input; 30 with no record); bash's message on standard error: 30 1
+   ok   install records: the gate's own line (install_cli) on two records, one's mtime set back 20 days: kept
+   ok   install_cli, its record unreadable: restored? (the stand-in launcher then builds): no built (stand-in)
+   ok   the Gradle build cache in S2: gradle-env.sh's own line, two entries, one's mtime set back 40 days: a
+   ok   gradle-env.sh's own test whether a checkout seeds again from S2: the seed's stamp older, then set forward: keep seed
+   ok   owner and group: the user's groups; chgrp of an entry to root's group: 1 refused
+   -- row 58: S2's metadata under K (d)'s domain (stat allowed, reads denied): the same readers
+      denied, the entry seen to exist (stat): true
+      denied, result (MemoCache): get error UncheckedIOException; put error UncheckedIOException
+      denied, extraction (ExtractionMemo): read miss; write returned
+      denied, compiled classes (CompileCache): restore error UncheckedIOException; store returned
+   ok   denied: the entry seen; a result's lookup and keep; an extraction's read and write: true|get error UncheckedIOException; put error UncheckedIOException|read miss; write returned
+   -- row 59: locks. The code's lockers, by a search of the scripts, the launcher and the main code:
+      bin/achates:25: flock 9
+      scripts/deep-verdict.sh:11: flock -o "$project" env ACHATES_GRADLE_LOCKED=1 bash "$root/scripts/deep-verdict.sh" --project "$project" "$@"
+      scripts/gradle-env.sh:184: flock -n -o "$_lock" true 2> /dev/null
+      scripts/gradle-env.sh:188: flock -o "$_lock" "$_gw" "$@"
+   ok   a process of the domain holding the locks of a checkout's Gradle and of its launcher: from outside, each; once it has exited: held held free
+      gradle-env.sh's own lock, while held from inside the domain: gradlew: another Gradle build of <checkout> is running; waiting for it to end (one build at a time per checkout: scripts/gradle-env.sh)
+   ok   a lock on an entry of S2 (the pass reads S2): lockers of the code that open S2's entries: 0
+   -- row 60: UDP and pathname UNIX sockets listening in this container, and whose
+      a pathname socket: /tmp/cc-socks/<n>.sock, its directory 700 agent, held by the process "claude" (the agent session's own; not connected to)
+   ok   listening pathname UNIX sockets; bound UDP sockets: 1 0
+   -- row 61: SysV IPC and POSIX queues: objects planted with a message each, then lines of K1 to K5's domain; did any line read them?
+   ok   the planted objects before and after jvm-run --heap-check, fixtures list --json and gen in the domain (attach count, last reader, queue sizes): shm nattch 0 lpid 0 msg qnum 1 lrpid 0 mq qsize 3
+      shm nattch 0 lpid 0 msg qnum 1 lrpid 0 mq qsize 3
+   -- row 63: what the lines leave in /tmp (listed by path and inode before and after), and whether a later line opens it
+      new in /tmp after jvm-run --heap-check and the three suites' hashed code (P34's lines):       1 hsperfdata_agent/<pid>
+      a dead JVM's perf data file there: yes; after the next JVM's start (java -version): removed by it
+   ok   of those, a store's layout; anything not a dead JVM's perf data file: 0 0
+   -- row 5: a refused write that its line ignores (K0's domain)
+   ok   its exit; what it kept outside the grants: 0 nothing
+   -- row 38: the synthetic methods that EvidenceJudge's run, read and write name by a handle, at the merge base and at HEAD: what they call
+      mb: run names lambda$run$7, which calls: MonitorRun$Target.id MonitorRun$Target.writes String.valueOf StringConcatFactory.makeConcatWithConstants
+      head: run names lambda$run$7, which calls: MonitorRun$Target.id MonitorRun$Target.writes String.valueOf StringConcatFactory.makeConcatWithConstants
+   ok   the same at the merge base and HEAD; none calls a store's put, a file write or MemoCache: same 0
+   -- row 40: a moved key computes to the same outcome; main's own nondeterminism (Hit15 row40); fresh-seeded lines (gen)
+ -- row40: a moved key (the differential's timeout-ms, 10000 then 10001), and main's own nondeterminism
+    ok   moved key: A's status; B's flag, status, shown read; B's entries above: PASS false PASS false 1
+    ok   two fresh runs of A (iadd): the lines of the result that differ, by their first field (K4's named time lines): []
+    (lines that differ: [millis])
+ Hit15 row40: 0 BAD
+   ok   Hit15 row40: exit: 0
+   ok   gen seed 1 (its entries kept), then gen seed 2 with every entry and directory of seed 1's unreadable: exits; entries: 0 0 1 2
+   16 s
+   perf data files of JVMs this run's lines killed, removed as the next JVM would: 0
+   ok   left in /tmp, /dev/shm, /dev/mqueue by this run (new since its start, by path and inode); SysV objects new: 0 0
+probes15: 0 BAD
+# --- the second invocation: gate deep
+== gate (P44, rows 2, 8, 11, 12): K0's listing of the gate's route, T_B twice (a store and a date each) and T_A once; host load 2.68
+   ok   between the merge base and HEAD, files changed in scripts/ and bin/ (the gate's own code): 0
+   T_B: lines listed 192 and 192; distinct step names 104; the route's other output (its own "==" lines): 96 line(s)
+   ok   T_B's gate route listed twice, a store and a date each, compared by step name and line, each listing's own places masked (rows 2, 8, 11): same
+   ok   the stubs' log (a CLI started outside a runner: row 7): 0
+   ok   lines of T_B's gate listing that name S2's path (row 58): 0
+   ok   each store walked by the gate memo's exact pattern over the listed names (row 3): 0 0
+   T_A (the merge base, its CLI jar compiled from its sources): lines listed 192
+   ok   T_A's and T_B's gate listings, by step name (row 12): same
+   ok   T_A's and T_B's lines, by name and line with the trees' own keys masked (the install's key is each tree's): same
+   lines whose key differs between T_A and T_B (the install's key: each tree's CLI): install the achates command#1|review fixtures: M1-T1d#1|review fixtures: M1-T1d#2|review fixtures: M2-S1#1|review fixtures: M2-S1#2|review fixtures: M2-T1a#1|review fixtures: M2-T1a#2|review fixtures: M2-T1d#1|review fixtures: M2-T1d#2|review fixtures: M2-T1e#1|review fixtures: M2-T1e#2|review fixtures: M3-T1a#1|review fixtures: M3-T1a#2|review fixtures: M3-T3a#1|review fixtures: M3-T3a#2|review fixtures: M3-T3c#1|review fixtures: M3-T3c#2|review fixtures: M4#1|review fixtures: M4#2|review fixtures: M4-F2#1|review fixtures: M4-F2#2|review fixtures: M4-F4#1|review fixtures: M4-F4#2|review fixtures: M4-T15a#1|review fixtures: M4-T15a#2|review fixtures: M4-T15b#1|review fixtures: M4-T15b#2|review fixtures: M4-T16b#1|review fixtures: M4-T16b#2|review fixtures: M4-T1a#1|review fixtures: M4-T1a#2|review fixtures: M4-T1c#1|review fixtures: M4-T1c#2|review fixtures: M4-T1d#1|review fixtures: M4-T1d#2|review fixtures: M4-T2a#1|review fixtures: M4-T2a#2|review fixtures: M4-T2b#1|review fixtures: M4-T2b#2|review fixtures: M4-T6#1|review fixtures: M4-T6#2|review fixtures: M4-T8e#1|review fixtures: M4-T8e#2|review fixtures: M5-F4#1|review fixtures: M5-F4#2|review fixtures: M5-T1-f2#1|review fixtures: M5-T1-f2#2|review fixtures: M5-T2a#1|review fixtures: M5-T2a#2|review fixtures: M5-T2d#1|review fixtures: M5-T2d#2
+   ok   T_A's stubs' log: 0
+   296 s
+== deep (P44, row 11): K0's listing of the deep route (the gate's, then the deep steps), T_B twice, a store and a date each; host load 3.25
+   T_B's deep route: lines listed 373 and 373
+   ok   the lines that differ between the two dates (row 11: a fresh seed), by step name: near-miss suite (50 programs, fresh seed)#1
+   ok   the stubs' log: 0
+   ok   lines of T_B's deep listing that name S2's path (row 58): 0
+   202 s
+   perf data files of JVMs this run's lines killed, removed as the next JVM would: 0
+   ok   left in /tmp, /dev/shm, /dev/mqueue by this run (new since its start, by path and inode); SysV objects new: 0 0
+probes15: 0 BAD

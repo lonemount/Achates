@@ -1,0 +1,21 @@
+# M2-T1c: ./gradlew :frontend:lift:jar :frontend:ir:jar, then tools/Drive.java on the jars.
+# the Gradle build the set runs (./gradlew): its files and the scripts gradlew and build-logic source
+path build.gradle.kts
+path settings.gradle.kts
+path gradle.properties
+path gradle
+path gradlew
+path build-logic
+path versions.toml
+path scripts/gradle-env.sh
+path scripts/jar-complete.sh
+# the pinned ASM jars come from a Gradle dependency cache or the CLI's install, by the version in gradle/libs.versions.toml
+path gradle/libs.versions.toml
+path frontend/lift
+path frontend/ir
+path frontend/fixture
+# the project dependencies of the modules above, closed: Gradle configures every module present and fails on a project(":...") it cannot find.
+# lift names :frontend:kotlin (KN1-KN3), kotlin names ir and fixture, fixture names :frontend:verify (since 7e8c62b3c), verify names :frontend:value.
+path frontend/kotlin
+path frontend/verify
+path frontend/value

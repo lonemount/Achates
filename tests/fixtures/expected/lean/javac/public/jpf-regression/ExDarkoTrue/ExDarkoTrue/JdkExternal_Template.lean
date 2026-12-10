@@ -1,0 +1,19 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.io.PrintStream#println(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExDarkoTrue#boxed(II)V at=27 line=76
+-- site: caller=jpf_regression.ExDarkoTrue#customBoxed(II)V at=27 line=82
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExDarkoTrue#unboxed(II)V at=9 line=69
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#<init>(I)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExDarkoTrue#boxed(II)V at=5 line=75
+-- site: caller=jpf_regression.ExDarkoTrue#boxed(II)V at=13 line=75
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#equals(Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExDarkoTrue#boxed(II)V at=16 line=75
+-- model: user supplies receiver, types, reads and writes

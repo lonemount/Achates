@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.RefArgument#jdkToObject(I)I at=1 line=45
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,36 @@
+# round 2: a second subset for question 2's names: two assembler listings (assembler/java/spec/...), a nested fixture (public/jpf-regression/ExDarkoFalse/ExDarkoFalse, five components), a stem that is a prefix of another under three compilers (OwnStaticArrayWrite, OwnStaticArrayWriteLocal), and one fixture of each survivor
+# fixtures: tests/fixtures/java/spec/NamesDetailControl.asm tests/fixtures/java/spec/CallNarrowArgRange.asm tests/fixtures/public/jpf-regression/ExDarkoFalse/ExDarkoFalse.java tests/fixtures/java/ownership/OwnStaticArrayWrite.java tests/fixtures/java/ownership/OwnStaticArrayWriteLocal.java tests/fixtures/kotlin/ownership/OwnStaticArrayWrite.kt tests/fixtures/kotlin/ownership/OwnStaticArrayWriteLocal.kt tests/fixtures/java/spec/StaticTableRead.java tests/fixtures/java/spec/JdkArraysCopyOf.java
+# built once with: bin/achates fixtures build --root . --out <built2> <fixtures>; dump.sh with the install (dump-A2) and with each plant (dump-ec2, dump-ex2), --generated 0
+## parts of dump-A2 (14, two per Java fixture under javac and ecj, one per Kotlin fixture, one per assembler listing)
+assembler/java/spec/CallNarrowArgRange
+assembler/java/spec/NamesDetailControl
+ecj/java/ownership/OwnStaticArrayWrite
+ecj/java/ownership/OwnStaticArrayWriteLocal
+ecj/java/spec/JdkArraysCopyOf
+ecj/java/spec/StaticTableRead
+ecj/public/jpf-regression/ExDarkoFalse/ExDarkoFalse
+javac/java/ownership/OwnStaticArrayWrite
+javac/java/ownership/OwnStaticArrayWriteLocal
+javac/java/spec/JdkArraysCopyOf
+javac/java/spec/StaticTableRead
+javac/public/jpf-regression/ExDarkoFalse/ExDarkoFalse
+kotlinc/kotlin/ownership/OwnStaticArrayWrite
+kotlinc/kotlin/ownership/OwnStaticArrayWriteLocal
+
+## ec2 vs A2
+round 2: snapshot .
+parts in the dumps: 14  read: 14  not read: 0
+read parts under gen/: 0
+verdict: caught, detection manifest; first part ecj/java/spec/StaticTableRead ; count 2
+  HIT ecj/java/spec/StaticTableRead
+  HIT javac/java/spec/StaticTableRead
+IR goldens in the snapshot with no part in the dumps: 1870
+
+## ex2 vs A2
+round 2: snapshot .
+parts in the dumps: 14  read: 14  not read: 0
+read parts under gen/: 0
+verdict: caught, detection manifest; first part ecj/java/spec/JdkArraysCopyOf ; count 2
+  HIT ecj/java/spec/JdkArraysCopyOf
+  HIT javac/java/spec/JdkArraysCopyOf
+IR goldens in the snapshot with no part in the dumps: 1870

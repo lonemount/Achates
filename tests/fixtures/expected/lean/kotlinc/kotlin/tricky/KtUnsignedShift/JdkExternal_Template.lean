@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#highestOneBit(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedShiftKt#highest-WZ4Q5Ns(I)I at=1 line=107
+-- model: user supplies receiver, types, reads and writes

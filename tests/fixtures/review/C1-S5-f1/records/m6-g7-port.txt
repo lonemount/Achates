@@ -1,0 +1,124 @@
+# C1-S5-f1's set ported to M6-G7's free observer (reviewer, 2026-10-21, lane T: cores 0,2,4,6, cpu.max 400000 100000; branch M6-G7 at
+# b6e321e58 with the port). Each block is the set's own output, alone, in the foreground; the load is /proc/loadavg's 1-minute figure.
+#
+# Before the port, the gate form on b6e321e58 (load 5.9; 21.1 s wall), section 4 as the builder's gate saw it:
+#   red: STOP: trace probe: java.io.IOException: race table rewind: errno 9
+#   FAIL plus free gone: the red output lacks race action: errno 9
+#
+# The plus plant run alone five times per mode (Psi5 free <mode> red 60 on its variant; load about 2):
+#   gone: 5 of 5 "race table rewind: errno 9"      (its close hit the table, opened right after the warmed /dev/null: open0 7, table 8)
+#   file: 5 of 5 "race getdents64: errno 20"       (dup2 made the table the other file: ENOTDIR)
+#   pipe: 5 of 5 "race table rewind: errno 29"     (dup2 made the table the pipe's read end: ESPIPE)
+#
+# order-free (not in run.sh; a measurement), ported, once per mode: changed 0 / 0 / 0, every check passes.
+#
+# The gate form after the port (load 1.5 to 1.7; 18.6 s wall, 30.8 CPU s of children's rusage):
+== 1. the CLI: the classifier, the records, real runs before any run (tools/Parts5.java)
+   diff IOException run: exit 1; first lines: java.lang.IllegalStateException: pipeline aborted | 	at achates.cli.PipelineFailures.root(PipelineFailures.java:32)
+   evidence IOException run: exit 1; first lines: java.lang.IllegalStateException: pipeline aborted | 	at achates.cli.PipelineFailures.root(PipelineFailures.java:32)
+Parts5 plain: all ok
+Parts5 guard: all ok
+== 2. the runner: its readings of those runs, and item 9 on planted trees (tools/Judge5.java with mutation/RunCatalog.java)
+Judge5: all ok
+== 3. item 10: K (b) at a base that already holds R2 (tools/Paths5.java, tools/base/)
+Paths5: all ok
+ok   ChangedPaths reads no property and no variable
+ok   no helper restates R0, R2 or the rule
+== 4. item 11: the descriptor race (tools/Psi5.java, tools/plant5.py, tools/old/)
+   changed 0 taker 7 open100 9 open0 7
+ok   free gone
+   changed 1 taker 8 open100 10 open0 8
+ok   free file
+   changed 0 taker 9 open100 11 open0 9
+ok   free pipe
+   held gone descriptor 8 taker 7
+ok   held gone
+   held gone-nested descriptor 10 taker 9
+ok   held gone-nested
+   held file descriptor 9 taker 8
+ok   held file
+   held pipe descriptor 10 taker 9
+ok   held pipe
+ok   main's methods with a forced taker: exactly `race open got 8, expected 7` (the flake's form)
+ok   free gone is red
+ok   free gone is red
+C1-S5-f1 review fixtures: all ok
+#
+# --deep after the port (load 4.4 to 3.4; 58.2 s wall, 62.6 CPU s):
+== 1. the CLI: the classifier, the records, real runs before any run (tools/Parts5.java)
+   diff IOException run: exit 1; first lines: java.lang.IllegalStateException: pipeline aborted | 	at achates.cli.PipelineFailures.root(PipelineFailures.java:32)
+   evidence IOException run: exit 1; first lines: java.lang.IllegalStateException: pipeline aborted | 	at achates.cli.PipelineFailures.root(PipelineFailures.java:32)
+Parts5 plain: all ok
+Parts5 guard: all ok
+== 2. the runner: its readings of those runs, and item 9 on planted trees (tools/Judge5.java with mutation/RunCatalog.java)
+Judge5: all ok
+== 3. item 10: K (b) at a base that already holds R2 (tools/Paths5.java, tools/base/)
+Paths5: all ok
+ok   ChangedPaths reads no property and no variable
+ok   no helper restates R0, R2 or the rule
+== 4. item 11: the descriptor race (tools/Psi5.java, tools/plant5.py, tools/old/)
+   changed 0 taker 7 open100 9 open0 7
+ok   free gone
+   changed 0 taker 8 open100 10 open0 8
+ok   free file
+   changed 0 taker 9 open100 11 open0 9
+ok   free pipe
+   held gone descriptor 8 taker 7
+ok   held gone
+   held gone-nested descriptor 10 taker 9
+ok   held gone-nested
+   held file descriptor 9 taker 8
+ok   held file
+   held pipe descriptor 10 taker 9
+ok   held pipe
+ok   main's methods with a forced taker: exactly `race open got 8, expected 7` (the flake's form)
+ok   free gone is red
+ok   free gone is red
+== deep: measurements and the slower plants
+main's methods, free gone:
+   changed 198 descriptor 7
+ok   free-old gone
+main's methods, free file:
+   changed 195 descriptor 8
+ok   free-old file
+main's methods, free pipe:
+   changed 197 descriptor 9
+ok   free-old pipe
+main's held form with a taker (20 s):
+ok   main's held form with a taker is red: no completion within 20 s
+the fix, free gone, again:
+   changed 0 taker 7 open100 9 open0 7
+ok   free gone
+the fix, free file, again:
+   changed 0 taker 8 open100 10 open0 8
+ok   free file
+the fix, free pipe, again:
+   changed 0 taker 9 open100 11 open0 9
+ok   free pipe
+the fix's observer acting only after the open returned, gone (the count is the witness):
+   changed 0 taker 7 open100 9 open0 7
+ok   free gone
+the fix's observer acting only after the open returned, file (the count is the witness):
+   changed 0 taker 8 open100 10 open0 8
+ok   free file
+the fix's observer acting only after the open returned, pipe (the count is the witness):
+   changed 0 taker 9 open100 11 open0 9
+ok   free pipe
+   changed 0 taker 10 open100 11 open0 7
+ok   free gone
+   changed 0 taker 11 open100 12 open0 8
+ok   free file
+   changed 0 taker 7 open100 9 open0 7
+ok   free gone
+   changed 0 taker 9 open100 11 open0 9
+ok   free pipe
+   changed 0 taker 7 open100 8 open0 7
+ok   free gone
+   changed 0 taker 9 open100 10 open0 9
+ok   free gone
+   held gone descriptor 9 taker 7
+ok   held gone
+the plus plant in the dup2 modes (dup2 onto the number above, the observer's table since M6-G7: its next read stops):
+ok   free file is red
+ok   free pipe is red
+C1-S5-f1 review fixtures: all ok

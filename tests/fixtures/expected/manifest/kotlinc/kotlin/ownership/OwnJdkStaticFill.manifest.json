@@ -1,0 +1,72 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d1949a6dbad98605655bb58bf026c15410faff8dd41bda1f4eb9bb6aab6bbe1a",
+  "methods": [
+    {
+      "id": "ownership.OwnJdkStaticFillKt#clearViaWrapper(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":79}
+      ]
+    },
+    {
+      "id": "ownership.OwnJdkStaticFillKt#copyInto(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":63}
+      ]
+    },
+    {
+      "id": "ownership.OwnJdkStaticFillKt#fillAny([II)V",
+      "lean": "ownership.OwnJdkStaticFillKt.fillAny",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.util.Arrays#fill([II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnJdkStaticFillKt#fillRow(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":59}
+      ]
+    },
+    {
+      "id": "ownership.OwnJdkStaticFillKt#fillTable(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":55}
+      ]
+    },
+    {
+      "id": "ownership.OwnJdkStaticFillKt#readInto([II)V",
+      "lean": "ownership.OwnJdkStaticFillKt.readInto",
+      "status": "ACCEPTED",
+      "reads": ["dst"],
+      "writes": ["dst"],
+      "returns": {"kind":"void","updated":["dst"]},
+      "assumes": ["nonnull(dst)","unshared(dst)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnJdkStaticFillKt#shiftRow(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":71}
+      ]
+    },
+    {
+      "id": "ownership.OwnJdkStaticFillKt#shiftTable(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":67}
+      ]
+    }
+  ]
+}

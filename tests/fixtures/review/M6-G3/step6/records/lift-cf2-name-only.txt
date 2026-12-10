@@ -1,0 +1,18 @@
+# M6-G3 reviewer step on the sets: what the kept dumps of the eight-entry run (check-patches.txt) hold for the branch's 100 new files
+# (tests/fixtures/java/spec/Stop*.asm: 87 stop fixtures; Reader*.asm: 13 controls with verdicts), and lift-cf2-name-only's whole dump.
+# A line: <entry> <group> <kind of the .error line> <count>; a passing stop unit writes no .error (format 14, SF6).
+lift-cf1-compare-decoded-only stop stop-mismatch 32
+lift-cf1-unused-entries-skipped stop stop-mismatch 26
+lift-cf2-name-only control internal-failure (pinned form) 12
+lift-cf2-name-only control ir-extract-failed 1
+lift-cf2-name-only other internal-failure (pinned form) 1430
+lift-cf2-name-only other ir-extract-failed 353
+  e.g. control internal-failure (pinned form) | assembler/java/spec/ReaderCf4At60.error: internal-failure: assembler: spec.ReaderCf4At60#f(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link
+  e.g. control ir-extract-failed | assembler/java/spec/ReaderCf2SameNameDifferentDescriptor.error: ir-extract-failed: assembler: spec.ReaderCf2SameNameDifferentDescriptor#*: the class file cannot be read: CF2: duplicate field x:J
+  e.g. other internal-failure (pinned form) | assembler/java/spec/StaticLoaderReuse.error: internal-failure: assembler: spec.StaticLoaderReuse#atA(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link
+  e.g. other ir-extract-failed | assembler/java/spec/NamesUnwritableSubclass.error: ir-extract-failed: assembler: spec.UwLeaf#*: the class file cannot be read: CF2: duplicate method <init>:(I)V
+lift-cf2-off stop stop-mismatch 19
+lift-cf3-checks-used-classes-only stop stop-mismatch 70
+lift-cf4-code-attributes-unchecked stop stop-mismatch 5
+lift-cf4-nesthost-threshold-56 control ir-extract-failed 1
+lift-cf4-off stop stop-mismatch 36

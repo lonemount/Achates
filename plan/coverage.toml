@@ -1,0 +1,414 @@
+# Coverage requirements per milestone: the gate's coverage rule (PLAN §9.3), checked by `achates coverage` (M1-T10c).
+# Owned by the architect: each M<n>-plan adds the milestone's table from PLAN §3.1, §9.3 and plan/M<n>.md. A milestone's
+# requirements add to the earlier ones; a later table may widen `compilers` for earlier requirements (M2: ecj). From M2-T8 a
+# sub-table [M<n>.<name>] keeps its compilers to itself and widens nothing (M2: [M2.kotlin], written at M2-S2, decision "M2-S2").
+#
+# compilers    every requirement of the table must be met under each of these compilers.
+# opcodes      ASM opcode names. ASM normalizes iload_0, wide, iinc_w and ldc_w, so those forms are not listed.
+#              "LDC:I" / "LDC:J" is an ldc of an int / long constant. Each must occur in a judged method of an active
+#              fixture.
+# descriptors  "param:<T>" / "return:<T>": a judged method with a parameter / a return of JVM type <T>.
+# constructs   tokens a fixture names in the header field docs/fixture-format.md v2 defines (M1-T10a).
+#              "<kind>:<name>@<width>" needs a fixture for that width. Kinds: pitfall (PLAN §9.3 pitfall list),
+#              corner (the JVMS corner cases of PLAN §9.3), later tricky and ownership rules.
+# conformance  operations (conformance/cases/ stems, docs/conformance-format.md) that must have a case file.
+
+[M1]
+compilers = ["javac"]
+opcodes = [
+  # constants
+  "ICONST_M1", "ICONST_0", "ICONST_1", "ICONST_2", "ICONST_3", "ICONST_4", "ICONST_5",
+  "BIPUSH", "SIPUSH", "LDC:I", "LCONST_0", "LCONST_1", "LDC:J",
+  # locals
+  "ILOAD", "LLOAD", "ISTORE", "LSTORE", "IINC",
+  # int and long arithmetic
+  "IADD", "ISUB", "IMUL", "IDIV", "IREM", "INEG",
+  "LADD", "LSUB", "LMUL", "LDIV", "LREM", "LNEG",
+  # bitwise and shifts
+  "IAND", "IOR", "IXOR", "LAND", "LOR", "LXOR",
+  "ISHL", "ISHR", "IUSHR", "LSHL", "LSHR", "LUSHR",
+  # conversions
+  "I2L", "L2I",
+  # stack: what straight-line code without calls produces (pop and pop2 need a call: M2)
+  "DUP", "DUP2",
+  # exit
+  "IRETURN", "LRETURN",
+]
+descriptors = ["param:I", "param:J", "param:Z", "return:I", "return:J", "return:Z"]
+constructs = [
+  "pitfall:overflow@int", "pitfall:overflow@long",
+  "pitfall:shift-masking@int", "pitfall:shift-masking@long",
+  "pitfall:division-rounding@int", "pitfall:division-rounding@long",
+  "pitfall:remainder-sign@int", "pitfall:remainder-sign@long",
+  "corner:min-div-minus-one@int", "corner:min-div-minus-one@long",
+  "corner:divide-by-zero@int", "corner:divide-by-zero@long",
+  "corner:shift-count-over-width@int", "corner:shift-count-over-width@long",
+]
+conformance = [
+  "iadd", "isub", "imul", "ineg", "idiv", "irem",
+  "ladd", "lsub", "lmul", "lneg", "ldiv", "lrem",
+  "iand", "ior", "ixor", "land", "lor", "lxor",
+  "ishl", "ishr", "iushr", "lshl", "lshr", "lushr",
+  "i2l", "l2i", "iinc", "ofBool", "toBool",
+]
+
+[M2]
+# M2-plan, 2026-10-01 (decision "M2-plan", item 2). These compilers widen [M1] to ecj (decision "M1-T10c", item 2). kotlinc gets
+# a sub-table of its own at M2-S2 ([M2.kotlin], once M2-T8 lets a table keep its compilers to itself; the draft is in
+# plan/M2-tasks.md). From M2-S1 to the end of M2 the gate lists what this table still misses and does not fail on it (M2-T8);
+# M2-T6b checks it hard (`achates coverage --milestone M2`). ifnull and ifnonnull are M3. The comparison operations joined
+# `conformance` at M2-S2 under M2-T3a's names (docs/naming.md, "Comparisons"); ifeq to ifle have no definition of their own
+# (they are icmp<cond> with 0), so no operation.
+compilers = ["javac", "ecj"]
+opcodes = [
+  # comparison and branch
+  "LCMP",
+  "IFEQ", "IFNE", "IFLT", "IFGE", "IFGT", "IFLE",
+  "IF_ICMPEQ", "IF_ICMPNE", "IF_ICMPLT", "IF_ICMPGE", "IF_ICMPGT", "IF_ICMPLE",
+  "GOTO", "TABLESWITCH", "LOOKUPSWITCH",
+  # static calls, and a call's int or long result dropped
+  "INVOKESTATIC", "POP", "POP2",
+]
+constructs = [
+  # tricky source (PLAN §9.3, plan/M2.md)
+  "tricky:ternary@int", "tricky:ternary@long",
+  "tricky:short-circuit-and", "tricky:short-circuit-or",
+  "tricky:labeled-break", "tricky:labeled-continue",
+  "tricky:return-in-nested-loops",
+  "tricky:do-while", "tricky:while-true-break", "tricky:for-break-continue", "tricky:loop-zero-iterations",
+  "tricky:switch-dense", "tricky:switch-sparse", "tricky:switch-fallthrough", "tricky:switch-in-loop",
+  "tricky:recursion-direct", "tricky:recursion-bounded", "tricky:recursion-mutual",
+  # nesting deeper than docs/ir-spec.md's bound on statements (decision "M2-plan", item 4)
+  "tricky:nesting-over-bound",
+  # pitfalls that need a branch (moved from M1 by M1-F5)
+  "pitfall:bool-from-int", "pitfall:loop-counter-overflow@int",
+]
+conformance = ["lcmp", "icmpeq", "icmpne", "icmplt", "icmpge", "icmpgt", "icmple"]
+
+[M2.kotlin]
+# M2-S2, 2026-10-02 (decision "M2-S2", item 4), from the draft of plan/M2-tasks.md. Checked under kotlinc only: it neither widens
+# [M1] or [M2] nor is widened by them. kotlinc emits every opcode below (a scratch probe through `achates fixtures build`,
+# decision "M2-S2"); DUP and DUP2 are left out, since they come from Java's chained assignment, which Kotlin does not have. The
+# constructs are [M2]'s tricky tokens that Kotlin can write (not switch-fallthrough: `when` has none) and the Kotlin ones of
+# PLAN section 9.3 (`when`, `until`, `downTo`, `step`) with `repeat`. The pitfall tokens are left out: the rule asks for a fixture
+# of each pitfall, not one under each compiler. No conformance: an operation is not compiled. During M2 the gate lists what this
+# table misses (M2-T8); M2-T6b checks it hard.
+compilers = ["kotlinc"]
+opcodes = [
+  # the M1 groups
+  "ICONST_M1", "ICONST_0", "ICONST_1", "ICONST_2", "ICONST_3", "ICONST_4", "ICONST_5",
+  "BIPUSH", "SIPUSH", "LDC:I", "LCONST_0", "LCONST_1", "LDC:J",
+  "ILOAD", "LLOAD", "ISTORE", "LSTORE", "IINC",
+  "IADD", "ISUB", "IMUL", "IDIV", "IREM", "INEG",
+  "LADD", "LSUB", "LMUL", "LDIV", "LREM", "LNEG",
+  "IAND", "IOR", "IXOR", "LAND", "LOR", "LXOR",
+  "ISHL", "ISHR", "IUSHR", "LSHL", "LSHR", "LUSHR",
+  "I2L", "L2I",
+  "IRETURN", "LRETURN",
+  # the M2 groups
+  "LCMP",
+  "IFEQ", "IFNE", "IFLT", "IFGE", "IFGT", "IFLE",
+  "IF_ICMPEQ", "IF_ICMPNE", "IF_ICMPLT", "IF_ICMPGE", "IF_ICMPGT", "IF_ICMPLE",
+  "GOTO", "TABLESWITCH", "LOOKUPSWITCH",
+  "INVOKESTATIC", "POP", "POP2",
+]
+descriptors = ["param:I", "param:J", "param:Z", "return:I", "return:J", "return:Z"]
+constructs = [
+  # [M2]'s tricky source, in Kotlin's form (a ternary is an `if` expression, a switch a `when` on an Int)
+  "tricky:ternary@int", "tricky:ternary@long",
+  "tricky:short-circuit-and", "tricky:short-circuit-or",
+  "tricky:labeled-break", "tricky:labeled-continue",
+  "tricky:return-in-nested-loops",
+  "tricky:do-while", "tricky:while-true-break", "tricky:for-break-continue", "tricky:loop-zero-iterations",
+  "tricky:switch-dense", "tricky:switch-sparse", "tricky:switch-in-loop",
+  "tricky:recursion-direct", "tricky:recursion-bounded", "tricky:recursion-mutual",
+  "tricky:nesting-over-bound",
+  # Kotlin's own (PLAN section 9.3)
+  "tricky:when-int", "tricky:when-ranges",
+  "tricky:range-until", "tricky:range-downto", "tricky:range-step", "tricky:repeat",
+]
+
+[M3]
+# M3-plan, 2026-10-03 (decision "M3-plan", item 10). The javac and ECJ requirements of plan/M3.md tasks 1 and 2 and of PLAN §9.3's
+# M3 constructs. The construct tokens carry no width: a narrow width shows in the descriptors (param:B, param:S, param:C), and an
+# array parameter is ref, not its element.
+# M3-S2, 2026-10-04 (decision "M3-S2", items 1 to 4) added: DUP_X2 and DUP2_X2 (M3-T1a lifts them, docs/ir-spec.md L2) and ANEWARRAY
+# (refused, but how javac and ECJ write new int[n][] and every array of objects); the seven rule: tokens of docs/ownership.md
+# section 6, each asked as accept and as reject (M3-T14); `reasons`, the codes the pipeline of M3 reports (docs/ownership.md
+# section 7, docs/ir-spec.md section 7) that an entry of tests/fixtures/CATALOG.md for M3 or earlier triggers: MONITOR and
+# UNSUPPORTED_TYPE are triggered by entries the catalog plans for M4 (UnsupSynchronized*, UnsupString*, OwnMonitor*), so [M4] asks
+# them (plan/M4.md, "Carried from M3-S2"), and IRREDUCIBLE_CFG, which no Java or Kotlin source writes, is [M3.assembler]'s; the
+# 44 operations of M3-T7 under M3-T2's names (the Lean name without `Java.`, decision "M3-T7", item 1).
+compilers = ["javac", "ecj"]
+opcodes = [
+  # references and null (aconst_null, ifnull and ifnonnull moved here from M2)
+  "ACONST_NULL", "ALOAD", "ASTORE", "IFNULL", "IFNONNULL",
+  # arrays (ANEWARRAY is refused with NULL_ELEMENTS: docs/ir-spec.md section 7)
+  "NEWARRAY", "MULTIANEWARRAY", "ANEWARRAY", "ARRAYLENGTH",
+  "IALOAD", "IASTORE", "LALOAD", "LASTORE", "BALOAD", "BASTORE",
+  "SALOAD", "SASTORE", "CALOAD", "CASTORE", "AALOAD", "AASTORE",
+  # narrow types
+  "I2B", "I2S", "I2C",
+  # stack: a value kept under an array and its index (x = a[i] = v; a[i]++ as a value), int and long
+  "DUP_X2", "DUP2_X2",
+  # exits
+  "ARETURN", "RETURN",
+]
+descriptors = [
+  "param:[I", "param:[J", "param:[B", "param:[S", "param:[C", "param:[Z", "param:[[I",
+  "param:B", "param:S", "param:C",
+  "return:[I", "return:B", "return:S", "return:C",
+]
+constructs = [
+  # tricky source (PLAN §9.3: b += 1 on a byte; the same on short and char)
+  "tricky:narrow-compound",
+  # pitfalls (PLAN §9.3: signed bytes, char width, bounds checks, null; PLAN §8: narrowing casts, boolean[])
+  "pitfall:signed-bytes", "pitfall:char-width", "pitfall:narrow-cast", "pitfall:boolean-array",
+  "pitfall:bounds-checks", "pitfall:null",
+  # JVMS corner cases (PLAN §9.3: byte-array loads; JVMS newarray: a negative length)
+  "corner:byte-array-load", "corner:negative-array-size",
+  # the ownership rules of docs/ownership.md section 6, each with an accept and a reject part (PLAN §9.3)
+  "rule:params-borrowed@accept", "rule:params-borrowed@reject",
+  "rule:fresh-allocations@accept", "rule:fresh-allocations@reject",
+  "rule:access-paths@accept", "rule:access-paths@reject",
+  "rule:merge-paths@accept", "rule:merge-paths@reject",
+  "rule:null-elements@accept", "rule:null-elements@reject",
+  "rule:nonnull-params@accept", "rule:nonnull-params@reject",
+  "rule:callee-models@accept", "rule:callee-models@reject",
+]
+# PLAN §9.3: every reason code is triggered by at least one reject part. The checker's four first, then the lifter's.
+reasons = [
+  "ALIAS_STORE", "ALIAS_RETURN", "AMBIGUOUS_PATH", "NULL_ELEMENTS",
+  "UNKNOWN_EXTERNAL", "UNSUPPORTED_INSN", "FLOAT", "INVOKEDYNAMIC", "EXCEPTION_HANDLER",
+]
+conformance = [
+  # narrow types: the instructions, then the conversions at a parameter and a result (as ofBool and toBool)
+  "i2b", "i2s", "i2c",
+  "ofByte", "ofShort", "ofChar", "toByte", "toShort", "toChar",
+  # loads and stores (zaload and zastore: baload and bastore on a boolean[], docs/naming.md "Arrays (M3)")
+  "iaload", "laload", "baload", "zaload", "caload", "saload", "aaload",
+  "iastore", "lastore", "bastore", "zastore", "castore", "sastore", "aastore",
+  "arraylength",
+  # null tests (ifnull, ifnonnull)
+  "isnull", "notnull",
+  # allocation: newarray by element type; multianewarray by leaf, two and three dimensions
+  "newarrayZ", "newarrayB", "newarrayC", "newarrayS", "newarrayI", "newarrayJ",
+  "multianewarrayZ", "multianewarrayB", "multianewarrayC", "multianewarrayS", "multianewarrayI", "multianewarrayJ",
+  "multianewarrayZ3", "multianewarrayB3", "multianewarrayC3", "multianewarrayS3", "multianewarrayI3", "multianewarrayJ3",
+]
+
+[M3.kotlin]
+# M3-S2, 2026-10-04 (decision "M3-S2", item 2). Checked under kotlinc only, as [M2.kotlin] is. What kotlinc writes for M3's
+# constructs, from two probes: the test writer's waiting Kotlin files built with --with-waiting, and one scratch file through
+# `achates fixtures build` and `javap -c`. Left out: MULTIANEWARRAY (Kotlin has no syntax for it: Array(n) { IntArray(m) } is
+# ANEWARRAY and a loop, refused with NULL_ELEMENTS); DUP_X2 and DUP2_X2 (kotlinc keeps a[i]++ and a[i] += v as values through
+# locals, int and long alike, and writes neither); the pitfall and corner tokens (the rule asks for a fixture of each, not one
+# under each compiler, as [M2.kotlin] says). Kept: the rules per verdict, because kotlinc's code for the same source has other
+# locals and the intrinsics (nonnull-params: Intrinsics.checkNotNull*, plan/M3.md), and the rules are judged on the bytecode. No
+# reasons (one reject part per code is [M3]'s) and no conformance (an operation is not compiled).
+compilers = ["kotlinc"]
+opcodes = [
+  "ACONST_NULL", "ALOAD", "ASTORE", "IFNULL", "IFNONNULL",
+  "NEWARRAY", "ANEWARRAY", "ARRAYLENGTH",
+  "IALOAD", "IASTORE", "LALOAD", "LASTORE", "BALOAD", "BASTORE",
+  "SALOAD", "SASTORE", "CALOAD", "CASTORE", "AALOAD", "AASTORE",
+  "I2B", "I2S", "I2C",
+  "ARETURN", "RETURN",
+]
+descriptors = [
+  "param:[I", "param:[J", "param:[B", "param:[S", "param:[C", "param:[Z", "param:[[I",
+  "param:B", "param:S", "param:C",
+  "return:[I", "return:B", "return:S", "return:C",
+]
+constructs = [
+  "tricky:narrow-compound",
+  "rule:params-borrowed@accept", "rule:params-borrowed@reject",
+  "rule:fresh-allocations@accept", "rule:fresh-allocations@reject",
+  "rule:access-paths@accept", "rule:access-paths@reject",
+  "rule:merge-paths@accept", "rule:merge-paths@reject",
+  "rule:null-elements@accept", "rule:null-elements@reject",
+  "rule:nonnull-params@accept", "rule:nonnull-params@reject",
+  "rule:callee-models@accept", "rule:callee-models@reject",
+]
+
+[M3.assembler]
+# M3-S2, 2026-10-04 (decision "M3-S2", item 1). IRREDUCIBLE_CFG is the one code that no Java or Kotlin source can make a compiler
+# write (an irreducible loop); java/spec/UnsupIrreducible.asm (M2) triggers it.
+compilers = ["assembler"]
+reasons = ["IRREDUCIBLE_CFG"]
+
+[M4]
+# M4-plan, 2026-10-05 (decision "M4-plan", item 6). What plan/M4.md and PLAN §7 add for javac and ECJ, so that the test writer names
+# tokens that exist; the earlier tables stay required. Opcodes: objects and fields, the instance calls, a fresh exception and its
+# String message (LDC:S), dup_x1 over a field store (catalog §1.10), the reference comparisons (identity, and null == a under javac),
+# checkcast and instanceof, monitors, and the statics of PLAN §7's two codes. Each must occur in a judged part, accepted or not, as
+# ANEWARRAY does in [M3]. No descriptors: a class type is a fixture's own, and the narrow ones are [M2]'s and [M3]'s. Reasons: the
+# codes the checker v2 adds (PLAN §7), and MONITOR and UNSUPPORTED_TYPE, which no entry before M4 triggers (decision "M3-S2", item 1;
+# plan/M4.md, "Carried from M3-S2").
+# M4-S2, 2026-10-06 (decision "M4-S2", items 1 and 2) added: DUP2_X1 (M4-T1a lifts every stack form, docs/ir-spec.md L2, and javac and
+# ECJ write it for a long field assigned or incremented as a value); not SWAP, which neither compiler wrote in a probe of 48 methods
+# (docs/notes/m4-s2-checkpoint.md section 1); the rule: tokens of docs/ownership.md section 6 that M4 adds (M4-T3a, with M4-T16c's
+# leaf rule inside type-classes and dispatch), each as accept and as reject, but monitors and statics as reject only (no M4 construct
+# accepts them, section 6); the ten operations of docs/naming.md "Fields (M4)" (M4-T1e), the Lean name without `Java.`, as [M3]'s.
+# Exceptions and Object.<init> have no operation (the IR drops the constructor, docs/ir-spec.md L33 and L35), so no stem.
+compilers = ["javac", "ecj"]
+opcodes = [
+  # objects and fields (DUP2_X1: a long field's value kept under its object, x.l = v and x.l++ as values)
+  "NEW", "GETFIELD", "PUTFIELD", "DUP_X1", "DUP2_X1",
+  # calls
+  "INVOKEVIRTUAL", "INVOKESPECIAL", "INVOKEINTERFACE",
+  # exceptions: a fresh one, its message
+  "ATHROW", "LDC:S",
+  # references compared
+  "IF_ACMPEQ", "IF_ACMPNE",
+  # casts and type tests
+  "CHECKCAST", "INSTANCEOF",
+  # monitors and statics
+  "MONITORENTER", "MONITOREXIT", "GETSTATIC", "PUTSTATIC",
+]
+constructs = [
+  # pitfalls (catalog §9, M4: object pitfalls, defensive copies and null)
+  "pitfall:defensive-copy",
+  # the ownership rules that M4 adds (docs/ownership.md section 6), each with an accept and a reject part
+  "rule:type-classes@accept", "rule:type-classes@reject",
+  "rule:field-nonnull@accept", "rule:field-nonnull@reject",
+  "rule:call-sites@accept", "rule:call-sites@reject",
+  "rule:summaries@accept", "rule:summaries@reject",
+  "rule:dispatch@accept", "rule:dispatch@reject",
+  "rule:identity@accept", "rule:identity@reject",
+  "rule:exceptions@accept", "rule:exceptions@reject",
+  "rule:records@accept", "rule:records@reject",
+  # the two with no accept in M4 (MONITOR; MUTABLE_STATIC and STATIC_ARRAY_WRITE until M5 reads constants)
+  "rule:monitors@reject", "rule:statics@reject",
+]
+reasons = [
+  "ALIAS_ARGS", "IDENTITY", "MONITOR", "MUTABLE_STATIC", "STATIC_ARRAY_WRITE", "NULLABLE_FIELD", "UNRESOLVED_DISPATCH", "UNSUPPORTED_TYPE",
+]
+conformance = [
+  # fields: int, long, an array or a class (one definition at each type, as aaload), then boolean, byte, short, char (D10)
+  "getfield", "getfieldZ", "getfieldB", "getfieldS", "getfieldC",
+  "putfield", "putfieldZ", "putfieldB", "putfieldS", "putfieldC",
+]
+
+[M4.kotlin]
+# M4-S2, 2026-10-06 (decision "M4-S2", item 2). Checked under kotlinc only, as [M3.kotlin] is. What kotlinc writes for M4's constructs,
+# from two probes (docs/notes/m4-s2-checkpoint.md section 1): the test writer's waiting Kotlin files built with --with-waiting, and
+# one scratch file of 28 functions (48 methods in its class files) through the pinned kotlinc and `javap -c`. Left out: DUP_X1,
+# DUP2_X1, DUP2 and SWAP (kotlinc keeps x.n++, x.l++ and x.l += v as values through locals, and an assignment is no expression; it
+# wrote `dup` only after `new`);
+# INSTANCEOF (kotlinc writes it for `is`, but the lifter refuses it under every compiler, UNSUPPORTED_INSN:instanceof, and the
+# catalog plans UnsupInstanceof for Java only: [M4] asks it of javac and ECJ); records (the catalog plans OwnRecord* for Java only);
+# the pitfall token, reasons and conformance, for [M3.kotlin]'s reasons. Kept: CHECKCAST, which M4 lifts when it cannot throw
+# (docs/ir-spec.md L36) and which kotlinc writes for `as` and for the rows of an Array<IntArray>, and the rules per verdict, which
+# are judged on kotlinc's bytecode (its accessors, its intrinsics and its object declarations for statics).
+compilers = ["kotlinc"]
+opcodes = [
+  "NEW", "GETFIELD", "PUTFIELD",
+  "INVOKEVIRTUAL", "INVOKESPECIAL", "INVOKEINTERFACE",
+  "ATHROW", "LDC:S",
+  "IF_ACMPEQ", "IF_ACMPNE",
+  "CHECKCAST",
+  "MONITORENTER", "MONITOREXIT", "GETSTATIC", "PUTSTATIC",
+]
+constructs = [
+  "rule:type-classes@accept", "rule:type-classes@reject",
+  "rule:field-nonnull@accept", "rule:field-nonnull@reject",
+  "rule:call-sites@accept", "rule:call-sites@reject",
+  "rule:summaries@accept", "rule:summaries@reject",
+  "rule:dispatch@accept", "rule:dispatch@reject",
+  "rule:identity@accept", "rule:identity@reject",
+  "rule:exceptions@accept", "rule:exceptions@reject",
+  "rule:monitors@reject", "rule:statics@reject",
+]
+
+[M5]
+# M5-plan, 2026-10-09 (decision "M5-plan", item 11). What plan/M5.md adds for javac and ECJ that M5-plan can name before the texts:
+# the accept of the statics rule (a read of an extracted constant, docs/ownership.md section 6, from M5-T1a; [M4] asks its reject)
+# and CLINIT_SIDE_EFFECT, the code of docs/ownership.md section 10's M5 row, which no entry before M5 triggers. No opcode: GETSTATIC
+# and PUTSTATIC are [M4]'s, and INVOKESTATIC is [M2]'s. M5-S2, 2026-10-09 (decision "M5-S2", item 4) added the conformance operations
+# of the JDK models, by M5-T2a's names (docs/naming.md, "JDK models", the column "Conformance op": 34 operations for 29 models; M5-F1a
+# writes their cases, after M5-T3). M5-T1a adds no code: every refusal of L38 uses a code that an earlier table or this one already
+# asks (docs/ir-spec.md, the codes of section 7: CLINIT_SIDE_EFFECT for the version, the names, the loader and the shared identities).
+compilers = ["javac", "ecj"]
+constructs = [
+  "rule:statics@accept",
+]
+reasons = [
+  "CLINIT_SIDE_EFFECT",
+]
+conformance = [
+  # System.arraycopy, one operation per element type (one polymorphic model)
+  "jdk_arraycopy_i", "jdk_arraycopy_j", "jdk_arraycopy_b", "jdk_arraycopy_s", "jdk_arraycopy_c", "jdk_arraycopy_z",
+  # Math, int and long
+  "jdk_math_abs_i", "jdk_math_abs_j", "jdk_math_min_i", "jdk_math_min_j", "jdk_math_max_i", "jdk_math_max_j",
+  # Integer and Long: the bit counts and the rotations
+  "jdk_integer_nlz", "jdk_integer_ntz", "jdk_integer_bitcount", "jdk_integer_rotl", "jdk_integer_rotr",
+  "jdk_long_nlz", "jdk_long_ntz", "jdk_long_bitcount", "jdk_long_rotl", "jdk_long_rotr",
+  # java.util.Arrays: the whole-array fill and copyOf, one operation per element type
+  "jdk_arrays_fill_i", "jdk_arrays_fill_j", "jdk_arrays_fill_b", "jdk_arrays_fill_s", "jdk_arrays_fill_c", "jdk_arrays_fill_z",
+  "jdk_arrays_copyof_i", "jdk_arrays_copyof_j", "jdk_arrays_copyof_b", "jdk_arrays_copyof_s", "jdk_arrays_copyof_c", "jdk_arrays_copyof_z",
+]
+
+[M5.kotlin]
+# M5-S2, 2026-10-09 (decision "M5-S2", item 4). Checked under kotlinc only, as [M4.kotlin] is. What kotlinc writes for task 1's
+# tables, from one probe of the pinned kotlinc (2.4.20, the fixture flags) and `javap -c -p` (docs/notes/m5-s2-checkpoint.md,
+# section 4): a top-level `val` table, with and without @JvmField, is a static final field of the file's facade class `<File>Kt`,
+# which is final, extends Object and declares no interface, and whose `<clinit>` is straight-line code of L38.3's list (newarray,
+# anewarray of an array type, the stores, iconst, bipush, ldc2_w of a long, astore/aload, putstatic). So kotlinc's reads of such a
+# table are the accept of the statics rule. A companion's or an `object`'s table is set in a `<clinit>` that first runs `new` and
+# `invokespecial` of the companion or the object, outside L38.3, so its reads are refused (CLINIT_SIDE_EFFECT): that reject is
+# [M4.kotlin]'s token. Left out: reasons and conformance, for [M3.kotlin]'s reasons; the JDK models (no rule token: their Kotlin twins
+# are judged by their headers like any other part).
+compilers = ["kotlinc"]
+constructs = [
+  "rule:statics@accept",
+]
+
+[M5.assembler]
+# M5-T1-f1, step 0c, 2026-10-10 (decision "M5-T1-f1, the person's code for version 50", item 7; plan change 4). VERIFIER_CHOICE, the
+# code PLAN §7 gives a class whose verification the JVMS leaves to the JVM, needs a class file of major version 50, and with the
+# fixture flags the pinned javac, ECJ and kotlinc write none; java/spec/VerifierChoice*.asm (step 0b) trigger it. Checked under the
+# assembler only, as [M3.assembler] is. If M5-T1-f1 is carried past M5, the table moves to the milestone STATUS.md names then.
+compilers = ["assembler"]
+reasons = ["VERIFIER_CHOICE"]
+
+[M6]
+# M6-plan, 2026-10-13 (decision "M6-plan", item 10), copied at M6-S1, 2026-10-18 (decision "M6-S1", item 4; plan/M6-tasks.md,
+# "The coverage tables at the switch", "Copied at M6-S1"). What plan/M6.md adds for javac and ECJ. A closed class tree by the class
+# file (KS1 reads PermittedSubclasses, which javac and ECJ write for a sealed class): tricky:sealed-class, a test or a narrowing over
+# one; its rule is section 3's type rule (docs/ownership.md 3.1), already [M4]'s rule:type-classes. KD4's refusal reads every class:
+# rule:object-methods (M6-T3a's text), a refusal, so @reject only. The unsigned rows' conformance operations are M6-T2a's names
+# (docs/naming.md, "Unsigned boundaries and external rows", on its branch): seven JDK rows and seven of the standard library; a row
+# that M6-T2d's listing drops leaves the list when M6-T2a merges. OBJECT_METHOD joins `reasons` with M6-T3a-f2 (docs/fixture-format.md
+# 6.1 lacks it until then, and a code outside 6.1 makes this file unreadable). INSTANCEOF and CHECKCAST are [M4]'s already.
+compilers = ["javac", "ecj"]
+constructs = ["tricky:sealed-class", "rule:type-classes@accept", "rule:type-classes@reject", "rule:object-methods@reject"]
+conformance = [
+  "jdk_integer_divide_unsigned", "jdk_integer_remainder_unsigned", "jdk_integer_compare_unsigned", "jdk_integer_to_unsigned_long",
+  "jdk_long_divide_unsigned", "jdk_long_remainder_unsigned", "jdk_long_compare_unsigned",
+  "kotlin_uint_constructor", "kotlin_ulong_constructor", "kotlin_ubyte_constructor", "kotlin_ushort_constructor",
+  "kotlin_intrinsics_compare_i", "kotlin_uint_compare", "kotlin_ulong_compare",
+]
+
+[M6.kotlin]
+# M6-plan, 2026-10-13, copied at M6-S1. Checked under kotlinc only, as [M5.kotlin] is. What kotlinc writes for M6's constructs:
+# docs/notes/m6-plan.md, section 2. INSTANCEOF is new for kotlinc ([M4.kotlin] left it out while the lifter refused it).
+# tricky:unsigned-range: decision "M6-T2a-r2" (KU1's in-place ranges and loops). The rule tokens are the texts' rule names (at the
+# switch "a text that names a rule differently renames its token"): nullable values are rule:nonnull-params and rule:field-nonnull
+# (M6-T1a), a companion's constants rule:statics (KD2, L38.3), default arguments rule:callee-models (KD3), a closed class tree
+# rule:type-classes (section 3.1), and KD4's refusal rule:object-methods. All but the last are [M4.kotlin]'s or [M5.kotlin]'s
+# already, so M6's own asks are the tricky tokens and rule:object-methods.
+compilers = ["kotlinc"]
+opcodes = ["INSTANCEOF"]
+constructs = [
+  "tricky:elvis", "tricky:safe-call", "tricky:bang-bang", "tricky:let-apply-also",
+  "tricky:default-args", "tricky:named-args", "tricky:companion",
+  "tricky:unsigned-arith", "tricky:unsigned-divrem", "tricky:unsigned-compare", "tricky:unsigned-conv", "tricky:unsigned-shift",
+  "tricky:unsigned-range",
+  "tricky:data-copy", "tricky:data-components",
+  "tricky:sealed-when", "tricky:sealed-when-else",
+  "rule:nonnull-params@accept", "rule:nonnull-params@reject", "rule:field-nonnull@accept", "rule:field-nonnull@reject",
+  "rule:statics@accept", "rule:callee-models@accept",
+  "rule:type-classes@accept", "rule:type-classes@reject",
+  "rule:object-methods@reject",
+]

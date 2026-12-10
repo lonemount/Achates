@@ -1,0 +1,98 @@
+# C1-S4: tools/headers4.py reads the 14 files' headers and their manifest, evidence, IR and Lean goldens; tools/records4.py the IR and
+# manifest goldens against expected/records.tsv; tools/facts4.py the class files of the 19 builds (build/fixtures, which a declared
+# fixture brings into the proof's copy) through javap; tools/Load.java the assembler builds' class files on the JVM alone; check 5 runs
+# the CLI (`fixtures build --root`, `extract`, `check`, `evidence --root`) on probes/Variants4.asm in a scratch root that holds a copy of
+# versions.toml and lean/lean-toolchain. --deep runs `fixtures golden --no-cache` and `evidence` on the 14 files.
+cli
+path versions.toml
+path lean/lean-toolchain
+fixture tests/fixtures/java/ownership/OwnStaticRowStored.java
+output ir javac tests/fixtures/java/ownership/OwnStaticRowStored.java
+output manifest javac tests/fixtures/java/ownership/OwnStaticRowStored.java
+output lean javac tests/fixtures/java/ownership/OwnStaticRowStored.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnStaticRowStored.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnStaticRowStored.java
+output manifest ecj tests/fixtures/java/ownership/OwnStaticRowStored.java
+output lean ecj tests/fixtures/java/ownership/OwnStaticRowStored.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnStaticRowStored.evidence.json
+fixture tests/fixtures/java/ownership/OwnStaticTablePassedToReader.java
+output ir javac tests/fixtures/java/ownership/OwnStaticTablePassedToReader.java
+output manifest javac tests/fixtures/java/ownership/OwnStaticTablePassedToReader.java
+output lean javac tests/fixtures/java/ownership/OwnStaticTablePassedToReader.java
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnStaticTablePassedToReader.evidence.json
+output ir ecj tests/fixtures/java/ownership/OwnStaticTablePassedToReader.java
+output manifest ecj tests/fixtures/java/ownership/OwnStaticTablePassedToReader.java
+output lean ecj tests/fixtures/java/ownership/OwnStaticTablePassedToReader.java
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnStaticTablePassedToReader.evidence.json
+fixture tests/fixtures/java/spec/JdkArraycopyObjectOperand.java
+output ir javac tests/fixtures/java/spec/JdkArraycopyObjectOperand.java
+output manifest javac tests/fixtures/java/spec/JdkArraycopyObjectOperand.java
+output lean javac tests/fixtures/java/spec/JdkArraycopyObjectOperand.java
+path tests/fixtures/expected/evidence/javac/java/spec/JdkArraycopyObjectOperand.evidence.json
+output ir ecj tests/fixtures/java/spec/JdkArraycopyObjectOperand.java
+output manifest ecj tests/fixtures/java/spec/JdkArraycopyObjectOperand.java
+output lean ecj tests/fixtures/java/spec/JdkArraycopyObjectOperand.java
+path tests/fixtures/expected/evidence/ecj/java/spec/JdkArraycopyObjectOperand.evidence.json
+fixture tests/fixtures/java/spec/StaticJdkSuper.java
+output ir javac tests/fixtures/java/spec/StaticJdkSuper.java
+output manifest javac tests/fixtures/java/spec/StaticJdkSuper.java
+output lean javac tests/fixtures/java/spec/StaticJdkSuper.java
+path tests/fixtures/expected/evidence/javac/java/spec/StaticJdkSuper.evidence.json
+output ir ecj tests/fixtures/java/spec/StaticJdkSuper.java
+output manifest ecj tests/fixtures/java/spec/StaticJdkSuper.java
+output lean ecj tests/fixtures/java/spec/StaticJdkSuper.java
+path tests/fixtures/expected/evidence/ecj/java/spec/StaticJdkSuper.evidence.json
+fixture tests/fixtures/java/spec/StaticTableUnreadAlias.java
+output ir javac tests/fixtures/java/spec/StaticTableUnreadAlias.java
+output manifest javac tests/fixtures/java/spec/StaticTableUnreadAlias.java
+output lean javac tests/fixtures/java/spec/StaticTableUnreadAlias.java
+path tests/fixtures/expected/evidence/javac/java/spec/StaticTableUnreadAlias.evidence.json
+output ir ecj tests/fixtures/java/spec/StaticTableUnreadAlias.java
+output manifest ecj tests/fixtures/java/spec/StaticTableUnreadAlias.java
+output lean ecj tests/fixtures/java/spec/StaticTableUnreadAlias.java
+path tests/fixtures/expected/evidence/ecj/java/spec/StaticTableUnreadAlias.evidence.json
+fixture tests/fixtures/java/spec/StaticClinitHandler.asm
+output ir assembler tests/fixtures/java/spec/StaticClinitHandler.asm
+output manifest assembler tests/fixtures/java/spec/StaticClinitHandler.asm
+output lean assembler tests/fixtures/java/spec/StaticClinitHandler.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/StaticClinitHandler.evidence.json
+fixture tests/fixtures/java/spec/StaticClinitSecond.asm
+output ir assembler tests/fixtures/java/spec/StaticClinitSecond.asm
+output manifest assembler tests/fixtures/java/spec/StaticClinitSecond.asm
+output lean assembler tests/fixtures/java/spec/StaticClinitSecond.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/StaticClinitSecond.evidence.json
+fixture tests/fixtures/java/spec/StaticLoaderReuse.asm
+output ir assembler tests/fixtures/java/spec/StaticLoaderReuse.asm
+output manifest assembler tests/fixtures/java/spec/StaticLoaderReuse.asm
+output lean assembler tests/fixtures/java/spec/StaticLoaderReuse.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/StaticLoaderReuse.evidence.json
+fixture tests/fixtures/java/spec/StaticWriterUncalled.asm
+output ir assembler tests/fixtures/java/spec/StaticWriterUncalled.asm
+output manifest assembler tests/fixtures/java/spec/StaticWriterUncalled.asm
+output lean assembler tests/fixtures/java/spec/StaticWriterUncalled.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/StaticWriterUncalled.evidence.json
+fixture tests/fixtures/java/spec/StaticWriterViaSubclass.asm
+output ir assembler tests/fixtures/java/spec/StaticWriterViaSubclass.asm
+output manifest assembler tests/fixtures/java/spec/StaticWriterViaSubclass.asm
+output lean assembler tests/fixtures/java/spec/StaticWriterViaSubclass.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/StaticWriterViaSubclass.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnStaticRowStored.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnStaticRowStored.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnStaticRowStored.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnStaticRowStored.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnStaticRowStored.evidence.json
+fixture tests/fixtures/kotlin/ownership/OwnStaticTablePassedToReader.kt
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnStaticTablePassedToReader.kt
+output manifest kotlinc tests/fixtures/kotlin/ownership/OwnStaticTablePassedToReader.kt
+output lean kotlinc tests/fixtures/kotlin/ownership/OwnStaticTablePassedToReader.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnStaticTablePassedToReader.evidence.json
+fixture tests/fixtures/kotlin/spec/JdkArraycopyObjectOperand.kt
+output ir kotlinc tests/fixtures/kotlin/spec/JdkArraycopyObjectOperand.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/JdkArraycopyObjectOperand.kt
+output lean kotlinc tests/fixtures/kotlin/spec/JdkArraycopyObjectOperand.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/JdkArraycopyObjectOperand.evidence.json
+fixture tests/fixtures/kotlin/spec/StaticTableUnreadAlias.kt
+output ir kotlinc tests/fixtures/kotlin/spec/StaticTableUnreadAlias.kt
+output manifest kotlinc tests/fixtures/kotlin/spec/StaticTableUnreadAlias.kt
+output lean kotlinc tests/fixtures/kotlin/spec/StaticTableUnreadAlias.kt
+path tests/fixtures/expected/evidence/kotlinc/kotlin/spec/StaticTableUnreadAlias.evidence.json

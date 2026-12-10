@@ -1,0 +1,25 @@
+| Command | First wall s | First result | After repair wall s | After repair |
+| --- | ---: | --- | ---: | --- |
+| `M12-T5a` | 2.854 | FAIL | 2.872 | pass |
+| `M12-T5a-deep` | 16.972 | FAIL | 16.671 | pass |
+| `C1-S4` | 5.069 | pass | — | — |
+| `M1-S1` | 11.198 | pass | — | — |
+| `M1-T6` | 13.748 | pass | — | — |
+| `M12-F1` | 0.023 | pass | — | — |
+| `M12-T4` | 19.675 | pass | — | — |
+| `M2-T3b` | 11.839 | pass | — | — |
+| `M2-T6a` | 10.958 | pass | — | — |
+| `M3-D2spike` | 16.425 | pass | — | — |
+| `M3-S1` | 9.100 | pass | — | — |
+| `M3-T4a` | 30.004 | pass | — | — |
+| `M4-T4a` | 14.933 | pass | — | — |
+| `M5-F3a` | 8.950 | pass | — | — |
+| `M5-F3b` | 19.625 | pass | — | — |
+| `M5-F4` | 4.063 | pass | — | — |
+| `M6-F2` | 10.331 | pass | — | — |
+| `M6-F5` | 13.071 | pass | — | — |
+| `M6-F7` | 7.615 | pass | — | — |
+| `M6-G3` | 22.650 | pass | — | — |
+| `M6-T2c` | 10.383 | pass | — | — |
+| `M6-T4e` | 12.446 | pass | — | — |
+| `proofs` | 18.242 | FAIL | 18.232 | FAIL |

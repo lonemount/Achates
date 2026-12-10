@@ -1,0 +1,13 @@
+diff --git a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+--- a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
++++ b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+@@ -132,7 +132,8 @@ public final class MetadataFacts {
+             Candidate fact = unique(fieldCandidates.get(signature));
+             Type type = Type.getType(field.desc);
+             if (fact != null && matchesType(fact.result(), type.getDescriptor())) {
+-                fields.put(signature, widen(Flags.NONE, fact.result(), type));
++                Flags placed = widen(Flags.NONE, fact.result(), type);
++                fields.put(signature, new Flags(false, placed.unsigned()));
+             }
+         }
+         return new MetadataFacts(cls.name, methods, fields);

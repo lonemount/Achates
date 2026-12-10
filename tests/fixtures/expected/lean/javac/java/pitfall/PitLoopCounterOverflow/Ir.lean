@@ -1,0 +1,46 @@
+import AchatesExec.Sem
+
+-- Generated from IR achates-ir/0.1; design m12-t1 sections 1 and 7.
+set_option maxRecDepth 16384
+
+namespace Ir
+
+def «#method0» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLoopCounterOverflow#countInclusive(III)I", params := [{ name := "start", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "end", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "limit", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "c", ty := .I }, { name := "i", ty := .I }, { name := "s0", ty := .I }, { name := "s1", ty := .I }], body := [(.assign "c" (.const .I "0") false), (.assign "i" (.load (.local "start")) false), (.loop 0 [(.ite (.cmp "icmpgt" (.load (.local "i")) (.load (.local "end"))) [(.brk 0)] []), (.ite (.cmp "icmpge" (.load (.local "c")) (.load (.local "limit"))) [(.brk 0)] []), (.assign "c" (.binop "iadd" (.load (.local "c")) (.const .I "1")) false), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.assign "s0" (.binop "imul" (.load (.local "c")) (.const .I "1000")) false), (.ite (.cmp "icmpge" (.load (.local "i")) (.load (.local "start"))) [(.assign "s1" (.const .I "0") false)] [(.assign "s1" (.const .I "1") false)]), (.ret (some (.binop "iadd" (.load (.local "s0")) (.load (.local "s1")))))], outlines := [] })
+
+def «#method1» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLoopCounterOverflow#downFrom(II)I", params := [{ name := "start", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "count", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "c", ty := .I }, { name := "i", ty := .I }], body := [(.assign "c" (.const .I "0") false), (.assign "i" (.load (.local "start")) false), (.loop 0 [(.ite (.cmp "icmpge" (.load (.local "c")) (.load (.local "count"))) [(.brk 0)] []), (.ite (.cmp "icmplt" (.load (.local "i")) (.load (.local "start"))) [(.assign "c" (.binop "iadd" (.load (.local "c")) (.const .I "100")) false)] []), (.assign "c" (.binop "iadd" (.load (.local "c")) (.const .I "1")) false), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "-1")) false)]), (.ret (some (.load (.local "c"))))], outlines := [] })
+
+def «#method2» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLoopCounterOverflow#lastValue(II)I", params := [{ name := "start", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "count", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "i", ty := .I }, { name := "k", ty := .I }], body := [(.assign "i" (.load (.local "start")) false), (.assign "k" (.const .I "0") false), (.loop 0 [(.ite (.cmp "icmpge" (.load (.local "k")) (.load (.local "count"))) [(.brk 0)] []), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.ret (some (.load (.local "i"))))], outlines := [] })
+
+def «#method3» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLoopCounterOverflow#lessThanSum(II)I", params := [{ name := "start", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "count", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "c", ty := .I }, { name := "i", ty := .I }], body := [(.assign "c" (.const .I "0") false), (.assign "i" (.load (.local "start")) false), (.loop 0 [(.ite (.cmp "icmpge" (.load (.local "i")) (.binop "iadd" (.load (.local "start")) (.load (.local "count")))) [(.brk 0)] []), (.assign "c" (.binop "iadd" (.load (.local "c")) (.const .I "1")) false), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false)]), (.ret (some (.load (.local "c"))))], outlines := [] })
+
+def «#method4» : _root_.Sem.Ir.MethodRecord :=
+  (.lifted { id := "pitfall.PitLoopCounterOverflow#sumFrom(II)I", params := [{ name := "start", ty := .I, nullable := false, unsigned := false, kind := .ordinary }, { name := "count", ty := .I, nullable := false, unsigned := false, kind := .ordinary }], ret := { ty := .I, nullable := false, unsigned := false }, locals := [{ name := "s", ty := .I }, { name := "i", ty := .I }, { name := "k", ty := .I }], body := [(.assign "s" (.const .I "0") false), (.assign "i" (.load (.local "start")) false), (.assign "k" (.const .I "0") false), (.loop 0 [(.ite (.cmp "icmpge" (.load (.local "k")) (.load (.local "count"))) [(.brk 0)] []), (.assign "s" (.binop "iadd" (.load (.local "s")) (.load (.local "i"))) false), (.assign "i" (.binop "iadd" (.load (.local "i")) (.const .I "1")) false), (.assign "k" (.binop "iadd" (.load (.local "k")) (.const .I "1")) false)]), (.ret (some (.load (.local "s"))))], outlines := [] })
+
+def doc : _root_.Sem.Ir.Doc := {
+  methods := [«#method0», «#method1», «#method2», «#method3», «#method4»]
+  classes := []
+  constants := []
+}
+
+def sha256 : _root_.String := "f606b55773da63391d8f5ad851e50fd21536396b3554b404cdbc1e5339c112c4"
+
+def entries : _root_.List (_root_.String × _root_.List _root_.Nat × _root_.List _root_.Sem.Word) :=
+  _root_.List.flatten [ []
+
+  , [("pitfall.PitLoopCounterOverflow#countInclusive(III)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLoopCounterOverflow#downFrom(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLoopCounterOverflow#lastValue(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLoopCounterOverflow#lessThanSum(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  , [("pitfall.PitLoopCounterOverflow#sumFrom(II)I", [], [.clinitOk, .noStackOverflow, .noOom])]
+
+  ]
+
+end Ir

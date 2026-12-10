@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: ownership.CodeFailure#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExnAppSetsField#check(I)I at=8 line=22
+-- model: user supplies receiver, types, reads and writes

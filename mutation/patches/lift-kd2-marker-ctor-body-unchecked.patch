@@ -1,0 +1,22 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+@@ -165,16 +165,8 @@
+         boolean plain = false;
+         boolean marker = false;
+         for (MethodNode m : constructors) {
+-            if (!m.tryCatchBlocks.isEmpty()) return false;
+-            Code code;
+-            try { code = Code.readInitializer(id, known.bytes(), m); }
+-            catch (LiftFailure failure) { if (failure.internal()) throw failure; return false; }
+-            if (code.handlerPc >= 0 || code.size() != 3 || !(code.insns[0] instanceof VarInsnNode load)
+-                    || load.getOpcode() != Opcodes.ALOAD || load.var != 0 || code.insns[2].getOpcode() != Opcodes.RETURN
+-                    || !(code.insns[1] instanceof MethodInsnNode call) || call.getOpcode() != Opcodes.INVOKESPECIAL
+-                    || !call.name.equals("<init>") || !call.desc.equals("()V") || call.itf) return false;
+-            if (m.desc.equals("()V") && call.owner.equals(World.OBJECT) && !plain) plain = true;
+-            else if (m.desc.equals(Markers.CONSTRUCTOR) && call.owner.equals(c.name) && !marker) marker = true;
++            if (m.desc.equals("()V") && !plain) plain = true;
++            else if (m.desc.equals(Markers.CONSTRUCTOR) && !marker) marker = true;
+             else return false;
+         }
+         return plain && marker;

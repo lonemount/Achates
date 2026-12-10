@@ -1,0 +1,37 @@
+# The syntax of a bound with elem (docs/fixture-format.md 9.2), through `achates fixtures lint`: <name> | <verdict> | <bound> | <want>
+# (ok, or the error code of the line). Each case is a header-only listing of a scratch root, never built. A REJECT case carries
+# `reason: UNSUPPORTED_INSN:foo` and `evidence: none`.
+ok-elem      | ACCEPT | elem(a) in -2..40                                        | ok
+ok-pos       | ACCEPT | elem(#0) in 0..65535                                     | ok
+ok-three     | ACCEPT | elem(a) in -2..40, len(a) in 0..4, n in 1..2             | ok
+ok-dollar    | ACCEPT | elem($this$f) in 0..1                                    | ok
+ok-named     | ACCEPT | elem(elem) in 0..1                                       | ok
+ok-scalar    | ACCEPT | elem in 0..1                                             | ok
+ok-lenname   | ACCEPT | elem(len) in -1..1                                       | ok
+ok-long      | ACCEPT | elem(a) in -9223372036854775808..9223372036854775807     | ok
+ok-one       | ACCEPT | elem(_x9) in 5..5                                        | ok
+ok-bigpos    | ACCEPT | elem(#1234567) in 0..1                                   | ok
+ok-neglo     | ACCEPT | elem(a) in -5..-1                                        | ok
+e-empty      | ACCEPT | elem() in 0..1                                           | bad-bound
+e-negpos     | ACCEPT | elem(#-1) in 0..1                                        | bad-bound
+e-digit      | ACCEPT | elem(1) in 0..1                                          | bad-bound
+e-open       | ACCEPT | elem(a in 0..1                                           | bad-bound
+e-close      | ACCEPT | elem(a)) in 0..1                                         | bad-bound
+e-space      | ACCEPT | elem( a) in 0..1                                         | bad-bound
+e-space2     | ACCEPT | elem (a) in 0..1                                         | bad-bound
+e-inlen      | ACCEPT | elem(len(a)) in 0..1                                     | bad-bound
+e-lenof      | ACCEPT | len(elem(a)) in 0..1                                     | bad-bound
+e-twice      | ACCEPT | elem(elem(a)) in 0..1                                    | bad-bound
+e-upper      | ACCEPT | ELEM(a) in 0..1                                          | bad-bound
+e-dot        | ACCEPT | elem(a.b) in 0..1                                        | bad-bound
+e-hex        | ACCEPT | elem(#0x1) in 0..1                                       | bad-bound
+e-order      | ACCEPT | elem(a) in 40..-2                                        | bad-bound
+e-over       | ACCEPT | elem(a) in 0..9223372036854775808                        | bad-bound
+e-under      | ACCEPT | elem(a) in -9223372036854775809..0                       | bad-bound
+e-nospace    | ACCEPT | elem(a)in 0..1                                           | bad-bound
+e-dots       | ACCEPT | elem(a) in 0 .. 1                                        | bad-bound
+e-plus       | ACCEPT | elem(a) in +1..2                                         | bad-bound
+e-plural     | ACCEPT | elems(a) in 0..1                                         | bad-bound
+e-lenneg     | ACCEPT | len(a) in -1..2                                          | bad-bound
+r-elem       | REJECT | elem(a) in -2..40                                        | bound-on-reject
+r-pos        | REJECT | elem(#0) in 0..1                                         | bound-on-reject

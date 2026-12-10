@@ -1,0 +1,12 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+index 2a03ce76..4a86ceda 100644
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1005,6 +1005,7 @@ final class Translator {
+         steps.add(new Step(Doc.Piece.call("let " + binder + " ← ", callee.fn(), args.toString()), line));
+         if (heap.resolved(s)) {
+             for (int j = 0; j < writes.size(); j++) {
++                if (!ctor && (callee.method().hasReceiver() && writes.get(j) == 0)) continue;
+                 Ir.Expr arg = call.args().get(writes.get(j));
+                 if (arg instanceof Ir.Load l && l.place() instanceof Ir.LocalPlace p) writeBack(s, p.name(), wbs.get(j), steps, line);
+             }

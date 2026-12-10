@@ -1,0 +1,25 @@
+ACCEPT  review.ABox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.ABox#<init>([I[I)V  reads=["a","b"] writes=["a"] ret=fresh - callees=0
+ACCEPT  review.ABox#fill([I)V  reads=["a"] writes=["this","a"] ret=void - callees=0
+ACCEPT  review.ACell#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.AFrame#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.ANode#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.ANode#ping(Lreview/ANode;I)V  reads=["this"] writes=["o"] ret=void - callees=1
+ACCEPT  review.ANode#pong(Lreview/ANode;I)V  reads=["o"] writes=["this"] ret=void - callees=1
+ACCEPT  review.AOuter#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.ShareArgs#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.ShareArgs#argAssign(Lreview/ABox;)V  ALIAS_ARGS@72
+REJECT  review.ShareArgs#callW([I)V  ALIAS_ARGS@76
+ACCEPT  review.ShareArgs#copy([I[I)V  reads=["a","c"] writes=["a"] ret=void - callees=0
+REJECT  review.ShareArgs#ctorArgs([I)I  ALIAS_ARGS@79
+REJECT  review.ShareArgs#deep(Lreview/ACell;)V  ALIAS_ARGS@73
+REJECT  review.ShareArgs#freshTwice()V  ALIAS_ARGS@78
+REJECT  review.ShareArgs#pingSelf(Lreview/ANode;)V  ALIAS_ARGS@77
+REJECT  review.ShareArgs#sameRowVar(Lreview/ACell;II)V  ALIAS_ARGS@74
+REJECT  review.ShareArgs#sameTwo(Lreview/AOuter;)V  ALIAS_ARGS@75
+REJECT  review.ShareArgs#selfFill(Lreview/ABox;)V  ALIAS_ARGS@71
+ACCEPT  review.ShareArgs#twoLevels(Lreview/AOuter;Lreview/AOuter;)V  reads=["o","p"] writes=["o"] ret=void - callees=0
+ACCEPT  review.ShareArgs#wEv([I[II)V  reads=["a","b"] writes=["a","b"] ret=void - callees=1
+ACCEPT  review.ShareArgs#wOd([I[II)V  reads=["a","b"] writes=["a","b"] ret=void - callees=1
+ACCEPT  review.ShareArgsDriver#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.ShareArgsDriver#run()V  UNKNOWN_EXTERNAL:review.ShareArgs#selfFill(Lreview/ABox;)V@84, UNKNOWN_EXTERNAL:review.ShareArgs#argAssign(Lreview/ABox;)V@85, UNKNOWN_EXTERNAL:review.ShareArgs#deep(Lreview/ACell;)V@86, UNKNOWN_EXTERNAL:review.ShareArgs#sameRowVar(Lreview/ACell;II)V@87, UNKNOWN_EXTERNAL:review.ShareArgs#sameTwo(Lreview/AOuter;)V@88, UNKNOWN_EXTERNAL:review.ShareArgs#callW([I)V@89, UNKNOWN_EXTERNAL:review.ShareArgs#pingSelf(Lreview/ANode;)V@90, UNKNOWN_EXTERNAL:review.ShareArgs#freshTwice()V@91, UNKNOWN_EXTERNAL:review.ShareArgs#ctorArgs([I)I@92

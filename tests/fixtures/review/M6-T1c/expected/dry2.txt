@@ -1,0 +1,444 @@
+=== fx/kotlinc/review/M4/KAccepts
+  refused by the lifter, no slot: review.KAPt#equals(Ljava/lang/Object;)Z [UNSUPPORTED_TYPE,UNSUPPORTED_INSN] p0:nullable
+  set: review.KAcceptsKt#safeCall(Lreview/KABox;)I b nullable
+  set: review.KAcceptsKt#bang(Lreview/KABox;)I b nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 42 method(s), 9 refused
+  42 methods in the document, 2 flags set, 0 verdicts move
+=== fx/kotlinc/review/M4/KRejects
+  refused by the lifter, no slot: review.KRPair#equals(Ljava/lang/Object;)Z [UNSUPPORTED_TYPE,UNSUPPORTED_INSN] p0:nullable
+  set: review.KRHold#getP()Lreview/KRPt; ret nullable
+  set: review.KRHold#setP(Lreview/KRPt;)V _set___ nullable
+  set: review.KRHold.p field nullable
+  set: review.KRejectsKt#elvis(Lreview/KRBox;)I b nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 44 method(s), 9 refused
+  moves: review.KRHold#<init>()V
+     today:   REJECTED NULLABLE_FIELD@38
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  44 methods in the document, 4 flags set, 1 verdicts move
+=== fx/kotlinc/review/M4/KShare
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 18 method(s), 1 refused
+  18 methods in the document, 0 flags set, 0 verdicts move
+=== fx/kotlinc/review/M4-T3a/ValueInitLeak
+  set: review.Wrap.pt field nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 3 method(s), 0 refused
+  moves: review.Wrap#<init>()V
+     today:   REJECTED NULLABLE_FIELD@19
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  3 methods in the document, 1 flags set, 1 verdicts move
+=== fx/kotlinc/review/M4-T3a/ValueInitOrder
+  set: review.Wrap.pt field nullable
+  set: review.Wrap.late field nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 7 method(s), 0 refused
+  moves: review.Late#<init>()V
+     today:   REJECTED UNKNOWN_EXTERNAL@35:review.Wrap#<init>()V
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Wrap#<init>()V
+     today:   REJECTED NULLABLE_FIELD@22
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  7 methods in the document, 2 flags set, 2 verdicts move
+=== fx/kotlinc/review/M3-T4b/Arrs
+  set: review.ArrsKt#sizeOrNeg([I)I a nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 11 method(s), 1 refused
+  11 methods in the document, 1 flags set, 0 verdicts move
+=== fx/kotlinc/review/M3-T1c/Kt
+  set: KtKt#firstOrNeg([I)I a nullable
+  set: KtKt#lenOrZero([I)I a nullable
+  set: KtKt#bang([I)I a nullable
+  set: KtKt#elvisChain([I[I)I a nullable
+  set: KtKt#elvisChain([I[I)I b nullable
+  set: KtKt#whenNull([I)I a nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 15 method(s), 0 refused
+  15 methods in the document, 6 flags set, 0 verdicts move
+=== fx/kotlinc/review/M3-T1a/Intrinsics
+  set: review.IntrinsicsKt#size([I)I a nullable
+  set: review.IntrinsicsKt#maybe([I)I a nullable
+  set: review.IntrinsicsKt#firstOrNull([I)I a nullable
+  set: review.IntrinsicsKt#whenNull([I)I a nullable
+  set: review.IntrinsicsKt#letSize([I)I a nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 29 method(s), 5 refused
+  29 methods in the document, 5 flags set, 0 verdicts move
+=== k/M6-T1a/Probe1
+  refused by the lifter, no slot: review.D#equals(Ljava/lang/Object;)Z [UNSUPPORTED_TYPE,UNSUPPORTED_INSN,UNKNOWN_EXTERNAL] p0:nullable
+  refused by the lifter, no slot: review.K$Companion#getCw()[I [UNKNOWN_EXTERNAL] ret:nullable
+  refused by the lifter, no slot: review.K#<init>([I[I)V [INVOKEDYNAMIC,UNKNOWN_EXTERNAL,UNSUPPORTED_TYPE] p0:nullable,p1:nullable
+  refused by the lifter, no slot: review.K#getLz()[I [UNSUPPORTED_TYPE,UNKNOWN_EXTERNAL] ret:nullable
+  refused by the lifter, no slot: review.Probe1Kt#genericNN(Ljava/lang/Object;)Ljava/lang/Object; [UNSUPPORTED_TYPE] p0:nullable,ret:nullable
+  set: review.Box#getA()[I ret nullable
+  set: review.Box#constructor-impl([I)[I a nullable
+  set: review.Box.a field nullable
+  set: review.D#<init>([II)V a nullable
+  set: review.D#getA()[I ret nullable
+  set: review.D#component1()[I ret nullable
+  set: review.D#copy([II)Lreview/D; a nullable
+  set: review.D.a field nullable
+  set: review.Dflt#<init>([I)V a nullable
+  set: review.Dflt#getA()[I ret nullable
+  set: review.Dflt.a field nullable
+  set: review.E#getA()[I ret nullable
+  set: review.E.a field nullable
+  set: review.I#f([I)I a nullable
+  set: review.K$Companion#cf([I)I a nullable
+  set: review.K$In#getQ()[I ret nullable
+  set: review.K$In.q field nullable
+  set: review.K#getA()[I ret nullable
+  set: review.K#getW()[I ret nullable
+  set: review.K#setW([I)V _set___ nullable
+  set: review.K#m([I)[I x nullable
+  set: review.K#m([I)[I ret nullable
+  set: review.K.a field nullable
+  set: review.K.b field nullable
+  set: review.K.w field nullable
+  set: review.O#of([I)I a nullable
+  set: review.O#oi([I)I a nullable
+  set: review.Probe1Kt#topNullable([I)I a nullable
+  set: review.Probe1Kt#ext([II)I _this_ext nullable
+  set: review.Probe1Kt#renamed([I)I a nullable
+  set: review.Probe1Kt#internalFn([I)I a nullable
+  set: review.Probe1Kt#unsignedParam-qim9Vi0(I[I)I a unsigned
+  set: review.Probe1Kt#unsignedParam-qim9Vi0(I[I)I b nullable
+  set: review.Probe1Kt#overloads([II)I a nullable
+  set: review.Probe1Kt#aliased([I)I a nullable
+  set: review.Probe1Kt#synth([I)I a nullable
+  set: review.Probe1Kt#withLet([I)I a nullable
+  set: review.Probe1Kt#bang([I)I a nullable
+  set: review.Probe1Kt#nullRet(Z)[I ret nullable
+  set: review.Probe1Kt#aliasK([IZ)I a nullable
+  set: review.Probe1Kt#copyThenTest([I)I a nullable
+  set: review.Probe1Kt#nboxParam-G7wFS6Y([I)I b nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 94 method(s), 38 refused
+  moves: review.Box#constructor-impl([I)[I
+     today:   REJECTED ALIAS_RETURN
+     flagged: REJECTED ALIAS_RETURN NULL_ELEMENTS
+  moves: review.Box#unbox-impl()[I
+     today:   REJECTED ALIAS_RETURN
+     flagged: REJECTED ALIAS_RETURN NULL_ELEMENTS
+  moves: review.Probe1Kt#nullRet(Z)[I
+     today:   REJECTED NULL_ELEMENTS@20
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  94 methods in the document, 42 flags set, 3 verdicts move
+=== k/M6-T1a/Probe2
+  set: review.H#<init>([I)V w nullable
+  set: review.H#getW()[I ret nullable
+  set: review.H#setW([I)V _set___ nullable
+  set: review.H#put([I)V x nullable
+  set: review.H.w field nullable
+  set: review.Probe2Kt#inner(Z)[I ret nullable
+  set: review.Probe2Kt#passAlong([I)I a nullable
+  set: review.Probe2Kt#topNullable2([I)I a nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 10 method(s), 1 refused
+  moves: review.Probe2Kt#inner(Z)[I
+     today:   REJECTED NULL_ELEMENTS@3
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Probe2Kt#outer(Z)[I
+     today:   REJECTED UNKNOWN_EXTERNAL@4:review.Probe2Kt#inner(Z)[I
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  10 methods in the document, 8 flags set, 2 verdicts move
+=== k/M6-T1a/Groups
+  set: review2.F#<init>([I[I)V v nullable
+  set: review2.F#<init>([I[I)V w nullable
+  set: review2.F#getV()[I ret nullable
+  set: review2.F#setV([I)V _set___ nullable
+  set: review2.F#getW()[I ret nullable
+  set: review2.F.v field nullable
+  set: review2.F.w field nullable
+  set: review2.GroupsKt#copyTestParam([IZ)I a nullable
+  set: review2.GroupsKt#reassign([I)I a nullable
+  set: review2.GroupsKt#writer([I)V a nullable
+  set: review2.GroupsKt#passToWriter([I)I a nullable
+  set: review2.GroupsKt#partRet()[I ret nullable
+  set: review2.GroupsKt#alenIdx([I[[I)I a nullable
+  set: review2.O2#<init>([I)V w nullable
+  set: review2.O2#getW()[I ret nullable
+  set: review2.O2#setW([I)V _set___ nullable
+  set: review2.O2.w field nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 29 method(s), 0 refused
+  moves: review2.F#clearThenReread()I
+     today:   REJECTED UNKNOWN_EXTERNAL@13:review2.F#clearV()V
+     flagged: ACCEPTED reads=['this'] writes=['this'] ret=value
+  moves: review2.F#clearV()V
+     today:   REJECTED NULLABLE_FIELD@11
+     flagged: ACCEPTED reads=[] writes=['this'] ret=void
+  moves: review2.F#condMove(I)I
+     today:   REJECTED NULLABLE_FIELD@15
+     flagged: ACCEPTED reads=['this'] writes=['this'] ret=value
+  moves: review2.F#condMoveThenRead(I)I
+     today:   REJECTED NULLABLE_FIELD@16
+     flagged: ACCEPTED reads=['this'] writes=['this'] ret=value
+  moves: review2.F#nullStore()I
+     today:   REJECTED AMBIGUOUS_PATH@9 NULLABLE_FIELD@9
+     flagged: REJECTED AMBIGUOUS_PATH@9
+  moves: review2.F#nullStoreJoin(Z)I
+     today:   REJECTED NULLABLE_FIELD@18
+     flagged: ACCEPTED reads=['this'] writes=['this'] ret=value
+  moves: review2.F#nullStoreReread()I
+     today:   REJECTED NULLABLE_FIELD@10
+     flagged: ACCEPTED reads=['this'] writes=['this'] ret=value
+  29 methods in the document, 17 flags set, 7 verdicts move
+=== k/M6-T1a/Kn12
+  refused by the lifter, no slot: review2.Kn12Kt#arrInt([Ljava/lang/Integer;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#arrBool([Ljava/lang/Boolean;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#arrUInt([Lkotlin/UInt;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#arrBox([Lreview2/Box;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#rboxN-AGFL67g(Lreview2/RBox;[I)I [UNSUPPORTED_INSN] p0:nullable,p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#boxedInt(Ljava/lang/Integer;[I)I [UNSUPPORTED_TYPE,UNKNOWN_EXTERNAL] p0:nullable,p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#unitParam(Lkotlin/Unit;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#unitRet([I)Lkotlin/Unit; [UNSUPPORTED_TYPE,UNSUPPORTED_INSN] p0:nullable,ret:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#nothingRet([I)Ljava/lang/Void; [UNSUPPORTED_TYPE] p0:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#fnParam(Lkotlin/jvm/functions/Function1;[I)I [UNSUPPORTED_TYPE,UNKNOWN_EXTERNAL,UNKNOWN_EXTERNAL] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#getTop()[I [MUTABLE_STATIC] ret:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#setTop([I)V [MUTABLE_STATIC] p0:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#getTopV()[I [NULL_ELEMENTS] ret:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#arrPBox([Lreview2/PBox;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#arrIntN([Ljava/lang/Integer;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#arrRec([Lreview2/Rec;[I)I [UNSUPPORTED_TYPE] p1:nullable
+  refused by the lifter, no slot: review2.Kn12Kt#uArr-iI8pukM([I[I)I [UNKNOWN_EXTERNAL] p0:nullable,p1:nullable
+  refused by the lifter, no slot: review2.Ob#getSp()[I [MUTABLE_STATIC] ret:nullable
+  refused by the lifter, no slot: review2.Ob#setSp([I)V [MUTABLE_STATIC] p0:nullable
+  set: review2.Acc#fetch()[I ret nullable
+  set: review2.Acc#stash([I)V _set___ nullable
+  set: review2.Acc.w field nullable
+  set: review2.Box#getA()[I ret nullable
+  set: review2.Box#constructor-impl([I)[I a nullable
+  set: review2.Box.a field nullable
+  set: review2.Captures$mk$1#get()[I ret nullable
+  set: review2.Captures#<init>([I)V k nullable
+  set: review2.Captures#getK()[I ret nullable
+  set: review2.Captures.k field nullable
+  set: review2.Dflt#<init>([II)V a nullable
+  set: review2.Dflt#getA()[I ret nullable
+  set: review2.Dflt.a field nullable
+  set: review2.En#getA()[I ret nullable
+  set: review2.En.a field nullable
+  set: review2.Kn12Kt#arrArr([[I[I)I b nullable
+  set: review2.Kn12Kt#arrArrN([[I[I)I a nullable
+  set: review2.Kn12Kt#arrArrN([[I[I)I b nullable
+  set: review2.Kn12Kt#pboxN-qK3HEhQ(Lreview2/PBox;[I)I p nullable
+  set: review2.Kn12Kt#pboxN-qK3HEhQ(Lreview2/PBox;[I)I b nullable
+  set: review2.Kn12Kt#pbox-EurWspg(I[I)I b nullable
+  set: review2.Kn12Kt#rbox-t49wO6s(Lreview2/Rec;[I)I b nullable
+  set: review2.Kn12Kt#va2([I[[I)I b nullable
+  set: review2.Kn12Kt#recNull(Lreview2/Rec;[I)I r nullable
+  set: review2.Kn12Kt#recNull(Lreview2/Rec;[I)I b nullable
+  set: review2.Kn12Kt#extOnBox-7nbDhJ0([I[I)I b nullable
+  set: review2.Kn12Kt#extOnPBox-EurWspg(I[I)I b nullable
+  set: review2.Kn12Kt#outerF([I)I k nullable
+  set: review2.Kn12Kt#arrNull([[I[I)I a nullable
+  set: review2.Kn12Kt#arrNull([[I[I)I b nullable
+  set: review2.Kn12Kt#longArr-2rHmQec([J[C[ZIS)I a nullable
+  set: review2.Kn12Kt#longArr-2rHmQec([J[C[ZIS)I c nullable
+  set: review2.Kn12Kt#longArr-2rHmQec([J[C[ZIS)I z nullable
+  set: review2.Kn12Kt#longArr-2rHmQec([J[C[ZIS)I u unsigned
+  set: review2.Kn12Kt#longArr-2rHmQec([J[C[ZIS)I s unsigned
+  set: review2.Kn12Kt#nested([[[I[I)I a nullable
+  set: review2.Kn12Kt#nested([[[I[I)I b nullable
+  set: review2.Ob#sf([I)I a nullable
+  set: review2.Ob#inst([I)I a nullable
+  set: review2.Props#<init>([I[I)V dv nullable
+  set: review2.Props#<init>([I[I)V cv nullable
+  set: review2.Props#getDv()[I ret nullable
+  set: review2.Props#setDv([I)V _set___ nullable
+  set: review2.Props#getCv()[I ret nullable
+  set: review2.Props#getDs()[I ret nullable
+  set: review2.Props#setDs([I)V v nullable
+  set: review2.Props#getDg()[I ret nullable
+  set: review2.Props#setDg([I)V _set___ nullable
+  set: review2.Props#intMember$fixture([I)I a nullable
+  set: review2.Props.dv field nullable
+  set: review2.Props.cv field nullable
+  set: review2.Props.ds field nullable
+  set: review2.Props.dg field nullable
+  set: review2.Props.priv field nullable
+  set: review2.Props.jf field nullable
+  set: review2.Pt2#<init>(ILreview2/Rec;)V q nullable
+  set: review2.Pt2#getQ()Lreview2/Rec; ret nullable
+  set: review2.Pt2.q field nullable
+  set: review2.RBox#getR()Lreview2/Rec; ret nullable
+  set: review2.RBox#constructor-impl(Lreview2/Rec;)Lreview2/Rec; r nullable
+  set: review2.RBox.r field nullable
+  set: review2.WithSecondary#<init>([I)V a nullable
+  set: review2.WithSecondary#getA()[I ret nullable
+  set: review2.WithSecondary#<init>([II)V a nullable
+  set: review2.WithSecondary.a field nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 122 method(s), 49 refused
+  moves: review2.Acc#<init>()V
+     today:   REJECTED NULLABLE_FIELD@62
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review2.Box#constructor-impl([I)[I
+     today:   REJECTED ALIAS_RETURN
+     flagged: REJECTED ALIAS_RETURN NULL_ELEMENTS
+  moves: review2.Box#unbox-impl()[I
+     today:   REJECTED ALIAS_RETURN
+     flagged: REJECTED ALIAS_RETURN NULL_ELEMENTS
+  moves: review2.Kn12Kt#outerF([I)I
+     today:   ACCEPTED reads=['k'] writes=[] ret=value
+     flagged: REJECTED NULL_ELEMENTS@34
+  moves: review2.Props#<init>([I[I)V
+     today:   REJECTED ALIAS_STORE@38 NULLABLE_FIELD@38
+     flagged: REJECTED ALIAS_STORE@38
+  moves: review2.RBox#constructor-impl(Lreview2/Rec;)Lreview2/Rec;
+     today:   ACCEPTED reads=[] writes=[] ret=value
+     flagged: REJECTED NULL_ELEMENTS
+  moves: review2.RBox#unbox-impl()Lreview2/Rec;
+     today:   ACCEPTED reads=['this'] writes=[] ret=value
+     flagged: REJECTED NULL_ELEMENTS
+  moves: review2.WithSecondary#<init>()V
+     today:   REJECTED NULL_ELEMENTS@54
+     flagged: REJECTED UNKNOWN_EXTERNAL@54:review2.WithSecondary#<init>([II)V
+  122 methods in the document, 65 flags set, 8 verdicts move
+=== k/M6-T1a/Kn2r3
+extract rc=1 achates extract: the method has no code (abstract or native): review3.AnyR#r([I)Ljava/lang/Object;
+
+=== k/M6-T1a/Mf1
+  refused by the lifter, no slot: review2.MF__Mf1Kt#getMfTop()[I [MUTABLE_STATIC] ret:nullable
+  refused by the lifter, no slot: review2.MF__Mf1Kt#setMfTop([I)V [MUTABLE_STATIC] p0:nullable
+  set: review2.MF__Mf1Kt#mfOne([I)I a nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 6 method(s), 4 refused
+  6 methods in the document, 1 flags set, 0 verdicts move
+=== k/M6-T1a/Mf2
+  set: review2.MF__Mf2Kt#mfTwo([I)[I a nullable
+  set: review2.MF__Mf2Kt#mfTwo([I)[I ret nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 2 method(s), 0 refused
+  moves: review2.MF#mfTwo([I)[I
+     today:   REJECTED UNKNOWN_EXTERNAL@1:review2.MF__Mf2Kt#mfTwo([I)[I
+     flagged: REJECTED NULL_ELEMENTS@1
+  2 methods in the document, 2 flags set, 1 verdicts move
+=== k/M6-T1a/Ctx
+  set: review.CtxKt#ctx(Lreview/Ctx;[II)I _this_ctx nullable
+  set: review.CtxKt#ctxN(Lreview/Ctx;[II)I c nullable
+  set: review.CtxKt#ug-OzbTU-A(III)I c unsigned
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 5 method(s), 0 refused
+  5 methods in the document, 3 flags set, 0 verdicts move
+=== k/M6-T1a/Clash
+  refused by the lifter, no slot: review.Clash$Companion#getW()[I [UNKNOWN_EXTERNAL] ret:nullable
+  set: review.Clash#getW()[I ret nullable
+  set: review.Clash.w$1 field nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 6 method(s), 3 refused
+  moves: review.Clash#<init>()V
+     today:   REJECTED NULLABLE_FIELD@2
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  6 methods in the document, 2 flags set, 1 verdicts move
+=== k/M6-T1e/all
+  not in the document: review.Cell#<init>([II)V
+  not in the document: review.Q#equals(Ljava/lang/Object;)Z
+  set: review.Cell.v field nullable
+  set: review.Bag.v field nullable
+  set: review.Cell.v field nullable
+  set: review.Cell2.v field nullable
+  set: review.Cell2.u field nullable
+  set: review.Kn4kKt#nullParam([I[I)I a nullable
+  set: review.Kn4kKt#retMaybe(I)[I ret nullable
+  set: review.Kn4kKt#fill([II)V a nullable
+  set: review.Kn4kKt#passMaybe([II)I a nullable
+  set: review.Kn4mKt#mk(I)[I ret nullable
+  set: review.Q#<init>(Lreview/Pt;I)V p nullable
+  set: review.Q.p field nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 26 method(s), 0 refused
+  moves: review.Bag#<init>(I)V
+     today:   REJECTED NULLABLE_FIELD@10 NULLABLE_FIELD@11
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Cell#<init>()V
+     today:   REJECTED NULLABLE_FIELD@7
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Cell2#<init>()V
+     today:   REJECTED NULLABLE_FIELD@15
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Kn4kKt#clearInCallee(Lreview/Cell;)V
+     today:   REJECTED NULLABLE_FIELD@80
+     flagged: ACCEPTED reads=[] writes=['c'] ret=void
+  moves: review.Kn4kKt#moveCond(Lreview/Cell;I)I
+     today:   REJECTED NULLABLE_FIELD@22
+     flagged: ACCEPTED reads=['c'] writes=['c'] ret=value
+  moves: review.Kn4kKt#retMaybe(I)[I
+     today:   REJECTED NULL_ELEMENTS@39
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Kn4kKt#staleAfterClear(Lreview/Cell;)I
+     today:   REJECTED NULLABLE_FIELD@14 AMBIGUOUS_PATH@15
+     flagged: REJECTED AMBIGUOUS_PATH@15
+  moves: review.Kn4kKt#useRet(I)I
+     today:   REJECTED UNKNOWN_EXTERNAL@42:review.Kn4kKt#retMaybe(I)[I
+     flagged: ACCEPTED reads=[] writes=[] ret=value
+  moves: review.Kn4mKt#aliasMaybe(Lreview/Cell2;I)I
+     today:   REJECTED NULLABLE_FIELD@68
+     flagged: ACCEPTED reads=['c'] writes=['c'] ret=value
+  moves: review.Kn4mKt#bagSize(I)I
+     today:   REJECTED UNKNOWN_EXTERNAL@51:review.Bag#<init>(I)V
+     flagged: ACCEPTED reads=[] writes=[] ret=value
+  moves: review.Kn4mKt#makeQ(I)I
+     today:   REJECTED NULL_ELEMENTS@45
+     flagged: ACCEPTED reads=[] writes=[] ret=value
+  moves: review.Kn4mKt#mk(I)[I
+     today:   REJECTED NULL_ELEMENTS@20
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Kn4mKt#prevBeforeCall(I)I
+     today:   REJECTED UNKNOWN_EXTERNAL@38:review.Kn4mKt#mk(I)[I
+     flagged: ACCEPTED reads=[] writes=[] ret=value
+  moves: review.Kn4mKt#swapFields(Lreview/Cell2;)I
+     today:   REJECTED NULLABLE_FIELD@88 NULLABLE_FIELD@89 AMBIGUOUS_PATH@90
+     flagged: REJECTED AMBIGUOUS_PATH@90
+  moves: review.Kn4mKt#twoFields(Lreview/Cell2;I)I
+     today:   REJECTED NULLABLE_FIELD@58
+     flagged: ACCEPTED reads=['c'] writes=['c'] ret=value
+  26 methods in the document, 12 flags set, 15 verdicts move
+=== k/M3-T6/all
+  set: probe.KtAlias#deep([[II)[I ret nullable
+  validate-ir (flagged, non-canonical bytes): rc=0 <scratch>/flagged.ir.json: valid, 7 method(s), 2 refused
+  moves: probe.KtAlias#deep([[II)[I
+     today:   REJECTED ALIAS_STORE@18 NULL_ELEMENTS@18
+     flagged: REJECTED ALIAS_STORE@18
+  7 methods in the document, 1 flags set, 1 verdicts move
+=== k/M6-T2a/Unsigned2a
+  241 methods in the document, 58 flags set, 0 verdicts move
+=== k/M6-T2a/Extra3a
+  26 methods in the document, 0 flags set, 0 verdicts move
+=== k/M6-T2a/Ranges2a
+  39 methods in the document, 1 flags set, 0 verdicts move
+=== k/M6-T2a/Side3a
+  1 methods in the document, 0 flags set, 0 verdicts move
+=== k/M6-T1d/all
+  moves: review.Cell#<init>()V
+     today:   REJECTED NULL_ELEMENTS@18
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review.Cell#<init>([II)V
+     today:   REJECTED NULLABLE_FIELD@7
+     flagged: ACCEPTED reads=['w'] writes=[] ret=fresh
+  moves: review.Kt1dKt#clear(Lreview/Cell;)I
+     today:   REJECTED NULLABLE_FIELD@34
+     flagged: ACCEPTED reads=['c'] writes=['c'] ret=value
+  moves: review.Kt1dKt#mk(I)[I
+     today:   REJECTED NULL_ELEMENTS@51
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  9 methods in the document, 9 flags set, 4 verdicts move
+=== k/M6-T4a/all
+  192 methods in the document, 0 flags set, 0 verdicts move
+=== k/M6-T3a/all
+  411 methods in the document, 0 flags set, 0 verdicts move
+=== k/M6-F2/all
+  19 methods in the document, 0 flags set, 0 verdicts move
+=== k/M6-T1b/all
+  not in the document: review1b.Ab#ab([I)I
+  not in the document: review1b.Ab#getAv()[I
+  not in the document: review1b.Ab#setAv([I)V
+  not in the document: review1b.Fi#call([I)[I
+  no class record: review1b.GenC.t field:nullable
+  no class record: review1b.GenC.gv field:nullable
+  moves: review1b.Del#<init>()V
+     today:   REJECTED NULLABLE_FIELD@47
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review1b.DfltImpl#getDp()[I
+     today:   REJECTED UNSUPPORTED_TYPE@8:Lreview1b/Dflt;
+     flagged: REJECTED NULL_ELEMENTS@8 UNSUPPORTED_TYPE@8:Lreview1b/Dflt;
+  moves: review1b.Priv#<init>()V
+     today:   REJECTED NULLABLE_FIELD@65
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review1b.Sp#<init>()V
+     today:   REJECTED NULLABLE_FIELD@73
+     flagged: ACCEPTED reads=[] writes=[] ret=fresh
+  moves: review1b.VB#constructor-impl([I)[I
+     today:   REJECTED ALIAS_RETURN
+     flagged: REJECTED ALIAS_RETURN NULL_ELEMENTS
+  moves: review1b.VB#unbox-impl()[I
+     today:   REJECTED ALIAS_RETURN
+     flagged: REJECTED ALIAS_RETURN NULL_ELEMENTS
+  182 methods in the document, 60 flags set, 6 verdicts move
+=== k/M4-T16c/all
+  59 methods in the document, 0 flags set, 0 verdicts move

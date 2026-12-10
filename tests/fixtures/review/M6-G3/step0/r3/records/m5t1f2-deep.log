@@ -1,0 +1,20 @@
+control --deep: exit 0, 40 s wall, ok 63, FAIL 0, notes 559
+mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44868 parsed by both, 65232 stopped by both, 6445 accepted by the second reading that ASM alone cannot read, 559 stopped under another rule than the second reading's first, 0 judged otherwise
+ud1 --deep: exit 0, 40 s wall, ok 63, FAIL 0, notes 0
+mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44868 parsed by both, 65232 stopped by both, 6445 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+-- control vs the pin (no line should differ):
+   same
+-- UD1 vs the pin (the lines UD1 moves):
+22c22
+< mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44868 parsed by both, 65232 stopped by both, 6445 accepted by the second reading that ASM alone cannot read, 559 stopped under another rule than the second reading's first, 0 judged otherwise
+---
+> mutations: 163 bases, 116545 mutants (18745 of the version sweep): 44868 parsed by both, 65232 stopped by both, 6445 accepted by the second reading that ASM alone cannot read, 0 stopped under another rule than the second reading's first, 0 judged otherwise
+-- every 'another rule' mutant, read (tools/cut.py):
+control: 559 mutants stopped under another rule
+     559  second reading CF1, cut entry, product: cut short
+UD1: 0 mutants stopped under another rule
+left the count with UD1: 559; of them not a cut CF1 entry: 0
+still in the count: 0; of them a cut CF1 entry: 0
+joined the count with UD1: 0
+the product's message on the control for those that left: {'cut short': 559}
+verdict: each mutant that left is a cut CF1 entry, none still in it is one, none joined

@@ -1,0 +1,30 @@
+# The javac build of probes/Probes9.java in a scratch root (run.sh prepends a 10-line header, so a source line here is the probe's
+# plus 10). `derive`: the record must equal tools/scan9.py's derivation (the lifter's steps, E2's link with the analysis types,
+# L38 with the JVM's batch); a pinned line: the checker's own reasons, from docs/ownership.md 5.2 and 6, written before the run.
+# P1 5.2 "even for zero length ... or equal copy positions": a write for statics, at the call's line, no ALIAS_ARGS (equal paths)
+ownership.Probes9#zeroEqual()V	REJECTED	[{"code":"STATIC_ARRAY_WRITE","line":24}]
+# P2 an empty fill of a frozen (empty) table
+ownership.Probes9#emptyFill(I)V	REJECTED	[{"code":"STATIC_ARRAY_WRITE","line":27}]
+# P3 "transitively through a lifted wrapper's W": the outer call writes the table; both wrappers are accepted
+ownership.Probes9#fillAny([II)V	derive
+ownership.Probes9#mid([II)V	derive
+ownership.Probes9#outer(I)V	REJECTED	[{"code":"STATIC_ARRAY_WRITE","line":34}]
+# P4 a table copied into a fresh array that is returned
+ownership.Probes9#copyOut()[I	derive
+# P5 ownership.md 6, statics: a table passed to a helper whose closure reads a reference static is ALIAS_ARGS at the call
+ownership.Probes9#peekBoth([I)I	derive
+ownership.Probes9#viaPeek()I	REJECTED	[{"code":"ALIAS_ARGS","line":46}]
+# P6 the helper without the static read: the read-only borrow of a frozen table is accepted
+ownership.Probes9#peek([I)I	derive
+ownership.Probes9#viaPlainPeek()I	derive
+# P7 E2 item 3, second paragraph: refused by 7.1 alone (its callee is refused), the int[] copy links: one UNKNOWN_EXTERNAL, fl's
+ownership.Probes9#fl(I)I	derive
+ownership.Probes9#copyThenRefusedCallee([I[I)I	derive
+# P8 to P10 type-row callers: a null source takes the destination's type; two long[] link; [Z and [B do not
+ownership.Probes9#mergeNullSrc(Z[I[J[I)V	derive
+ownership.Probes9#mergeLongs(Z[I[J[J)V	derive
+ownership.Probes9#mergeBoolByte(Z[I[J[Z[B)V	derive
+# P11 a copyOf of a row, the copy written; P12 a store into a row: the lifter's STATIC_ARRAY_WRITE; P13 a blocked range fill
+ownership.Probes9#rowCopyWrite(II)I	derive
+ownership.Probes9#storeRow(II)V	derive
+ownership.Probes9#rangeFill([II)V	derive

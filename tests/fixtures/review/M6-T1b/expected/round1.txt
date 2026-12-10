@@ -1,0 +1,107 @@
+== 4. probes/Detail1b.asm, Names1b.asm, Holder1b.asm assembled (tools/Asm1b.java), lifted with their callees as entries, judged
+class spec/D
+class spec/U
+class spec/C<U+0085>
+class spec/C<U+0086>
+class spec/N
+class spec/8C
+class my-pkg/C
+class spec/C<U+00E9>
+class spec/Leaf-y
+class spec/Sub
+class spec/$
+class spec/_
+class spec/C$1
+class hold/M
+class hold/Holder
+class hold/module-info
+extract: ok
+check: ok
+class record hold.Holder kind final super java.lang.Object fields c:Lhold/module-info;
+class record hold.module-info kind final super java.lang.Object fields v:I
+class record my-pkg.C kind class super java.lang.Object fields v:I
+class record spec.$ kind class super java.lang.Object fields v:I
+class record spec.8C kind class super java.lang.Object fields v:I
+class record spec.C$1 kind class super java.lang.Object fields v:I
+class record spec.C<U+0085> kind class super java.lang.Object fields v:I
+class record spec.C<U+0086> kind class super java.lang.Object fields v:I
+class record spec.C<U+00E9> kind class super java.lang.Object fields v:I
+class record spec.Leaf-y kind class super java.lang.Object fields v:I
+class record spec.Sub kind class super spec.Leaf-y fields 
+class record spec._ kind class super java.lang.Object fields v:I
+record hold.Holder#get()I lifted
+record hold.M#useCall(Lhold/Holder;)I lifted
+record hold.M#useDirect(Lhold/Holder;)I lifted
+record spec.D#gx([I)V lifted
+record spec.D#g<U+0085>([I)V lifted
+record spec.D#g<U+0086>([I)V lifted
+record spec.D#g<U+00E9>([I)V lifted
+record spec.D#h([I[I)V lifted
+record spec.D#mixed([I)V lifted
+record spec.D#order([I)V lifted
+record spec.D#two([I)V lifted
+record spec.N#use8C(Lspec/8C;)I lifted
+record spec.N#useAcute(Lspec/C<U+00E9>;)I lifted
+record spec.N#useDollar(Lspec/$;)I lifted
+record spec.N#useLeafy(Lspec/Leaf-y;)I lifted
+record spec.N#useNested(Lspec/C$1;)I lifted
+record spec.N#usePkg(Lmy-pkg/C;)I lifted
+record spec.N#useUnder(Lspec/_;)I lifted
+record spec.U#useBoth(Lspec/C<U+0085>;Lspec/C<U+0086>;)I lifted
+record spec.U#useNel(Lspec/C<U+0085>;)I lifted
+manifest hold.Holder#get()I REJECTED UNSUPPORTED_TYPE:Lhold/Holder;; UNSUPPORTED_TYPE:Lhold/module-info;
+manifest hold.M#useCall(Lhold/Holder;)I REJECTED UNSUPPORTED_TYPE:Lhold/Holder;
+manifest hold.M#useDirect(Lhold/Holder;)I REJECTED UNSUPPORTED_TYPE:Lhold/Holder;; UNSUPPORTED_TYPE:Lhold/module-info;
+manifest spec.D#gx([I)V REJECTED ALIAS_ARGS
+manifest spec.D#g<U+0085>([I)V REJECTED ALIAS_ARGS
+manifest spec.D#g<U+0086>([I)V REJECTED ALIAS_ARGS
+manifest spec.D#g<U+00E9>([I)V REJECTED ALIAS_ARGS
+manifest spec.D#h([I[I)V ACCEPTED assumes nonnull(p0),nonnull(p1),unshared(p0),unshared(p1),disjoint(p0, p1),clinit_ok,no_stack_overflow,no_oom
+manifest spec.D#mixed([I)V REJECTED UNKNOWN_EXTERNAL:spec.D#gx([I)V; UNKNOWN_EXTERNAL:spec.D#g<U+FFFD>([I)V
+manifest spec.D#order([I)V REJECTED UNKNOWN_EXTERNAL:spec.D#g<U+00E9>([I)V; UNKNOWN_EXTERNAL:spec.D#g<U+FFFD>([I)V
+manifest spec.D#two([I)V REJECTED UNKNOWN_EXTERNAL:spec.D#g<U+FFFD>([I)V
+manifest spec.N#use8C(Lspec/8C;)I REJECTED UNSUPPORTED_TYPE:Lspec/8C;
+manifest spec.N#useAcute(Lspec/C<U+00E9>;)I REJECTED UNSUPPORTED_TYPE:Lspec/C<U+00E9>;
+manifest spec.N#useDollar(Lspec/$;)I ACCEPTED assumes nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+manifest spec.N#useLeafy(Lspec/Leaf-y;)I REJECTED UNSUPPORTED_TYPE:Lspec/Leaf-y;
+manifest spec.N#useNested(Lspec/C$1;)I ACCEPTED assumes nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+manifest spec.N#usePkg(Lmy-pkg/C;)I REJECTED UNSUPPORTED_TYPE:Lmy-pkg/C;
+manifest spec.N#useUnder(Lspec/_;)I ACCEPTED assumes nonnull(p0),unshared(p0),clinit_ok,closed_world,no_stack_overflow,no_oom
+manifest spec.U#useBoth(Lspec/C<U+0085>;Lspec/C<U+0086>;)I REJECTED UNSUPPORTED_TYPE:Lspec/C<U+FFFD>;
+manifest spec.U#useNel(Lspec/C<U+0085>;)I REJECTED UNSUPPORTED_TYPE:Lspec/C<U+FFFD>;
+manifest details with a control character or an unpaired surrogate: 0; UNSUPPORTED_TYPE reasons with an at or a line: 0
+== 5. probes/Names1b.kt compiled by the install's kotlinc (with review/M6-T1a's probes and probes/Kn1b.kt), extracted with --closure, judged
+kotlinc: ok
+extract: ok
+check: ok
+class record review1bn.9Lives kind final super java.lang.Object fields x:I
+class record review1bn.Box kind final super java.lang.Object fields inner:Lreview1bn/Ham-let;
+class record review1bn.Ham-let kind final super java.lang.Object fields x:I
+class record review1bn.KtPlain kind final super java.lang.Object fields x:I
+class record review1bn.Kt_Under kind final super java.lang.Object fields x:I
+class record review1bn.<U+00DC>n<U+00EF> kind final super java.lang.Object fields x:I
+record review1bn.9Lives#getX()I lifted
+record review1bn.Box#getInner()Lreview1bn/Ham-let; lifted
+record review1bn.Ham-let#getX()I lifted
+record review1bn.KtPlain#getX()I lifted
+record review1bn.Kt_Under#getX()I lifted
+record review1bn.Names1bKt#useBox(Lreview1bn/Box;)I lifted
+record review1bn.Names1bKt#useHam(Lreview1bn/Ham-let;)I lifted
+record review1bn.Names1bKt#useNine(Lreview1bn/9Lives;)I lifted
+record review1bn.Names1bKt#usePlain(Lreview1bn/KtPlain;)I lifted
+record review1bn.Names1bKt#useUnder(Lreview1bn/Kt_Under;)I lifted
+record review1bn.Names1bKt#useUni(Lreview1bn/<U+00DC>n<U+00EF>;)I lifted
+record review1bn.<U+00DC>n<U+00EF>#getX()I lifted
+manifest review1bn.9Lives#getX()I REJECTED UNSUPPORTED_TYPE:Lreview1bn/9Lives;
+manifest review1bn.Box#getInner()Lreview1bn/Ham-let; REJECTED UNSUPPORTED_TYPE:Lreview1bn/Box;; UNSUPPORTED_TYPE:Lreview1bn/Ham-let;
+manifest review1bn.Ham-let#getX()I REJECTED UNSUPPORTED_TYPE:Lreview1bn/Ham-let;
+manifest review1bn.KtPlain#getX()I ACCEPTED assumes nonnull(this),unshared(this),clinit_ok,no_stack_overflow,no_oom
+manifest review1bn.Kt_Under#getX()I ACCEPTED assumes nonnull(this),unshared(this),clinit_ok,no_stack_overflow,no_oom
+manifest review1bn.Names1bKt#useBox(Lreview1bn/Box;)I REJECTED UNSUPPORTED_TYPE:Lreview1bn/Box;; UNSUPPORTED_TYPE:Lreview1bn/Ham-let;
+manifest review1bn.Names1bKt#useHam(Lreview1bn/Ham-let;)I REJECTED UNSUPPORTED_TYPE:Lreview1bn/Ham-let;
+manifest review1bn.Names1bKt#useNine(Lreview1bn/9Lives;)I REJECTED UNSUPPORTED_TYPE:Lreview1bn/9Lives;
+manifest review1bn.Names1bKt#usePlain(Lreview1bn/KtPlain;)I ACCEPTED assumes nonnull(p),unshared(p),clinit_ok,no_stack_overflow,no_oom
+manifest review1bn.Names1bKt#useUnder(Lreview1bn/Kt_Under;)I ACCEPTED assumes nonnull(p),unshared(p),clinit_ok,no_stack_overflow,no_oom
+manifest review1bn.Names1bKt#useUni(Lreview1bn/<U+00DC>n<U+00EF>;)I REJECTED UNSUPPORTED_TYPE:Lreview1bn/<U+00DC>n<U+00EF>;
+manifest review1bn.<U+00DC>n<U+00EF>#getX()I REJECTED UNSUPPORTED_TYPE:Lreview1bn/<U+00DC>n<U+00EF>;
+manifest details with a control character or an unpaired surrogate: 0; UNSUPPORTED_TYPE reasons with an at or a line: 0

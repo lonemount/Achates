@@ -1,0 +1,149 @@
+# GapProbe, cyclic shapes, 2026-10-19; main 53511791 (frontend/lift/src/main of main compiled alone), ASM 9.10.1, OpenJDK 21.0.12.1 Temurin; each line one JVM, default stack
+$ GapProbe ldc-arg asm
+shape=ldc-arg bytes=347 action=asm
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe ldc-arg methods
+shape=ldc-arg bytes=347 action=methods
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe ldc-arg blocks
+shape=ldc-arg bytes=347 action=blocks
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3824)
+exit 0
+$ GapProbe ldc-arg jvm
+shape=ldc-arg bytes=347 action=jvm
+outcome=loaded, initialized; f() throws java.lang.StackOverflowError
+exit 0
+$ GapProbe ldc-ref asm
+shape=ldc-ref bytes=347 action=asm
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readUTF8(ClassReader.java:3682)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3821)
+exit 0
+$ GapProbe ldc-ref methods
+shape=ldc-ref bytes=347 action=methods
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe ldc-ref blocks
+shape=ldc-ref bytes=347 action=blocks
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3815)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe ldc-ref jvm
+shape=ldc-ref bytes=347 action=jvm
+outcome=java.lang.ClassFormatError: bootstrap_method_index 20 has bad constant type in class file p/G
+exit 0
+$ GapProbe ldc-two asm
+shape=ldc-two bytes=358 action=asm
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe ldc-two methods
+shape=ldc-two bytes=358 action=methods
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe ldc-two blocks
+shape=ldc-two bytes=358 action=blocks
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3824)
+exit 0
+$ GapProbe ldc-two jvm
+shape=ldc-two bytes=358 action=jvm
+outcome=loaded, initialized; f() throws java.lang.StackOverflowError
+exit 0
+$ GapProbe indy-arg asm
+shape=indy-arg bytes=372 action=asm
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe indy-arg methods
+shape=indy-arg bytes=372 action=methods
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3824)
+exit 0
+$ GapProbe indy-arg blocks
+shape=indy-arg bytes=372 action=blocks
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3824)
+exit 0
+$ GapProbe indy-arg jvm
+shape=indy-arg bytes=372 action=jvm
+outcome=loaded, initialized; f() throws java.lang.StackOverflowError
+exit 0
+$ GapProbe constvalue asm
+shape=constvalue bytes=381 action=asm
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3824)
+exit 0
+$ GapProbe constvalue methods
+shape=constvalue bytes=381 action=methods
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe constvalue blocks
+shape=constvalue bytes=381 action=blocks
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3824)
+exit 0
+$ GapProbe constvalue jvm
+shape=constvalue bytes=381 action=jvm
+outcome=java.lang.ClassFormatError: Inconsistent constant value type in class file p/G
+exit 0
+$ GapProbe annotation asm
+shape=annotation bytes=402 action=asm
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe annotation methods
+shape=annotation bytes=402 action=methods
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3868)
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3824)
+exit 0
+$ GapProbe annotation blocks
+shape=annotation bytes=402 action=blocks
+outcome=java.lang.StackOverflowError
+  at org.objectweb.asm.ClassReader.readConstantDynamic(ClassReader.java:3820)
+  at org.objectweb.asm.ClassReader.readConst(ClassReader.java:3877)
+exit 0
+$ GapProbe annotation jvm
+shape=annotation bytes=402 action=jvm
+outcome=loaded, initialized; f() = 0
+exit 0
+$ GapProbe unused asm
+shape=unused bytes=345 action=asm
+outcome=read
+exit 0
+$ GapProbe unused methods
+shape=unused bytes=345 action=methods
+outcome=[MethodInfo[id=p.G#f()I, access=9]]
+exit 0
+$ GapProbe unused blocks
+shape=unused bytes=345 action=blocks
+outcome=[Lifted[id=p.G#f()I, compiler=assembler, params=[], ret=Ret[type=I, nullable=false, unsigned=false], locals=[], blocks=[Block[number=0, at=0, line=Optional.empty, statements=[Return[value=Const[type=I, value=0], line=Optional.empty]], terminator=Exit[]]]]]
+exit 0
+$ GapProbe unused jvm
+shape=unused bytes=345 action=jvm
+outcome=loaded, initialized; f() = 0
+exit 0

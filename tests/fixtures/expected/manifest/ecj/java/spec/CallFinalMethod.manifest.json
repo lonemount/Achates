@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "0eab462fd8429779554e46d6dc1b36d42e8b5566d6688dcf54445789dd143d5b",
+  "methods": [
+    {
+      "id": "spec.Acct#<init>(J)V",
+      "lean": "spec.Acct.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Acct#deposit(J)V",
+      "lean": "spec.Acct.deposit",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Acct#sign()I",
+      "lean": "spec.Acct.sign",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallFinalMethod#run(Lspec/Acct;J)I",
+      "lean": "spec.CallFinalMethod.run",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"value","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Acct#deposit(J)V","spec.Acct#sign()I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallFinalMethod#viaNew(J)I",
+      "lean": "spec.CallFinalMethod.viaNew",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Acct#<init>(J)V","spec.Acct#deposit(J)V","spec.Acct#sign()I"],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.String#length()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupKotlinStringTemplateKt#templateChar(I)I at=7 line=32
+-- site: caller=spec.UnsupKotlinStringTemplateKt#templateExpr(II)I at=8 line=28
+-- site: caller=spec.UnsupKotlinStringTemplateKt#templateLong(J)I at=6 line=30
+-- site: caller=spec.UnsupKotlinStringTemplateKt#templateOnlyPart(I)I at=4 line=34
+-- site: caller=spec.UnsupKotlinStringTemplateKt#templateSimple(I)I at=6 line=26
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.String#valueOf(I)Ljava/lang/String;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupKotlinStringTemplateKt#templateOnlyPart(I)I at=1 line=34
+-- model: user supplies receiver, types, reads and writes

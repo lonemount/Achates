@@ -1,0 +1,110 @@
+probe: /home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2 at 90b309c8, kernel 6.14.0-37-generic, 4 CPUs, load 0.52
+r16 prototype: r16-prototype.diff, 66 lines
+compiled: head; p15 (psi1-prototype.diff); attempt (attempt.patch.gz, NativeTrace.java); r16; each with NativeDomain, NativeTraceProbe, TraceRecord, TraceKinds and TestReads
+
+Part A: the head's stand-ins (NativeTraceProbe), each in its own root, checked as MutationNativeTraceTest checks them
+  p1   head    exit 0, end row yes, rows checked 3, PASS; not established 0; 0.6 s
+  p1   r16     exit 0, end row yes, rows checked 3, PASS; not established 0; 0.6 s
+  p2   head    exit 0, end row yes, rows checked 4, PASS; not established 0; 0.5 s
+  p2   p15     exit 0, end row yes, rows checked 4, PASS; not established 0; 0.5 s
+  p2   attempt exit 0, end row yes, rows checked 4, FAIL; not established 0; 0.5 s
+         fails: open 9 /proc/self/fd/7: expected /proc/14685/task/14721/stat regular-file, row /proc/14685/task/14721/stat unknown
+  p2   r16     exit 0, end row yes, rows checked 4, PASS; not established 0; 0.5 s
+  p5   head    exit 0, end row yes, rows checked 11, PASS; not established 0; 0.7 s
+  p5   r16     exit 0, end row yes, rows checked 11, PASS; not established 0; 0.8 s
+  p6   head    exit 0, end row yes, rows checked 5, PASS; not established 0; 0.7 s
+  p6   r16     exit 0, end row yes, rows checked 5, PASS; not established 0; 0.7 s
+  y1   head    exit 0, end row yes, rows checked 4, PASS; not established 0; 0.5 s
+  y1   r16     exit 0, end row yes, rows checked 4, PASS; not established 0; 0.5 s
+  y5   head    exit 0, end row yes, rows checked 6, PASS; not established 0; 0.5 s
+  y5   r16     exit 0, end row yes, rows checked 6, PASS; not established 0; 0.5 s
+  y7   head    exit 0, end row yes, rows checked 2, PASS; not established 0; 0.5 s
+  y7   r16     exit 0, end row yes, rows checked 2, PASS; not established 0; 0.5 s
+  y10  head    exit 0, end row yes, rows checked 1, PASS; not established 0; 0.5 s
+         row: open /proc/self/ns/net -> /proc/<n>/fd/7 unnamed, result 7
+  y10  p15     exit 0, end row yes, rows checked 1, PASS; not established 0; 0.5 s
+  y10  attempt exit 0, end row yes, rows checked 1, FAIL; not established 0; 0.5 s
+         fails: open /proc/self/ns/net -> /proc/<n>/ns/net unnamed (row pid 15569)
+  y10  r16     exit 0, end row yes, rows checked 1, PASS; not established 0; 0.5 s
+         row: open /proc/self/ns/net -> /proc/<n>/fd/7 unnamed, result 7
+  y11  head    exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+         row: open /dev/fd/7 -> /proc/<n>/fd/8 unnamed, result 8
+         row: open /proc/self/fd/7 -> /proc/<n>/fd/8 unnamed, result 8
+         row: execveat /proc/<n>/fd/7 -> /proc/<n>/fd/7 unnamed, result 0
+  y11  p15     exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+  y11  attempt exit 0, end row yes, rows checked 3, FAIL; not established 0; 0.5 s
+         fails: open /dev/fd/7 -> /proc/<n>/fd/7 unnamed (row pid 15786)
+         fails: open /proc/self/fd/7 -> /proc/<n>/fd/7 unnamed (row pid 15786)
+  y11  r16     exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+         row: open /dev/fd/7 -> /proc/<n>/fd/8 unnamed, result 8
+         row: open /proc/self/fd/7 -> /proc/<n>/fd/8 unnamed, result 8
+         row: execveat /proc/<n>/fd/7 -> /proc/<n>/fd/7 unnamed, result 0
+  y12  head    exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+         row: open /dev/fd/7 -> /proc/<n>/fd/9 unnamed, result 9
+         row: open /proc/self/fd/7 -> /proc/<n>/fd/9 unnamed, result 9
+         row: openat /proc/<n>/fd/8/x -> /proc/<n>/fd/8/x unnamed, result -2
+  y12  p15     exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+  y12  attempt exit 0, end row yes, rows checked 3, FAIL; not established 0; 0.5 s
+         fails: open /dev/fd/7 -> /proc/<n>/fd/7 unnamed (row pid 16003)
+         fails: open /proc/self/fd/7 -> /proc/<n>/fd/7 unnamed (row pid 16003)
+  y12  r16     exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+         row: open /dev/fd/7 -> /proc/<n>/fd/9 unnamed, result 9
+         row: open /proc/self/fd/7 -> /proc/<n>/fd/9 unnamed, result 9
+         row: openat /proc/<n>/fd/8/x -> /proc/<n>/fd/8/x unnamed, result -2
+  y13  head    exit 0, end row yes, rows checked 1, PASS; not established 0; 0.5 s
+         row: open <root> -> /proc/<n>/fd/7 unnamed, result 7
+  y13  p15     exit 0, end row yes, rows checked 1, FAIL; not established 1; 0.5 s
+         fails: open <root> -> <root> unnamed (row pid 16169)
+         not established (other): open 4259842, result 7, entry walk <root>, descriptor read /proc/<n>/fd/7
+  y13  attempt exit 0, end row yes, rows checked 1, FAIL; not established 0; 0.5 s
+         fails: open <root> -> <root> unnamed (row pid 16223)
+  y13  r16     exit 0, end row yes, rows checked 1, FAIL; not established 1; 0.5 s
+         fails: open <root> -> <root> unnamed (row pid 16278)
+         not established (other): open 4259842, result 7, entry walk <root>, descriptor read /proc/<n>/fd/7
+         row: open <root> -> <root> unnamed, result 7
+  y14  head    exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+         row: open /proc/<n>/cwd/x -> /proc/<n>/fd/7 unnamed, result 7
+  y14  p15     exit 0, end row yes, rows checked 3, PASS; not established 1; 0.5 s
+         not established (other): open 66, result 7, entry walk /proc/<n>/cwd/x, descriptor read /proc/<n>/fd/7
+         row: open /proc/<n>/cwd/x -> /proc/<n>/cwd/x unnamed, result 7
+  y14  attempt exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+         row: open /proc/<n>/cwd/x -> /proc/<n>/cwd/x unnamed, result 7
+  y14  r16     exit 0, end row yes, rows checked 3, PASS; not established 0; 0.5 s
+         row: open /proc/<n>/cwd/x -> /proc/<n>/fd/7 unnamed, result 7
+  (p2) again, five runs each under the attempt and r16 (an ended thread's held entry, reopened):
+    attempt: FAIL (/proc/16533/task/16569/stat unknown), FAIL (/proc/16588/task/16624/stat unknown), PASS, FAIL (/proc/16698/task/16734/stat unknown), FAIL (/proc/16754/task/16790/stat unknown)
+    r16: PASS, PASS, PASS, PASS, PASS
+
+Part B: the fifteenth note's plant.py under p15 and r16, 200 opens a run (the marker beneath the scratch)
+  p15 gone, run 0: exit 0, end row yes, no stop; marker rows {'the marker unknown': 188, 'the marker regular-file': 12}; 0.5 s
+  p15 gone, run 1: exit 0, end row yes, no stop; marker rows {'the marker unknown': 194, 'the marker regular-file': 6}; 0.5 s
+  p15 gone, run 2: exit 0, end row yes, no stop; marker rows {'the marker unknown': 195, 'the marker regular-file': 5}; 0.5 s
+  p15 file, run 0: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 194, 'the marker regular-file': 6}; 0.5 s
+  p15 file, run 1: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 190, 'the marker regular-file': 10}; 0.5 s
+  p15 file, run 2: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 193, 'the marker regular-file': 7}; 0.5 s
+  p15 pipe, run 0: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 184, 'the marker regular-file': 16}; 0.5 s
+  p15 pipe, run 1: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 192, 'the marker regular-file': 8}; 0.5 s
+  p15 pipe, run 2: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 190, 'the marker regular-file': 10}; 0.5 s
+  r16 gone, run 0: exit 0, end row yes, no stop; marker rows {'the marker unknown': 185, 'the marker regular-file': 15}; 0.5 s
+  r16 gone, run 1: exit 0, end row yes, no stop; marker rows {'the marker unknown': 188, 'the marker regular-file': 12}; 0.5 s
+  r16 gone, run 2: exit 0, end row yes, no stop; marker rows {'the marker unknown': 190, 'the marker regular-file': 10}; 0.5 s
+  r16 file, run 0: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 194, 'the marker regular-file': 6}; 0.5 s
+  r16 file, run 1: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 197, 'the marker regular-file': 3}; 0.5 s
+  r16 file, run 2: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 194, 'the marker regular-file': 6}; 0.5 s
+  r16 pipe, run 0: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 184, 'the marker regular-file': 16}; 0.5 s
+  r16 pipe, run 1: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 193, 'the marker regular-file': 7}; 0.5 s
+  r16 pipe, run 2: exit 0, end row yes, no stop; marker rows {'the marker unnamed': 192, 'the marker regular-file': 8}; 0.5 s
+
+Part C: the fifteenth note's workloads with no plant, under the head and r16: successful descriptor rows, and rows r16 does not establish
+  java -version: head exit 0, end row yes, 51 successful descriptor rows (6 on /proc), not established 0 | r16 exit 0, end row yes, 51 successful descriptor rows (6 on /proc), not established 0
+  javac: head exit 0, end row yes, 78 successful descriptor rows (7 on /proc), not established 0 | r16 exit 0, end row yes, 79 successful descriptor rows (8 on /proc), not established 0
+  bash: head exit 0, end row yes, 54 successful descriptor rows (5 on /proc), not established 0 | r16 exit 0, end row yes, 54 successful descriptor rows (5 on /proc), not established 0
+  git status: head exit 0, end row yes, 4379 successful descriptor rows (0 on /proc), not established 0 | r16 exit 0, end row yes, 4377 successful descriptor rows (0 on /proc), not established 0
+  ptmx: head exit 0, end row yes, 24 successful descriptor rows (0 on /proc), not established 0 | r16 exit 0, end row yes, 24 successful descriptor rows (0 on /proc), not established 0
+  domain helper: head exit 0, end row yes, 111 successful descriptor rows (7 on /proc), not established 0 | r16 exit 0, end row yes, 111 successful descriptor rows (7 on /proc), not established 0
+
+Part D: successful openat2 with a resolve (Y8), RESOLVE_BENEATH of a relative name and RESOLVE_IN_ROOT of an absolute one, beneath a directory of the scratch
+  head exit 0, end row yes, no stop; rows: <root>/f -> <root>/f regular-file, result 7; /f -> <root>/f regular-file, result 7; not established 0; stand-in: openat2 f resolve 0x8: 7 | openat2 /f resolve 0x10: 7
+  r16  exit 0, end row yes, no stop; rows: <root>/f -> <root>/f regular-file, result 7; /f -> /f unnamed, result 7; not established 1; stand-in: openat2 f resolve 0x8: 7 | openat2 /f resolve 0x10: 7
+
+probe wall 49.4 s; scratch removed

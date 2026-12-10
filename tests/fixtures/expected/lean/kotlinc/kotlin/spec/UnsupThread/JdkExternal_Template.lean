@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Thread#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupThreadKt#spawn(I)I at=4 line=18
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Thread#start()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupThreadKt#spawn(I)I at=7 line=18
+-- site: caller=spec.UnsupThreadKt#startGiven(Ljava/lang/Thread;)I at=7 line=23
+-- model: user supplies receiver, types, reads and writes

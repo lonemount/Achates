@@ -1,0 +1,326 @@
+{
+  "schema": "achates-ir/0.1",
+  "classes": [
+    {
+      "name": "r.A",
+      "kind": "final",
+      "super": "r.M",
+      "fields": []
+    },
+    {
+      "name": "r.B",
+      "kind": "final",
+      "super": "r.S",
+      "fields": []
+    },
+    {
+      "name": "r.H",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "final": false,
+          "nullable": false,
+          "unsigned": false
+        }
+      ]
+    },
+    {
+      "name": "r.M",
+      "kind": "abstract",
+      "super": "r.S",
+      "fields": [],
+      "sealed": true,
+      "permitted": [
+        "r.A"
+      ]
+    },
+    {
+      "name": "r.S",
+      "kind": "abstract",
+      "super": "java.lang.Object",
+      "fields": [],
+      "sealed": true,
+      "permitted": [
+        "r.M",
+        "r.B"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "r.C#id(Lr/S;)Lr/S;",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "Lr/S;",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "s"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.E#callId(Lr/A;)I",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "a",
+          "type": "Lr/A;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "t",
+          "type": "Lr/S;"
+        }
+      ],
+      "body": [
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "call",
+            "target": "r.C#id(Lr/S;)Lr/S;",
+            "args": [
+              {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "a"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.E#put(Lr/H;Lr/A;)V",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "h",
+          "type": "Lr/H;",
+          "nullable": false,
+          "unsigned": false
+        },
+        {
+          "name": "a",
+          "type": "Lr/A;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "V",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "h"
+          }
+        },
+        {
+          "k": "store",
+          "place": {
+            "k": "field",
+            "base": {
+              "k": "local",
+              "name": "h"
+            },
+            "class": "r.H",
+            "name": "s"
+          },
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "a"
+            }
+          }
+        },
+        {
+          "k": "return"
+        }
+      ]
+    },
+    {
+      "id": "r.E#same(Lr/S;)Lr/S;",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "Lr/S;",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "s"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.E#toA(Lr/S;)Lr/A;",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "Lr/A;",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "x",
+          "type": "Lr/A;"
+        }
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {
+            "k": "cmp",
+            "op": "icmpeq",
+            "left": {
+              "k": "test",
+              "class": "r.A",
+              "arg": {
+                "k": "load",
+                "place": {
+                  "k": "local",
+                  "name": "s"
+                }
+              }
+            },
+            "right": {
+              "k": "const",
+              "type": "I",
+              "value": "0"
+            }
+          },
+          "then": [
+            {
+              "k": "throw",
+              "class": "java.lang.IllegalStateException"
+            }
+          ],
+          "else": []
+        },
+        {
+          "k": "assign",
+          "local": "x",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "s"
+            }
+          },
+          "narrow": true
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "x"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.E#up(Lr/A;)Lr/S;",
+      "compiler": "javac",
+      "params": [
+        {
+          "name": "a",
+          "type": "Lr/A;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "Lr/S;",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "a"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

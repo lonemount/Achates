@@ -1,0 +1,40 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java b/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
+@@ -227,6 +227,8 @@ final class ConstantExtraction {
+     }
+ 
+     /** No class-path provider, URL loader or L12 scratch loader is reachable from here. */
++    static World WORLD;
++
+     static final class OnlyD extends ClassLoader {
+         private final String binary;
+         private final byte[] bytes;
+@@ -252,6 +254,16 @@ final class ConstantExtraction {
+ 
+         @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+             synchronized (getClassLoadingLock(name)) {
++                if (!definitions.containsKey(name) && WORLD != null) {
++                    World.Known known;
++                    try { known = WORLD.classFile(World.internal(name)); } catch (LiftFailure e) { throw new ClassNotFoundException(name, e); }
++                    if (known != null) {
++                        Class<?> c = findLoadedClass(name);
++                        if (c == null) c = defineClass(name, known.bytes(), 0, known.bytes().length);
++                        if (resolve) resolveClass(c);
++                        return c;
++                    }
++                }
+                 if (!definitions.containsKey(name)) return super.loadClass(name, resolve);
+                 Class<?> c = findLoadedClass(name);
+                 if (c == null) {
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -93,6 +93,7 @@ final class ExtractedConstants {
+             Map<String, byte[]> definitions = new HashMap<>();
+             definitions.put(World.binary(holder.name), known.bytes());
+             if (companion != null) definitions.put(World.binary(companion.node().name), companion.bytes());
++            ConstantExtraction.WORLD = world;
+             batch = ConstantExtraction.read(id, World.binary(holder.name), definitions, keys);
+             batches.put(holder.name, batch);
+         }

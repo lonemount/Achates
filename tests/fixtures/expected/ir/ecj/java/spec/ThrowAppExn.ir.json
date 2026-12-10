@@ -1,0 +1,136 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ThrowAppExn#base(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"spec.Base","line":21}
+      ]
+    },
+    {
+      "id": "spec.ThrowAppExn#chain(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"spec.Leaf","line":20}
+      ]
+    },
+    {
+      "id": "spec.ThrowAppExn#conditional(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"throw","class":"spec.AppExn","line":24}
+          ],
+          "else": [],
+          "line": 24
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":26}
+          ],
+          "else": [],
+          "line": 25
+        },
+        {"k":"throw","class":"spec.Leaf","line":25}
+      ]
+    },
+    {
+      "id": "spec.ThrowAppExn#one(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"spec.AppExn","line":18}
+      ]
+    },
+    {
+      "id": "spec.ThrowAppExn#plain(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"spec.Plain","line":22}
+      ]
+    },
+    {
+      "id": "spec.ThrowAppExn#viaHelper(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.ThrowAppExn#one(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":28},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}},"line":28}
+      ]
+    },
+    {
+      "id": "spec.ThrowAppExn#withMessage(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"spec.AppExn","line":19}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.AppExn",
+      "kind": "final",
+      "super": "java.lang.RuntimeException",
+      "fields": []
+    },
+    {
+      "name": "spec.Base",
+      "kind": "class",
+      "super": "java.lang.IllegalStateException",
+      "fields": []
+    },
+    {
+      "name": "spec.Leaf",
+      "kind": "final",
+      "super": "spec.Base",
+      "fields": []
+    },
+    {
+      "name": "spec.Plain",
+      "kind": "final",
+      "super": "java.lang.RuntimeException",
+      "fields": []
+    }
+  ]
+}

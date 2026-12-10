@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.String#length()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupTryCatch#safeDiv(II)I at=9 line=21
+-- site: caller=spec.UnsupTryCatch#safeLongDiv(JJ)J at=11 line=35
+-- site: caller=spec.UnsupTryCatch#safeRem(II)I at=9 line=28
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Throwable#getMessage()Ljava/lang/String;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupTryCatch#safeDiv(II)I at=6 line=21
+-- site: caller=spec.UnsupTryCatch#safeLongDiv(JJ)J at=8 line=35
+-- site: caller=spec.UnsupTryCatch#safeRem(II)I at=6 line=28
+-- model: user supplies receiver, types, reads and writes

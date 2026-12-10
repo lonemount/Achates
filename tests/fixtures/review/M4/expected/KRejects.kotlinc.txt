@@ -1,0 +1,48 @@
+ACCEPT  review.KRBox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.KRBox#getW()[I  ALIAS_RETURN@46
+ACCEPT  review.KRBox#getX()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.KRBox#setW([I)V  ALIAS_STORE@46
+ACCEPT  review.KRBox#setX(I)V  reads=[] writes=["this"] ret=void - callees=0
+ACCEPT  review.KRHold#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.KRHold#getP()Lreview/KRPt;  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.KRHold#setP(Lreview/KRPt;)V  reads=[] writes=["this"] ret=void - callees=0
+REJECT  review.KRLate#<init>()V  NULLABLE_FIELD@41
+REJECT  review.KRLate#getW()[I  UNSUPPORTED_INSN:ldc@41, UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#throwUninitializedPropertyAccessException(Ljava/lang/String;)V@41
+REJECT  review.KRLate#setW([I)V  ALIAS_STORE@41
+REJECT  review.KROpen#<init>(I)V  UNSUPPORTED_TYPE:Lreview/KROpen;
+REJECT  review.KROpen#getN()I  UNSUPPORTED_TYPE:Lreview/KROpen;
+REJECT  review.KROpen#next()I  UNSUPPORTED_TYPE:Lreview/KROpen;
+REJECT  review.KROpen#setN(I)V  UNSUPPORTED_TYPE:Lreview/KROpen;
+REJECT  review.KROpenSub#<init>()V  UNSUPPORTED_TYPE:Lreview/KROpenSub;, UNSUPPORTED_TYPE:Lreview/KROpen;@43
+REJECT  review.KROpenSub#next()I  UNSUPPORTED_TYPE:Lreview/KROpenSub;
+ACCEPT  review.KRPair#<init>(II)V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.KRPair#component1()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.KRPair#component2()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.KRPair#copy$default(Lreview/KRPair;IIILjava/lang/Object;)Lreview/KRPair;  UNSUPPORTED_TYPE:Ljava/lang/Object;
+ACCEPT  review.KRPair#copy(II)Lreview/KRPair;  reads=[] writes=[] ret=value - callees=1
+REJECT  review.KRPair#equals(Ljava/lang/Object;)Z  UNSUPPORTED_TYPE:Ljava/lang/Object;, UNSUPPORTED_INSN:instanceof
+REJECT  review.KRPair#gen(I)Lreview/KRPair;  UNSUPPORTED_TYPE:Lreview/KRPair$Companion;
+ACCEPT  review.KRPair#getX()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.KRPair#getY()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.KRPair#hashCode()I  UNKNOWN_EXTERNAL:java.lang.Integer#hashCode(I)I, UNKNOWN_EXTERNAL:java.lang.Integer#hashCode(I)I
+REJECT  review.KRPair#toString()Ljava/lang/String;  UNSUPPORTED_TYPE:Ljava/lang/String;, INVOKEDYNAMIC
+ACCEPT  review.KRPair$Companion#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.KRPair$Companion#<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;
+ACCEPT  review.KRPair$Companion#gen(I)Lreview/KRPair;  reads=[] writes=[] ret=value - callees=1
+REJECT  review.KRPt#<init>(ILreview/KRHold;)V  NULLABLE_FIELD@39
+ACCEPT  review.KRPt#getX()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.KRPt#getY()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.KRSeal#<init>()V  UNSUPPORTED_TYPE:Lreview/KRSeal;
+REJECT  review.KRSeal#<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V  UNSUPPORTED_TYPE:Lkotlin/jvm/internal/DefaultConstructorMarker;, UNSUPPORTED_TYPE:Lreview/KRSeal;
+REJECT  review.KRSeal#getN()I  UNSUPPORTED_TYPE:Lreview/KRSeal;
+REJECT  review.KRSeal#setN(I)V  UNSUPPORTED_TYPE:Lreview/KRSeal;
+REJECT  review.KRSeal$A#<init>()V  UNSUPPORTED_TYPE:Lreview/KRSeal$A;
+REJECT  review.KRejectsKt#anon()I  UNSUPPORTED_TYPE:Lreview/KRejectsKt$anon$o$1;
+ACCEPT  review.KRejectsKt#copyDefault(Lreview/KRPair;)I  reads=["p"] writes=[] ret=value - callees=2
+REJECT  review.KRejectsKt#elvis(Lreview/KRBox;)I  AMBIGUOUS_PATH@53
+REJECT  review.KRejectsKt#swap(Lreview/KRBox;Lreview/KRBox;)V  UNKNOWN_EXTERNAL:review.KRBox#getW()[I@54, UNKNOWN_EXTERNAL:review.KRBox#setW([I)V@54
+REJECT  review.KRejectsKt#tickOpen(Lreview/KROpen;)I  UNRESOLVED_DISPATCH@48
+REJECT  review.KRejectsKt#useOpen(Lreview/KROpen;)I  UNSUPPORTED_TYPE:Lreview/KROpen;
+REJECT  review.KRejectsKt#useSealed(Lreview/KRSeal;)I  UNSUPPORTED_TYPE:Lreview/KRSeal;
+REJECT  review.KRejectsKt$anon$o$1#<init>()V  UNSUPPORTED_TYPE:Lreview/KRejectsKt$anon$o$1;, UNSUPPORTED_TYPE:Lreview/KROpen;@51
+REJECT  review.KRejectsKt$anon$o$1#next()I  UNSUPPORTED_TYPE:Lreview/KRejectsKt$anon$o$1;

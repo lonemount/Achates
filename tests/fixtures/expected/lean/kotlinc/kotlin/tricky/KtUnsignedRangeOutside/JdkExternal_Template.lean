@@ -1,0 +1,97 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.UInt#box-impl(I)Lkotlin/UInt;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inDown-zly0blg(III)Z at=9 line=67
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRev-zly0blg(III)Z at=20 line=78
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRevUntil-zly0blg(III)Z at=15 line=80
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#notInDown-zly0blg(III)Z at=9 line=69
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#whenDown-WZ4Q5Ns(I)I at=12 line=74
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ULong#box-impl(J)Lkotlin/ULong;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inDownL-nJd8lh8(JJJ)Z at=10 line=71
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.CollectionsKt#contains(Ljava/lang/Iterable;Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inDown-zly0blg(III)Z at=12 line=67
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inDownL-nJd8lh8(JJJ)Z at=13 line=71
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRev-zly0blg(III)Z at=23 line=78
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRevUntil-zly0blg(III)Z at=18 line=80
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#notInDown-zly0blg(III)Z at=12 line=69
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#whenDown-WZ4Q5Ns(I)I at=15 line=74
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.collections.CollectionsKt#count(Ljava/lang/Iterable;)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#countOf-feOb9K0(II)I at=13 line=130
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.internal.UProgressionUtilKt#getProgressionLastElement-Nkh28Cs(III)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forDownStep-feOb9K0(II)I at=8 line=120
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forStep-feOb9K0(II)I at=7 line=114
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.UIntProgression#getFirst-pVg5ArA()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#firstOf-feOb9K0(II)I at=10 line=124
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevLt-feOb9K0(II)I at=15 line=90
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevUntil-feOb9K0(II)I at=15 line=84
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forStored-feOb9K0(II)I at=14 line=102
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#passed-qim9Vi0(ILkotlin/ranges/UIntRange;)Z at=7 line=106
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#stored-zly0blg(III)Z at=12 line=96
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.UIntProgression#getLast-pVg5ArA()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevLt-feOb9K0(II)I at=21 line=90
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevUntil-feOb9K0(II)I at=21 line=84
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forStored-feOb9K0(II)I at=20 line=102
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#lastOf-feOb9K0(II)I at=10 line=126
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#passed-qim9Vi0(ILkotlin/ranges/UIntRange;)Z at=13 line=106
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#stored-zly0blg(III)Z at=19 line=96
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.UIntProgression#getStep()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevLt-feOb9K0(II)I at=27 line=90
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevUntil-feOb9K0(II)I at=27 line=84
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.UIntRange#<init>(IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#containsBy-zly0blg(III)Z at=7 line=110
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#countOf-feOb9K0(II)I at=7 line=130
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#emptyOf-feOb9K0(II)Z at=7 line=128
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#firstOf-feOb9K0(II)I at=7 line=124
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forStored-feOb9K0(II)I at=7 line=100
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRev-zly0blg(III)Z at=7 line=78
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#lastOf-feOb9K0(II)I at=7 line=126
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#returned-feOb9K0(II)Lkotlin/ranges/UIntRange; at=7 line=108
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#stored-zly0blg(III)Z at=7 line=95
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.UIntRange#contains-WZ4Q5Ns(I)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#containsBy-zly0blg(III)Z at=11 line=110
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.UIntRange#isEmpty()Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#emptyOf-feOb9K0(II)Z at=10 line=128
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.URangesKt#downTo-J1ME1BU(II)Lkotlin/ranges/UIntProgression;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inDown-zly0blg(III)Z at=2 line=67
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#notInDown-zly0blg(III)Z at=2 line=69
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#whenDown-WZ4Q5Ns(I)I at=5 line=74
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.URangesKt#downTo-eb3DHEI(JJ)Lkotlin/ranges/ULongProgression;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inDownL-nJd8lh8(JJJ)Z at=3 line=71
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.URangesKt#reversed(Lkotlin/ranges/UIntProgression;)Lkotlin/ranges/UIntProgression;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevLt-feOb9K0(II)I at=10 line=90
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevUntil-feOb9K0(II)I at=10 line=84
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRev-zly0blg(III)Z at=13 line=78
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRevUntil-zly0blg(III)Z at=8 line=80
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.URangesKt#until-J1ME1BU(II)Lkotlin/ranges/UIntRange;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevLt-feOb9K0(II)I at=4 line=90
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#forRevUntil-feOb9K0(II)I at=4 line=84
+-- site: caller=tricky.KtUnsignedRangeOutsideKt#inRevUntil-zly0blg(III)Z at=2 line=80
+-- model: user supplies receiver, types, reads and writes

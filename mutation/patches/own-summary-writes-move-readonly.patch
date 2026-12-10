@@ -1,0 +1,26 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -1000,7 +1000,9 @@ final class MethodAnalysis {
+         Binding value = reference ? storeValue(s.value(), st, a, line, false, "NULL_ELEMENTS") : null;
+         if (!reference) alens(s.value(), st, a, line);
+         Path slot = base.isRef() ? base.path().plus(PathStep.index(index)) : null;
+-        State out = slot == null ? st : write(st, new CallAccess(slot, List.of()), line);
++        boolean moves = reference && value.isRef() && value.path().root().allocation() && value.path().parts().isEmpty();
++        State out = slot == null ? st : moves && !slot.root().frozen()
++                ? st.transform(b -> b, q -> covered(slot, q) ? null : q) : write(st, new CallAccess(slot, List.of()), line);
+         if (!reference || value.isNull() || !value.isRef()) return out;
+         Path p = value.path();
+         if (!p.root().allocation() || !p.parts().isEmpty()) {
+@@ -1048,7 +1050,10 @@ final class MethodAnalysis {
+         }
+         if (!type.isReference()) alens(s.value(), st, a, line);
+         Path slot = base.isRef() ? base.path().plus(step) : null;
+-        State out = slot == null ? st : write(st, new CallAccess(slot, List.of()), line);
++        boolean moves = type.isReference() && (value.isRef() || value.isMaybe() && nullable)
++                && (classes.isValueClass(type) || value.path().root().allocation() && value.path().parts().isEmpty());
++        State out = slot == null ? st : moves && !slot.root().frozen()
++                ? st.transform(b -> b, q -> covered(slot, q) ? null : q) : write(st, new CallAccess(slot, List.of()), line);
+         if (!type.isReference() || value.isNull() || !(value.isRef() || value.isMaybe() && nullable) || slot == null) return out;
+         Path p = value.path();
+         movedValue = p;

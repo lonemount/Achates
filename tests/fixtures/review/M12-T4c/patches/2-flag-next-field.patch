@@ -1,0 +1,16 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+index e68d054..6e6bf40 100644
+--- a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
++++ b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+@@ -289,8 +289,9 @@ final class ObjectTypes {
+             for (Ir.FieldRecord f : c.fields()) {
+                 Ir.Type type = Ir.Type.valueOf(f.type());
+                 out.append("  (").append(LeanNames.literal(f.name())).append(" : ").append(LeanEmitter.leanType(type));
+-                if (f.nullable() || f.unsigned()) {
+-                    out.append(", ").append(flag(f.nullable())).append(", ").append(flag(f.unsigned()));
++                Ir.FieldRecord g = c.fields().get((c.fields().indexOf(f) + 1) % c.fields().size());
++                if (g.nullable() || g.unsigned()) {
++                    out.append(", ").append(flag(g.nullable())).append(", ").append(flag(g.unsigned()));
+                 }
+                 out.append(")\n");
+                 zeros.add(field(f.name()) + " := " + zero(type));

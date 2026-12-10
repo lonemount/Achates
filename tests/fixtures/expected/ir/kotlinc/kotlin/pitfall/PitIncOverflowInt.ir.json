@@ -1,0 +1,136 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitIncOverflowIntKt#decr(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":16},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"-1"}},"line":16},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":16}
+      ]
+    },
+    {
+      "id": "pitfall.PitIncOverflowIntKt#decrWide(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":21},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"-32768"}},"line":21},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":21}
+      ]
+    },
+    {
+      "id": "pitfall.PitIncOverflowIntKt#incr(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":15},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":15},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":15}
+      ]
+    },
+    {
+      "id": "pitfall.PitIncOverflowIntKt#incrMax(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":18},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"127"}},"line":18},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":18}
+      ]
+    },
+    {
+      "id": "pitfall.PitIncOverflowIntKt#incrMin(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":19},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"-128"}},"line":19},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":19}
+      ]
+    },
+    {
+      "id": "pitfall.PitIncOverflowIntKt#incrTwice(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":22},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":22},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":22},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":22}
+      ]
+    },
+    {
+      "id": "pitfall.PitIncOverflowIntKt#incrWide(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":20},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1000"}},"line":20},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":20}
+      ]
+    },
+    {
+      "id": "pitfall.PitIncOverflowIntKt#postIncr(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"p","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"p"}},"line":17},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"local","name":"x"}},"line":17},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":17},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":17}
+      ]
+    }
+  ]
+}

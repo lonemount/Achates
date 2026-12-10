@@ -1,0 +1,110 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "541289a3a7023219e11963c56d609c21e6262eed6be14f66e20fb1f2f23649c9",
+  "methods": [
+    {
+      "id": "review.Pt#<init>(I)V",
+      "lean": "review.Pt.new_I_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD"}
+      ]
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;B)V",
+      "lean": "review.Pt.«new_ILreview/Wrap;B_V»",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["p1"],
+      "returns": {"kind":"fresh","updated":["p1"]},
+      "assumes": ["nonnull(p1)","unshared(p1)","in_range(p2)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;C)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD"}
+      ]
+    },
+    {
+      "id": "review.Pt#<init>(ILreview/Wrap;S)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD"}
+      ]
+    },
+    {
+      "id": "review.Seg#<init>(Lreview/Pt;Lreview/Pt;)V",
+      "lean": "review.Seg.«new_Lreview/Pt;Lreview/Pt;_V»",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(p0)","nonnull(p1)","unshared(p0)","unshared(p1)","disjoint(p0, p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Seg#<init>(Lreview/Pt;Lreview/Seg;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD"}
+      ]
+    },
+    {
+      "id": "review.ValueFinalWrites#chainLeak(Lreview/Wrap;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Pt#<init>(ILreview/Wrap;)V"}
+      ]
+    },
+    {
+      "id": "review.ValueFinalWrites#chainOk(Lreview/Wrap;I)I",
+      "lean": "review.ValueFinalWrites.chainOk",
+      "status": "ACCEPTED",
+      "reads": ["p0"],
+      "writes": ["p0"],
+      "returns": {"kind":"value","updated":["p0"]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Pt#<init>(ILreview/Wrap;B)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.ValueFinalWrites#freshShared(Lreview/Wrap;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Pt#<init>(ILreview/Wrap;S)V"}
+      ]
+    },
+    {
+      "id": "review.ValueFinalWrites#loopWrite(Lreview/Wrap;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Pt#<init>(ILreview/Wrap;C)V"}
+      ]
+    },
+    {
+      "id": "review.ValueFinalWrites#otherSeg(Lreview/Hold;Lreview/Seg;Lreview/Pt;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Seg#<init>(Lreview/Pt;Lreview/Seg;)V"}
+      ]
+    }
+  ]
+}

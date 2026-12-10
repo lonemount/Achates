@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: spec.Fehl\u{E9}r#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.ThrowNameGrammar#unicodeGuard(I)I at=10 line=46
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: spec.\u{DC}berlauf#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.ThrowNameGrammar#unicode(I)I at=4 line=43
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: spec.\u{DC}berlauf#<init>(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.ThrowNameGrammar#unicodeMessage(I)I at=6 line=44
+-- model: user supplies receiver, types, reads and writes

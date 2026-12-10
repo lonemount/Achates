@@ -1,0 +1,259 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "e98653cd0eb802e1f35fa5468b0e52055cff27000622d6b1deba1f1777a10151",
+  "methods": [
+    {
+      "id": "review.Stores#alenAssign([I[I)I",
+      "lean": "review.Stores.alenAssign",
+      "status": "ACCEPTED",
+      "reads": ["p0","p1"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","nonnull(p1)","unshared(p0)","unshared(p1)","disjoint(p0, p1)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#alenPop([I)I",
+      "lean": "review.Stores.alenPop",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#boolParam([ZII)I",
+      "lean": "review.Stores.boolParam",
+      "status": "ACCEPTED",
+      "reads": ["p0"],
+      "writes": ["p0"],
+      "returns": {"kind":"value","updated":["p0"]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.Stores#boolRet(I)Z",
+      "lean": "review.Stores.boolRet",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#boolStore(I)I",
+      "lean": "review.Stores.boolStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.Stores#byteRet(I)B",
+      "lean": "review.Stores.byteRet",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.Stores#byteStore(I)I",
+      "lean": "review.Stores.byteStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.Stores#charRet(I)C",
+      "lean": "review.Stores.charRet",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.Stores#charStore(I)I",
+      "lean": "review.Stores.charStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.Stores#multiClass(II)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"[[Ljava/lang/String;","at":2}
+      ]
+    },
+    {
+      "id": "review.Stores#multiClassFewer(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","at":1},
+        {"code":"UNSUPPORTED_TYPE","detail":"[[Ljava/lang/String;","at":1}
+      ]
+    },
+    {
+      "id": "review.Stores#multiFewer(I)[[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","at":1}
+      ]
+    },
+    {
+      "id": "review.Stores#multiFloat(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"multianewarray","at":1},
+        {"code":"NULL_ELEMENTS","at":1}
+      ]
+    },
+    {
+      "id": "review.Stores#multiOne(I)[I",
+      "lean": "review.Stores.multiOne",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#multiThree(III)[[[J",
+      "lean": "review.Stores.multiThree",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#narrowIinc(B)I",
+      "lean": "review.Stores.narrowIinc",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#narrowIstore(B)I",
+      "lean": "review.Stores.narrowIstore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#narrowSlotReuse(BI)I",
+      "lean": "review.Stores.narrowSlotReuse",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#newFloat(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"newarray","at":1}
+      ]
+    },
+    {
+      "id": "review.Stores#newPop(I)I",
+      "lean": "review.Stores.newPop",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#readPop([II)I",
+      "lean": "review.Stores.readPop",
+      "status": "ACCEPTED",
+      "reads": ["p0"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Stores#shortRet(I)S",
+      "lean": "review.Stores.shortRet",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing"]
+    },
+    {
+      "id": "review.Stores#shortStore(I)I",
+      "lean": "review.Stores.shortStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    }
+  ]
+}

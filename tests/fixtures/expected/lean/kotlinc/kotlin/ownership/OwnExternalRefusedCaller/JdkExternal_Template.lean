@@ -1,0 +1,14 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnExternalRefusedCallerKt#floatCopy(F[I[I)V at=17 line=77
+-- site: caller=ownership.OwnExternalRefusedCallerKt#handlerCopy([I[I)V at=18 line=82
+-- site: caller=ownership.OwnExternalRefusedCallerKt#mergeMixed(Z[I[JI)V at=29 line=119
+-- site: caller=ownership.OwnExternalRefusedCallerKt#mergeNested(Z[I[J[[I)V at=34 line=132
+-- site: caller=ownership.OwnExternalRefusedCallerKt#mergeNulls(Z[I[J)V at=27 line=124
+-- site: caller=ownership.OwnExternalRefusedCallerKt#syncCopy([I[I)V at=17 line=73
+-- site: caller=ownership.OwnExternalRefusedCallerKt#syncMixed([I[J)V at=17 line=90
+-- site: caller=ownership.OwnExternalRefusedCallerKt#syncNested([[I[[I)V at=17 line=95
+-- site: caller=ownership.OwnExternalRefusedCallerKt#syncNulls()V at=5 line=100
+-- site: caller=ownership.OwnExternalRefusedCallerKt#syncObject(Z[I[J[I)V at=35 line=106
+-- model: user supplies receiver, types, reads and writes

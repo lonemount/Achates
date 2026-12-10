@@ -1,0 +1,81 @@
+control spec.ItfBase#<init>()V LIFTED
+control spec.ItfBase#m()I LIFTED
+control spec.ItfBox#<init>()V LIFTED
+control spec.ItfBox#callPrivItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfBox#priv()I@1
+control spec.ItfBox#callPrivRef()I LIFTED
+control spec.ItfBox#priv()I LIFTED
+control spec.ItfCalls#absJItf(J)J REFUSED UNKNOWN_EXTERNAL:java.lang.Math#abs(J)J@1
+control spec.ItfCalls#absJRef(J)J LIFTED
+control spec.ItfCalls#copyOfItf([II)[I REFUSED UNKNOWN_EXTERNAL:java.util.Arrays#copyOf([II)[I@2
+control spec.ItfCalls#copyOfRef([II)[I LIFTED
+control spec.ItfCalls#exprItf([I)I REFUSED UNSUPPORTED_INSN:ldc@1 ; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V@3
+control spec.ItfCalls#fillItf([II)V REFUSED UNKNOWN_EXTERNAL:java.util.Arrays#fill([II)V@2
+control spec.ItfCalls#fillRef([II)V LIFTED
+control spec.ItfCalls#id(I)I LIFTED
+control spec.ItfCalls#newItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfBox#<init>()V@4
+control spec.ItfCalls#newRef()I LIFTED
+control spec.ItfCalls#nn2Itf([I)I REFUSED UNSUPPORTED_INSN:ldc@1 ; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V@3
+control spec.ItfCalls#nnItf([I)I REFUSED UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V@1
+control spec.ItfCalls#nnRef([I)I LIFTED
+control spec.ItfCalls#objItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfObj#<init>()V@4
+control spec.ItfCalls#ownItf(I)I REFUSED UNKNOWN_EXTERNAL:spec.ItfCalls#id(I)I@1
+control spec.ItfCalls#ownRef(I)I LIFTED
+control spec.ItfCalls#paramItf([I)I REFUSED UNSUPPORTED_INSN:ldc@1 ; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V@3
+control spec.ItfCalls#paramRef([I)I LIFTED
+control spec.ItfCalls#privItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfBox#callPrivItf()I@7
+control spec.ItfCalls#privRef()I LIFTED
+control spec.ItfCalls#recItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfRec#<init>()V@4
+control spec.ItfCalls#rotItf(JI)J REFUSED UNKNOWN_EXTERNAL:java.lang.Long#rotateLeft(JI)J@2
+control spec.ItfCalls#rotRef(JI)J LIFTED
+control spec.ItfCalls#superItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfSub#viaItf()I@7
+control spec.ItfCalls#superRef()I LIFTED
+control spec.ItfCalls#thisItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfTwo#<init>(J)V@5
+control spec.ItfCalls#thisRef()I LIFTED
+control spec.ItfCalls#throwItf()V REFUSED UNKNOWN_EXTERNAL:java.lang.IllegalStateException#<init>()V@4 ; UNSUPPORTED_INSN:athrow@7
+control spec.ItfCalls#throwMsgItf()V REFUSED UNKNOWN_EXTERNAL:java.lang.IllegalStateException#<init>(Ljava/lang/String;)V@6 ; UNSUPPORTED_INSN:athrow@9
+control spec.ItfCalls#throwMsgRef()V LIFTED
+control spec.ItfCalls#throwOwnItf()V REFUSED UNSUPPORTED_TYPE:Lspec/ItfExn;@0 ; UNKNOWN_EXTERNAL:spec.ItfExn#<init>()V@4
+control spec.ItfCalls#throwOwnRef()V LIFTED
+control spec.ItfCalls#throwRef()V LIFTED
+control spec.ItfObj#<init>()V REFUSED UNKNOWN_EXTERNAL:java.lang.Object#<init>()V@1
+control spec.ItfRec#<init>()V REFUSED UNKNOWN_EXTERNAL:java.lang.Record#<init>()V@1
+control spec.ItfSub#<init>()V LIFTED
+control spec.ItfSub#viaItf()I REFUSED UNKNOWN_EXTERNAL:spec.ItfBase#m()I@1
+control spec.ItfSub#viaRef()I LIFTED
+control spec.ItfTwo#<init>()V LIFTED
+control spec.ItfTwo#<init>(I)V LIFTED
+control spec.ItfTwo#<init>(J)V REFUSED UNKNOWN_EXTERNAL:spec.ItfTwo#<init>()V@1
+control spec.JdkItfMethodref#absItf(I)I REFUSED UNKNOWN_EXTERNAL:java.lang.Math#abs(I)I@1
+control spec.JdkItfMethodref#absRef(I)I LIFTED
+control spec.JdkItfMethodref#bitCountItf(I)I REFUSED UNKNOWN_EXTERNAL:java.lang.Integer#bitCount(I)I@1
+control spec.JdkItfMethodref#bitCountRef(I)I LIFTED
+control spec.JdkItfMethodref#copyItf([I[II)V REFUSED UNKNOWN_EXTERNAL:java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V@5
+control spec.JdkItfMethodref#maxItf(II)I REFUSED UNKNOWN_EXTERNAL:java.lang.Math#max(II)I@2
+control spec.JdkItfMethodref#maxRef(II)I LIFTED
+static-link spec.ItfCalls#ownItf(I)I LIFTED
+ctor-link spec.ItfCalls#newItf()I LIFTED
+ctor-link spec.ItfCalls#thisItf()I LIFTED
+ctor-link spec.ItfTwo#<init>(J)V LIFTED
+instance-link spec.ItfBox#callPrivItf()I LIFTED
+instance-link spec.ItfCalls#privItf()I LIFTED
+instance-link spec.ItfCalls#superItf()I LIFTED
+instance-link spec.ItfSub#viaItf()I LIFTED
+object-noop spec.ItfCalls#objItf()I LIFTED
+object-noop spec.ItfCalls#recItf()I LIFTED
+object-noop spec.ItfObj#<init>()V LIFTED
+object-noop spec.ItfRec#<init>()V LIFTED
+exception-ctor spec.ItfCalls#throwItf()V LIFTED
+exception-ctor spec.ItfCalls#throwMsgItf()V LIFTED
+trivial-super spec.ItfCalls#throwOwnItf()V LIFTED
+intrinsics spec.ItfCalls#exprItf([I)I LIFTED
+intrinsics spec.ItfCalls#nn2Itf([I)I LIFTED
+intrinsics spec.ItfCalls#nnItf([I)I LIFTED
+intrinsics spec.ItfCalls#paramItf([I)I LIFTED
+lift-jdk-link-interface-methodref spec.ItfCalls#absJItf(J)J LIFTED
+lift-jdk-link-interface-methodref spec.ItfCalls#copyOfItf([II)[I LIFTED
+lift-jdk-link-interface-methodref spec.ItfCalls#fillItf([II)V LIFTED
+lift-jdk-link-interface-methodref spec.ItfCalls#rotItf(JI)J LIFTED
+lift-jdk-link-interface-methodref spec.JdkItfMethodref#absItf(I)I LIFTED
+lift-jdk-link-interface-methodref spec.JdkItfMethodref#bitCountItf(I)I LIFTED
+lift-jdk-link-interface-methodref spec.JdkItfMethodref#copyItf([I[II)V LIFTED
+lift-jdk-link-interface-methodref spec.JdkItfMethodref#maxItf(II)I LIFTED

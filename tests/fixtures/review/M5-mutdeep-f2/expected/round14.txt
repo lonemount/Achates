@@ -1,0 +1,41 @@
+# probes14r.sh, every section, 2026-10-12, in the foreground: exit 0, 112 s, host load 0.92 to 2.48 (reviewer, step 0, round 14)
+== r14: probes14.sh, every section, against its record
+   ok   probes14.sh: exit; its last line: 0 probes14: 0 BAD
+   ok   probes14.sh against probes14.out, line for line but loads, durations and counts: same
+== refs (F31): item 6 (b)'s listing of the bracketed calls, by refs14.py's reader
+      cli-0.1.0.jar achates/cli/ConformanceCommand harness (invokedynamic indy argument handle): achates/conformance/Harness.runOperation
+      cli-0.1.0.jar achates/cli/ConformanceCommand harness (invokedynamic indy argument handle): achates/conformance/Harness.runVectors
+      cli-0.1.0.jar achates/cli/DiffCommand call (invoke): achates/diff/Diff.run
+      cli-0.1.0.jar achates/cli/EvidenceCommand call (invoke): achates/diff/Diff.run
+      cli-0.1.0.jar achates/cli/EvidenceJudge monitor (invoke): achates/cli/EvidenceJudge.run
+      cli-0.1.0.jar achates/cli/EvidenceJudge witness (invoke): achates/cli/EvidenceJudge.run
+      cli-0.1.0.jar achates/cli/EvidenceJudge witness (invoke): achates/cli/EvidenceJudge.run
+      conformance-0.1.0.jar achates/conformance/Harness run (invokedynamic indy argument handle): achates/conformance/Harness.runVectors
+      conformance-0.1.0.jar achates/conformance/Harness lambda$run$1 (invoke): achates/conformance/Harness.runOperation
+   ok   P39's own reader and rule name which of the four targets: EvidenceJudge.run
+   ok   references, in all; those item 6 (b)'s rule refuses: 9 4
+   ok   of those refused, in the CLI's jar (the builder's bracket replaces them); in the hashed conformance jar: 2 2
+   ok   the hashed jar's two: Harness.run's lambda (an invoke) and its method reference (an indy argument handle): lambda$run$1 invoke runOperation|run invokedynamic indy argument handle runVectors
+   ok   Harness's own bytes in every conformance key (its harness code), so f2 cannot change them: 1
+== tmp (F32): row 62's scan of /tmp, with a store that another process left there
+   ok   the scan of /tmp before (exit, entries): 0 0
+   the probe's process group, killed when its first store entry existed; left: 0 process(es)
+   ok   its scratch is left in /tmp (no trap runs on SIGKILL): yes
+   ok   the scan of /tmp after it, as row 62 runs it after a check that kept nothing there: exit: 1
+   entries found: 1, e.g. r14-probes.<x>/hit/c-lower/conformance/71/71<62 hex>
+   ok   the scan of /tmp once that scratch is removed (exit, entries): 0 0
+   ok   RunCatalog makes its scratch (the mutants' stores) in java.io.tmpdir and removes it only in a finally block: 1 1
+== rows (F33): row 57's cost, against the readers of a store's modes and times
+   extract: kept true; read true
+   extract, mode 000: this run miss; kept again, the next run miss; the entry still there, mode ---------
+   diff, mode 000: MemoCache.get (Diff.runMethod's lookup, outside its try): error UncheckedIOException
+   ok   Rows14: exit: 0
+   ok   an extraction entry whose mode forbids reading: this run, and every next run (no error, never healed): this run miss; kept again, the next run miss; the entry still there, mode ---------
+   ok   a differential result's entry, the same: an error, as row 57 says: error UncheckedIOException
+   ok   the gate's line that reads the store's times: find "$(dirname "$dir")" -mindepth 1 -maxdepth 1 -mtime +14 -exec rm -rf {} + 2>/dev/null
+   ok   two install records of one age, one's mtime set back (no right for it at ABI 6): after the gate's line, the records left: kept
+== notes
+   N65: listening pathname UNIX sockets in this container (/proc/net/unix, flag __SO_ACCEPTCON): 1; their directories: /tmp/cc-socks/
+   ok   N66: two NOT_MODELED results of different methods and units, with Diff's one note: the same bytes; their millis line: true millis	0	0
+   ok   N66: EvidenceJudge.write's lines (a witness run's bytes): failure, value, seen; no time: 0
+probes14r: 0 BAD

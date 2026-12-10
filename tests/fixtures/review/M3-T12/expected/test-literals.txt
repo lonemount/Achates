@@ -1,0 +1,33 @@
+# Every "achates.*" string literal under frontend/<module>/src/test (grep -rhoE '"achates\.[a-zA-Z0-9._-]+"', sorted), with
+# what it is: <module> TAB <literal> TAB <kind>.
+#   path     a location the tests read with System.getProperty: it must be a `path` row of properties.tsv for a task of the
+#            module, and every `path` row of the module must be here (both directions: no property is passed that nothing
+#            reads, and nothing is read that the build file does not pass).
+#   flag     a systemProperty that is not a location (properties.tsv `flag`).
+#   tuning   an Integer.getInteger with a default, no location (ScaleTest's sizes); not passed by the build file.
+#   marker   a property a test's child JVM sets to show that a static initializer ran (VerifierTest); not read from the build.
+#   name     a class or package name a test's own class loader compares (ConstantExtractionAnswersTest, M5-F3b-f3's round-1
+#            repair), or that a test compares with a stack frame's (AnalysisThreadTest, M5-T2-f1's J1: the structurer runs on
+#            the lifter's analysis thread; ShapeDeferralTest, C2-T1w: the frame that stops bad checker output is a class of
+#            the emitter's package); no property, not read from the build.
+emit	"achates.emit."	name
+emit	"achates.emit.m2"	path
+emit	"achates.emit.regenerate"	flag
+emit	"achates.lean.dir"	path
+emit	"achates.scale.deep"	tuning
+emit	"achates.scale.divisions"	tuning
+emit	"achates.scale.statements"	tuning
+emit	"achates.spec"	path
+lift	"achates.lift."	name
+lift	"achates.lift.ConstantExtraction"	name
+lift	"achates.lift.LiftFailure"	name
+lift	"achates.lift.reviewed"	path
+lift	"achates.lift.reviewed.m2"	path
+lift	"achates.lift.test.boom"	marker
+lift	"achates.lift.test.sub"	marker
+lift	"achates.spec"	path
+structure	"achates.lift.Lifter"	name
+structure	"achates.repo"	path
+structure	"achates.spec"	path
+structure	"achates.structure.reviewed.m2"	path
+structure	"achates.structure.reviewed.m3"	path

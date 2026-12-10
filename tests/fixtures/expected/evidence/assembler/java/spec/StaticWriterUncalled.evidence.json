@@ -1,0 +1,9 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "java/spec/StaticWriterUncalled.asm",
+  "compiler": "assembler",
+  "methods": [
+    {"id": "spec.StaticWriterUncalled#cleanAt(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "spec.StaticWriterUncalled#at(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["MUTABLE_STATIC"], "evidence": [{"kind": "static-read", "status": "pass", "detail": "SR1 (b): getstatic @0 spec/WuHolder.T:[I; writer spec/WuHolder#stash()V putstatic @3 spec/WuHolder.T:[I; SR2: no putstatic"}]}
+  ]
+}

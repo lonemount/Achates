@@ -1,0 +1,76 @@
+review.Box#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh callees=[] | N=[review.Box] cha=0 leaf=0
+review.Box#get()I | ACCEPT reads=['this'] writes=[] ret=value callees=[] | N=[review.Box] cha=0 leaf=0
+review.Ctr#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=[] | N=[review.Ctr] cha=0 leaf=1
+review.Ctr#next()I | ACCEPT reads=['this'] writes=['this'] ret=value cw callees=[] | N=[review.Ctr] cha=0 leaf=1
+review.Ctr#plus(II)I | ACCEPT reads=[] writes=[] ret=value callees=[] | N=[] cha=0 leaf=0
+review.Ext#<init>()V | REJECT [UNSUPPORTED_TYPE:Lreview/Ext;] | N=[review.Ext] cha=0 leaf=0
+review.Ext#get()I | REJECT [UNSUPPORTED_TYPE:Lreview/Ext;] | N=[review.Ext] cha=0 leaf=0
+review.Frame#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=['review.Ctr#<init>(I)V'] | N=[review.Ctr, review.Frame] cha=0 leaf=1
+review.Frame#getK()I | ACCEPT reads=['this'] writes=[] ret=value cw callees=[] | N=[review.Ctr, review.Frame] cha=0 leaf=1
+review.Hold#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh callees=['review.Box#<init>(I)V'] | N=[review.Box, review.Hold] cha=0 leaf=0
+review.KCtr#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=[] | N=[review.KCtr] cha=0 leaf=1
+review.KCtr#next()I | ACCEPT reads=['this'] writes=['this'] ret=value cw callees=[] | N=[review.KCtr] cha=0 leaf=1
+review.KFrame#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=['review.KCtr#<init>(I)V'] | N=[review.KCtr, review.KFrame] cha=0 leaf=1
+review.KFrame#k2()I | ACCEPT reads=['this'] writes=[] ret=value cw callees=[] | N=[review.KCtr, review.KFrame] cha=0 leaf=1
+review.KLeafRoutesKt#frameK(Lreview/KFrame;)I | ACCEPT reads=['f'] writes=[] ret=value cw callees=[] | N=[review.KCtr, review.KFrame] cha=0 leaf=1
+review.KLeafRoutesKt#tickK(Lreview/KCtr;)I | ACCEPT reads=['c'] writes=['c'] ret=value cw callees=['review.KCtr#next()I'] | N=[review.KCtr] cha=0 leaf=1
+review.KLeafRoutesKt#useKCtr(Lreview/KCtr;)I | ACCEPT reads=['c'] writes=[] ret=value cw callees=[] | N=[review.KCtr] cha=0 leaf=1
+review.KLeafRoutesKt#useKOpen(Lreview/KOpen;)I | REJECT [UNSUPPORTED_TYPE:Lreview/KOpen;] | N=[review.KOpen] cha=0 leaf=0
+review.KLeafRoutesKt#useKSub(Lreview/KSub;)I | REJECT [UNSUPPORTED_TYPE:Lreview/KSub;] | N=[review.KSub] cha=0 leaf=0
+review.LH#s(I)I | ACCEPT reads=[] writes=[] ret=value callees=[] | N=[] cha=0 leaf=0
+review.LPt#<init>(II)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=[] | N=[review.LPt] cha=0 leaf=1
+review.LeafOpenShapes#mkAnon()V | REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1;] | N=[review.LeafOpenShapes$1] cha=0 leaf=0
+review.LeafOpenShapes#mkLoc()V | REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1L2;] | N=[review.LeafOpenShapes$1L2] cha=0 leaf=0
+review.LeafOpenShapes#tickExt(Lreview/Ext;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Ext;] | N=[review.Ext] cha=1 leaf=0
+review.LeafOpenShapes#useAbs(Lreview/Abs;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Abs;] | N=[review.Abs] cha=0 leaf=0
+review.LeafOpenShapes#useAnon(Lreview/Anon;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Anon;] | N=[review.Anon] cha=0 leaf=0
+review.LeafOpenShapes#useBase2(Lreview/Base2;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Base2;] | N=[review.Base2] cha=0 leaf=0
+review.LeafOpenShapes#useExt(Lreview/Ext;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Ext;] | N=[review.Ext] cha=0 leaf=0
+review.LeafOpenShapes#useExtSub(Lreview/ExtSub;)I | REJECT [UNSUPPORTED_TYPE:Lreview/ExtSub;] | N=[review.ExtSub] cha=0 leaf=0
+review.LeafOpenShapes#useLoc(Lreview/Loc;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Loc;] | N=[review.Loc] cha=0 leaf=0
+review.LeafOpenShapes#useMid(Lreview/Mid;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Mid;] | N=[review.Mid] cha=0 leaf=0
+review.LeafOpenShapes#useShape(Lreview/Shape;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Shape;] | N=[review.Shape] cha=0 leaf=0
+review.LeafOpenShapes#useTail(Lreview/Tail;)I | REJECT [UNSUPPORTED_TYPE:Lreview/Tail;] | N=[review.Tail] cha=0 leaf=0
+review.LeafOpenShapes$1#<init>()V | REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1;] | N=[review.LeafOpenShapes$1] cha=0 leaf=0
+review.LeafOpenShapes$1L2#<init>()V | REJECT [UNSUPPORTED_TYPE:Lreview/LeafOpenShapes$1L2;] | N=[review.LeafOpenShapes$1L2] cha=0 leaf=0
+review.LeafRecordSuper#useQ(Lreview/Q;)I | ACCEPT reads=['q'] writes=[] ret=value cw callees=[] | N=[review.Q] cha=0 leaf=1
+review.LeafRecordSuper#useR(Lreview/R;)I | REJECT [UNSUPPORTED_TYPE:Lreview/R;] | N=[review.R] cha=0 leaf=0
+review.LeafRoutes#callsDeep(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.LeafRoutes#callsInside(I)I'] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#callsInside(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.LeafRoutes#ctrSumNew(I)I'] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#copyCtr(Lreview/Ctr;Lreview/Ctr;)V | ACCEPT reads=['b'] writes=['a'] ret=void cw callees=[] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#ctrSumNew(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.Ctr#<init>(I)V'] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#frameK(Lreview/Frame;)I | ACCEPT reads=['f'] writes=[] ret=value cw callees=[] | N=[review.Ctr, review.Frame] cha=0 leaf=1
+review.LeafRoutes#holdK(Lreview/Hold;)I | ACCEPT reads=['h'] writes=[] ret=value callees=[] | N=[review.Box, review.Hold] cha=0 leaf=0
+review.LeafRoutes#mutA(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.LeafRoutes#mutB(I)I'] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#mutB(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.Ctr#<init>(I)V', 'review.LeafRoutes#mutA(I)I'] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#outerZ(Lreview/Outer;)I | ACCEPT reads=['o'] writes=[] ret=value cw callees=[] | N=[review.Ctr, review.Frame, review.Outer] cha=0 leaf=1
+review.LeafRoutes#retLPt(Lreview/LPt;)Lreview/LPt; | ACCEPT reads=[] writes=[] ret=value cw callees=[] | N=[review.LPt] cha=0 leaf=1
+review.LeafRoutes#sameCtr(Lreview/Ctr;)V | REJECT [ALIAS_ARGS] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#scalar(I)I | ACCEPT reads=[] writes=[] ret=value callees=[] | N=[] cha=0 leaf=0
+review.LeafRoutes#segX(Lreview/Seg;)I | ACCEPT reads=['s'] writes=[] ret=value cw callees=[] | N=[review.LPt, review.Seg] cha=0 leaf=1
+review.LeafRoutes#setCtr(Lreview/Ctr;I)V | ACCEPT reads=[] writes=['c'] ret=void cw callees=[] | N=[review.Ctr] cha=0 leaf=1
+review.LeafRoutes#sumLPt(Lreview/LPt;)I | ACCEPT reads=['p'] writes=[] ret=value cw callees=[] | N=[review.LPt] cha=0 leaf=1
+review.LeafRoutes#tick(Lreview/Ctr;)I | ACCEPT reads=['c'] writes=['c'] ret=value cw callees=['review.Ctr#next()I'] | N=[review.Ctr] cha=1 leaf=1
+review.LeafRoutes#useCtr(Lreview/Ctr;)I | ACCEPT reads=['c'] writes=[] ret=value cw callees=[] | N=[review.Ctr] cha=0 leaf=1
+review.Only#callsNewExt()I | REJECT [UNKNOWN_EXTERNAL:review.Only#newExt()I] | N=[review.Ext] cha=0 leaf=0
+review.Only#callsRetNewLPt(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.Only#retNewLPt(I)Lreview/LPt;'] | N=[review.LPt] cha=0 leaf=1
+review.Only#chaFinal(Lreview/Box;)I | ACCEPT reads=['b'] writes=[] ret=value cw callees=['review.Box#get()I'] | N=[review.Box] cha=1 leaf=0
+review.Only#ctrThenCall(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.Ctr#<init>(I)V', 'review.Ctr#next()I'] | N=[review.Ctr] cha=1 leaf=1
+review.Only#deadArm(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.LeafRoutes#ctrSumNew(I)I'] | N=[review.Ctr] cha=0 leaf=1
+review.Only#deadCallee(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=['review.LeafRoutes#ctrSumNew(I)I'] | N=[review.Ctr] cha=0 leaf=1
+review.Only#localBox(I)I | ACCEPT reads=[] writes=[] ret=value callees=[] | N=[review.Box] cha=0 leaf=0
+review.Only#localOnly(I)I | ACCEPT reads=[] writes=[] ret=value cw callees=[] | N=[review.Ctr] cha=0 leaf=1
+review.Only#newExt()I | REJECT [UNSUPPORTED_TYPE:Lreview/Ext;] | N=[review.Ext] cha=0 leaf=0
+review.Only#retNewLPt(I)Lreview/LPt; | ACCEPT reads=[] writes=[] ret=value cw callees=['review.LPt#<init>(II)V'] | N=[review.LPt] cha=0 leaf=1
+review.Only#useAbsSub(Lreview/AbsSub;)I | REJECT [UNSUPPORTED_TYPE:Lreview/AbsSub;] | N=[review.AbsSub] cha=0 leaf=0
+review.Only#useLC(Lreview/LC;)I | REJECT [UNSUPPORTED_TYPE:Lreview/LC;] | N=[review.LC] cha=0 leaf=1
+review.Only#useLH(Lreview/LH;)I | ACCEPT reads=['l'] writes=[] ret=value cw callees=[] | N=[review.LH] cha=0 leaf=1
+review.Only#useLL(Lreview/LL;)I | ACCEPT reads=['l'] writes=[] ret=value cw callees=[] | N=[review.Ctr, review.LL] cha=0 leaf=1
+review.Only#useLX(Lreview/LX;)I | REJECT [UNSUPPORTED_TYPE:Lreview/LX;] | N=[java.lang.Integer, review.LX] cha=0 leaf=1
+review.Only#useZ(Lreview/Z;)I | ACCEPT reads=[] writes=[] ret=value cw callees=[] | N=[review.Z] cha=0 leaf=1
+review.Outer#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=['review.Frame#<init>(I)V'] | N=[review.Ctr, review.Frame, review.Outer] cha=0 leaf=1
+review.Q#<init>(I)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=[] | N=[review.Q] cha=0 leaf=1
+review.R#<init>(I)V | REJECT [UNSUPPORTED_TYPE:Lreview/R;] | N=[review.R] cha=0 leaf=0
+review.Seg#<init>(Lreview/LPt;)V | ACCEPT reads=[] writes=[] ret=fresh cw callees=[] | N=[review.LPt, review.Seg] cha=0 leaf=1
+review.Z#<init>()V | ACCEPT reads=[] writes=[] ret=fresh cw callees=[] | N=[review.Z] cha=0 leaf=1
+records: review.Abs=open, review.AbsSub=open, review.Anon=open, review.Base2=open, review.Box=owned, review.Ctr=owned, review.Ext=open, review.ExtSub=open, review.Frame=owned, review.Hold=owned, review.KCtr=owned, review.KFrame=owned, review.KOpen=open, review.KSub=open, review.LC=open, review.LH=owned, review.LL=owned, review.LPt=value, review.LX=open, review.LeafOpenShapes$1=open, review.LeafOpenShapes$1L2=open, review.Loc=open, review.Mid=open, review.Outer=owned, review.Q=owned, review.R=open, review.Seg=value, review.Shape=open, review.Tail=open, review.Z=value

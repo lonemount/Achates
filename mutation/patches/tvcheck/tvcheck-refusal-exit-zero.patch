@@ -1,0 +1,15 @@
+diff --git a/lean/AchatesProof/TvCheck/Main.lean b/lean/AchatesProof/TvCheck/Main.lean
+index a0a7e255d..97c68a958 100644
+--- a/lean/AchatesProof/TvCheck/Main.lean
++++ b/lean/AchatesProof/TvCheck/Main.lean
+@@ -31,5 +31,8 @@ def main (args : List String) : IO UInt32 := do
+       return 2
+     return 0
+   catch e =>
+-    IO.eprintln (← exceptionLine e)
+-    return 1
++    let line ← exceptionLine e
++    IO.eprintln line
++    match args with
++    | ["--package", _, "--manifest", _, "--ir", _] => return (if line.startsWith "refused\t" then 0 else 1)
++    | _ => return 1

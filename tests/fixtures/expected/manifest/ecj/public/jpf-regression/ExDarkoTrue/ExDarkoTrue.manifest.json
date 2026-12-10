@@ -1,0 +1,79 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "af1fa5ff231d94867feeb299f660043fc5ae0336b8307d9973e5745749bdab69",
+  "methods": [
+    {
+      "id": "jpf_regression.ExDarkoTrue#<init>()V",
+      "lean": "jpf_regression.ExDarkoTrue.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#boxed(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":0,"line":75},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#<init>(I)V","at":5,"line":75},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":8,"line":75},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#<init>(I)V","at":13,"line":75},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#equals(Ljava/lang/Object;)Z","at":16,"line":75},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":22,"line":76},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":25,"line":76},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":27,"line":76}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#customBoxed(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.MyInteger#equals(Ljava/lang/Object;)Z","at":16,"line":81},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":22,"line":82},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":25,"line":82},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":27,"line":82}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#entry(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExDarkoTrue#unboxed(II)V","at":19,"line":62},
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExDarkoTrue#boxed(II)V","at":31,"line":63},
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExDarkoTrue#customBoxed(II)V","at":43,"line":64}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#unboxed(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":5,"line":69},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":9,"line":69}
+      ]
+    },
+    {
+      "id": "jpf_regression.MyInteger#<init>(I)V",
+      "lean": "jpf_regression.MyInteger.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.MyInteger#equals(Ljava/lang/Object;)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":8,"line":99}
+      ]
+    }
+  ]
+}

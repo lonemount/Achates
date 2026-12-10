@@ -1,0 +1,12 @@
+    if [[ "$mode" == reading ]]; then
+      [[ "$rc" == 0 && "$out" == *'total ok'* && "$out" == *'orphan zombies=0 '* ]]
+      check '200 ended orphans leave exactly zero supervisor zombies after one second mid-tier' "$?"
+      sum="$(sed -n 's/^orphan zombies=[0-9]* own-us=\([0-9]*\).*/\1/p' <<< "$out")"
+      total="$(sed -n 's/^total .* C=\([0-9.]*\) .*/\1/p' <<< "$out")"
+      [[ "$sum" =~ ^[0-9]+$ && "$sum" -gt 0 && -n "$total" ]] && \
+        awk -v c="$total" -v s="$sum" 'BEGIN { exit !(c * 1000000 >= s) }'
+      check 'the judged tier C retains at least the sum of 200 orphans own CPU from times' "$?"
+      daemon="$(sed -n 's/^orphan .* daemon-own-us=\([0-9]*\).*/\1/p' <<< "$out")"
+      sum="$(sed -n 's/^daemon final-us=\([0-9]*\).*/\1/p' <<< "$out")"
+      [[ "$daemon" =~ ^[0-9]+$ && "$daemon" -gt 0 && "$sum" =~ ^[0-9]+$ && "$sum" -ge "$daemon" ]]
+      check 'a daemon ending mid-tier retains its final own CPU in the daemon row' "$?"

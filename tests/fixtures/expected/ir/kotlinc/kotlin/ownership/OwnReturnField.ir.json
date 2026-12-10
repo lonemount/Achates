@@ -1,0 +1,60 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnReturnField#getW()[I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"this","type":"Lownership/OwnReturnField;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":21},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"ownership.OwnReturnField","name":"w"}},"line":21},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":21}
+      ]
+    },
+    {
+      "id": "ownership.OwnReturnField#inner()[I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"this","type":"Lownership/OwnReturnField;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lownership/Box;"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":23},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"ownership.OwnReturnField","name":"b"}},"line":23},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"},"line":23},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"ownership.Box","name":"w"}},"line":23},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":23}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "ownership.Box",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"x","type":"I","final":false,"nullable":false,"unsigned":false},
+        {"name":"w","type":"[I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "ownership.OwnReturnField",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"w","type":"[I","final":false,"nullable":false,"unsigned":false},
+        {"name":"b","type":"Lownership/Box;","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+F.nullStore -> 41, v after: null
+F.clearThenUse -> 43, v after: null
+F.nullStoreReread -> -5
+F.clearThenReread -> -5
+F.nullStoreJoin(true) -> -5, v after: null
+F.nullStoreJoin(false) -> 2  scalarStoreKeepsHold -> 9, v[0] after: 9
+F.storeBack -> 49, v[0] after: 49
+F.condMove(2) -> 2, v after length 2; condMove(0) -> -1, v after: null; twiceAcrossCall -> 2
+prevTestFirst(3) -> 3  condAlloc(4) -> 4  twoLocals(3) -> 3  staleAssign(4) -> 4
+copyTestParam([5],true) -> 5  (null,true) -> 0  ([5],false) -> 0
+reassign([1,2]) -> 2  (null) -> -1
+passToWriter([1]) -> 7  (null) -> -1
+alenIdx([1,2,3], [[0],[0]]) -> 1  (null, ..) -> 0
+JGroups.usual(0) -> 0  usual(2) -> 0  caller(2) -> 1  JGroups.prevTestFirst(3) -> 3  condAlloc(4) -> 4  twoLocals(3) -> 3
+JGroups.nullStore -> 46, v after: null
+MF.mfOne(null) -> 0  MF.mfTwo(null) -> null  MF.mfOne([1,2]) -> 2

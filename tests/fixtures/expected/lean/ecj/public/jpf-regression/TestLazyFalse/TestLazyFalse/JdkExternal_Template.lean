@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.TestLazyFalse#f(II)V at=21 line=58
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#floatValue()F
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.TestLazyFalse#f(II)V at=13 line=57
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.TestLazyFalse#f(II)V at=8 line=56
+-- model: user supplies receiver, types, reads and writes

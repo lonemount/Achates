@@ -1,0 +1,60 @@
+== A (--ir-rewrite swap-arms): what the rewrite matched
+rewrite=ir-rewrite:swap-arms places=110 units=21 changed=3 skipped=8
+== A stopped on entering LeanBuild.prepare(pkg, leanDir): every unit made, nothing built
+<root>/build/gen/s1-n1/lean/javac/c0000
+<root>/lean
+== B (no rewrite) stopped on entering LeanBuild.prepare: its units made over the same root
+<root>/build/gen/s1-n1/lean/javac/c0000
+<root>/lean
+== javac c0000: files that differ between A's package as A wrote it and as it is when A's prepare would build it
+./Funs.lean A-wrote=5720f13815dee524 at-A's-build=640059108e664116 end=640059108e664116
+== ecj c0000: files that differ between A's package as A wrote it and as it is when A's prepare would build it
+./Funs.lean A-wrote=98c76f6402dfb030 at-A's-build=63faf11fca1d2eeb end=63faf11fca1d2eeb
+== kotlinc c0000: files that differ between A's package as A wrote it and as it is when A's prepare would build it
+./Funs.lean A-wrote=1a3f307bad078d7d at-A's-build=0cb67f12044ba265 end=0cb67f12044ba265
+== javac c0000 Funs.lean: A's text (-) and the text A's prepare builds (+), first hunk
+@@ -13,16 +13,16 @@
+   _root_.Java.checkNonnull r  -- line 116
+   let len1 ← _root_.Java.arraylength r  -- line 116
+   if _root_.Java.icmpge k len1 then  -- line 116
++    .ok «#A0»
++  else
+     let s0 := r  -- line 117
+     let s1 := k  -- line 117
+     if _root_.Java.icmpge (_root_.Java.ior (_root_.Java.iand k 62#32) 4#32) 10#32 then  -- line 117
+-      let s2 := 1#32  -- line 117
++      let s2 := 0#32  -- line 117
+       gen.G0000.a0.join1 r k s0 s1 s2 «#A0»
+     else
+-      let s2 := 0#32  -- line 117
++      let s2 := 1#32  -- line 117
+       gen.G0000.a0.join1 r k s0 s1 s2 «#A0»
+-  else
+-    .ok «#A0»
+ partial_fixpoint
+ 
+ -- gen.G0000#a0(II)I join 1
+@@ -40,18 +40,18 @@
+ -- gen.G0000#a0(II)I loop 1
+ def gen.G0000.a0.loop1 (r : _root_.JArrayRef _root_.Bool) (k : _root_.JInt) (j : _root_.JInt) («#A0» : _root_.JArrayRef _root_.Bool) : _root_.JResult _root_.JInt := do
+   if _root_.Java.icmplt j 0#32 then  -- line 122
++    .ok k
++  else
+     _root_.Java.checkNonnull r  -- line 123
+     _root_.Java.checkIndex r j  -- line 123
+     let t2 ← _root_.Java.zaload «#A0» j  -- line 123
+     let s0_1 := k  -- line 123
+     if _root_.Java.icmpeq t2 0#32 then  -- line 123
+-      let s1 := 1#32  -- line 123
++      let s1 := 0#32  -- line 123
+       gen.G0000.a0.join2 r s1 j s0_1 «#A0»
+     else
+-      let s1 := 0#32  -- line 123
++      let s1 := 1#32  -- line 123
+== the class directories of the generated programs while A waited (inode mtime): A's, then after B
+javac 28993494 1791731858.059208662 28993494 1791731869.494044606
+ecj 28993514 1791731859.859182836 28993514 1791731871.196020190
+kotlinc 28993532 1791731865.269105218 28993526 1791731878.777911431
+== exits (3: ended by Pause at prepare, before any Lean build)
+A 3
+B 3

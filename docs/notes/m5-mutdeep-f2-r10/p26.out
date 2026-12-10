@@ -1,0 +1,45 @@
+fixtures list --json: exit 0
+ok   compiler assembler: tests/fixtures/java/spec/JdkNarrowArgsRaw.asm
+ok   compiler ecj: tests/fixtures/java/ownership/OwnArgsDisjoint.java, tests/fixtures/java/ownership/OwnIdentityEq.java, tests/fixtures/java/ownership/OwnMoveTwice.java ...
+ok   compiler javac: tests/fixtures/java/ownership/OwnArgsDisjoint.java, tests/fixtures/java/ownership/OwnIdentityEq.java, tests/fixtures/java/ownership/OwnMoveTwice.java ...
+ok   compiler kotlinc: tests/fixtures/kotlin/spec/KtIntrinsicsCheckNotNull.kt
+ok   evidence diff+monitor: tests/fixtures/java/ownership/OwnArgsDisjoint.java, tests/fixtures/java/pitfall/PitShiftMaskInt.java, tests/fixtures/java/pitfall/PitSubOverflowInt.java ...
+ok   evidence monitor: tests/fixtures/java/ownership/OwnMoveTwice.java
+ok   evidence none: tests/fixtures/java/spec/JdkArraysFill.java, tests/fixtures/java/spec/JdkNarrowArgsRaw.asm, tests/fixtures/public/jpf-regression/ExSymExeTestClassFieldsTrue/ExSymExeTestClassFieldsTrue.java
+ok   evidence shared-vs-copied: tests/fixtures/java/ownership/OwnIdentityEq.java
+ok   evidence static-read: tests/fixtures/public/jpf-regression/ExSymExeTestClassFieldsTrue/ExSymExeTestClassFieldsTrue.java
+ok   evidence static-write: tests/fixtures/java/ownership/OwnStaticArrayWrite.java
+ok   a witness: tests/fixtures/java/ownership/OwnIdentityEq.java, tests/fixtures/java/ownership/OwnMoveTwice.java, tests/fixtures/java/ownership/OwnStaticArrayWrite.java
+ok   an ACCEPT part: tests/fixtures/java/ownership/OwnArgsDisjoint.java, tests/fixtures/java/pitfall/PitShiftMaskInt.java, tests/fixtures/java/pitfall/PitSubOverflowInt.java ...
+ok   a REJECT part: tests/fixtures/java/ownership/OwnIdentityEq.java, tests/fixtures/java/ownership/OwnMoveTwice.java, tests/fixtures/java/ownership/OwnStaticArrayWrite.java ...
+ok   a part of the listing's milestone M5: tests/fixtures/java/spec/JdkArraysCopyOf.java, tests/fixtures/java/spec/JdkArraysFill.java, tests/fixtures/java/spec/JdkNarrowArgsRaw.asm ...
+ok   an ACCEPT method with a receiver: tests/fixtures/java/ownership/OwnArgsDisjoint.java
+ok   an ACCEPT method with an object parameter: tests/fixtures/java/ownership/OwnArgsDisjoint.java
+ok   an ACCEPT method with an array parameter: tests/fixtures/java/spec/JdkArraysCopyOf.java, tests/fixtures/java/spec/JdkArraysFill.java, tests/fixtures/java/spec/JdkNarrowArgsRaw.asm ...
+ok   an ACCEPT method with no parameter: tests/fixtures/java/spec/StaticTableByte.java
+ok   a part with bounds: tests/fixtures/java/spec/JdkArraysCopyOf.java, tests/fixtures/java/spec/JdkArraysFill.java
+ok   two fixtures of one directory (a pack of two members): tests/fixtures/java/ownership, tests/fixtures/java/pitfall, tests/fixtures/java/spec
+ok   every fixture with a waiting part is in F: 0 waiting
+selection: 14 fixtures, milestone M5, listing of 1227 fixtures: ok
+select10.py: exit 0
+== D1: bin/achates fixtures build --out <scratch>/fx F
+built ecj public/jpf-regression/ExSymExeTestClassFieldsTrue/ExSymExeTestClassFieldsTrue.java: 1 class file(s), 2 judged method(s)
+compile memo: 0 from the store, 25 compiled
+26 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+  -> exit 0, 6134 ms wall
+== D2: bin/achates fixtures golden --built <scratch>/fx F
+golden IR: 26 document(s), 26 equal, 0 missing (listed), 0 failure(s), milestone M5
+golden manifests: 26 manifest(s), 26 equal, 0 missing (listed), 0 failure(s), milestone M5
+golden Lean: 135 module(s) in 26 package(s), 135 equal, 0 package(s) missing (listed), 0 failure(s), milestone M5
+  -> exit 0, 1741 ms wall
+== D6: bin/achates near-miss --seed 1 --count 2 --out <scratch>/nm
+near-miss kotlinc valid: 33 accepted, 0 intended rejections
+near-miss kotlinc mutated: 31 accepted, 2 intended rejections
+near-miss: seed 1, 2 programs, 6 exact-code rejections, 192 accepted controls/support methods, 0 memoized compiler variants; 0 failures
+  -> exit 0, 11204 ms wall
+== the store's families after D1, D2, D6 (regular files per sub-store; the top's two-hex directories together):
+  compile: 64
+  extract: 26
+  near-miss: 6
+  top: 1
+scratch: <scratch> (left in place)

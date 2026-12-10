@@ -1,0 +1,15 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -578,9 +578,9 @@ final class MethodAnalysis {
+                 // Narrow arguments need no new check: L19 links them only when 3.2.3 establishes in_range.
+                 alens(e, st, a, line);
+             } else if (e instanceof Ir.Const) {
+-                if (!SlotFlags.nullable(callee == null ? null : callee.ordinaryParams().get(k))) rep("NULL_ELEMENTS", line);
++                // Planted: every reference parameter is treated as nullable at this boundary.
+             } else if (e instanceof Ir.Load l && l.place() instanceof Ir.LocalPlace x) {
+-                boolean nullable = SlotFlags.nullable(callee == null ? null : callee.ordinaryParams().get(k));
++                boolean nullable = true;
+                 Binding b = use(x.name(), st, a, line, "NULL_ELEMENTS", nullable);
+                 flow(param, types.get(x.name()), line);
+                 if (b.isNull()) {

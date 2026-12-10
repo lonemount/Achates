@@ -1,0 +1,221 @@
+mutation/gate-listing.sh	17	grep -qE	set		if [[ "$task_body" == *'/usr/bin/timeout '* ]] || printf '%s\n' "$task_body" | /usr/bin/grep -qE '(^|[;(])[[:space:]]*"\$@"([;[:space:]]|$)'; then
+mutation/gate-listing.sh	20	grep -qE	set		if printf '%s\n' "$task_body" | /usr/bin/grep -qE '\b(memo_dir|memo_path|memo_entry|cost_file)\b'; then
+scripts/bootstrap.sh	53	head	set	cat_ver	cat_ver() { sed -nE "s/^$1[ \t]*=[ \t]*\"([^\"]*)\".*/\1/p" "$catalog" 2>/dev/null | head -n1; }
+scripts/gate.sh	190	while/read	set	tree_files	( cd "$root" && git ls-files -z -co --exclude-standard | sort -zu  | while IFS= read -r -d '' f; do
+scripts/gate.sh	783	head	set	review_milestone	review_milestone() { sed -n 's/^\*\*Milestone:\*\* M\([0-9][0-9]*\).*/\1/p' "${1:-.}/STATUS.md" | head -1; }
+scripts/gate.sh	903	while/read	set	_gradle_left_out	tree_paths | sed -n 's|^tests/fixtures/review/\([^/]*\)/.*|\1|p' | sort -u | while IFS= read -r set; do
+scripts/gate.sh	998	while/read	set	scratch_make	git ls-files -z -co --exclude-standard | while IFS= read -r -d '' f; do [ -f "$f" ] && printf '%s\0' "$f"; done | xargs -0 -r cp -a --parents -t "$scratch"
+scripts/gate.sh	999	while/read	set	scratch_make	git ls-files -z -o -i --exclude-standard --directory | while IFS= read -r -d '' d; do
+scripts/gate.sh	1037	head	set	entries	diff <(entries .) <(entries "$scratch") > /dev/null || { echo "the CLI built from the key's inputs alone differs from the installed one:" >&2; diff <(entries .) <(entries "$scratch") | head -20 >&2; r
+scripts/gate.sh	1255	grep -q	set	deep_generated_affected	deep_generated_affected() { bin/achates affected --since "$1" --list units | grep -q '^gen/'; }
+scripts/gate.sh	2372	grep -q	set	gsh	[ -f "$seed/.stamp" ] && [ -f "$seed/build-cache-g2/fedcba9876543210fedcba9876543210" ] && [ -f "$seed/caches/transforms/../generated-gradle-jars/a.jar" ]  && [ ! -e "$seed/build-cache-g2/.tmp.partial
+scripts/gate.sh	2422	grep -q	set	gsh	! declare -f tier_gate | grep -q 'gradle_and_cli' && declare -f install_step | grep -q 'ACHATES_NO_REBUILD=1'; check "the gate's tier does not use the Gradle step that installs, and the install step m
+scripts/gate.sh	2422	grep -q	set	gsh	! declare -f tier_gate | grep -q 'gradle_and_cli' && declare -f install_step | grep -q 'ACHATES_NO_REBUILD=1'; check "the gate's tier does not use the Gradle step that installs, and the install step m
+scripts/jar-complete.sh	47	head	set	complete	printf '%s\n' "$missing" | head -5 | sed 's/^/  /' >&2
+scripts/jar-complete.sh	54	head	set	complete	printf '%s\n' "$orphans" | head -5 | sed 's/^/  /' >&2
+scripts/review-loaded.sh	87	head	set	reads_loaded_hint	else find "$2/hints" -type f ! -name 'tmp.*' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-; fi
+scripts/review-reads.sh	216	while/read	set	reads_scratch_make	printf '%s\n' "$MEMO_FILES" | tree_pick "$(sed -n 's/^sel //p' <<<"$entries")" | cut -c67-  | while IFS= read -r f; do if [ -f "$f" ]; then printf '%s\0' "$f"; fi; done | xargs -0 -r cp -pL --parents 
+scripts/review-reads.sh	242	while/read	set	reads_scratch_make	sed -n 's/^sel \(tests\/fixtures\/expected\/.*\)$/\1/p' <<<"$entries" | while IFS= read -r f; do
+tests/fixtures/review/C1-S2-f2/tools/attacks.sh	272	grep -q	no	k6_closure	if [ -z "$n" ] || ! clean_bash "$w/k6/x" "declare -f $f" | grep -q ': planted'; then check "$2: $f: the plant reaches the definition the step runs" 1; continue; fi
+tests/fixtures/review/C1-S2-f2/tools/attacks.sh	366	head	no	spread	{ sed '$d' "$R" | sed '$d'; tail -n 1 "$R"; tail -n 2 "$R" | head -n 1; } > "$w/mv4"; refused "$kind" "$w/mv4"; check "$kind: the second totals line before the totals line" "$?"
+tests/fixtures/review/C1-S2-f2/tools/attacks.sh	367	head	no	spread	{ cat "$R"; sed -n '/^\(pass\|fail\|error\|not-modeled\) \|^[a-z0-9_-]* \+pass /p' "$R" | head -n 1; } > "$w/mv5"; refused "$kind" "$w/mv5" && grep -qF -- "[$(tail -n 1 "$w/mv5")]" "$w/err"
+tests/fixtures/review/C1-S2-f2/tools/attacks.sh	404	cmp (stops at a difference)	no	oldform	k=0; for t in base sel fresh; do oldform "$cap/$t.diff.txt" | cmp -s - "$w/r/m3.$t.diff.txt" && k=$((k + 1)); done
+tests/fixtures/review/C1-S2-f2/tools/attacks.sh	498	grep -qx	no	bvariant	callees "$w/k6/g8" | grep -qx reading_note; check "keys_reading runs reading_note" "$?"
+tests/fixtures/review/M0-T4/check.sh	38	head	set		diff "$tmp/lean.txt" "$tmp/jdk.txt" | head -20 >&2
+tests/fixtures/review/M0-T5/run.sh	35	awk exit	set		sed -n '/Its output (`F` stands/,/^  A wrong expected value/p' "$root/docs/decisions.md"  | awk '/^```$/{if(f){exit}} f{print} /^```$/{f=1}' | sed 's/ *$//' > "$build/oracle/expected.txt"
+tests/fixtures/review/M0-T6/run.sh	59	head	set		echo "FAIL the model and the JDK differ (first lines):"; diff "$build/lean.txt" "$build/jdk.txt" | head -20; fail=1
+tests/fixtures/review/M0-T6/run.sh	75	head	set		echo "FAIL attr/Review.lean in the d3attr package"; grep -v '^trace\|^info' "$build/attr.txt" | head -60; fail=1
+tests/fixtures/review/M1-S1/run.sh	54	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M1-S1/run.sh	111	head	no	jar	else grep '^FAIL' "$tmp/plant.txt" | head -5; echo "M1-S1 review: FAIL check 2 does not catch the planted fault at c = 7 in DivKept#twoDead"; rc=1; fi
+tests/fixtures/review/M1-S1/run.sh	139	head	no	jar	else grep '^FAIL' "$tmp/plant5.txt" | head -5; echo "M1-S1 review: FAIL the reading of L38 does not catch the planted rows at static reads"; rc=1; fi
+tests/fixtures/review/M1-S1/run.sh	162	head	no	jar	else grep '^FAIL' "$tmp/plant5e.txt" | head -5; echo "M1-S1 review: FAIL the reading of L38 does not catch the planted row at UnsupEnum#first"; rc=1; fi
+tests/fixtures/review/M1-S1/run.sh	180	head	no	jar	grep '^DIFF ' "$tmp/objects.txt" | head -10
+tests/fixtures/review/M1-S2/run.sh	35	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M1-T1d/run.sh	42	head	no	bad	else bad "expected/$f.ir.json differs from the derivation:"; diff "$here/expected/$f.ir.json" "$tmp/exp/$f.ir.json" | head -20 >&2; fi
+tests/fixtures/review/M1-T1d/run.sh	88	grep -q	no	bad	if "$achates" --help 2>/dev/null | grep -q '^  extract'; then
+tests/fixtures/review/M1-T1d/run.sh	99	head	no	bad	cat "$tmp/extract-$f.txt" >&2; diff "$here/expected/$f.ir.json" "$tmp/extract-$f.json" 2>/dev/null | head -20 >&2
+tests/fixtures/review/M1-T2/run.sh	36	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M1-T3/run.sh	93	head	set	lean_run	diff "$tmp/rd/jdk.txt" "$tmp/rd/lean.txt" | head -20 >&2; fail=1
+tests/fixtures/review/M1-T4b/run.sh	73	head	set	diff_set	diff "$tmp/$name-java.txt" "$tmp/$name-lean.txt" | cut -c1-200 | head -20 >&2; fail=1
+tests/fixtures/review/M1-T6/run.sh	71	head	set		echo "M1-T6 review: FAIL $name:" >&2; grep -v '^ok ' "$tmp/$name.txt" | head -40 >&2; fail=1
+tests/fixtures/review/M2-S1/run.sh	61	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T1a/run.sh	58	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T1c/run.sh	34	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T1d/run.sh	58	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T1d/run.sh	78	head	no	report	if grep -q '^FAIL' "$2" || ! grep -q ' 0 failed' "$2"; then grep -v '^ok   ' "$2" | head -40; fail "$1"; else echo "ok   $1 ($(grep -c '^ok   ' "$2") checks$(grep -q '^note' "$2" && echo ", $(grep -c 
+tests/fixtures/review/M2-T1e/run.sh	68	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T1e/run.sh	89	head	no	report	if grep -q '^FAIL' "$2" || ! grep -q ' 0 failed' "$2"; then grep -v '^ok   ' "$2" | head -40; fail "$1"; else echo "ok   $1 ($(grep -c '^ok   ' "$2") checks$(grep -q '^note' "$2" && echo ", $(grep -c 
+tests/fixtures/review/M2-T2a/run.sh	59	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T2a/run.sh	77	head	no	report	if grep -q '^FAIL' "$2" || ! grep -q ' 0 failed' "$2"; then grep -v '^ok   ' "$2" | head -40; fail "$1"; else echo "ok   $1 ($(grep -c '^ok   ' "$2") checks$(grep -q '^note' "$2" && echo ", $(grep -c 
+tests/fixtures/review/M2-T2b/run.sh	73	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T2b/run.sh	93	head	no	report	if grep -q '^FAIL' "$2" || ! grep -q ' 0 failed' "$2"; then grep -v '^ok   ' "$2" | head -40; fail "$1"; else echo "ok   $1 ($(grep -c '^ok   ' "$2") checks$(grep -q '^note' "$2" && echo ", $(grep -c 
+tests/fixtures/review/M2-T2b/run.sh	159	head	no	caught	if grep -q "^FAIL.*$3" "$2"; then echo "ok   $1 fails ($(grep -c '^FAIL' "$2") FAIL line(s))"; else fail "$1 is not caught"; grep '^FAIL' "$2" | head -5; fi
+tests/fixtures/review/M2-T3a/run.sh	40	head	set	assert_line	assert_line() { grep -n '^#assert_all_jresult_fixpoints_in' "$here/lean/ReviewM2T3a/$1.lean" | head -1 | cut -d: -f1; }
+tests/fixtures/review/M2-T3a/run.sh	103	head	set	assert_line	diff "$tmp/rd/jdk.txt" "$tmp/rd/lean.txt" | head -20 >&2; fail=1
+tests/fixtures/review/M2-T3b/run.sh	64	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M2-T3b/run.sh	85	head	no	report	if grep -q '^FAIL' "$2" || ! grep -q ' 0 failed' "$2"; then grep -v '^ok   ' "$2" | head -60; fail "$1"; else echo "ok   $1 ($(grep -c '^ok   ' "$2") packages, $(sed -n 's/.*(\([0-9]*\) rows run.*/\1/
+tests/fixtures/review/M2-T3b/run.sh	139	head	no	report	else fail "the planted errors in ContOuter.json are not all caught ($planted planted):"; grep -v '^note' "$tmp/plants.txt" | head -10; fi
+tests/fixtures/review/M2-T3b/run.sh	156	head	no	plant	if grep -q '^ok   .*caught' "$tmp/plant-$k.txt"; then echo "ok   Exits.java with $what is caught"; else fail "Exits.java with $what is not caught:"; grep -v '^note' "$tmp/plant-$k.txt" | head -10; fi
+tests/fixtures/review/M2-T6a/run.sh	99	head	no	report	else grep '^FAIL' "$2" | head -40; grep -v '^ok   \|^FAIL\|^missing ' "$2" | head -20; fail "$1: '$summary' (wanted at least $3 judged, $4 missing, at least $5 JVM runs, 0 failures)"; fi
+tests/fixtures/review/M2-T6a/run.sh	99	head	no	report	else grep '^FAIL' "$2" | head -40; grep -v '^ok   \|^FAIL\|^missing ' "$2" | head -20; fail "$1: '$summary' (wanted at least $3 judged, $4 missing, at least $5 JVM runs, 0 failures)"; fi
+tests/fixtures/review/M2-T6a/run.sh	202	head	no	rule	else grep -v '^ok   ' "$log" | head -10; fail "$6: wanted two 'missing' lines, no FAIL and exit 0 under -Dmilestone=$1 (exit $rc)"; fi
+tests/fixtures/review/M2-T6a/run.sh	206	head	no	rule	else grep -v '^ok   ' "$log" | head -10; fail "$6: wanted two FAIL lines, no 'missing' and a non-zero exit under -Dmilestone=$1 (exit $rc)"; fi
+tests/fixtures/review/M2-T6a/run.sh	255	grep -q	no	rule	if grep '^ok   ' "$tmp/planted.txt" | grep -q 'CallChain.java (ecj).*byte for byte' && grep '^ok   ' "$tmp/planted.txt" | grep -q 'CallChain.java (ecj).*five Lean modules'; then echo "ok   the untouch
+tests/fixtures/review/M2-T6a/run.sh	255	grep -q	no	rule	if grep '^ok   ' "$tmp/planted.txt" | grep -q 'CallChain.java (ecj).*byte for byte' && grep '^ok   ' "$tmp/planted.txt" | grep -q 'CallChain.java (ecj).*five Lean modules'; then echo "ok   the untouch
+tests/fixtures/review/M2-T6a/run.sh	265	grep -q	no	rule	if grep '^ok   ' "$tmp/planted.txt" | grep -q 'OwnRecordEquals.java (ecj).*byte for byte'; then echo "ok   the untouched golden OwnRecordEquals (ecj) beside the planted javac one passes: its refused P
+tests/fixtures/review/M2-T6a/run.sh	276	head	no	rule	grep '^DIFF ' "$tmp/objects.txt" | head -10
+tests/fixtures/review/M2-T6a/run.sh	295	head	no	rule	else grep '^FAIL' "$tmp/reads.txt" | head -20; fail "the static reads of the goldens by L38: '$summary7' (exit $rc7; wanted no failure and some reads of each outcome)"; fi
+tests/fixtures/review/M2-T6a/run.sh	325	head	no	l38plant	[ "$(grep -c '^FAIL' "$tmp/reads-planted.txt")" = "${#l38want[@]}" ] || { grep '^FAIL' "$tmp/reads-planted.txt" | head; fail "Reads6a on the plants: $(grep -c '^FAIL' "$tmp/reads-planted.txt") FAIL li
+tests/fixtures/review/M3-D2spike/run.sh	148	head	no	leanrun	else cat "$tmp/library.txt" | head -20; fail "tools/Library.lean"; fi
+tests/fixtures/review/M3-D2spike/run.sh	157	head	no	leanrun	else diff "$tmp/naming-jdk.txt" "$tmp/sealed-jdk.txt" | head -10; fail "the sealed Jdk.<Class>.<f> ($(wc -l < "$tmp/sealed-jdk.txt")) are not the $(wc -l < "$tmp/naming-jdk.txt") models of naming.md's
+tests/fixtures/review/M3-D2spike/run.sh	196	head	no	leanrun	else printf '%s\n' "$lost" | head -5; fail "statements of AchatesProof changed or dropped: $(printf '%s\n' "$lost" | wc -l)"; fi
+tests/fixtures/review/M3-D2spike/run.sh	199	head	no	leanrun	else printf '%s\n' "$lost" | head -5; fail "assumption lists changed: $(printf '%s\n' "$lost" | wc -l)"; fi
+tests/fixtures/review/M3-D2spike/run.sh	240	head	no	build_pkg	else grep -E 'error|warning' "$tmp/pkg-build.txt" | head -5; fail "the package of D2Shapes does not build against lean/"; fi
+tests/fixtures/review/M3-D2spike/run.sh	241	head	no	build_pkg	else cat "$tmp/javac.txt" "$tmp/extract.txt" "$tmp/check.txt" "$tmp/lean.txt" 2>/dev/null | head -10; fail "D2Shapes.java: javac, extract, check or lean"; fi
+tests/fixtures/review/M3-D2spike/run.sh	281	head	no	is_waiting	for c in $(sed -n 's/^\/\/ compilers: *//p' "$f" | head -1 | tr ',' ' '); do
+tests/fixtures/review/M3-D2spike/run.sh	396	head	no	lakepkg	else grep -v '^ok   ' "$tmp/real.txt" | head -40; fail "the judge of the goldens: '$summary' (exit $rc5b; wanted 2 judged, 0 missing, at least $minRuns JVM runs, 0 failures, milestone M$milestone)"; f
+tests/fixtures/review/M3-D2spike/run.sh	400	head	no	lakepkg	else grep -v '^ok   ' "$tmp/m2.txt" | head -10; fail "the judge under -Dmilestone=M2 does not report the M3 header as selecting no method"; fi
+tests/fixtures/review/M3-D2spike/run.sh	404	grep -Eq	no	expect	if grep -q '^FAIL' "$log" && grep "^FAIL $stem.java ($2)" "$log" | grep -Eq "$3" && ! grep -q ' 0 failures$' "$log"; then ok "planted $4 ($2): the judge reports it"
+tests/fixtures/review/M3-D2spike/run.sh	405	head	no	expect	else grep -v '^ok   ' "$log" | head -10; fail "planted $4 ($2): the judge does not report it as '$3'"; fi
+tests/fixtures/review/M3-S1/run.sh	76	head	no	fail	for c in $(sed -n 's/^\/\/ compilers: *//p' "$f" | head -1 | tr ',' ' '); do
+tests/fixtures/review/M3-S1/run.sh	217	head	no	norm	else grep -v '^ok   ' "$tmp/real.txt" | head -40; fail "the judge of the goldens: '$summary' (exit $rc2; wanted 2 judged, 0 missing, at least 2000 JVM runs, 0 failures)"; fi
+tests/fixtures/review/M3-S1/run.sh	222	grep -Eq	no	expect	if grep -q '^FAIL' "$log" && grep "^FAIL $stem.java ($2)" "$log" | grep -Eq "$3" && ! grep -q ' 0 failures$' "$log"; then echo "ok   planted $4 ($2): the judge reports it"
+tests/fixtures/review/M3-S1/run.sh	223	head	no	expect	else grep -v '^ok   ' "$log" | head -10; fail "planted $4 ($2): the judge does not report it as '$3'"; fi
+tests/fixtures/review/M3-T11/run.sh	66	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M3-T11/run.sh	118	head	no	review	else head -10 "$tmp/documents.diff" "$tmp/pins/out.txt" 2>/dev/null | head -20; fail "the documents or rows changed (exit $rc)"; fi
+tests/fixtures/review/M3-T13a/tools/memo-inputs.sh	28	grep -qx	set	say	printf '%s\n' "${named[@]}" | grep -qx "$p"; say "the build files name $p the way the keys read them (gate.sh named_scripts)" "$?"
+tests/fixtures/review/M3-T13a/tools/memo-inputs.sh	29	grep -qx	set	say	printf '%s\n' "${named[@]}" | grep -qx "$p" || named+=("$p")
+tests/fixtures/review/M3-T13a/tools/perimeter.sh	22	while/read	no	deps	deps() { ( cd "$lean" && lake env lean --deps "$1" 2>&1 ) | sed '/^[[:space:]]*$/d' | while IFS= read -r l; do readlink -f "$l" 2>/dev/null || echo "UNRESOLVED $l"; done; }
+tests/fixtures/review/M3-T16b/run.sh	50	head	set	lean_run	echo "M3-T16b review: FAIL Props3.lean:" >&2; grep -v '^Hint\|^$' "$tmp/props.txt" | sed "s|$here/||" | head -40 >&2; fail=1
+tests/fixtures/review/M3-T16b/run.sh	73	head	set	agree	diff "$tmp/$name-java.txt" "$tmp/$name-lean.txt" | cut -c1-200 | head -20 >&2; fail=1
+tests/fixtures/review/M3-T1a/run.sh	60	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M3-T1a/run.sh	111	head	no	report	else fail "$compiler: $n differs from expected/$compiler/$n.ir.json:"; diff "$here/expected/$compiler/$n.ir.json" "$out/$n.ir.json" | head -8; fi
+tests/fixtures/review/M3-T1c/run.sh	55	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M3-T1c/run.sh	103	head	no	report	else fail "$compiler: $n differs from expected/$compiler/$n.ir.json:"; diff "$here/expected/$compiler/$n.ir.json" "$out/$n.ir.json" | head -8; fi
+tests/fixtures/review/M3-T1c/run.sh	106	head	no	report	else fail "$compiler: the emitter's Funs.lean of $n differs from expected/lean/$compiler/$n.Funs.lean:"; diff "$here/expected/lean/$compiler/$n.Funs.lean" "$out/$n.Funs.lean" | head -8; fi
+tests/fixtures/review/M3-T1c/run.sh	130	head	no	report	if grep -q '^FAIL' "$tmp/$k.txt" || ! grep -q ' 0 failed$' "$tmp/$k.txt"; then grep -v '^ok   ' "$tmp/$k.txt" | head -30; fail "$k (see above)"
+tests/fixtures/review/M3-T2/run.sh	86	head	no	run_bounded	else cat "$tmp/javac.txt" | head -10; fail "tools/Probe.java does not compile"; fi
+tests/fixtures/review/M3-T2/run.sh	93	head	no	run_bounded	else grep -E 'error|warning' "$tmp/lean.txt" | head -10; fail "tools/Runtime.lean did not answer every case ($(grep -c ' => ' "$tmp/lean.txt") of $ncases)"; fi
+tests/fixtures/review/M3-T2/run.sh	112	head	no	run_bounded	else cat "$tmp/strict.txt" | head -10; fail "the model does not answer a multianewarray with a zero count above a huge one within 8 s and 1.5 GB (the JVM allocates nothing below a zero count)"; fi
+tests/fixtures/review/M3-T2/run.sh	119	head	no	run_bounded	else diff "$tmp/jvm.txt" "$tmp/jvm-int.txt" | head -5; diff "$tmp/jvm.txt" "$tmp/jvm-c1.txt" | head -5; fail "deep: the JVM's answers differ between execution modes"; fi
+tests/fixtures/review/M3-T2/run.sh	119	head	no	run_bounded	else diff "$tmp/jvm.txt" "$tmp/jvm-int.txt" | head -5; diff "$tmp/jvm.txt" "$tmp/jvm-c1.txt" | head -5; fail "deep: the JVM's answers differ between execution modes"; fi
+tests/fixtures/review/M3-T2/run.sh	125	cmp (stops at a difference)	no	plant	if ( cd "$root/lean" && cat "AchatesExec/Java/$file" ) | cmp -s - "$copy/AchatesExec/Java/$file"; then fail "deep: could not plant $what: the copy equals lean/"; return; fi
+tests/fixtures/review/M3-T2/run.sh	145	cmp (stops at a difference)	no	plant	if ( cd "$root/lean" && cat AchatesExec/Java/Array.lean ) | cmp -s - "$copy/AchatesExec/Java/Array.lean"; then fail "deep: could not plant the zero test of allocDims dropped: the copy equals lean/"
+tests/fixtures/review/M3-T3a/run.sh	68	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M3-T3a/run.sh	121	head	no	report	else fail "$compiler: $n differs from expected/$compiler/$n.own.txt:"; diff "$here/expected/$compiler/$n.own.txt" "$out/$n.own.txt" | head -8; fi
+tests/fixtures/review/M3-T3a/run.sh	136	head	no	report	else fail "the text's reading differs from the prototype's on $n:"; diff "$tmp/out-javac/$n.own.txt" "$tmp/out-javac-noallockill/$n.own.txt" | head -6; fi
+tests/fixtures/review/M3-T3b/run.sh	64	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M3-T3b/run.sh	114	head	no	report	else fail "$compiler: $n differs from expected/$compiler/$n.own.txt:"; diff "$here/expected/$compiler/$n.own.txt" "$out/$n.own.txt" | head -8; fi
+tests/fixtures/review/M3-T3b/run.sh	135	head	no	random	grep -E '^(FAIL|     )' "$tmp/random-$compiler.txt" | head -20
+tests/fixtures/review/M3-T3c/run.sh	120	head	no	judge	grep -v '^ok ' "$tmp/judge.txt" | head -12
+tests/fixtures/review/M3-T3c/run.sh	128	head	no	judge	grep -v '^ok ' "$tmp/judge.txt" | head -12
+tests/fixtures/review/M3-T3c/run.sh	140	head	no	judge	else grep -v '^ok ' "$tmp/headers.txt" | head -12; fail "headers against the manifests: exit $rc, '$summary'"; fi
+tests/fixtures/review/M3-T3c/run.sh	201	head	no	plant	else grep -v '^ok ' "$tmp/flip.txt" | head -5; fail "a flipped header verdict is not reported (exit $rc)"; fi
+tests/fixtures/review/M3-T4a/run.sh	180	grep -qi	no	pin	if grep -i 'fuel' "$naming" | grep -qi 'the default'; then grep -n -i 'fuel' "$naming" | grep -i 'the default'; fail "a sentence of docs/naming.md calls fuel the default"
+tests/fixtures/review/M3-T4a/run.sh	206	head	no	pin	grep '^DIFF ' "$tmp/blocks.txt" | head -8
+tests/fixtures/review/M3-T4b/round2/env.sh	9	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M3-T6/run.sh	83	head	no	ok	else grep -v '^ok ' "$tmp/results.txt" | head -12; fail "the results against the headers and manifests: exit $rc, '$summary'"; fi
+tests/fixtures/review/M3-T6/run.sh	124	head	no	expect	grep -qF -- "$want" "$tmp/$from.txt" || { bad=$((bad + 1)); { echo "   missing from $from: $want"; grep -F -- "review/probe/$file [$c] $id: " "$tmp/$from.txt" | head -3 | sed 's/^/   got:     /'; } >>
+tests/fixtures/review/M3-T6/run.sh	151	head	no	expect	grep -q 'could not run\|VerifyError\|ClassFormatError' "$tmp/probesA.txt" "$tmp/probesI.txt" && { grep -h 'could not run\|VerifyError\|ClassFormatError' "$tmp/probesA.txt" "$tmp/probesI.txt" | head -3
+tests/fixtures/review/M3-T6/run.sh	164	head	no	expect	else grep 'never' "$tmp/uncalled.txt" | head -3; fail "never still has no activation after the witness changed: the memo did not follow the bytes"; fi
+tests/fixtures/review/M3-T6/run.sh	183	head	no	expect	else diff "$here/tools/expected/Right.evidence.json" "$E/Right.evidence.json" | head -8; fail "Right's result differs from tools/expected/Right.evidence.json"; fi
+tests/fixtures/review/M3-T6/run.sh	240	head	no	expect	else grep ': monitor fail: \|: monitor: ' "$tmp/own.txt" | head -5; fail "ownership witnesses: $passes pass, $failsm fail"; fi
+tests/fixtures/review/M4-F2/run.sh	78	head	no	fail	else grep '^FAIL\|^undecided' "$tmp/out.txt" | head -20; fail "the second reading of section 7: exit $rc, '$summary' (wanted at least 208 documents, 464 refused and 212 lifted records, 0 undecided, 0 
+tests/fixtures/review/M4-F4/run.sh	71	head	no	entries	else cat "$tmp/javac.txt" "$tmp/extract.txt" 2>/dev/null | head -10; fail "javac or achates extract on the probes"; fi
+tests/fixtures/review/M4-F4/run.sh	88	head	no	entries	else cat "$tmp/emit-run.tsv" | head -20; fail "tools/emitrun.py"; fi
+tests/fixtures/review/M4-T15a/run.sh	73	head	no	checks	sed -n 's/^> /    codec:   /p; s/^< /    text:    /p' "$tmp/probes/diff.txt" | head -24
+tests/fixtures/review/M4-T15a/run.sh	87	head	no	checks	grep '^FAIL' "$tmp/depth.txt" | head -4 | sed 's/^/    /'; grep -v '^FAIL' "$tmp/depth.txt" | diff "$here/expected/depth.txt" - | head -4 | sed 's/^/    /'
+tests/fixtures/review/M4-T15a/run.sh	87	head	no	checks	grep '^FAIL' "$tmp/depth.txt" | head -4 | sed 's/^/    /'; grep -v '^FAIL' "$tmp/depth.txt" | diff "$here/expected/depth.txt" - | head -4 | sed 's/^/    /'
+tests/fixtures/review/M4-T15a/run.sh	159	head	no	cplant	else diff "$here/expected/pins.txt" "$tmp/pins.txt" | head -10; fail "the harness's results on the old types changed (exit $rc)"; fi
+tests/fixtures/review/M4-T15a/run.sh	165	head	no	cplant	else grep -v '^ok' "$tmp/loud.txt" | head -10; fail "the object checks: exit $rc, $n of 16 ok"; fi
+tests/fixtures/review/M4-T15a/run.sh	183	head	no	cplant	if out="$(codec2 vectors "$root/tests/values/$f")"; then ok "$(echo "$out" | tail -1)"; else echo "$out" | head -5; fail "the second reading on $f"; fi
+tests/fixtures/review/M4-T16c/run.sh	54	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M4-T16c/run.sh	150	head	no	kinds	if python3 "$judge" --variant "$v" --inputs 2 "$here" > "$tmp/var-$v.txt" 2>&1; then echo "   variant $v: equivalent on every case (the text: the own class adds nothing to the parameters; a new is ass
+tests/fixtures/review/M4-T16d/run.sh	67	head	no	fail	else fail "the reading $v, which the IR makes equivalent, differs:"; grep '^FAIL' "$tmp/var-$v.txt" | head -3; fi
+tests/fixtures/review/M4-T1e/run.sh	67	head	no	ok	else cat "$tmp/lint.txt" | head -10; fail "FieldOps.asm: the lint rejects the header"; fi
+tests/fixtures/review/M4-T1e/run.sh	69	head	no	ok	else cat "$tmp/build.txt" | head -10; fail "FieldOps.asm: achates fixtures build did not assemble its 3 classes and 15 methods"; fi
+tests/fixtures/review/M4-T1e/run.sh	70	head	no	ok	fxdir="$(dirname "$(find "$tmp/fx" -name 'FieldOps.class' 2>/dev/null | head -1)")/.."
+tests/fixtures/review/M4-T1e/run.sh	76	head	no	ok	else cat "$tmp/javac.txt" | head -10; fail "tools/Probe.java does not compile"; fi
+tests/fixtures/review/M4-T1e/run.sh	87	head	no	probe	else grep -E 'error|warning' "$tmp/lean.txt" | head -10; fail "tools/Runtime.lean did not answer every case ($(grep -c ' => ' "$tmp/lean.txt") of $ncases)"; fi
+tests/fixtures/review/M4-T1e/run.sh	109	head	no	probe	else diff "$tmp/jvm.txt" "$tmp/jvm-int.txt" | head -5; diff "$tmp/jvm.txt" "$tmp/jvm-c1.txt" | head -5; fail "deep: the JVM's answers differ between execution modes"; fi
+tests/fixtures/review/M4-T1e/run.sh	109	head	no	probe	else diff "$tmp/jvm.txt" "$tmp/jvm-int.txt" | head -5; diff "$tmp/jvm.txt" "$tmp/jvm-c1.txt" | head -5; fail "deep: the JVM's answers differ between execution modes"; fi
+tests/fixtures/review/M4-T1e/run.sh	115	cmp (stops at a difference)	no	plant	if ( cd "$root/lean" && cat AchatesExec/Java/Field.lean ) | cmp -s - "$copy/AchatesExec/Java/Field.lean"; then fail "deep: could not plant $what: the copy equals lean/"; return; fi
+tests/fixtures/review/M4-T3a/run.sh	50	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M4-T4a/run.sh	87	head	no	tool	cmp -s "$tmp/out/$d/$mod.lean" "$here/expected/$d/$mod.lean" || { same=0; diff "$here/expected/$d/$mod.lean" "$tmp/out/$d/$mod.lean" | head -8; }
+tests/fixtures/review/M4-T4a/run.sh	171	grep -qE	no	leanpkg	if [ "$rc" != 0 ] || echo "$log" | grep -qE '(^|: )(error|warning)'; then echo "$log" | grep -v '^✔\|^⚠ \[' | tail -25; fail "$d: the package does not build without a warning (lake exit $rc)"; return;
+tests/fixtures/review/M4-T4b/run.sh	59	head	no	version	version() { sed -n "s/^$1 = \"\([^\"]*\)\".*/\1/p" "$root/gradle/libs.versions.toml" | head -1; }
+tests/fixtures/review/M4-T4b/run.sh	86	head	no	version	grep -v '^exit ' "$tmp/pins.txt" | grep -v '^pins same' | head -14
+tests/fixtures/review/M4-T4b/run.sh	95	head	no	version	grep -E '^(DIFF|EXC) ' "$tmp/objects.txt" | head -12
+tests/fixtures/review/M4-T4b/run.sh	119	head	no	differs	grep -v '^ok   ' "$f2/emit.txt" | head -12
+tests/fixtures/review/M4-T4b/run.sh	143	head	no	heapcols	else diff "$here/expected/k2-writes.txt" "$k2/writes.txt" | head -8; fail "java/k2's manifest is not expected/k2-writes.txt"; fi
+tests/fixtures/review/M4-T4b/run.sh	155	head	no	heapcols	grep -v '^ok   ' "$k2/emit.txt" | grep -v '^1 ok' | head -12
+tests/fixtures/review/M4-T4b/run.sh	159	head	no	heapcols	else cat "$k2/validate.txt" "$k2/check.txt" 2>/dev/null | head; fail "java/k2: the document is not valid or has no manifest"; fi
+tests/fixtures/review/M4-T4b/run.sh	169	head	no	heapcols	else diff "$bc/got.txt" "$bc/want.txt" | head -8; fail "the Lean bridge differs from the text's reading on $nd cases"; fi
+tests/fixtures/review/M4-T4b/run.sh	179	head	no	heapcols	for f in $(ls "$od/random"/*.ir.json | head -n "$n7"); do
+tests/fixtures/review/M4-T4b/run.sh	187	head	no	heapcols	else grep -v '^ok   ' "$w/emit.txt" | head -10; fail "random document $s: the model of an accepted method answers otherwise than the IR's heap semantics"; fi
+tests/fixtures/review/M4-T6/run.sh	107	head	no	expect	grep -qF -- "$want" "$tmp/$log.txt" || { bad=$((bad + 1)); { echo "   missing: $want"; grep -F -- "review/probe/$file [$c] $id: ${text%% *}" "$tmp/$log.txt" | head -2 | sed 's/^/   got:     /'; } >> "
+tests/fixtures/review/M4-T6/run.sh	141	head	no	expect	else grep -v '^ok \|^classes \|^OPEN ' "$tmp/j6.txt" | head -12; fail "the object shapes: exit $rc, '$s'"; fi
+tests/fixtures/review/M4-T6/run.sh	160	head	no	expect	else grep ': static-write fail: \|: shared-vs-copied fail: ' "$tmp/own.txt" | head -5; fail "ownership witnesses: $passes pass, $bad fail"; fi
+tests/fixtures/review/M5-F3a/run.sh	70	head	no	fail	else cat "$tmp/javac.txt" | head -10; fail "javac or javap on the probes"; fi
+tests/fixtures/review/M5-F3b-f2/probe/probes.sh	47	head	no	snapshot	grep -v '^planting ' "$out/$section-err.txt" | head -20
+tests/fixtures/review/M5-F3b-f2/run.sh	114	head	no	tree	cat "$tmp/standin.txt" 2> /dev/null | head -10; fail "the stand-in checkout cannot be made"
+tests/fixtures/review/M5-F3b-f3/run.sh	60	head	no	jar_of	find "$base/modules-2/files-2.1/$1/$2/$3" -name "$2-$3.jar" | head -1
+tests/fixtures/review/M5-F3b/run.sh	65	head	no	fail	else grep -E "^FAIL|Exception" "$tmp/plant.txt" | head -10; fail "tools/Plant6.java"; fi
+tests/fixtures/review/M5-T1-f1/run.sh	163	grep -qxF	no	g0	grep -A3 -xF -- "$(grep -m1 "^s2\.$t (" "$form")" "$form" | grep -qxF "  JVM, the form since step 2a: ends with NoSuchMethodException over NoSuchMethodError (read by G5 as linked)"  && ok "round 2: s2
+tests/fixtures/review/M5-T1-f1/run.sh	167	grep -qxF	no	g0	grep -A3 -xF -- "$(grep -m1 "^s2\.$t (" "$form")" "$form" | grep -qxF "  JVM, the form since step 2a: ends with IllegalAccessException over VerifyError (read by G5 as not linked)"  && ok "round 2: s2.
+tests/fixtures/review/M5-T1-f1/run.sh	248	grep -qF	no	has	grep "^V(T) for $n (" "$out" | grep -qF -e "design: the JVM's choice (V(T) holds v/$n/I 50.0); HotSpot: $j, " -e "design: the JVM's choice (V(T) holds v/$n/T 50.0); HotSpot: $j, "  && ok "round 3, the
+tests/fixtures/review/M5-T1-f1/run.sh	349	grep -qxE	no	chain	chain -Xint | grep -qxE "$c, main on a thread of 8 MiB, the caller 0 frames deep: L12 a failure of the tool \((NoClassDefFoundError|ClassNotFoundException)\); L31/L32 refused \(loadable is false\)"  &
+tests/fixtures/review/M5-T1-f1/run.sh	353	grep -qxF	no	chain	chain -Xbatch | grep -qxF "$c, main on a thread of 8 MiB, the caller 0 frames deep: L12 a failure of the tool (MeasurementFailure); L31/L32 throws LiftFailure"  && ok "G0 under -Xbatch: every link of 
+tests/fixtures/review/M5-T1-f1/run.sh	417	head	no	g0has	cmp -s "$form" "$tmp/f1-$k.txt" && cmp -s "$form2" "$tmp/f2-$k.txt"  && ok "round 2 (--deep): under L38.4's options ($k: ${o[*]:0:6} ...) both form probes give the plain JVM's lines"  || { diff "$form
+tests/fixtures/review/M5-T1-f1/run.sh	431	grep -qxF	no	g0has	[ "$(grep 'DISAGREES$' "$tmp/p-legal-name-unchecked.txt" | sed 's/.*JVM, //; s/: DISAGREES//' | tr '\n' ' ')" = "r2.LegalInst r2.LegalStatic " ]  && grep -A1 -xF "r2.LegalInst (declares an instance ac
+tests/fixtures/review/M5-T10a/tools/keys.sh	153	head	set	tree_paths	diff "$out/keys.txt" "$out/keys.prove.bare" > /dev/null || { echo "FAIL the tier's reading and the proof's reading differ:"; diff "$out/keys.txt" "$out/keys.prove.bare" | head -20; exit 1; }
+tests/fixtures/review/M5-T10a/tools/polls.sh	60	head	set	forks	if [[ "$f3" != "$f1" ]]; then echo "   FAIL $scenario: the wait starts processes as it polls ($((f3 - f1)) more over two seconds):"; sort "$w/$scenario-3.ext" | uniq -c | sort -rn | head -5; fails=$((
+tests/fixtures/review/M5-T10a/tools/rows.sh	77	grep -qE	set	run	! declare -f budget_verdict step_window_us cap_judged_ms | grep -qE 'ROW_CPU_US|daemon-cpu-us|accounting'
+tests/fixtures/review/M5-T10b-port/tools/form.sh	77	grep -qF	no	refused	if [ "$(cat "$d/lcontrol.rc")" = 0 ] && [ ! -s "$d/lcontrol.err" ] && [ -f "$d/lcontrol.json" ]  && tr -d '\n ' < "$d/lcontrol.json" | grep -qF '"methods":[{"id":"p.L#h(Lp/M;)I"'  && tr -d '\n ' < "$d
+tests/fixtures/review/M5-T10b-port/tools/form.sh	77	grep -qF	no	refused	if [ "$(cat "$d/lcontrol.rc")" = 0 ] && [ ! -s "$d/lcontrol.err" ] && [ -f "$d/lcontrol.json" ]  && tr -d '\n ' < "$d/lcontrol.json" | grep -qF '"methods":[{"id":"p.L#h(Lp/M;)I"'  && tr -d '\n ' < "$d
+tests/fixtures/review/M5-T10b/tools/limit.sh	91	head	set	row_of	grep -E '^(tier |review fixtures|total |Exception)' <<< "$out" | head -6 | sed 's/^/      | /'
+tests/fixtures/review/M5-T1a/run.sh	89	head	no	ok	asm=$(ls "$lib"/asm-[0-9]*.jar | head -1)
+tests/fixtures/review/M5-T1c/run.sh	77	head	no	ok	else diff "$here/expected/verdicts.txt" "$tmp/verdicts.txt" | head -10; fail "the verdicts of g1 and edges are not expected/verdicts.txt"; fi
+tests/fixtures/review/M5-T1c/run.sh	96	head	no	ok	grep -E '^(DIFF|EXC) ' "$tmp/objects.txt" | head -8
+tests/fixtures/review/M5-T1c/run.sh	100	head	no	ok	grep '^DIFF ' "$tmp/b$b.txt" | head -4
+tests/fixtures/review/M5-T1c/run.sh	124	head	no	ok	grep -v '^ok   ' "$w/emit.txt" | grep -v '^note ' | grep -v ' ok, 0 failed' | head -10
+tests/fixtures/review/M5-T1c/run.sh	130	head	no	ok	else cat "$tmp/javac-j.txt" | head; fail "javac of the generated Java"; fi
+tests/fixtures/review/M5-T1c/run.sh	136	head	no	ok	python3 "$here/tools/consts5c.py" "$d/$s/doc.ir.json" "$pk" > "$tmp/c5-$s.txt" 2>&1 && cat "$tmp/c5-$s.txt" || { cat "$tmp/c5-$s.txt" | head -6; fail "$s: the reverse reading"; }
+tests/fixtures/review/M5-T1d-d3/run.sh	133	head	no	trim	else grep -B7 'PRODUCT DIFFERS\|FINDING\|EXTRA CLI\|no static-read line\|not built\|no such method\|Exception' "$tmp/probes.txt" | head -40; fail "the probes: exit $rc, $(grep '^problems: ' "$tmp/prob
+tests/fixtures/review/M5-T1d-d3/run.sh	146	head	no	trim	else grep 'PROBLEM\|MISSING\|TOO FEW\|Exception' "$tmp/sweep.txt" | head -20; fail "the sweep: exit $rc, $s"; fi
+tests/fixtures/review/M5-T1d-d3/run.sh	154	head	no	trim	readform "$tmp/tools" probes "$R" - --form-only > "$tmp/plant-none.txt" 2>&1 && ok "unplanted, the product called directly: every probe is the form's"  || { grep -B3 'PRODUCT DIFFERS' "$tmp/plant-none
+tests/fixtures/review/M5-T2-f1/run.sh	80	grep -qE	no	cpu	grep -F -- "$2" "$out" | grep -qE "\[CPU ($3) the first row's\]$" && ok "$1" || fail "$1: $(grep -F -- "$2" "$out")"
+tests/fixtures/review/M5-T2-f1/run.sh	108	grep -qE	no	cpu	awk -v t="== stack ($m)" 'index($0, t) == 1 { on = 1; next } /^== / { on = 0 } on' "$st" | grep -F -- "$w"  | grep -qE ": (128 KiB|256 KiB|512 KiB|1 MiB|2 MiB|4 MiB) \(lifted\)"  && ok "J3 ($m): $w co
+tests/fixtures/review/M5-T2a/run.sh	202	head	no	extract_pair	else diff "$rows" "$tmp/rows-c1.txt" | head -10; diff "$rows" "$tmp/rows-c2.txt" | head -10; fail "P5: Rows.java's three JVMs disagree (above)"; fi
+tests/fixtures/review/M5-T2a/run.sh	202	head	no	extract_pair	else diff "$rows" "$tmp/rows-c1.txt" | head -10; diff "$rows" "$tmp/rows-c2.txt" | head -10; fail "P5: Rows.java's three JVMs disagree (above)"; fi
+tests/fixtures/review/M5-T2a/run.sh	308	head	no	starts	else diff "$text" "$tmp/text-c1.txt" | head -10; diff "$text" "$tmp/text-c2.txt" | head -10; fail "R3-P1: Text2a's three JVMs disagree (above)"; fi
+tests/fixtures/review/M5-T2a/run.sh	308	head	no	starts	else diff "$text" "$tmp/text-c1.txt" | head -10; diff "$text" "$tmp/text-c2.txt" | head -10; fail "R3-P1: Text2a's three JVMs disagree (above)"; fi
+tests/fixtures/review/M5-T2b/run.sh	66	head	no	ok	else diff "$tmp/jvm-int.txt" "$tmp/jvm-c2.txt" | head -6; fail "the JVM's answers differ between -Xint and C2, or do not cover every case"; fi
+tests/fixtures/review/M5-T2b/run.sh	82	head	no	runlean	else diff "$tmp/jvm.txt" "$tmp/lean.txt" | head -10; fail "the models differ from the JVM on $(diff "$tmp/jvm.txt" "$tmp/lean.txt" | grep -c '^>') cases"; fi
+tests/fixtures/review/M5-T2b/run.sh	90	head	no	runlean	else cat "$tmp/types-py.txt"; grep -E 'error' "$tmp/types.txt" | head -5; fail "the declared types against naming.md's table ($(grep -c '^type ok ' "$tmp/types.txt") of 29 ok)"; fi
+tests/fixtures/review/M5-T2b/run.sh	95	head	no	runlean	else grep -E 'error' "$tmp/types-plant.txt" | head -3; fail "power: the planted wrong type of $p is not named alone"; fi
+tests/fixtures/review/M5-T2b/run.sh	110	head	no	runlean	else grep -E 'error' "$tmp/plant-$p.txt" | head -3; fail "deep: $p: AchatesProof.Sealed fails without naming Jdk.Math.abs_j"; fi
+tests/fixtures/review/M5-T2c/run.sh	99	head	no	review2c	grep -v '^ok   ' "$tmp/r2c.txt" | grep -v '^   ' | head -40
+tests/fixtures/review/M5-T2c/run.sh	160	head	no	pkg	grep -v '^ok   ' "$tmp/prod.txt" | head -30
+tests/fixtures/review/M5-T2c/run.sh	200	head	no	pkg	grep -v '^rec \|^ok   ' "$tmp/sites8.txt" | head -12
+tests/fixtures/review/M5-T2c/run.sh	211	head	no	pkg	else grep -E 'ir-extract-failed|does not verify|^review/M5-T2c/JdkRefusedUnverified' "$tmp/f4.txt" | head -3 | cut -c1-220
+tests/fixtures/review/M5-T2c/run.sh	252	head	no	f5	grep -v '^rec ' "$F/sites.txt" | grep -v '^ok   ' | head -5
+tests/fixtures/review/M5-T2c/run.sh	322	head	no	cpu	else grep 'build of generated code' "$tmp/bg.txt" | head -3; fail "deep: F3: the build of generated code refuses a package with a JDK call (exit $rc)"; fi
+tests/fixtures/review/M5-T2c/tools/rows.sh	51	head	no		grep '^FAIL' "$R/sites.txt" | head -8 | cut -c1-240
+tests/fixtures/review/M5-T7b/expected/trial/container-trial.sh	43	grep -q	set	cleanup	docker ps -q -f name=achates-trial-peer | grep -q . || break
+tests/fixtures/review/M5-T7b/tools/fetch-parser.sh	17	head	set		LD_LIBRARY_PATH="$dir/usr/lib/x86_64-linux-gnu" "$dir/sbin/apparmor_parser" --config-file /dev/null --version | head -1
+tests/fixtures/review/M5-T8-f1/probes.sh	13	head	set	gradle_dist	gradle_dist() { ls -d "${GRADLE_USER_HOME:-$HOME/.gradle}"/wrapper/dists/gradle-8.10-bin/*/gradle-8.10 2>/dev/null | head -1; }
+tests/fixtures/review/M5-T8-f1/probes4.sh	53	head	set	run	grep -E '^> Task :[ab]:deepTest|BUILD (SUCCESSFUL|FAILED)|error:|warning:' "$log" | sed 's/^/  gradle: /' | head -8
+tests/fixtures/review/M5-cpubudget/run.sh	164	head	no	supervise	grep -E '^total|Exception|^[[:space:]]+at GateSupervisor' <<< "$out" | head -4 | sed 's/^/   | /'
+tests/fixtures/review/M5-cpubudget/run.sh	233	while/read	no	tier_run	/usr/bin/timeout -s KILL 120 /usr/bin/env -i PATH=/usr/bin:/bin LC_ALL=C "$jdk/java" --enable-preview --enable-native-access=ALL-UNNAMED  -XX:ActiveProcessorCount=1 -XX:MaxRAM=2g -XX:+UseSerialGC -cp 
+tests/fixtures/review/M5-cpubudget/run.sh	326	grep -q	no	calib_root	[ "$(shell_errors | grep -c .)" = 1 ] && shell_errors | grep -q 'm5cb_unset_variable: unbound variable'  || fail "$lab: shell errors other than the planted unbound variable: $(shell_errors | tr '\n' '
+tests/fixtures/review/M5-cpubudget/run.sh	376	head	no	calib_root	fail "7 ($part): the output differs from main's at the quiet CPU $q7 ($e7):"; /usr/bin/diff "$here/expected/$e7" <(grep -vx 'Terminated' <<< "$out") | head -20 | sed 's/^/   /'
+tests/fixtures/review/M5-cpubudget/run.sh	441	head	no	wrap_run	grep -E '^total |^probe|Exception' <<< "$out" | head -3 | sed 's/^/   | /'
+tests/fixtures/review/M5-cpubudget/run.sh	478	grep -q	no	wrap_run	[ "$(shell_errors | grep -c .)" = 1 ] && shell_errors | grep -q 'm5cb_unset_variable: unbound variable'  || fail "$lab: errors other than the planted unbound variable: $(shell_errors | head -2 | tr '\
+tests/fixtures/review/M5-cpubudget/tools/reap.sh	76	head	no	run	grep -E '^total|Exception|^[[:space:]]+at GateSupervisor' <<< "$out" | head -3 | sed 's/^/   | /'
+tests/fixtures/review/M5-deeprow-f1/run.sh	140	head	no	build_cases	else grep 'PROBLEM\|Exception\|^\s*at ' "$tmp/rows.txt" | head -40; fail "the probes' rows: exit $rc, $s, $(grep '^problems: ' "$tmp/rows.txt")"; fi
+tests/fixtures/review/M5-deeprow-f1/run.sh	149	grep -qx	no	build_cases	if grep -A1 -x '// method: sizeFromElem(\[II)I' "$C/tests/fixtures/review/M3-T4b/Checks.java" | grep -qx '// bound: elem(a) in -2\.\.40'; then
+tests/fixtures/review/M5-deeprow-f1/run.sh	157	head	no	build_cases	else grep 'PROBLEM' "$tmp/crows.txt" | head -20; fail "Checks.java's rows: exit $rc, $(grep '^problems: ' "$tmp/crows.txt")"; fi
+tests/fixtures/review/M5-t0warm/run.sh	51	grep -qx	no	dump	if grep -v '^#' "$here/expected/reads.tsv" | cut -f2 | grep -qx lean; then
+tests/fixtures/review/M5-t0warm/run.sh	54	head	no	dump	alt=$(elan toolchain list 2> /dev/null | awk '{print $1}' | grep '/' | grep -vxF "$pin" | head -1)
+tests/fixtures/review/M5-t0warm/tools/demo.sh	66	head	set	planted_file	grep -E '^> Task :.*:test( |$)|BUILD|tests completed|FAILED|Exception|expected' "$C/control-${cls##*.}.log" | head -8 ;;

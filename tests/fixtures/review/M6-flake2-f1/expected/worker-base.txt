@@ -1,0 +1,22 @@
+#!/usr/bin/bash
+set -eu
+output="$1"
+if [[ $# -gt 1 ]]; then
+  # End only after the launcher exits and every worker has been adopted.
+  deadline=$((SECONDS + 20))
+  until [[ -f "$2" ]]; do
+    ((SECONDS < deadline)) || exit 124
+    /usr/bin/sleep .02
+  done
+fi
+for ((i=0;i<10000;i++)); do :; done
+times > "$output.times"
+read -r u s < "$output.times"
+own_us=0
+for value in "$u" "$s"; do
+  minutes="${value%m*}"; seconds="${value#*m}"; seconds="${seconds%s}"
+  own_us=$((own_us + (minutes * 60000 + 10#${seconds%.*} * 1000 + 10#${seconds#*.}) * 1000))
+done
+read -r value < "/proc/$BASHPID/stat"
+value="${value##*) }"; read -r -a fields <<< "$value"
+printf '%s %s %s\n' "$BASHPID" "$own_us" "$((fields[11] + fields[12]))" > "$output"

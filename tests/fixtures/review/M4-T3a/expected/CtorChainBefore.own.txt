@@ -1,0 +1,6 @@
+review.Box#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh callees=[] assumes=[clinit_ok, no_stack_overflow, no_oom]
+review.Box#<init>(J)V ACCEPT reads=[] writes=[] ret=fresh callees=[review.Box#<init>(I)V] assumes=[clinit_ok, no_stack_overflow, no_oom]
+review.CtorChainBefore#boxBefore(I)I ACCEPT reads=[] writes=[] ret=value callees=[review.Box#<init>(J)V] assumes=[clinit_ok, no_stack_overflow, no_oom]
+review.CtorChainBefore#ptBefore(Lreview/Wrap;I)I ACCEPT reads=[w] writes=[w] ret=value callees=[review.Pt#<init>(JLreview/Wrap;)V] assumes=[nonnull(w), unshared(w), clinit_ok, no_stack_overflow, no_oom]
+review.Pt#<init>(ILreview/Wrap;B)V ACCEPT reads=[] writes=[w] ret=fresh callees=[] assumes=[nonnull(w), unshared(w), in_range(z), clinit_ok, no_stack_overflow, no_oom]
+review.Pt#<init>(JLreview/Wrap;)V ACCEPT reads=[] writes=[w] ret=fresh callees=[review.Pt#<init>(ILreview/Wrap;B)V] assumes=[nonnull(w), unshared(w), clinit_ok, no_stack_overflow, no_oom]

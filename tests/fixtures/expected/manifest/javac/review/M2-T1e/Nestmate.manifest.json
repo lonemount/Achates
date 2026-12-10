@@ -1,0 +1,111 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "cc2086790bf6a61d6a6443e5f58257544c644c7e58fa15f7fc23594d2a89c333",
+  "methods": [
+    {
+      "id": "review.Base#base(I)I",
+      "lean": "review.Base.base",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Nestmate#ownPrivate(I)I",
+      "lean": "review.Nestmate.ownPrivate",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Nestmate#secret(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Nestmate#secret(I)I",
+      "lean": "review.Nestmate.secret",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Nestmate#viaBase(I)I",
+      "lean": "review.Nestmate.viaBase",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Base#base(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Nestmate#viaInner(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Nestmate$Inner#hidden(I)I","at":1,"line":38}
+      ]
+    },
+    {
+      "id": "review.Nestmate#viaInnerOpen(I)I",
+      "lean": "review.Nestmate.viaInnerOpen",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Nestmate$Inner#open(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Nestmate#viaSub(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Sub#base(I)I","at":1,"line":41}
+      ]
+    },
+    {
+      "id": "review.Nestmate$Inner#hidden(I)I",
+      "lean": "review.«Nestmate$Inner».hidden",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Nestmate$Inner#open(I)I",
+      "lean": "review.«Nestmate$Inner».«open»",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Nestmate$Inner#viaOuter(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Nestmate#secret(I)I","at":1,"line":36}
+      ]
+    }
+  ]
+}

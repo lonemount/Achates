@@ -1,0 +1,23 @@
+# The checker's own reasons (docs/ownership.md section 6, `params-borrowed`, written in section 7's form: no `at`, the line of the
+# statement), derived by hand from the source and `javap -c -l` of each build; one line per build and lifted method that the checker
+# refuses on its own: compiler, fixture (relative to tests/fixtures), id, reasons. The ten documents hold no other lifted method.
+# OwnKtCtorPropParam: `this.cells = cells` stores the parameter's array into a field of the object built (ALIAS_STORE). Java: the
+# constructor is all on line 20 (`line 20: 0`); Kotlin: the primary constructor is line 20, `line 20: 6`, the putfield at 12.
+javac	java/ownership/OwnKtCtorPropParam.java	ownership.OwnKtCtorPropParam#<init>([I)V	[{"code":"ALIAS_STORE","line":20}]
+ecj	java/ownership/OwnKtCtorPropParam.java	ownership.OwnKtCtorPropParam#<init>([I)V	[{"code":"ALIAS_STORE","line":20}]
+kotlinc	kotlin/ownership/OwnKtCtorPropParam.kt	ownership.OwnKtCtorPropParam#<init>([I)V	[{"code":"ALIAS_STORE","line":20}]
+# OwnKtGetterArray: `return this.cells` returns a part of `this` (ALIAS_RETURN). Java: `getCells` on line 22; Kotlin: the getter of
+# `val cells` is the property's line, 20 (`line 20: 0`).
+javac	java/ownership/OwnKtGetterArray.java	ownership.OwnKtGetterArray#getCells()[I	[{"code":"ALIAS_RETURN","line":22}]
+ecj	java/ownership/OwnKtGetterArray.java	ownership.OwnKtGetterArray#getCells()[I	[{"code":"ALIAS_RETURN","line":22}]
+kotlinc	kotlin/ownership/OwnKtGetterArray.kt	ownership.OwnKtGetterArray#getCells()[I	[{"code":"ALIAS_RETURN","line":20}]
+# OwnKtVarProperty: `return this.w` (ALIAS_RETURN) and `this.w = w` (ALIAS_STORE). Java: getW line 25, setW line 27; Kotlin: both
+# accessors of `var w` carry the property's line, 26 (getW `line 26: 0`; setW `line 26: 6`, after the parameter's L29 test).
+javac	java/ownership/OwnKtVarProperty.java	ownership.OwnKtVarProperty#getW()[I	[{"code":"ALIAS_RETURN","line":25}]
+javac	java/ownership/OwnKtVarProperty.java	ownership.OwnKtVarProperty#setW([I)V	[{"code":"ALIAS_STORE","line":27}]
+ecj	java/ownership/OwnKtVarProperty.java	ownership.OwnKtVarProperty#getW()[I	[{"code":"ALIAS_RETURN","line":25}]
+ecj	java/ownership/OwnKtVarProperty.java	ownership.OwnKtVarProperty#setW([I)V	[{"code":"ALIAS_STORE","line":27}]
+kotlinc	kotlin/ownership/OwnKtVarProperty.kt	ownership.OwnKtVarProperty#getW()[I	[{"code":"ALIAS_RETURN","line":26}]
+kotlinc	kotlin/ownership/OwnKtVarProperty.kt	ownership.OwnKtVarProperty#setW([I)V	[{"code":"ALIAS_STORE","line":26}]
+# OwnExnThrowNonFresh.kt: no pin. `rethrow` is refused by the lifter (section 7, step 1: the parameter's type
+# Ljava/lang/RuntimeException; is a throwable class, not an object class), so the checker does not look into it; scan8.py derives it.

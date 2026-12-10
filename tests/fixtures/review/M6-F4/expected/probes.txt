@@ -1,0 +1,23 @@
+# probes/Probes7.kt through the CLI (extract --closure, check) in a scratch root: each line `<id> TAB <status> TAB <reasons JSON or ->`,
+# written by hand from the texts before the run, and `<id> TAB derive` for the records that tools/scan7.py derives from javap too.
+# OwnKtDelegation's comment: a second implementer gives the forwarding call two selections (L34 step 2), so View2.at has
+# UNRESOLVED_DISPATCH and no UNKNOWN_EXTERNAL (7.1: no one callee), and its caller has UNKNOWN_EXTERNAL for View2.at.
+ownership.View2#at(I)I	REJECTED	[{"code":"UNRESOLVED_DISPATCH","at":5}]
+ownership.Probes7Kt#readView2(Lownership/View2;I)I	REJECTED	[{"code":"UNKNOWN_EXTERNAL","detail":"ownership.View2#at(I)I","at":8,"line":28}]
+# OwnKtStdlibCall's comment: a.copyOf() is Arrays.copyOf([II)[I, an admitted row (E2), then L29's checkNotNullExpressionValue.
+ownership.Probes7Kt#copied([I)[I	ACCEPTED	-
+# OwnKtTopLevelVar, one initializer apart: <clinit> stores the non-final `tot`, outside L38.3's grammar, so each read of `lim`
+# is CLINIT_SIDE_EFFECT at the getstatic (L38.5); the read of `tot` is MUTABLE_STATIC (L38.2) as in peek.
+ownership.Probes7Kt#capped2(I)I	REJECTED	[{"code":"CLINIT_SIDE_EFFECT","at":1,"line":39},{"code":"CLINIT_SIDE_EFFECT","at":7,"line":39}]
+ownership.Probes7Kt#peek2()I	REJECTED	[{"code":"MUTABLE_STATIC","at":0,"line":41}]
+# OwnKtRequire: check(c) { m } builds its message with toString, as require(c) { m } does.
+ownership.Probes7Kt#checkMsg(I)I	REJECTED	[{"code":"UNSUPPORTED_INSN","detail":"ldc","at":14,"line":45},{"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Object#toString()Ljava/lang/String;","at":22,"line":45}]
+# OwnKtInitOrder with property initializers: `size()` takes `this` before `w` is assigned (rule 2), at the call, line 51.
+ownership.Early2#<init>()V	REJECTED	[{"code":"NULLABLE_FIELD","line":51}]
+ownership.Early2#size()I	ACCEPTED	-
+ownership.View2#at(I)I	derive
+ownership.Probes7Kt#readView2(Lownership/View2;I)I	derive
+ownership.Probes7Kt#copied([I)[I	derive
+ownership.Probes7Kt#capped2(I)I	derive
+ownership.Probes7Kt#peek2()I	derive
+ownership.Probes7Kt#checkMsg(I)I	derive

@@ -1,0 +1,111 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitLongToIntTruncKt#narrow(J)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":14}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#narrowConst()I",
+      "compiler": "kotlinc",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":20}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#narrowHigh(J)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"lushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"32"}}},"line":15}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#narrowLow32Mask(J)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"land","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"4294967295"}}},"line":21}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#narrowMaxPlusOne()I",
+      "compiler": "kotlinc",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"-2147483648"},"line":22}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#narrowPlusInt(JI)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}},"right":{"k":"load","place":{"k":"local","name":"y"}}},"line":17}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#narrowSum(JJ)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false},
+        {"name":"y","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"ladd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"y"}}}},"line":16}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#roundTrip(J)J",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2l","arg":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":18}
+      ]
+    },
+    {
+      "id": "pitfall.PitLongToIntTruncKt#roundTripMasked(J)J",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"land","left":{"k":"conv","op":"i2l","arg":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"right":{"k":"const","type":"J","value":"4294967295"}},"line":19}
+      ]
+    }
+  ]
+}

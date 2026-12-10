@@ -1,0 +1,87 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ThrowChecked#app(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":22}
+          ],
+          "else": [],
+          "line": 21
+        },
+        {"k":"throw","class":"spec.Checked","line":21}
+      ]
+    },
+    {
+      "id": "spec.ThrowChecked#caller(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.ThrowChecked#app(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":25},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.ThrowChecked#declared(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":25},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":25}
+      ]
+    },
+    {
+      "id": "spec.ThrowChecked#declared(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":24}
+      ]
+    },
+    {
+      "id": "spec.ThrowChecked#plain(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"java.lang.Exception","line":18}
+      ]
+    },
+    {
+      "id": "spec.ThrowChecked#withMessage(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"java.lang.Exception","line":19}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.Checked",
+      "kind": "final",
+      "super": "java.lang.Exception",
+      "fields": []
+    }
+  ]
+}

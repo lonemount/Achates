@@ -1,0 +1,469 @@
+diff --git a/STATUS.md b/STATUS.md
+index daf358f3b..98d92b8d4 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -242,6 +242,448 @@ Amended at M4-T10e (architect, 2026-10-07; decision "M4-T10e", the person's deci
+ 
+ ## Tasks in progress
+ 
++- M6-T4e · builder-trusted's text and code done; the builder step next · builder-trusted, 2026-10-23, lane S1 (cores 12–15). Trusted implementation `2ebb7a97c`; approved-v4 text `982058fc6`. Main's prerequisite merges `d862988a3` and `bb2d3a90b`, and the person's approval `2bc50bf2`, verified as ancestors. Supported nodes cross parameters/results/fields, retain exact variant tags, and list `closed_world` by the named-class closure; N14's repeated getter remains refused. Scoped acceptance PASS: 615 module cases, `lake build AchatesExec AchatesProof` (49 jobs), fixtures 2,125 built, no-cache goldens all 2,038 IR / 2,038 manifests / 10,485 Lean modules equal after seven named/read Bridge codec additions, R6 all nine planting checks ok (515.100 s), all 112 patches applicable with no refresh. Smoke: 14,535 methods / 695,056 rows, zero mismatches, timeouts or crashes. T0 first failed only its CPU budget while R6 shared this cgroup; after it ended and load fell, standalone T0 and the ordinary code-commit hook both PASS (W47.3 / W47.2 s). No native-trace stop. Record: `docs/notes/m6-t4e-boundary.md`; handoff/review request: `docs/reviews/M6-T4e.md`, `main...M6-T4e`. The builder must supply `docs/value-format.md`, `frontend/value` and input-builder support for null or `{"binary.Variant":{...fields...}}`, retain that exact class in JVM values/comparisons, and build every variant in turn with gen-hook exact-class checks. Main's raw boundary probe is `tests/fixtures/review/M6-T4a/kt/Seal4.kt` (`retNode`, `H.s`, `fieldIs`). Group B's sole waiting line remains `tests/fixtures/review/M6-T4e/` (directory not yet written). No Done line, waiting-line removal, activation, gate or affected deep on this lane; the builder and reviewer-reader steps precede round 1, with lane-T validation later.
++- M6-T4e · M6-T4e builder, the value format's class and the input builder done; the reviewer step before round 1 next · builder, 2026-10-23, lane S1 (cores 12–15). Branch `M6-T4e` on `29f8492c1`. A node's value is `null` or `{"binary.Variant":{...fields...}}` (`docs/value-format.md` section 15; the version stays `achates-value/0.1`; error ids and order are the Lean reader's). In `frontend/value` it is `Datum.Obj` with its `variant` class (not a new sealed `Datum` subtype: `ImmutableRoutesTest` compiles the historical `jvmrun` sources against the current `Datum`, and a fifth subtype broke its exhaustive `switch`); two variants with equal fields are unequal. `ClassTable.Layout` gains `sealed`/`permitted`; `ClassTable.variants` gives the depth-first order. The input builder (`ObjectInputs`; `docs/fixture-format.md` 9.1) builds a node as one of its variants, `seed mod n` in turn (the node's own `gen` hook first), checks that every object reached is of exactly one variant, and `ObjectValues`/`RunShape`/`HarnessShapes` carry the class both ways (the wire gains an optional block only for a world with a node: R11). The reflective call sites of `mutation/reflective-sites.tsv` are unchanged (the first root run failed MutateCommandTest item 7 when a helper moved two sites; the hook is inline again). Module tests (root command, exit 0, 334 s after the 6 m 40 s first run): value 63, jvmrun 203, diff 65, cli 561, conformance 210, emit 132, own 478, zero failures; the gate-tagged tests of value, jvmrun, diff, conformance and cli pass (305 s). New cases: `NodeCodecTest` 14, `NodeInputsTest` 8, `NodeValuesTest` 10, `VectorTest` over the new `tests/values/achates-value-0.1-m6.ndjson` (56 vectors). Fixtures build 2,125 built, 0 errors; **no golden changes**: 2,038 IR / 2,038 manifests / 10,485 Lean modules equal (no cache). Smoke on the goldens that hold a node (`review/M6-T4c`, `review/M4/KRejects.kt`): 20 methods, 20 pass, 706 rows, 0 mismatches. A scratch node fixture outside the tree (parameters, results, a node field, an owned variant written): 7 methods pass, 350 rows. The full T0 smoke line, run once standalone to fill the memo after `ValueCodec`'s code hash changed: 14,535 methods in 1,433 units, all pass, 695,056 rows, 0 mismatches or errors, 0 memoized, 230 s. No trusted need found. Record: `docs/notes/m6-t4e-builder.md`; decision entry `M6-T4e, the builder step` in `docs/decisions.md`. No Done line, waiting-line removal, activation, gate or affected deep on this lane; `review/M6-T4e/` (group B's waiting line) is still unwritten, and the reviewer-reader step precedes round 1.
++- M6-T4e · M6-T4e reviewer, step before round 1 done; the gate on lane T next · reviewer, 2026-10-23, lane S2 (cores 16–19, nproc 4), head at the start `dce37c612` (the builder's line committed). **No finding for round 1; no verdict** (the request's first line stays `status: requested`). Record: `docs/reviews/M6-T4e.md`, "Step before round 1". The text (ownership 3.1 and 8, naming's node boundaries, the refusal table, value-format 15) read against promise v4 as approved, N14's sentence among it: no defect; O1 to O4 for round 1 (value-format 5's "never the class" beside section 15; naming's "`Fmt.node` has type"; a node result from two fresh variants stays `AMBIGUOUS_PATH` by ownership 10's row, as for a final value class; L36's one-allocation local names no node). Sets brought to the text, each line derived from the text first: review/M1-S1's `Reemit` (naming's node format, shared with review/M4-T4a's Reemit4; nodes in the fixed point), review/M3-T4a (check 11's `documents/m6t` part 7, counts, readings, naming pins), review/M3-T16b (`Props3.lean` total over `Ty.node`), review/M4-T2a (`trees6.py`: no KS7, node constructor entry, nodes in the fixed point, the named-node trigger; `Trees6` +8 entries; 35 tree plants; `want` 135), review/M4-T16d (CallGraph plants on `namesNode()`; `plainFinalOnly` stale since `8be33d373`, repaired), review/M6-T4b (`b12`, `b13`, `b18`, `b19`; `judge.txt` re-pinned, 10 lines), review/M6-T1b (check 8: `useGood` ACCEPTED, `closed_world`), review/M6-T4a (`reading.md`'s boundary rows against the text and the product). New: `tests/fixtures/review/M6-T4e/` (group B's review set, held by its waiting line): `Boundary4e.kt` (kotlinc) and `Boundary4eJ.java` (javac, ECJ), 31 judged parts, `evidence --with-waiting` all pass. Every gate set's run.sh alone (timed sets left out): **132 ok, 0 failed** (W 3,105 s, CPU 4,183 s, host load 1.1 to 18.2). Deep parts: M4-T16d and M3-T4a all ok; M4-T2a and M1-S1 red only at main's known deep reds (null model; Relift at C1-S4's JdkArraycopyObjectOperand and at review/M6-T4c's SlotJoin/SlotStale since `bb2d3a90b`), none from this change. The root Gradle command (item 11) ran once before the first commit: exit 0, W4.1 s, no M6-flake3 stop.
++- M6-T4e · builder-trusted, lane-T gate preparation · builder-trusted, 2026-10-23, lane T (nproc 4, cpuset `0,2,4,6`). Reviewer handoff committed at `14255100b`; initial tree clean. `git merge-tree --write-tree HEAD main` named no conflict; `git merge main` committed as `2423938bf` (main `25251b89c`). Rule 5: read `git diff main -- STATUS.md`; it adds only this branch’s three preceding task lines and their separating blank line, removes nothing, and restores no line removed by main, so no cleanup is needed. The required item-11 root Gradle command ran once in the foreground: PASS, exit 0, W183.747 s, no MutationNativeTraceTest stop. This separate STATUS audit commit is judged by its ordinary hook; the once-only foreground gate follows it. The task stays in progress; group B’s waiting line stays.
++- M6-T4e · gate green on lane T; round 1 next · builder-trusted, 2026-10-23, lane T (nproc 4, cpuset `0,2,4,6`, Q4/1, 7 GiB), one foreground `make gate` on `a0762a538` after main’s clean merge `2423938bf` (main `25251b89c`) and rule 5’s separate audit. **Green by CLAUDE.md’s budget-only rule**, raw exit 2, `total FAILED, over budget`: all **162 check rows / 139 review sets ok** (122 fresh sets, 17 memoized), no cap failure, cancellation, wall-limit end or rerun. W1415.0/1800 s (budget 600), C4942.3/f1.00 = judged4942.3/2400 CPU s. Quick differential: 18,935 methods, 3,827,779 rows, 0 mismatches/timeouts/crashes/errors, 0 memoized. Goldens all 2,038 IR / 2,038 manifests / 10,485 Lean modules equal; evidence 12,815 pass, 2,030 stored results equal; conformance 139 operations pass. review/M6-T4e: 4 ok, 0 failed. Host loads start/600 s/1200 s/end: 1.14/11.26/8.47/3.97. No MutationNativeTraceTest stop. Full log, table, timings and run-entry patch: `docs/notes/m6-t4e-lane-t-gate.md` and its adjacent directory. Review request `docs/reviews/M6-T4e.md` keeps `status: requested`, `main...M6-T4e`, and records the gate head/result. Task stays in progress, group B’s waiting line stays; round 1 next.
++
++  ```text
++  tier gate: step                              result          seconds    limit      cpu   factor   judged     throttled
++  content hash of the checkout                 ok                  1.6        -        -
++  install the achates command                  ok                  0.1   1797.2      0.2
++  achates fixtures lint                        ok                  0.3   1795.7      0.5
++  achates fixtures build                       ok                  1.1   1795.3      2.1
++  achates fixtures list                        ok                  0.8   1794.2      0.7
++  no forbidden keyword in AchatesExec          ok                  0.0   1793.3      0.0
++  mutation runner self-test                    ok                 44.4   1793.3     52.2
++  deep verdict judge self-test                 ok                  0.7   1748.8      1.1
++  make check-promise                           ok                  0.0   1748.1      0.0
++  lake build AchatesExec AchatesProof conformance ok                  0.1   1797.7      0.0
++  gradle build                                 ok                326.2   1795.7      3.9
++  golden IR and Lean of the fixtures           ok                 16.7    827.1     14.8
++  JDK/Kotlin model closure (49 roots)          ok                  1.5    804.5      1.2
++  make check-roles                             ok                  0.6    896.4      0.2
++  review fixtures: C1-codecache-f1             ok                 31.2   1177.5     24.6     1.07     22.8       30/23ms
++  review fixtures: C1-N1                       ok                 36.9   1361.0     26.4     1.08     24.4       61/44ms
++  review fixtures: C1-S2-f2                    ok (memoized)       0.0        -        -
++  review fixtures: C1-S4-f1                    ok                 12.8    837.9      8.6     none      8.6       34/26ms
++  review fixtures: C1-S4                       ok                 11.4    838.6      7.7     1.10      7.0       33/25ms
++  review fixtures: C1-S5-f1                    ok                 28.3   1101.0     20.1     1.11     18.0       47/34ms
++  review fixtures: M0-T3b                      ok                  3.7    845.1      1.9     none      1.9         6/6ms
++  review fixtures: M0-T4                       ok                  6.2    885.4      4.5     1.12      4.0         9/5ms
++  review fixtures: M0-T5                       ok                 14.9   1477.1      9.5     1.09      8.7       17/10ms
++  review fixtures: M0-T6                       ok                 16.5   1521.9     11.5     1.12     10.3       27/19ms
++  review fixtures: M1-S1                       ok                 20.8   1415.5     13.8     1.09     12.6       39/31ms
++  review fixtures: M1-S2                       ok                  7.8   1037.3      8.0     1.10      7.3       17/12ms
++  review fixtures: M1-T1a                      ok (memoized)       0.0        -        -
++  review fixtures: M1-T1d                      ok                  0.1   1522.2      0.1
++  review fixtures: M1-T2                       ok (memoized)       0.0        -        -
++  review fixtures: M1-T3                       ok                  8.7   1252.1      6.5     1.11      5.8       19/10ms
++  review fixtures: M1-T6                       ok                 24.4   1468.8     18.8     1.09     17.2       26/18ms
++  review fixtures: M2-S1                       ok                 23.9    941.2     21.7
++  review fixtures: M2-T1a                      ok                  0.2   1469.3      0.1
++  review fixtures: M2-T1c                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T1d                      ok                  0.2   1604.1      0.1
++  review fixtures: M2-T1e                      ok                  0.2   1635.9      0.1
++  review fixtures: M2-T2a                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T2b                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T3a                      ok                 13.3   1265.5      8.7     none      8.7       22/14ms
++  review fixtures: M2-T3b                      ok                 31.7   1635.9     22.0     1.04     21.1       70/49ms
++  review fixtures: M2-T6a                      ok                 20.7    943.6     15.5     1.10     14.1       38/28ms
++  review fixtures: M3-D2spike                  ok                 27.9   1183.3     23.4     1.06     21.9       27/20ms
++  review fixtures: M3-R2                       ok                 19.8    931.8     11.4     1.10     10.3       30/22ms
++  review fixtures: M3-S1                       ok                 14.1    852.1     11.0     1.10      9.9       29/26ms
++  review fixtures: M3-T11                      ok                 17.7    949.7     10.4     1.10      9.4       36/26ms
++  review fixtures: M3-T12                      ok                 52.8   1461.9     12.6     1.08     11.7       45/30ms
++  review fixtures: M3-T13a                     ok                 63.9   1603.6     31.7     1.10     28.7      112/76ms
++  review fixtures: M3-T16b                     ok                 17.4    901.6     13.3     none     13.3       29/19ms
++  review fixtures: M3-T18                      ok                  0.4    687.8      0.2     1.08      0.1         0/0ms
++  review fixtures: M3-T1a                      ok                  0.1    686.9      0.1
++  review fixtures: M3-T1c                      ok                 12.1    857.5     14.1     none     14.1       24/21ms
++  review fixtures: M3-T3a                      ok                  0.2    687.1      0.1
++  review fixtures: M3-T3b                      ok                 47.8   1408.9     35.4     1.09     32.4       94/77ms
++  review fixtures: M3-T3c                      ok                 27.8    806.0     23.5
++  review fixtures: M3-T4a                      ok                 37.9   1235.1     26.2     1.08     24.2       41/31ms
++  review fixtures: M3-T6                       ok                 35.8   1191.3     23.5     1.06     22.0       31/22ms
++  review fixtures: M4-F2                       ok                  6.1    688.5      5.8
++  review fixtures: M4-F4                       ok                 15.9    702.9     10.3
++  review fixtures: M4                          ok                 17.7    706.4     11.8
++  review fixtures: M4-T15a                     ok                  5.8    709.0      3.7
++  review fixtures: M4-T15b                     ok                  7.7    716.8      5.3
++  review fixtures: M4-T16b                     ok                  0.2    717.3      0.1
++  review fixtures: M4-T16c                     ok                 14.9    853.7      8.0     1.10      7.2       32/28ms
++  review fixtures: M4-T16d                     ok                 21.2    962.6     14.7     1.10     13.2       43/32ms
++  review fixtures: M4-T1a                      ok                  5.1    722.6      3.4
++  review fixtures: M4-T1c                      ok                  0.2    723.1      0.1
++  review fixtures: M4-T1d                      ok                 20.9    744.2     13.5
++  review fixtures: M4-T1e                      ok                  7.4    824.9      4.6     1.13      4.0        12/8ms
++  review fixtures: M4-T2a                      ok                 38.9    745.5     23.8
++  review fixtures: M4-T2b                      ok                 58.1    746.2     34.6
++  review fixtures: M4-T3a                      ok                 19.1   1196.8     13.5     1.06     12.7        15/7ms
++  review fixtures: M4-T3b                      ok                  5.0    812.5      3.4     none      3.4         9/7ms
++  review fixtures: M4-T4a                      ok                 24.0   1009.7     18.4     1.12     16.3       41/26ms
++  review fixtures: M4-T4b                      ok                 33.9   1255.8     23.8     1.08     21.9       52/33ms
++  review fixtures: M4-T6                       ok                 16.1    761.8     10.8
++  review fixtures: M4-T8e                      ok                  0.1    762.1      0.1
++  review fixtures: M5-deeprow-f1               ok                 13.6    879.9      9.6     none      9.6       27/19ms
++  review fixtures: M5-diffmemo                 ok                 16.9    902.5     12.6     1.09     11.6       27/18ms
++  review fixtures: M5-F3a                      ok                 19.8    963.7     13.8     1.10     12.4       37/28ms
++  review fixtures: M5-F3b-f1                   ok                  5.8    815.7      3.7     none      3.7         5/4ms
++  review fixtures: M5-F3b-f2                   ok                 18.4   1115.4     18.4     1.12     16.4       33/24ms
++  review fixtures: M5-F3b-f3                   ok                 29.9   1129.5     24.5     1.11     21.9       60/43ms
++  review fixtures: M5-F3b                      ok                 28.6   1444.3     25.8     1.08     23.9       24/17ms
++  review fixtures: M5-F4                       ok                 28.2    806.5     23.4
++  review fixtures: M5-t0warm                   ok                  5.8    821.7      1.4     1.13      1.2        10/6ms
++  review fixtures: M5-T10a                     ok (memoized)       0.0        -        -
++  review fixtures: M5-T10b-port                ok                 21.6    985.5     15.0     1.13     13.2       29/18ms
++  review fixtures: M5-T1a                      ok                 13.8    866.2      8.7     1.10      7.8       23/20ms
++  review fixtures: M5-T1b                      ok                  4.6    817.4      3.4     1.13      3.0         3/1ms
++  review fixtures: M5-T1c                      ok                 19.6    969.5     13.8     1.13     12.2       35/24ms
++  review fixtures: M5-T1d-d3                   ok                 13.3    867.2      9.8     1.10      8.9       21/16ms
++  review fixtures: M5-T1d                      ok                 15.6    895.7     11.2     1.12     10.0       23/17ms
++  review fixtures: M5-T1-f1                    ok                 35.0   1243.3     25.2     1.08     23.3       38/30ms
++  review fixtures: M5-T1-f2                    ok                 17.6    764.0      9.3
++  review fixtures: M5-T2a                      ok                 32.0    776.3     19.5
++  review fixtures: M5-T2b                      ok                  9.9    841.2      6.0     1.10      5.4       24/23ms
++  review fixtures: M5-T2c                      ok                 40.0   1404.4     27.7     1.09     25.4       80/66ms
++  review fixtures: M5-T2d                      ok                  0.2    776.8      0.1
++  review fixtures: M5-T2-f1                    ok                 28.6   1046.1     18.4     1.10     16.6       52/38ms
++  review fixtures: M5-T7b                      ok                  0.1    777.0      0.0     none      0.0         0/0ms
++  review fixtures: M5-T8-f1                    ok                  2.6    807.3      2.1     none      2.1         3/3ms
++  review fixtures: M6-F1                       ok                 15.4    911.9     12.8     1.09     11.7       28/18ms
++  review fixtures: M6-F2                       ok                 28.4   1129.5     18.4     1.11     16.4       58/42ms
++  review fixtures: M6-F4                       ok                 24.7   1208.1     19.9     1.06     18.7       26/13ms
++  review fixtures: M6-F5                       ok                 30.5   1146.1     22.3     1.10     20.1       50/38ms
++  review fixtures: M6-F6b                      ok                 49.2   1284.5     27.9     1.11     25.0       89/57ms
++  review fixtures: M6-F6                       ok                 30.9   1066.1     22.3     1.09     20.3       57/44ms
++  review fixtures: M6-F7                       ok                 15.4    917.1     11.1     1.09     10.1       21/15ms
++  review fixtures: M6-flake2-f1                ok (memoized)       0.0        -        -
++  review fixtures: M6-flake3-f1                ok (memoized)       0.0        -        -
++  review fixtures: M6-flake5                   ok (memoized)       0.0        -        -
++  review fixtures: M6-flake6                   ok (memoized)       0.0        -        -
++  review fixtures: M6-flake7                   ok                 31.2   1068.8     20.4     1.09     18.6       59/46ms
++  review fixtures: M6-flake8                   ok                 33.1   1099.5     19.6     1.11     17.6       61/47ms
++  review fixtures: M6-flake-f1                 ok (memoized)       0.0        -        -
++  review fixtures: M6-G3                       ok                 43.8   1495.3     29.7     1.09     27.2       63/39ms
++  review fixtures: M6-G4-r                     ok                 58.2   1323.8     27.5     1.07     25.6       92/58ms
++  review fixtures: M6-G4                       ok                 25.1   1017.4     17.0     1.07     15.8       39/24ms
++  review fixtures: M6-G5                       ok                  9.2    831.1      5.8     none      5.8       24/17ms
++  review fixtures: M6-G7                       ok (memoized)       0.0        -        -
++  review fixtures: M6-P1-f1-mw                 ok                  1.0    778.1      0.5     none      0.5         2/2ms
++  review fixtures: M6-P1-f1-p7                 ok                 25.5   1155.2     17.4     1.10     15.7       24/18ms
++  review fixtures: M6-P1-f1                    ok                 31.2   1364.1     20.5     1.08     18.9       59/46ms
++  review fixtures: M6-r12-f1                   ok (memoized)       0.0        -        -
++  review fixtures: M6-S1-f2                    ok (memoized)       0.0        -        -
++  review fixtures: M6-S1-f3                    ok (memoized)       0.0        -        -
++  review fixtures: M6-S1-f4                    ok                 46.6   1451.2     15.5     1.08     14.3       42/26ms
++  review fixtures: M6-T1a                      ok                 35.4    799.6     30.0
++  review fixtures: M6-T1b                      ok                 22.3    992.0     15.9     1.12     14.1       28/20ms
++  review fixtures: M6-T1c                      ok                 28.0   1505.3     19.7     1.09     18.0       49/31ms
++  review fixtures: M6-T1d                      ok                 40.1   1372.8     25.2     1.08     23.3       77/61ms
++  review fixtures: M6-T1e                      ok                 11.9    869.6      8.9     1.10      8.1       23/16ms
++  review fixtures: M6-T2a                      ok                 47.7   1332.5     27.2     1.07     25.3       62/38ms
++  review fixtures: M6-T2b                      ok                 20.0    922.6     11.9     1.09     10.9       30/20ms
++  review fixtures: M6-T2c                      ok                 26.1   1072.4     17.3     1.09     15.8       50/43ms
++  review fixtures: M6-T2d                      ok                 28.0   1096.9     19.1     1.11     17.1       50/37ms
++  review fixtures: M6-T2f                      ok                 25.6   1155.2     19.4     1.10     17.6       24/18ms
++  review fixtures: M6-T2g                      ok                 14.2    883.9     10.6     1.12      9.4       26/18ms
++  review fixtures: M6-T2h                      ok                  3.4    809.7      2.6     none      2.6         4/3ms
++  review fixtures: M6-T3a                      ok                 20.6    983.4     14.6     1.13     12.9       31/19ms
++  review fixtures: M6-T3b                      ok                 11.6    879.0      8.4     none      8.4       24/17ms
++  review fixtures: M6-T4a                      ok                 22.9   1006.6     15.3     1.12     13.6       38/26ms
++  review fixtures: M6-T4b-f1                   ok                 22.7   1029.4     17.4     1.07     16.2       29/21ms
++  review fixtures: M6-T4b                      ok                 44.0   1539.5     36.0     1.12     32.1       57/37ms
++  review fixtures: M6-T4c                      ok                 30.2   1221.7     21.8     1.12     19.4       36/25ms
++  review fixtures: M6-T4e                      ok                 21.7   1394.5     14.5     1.15     12.6       37/27ms
++  review fixtures: M6-T5                       ok                  3.5    810.1      2.6     none      2.6         4/3ms
++  review fixtures: M6-T6-act                   ok                 25.1   1035.0     17.6     1.07     16.4       38/28ms
++  review fixtures: M6-T6                       ok                 34.4   1556.7     28.6     1.10     25.8       34/21ms
++  build of generated code                      ok                838.0   1635.9   1348.9
++  keys: the proof's reading of the reports     ok                 15.9    778.1     11.1
++  conformance --profile quick                  ok                 78.6   1635.4    177.9
++  determinism check (extract, lean twice, cmp) ok                 76.6   1332.7     93.4
++  near-miss quick (11 programs, all compilers) ok                  3.1    802.8      2.2
++  diff --profile quick, fixtures + generated   ok                334.5    797.7    939.7
++  evidence --all                               ok                 20.2    462.9     69.6
++  coverage rule (achates coverage)             ok                  1.9   1793.3      0.9
++  licenses of the public fixtures (achates licenses check) ok                  5.3   1793.3      2.3
++  review fixtures: M1-T4b                      ok                 13.9    438.5     15.5     none     15.5         0/0ms
++  review fixtures: M3-T2                       ok                  4.5    439.2      4.2     none      4.2         0/0ms
++  review fixtures: M5-cpubudget                ok (memoized)       0.0        -        -
++  review fixtures: M5-T10b                     ok                 53.7    440.6     22.2     none     22.2         0/0ms
++  gradle daemons                               accounting            -        -     15.3
++  the gate's own shell                         accounting            -        -    481.6
++  Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++  probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
++    at      0.0  took   0.5  cpu   0.8  factor 1.00
++    at    164.0  took   0.8  cpu   0.8  factor 1.04
++    at    184.9  took   1.7  cpu   0.9  factor 1.10
++    at    206.6  took   1.6  cpu   0.9  factor 1.12
++    at    228.3  took   2.1  cpu   0.9  factor 1.12
++    at    250.5  took   1.1  cpu   0.9  factor 1.10
++    at    271.6  took   1.4  cpu   0.9  factor 1.13
++    at    293.1  took   1.4  cpu   0.9  factor 1.12
++    at    314.5  took   1.5  cpu   0.9  factor 1.09
++    at    336.1  took   1.3  cpu   0.9  factor 1.09
++    at    357.4  took   1.2  cpu   0.9  factor 1.08
++    at    378.7  took   1.3  cpu   0.9  factor 1.09
++    at    400.0  took   1.3  cpu   0.9  factor 1.09
++    at    421.4  took   1.6  cpu   0.9  factor 1.15
++    at    443.1  took   1.3  cpu   0.9  factor 1.10
++    at    464.5  took   1.3  cpu   0.9  factor 1.08
++    at    485.9  took   1.2  cpu   0.9  factor 1.07
++    at    507.2  took   2.3  cpu   0.9  factor 1.14
++    at    529.5  took   2.3  cpu   0.9  factor 1.16
++    at    551.9  took   1.2  cpu   0.9  factor 1.11
++    at    573.2  took   1.1  cpu   0.9  factor 1.08
++    at    594.4  took   1.4  cpu   0.9  factor 1.12
++    at    615.8  took   2.0  cpu   0.9  factor 1.06
++    at    637.8  took   1.4  cpu   0.9  factor 1.07
++    at    659.3  took   1.4  cpu   0.9  factor 1.10
++    at    680.7  took   1.3  cpu   0.9  factor 1.11
++    at    702.0  took   1.6  cpu   0.9  factor 1.12
++    at    723.7  took   1.5  cpu   0.9  factor 1.11
++    at    745.2  took   1.4  cpu   0.9  factor 1.09
++    at    766.7  took   1.4  cpu   0.9  factor 1.10
++    at    788.2  took   1.2  cpu   0.9  factor 1.07
++    at    809.5  took   1.3  cpu   0.9  factor 1.12
++    at    830.9  took   1.8  cpu   0.9  factor 1.13
++    at    852.7  took   1.4  cpu   0.9  factor 1.10
++    at    874.2  took   1.8  cpu   0.9  factor 1.10
++    at    896.1  took   1.4  cpu   0.9  factor 1.09
++    at    917.6  took   1.4  cpu   0.9  factor 1.12
++    at    939.0  took   1.3  cpu   0.9  factor 1.10
++    at    960.4  took   1.4  cpu   0.9  factor 1.10
++    at    981.8  took   1.5  cpu   0.9  factor 1.13
++    at   1003.4  took   1.3  cpu   0.8  factor 1.05
++    at   1024.8  took   1.7  cpu   0.9  factor 1.10
++    at   1046.5  took   1.6  cpu   0.9  factor 1.10
++    at   1068.1  took   1.5  cpu   0.9  factor 1.14
++    at   1089.7  took   1.4  cpu   0.9  factor 1.10
++    at   1111.1  took   1.3  cpu   0.9  factor 1.08
++    at   1132.5  took   0.8  cpu   0.8  factor 1.05
++    at   1153.3  took   0.8  cpu   0.9  factor 1.08
++    at   1174.2  took   0.8  cpu   0.9  factor 1.06
++    at   1195.0  took   0.8  cpu   0.9  factor 1.07
++    at   1215.9  took   1.3  cpu   0.9  factor 1.10
++    at   1237.2  took   0.8  cpu   0.8  factor 1.05
++    at   1258.0  took   1.3  cpu   0.9  factor 1.10
++    at   1279.4  took   0.9  cpu   0.9  factor 1.09
++    at   1300.3  took   1.1  cpu   0.9  factor 1.11
++    at   1321.4  took   1.2  cpu   0.9  factor 1.11
++    at   1342.7  took   0.9  cpu   0.9  factor 1.11
++    at   1415.0  took   0.5  cpu   0.8  factor 1.00
++  total FAILED, over budget wall=1415.0 budget=600 limit=1800.0 C=4942.3 f=1.00 judged=4942.3 Q=4/1 S=2400.0 (wall over the budget)
++  ```
++
++- M6-T4e · M6-T4e reviewer, round 1: APPROVED; the affected deep on lane T next · reviewer, 2026-10-23, lane S2 (cores 16–19, nproc 4), head at the start `3c9565870` (the request committed, `status: requested`; the lane-T gate on `a0762a538` recorded green by the budget-only rule; after it only records). **Round 1 APPROVED, no finding** (`docs/reviews/M6-T4e.md`: first line `status: approved`; "Round 1"). No earlier finding; review/M6-T4b's O17 closed (the new `hasPathView` has a view for a node root narrowed to its variant; `o17`, `o17Move` equal). Attacked by construction and filed in review/M6-T4e: `Round4e.kt` (kotlinc, 54 parts: paths through boundary nodes, equally named fields of two types, two and three node levels, a field-type DAG across trees, fresh variants moved into node fields, write-backs through node parameters, fields and a node's `this`, nullable node boundaries, value and mixed trees, nested and `object` variants, O17: 45 ACCEPT; stale bindings `AMBIGUOUS_PATH`; open trees `UNSUPPORTED_TYPE`) and `Round4eJ.java` (javac, ECJ, 10 parts: a node's static method accepted without `closed_world`, its constructor entry `UNSUPPORTED_TYPE`, a variant's method selected for a node receiver `UNSUPPORTED_TYPE:Lreview4erj/JOneA;`). Every part passes on the branch; hand lines on both runners agree (`build/rv4e-r1/`, not committed). review/M6-T4e alone: 6 ok, W20.0 s, CPU 26.8 s; the 39 sets that list, lint or build review fixtures each ok alone (M5-cpubudget timed, left out). O5–O7 wording/coverage observations, no verdict effect. Nothing timed ran. Next: the affected deep on lane T, then triage's dry run and group B's activation.
++- M6-T4e · triage, dry run done; 4 mismatches to their owners · triage, 2026-10-23, lane T (nproc 4, cpuset `0,2,4,6`, 12 GiB), head `1942372ed` (round 1 approved, tree clean, `main` `25251b89c` an ancestor: not moved). Record: `docs/runs/M6.md`, 'M6-T4e — dry run'; raw `docs/runs/M6-T4e-dry/`. (a) no group B file outside `review/M6-T4e/`; its four fixtures under every compiler: 105/105 pass. (b) scratch activation: 12 files added under `*/review/M6-T4e`, no existing golden or stored result moves; evidence 12,920/12,920; 139 sets alone: 135 ok, none over its 60 s cap. (c) affected deepTest (16 modules): run 1 RED on one clang crash compiling `Serve.c` in `PlantedBugTest` (host, not reproduced; the class alone passes), run 2 whole: ok, 97 tests, W654 s. **Mismatches (owner: the reviewer, sets, all four readers predate node boundaries):** `review/M1-S1` (7 FAIL, `instanceof` refused in `Boundary4eJ`), `review/M3-T4a` check 7 (2 `Funs` DIFF), `review/M4-T2a` (`Round4eJ#callOne` UNSUPPORTED_TYPE:JOneA; and 2 plants), `review/M6-T1c` (4 nullable-flag differences in `Round4e`). The code is not implicated. The activation waits on the four sets' repair.
++- M6-T4e · **M6-T4e reviewer, review/M1-S1, M4-T2a and M6-T1c read the node boundaries; F1 for builder-trusted (review/M3-T4a, check 7: docs/naming.md does not give the Lean of a path through a boundary node, nor the boundary injections, that the goldens hold); stopped, the activation waits** (a step, no verdict) · reviewer, 2026-10-23, lane S2 (cores 16–19, nproc 4), head at the start `c27d1cfe9` (triage's record committed, checked; the first line of `docs/reviews/M6-T4e.md` `status: approved` unchanged). Nothing timed, no gate. Item 11 ran once in the foreground before the first commit (exit 0, W4.1 s, no MutationNativeTraceTest stop). Record: `docs/reviews/M6-T4e.md`, "Sets after the dry run". Sets `e9023dc20`: review/M1-S1's judge reads ir-spec 3.2.4 and 7.3 (an `instanceof` of an accessible class of a closed tree of 2.6.1, read on the fixture's class files, is M6's test; any other stays step 1's M1 reason; plant: SlotJoin with its node not sealed fails its four methods, every `instanceof` read as M6's does not see it); review/M4-T2a's leaf reading takes a reason of a typed variant or node with a line as a class flow only where section 3's flow, less 3.1's one exception, is at that line (a node receiver into a variant method's `this`, `Round4eJ#callOne`; Trees6 gains `nodeCallsVariant`; six more checks, `want` 141); review/M6-T1c's flag pin re-derived by its recipe (the 76 lines and Round4e's five, each KN3's placement derived by hand first; four plants of a node's flag once that golden exists). **F1:** naming's "Paths through boundary nodes" describes the sum-path helpers but gives no line, so a reader from the text cannot give the goldens' `let viewK ← (let h : (T) → _root_.JResult (U) := fun x => ...; h «#P0»)` forms; the injection's further pair as `.ok`'s or a call's argument is said of the test alone; and after a call the goldens re-read the argument's path into an unused temporary (`Boundary4e` `bump` line 64, `Round4eJ` `viaArr` line 128) that no sentence gives. Repair: the text gives those bytes (or the emitter drops the re-read); then my step brings `Reemit4` with plants. Alone on the branch: M1-S1, M3-T4a, M4-T2a (141, both worlds), M6-T1c (61), M6-T4e, M2-S1, M1-S2 all ok. On a scratch activation made as the dry run's (b) from `e9023dc20` (expected tree byte-equal to the dry run's: 12 entries under `*/review/M6-T4e`): all ok (M6-T1c 65, review/M6-T4e 6) but review/M3-T4a, red at check 7 and 7 (f) alone (F1). No fixture filed for F1.
++  - M6-T4e builder-trusted, F1's text in docs/naming.md; the reviewer's check 7 next · builder-trusted, 2026-10-23, lane S1 (cores 12–15, nproc 4, Q4/1). Claimed on `65befc6c8`; the reviewer's record at that commit verified as an ancestor of HEAD, clean tree. F1's text form for (a)–(c), following the person's standing answer (`8f20f80f`): naming's 'Paths through boundary nodes' now gives the read/reconstruction lines, typed helper declarations, dependency print order and entry numbering, reserved `_` arguments, node matches and incompatible arms/NPE, field/array steps, empty-suffix identity/conversion, boundary injection argument parentheses, the full unused post-call path reread before reconstruction, and source-line comment placement, with literal examples. Source inspected: `ObjectTypes.PathCode`/`convert`, `Translator` descent/ascendReference/writeBack/call/store/return and `LeanEmitter` scope/parentheses; no inconsistent form or meaning found. Only `docs/naming.md` and this record change; no code, test, fixture or golden moves. Foreground `./gradlew -q :frontend:emit:test` PASS, exit 0, W5.765 s (132 cases, zero failures/errors/skips). Required item-11 foreground `./gradlew -q -Pachates.t0=true test :frontend:cli:installDist` PASS, exit 0, W1.025 s, no MutationNativeTraceTest stop. Standalone `make t0` PASS, exit 0: W14.1/180 s, C17.4/f1.70 = judged10.2/240 CPU s, every row ok. Raw local logs/timings: `build/m6-t4e-f1-{emit,root,t0}.{log,time}`. Ordinary hook's T0 still judges the commit. No gate by this repair brief; task stays in progress, group B's activation waits for the reviewer's check 7 and its sets on the scratch activation.
++  - M6-T4e reviewer, check 7 reads F1's text; **F2 for builder-trusted** (a write-back on a node-free path to a tree class: the read again and the projected value that no sentence gives); **stopped, the activation waits** (a step, no verdict) · reviewer, 2026-10-23, lane S2 (cores 16–19, nproc 4), head at the start `65de28342` (builder-trusted's F1 text committed; the first line of `docs/reviews/M6-T4e.md`, `status: approved`, committed and unchanged). Nothing timed, no gate. Item 11 ran once in the foreground before the first commit (exit 0, W4.0 s, no MutationNativeTraceTest stop). Record: `docs/reviews/M6-T4e.md`, "F1 after the text repair". F1 is repaired as stated: (a) the sum-path lines, (b) the boundary injections' further pair, (c) the read again after a call, each given with examples. Sets `1c6669d51`: review/M4-T4a's `Reemit4` writes "Paths through boundary nodes" (sum-path reads and reconstructions, stores and write-backs through nodes, the boundary injections; nine readings `-Dalt=f1<Way>`); review/M3-T4a's check 7 gains (h) `documents/m6n` (four by hand over the text's trees, `Paths` lifted with javac, `PathsK` with kotlinc) in full against the product, (i) the paragraph's fourteen example lines written by both emitters (the numbers from the start the text gives, the product's runs kept), (j) each reading differs on `Paths`, (f) each differs on exactly the marked-record goldens that hold its part, (k) fifteen pins; (d) keeps its ten lines (the set was red at (d) on the branch after the text changed). Each reading planted as the text turns the set red (branch: (h), (i); activation: also (f), and the gate's pick for six). Alone, all green: on the branch (`1c6669d51`) review/M3-T4a plain (W35.3, C43.3) and `--deep` (W204.6, C326.1, 2030 goldens same), M1-S1, M4-T2a (141, both worlds), M6-T1c (61), M4-T4a, M6-T4e, M4-T4b, M5-T1c, M3-T11; on a new scratch activation from `1c6669d51` (made as the last step's; its expected tree byte-equal to the dry run's) review/M3-T4a plain (W38.4, C46.7) and `--deep` (W207.7, C332.7, 2036 goldens same), M1-S1, M4-T2a (141), M6-T1c (65), M4-T4a, M6-T4e (6), M4-T4b, M5-T1c, M3-T11. **F2:** a written argument whose local is a class of a closed tree, on a path with a step and no node (`incA(h.a)`, `a: A` a variant): the product reads the whole path again into an unused `fldK` before M4's write-back, which "After a call" gives only "whose path contains a node"; and with the written result projected back (`setS(h.a)`, S to A) it writes the projection as the putfield's value with no further pair, which no sentence gives. No golden holds the shape. Repair: the text gives both (or the emitter drops that read again and the text gives the projection's spelling there); then my step brings `Reemit4` and `documents/m6n`, and the activation follows. No fixture filed for F2 (as for F1).
++  - M6-T4e · builder-trusted, 2026-10-23, lane T · **F2 / F1 (c) emitter repair done; root validation, code commit and the once-only gate next.** Reviewer stop record `ace0aeec8` is committed and is HEAD at claim; tree initially clean. The operator chooses omission of the unused rereads, citing the person's standing answer (`docs/notes/person-standing-answers.md`, `8f20f80f`). Scope: write-back reconstruction without a full unused path read, matching naming text and four module cases (node path, viaField, viaVariantField, viaDeep); no fixture or golden edits. Acceptance `./gradlew -q :frontend:emit:test` PASS, exit 0, W82.338 s: 137 tests, zero failures/errors/skips, including five new literal-text cases (empty node path and node-typed field, plus the three F2 shapes). Main remains `25251b89c`, already merged at `2423938bf`; no new merge is needed. Lane preflight nproc 4 / cpuset `0,2,4,6` / Q4/1, 7 GiB; no other timed work beside this session. Record: `docs/notes/m6-t4e-writeback-repair.md`. Required item-11 root command PASS, exit 0, W165.406 s, no MutationNativeTraceTest stop; standalone T0 and the ordinary hook decide the code commit, then one foreground gate follows. Any red is recorded with its owner and ends the session.
++  - M6-T4e · builder-trusted, 2026-10-23, lane T · **STOPPED: repair committed at `1df073a30`; once-only gate RED in the reviewer's set, reviewer reader step next.** One foreground `make gate` on `1df073a30` (main `25251b89c` still merged), exit 2, `total FAILED`, W425.3/1800 s (budget 600), C1295.1/f1.00 = judged1295.1/2400 CPU s, Q4/1; no cap or wall-limit failure and no rerun. Exact row: `review fixtures: M3-T4a                      FAILED (1)         28.2   1413.6     25.8`. **Owner: reviewer, check 7**: log lines 2913 (h), 2926 (i), 2935 power (j), 2959 its reread sentence pin; Reemit4 still writes the removed read, its old example documents lack the new F2/node-field shapes, and f1NoReread now equals the product. Full log/table, exact failures, resource checks, passing acceptance/root/T0 and code-hook output: `docs/notes/m6-t4e-writeback-repair.md` and adjacent directory. Gradle build, generated-code build, conformance, determinism and quick differential passed (18,935 methods, 3,827,779 rows, zero mismatches); three sets cancelled by the gate. No fixture/golden/reviewer-set edit, no separate set run. Round 1 and all reviewer steps are kept; no Done line or round-2 request while this gate is red. Group B's waiting line stays. Stop-record item-11 foreground root command PASS, exit 0, W0.598 s, no MutationNativeTraceTest stop; the normal hook T0 still decides the record commit. No bypass.
++  - M6-T4e reviewer, check 7 reads F2's repair; the gate on lane T next · reviewer, 2026-10-23, lane S2 (cores 16–19, nproc 4), head at the start `9d825ef99` (`1df073a30` and `9d825ef99` both on the branch, checked; the first line of `docs/reviews/M6-T4e.md`, `status: approved`, unchanged; a step, no verdict). Nothing timed, no gate. Item 11 ran once in the foreground before the first commit (exit 0, W4.1 s, no MutationNativeTraceTest stop). Record: `docs/reviews/M6-T4e.md`, "Check 7 after F2's repair". Sets `5244bf6eb`: review/M4-T4a's `Reemit4.writeBack` reads "After a call" as it stands (no read again; through a node the reconstruction from the next free `view` number; on a node-free path M4's write-back from the last parent, the projected written result stored without a further pair, a differing view converted back with it); review/M3-T4a's check 7 gains `documents/m6n/Example3` (by hand, the text's trees) and the F2 shapes in `Paths` (javac) and `PathsK` (kotlinc) in (h), the 26 example lines in (i), `f1NoReread` out (the text now) and four readings the text rules out in (j) and (f) (`f2Reread`, `f2RereadNumbers`, `f2LeafReread`, `f2ProjParens`), and (k) the read again pinned absent, nine sentences present. Each of the twelve readings planted as the text turns the set red on the branch and on the activation; the copy unplanted is green. Alone, all green: on the branch review/M3-T4a plain (W36.2, C44.4) and `--deep` (W205.2, C327.8, 2030 goldens same), M1-S1, M4-T2a (141, both worlds), M6-T1c (61), M4-T4a, M6-T4e (6), M4-T4b, M5-T1c, M3-T11; on a new scratch activation from `5244bf6eb`, made as the last step's (its expected tree differs from the last activation's in four `Funs.lean` only, the read again gone: Round4eJ ecj and javac, Boundary4e, Round4e), review/M3-T4a plain (W39.2, C47.5) and `--deep` (W207.8, C333.3, 2036 goldens same) and the same eight sets (M6-T1c 65, M6-T4e 6). No finding. O1: a local whose view differs from its node-free path's declared type is reached only by hand documents, whose read of that local no sentence gives (Reemit4 stops, as since F1's step; the product writes that conversion as a call argument with one pair); no lifter writes it. **Next:** builder-trusted's gate on lane T.
++  - M6-T4e · gate green on lane T; round 2 next · builder-trusted, 2026-10-23, lane T (nproc 4, cpuset `0,2,4,6`, Q4/1, 7 GiB). Reviewer's handoff `baf5cb098` and sets `5244bf6eb` verified committed; initial tree clean. Main `25251b89c` remains merged at `2423938bf`, so no new merge or rule-5 audit commit. One foreground `make gate` on `baf5cb098ff781e9275466917e5b0596d74c5463`, 15:38:59Z–15:49:21Z: **PASS, exit 0, `total ok`**, all **162 check rows / 139 review sets ok** (104 fresh review sets, 35 memoized; 36 memoized rows overall), no cap failure, cancellation, wall-limit end or rerun. W622.2/1800 s (budget 600), raw C1843.0 CPU s, f1.02, judged1794.6/2400 CPU s; wall over budget, CPU within its share. Review/M3-T4a now passes (W43.9/C27.1 s, judged24.0); review/M6-T4e 6 ok, 0 failed. Quick differential 18,935/18,935 methods, 3,827,779 rows, zero mismatches/timeouts/crashes/errors, all 18,935 memoized; goldens 2,038 IR / 2,038 manifests / 10,485 Lean modules equal; evidence 12,815 pass and 2,030 stored results equal; conformance 139 operations pass. Host load start/600 s/end: 0.33/4.83/3.26; no other timed work beside this session. Full output/table: `docs/notes/m6-t4e-round2-gate.md` and adjacent directory. `docs/reviews/M6-T4e.md` requests round 2, first line `status: requested`, whole range `main...M6-T4e`, changes since round-1 approval `1942372ed` described (F1's text, F2 / F1 (c)'s emitter repair, the reviewer's sets). Round 1, the dry run and every intervening reviewer step are retained; group B's waiting line stays and the task remains in progress, as this continuation requires. Required item-11 foreground root command PASS, exit 0, W2.473 s, no MutationNativeTraceTest stop. Standalone T0 PASS, exit 0, W6.9/180 s, C8.6/f1.00 = judged8.6/240 CPU s; no native-trace stop. The ordinary hook independently decides the record commit.
++
++  ```text
++  tier gate: step                              result          seconds    limit      cpu   factor   judged     throttled
++  content hash of the checkout                 ok                  1.7        -        -
++  install the achates command                  ok                  1.6   1797.1      1.7
++  achates fixtures lint                        ok                  0.3   1794.1      0.5
++  achates fixtures build                       ok                  1.0   1793.7      2.1
++  achates fixtures list                        ok                  0.5   1792.6      0.7
++  no forbidden keyword in AchatesExec          ok                  0.0   1792.1      0.0
++  mutation runner self-test                    ok                 18.1   1792.1     47.2
++  deep verdict judge self-test                 ok                  0.3   1773.9      1.0
++  make check-promise                           ok                  0.0   1773.6      0.0
++  lake build AchatesExec AchatesProof conformance ok                  0.1   1797.6      0.0
++  gradle build                                 ok (memoized)       0.0        -        -
++  golden IR and Lean of the fixtures           ok                  2.0   1315.0      2.4
++  JDK/Kotlin model closure (49 roots)          ok                  1.1   1246.9      1.2
++  make check-roles                             ok                  1.5   1278.7      0.9
++  review fixtures: C1-codecache-f1             ok                 26.1   1528.5     24.2     1.14     21.2       26/17ms
++  review fixtures: C1-N1                       ok                 36.4   1605.5     26.4     1.10     23.9      108/78ms
++  review fixtures: C1-S2-f2                    ok (memoized)       0.0        -        -
++  review fixtures: C1-S4-f1                    ok                  9.6   1275.8      8.2     1.06      7.7        14/7ms
++  review fixtures: C1-S4                       ok                  7.7   1265.9      7.4     none      7.4         6/6ms
++  review fixtures: C1-S5-f1                    ok                 19.1   1463.4     19.2     1.08     17.8       28/23ms
++  review fixtures: M0-T3b                      ok (memoized)       0.0        -        -
++  review fixtures: M0-T4                       ok (memoized)       0.0        -        -
++  review fixtures: M0-T5                       ok (memoized)       0.0        -        -
++  review fixtures: M0-T6                       ok (memoized)       0.0        -        -
++  review fixtures: M1-S1                       ok                 27.2   1615.1     14.5     1.12     12.9       99/71ms
++  review fixtures: M1-S2                       ok                  5.7   1331.3      7.5     none      7.5       12/10ms
++  review fixtures: M1-T1a                      ok (memoized)       0.0        -        -
++  review fixtures: M1-T1d                      ok                  0.1   1655.4      0.1
++  review fixtures: M1-T2                       ok (memoized)       0.0        -        -
++  review fixtures: M1-T3                       ok (memoized)       0.0        -        -
++  review fixtures: M1-T6                       ok (memoized)       0.0        -        -
++  review fixtures: M2-S1                       ok                 16.4   1409.9     18.5
++  review fixtures: M2-T1a                      ok                  0.1   1659.0      0.1
++  review fixtures: M2-T1c                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T1d                      ok                  0.1   1658.7      0.1
++  review fixtures: M2-T1e                      ok                  0.1   1659.0      0.1
++  review fixtures: M2-T2a                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T2b                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T3a                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T3b                      ok (memoized)       0.0        -        -
++  review fixtures: M2-T6a                      ok                 19.7   1368.7     15.2     1.10     13.7       61/43ms
++  review fixtures: M3-D2spike                  ok                 22.1   1450.3     23.4     1.08     21.6       36/19ms
++  review fixtures: M3-R2                       ok                 14.5   1329.6     11.1     1.10     10.1       23/15ms
++  review fixtures: M3-S1                       ok                  8.6   1287.5     10.7     none     10.7        11/8ms
++  review fixtures: M3-T11                      ok                 11.9   1315.6     10.2     none     10.2         4/2ms
++  review fixtures: M3-T12                      ok                 52.8   1658.5     12.8     1.09     11.7       62/45ms
++  review fixtures: M3-T13a                     ok (memoized)       0.0        -        -
++  review fixtures: M3-T16b                     ok (memoized)       0.0        -        -
++  review fixtures: M3-T18                      ok                  0.2   1245.7      0.1     none      0.1         0/0ms
++  review fixtures: M3-T1a                      ok                  0.1   1245.7      0.1
++  review fixtures: M3-T1c                      ok                  9.1   1275.0     13.8     1.06     12.9        13/7ms
++  review fixtures: M3-T3a                      ok                  0.1   1245.7      0.1
++  review fixtures: M3-T3b                      ok                 32.5   1540.9     33.6     1.05     31.8       41/35ms
++  review fixtures: M3-T3c                      ok                 24.6   1463.4     23.5
++  review fixtures: M3-T4a                      ok                 43.9   1634.8     27.1     1.12     24.0      112/85ms
++  review fixtures: M3-T6                       ok                 25.4   1587.7     23.1     1.10     21.0       49/31ms
++  review fixtures: M4-F2                       ok                  0.3   1258.0      0.3
++  review fixtures: M4-F4                       ok                 11.0   1298.1     10.1
++  review fixtures: M4                          ok                 15.7   1324.8     11.4
++  review fixtures: M4-T15a                     ok                  3.7   1253.1      3.6
++  review fixtures: M4-T15b                     ok                  5.1   1258.0      5.1
++  review fixtures: M4-T16b                     ok                  0.1   1245.8      0.1
++  review fixtures: M4-T16c                     ok                  9.1   1289.4      7.7     none      7.7        11/8ms
++  review fixtures: M4-T16d                     ok                 15.6   1387.4     14.1     1.07     13.2       16/11ms
++  review fixtures: M4-T1a                      ok                  3.2   1253.1      3.2
++  review fixtures: M4-T1c                      ok                  0.1   1246.0      0.1
++  review fixtures: M4-T1d                      ok                 16.9   1371.6     13.0
++  review fixtures: M4-T1e                      ok                  4.6   1259.7      4.4     none      4.4         6/6ms
++  review fixtures: M4-T2a                      ok                  0.5   1410.6      0.4
++  review fixtures: M4-T2b                      ok                  0.1   1655.2      0.1
++  review fixtures: M4-T3a                      ok                 23.9   1348.9     13.8     1.09     12.6       59/43ms
++  review fixtures: M4-T3b                      ok                  3.7   1254.8      3.3     1.08      3.1         1/0ms
++  review fixtures: M4-T4a                      ok                 16.8   1417.7     18.2     1.09     16.6       19/14ms
++  review fixtures: M4-T4b                      ok                 24.2   1562.2     23.2     1.09     21.2       19/14ms
++  review fixtures: M4-T6                       ok                 10.6   1312.8     10.4
++  review fixtures: M4-T8e                      ok                  0.1   1246.0      0.1
++  review fixtures: M5-deeprow-f1               ok                 13.0   1279.6      9.5     1.06      8.9        15/8ms
++  review fixtures: M5-diffmemo                 ok                 14.0   1313.5     12.2     none     12.2         5/3ms
++  review fixtures: M5-F3a                      ok                 24.7   1354.5     13.7     1.09     12.5       78/57ms
++  review fixtures: M5-F3b-f1                   ok                  4.2   1257.5      3.6     1.08      3.3         1/0ms
++  review fixtures: M5-F3b-f2                   ok                 12.6   1328.3     17.9     1.10     16.2       20/13ms
++  review fixtures: M5-F3b-f3                   ok                 20.6   1502.3     23.8     1.03     23.0       24/20ms
++  review fixtures: M5-F3b                      ok                 26.9   1473.4     25.0     1.02     24.3       37/29ms
++  review fixtures: M5-F4                       ok                 24.6   1475.0     23.1
++  review fixtures: M5-t0warm                   ok                  3.4   1252.7      1.3     none      1.3         1/0ms
++  review fixtures: M5-T10a                     ok (memoized)       0.0        -        -
++  review fixtures: M5-T10b-port                ok                 15.6   1388.7     14.7     1.07     13.7       16/11ms
++  review fixtures: M5-T1a                      ok                 10.5   1280.0      8.4     1.06      7.9        11/6ms
++  review fixtures: M5-T1b                      ok                  3.1   1251.0      3.2     none      3.2         1/0ms
++  review fixtures: M5-T1c                      ok                 24.5   1356.0     13.9     1.09     12.6       79/58ms
++  review fixtures: M5-T1d-d3                   ok                 11.8   1286.9      9.5     1.06      8.9        12/8ms
++  review fixtures: M5-T1d                      ok                 11.6   1299.4     10.7     1.11      9.6        10/7ms
++  review fixtures: M5-T1-f1                    ok                 29.8   1590.6     24.8     1.10     22.6       62/40ms
++  review fixtures: M5-T1-f2                    ok                 11.7   1325.4      8.9
++  review fixtures: M5-T2a                      ok                 22.9   1551.5     20.6
++  review fixtures: M5-T2b                      ok                  6.5   1259.9      5.8     1.08      5.4         6/6ms
++  review fixtures: M5-T2c                      ok (memoized)       0.0        -        -
++  review fixtures: M5-T2d                      ok                  0.1   1246.2      0.1
++  review fixtures: M5-T2-f1                    ok                 18.0   1481.6     17.8     1.02     17.3       21/16ms
++  review fixtures: M5-T7b                      ok                  0.0   1246.5      0.0     none      0.0         0/0ms
++  review fixtures: M5-T8-f1                    ok                  1.8   1247.8      2.0     none      2.0         1/0ms
++  review fixtures: M6-F1                       ok                 12.5   1302.1     12.4     1.11     11.1        10/7ms
++  review fixtures: M6-F2                       ok                 19.3   1482.8     17.8     1.02     17.3       24/18ms
++  review fixtures: M6-F4                       ok                 20.2   1425.3     19.6     1.05     18.6       16/12ms
++  review fixtures: M6-F5                       ok                 25.3   1508.2     21.9     1.03     21.1       25/20ms
++  review fixtures: M6-F6b                      ok (memoized)       0.0        -        -
++  review fixtures: M6-F6                       ok                 22.3   1517.0     21.3     1.14     18.7       24/17ms
++  review fixtures: M6-F7                       ok                 11.7   1303.5     10.7     1.11      9.6         9/6ms
++  review fixtures: M6-flake2-f1                ok (memoized)       0.0        -        -
++  review fixtures: M6-flake3-f1                ok (memoized)       0.0        -        -
++  review fixtures: M6-flake5                   ok (memoized)       0.0        -        -
++  review fixtures: M6-flake6                   ok (memoized)       0.0        -        -
++  review fixtures: M6-flake7                   ok                 20.7   1537.9     19.3     1.05     18.3       25/24ms
++  review fixtures: M6-flake8                   ok                 20.2   1560.5     18.9     1.09     17.3       16/11ms
++  review fixtures: M6-flake-f1                 ok (memoized)       0.0        -        -
++  review fixtures: M6-G3                       ok (memoized)       0.0        -        -
++  review fixtures: M6-G4-r                     ok (memoized)       0.0        -        -
++  review fixtures: M6-G4                       ok                 16.9   1427.7     16.5     1.05     15.6        11/8ms
++  review fixtures: M6-G5                       ok                  5.8   1265.7      5.6     none      5.6         3/2ms
++  review fixtures: M6-G7                       ok (memoized)       0.0        -        -
++  review fixtures: M6-P1-f1-mw                 ok                  0.5   1246.7      0.5     none      0.5         0/0ms
++  review fixtures: M6-P1-f1-p7                 ok                 19.8   1428.0     16.8     1.05     15.9       14/10ms
++  review fixtures: M6-P1-f1                    ok                 20.8   1540.1     20.3     1.05     19.2       24/24ms
++  review fixtures: M6-r12-f1                   ok (memoized)       0.0        -        -
++  review fixtures: M6-S1-f2                    ok (memoized)       0.0        -        -
++  review fixtures: M6-S1-f3                    ok (memoized)       0.0        -        -
++  review fixtures: M6-S1-f4                    ok                 39.6   1655.0     15.4     1.12     13.6       27/21ms
++  review fixtures: M6-T1a                      ok                  0.1   1246.7      0.1
++  review fixtures: M6-T1b                      ok                 17.6   1400.8     15.6     none     15.6       23/15ms
++  review fixtures: M6-T1c                      ok                 21.0   1494.5     19.1     1.03     18.4       26/20ms
++  review fixtures: M6-T1d                      ok (memoized)       0.0        -        -
++  review fixtures: M6-T1e                      ok                  8.3   1266.4      8.5     none      8.5         6/6ms
++  review fixtures: M6-T2a                      ok                 27.8   1568.9     26.3     1.09     24.1       24/16ms
++  review fixtures: M6-T2b                      ok                 16.7   1372.9     12.0     1.10     10.8       30/19ms
++  review fixtures: M6-T2c                      ok                 18.4   1446.4     16.7     1.08     15.4       33/18ms
++  review fixtures: M6-T2d                      ok                 19.3   1494.5     18.3     1.03     17.7       25/19ms
++  review fixtures: M6-T2f                      ok                 20.6   1438.6     18.9     1.05     18.0       28/14ms
++  review fixtures: M6-T2g                      ok                 11.9   1291.7     10.4     none     10.4       14/10ms
++  review fixtures: M6-T2h                      ok                  2.5   1249.3      2.5     none      2.5         2/1ms
++  review fixtures: M6-T3a                      ok                 14.3   1383.1     14.1     1.07     13.2       14/11ms
++  review fixtures: M6-T3b                      ok                  9.2   1269.3      8.1     none      8.1         9/5ms
++  review fixtures: M6-T4a                      ok                 17.1   1404.7     14.7     1.09     13.4       26/17ms
++  review fixtures: M6-T4b-f1                   ok                 19.2   1408.1     17.3     1.09     15.7       28/20ms
++  review fixtures: M6-T4b                      ok (memoized)       0.0        -        -
++  review fixtures: M6-T4c                      ok                 24.5   1519.1     21.5     1.14     18.8       27/18ms
++  review fixtures: M6-T4e                      ok                 29.9   1393.4     29.2     1.07     27.3       37/26ms
++  review fixtures: M6-T5                       ok                  2.6   1249.7      2.5     none      2.5         2/1ms
++  review fixtures: M6-T6-act                   ok                 18.6   1444.1     17.0     none     17.0       31/15ms
++  review fixtures: M6-T6                       ok                 28.3   1580.1     27.5     1.10     25.0       29/21ms
++  build of generated code                      ok                 33.0   1659.0     46.5
++  keys: the proof's reading of the reports     ok                 10.6   1308.9     10.9
++  conformance --profile quick                  ok                  3.4   1659.0      3.9
++  determinism check (extract, lean twice, cmp) ok                 23.8   1658.8     19.2
++  near-miss quick (11 programs, all compilers) ok                  2.2   1249.1      2.1
++  diff --profile quick, fixtures + generated   ok                 45.6   1625.9     91.8
++  evidence --all                               ok                 34.8   1363.4     71.5
++  coverage rule (achates coverage)             ok                  0.9   1792.1      0.9
++  licenses of the public fixtures (achates licenses check) ok                  2.4   1792.1      2.3
++  review fixtures: M1-T4b                      ok (memoized)       0.0        -        -
++  review fixtures: M3-T2                       ok (memoized)       0.0        -        -
++  review fixtures: M5-cpubudget                ok (memoized)       0.0        -        -
++  review fixtures: M5-T10b                     ok                 51.9   1231.6     22.6     none     22.6         0/0ms
++  gradle daemons                               accounting            -        -     33.5
++  the gate's own shell                         accounting            -        -    212.9
++  Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++  probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
++    at      0.0  took   0.5  cpu   0.8  factor 1.02
++    at    140.9  took   1.2  cpu   0.9  factor 1.09
++    at    162.2  took   1.5  cpu   0.9  factor 1.12
++    at    183.7  took   1.7  cpu   0.9  factor 1.14
++    at    205.5  took   1.6  cpu   0.9  factor 1.12
++    at    227.2  took   1.1  cpu   0.9  factor 1.10
++    at    248.3  took   1.0  cpu   0.9  factor 1.09
++    at    269.4  took   1.1  cpu   0.8  factor 1.05
++    at    290.6  took   1.1  cpu   0.9  factor 1.14
++    at    311.7  took   0.9  cpu   0.8  factor 1.03
++    at    332.6  took   0.8  cpu   0.8  factor 1.02
++    at    353.5  took   1.1  cpu   0.9  factor 1.08
++    at    374.7  took   1.0  cpu   0.8  factor 1.05
++    at    395.8  took   1.3  cpu   0.9  factor 1.09
++    at    417.1  took   1.1  cpu   0.9  factor 1.07
++    at    438.3  took   1.4  cpu   0.9  factor 1.10
++    at    459.8  took   1.7  cpu   0.9  factor 1.09
++    at    481.5  took   1.1  cpu   0.9  factor 1.10
++    at    502.6  took   1.2  cpu   0.9  factor 1.11
++    at    524.1  took   1.3  cpu   0.9  factor 1.06
++    at    545.4  took   1.0  cpu   0.9  factor 1.08
++  total ok wall=622.2 budget=600 limit=1800.0 C=1843.0 f=1.02 judged=1794.6 Q=4/1 S=2400.0 (wall over the budget)
++  ```
++  - M6-T4e reviewer, round 2: **APPROVED**; triage's second dry run next · reviewer, 2026-10-23, lane S2 (cores 16–19, nproc 4), head at the start `e2b8a5f0d` (the request committed, `status: requested`; the lane-T gate on `baf5cb098` recorded green, `total ok`; only records after it). Nothing timed, no gate. Item 11 ran once in the foreground before the commit (exit 0, no MutationNativeTraceTest stop). Record: `docs/reviews/M6-T4e.md`, "Round 2" (first line `status: approved`). Scope: what changed since round 1's approval (`1942372ed`): naming's text for F1 and F2, `Translator.writeBack`, my sets' steps. F1 and F2 repaired as stated. Attacks on the changed write-backs (JDK models' written arrays and a constructor's argument through a node, two written arguments of one root in both orders, divisions and remainders in a node path's index, E2's guard, loops; javac and kotlinc, `build/rv4e-r2/`): the product's `Funs` equals Reemit4's from the text, and the JVM and the model agree on 178 of 178 lines: no finding, nothing filed. A gap in check 7 brought (no document evaluated a node path's index with a step after a call): `documents/m6n/Paths` +4 methods (21 entries), Reemit4 `-Dalt=f2IndexReuse`, `tools/holds4e.py --index`; planted as the text red at (h) on the branch and the activation. Alone, all green on the branch and on the scratch activation `build/rv4e-act3`: review/M3-T4a plain (W36.7, C44.9) and `--deep` (W206.4, C329.8, 2030 goldens same; activation 2036), M4-T4a, M4-T4b, M5-T1c, M6-T1c, M6-T4e (6 ok). O1 for builder-trusted or the person (outside round 2's limit, there at round 1, no verdict effect): `docs/ir-spec.md` 7.3's row "A node parameter (`this` included), result or field" still says `UNSUPPORTED_TYPE` and "Promise v2 has no comparison row", which M6-T4e's ownership 3.1 and promise v4 replaced; qualify it "before v4" or remove it. **Next:** triage's second dry run (four activation `Funs` move: F1 (c), F2 (a)), then group B's activation.
++  - M6-T4e triage, dry run 2 done; no mismatch; the activation next · triage, 2026-10-23, lane T (nproc 4, cpuset `0,2,4,6`, 12 GiB), head `aafa0835d` (round 2 approved, tree clean, `main` `25251b89c` the merge base: not moved). Record: `docs/runs/M6.md`, 'M6-T4e — dry run 2'; raw `docs/runs/M6-T4e-dry2/`. (a) 105/105 pass on the reviewer's four fixtures (no other group B file). (b) scratch activation: 12 files added under `*/review/M6-T4e`, no existing golden or stored result moves; 4 `Funs.lean` differ from dry run 1's clone (F1/F2 write-backs); 139 sets alone ok, 0 red, max 46.6 CPU s (cap 60). (c) affected `deepTest` ok (16 modules, 97 tests, W12 m 27 s). No gate run.
++  - M6-T4e triage, the activation done; the gate on lane T, then round 3 · 2026-10-23, lane L1 (cores 8,10), head `b44fddbcd`. Group B's Done line written, waiting line of review/M6-T4e removed; build 2131 built, golden --update 42 new files (no existing golden moves), evidence --update 12920/12920 pass, evidence --all green. No disagreement with a header, no finding. Record: docs/runs/M6.md, 'M6-T4e — activation'. No gate.
++  - M6-T4e · builder-trusted, post-activation lane-T gate preparation · 2026-10-23, lane T (nproc 4, cpuset `0,2,4,6`, Q4/1, 7 GiB). Claimed on clean `70b2914af`; that committed triage activation line and `docs/runs/M6-T4e-act/evidence.txt` record evidence --all green (12,920/12,920 judgments pass, 2,036 stored results equal, none stale or missing). `git merge-tree --write-tree HEAD main` exited 0 with no conflict; required `git merge main` returned Already up to date: local main remains `25251b89c`, already merged at `2423938bf`, so there is no new merge commit. Rule 5: read `git diff main -- STATUS.md` (442 additions, one removal); additions are this task's records/tables and group-B Done line, the sole removal is its waiting line; no line removed by main is restored, so no cleanup. This separate STATUS audit precedes the once-only foreground gate. Item 11's root command runs once in the foreground before this commit; the ordinary hook's T0 decides the commit. Round 3 will be limited to the activation and what followed round 2's approval; earlier rounds and steps stay. Nothing else timed beside this session's sequential foreground commands.
++
++
+ - M6-F6b builder, the count literal committed; the test writer's commit next · builder, 2026-10-23, lane L1 (cores 8,10, nproc 2), no gate (item 2). Checked first: `git status` showed `mutation/catalog.toml` (+36 lines, the four restored blocks) and nothing else, nothing staged; `tests/fixtures/CATALOG.md` unchanged (its "Held for M6-F6b" went in with M6-F6's item 3). That file stays as the test writer left it, never staged by me. The count by the rule (1 shared dump + one per patch component + one per `java-patch` entry), on the catalog as the worktree holds it, counted by `grep`/`awk` on `kind = "java-patch"` lines: 257 `[[mutant]]` = 133 `replace-def` + 116 `java-patch` + 6 `ir-rewrite` + 2 `lean-rewrite`; the 116 are 52 `lift`, 40 `own`, 12 `emit`, 6 `ir`, 6 `kotlin` (5 components; `structure` has none), so 1 + 5 + 116 = 122 (HEAD's catalog has 112: 1 + 5 + 112 = 118). Root Gradle command once in the foreground before the edit: 561 tests, 1 failed, `MutateCommandTest.selfTestUsesTheSameRunnerAsTheGate` (4 m 7 s), the expected stop: its `mutation-control-lines` lines print `dump=122` at quick and at deep (the literal read 118). Not M6-flake3 (not MutationNativeTraceTest). `RunCatalog.java:1551`: `"dump", 118` to `"dump", 122`, nothing else changed. **Next:** the test writer (item 3) commits `mutation/catalog.toml` and its `STATUS.md` line; then item 4, the four patches.
+ - M6-F6b test writer, the four entries restored and committed; the builder's patches next · test writer, 2026-10-23, lane L1 (cores 8,10), no gate (item 3), from the texts only (no patch opened). Checked first: the builder's line above is committed (`879d7ddc4`), `git status` showed `mutation/catalog.toml` (+36 lines) and nothing else, nothing staged. The four blocks are byte-equal to `27c242e6c` and in their order (KD2, KD3, KS1, KS3; verified by the added text being a substring of that commit's catalog), at their place under the `# ---- lift: ...` comment. Read against the texts as merged: every `spec` quotation still reads word for word (L38.3/L38.4, L40, 2.6.1, L36, 6.1, 10f V-SEAL-1 to 6); no `bug` changed. Two `caught_by` texts named a suite for a verdict the merged text moved, so they are derived again, no catcher dropped: KD2's `KtStaticCompanion` (now ACCEPT since M6-T3b, kept as a control), KD3's `OwnKtDataCopyArray` (Kotlin `dup` is `NULL_ELEMENTS`, kept as a control) and `OwnKtDataClassCopy` (no `copy$default` call, dropped from the text); the reasons are in `tests/fixtures/CATALOG.md`, "Held for M6-F6b", "Restored at M6-F6b". Read with `tomllib`: 257 entries, 116 `java-patch` = the builder's 1 + 5 + 116 = 122. **Next:** the builder (item 4) writes the four patches from the entries alone.
+ - M6-F6b · builder's patches written; the reviewer's step next · builder, 2026-10-23, lane L1 (cores 8,10, nproc 2), no gate (item 4). Checked first: the test writer's line above ("M6-F6b test writer, the four entries restored and committed; the builder's patches next") is committed (`f084a01f6`), `git status` clean. The four patches in `mutation/patches/`, from each entry's `bug` and `spec` alone (decision "M3-mutkinds", item 5), cut from scratch copies (no trusted source touched, no entry edited), each one file of `frontend/lift/src/main/java/achates/lift/`: `lift-kd2-marker-ctor-body-unchecked` (`ConstantGrammar.companion`: the code of C's two `<init>` no longer read, 2 added / 10 deleted), `lift-kd3-marker-slot-read-allowed` (`Markers.method`: L40's "never loaded" clause gone, 0 / 9), `lift-ks1-final-check-dropped` (`ClosedTrees`: clause (d)'s `else if (... ACC_FINAL) closed = false` gone, 1 / 1), `lift-ks3-cast-without-must-analysis` (`TypeRows`: the call of `TreeNarrowings.reasons` gone, 0 / 1). `git apply --check` of each ok; review/M3-T18 `patches.py` checks 1 to 3 ok, check 4 fails only for these four ("no pin", the reviewer's to settle). Root command `./gradlew -q -Pachates.t0=true test :frontend:cli:installDist` exit 0 (3 m 57 s, no M6-flake3 stop). **R6** `bin/achates mutate --check-planting --one-per-path --tier quick` exit 0 (3 m 46 s, nine paths ok). `--check-planting --tier quick --only <the four ids>` exit 0: `lift-ks3-cast-without-must-analysis` ok (changed 3); **`lift-kd2-marker-ctor-body-unchecked`, `lift-kd3-marker-slot-read-allowed`, `lift-ks1-final-check-dropped` `not applicable`** (changed 0, also with `--check-patches --with-waiting`): no fixture on the tree reaches them, the near-misses of M6-F4's part 2 being planned: not a failure (item 4 of the decision), the test writer's gap, under "Failures under triage"; no bug is unplantable as written, so no finding against an entry. `--self-test` exit 0. Each plant seen at work outside the repository on the kept mutant installs (`docs/notes/m6-f6b-builder.md`): KD2 flips `r3b.G7` and `G8` of review/M6-T3b's `Gen3b` from `REJECTED CLINIT_SIDE_EFFECT` to `ACCEPTED` and nothing else; KD3 makes the marker-slot readers marker methods; KS1 and KS3 each make `extract` write a document that the validator refuses (V-SEAL-4, V-NARROW-1). The review request: `docs/reviews/M6-F6b.md` (`status: requested`, `main...M6-F6b`, the four entries). Records: `docs/notes/m6-f6b-builder.md`, `docs/runs/M6.md`, `docs/runs/M6-F6b-planting.log`. **Next:** the reviewer (item 5, lane L): each patch against its entry, the pins, every set alone; then the builder on lane T (item 6).
+@@ -1810,6 +2252,7 @@ M6-T2a · architect, 2026-10-20, lane S2 (cores 16-19) · **in progress: the wor
+ 
+ 
+ ## Done this milestone
++- M6-T4e · group B's activation (a node at the boundary: promise v4's text, the checker, the emitter and the bridge, the value format's class tag; round 2 approved; dry run 2 without mismatch) · triage, 2026-10-23 · the one waiting line `review/M6-T4e/` removed; goldens and evidence results in `docs/runs/M6.md`, 'M6-T4e — activation'.
+ - M6-T6-act · the seed set at `m6` (each compiler's entries from the generator manifest), reviewed (round 1 rejected on F1, a text, repaired; **round 2 approved, no finding**) and gated; `ops/finish M6-T6-act` next · builder, 2026-10-23. Built on lane L1 (cores 8,10; nproc 2), the gate on lane T (nproc 4, `cpuset.cpus.effective` `0,2,4,6`, cpu.max `400000 100000`; nothing else timed beside it; the host's 1-minute load 4.80 at the gate's start, 5.62 at its end). **The change** (record `docs/notes/m6-t6-act.md`, run entry `docs/runs/M6.md`, "M6-T6-act"; request and both rounds `docs/reviews/M6-T6-act.md`, first line `status: approved`, unchanged): `DiffUnits.SEED_SET_FEATURES` is `m6` (`SeedSetTest`); each compiler's entries are the manifest's for its language (`GeneratedEntries`; `nullableReturn` for `kotlinc` alone; the differential and the golden dump select alike); `docs/generator.md` 1, 5, 10, 12, 14 and `docs/testing.md` 4 and the `make gate` row name `m6`; R11 by `M6GeneratorTest`'s ten named-seed pins (m1 to m5, seeds 1 and -7), unchanged. Four changes beyond the brief, forced by the first runs (the note's table): the seed set lifts with the closure of its entries; `GeneratedClassPaths` takes m6's class names; `generatedRanges` reads the generator's header with the milestone limit 6 (`jdkCopy`'s bound was lost at `// milestone: M6`); and **the m6 data class's `gen(int)` input hook, in its own commit `c095b020f`** (without it the five data-class entries of each program were `error` in the differential; `git revert c095b020f` takes it back alone; the "Needs a human" entry is answered, route (a)). Code heads `c095b020f` (generator) and `b8175d21d` (CLI); the branch changes no file of `frontend/{ir,lift,structure,own,emit,kotlin}`, `lean/AchatesExec`, `tests/fixtures/expected`, `lean/ProofRegression` or `bridges/aeneas`, so no new review request (the reviewer's rounds are the review); `review/M6-T6-act` is a fixture set in `tests/fixtures/review/`. **The gate's step:** `docs/reviews/M6-T6-act.md` begins `status: approved` (reviewer, round 2, `3d651670f`). `main` (`1ac621d1f`, Merge M6-F6b) merged at `99219c7f4`: `git merge-tree --write-tree` exit 0, no conflict; rule 5's `git diff main -- STATUS.md` held only the branch's own 9 added lines and none that `main` had removed, so no cleanup commit. Item 11's root command on the merged tree: exit 0 (2 m 54 s), no M6-flake3 stop. **One foreground `make gate` PASS, exit 0, `total ok`, on `99219c7f4da5c84df322faa86026be82ce101c80`** (the merge commit, clean tree), 08:07:50Z to 08:20:09Z (the harness moved the call to the background at 600 s; the same process ran to its end; no second run, nothing else started): wall 738.7 s against the budget's 600 (the limit is 1800 s), C 2353.5 CPU s, f 1.00, **judged 2341.8 of the 2400 share** (headroom 58.2 CPU s, 2.4%), Q 4/1. All **161 check rows ok, 138 of them review sets** (110 fresh, 28 memoized; 23 other rows); no set over its cap, no step ended by the limit, no rerun. **The question the claim left open (the CPU share of the bigger quick differential):** `diff --profile quick, fixtures + generated` ok, 93.4 s wall, 204.7 CPU s (earlier gates' rows on record: 78.2, 79.9, 99.8), 18,935 methods in 1,433 units, 18,935 pass, 3,827,779 rows, 0 mismatches, 0 errors, 10,314 results memoized; `evidence --all` ok, 37.8 s, 74.3 CPU s (12,815 judged, 12,815 pass, 87 stops, 2,030 stored results equal, 0 differ or stale or missing). So the seed set at `m6` fits the share, but the gate now judges 2341.8 of 2400 (M6-F6b's gate, before this change: 1990.2): a further growth of the quick differential, or a slower host reading, passes the share. That is for the architect (the review's O1 to O3 are open for it too; O3 is the scale step, a separate point). Other rows: gradle build 319.8 s wall (3.9 CPU s; the daemons' accounting row 13.1; the gate's own shell 356.5), determinism check 56.8 s / 94.9 CPU s, build of generated code 31.4 s / 47.2, mutation runner self-test 33.7 s / 52.9, conformance quick 3.3 s, near-miss quick 2.2 s. The sets that read the seed set: `review/M6-T6-act` ok (18.6 s, C 17.5, f 1.14, judged 15.2), `review/M6-T6` ok (46.0 s, C 29.6, f 1.14, judged 25.9), `review/M5-deeprow-f1` ok. Probe: 26 readings, f 1.00 to 1.18. Load (1/5/15 min) at the start 4.80 3.82 3.60, at the end 5.62 9.26 7.42. Nothing was repaired in this session. Full table:
+ 
+     ```text
+@@ -6984,7 +7427,6 @@ M6-P1-f1 · reviewer, 2026-10-14 · **Reviewer step done: APPROVED** (`docs/revi
+ ## Waiting fixtures
+ <!-- read by the tools from M2-T12 on; keep the form. One line each: - `<path under tests/fixtures/; a directory ends in />` · <task id>, <task id>… · <who, date>. A fixture part under the path is judged only once every task named has its line under "Done this milestone" or belongs to an earlier milestone. Only the architect or a person adds a line or changes one (the pre-commit hook and `make check-roles` refuse it from any other role: `scripts/check-role-paths.sh`). A reviewer or test writer whose new fixture must wait asks the architect under "Needs a human" (the path, the task ids, what the pipeline cannot model or refuse without them), unless a line the architect wrote at planning time already covers the file with those tasks, as for the M2 review sets below. The line must be in the tree before the fixture's commit, or t0 judges the fixture at once. Never a line for a part that has a golden or is of an earlier milestone (decisions "M2-replan", "M2-waiting-lines"). The test writer's lines name one file each (decision "M2-S2"): a directory line would also hold back the straight-line fixtures beside them, which the pipeline models today; `plan/M3-tasks.md` lists, for each F task, the files it writes; the new directories `java/ownership/` and `kotlin/ownership/` have one line each, since every file there is of M3 or later (decision "M3-plan", item 6). -->
+ <!-- M6-S1, 2026-10-18 (decision "M6-S1", item 4; plan/M6-tasks.md, "Waiting lines at the switch", "Written at M6-S1"): one line per file of the F branches M6-F1, M6-F2, M6-F4 and M6-F5 whose catalog row is group N or D (the 41 files of group none wait for nothing), each name as its branch's tree has it, and one line per review-set directory of each group's tasks. Group N's lines name M6-T1b, M6-T1e, M6-T1c, M6-T1d, and M6-T1c's activation commit removes them; group U's name M6-T2b, M6-T2c (U+K adds M6-T2f), group D's M6-T3b, group S's M6-T4b, M6-T4c, group B's M6-T4e, each removed by its group's last activation. M5's comments are in `git show f49cbd5c:STATUS.md`. -->
+-- `tests/fixtures/review/M6-T4e/` · M6-T4e · architect, 2026-10-18 (M6-S1; group B's review set)
+ 
+ ## Blockers
+ 

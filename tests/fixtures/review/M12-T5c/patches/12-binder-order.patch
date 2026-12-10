@@ -1,0 +1,12 @@
+# M12-T5c review plant: a class's binders are written in reverse record order (a constructor's field order).
+--- a/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
++++ b/frontend/emit/src/main/java/achates/emit/ObjectTypes.java
+@@ -286,7 +286,7 @@
+             }
+             out.append("\n-- ").append(LeanNames.comment(c.name())).append("\nachates_class ").append(head);
+             List<String> zeros = new ArrayList<>();
+-            for (Ir.FieldRecord f : c.fields()) {
++            for (Ir.FieldRecord f : c.fields().reversed()) {
+                 Ir.Type type = Ir.Type.valueOf(f.type());
+                 out.append("  (").append(LeanNames.literal(f.name())).append(" : ").append(LeanEmitter.leanType(type));
+                 if (f.nullable() || f.unsigned()) {

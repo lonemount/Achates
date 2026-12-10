@@ -1,0 +1,107 @@
+--- a/lean/AchatesProof/Tv/Walk.lean
++++ b/lean/AchatesProof/Tv/Walk.lean
+@@ -344,16 +344,18 @@
+ 
+ /-- Names read before being bound along a scalar join's entry paths.
+ An opaque statement keeps all lexical names live. Completions use the
+-requirements of their respective continuations. -/
+-private partial def joinInputNames (body : Expr) (flow : JoinFlow)
+-    (lexicalNames : Std.HashSet String) : MetaM (Std.HashSet String) := do
++requirements of their respective continuations. An outlined statement runs
++its outline's body in place. -/
++private partial def joinInputNames (c : Context) (body : Expr) (flow : JoinFlow)
++    (lexicalNames : Std.HashSet String) (seen : Std.HashSet Nat := {}) :
++    MetaM (Std.HashSet String) := do
+   let body ← irWhnf body
+   if body.isAppOf ``List.nil then return flow.normal
+   unless body.isAppOfArity ``List.cons 3 do return lexicalNames
+   let stmt ← irWhnf body.getAppArgs[1]!
+   let rest := body.getAppArgs[2]!
+   let args := stmt.getAppArgs
+-  let next := joinInputNames rest flow lexicalNames
++  let next := joinInputNames c rest flow lexicalNames seen
+   match headName stmt with
+   | ``Sem.Ir.Stmt.ret =>
+     let value ← irWhnf args[0]!
+@@ -388,13 +390,13 @@
+     let some reads ← scalarReads? operands[1]! {} | return lexicalNames
+     let some reads ← scalarReads? operands[2]! reads | return lexicalNames
+     let armFlow := {flow with normal := ← next}
+-    let yes ← joinInputNames args[1]! armFlow lexicalNames
+-    let no ← joinInputNames args[2]! armFlow lexicalNames
++    let yes ← joinInputNames c args[1]! armFlow lexicalNames seen
++    let no ← joinInputNames c args[2]! armFlow lexicalNames seen
+     return yes ∪ no ∪ reads
+   | ``Sem.Ir.Stmt.switch =>
+     let some reads ← scalarReads? args[0]! {} | return lexicalNames
+     let armFlow := {flow with normal := ← next}
+-    let mut live := reads ∪ (← joinInputNames args[2]! armFlow lexicalNames)
++    let mut live := reads ∪ (← joinInputNames c args[2]! armFlow lexicalNames seen)
+     let mut cases := args[1]!
+     repeat
+       cases ← irWhnf cases
+@@ -403,37 +405,45 @@
+       let cells := cases.getAppArgs
+       let row ← irWhnf cells[1]!
+       unless row.isAppOfArity ``Prod.mk 4 do return lexicalNames
+-      live := live ∪ (← joinInputNames row.getAppArgs[3]! armFlow lexicalNames)
++      live := live ∪ (← joinInputNames c row.getAppArgs[3]! armFlow lexicalNames seen)
+       cases := cells[2]!
+   | ``Sem.Ir.Stmt.block =>
+     let nested ← JoinFlow.withBreakTarget {flow with normal := ← next} args[0]!
+-    joinInputNames args[1]! nested lexicalNames
++    joinInputNames c args[1]! nested lexicalNames seen
+   | ``Sem.Ir.Stmt.loop =>
+     let some label := (← irWhnf args[0]!).rawNatLit? | return lexicalNames
+     let afterLoop ← next
+     -- Every path to a first read either occurs within an iteration or exits
+     -- the loop. Repeating can carry an input forward, but cannot add a read
+-    -- absent from the first-iteration analysis. Keep all after-loop inputs.
++    -- absent from the first-iteration analysis. A name the statements after
++    -- the loop read is an input only along a path to this loop's break that
++    -- does not bind it: the break target carries those names.
+     let iter := {flow with normal := afterLoop}.withLoopTarget label {}
+-    return afterLoop ∪ (← joinInputNames args[1]! iter lexicalNames)
++    joinInputNames c args[1]! iter lexicalNames seen
++  | ``Sem.Ir.Stmt.outlined =>
++    let some id := (← irWhnf args[0]!).rawNatLit? | return lexicalNames
++    if seen.contains id then return lexicalNames
++    let some (outline,_) := c.outlines[id]? | return lexicalNames
++    joinInputNames c (← semApp c ``Sem.Ir.Outline.body #[outline]) {flow with normal := ← next}
++      lexicalNames (seen.insert id)
+   | _ => return lexicalNames
+ 
+-private def joinContinuation (lexicalNames : Std.HashSet String) : Kont → MetaM JoinFlow
++private def joinContinuation (c : Context) (lexicalNames : Std.HashSet String) : Kont → MetaM JoinFlow
+   | .finish => pure {normal := lexicalNames}
+   | .seq body _ _ outer _ => do
+-    let flow ← joinContinuation lexicalNames outer
+-    return {flow with normal := ← joinInputNames body flow lexicalNames}
++    let flow ← joinContinuation c lexicalNames outer
++    return {flow with normal := ← joinInputNames c body flow lexicalNames}
+   | .block id outer _ => do
+-    (← joinContinuation lexicalNames outer).withBreakTarget id
++    (← joinContinuation c lexicalNames outer).withBreakTarget id
+   | .loop id _ outer _ | .repeat id _ _ outer _ => do
+-    let flow ← joinContinuation lexicalNames outer
++    let flow ← joinContinuation c lexicalNames outer
+     let some label := (← irWhnf id).rawNatLit?
+       | return {normal := lexicalNames}
+     return flow.withLoopTarget label lexicalNames
+ 
+ private def joinInputs (c : Context) (body : Expr) (k : Kont) : MetaM (Std.HashSet String) := do
+   let lexicalNames := Std.HashSet.ofArray (c.bindings.map (·.name))
+-  joinInputNames body (← joinContinuation lexicalNames k) lexicalNames
++  joinInputNames c body (← joinContinuation c lexicalNames k) lexicalNames
+ 
+ /-- Evaluate one expression by congruence of its children. Sealed operations
+ stay sealed. Division values are the model's abstract monadic bindings. -/
+@@ -1326,7 +1336,7 @@
+       if ← PreparedComponent.registered c.doc then
+         if let some expected := scope then
+           unless c.arrayScopes[fn.constName!]? == some expected do
+-            throwError "tv.helper.scope.mismatch"
++            throwError (MessageData.tagged missingAssociationTag "tv.helper.scope.mismatch")
+           PreparedHelperOrder.checkScope c.doc fn expected
+       let perm := info.fixedParamPerms.perms[i]!
+       let ty ← perm.instantiateForall (← inferType fn) fixed

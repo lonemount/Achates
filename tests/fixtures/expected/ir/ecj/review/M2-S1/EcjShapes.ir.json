@@ -1,0 +1,555 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.EcjShapes#boolAndFalse(Z)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"0"}},"line":46}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#boolAndTrue(Z)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"b_1"}}},"line":45}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#boolLocal(Z)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"},
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"c","value":{"k":"load","place":{"k":"local","name":"b_1"}},"line":50},
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"c"}}},"line":50}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#boolOrFalse(Z)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"b_1"}}},"line":48}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#boolOrTrue(Z)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"1"}},"line":47}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#boolXorFalse(Z)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"b","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"b_1"}}},"line":49}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#chain(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"y","type":"I"},
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"y","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}},"line":60},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}},"line":60},
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"y"}}},"line":60}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#deadAfterUsed(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"r","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"r","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":25},
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":25},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"r"}},"line":25}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#deadConst(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":64}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#deadConstLong(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":65}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#deadDivChain(III)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false},
+        {"name":"c","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"q","type":"I"}
+      ],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":29},
+        {"k":"assign","local":"q","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":29},
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"c"}},"line":29},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":29}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#deadOverwritten(III)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false},
+        {"name":"c","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"}
+      ],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":27},
+        {"k":"assign","local":"x","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":27},
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"c"}},"line":27},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":27}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#divAndZero(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":31},
+        {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":31}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#divAndZeroLong(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":34},
+        {"k":"return","value":{"k":"const","type":"J","value":"0"},"line":34}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#divDead(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":18},
+        {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":18}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#divDeadLong(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":20},
+        {"k":"return","value":{"k":"const","type":"J","value":"0"},"line":20}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#divTimesZero(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":32},
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},"line":32}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#dupStore(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"I"},
+        {"name":"y","type":"I"},
+        {"name":"z","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"load","place":{"k":"local","name":"a"}},"line":61},
+        {"k":"assign","local":"y","value":{"k":"load","place":{"k":"local","name":"x"}},"line":61},
+        {"k":"assign","local":"z","value":{"k":"load","place":{"k":"local","name":"y"}},"line":61},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"z"}},"line":61}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#finalDivisor(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"J","value":"4294967296"},"line":37},
+        {"k":"return","value":{"k":"binop","op":"ldiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"J","value":"4294967296"}},"line":37}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#finalLocal(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"7"}},"line":36}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#finalZeroDivisor(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"0"},"line":38},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"0"}},"line":38}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#intAndZero(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":52}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#intOrZero(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":53}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#intShiftZero(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"ishl","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"0"}},"line":55}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#intXorZero(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":54}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#longAndZero(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"J","value":"0"},"line":56}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#longOrZero(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":57}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#minusOne(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"-1"}},"line":41},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":41}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#plusBig(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"200"}},"line":42},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":42}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#plusHuge(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"70000"}},"line":43},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":43}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#plusOne(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}},"line":40},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":40}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#postInc(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"b","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"local","name":"a"}},"line":62},
+        {"k":"assign","local":"a","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}},"line":62},
+        {"k":"assign","local":"b","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":62},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":62}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#remDead(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":19},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":19}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#remDeadLong(JJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":21},
+        {"k":"return","value":{"k":"const","type":"J","value":"1"},"line":21}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#remOrZero(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":33},
+        {"k":"return","value":{"k":"binop","op":"irem","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":33}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#slotReuse(IJ)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t","type":"I"},
+        {"name":"r","type":"I"},
+        {"name":"t_1","type":"J"},
+        {"name":"s","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"2"}},"line":59},
+        {"k":"assign","local":"r","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t"}},"right":{"k":"const","type":"I","value":"1"}},"line":59},
+        {"k":"assign","local":"t_1","value":{"k":"binop","op":"lmul","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"const","type":"J","value":"3"}},"line":59},
+        {"k":"assign","local":"s","value":{"k":"binop","op":"ladd","left":{"k":"load","place":{"k":"local","name":"t_1"}},"right":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"r"}}}},"line":59},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s"}},"line":59}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#twoDead(III)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false},
+        {"name":"c","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"b"}},"line":23},
+        {"k":"check.divisor","divisor":{"k":"load","place":{"k":"local","name":"c"}},"line":23},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"a"}},"line":23}
+      ]
+    },
+    {
+      "id": "review.EcjShapes#unusedParam(II)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"1"}},"line":63}
+      ]
+    }
+  ]
+}

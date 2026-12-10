@@ -1,0 +1,189 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "8ac73fe2fbe15589b872d56e782343a6e1d3df4def9d95bd06c50b07a235f204",
+  "methods": [
+    {
+      "id": "review.Clo#callsAbsent(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Nowhere#f(I)I","at":1}
+      ]
+    },
+    {
+      "id": "review.Clo#callsCycle(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.CloB#cyc1(I)I","at":1}
+      ]
+    },
+    {
+      "id": "review.Clo#callsF(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.CloB#f(I)I","at":1}
+      ]
+    },
+    {
+      "id": "review.Clo#callsH(I)I",
+      "lean": "review.Clo.callsH",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.CloB#h(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Clo#callsSelfAndH(I)I",
+      "lean": "review.Clo.callsSelfAndH",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Clo#callsSelfAndH(I)I","review.CloB#h(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Clo#callsVoid(I)I",
+      "lean": "review.Clo.callsVoid",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.CloB#nothing()V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Clo#chain3(I)I",
+      "lean": "review.Clo.chain3",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.CloB#b(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.Clo#goodCycle(I)I",
+      "lean": "review.Clo.goodCycle",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.CloB#even(I)Z"],
+      "hazards": []
+    },
+    {
+      "id": "review.CloB#b(I)I",
+      "lean": "review.CloB.b",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.CloC#c(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.CloB#cyc1(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.CloB#cyc2(I)I","at":7}
+      ]
+    },
+    {
+      "id": "review.CloB#cyc2(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.CloB#cyc1(I)I","at":1},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.CloC#g(I)I","at":5}
+      ]
+    },
+    {
+      "id": "review.CloB#even(I)Z",
+      "lean": "review.CloB.even",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.CloB#odd(I)Z"],
+      "hazards": []
+    },
+    {
+      "id": "review.CloB#f(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.CloC#g(I)I","at":1}
+      ]
+    },
+    {
+      "id": "review.CloB#h(I)I",
+      "lean": "review.CloB.h",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.CloB#nothing()V",
+      "lean": "review.CloB.nothing",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.CloB#odd(I)Z",
+      "lean": "review.CloB.odd",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.CloB#even(I)Z"],
+      "hazards": []
+    },
+    {
+      "id": "review.CloC#c(I)I",
+      "lean": "review.CloC.c",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.CloC#g(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"FLOAT","detail":"i2f","at":1},
+        {"code":"FLOAT","detail":"f2i","at":2}
+      ]
+    }
+  ]
+}

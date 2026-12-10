@@ -1,0 +1,35 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantValues.java b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantValues.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantValues.java
+@@ -71,6 +71,7 @@
+                 }
+             }
+         }
++        Set<Node> claimed = new HashSet<>();
+         Map<Ir.FieldKey, Result> results = new LinkedHashMap<>();
+         for (Value field : fields) {
+             Object value = field.value();
+@@ -89,17 +90,22 @@
+             boolean nulls = false;
+             boolean invalid = !root.descriptor.equals(field.key().type().descriptor());
+             Set<Node> seen = new HashSet<>();
++            Map<Node, Integer> incomingHere = new IdentityHashMap<>();
++            incomingHere.put(root, 1);
+             todo.add(root);
+             while (!todo.isEmpty()) {
+                 Node node = todo.remove();
+                 if (!seen.add(node)) {
+                     continue; // no expansion of a shared subgraph, even for a 255-dimensional graph
+                 }
+-                shared |= node.incoming > 1;
++                shared |= node.incoming > 1 && claimed.contains(node);
++                for (Node child : node.children) incomingHere.merge(child, 1, Integer::sum);
+                 nulls |= node.hasNull;
+                 invalid |= node.invalid;
+                 todo.addAll(node.children);
+             }
++            shared |= incomingHere.values().stream().anyMatch(count -> count > 1);
++            claimed.addAll(seen);
+             List<String> reasons = new ArrayList<>();
+             if (shared || invalid) {
+                 reasons.add("CLINIT_SIDE_EFFECT");

@@ -1,0 +1,43 @@
+--- a/lean/AchatesProof/Tv/ReferenceWalk.lean
++++ b/lean/AchatesProof/Tv/ReferenceWalk.lean
+@@ -1812,18 +1812,16 @@
+   return lengths
+ 
+ /-- Bind the model's checked divisions at the head, each by its preceding
+-successful `check.divisor`; a division already bound reuses its quotient. -/
++successful `check.divisor`; a division already bound reuses its quotient.
++After each one the head is advanced as at the walk's entry (`advanceReads`):
++the next operation can stand under the bind that takes a loop's result, as
++another division or as the branch of an `if`, or behind a length read. -/
+ private partial def bindDivisions (goal : MVarId) (c : Context) (model : Expr) :
+     MetaM (MVarId × Context × Expr) := goal.withContext do
+   let head ← exposeOp model
+   unless head.isAppOfArity ``Bind.bind 6 do return (goal,c,model)
+   let a := head.getAppArgs
+   let op ← exposeOp a[4]!
+-  -- After discharging one division, the loop body's next bind can still
+-  -- be nested under the model's continuation. Reassociate before inspecting it.
+-  if op.isAppOfArity ``Bind.bind 6 then
+-    let (next,eq) ← ReferenceEval.normalizeBind model
+-    return ← bindDivisions (← changeModel goal model next eq) c next
+   let some name := op.getAppFn.constName? | return (goal,c,model)
+   unless name ∈ [``Java.idiv,``Java.irem,``Java.ldiv,``Java.lrem] do return (goal,c,model)
+   let context ← withLocalDeclD `quotient (← inferType a[4]!) fun x =>
+@@ -1833,7 +1831,8 @@
+       let next := (mkApp a[5]! q).headBeta
+       let eq := mkExpectedPropHint (← mkCongrArg context (mkExpectedPropHint hq (← mkEq a[4]! (← inferType hq).getAppArgs[2]!)))
+         (← mkEq model next)
+-      return ← bindDivisions (← changeModel goal model next eq) c next
++      let (goal,next) ← advanceReads (← changeModel goal model next eq) (evalFacts c) next false
++      return ← bindDivisions goal c next
+   let o := op.getAppArgs
+   let divisor := o[o.size-1]!
+   let check ← mkAppM ``Java.checkDivisor #[divisor]
+@@ -1852,6 +1851,7 @@
+       equations := c.facts.equations.insert (key op) (mkFVar hq)}
+     let c := {c with facts}
+     let model := (mkApp a[5]! q).headBeta
++    let (next,model) ← advanceReads next (evalFacts c) model false
+     bindDivisions next c model
+ 
+ /-- A check whose sealed equation reduces to an exception: the proof

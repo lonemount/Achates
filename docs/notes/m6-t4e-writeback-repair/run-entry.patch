@@ -1,0 +1,83 @@
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -8432,0 +8433,80 @@
++
++
++## M6-T4e — F2 / F1 (c) write-back repair: lane-T gate stop (2026-10-23)
++
++Builder-trusted, commit `1df073a30ebbe76f0f27d289299d6f6ba8f27a7b`, NEW,
++lane T, nproc 4 / cpuset `0,2,4,6`, Q4/1, 7 GiB; nothing timed beside it.
++One foreground `make gate`, exit 2, **RED** in the reviewer's M3-T4a set.
++Owner: reviewer, check 7 (h), (i), power (j), and its removed reread sentence
++pin. No rerun, cap or wall-limit end. Three sets cancelled by the gate.
++W425.3 s, C1295.1/f1.00 = judged1295.1/2400 CPU s; within budget.
++Acceptance emit suite 137 pass, root command and normal code hook T0 pass.
++Notes/full log: `docs/notes/m6-t4e-writeback-repair.md`, adjacent directory.
++Round 1 and following steps kept; no Done or round-2 request until repaired
++reviewer readers and a green gate. No fixture or golden edited.
++
++```text
++tier gate: step                              result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++install the achates command                  ok                  0.1   1796.8      0.2
++achates fixtures lint                        ok                  0.3   1795.2      0.5
++achates fixtures build                       ok                  1.2   1794.8      2.1
++achates fixtures list                        ok                  0.5   1793.6      0.6
++no forbidden keyword in AchatesExec          ok                  0.0   1793.0      0.0
++mutation runner self-test                    ok                 23.3   1793.0     50.3
++deep verdict judge self-test                 ok                  0.4   1769.6      1.2
++make check-promise                           ok                  0.0   1769.1      0.0
++lake build AchatesExec AchatesProof conformance ok                  0.1   1797.3      0.0
++review fixtures: M3-T4a                      FAILED (1)         28.2   1413.6     25.8
++gradle build                                 ok                301.8   1795.2      3.9
++review fixtures: C1-N1                       cancelled             -        -        -
++review fixtures: M1-S1                       ok                 15.4   1411.8     14.1     none     14.1        13/9ms
++review fixtures: M1-T1d                      ok                  0.1   1494.4      0.1
++review fixtures: M1-T6                       ok                 24.4   1492.7     18.8     1.08     17.4       60/46ms
++review fixtures: M2-T1a                      ok                  0.2   1493.1      0.1
++review fixtures: M2-T1d                      ok                  0.1   1569.1      0.1
++review fixtures: M2-T1e                      ok                  0.1   1600.1      0.1
++review fixtures: M2-T3b                      ok                 15.9   1654.5     21.1     1.08     19.6         3/1ms
++review fixtures: M3-T12                      ok                 54.2   1468.1     12.5     1.07     11.6       67/36ms
++review fixtures: M3-T13a                     ok                 55.4   1638.4     32.3     1.09     29.4       48/37ms
++review fixtures: M3-T3b                      ok                 32.3   1460.3     34.0     1.08     31.2       26/14ms
++review fixtures: M3-T6                       cancelled             -        -        -
++review fixtures: M4-T2a                      ok                 24.2   1423.8     22.6
++review fixtures: M4-T2b                      ok                 41.3   1582.9     35.3
++review fixtures: M5-T1-f1                    cancelled             -        -        -
++review fixtures: M5-T2c                      ok                 26.9   1427.7     26.8     1.07     24.8       22/13ms
++review fixtures: M6-F6b                      ok                 31.4   1568.9     27.4     1.08     25.4       26/17ms
++review fixtures: M6-G3                       ok                 45.7   1507.5     29.5     1.08     27.3      104/72ms
++review fixtures: M6-G4-r                     ok                 30.6   1599.8     26.8     1.09     24.5       23/21ms
++review fixtures: M6-S1-f4                    ok                 41.1   1453.1     14.7     1.07     13.6       21/13ms
++review fixtures: M6-T1a                      ok                  0.1   1399.5      0.1
++review fixtures: M6-T1d                      ok                 40.8   1494.1     25.0     1.08     23.1      107/70ms
++review fixtures: M6-T2a                      ok                 33.8   1541.6     27.0     1.12     23.9       43/35ms
++review fixtures: M6-T4b                      ok                 42.7   1537.3     35.5     1.11     31.8       53/43ms
++build of generated code                      ok                169.5   1657.6    288.0
++conformance --profile quick                  ok                  2.9   1657.6      3.9
++determinism check (extract, lean twice, cmp) ok                 57.3   1657.6     92.6
++diff --profile quick, fixtures + generated   ok                 64.0   1487.9     91.8
++coverage rule (achates coverage)             ok                  1.0   1793.0      0.9
++licenses of the public fixtures (achates licenses check) ok                  2.9   1793.0      2.3
++gradle daemons                               accounting            -        -     14.3
++the gate's own shell                         accounting            -        -    311.0
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
++  at      0.0  took   0.5  cpu   0.8  factor 1.00
++  at    145.4  took   0.9  cpu   0.9  factor 1.08
++  at    166.4  took   2.3  cpu   1.0  factor 1.18
++  at    188.8  took   2.0  cpu   0.9  factor 1.13
++  at    210.9  took   1.0  cpu   0.9  factor 1.09
++  at    231.9  took   1.0  cpu   0.9  factor 1.08
++  at    253.0  took   1.1  cpu   0.9  factor 1.08
++  at    274.2  took   1.2  cpu   0.9  factor 1.12
++  at    295.5  took   1.5  cpu   0.9  factor 1.11
++  at    317.1  took   1.4  cpu   0.9  factor 1.08
++  at    338.5  took   2.6  cpu   0.9  factor 1.14
++  at    361.2  took   1.3  cpu   0.9  factor 1.08
++  at    382.6  took   1.0  cpu   0.9  factor 1.07
++  at    403.7  took   1.1  cpu   0.9  factor 1.08
++total FAILED wall=425.3 budget=600 limit=1800.0 C=1295.1 f=1.00 judged=1295.1 Q=4/1 S=2400.0
++make: *** [Makefile:22: gate] Error 1
++```

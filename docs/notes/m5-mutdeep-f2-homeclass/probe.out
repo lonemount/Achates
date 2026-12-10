@@ -1,0 +1,103 @@
+passwd home: /home/agent; ACHATES_VENDOR read: <claude>; openjdk version "21.0.12.1" 2026-08-18 LTS
+== A. user.home of a JVM whose environment is built from nothing
+HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home: user.home = /home/agent
+HOME unset: user.home = /home/agent
+== B. the listing around one measured stand-in
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=none
+== (ж0) no plant (vendor read <claude>)
+  whole:
+  S6 equal (12 entries)
+  top:
+  S6 equal (4 entries)
+  typed:
+  S6 equal (4 entries)
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=top
+== (ж1) a new file at the home's top level (vendor read <claude>)
+  whole:
+    + zh-plant-top	file	6	100644	2026-10-15T07:16:05.408533719Z	2026-10-15T07:16:05.408533719Z
+  S6 red: 1 differences
+  top:
+    + zh-plant-top	file	6	2026-10-15T07:16:05.408533719Z
+  S6 red: 1 differences
+  typed:
+    + zh-plant-top	file	6	2026-10-15T07:16:05.408533719Z
+  S6 red: 1 differences
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=deep
+== (ж2) a new file two levels down, in a directory made before the first listing (vendor read <claude>)
+  whole:
+    - zh-plant-dir/a	directory	4096	40755	2026-10-15T07:16:05.710535887Z	2026-10-15T07:16:05.710535887Z
+    + zh-plant-dir/a	directory	4096	40755	2026-10-15T07:16:05.909537316Z	2026-10-15T07:16:05.909537316Z
+    + zh-plant-dir/a/b	file	6	100644	2026-10-15T07:16:05.911537331Z	2026-10-15T07:16:05.911537331Z
+  S6 red: 3 differences
+  top:
+  S6 equal (5 entries)
+  typed:
+  S6 equal (5 entries)
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=inplace
+== (ж3) a file rewritten in place, same size (vendor read <claude>)
+  whole:
+    - zh-plant-file	file	4	100644	2026-01-01T00:00:00Z	2026-10-15T07:16:06.186539306Z
+    + zh-plant-file	file	4	100644	2026-10-15T07:16:06.389540766Z	2026-10-15T07:16:06.389540766Z
+  S6 red: 2 differences
+  top:
+    - zh-plant-file	file	4	2026-01-01T00:00:00Z
+    + zh-plant-file	file	4	2026-10-15T07:16:06.389540766Z
+  S6 red: 2 differences
+  typed:
+    - zh-plant-file	file	4	2026-01-01T00:00:00Z
+    + zh-plant-file	file	4	2026-10-15T07:16:06.389540766Z
+  S6 red: 2 differences
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=mode
+== (ж8) a file's mode changed, its bytes and modification time not (vendor read <claude>)
+  whole:
+    - zh-plant-mode	file	4	100644	2026-01-01T00:00:00Z	2026-10-15T07:16:06.667186157Z
+    + zh-plant-mode	file	4	100600	2026-01-01T00:00:00Z	2026-10-15T07:16:06.987545064Z
+  S6 red: 2 differences
+  top:
+  S6 equal (5 entries)
+  typed:
+  S6 equal (5 entries)
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=none
+  the session (this script, outside the stand-in) writes .claude/zh-session
+== (ж4) the session's own write, into its agent's entry (vendor read <claude>)
+  whole:
+  S6 equal (12 entries)
+  top:
+  S6 equal (4 entries)
+  typed:
+  S6 equal (4 entries)
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=none
+  the session (this script, outside the stand-in) writes .codex/zh-session
+== (ж5) the stop at 40ec8c7d: a Codex session's write (vendor read <codex>)
+  whole:
+  S6 equal (1759 entries)
+  top:
+  S6 equal (5 entries)
+  typed:
+    - .codex	directory	4096	2026-10-15T07:13:45.162623074Z
+    + .codex	directory	4096	2026-10-15T07:16:08.028552556Z
+  S6 red: 2 differences
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=agent
+== (ж6) a stand-in's write into the running agent's own entry (vendor read <claude>)
+  whole:
+  S6 equal (12 entries)
+  top:
+  S6 equal (4 entries)
+  typed:
+  S6 equal (4 entries)
+  stand-in: HOME=/home/wenye/projects/codetrans/achates/wt/M5-mutdeep-f2/build/m5-f2-homeclass-1/home user.home=/home/agent mode=none
+  the session (this script, outside the stand-in) writes .claude/zh-session
+== (ж7) no vendor read (no session declared), the session's write (vendor read <>)
+  whole:
+    - .claude	directory	4096	40755	2026-10-15T07:16:08.912558927Z	2026-10-15T07:16:08.912558927Z
+    + .claude	directory	4096	40755	2026-10-15T07:16:09.210561076Z	2026-10-15T07:16:09.210561076Z
+    + .claude/zh-session	file	2	100644	2026-10-15T07:16:09.210561076Z	2026-10-15T07:16:09.210561076Z
+  S6 red: 3 differences
+  top:
+    - .claude	directory	4096	2026-10-15T07:16:08.912558927Z
+    + .claude	directory	4096	2026-10-15T07:16:09.210561076Z
+  S6 red: 2 differences
+  typed:
+  S6 equal (4 entries)
+== the whole listing of this home, the agent's entries left out: 12 entries
+probe done

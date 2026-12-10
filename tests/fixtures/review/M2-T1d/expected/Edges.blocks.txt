@@ -1,0 +1,61 @@
+method review.Edges#deepEntry(I)I
+params p0:I
+ret I
+locals s0:I t1:I t2:I s1:I
+block 0 at 0
+  assign s0 := (load p0)
+  goto 1
+block 1 at 1
+  assign t1 := (load s0)
+  assign t2 := (load s0)
+  assign s0 := (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (load s0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  assign s1 := (load t1)
+  branch (icmpeq (load t2) (load p0)) taken 4 fall 2
+block 2 at 71
+  assign p0 := (iadd (load p0) (const I -1))
+  branch (icmpgt (load p0) (const I 0)) taken 1 fall 3
+block 3 at 79
+  assign s1 := (load p0)
+  goto 4
+block 4 at 80
+  return (load s1)
+  exit
+method review.Edges#deepOperand(I)I
+params p0:I
+ret I
+locals s0:I t1:I s1:I
+block 0 at 0
+  assign s0 := (load p0)
+  goto 1
+block 1 at 1
+  assign t1 := (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (load s0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  assign s1 := (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (load s0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  branch (icmpeq (load t1) (const I 0)) taken 4 fall 2
+block 2 at 69
+  assign p0 := (iadd (load p0) (const I -1))
+  assign s0 := (load s1)
+  branch (icmpgt (load p0) (const I 0)) taken 1 fall 3
+block 3 at 78
+  assign s1 := (load p0)
+  goto 4
+block 4 at 79
+  return (load s1)
+  exit
+method review.Edges#selfBranch(I)I
+params p0:I
+ret I
+locals s0:I
+block 0 at 0
+  assign s0 := (load p0)
+  goto 1
+block 1 at 1
+  branch (icmpeq (load s0) (const I 0)) taken 1 fall 2
+block 2 at 5
+  return (load s0)
+  exit
+method review.Edges#spin()I
+params
+ret I
+locals
+block 0 at 0
+  goto 0

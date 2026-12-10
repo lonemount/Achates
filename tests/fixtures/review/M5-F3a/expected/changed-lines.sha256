@@ -1,0 +1,44 @@
+# sha256 of the changed lines of mutation/patches/<id>.patch (the + and - lines, headers left out, one per line), pinned at the
+# M5-F3a review (docs/reviews/M5-F3a.md), read by review/M3-T18's tools/patches.py beside its own pins (PIN_SETS). A patch whose
+# changed lines differ is checked against its entry again and re-pinned here. The four ownership patches re-based on M5-T1b after its merge
+# of main (docs/reviews/M5-T1b.md, "The M5-F3a patch rebases") were re-read and re-pinned there.
+# M6-T1e (2026-10-20, reviewer step before round 1): eight own patches re-based by a builder on KN4's checker (copy groups, the
+# universal write), read again against their entries and re-pinned; own-off-null-elements-maybe-null-use was then stale (B1-M).
+# M6-T1e part 4 (2026-10-20): own-off-null-elements-maybe-null-use written by a builder from its entry derived again (item 5),
+# read against it and re-pinned (one added line in use(), before the classification of the binding).
+# M12-S4 (2026-11-12, reviewer): ir-reader-switch-key-sign-dropped re-pinned after a299d3e00 (the builder's repair of the entry). The
+# reader's line is the same (1 added, 1 deleted); a hunk in IrValidator.java is new (3 added, 1 deleted; expected/patches.tsv):
+# V-SWITCH-1 converts a key's text with its '-' dropped, by the reader's own conversion, and tests range and order as before. Read
+# against the entry: its bug is the reader's dropped sign; the validator's hunk makes the planted reading the one both validations
+# judge, so keys the fault leaves out of order are the validator's V-SWITCH-1 (the entry's `caught_by`: "or the validator reports
+# V-SWITCH-1 for the unsorted keys: an error") where the emitter's validation of the read document (M12-T4, 135c8ef4b) made an
+# internal error. tools/patches5.py reads both hunks' lines; the probes' rows and reread-rest are in expected/plant.tsv.
+# M12-S4, round 2's step (2026-11-12, reviewer): re-pinned again after f81188b29 (the builder's repair of round 1's F1; the pin
+# above and its reading are of a299d3e00's patch, which round 1 rejected: its validator hunk planted the refusal that was read as
+# the catch). The patch is the reader's part alone, IrReader.java 15 added and 3 deleted (expected/patches.tsv), sha256 of the
+# file 6d87c875..., the proposal of review/M12-S4's repair/. Read against the entry's new `bug`: each key's '-' dropped before the
+# unsigned conversion, as before; the keys so read are kept only where no key is twice in the switch, the keys of a case ascend
+# and the cases ascend by their first key (V-SWITCH-1's three tests on the sign-dropped keys), else the switch is read as
+# written; IrValidator.java is not touched, so no document becomes invalid. tools/patches5.py reads the eighteen lines; the
+# probes' rows are in expected/plant.tsv (reread-rest has no row now).
+8af3dc5290975cff27358451b7e1640e7a1b8a0fb1db692ffb995cb1d6af75f5  ir-reader-field-final-from-nullable
+c547381afbdd9b6d85ce72a61b91a6d5af79e736827489abaa453d15919a332b  ir-reader-long-const-wraps-32
+f2ef70b17fab18a7bcb26cc1aff947f0e524f79c91dbf414de67f3b4484859c3  ir-reader-switch-key-sign-dropped
+7be3342d4f65fe6132a908a2d5f439bbd09ea908f1c32c95552931180dccacad  ir-validator-div1-kill-by-read
+2479750214d6fede0fcb27b609ea2671b197acba92ab60f8b6cdeae75d36015f  ir-validator-nn1-adjacent-only
+27c48f16533736216bf0efbc16ed733ff816b5e9f69552937945cfeb4bcba37a  ir-writer-switch-keys-text-order
+6ad321d1153b8877e3439ed3a52e3bcf6eb7d64f2683ffd7423811d7a4f80e8d  lift-icmp-operands-swapped
+7ef155c9aaf806f1215622e2617b32311b5d57b3fa498fe5d09b79b6ccab5e2c  lift-iinc-immediate-unsigned
+23e18ed96cb12ab637ae95bfd1b01a18ad8b5ea25505bff49f541cb81d32c673  lift-iushr-as-ishr
+fc542389b92494961406e4b71d3b0b02f5e91d16f89211c0245920fbbddf8579  lift-no-freshness-store
+005b502a12448b9318d0632f5fdf7c6a769483529c17f66585359feba26dde72  own-off-alias-return-fresh-moved
+6b5922fe7d248c4a3d112bd29a6741ecfd11dddf82dec396e0234988d4d87d60  own-off-alias-return-params-borrowed
+28b83eeb31108b1f731500e6ea7942c9e5c809fd0f21a084ab4c7891c62c4cf4  own-off-ambiguous-path-index-assign-stale
+d2b549a4de38340f49e78163ba7670046574c8b73a3bb81c4e05834bc6c734b0  own-off-ambiguous-path-merge
+aed860c2556edc5533ea27ed19d555869121e037e2c254e5fc7f708ff1afecab  own-off-ambiguous-path-slot-write-stale
+06819786cb0369606b4f5b7c2e9dddbc4f64c624f0d9a0069e43f40af318079c  own-off-null-elements-maybe-null-use
+dfaea77d3a920baf101595b1d98c53dad0582b1ed81ef309502b32b0e8d3d674  own-off-null-elements-return
+768106416f2493a317f6af9146d17b502f27947aca3467a313031a346479697f  own-off-null-elements-store
+799b87fbdd5502154064e8e10f672a18644743c4ac6a8ae196c9a2c1e0cdeca2  own-summary-writes-last-param-readonly
+7bdfc17fef610101a9d04dfca73f494e76b7d9c1353ac3d9109f9c716a529680  own-summary-writes-move-readonly
+2136add6cf9c0e54e880d98ecf240d9a09d6ae34c4272f80982e7e2424344535  own-summary-writes-store-readonly

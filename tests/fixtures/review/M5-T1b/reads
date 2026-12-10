@@ -1,0 +1,17 @@
+# M5-T1b: tools/Review5.java runs the product's validator, reader, writer, checker and emitter from the install's lib (the CLI's build
+# is in the key) and the CLI (check, lean) over hand-written documents; it compiles the M3-R2 set's tools (Json2, Canon2, Probes,
+# Review, Fuzz) with its own.
+cli
+path tests/fixtures/review/M3-R2/tools
+# check 4's `achates lean` (since M5-T1c's reviewer step, cbfbc4a2) finds the library by lean/lakefile.toml and copies lean/lean-toolchain
+# into the package (frontend/cli LeanPackage.leanDir, write); it builds no package
+path lean/lakefile.toml
+path lean/lean-toolchain
+# --deep's plants (tools/Plants5.java) copy and change these product sources
+path frontend/ir/src/main/java/achates/ir/ConstantValidation.java
+path frontend/ir/src/main/java/achates/ir/IrValidator.java
+path frontend/ir/src/main/java/achates/ir/Ir.java
+path frontend/own/src/main/java/achates/own/MethodAnalysis.java
+path frontend/own/src/main/java/achates/own/CallGraph.java
+path frontend/own/src/main/java/achates/own/OwnChecker.java
+path frontend/own/src/main/java/achates/own/Scan.java

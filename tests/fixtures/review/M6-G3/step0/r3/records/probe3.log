@@ -1,0 +1,220 @@
+== 0. tools
+cases: 29
+== 1. Q17: MD1 against ClassPath.classes() (the oracle: a copy with the file's bytes broken; does classes() throw?)
+-- the edge names:
+   same n-module-info/module-info.class                              classes() on the original: THROWS IOException: the class  | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: module-info (root Malformed)
+   same n-module-info/p/Entry.class                                  classes() on the original: THROWS IOException: the class  | with this file broken: -     | MD1 refuses: -     | 
+   same n-p-module-info/p/Entry.class                                classes() on the original: THROWS IOException: the class  | with this file broken: -     | MD1 refuses: -     | 
+   same n-p-module-info/p/module-info.class                          classes() on the original: THROWS IOException: the class  | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: p.module-info (root Malformed)
+   same n-p-x.module-info-alone/p/Entry.class                        classes() on the original: THROWS IOException: an enumera | with this file broken: -     | MD1 refuses: -     | 
+   same n-p-x.module-info-alone/p/x.module-info.class                classes() on the original: THROWS IOException: an enumera | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: an enumerated class file cannot be read: p.x.module-info
+   same n-p-x.module-info-with-p-x-module-info-legal/p/Entry.class   classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-p-x.module-info-with-p-x-module-info-legal/p/x.module-info.class classes() on the original: ok 2                           | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: an enumerated class file cannot be read: p.x.module-info
+   same n-p-x.module-info-with-p-x-module-info-legal/p/x/module-info.class classes() on the original: ok 2                           | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: p.x.module-info (root Malformed)
+   same n-top-x.module-info/p/Entry.class                            classes() on the original: THROWS IOException: an enumera | with this file broken: -     | MD1 refuses: -     | 
+   same n-top-x.module-info/x.module-info.class                      classes() on the original: THROWS IOException: an enumera | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: an enumerated class file cannot be read: x.module-info
+   same n-top-a.b.module-info/a.b.module-info.class                  classes() on the original: THROWS IOException: an enumera | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: an enumerated class file cannot be read: a.b.module-info
+   same n-top-a.b.module-info/p/Entry.class                          classes() on the original: THROWS IOException: an enumera | with this file broken: -     | MD1 refuses: -     | 
+   same n-top-dot-module-info/.module-info.class                     classes() on the original: THROWS IOException: an enumera | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: an enumerated class file cannot be read: .module-info
+   same n-top-dot-module-info/p/Entry.class                          classes() on the original: THROWS IOException: an enumera | with this file broken: -     | MD1 refuses: -     | 
+   same n-p-dot-module-info/p/.module-info.class                     classes() on the original: THROWS IOException: an enumera | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: an enumerated class file cannot be read: p..module-info
+   same n-p-dot-module-info/p/Entry.class                            classes() on the original: THROWS IOException: an enumera | with this file broken: -     | MD1 refuses: -     | 
+   same n-Module-info-case/Module-info.class                         classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-Module-info-case/p/Entry.class                             classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-dollar/module-info$1.class                     classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-dollar/p/Entry.class                           classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module_info/module_info.class                              classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module_info/p/Entry.class                                  classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info.class.class/module-info.class.class            classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info.class.class/p/Entry.class                      classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-xmodule-info/p/Entry.class                                 classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-xmodule-info/xmodule-info.class                            classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-dir/p/Entry.class                              classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-dir/p/module-info/A.class                      classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info.class-dir/module-info.class/A.class            classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info.class-dir/p/Entry.class                        classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-hyphen-u2010/module‐info.class                 classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-hyphen-u2010/p/Entry.class                     classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-space/module-info .class                       classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-space/p/Entry.class                            classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-upper-suffix/p/Entry.class                     classes() on the original: ok 1                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-legal-52/module-info.class                     classes() on the original: ok 2                           | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: module-info (root Malformed)
+   same n-module-info-legal-52/p/Entry.class                         classes() on the original: ok 2                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-module-info-descriptor/module-info.class                   classes() on the original: ok 1                           | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: module-info (root Malformed)
+   same n-module-info-descriptor/p/Entry.class                       classes() on the original: ok 1                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-meta-inf-versions-module-info/META-INF/versions/9/module-info.class classes() on the original: ok 1                           | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: META-INF.versions.9.module-info (root Malformed)
+   same n-meta-inf-versions-module-info/p/Entry.class                classes() on the original: ok 1                           | with this file broken: -     | MD1 refuses: -     | 
+   same n-p-module-info-symlink/p/Entry.class                        classes() on the original: THROWS IOException: the class  | with this file broken: -     | MD1 refuses: -     | 
+   same n-p-module-info-symlink/p/module-info.class                  classes() on the original: THROWS IOException: the class  | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: p.module-info (root Malformed)
+   same n-p-module-info-symlink/q/A.class                            classes() on the original: THROWS IOException: the class  | with this file broken: -     | MD1 refuses: -     | 
+   files 45; read by classes() before the index 13; refused by MD1 13; differences 0
+-- every class path of rounds 1 to 3 (155 + 29): the lines that differ, and the total
+   same cp/module-info.class                                         classes() on the original: THROWS IOException: the class  | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: module-info (root Malformed)
+   same cp/module-info.class                                         classes() on the original: THROWS IOException: the class  | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: module-info (root Malformed)
+   same cp/p/module-info.class                                       classes() on the original: THROWS IOException: the class  | with this file broken: READ  | MD1 refuses: yes   | THROWS IOException: the class file cannot be read: p.module-info (root Malformed)
+   files 301; read by classes() before the index 3; refused by MD1 3; differences 0
+-- the tree (git ls-files): files named as a descriptor, .asm blocks named so, Java module declarations, Kotlin classes named so
+   (no line above: none)
+== 2. Q18: ModulePackages (package_count 0) and ModuleMainClass in an ordinary class, at 52.0 and 53.0
+-- control: (stop cases at 52.0 judged by their header; verdict-kind cases at 53.0: the ordinary reading below)
+   m-ModuleMainClass-52-callee |  PASS             
+   m-ModuleMainClass-52-entry |  PASS             
+   m-ModuleMainClass-52-unrelated |  PASS             
+   m-ModuleMainClass-53-callee |  verdict-kind     
+   m-ModuleMainClass-53-entry |  verdict-kind     
+   m-ModuleMainClass-53-unrelated |  verdict-kind     
+   m-ModuleMainClassSelf-52-callee |  PASS             
+   m-ModuleMainClassSelf-52-entry |  PASS             
+   m-ModuleMainClassSelf-52-unrelated |  PASS             
+   m-ModuleMainClassSelf-53-callee |  verdict-kind     
+   m-ModuleMainClassSelf-53-entry |  verdict-kind     
+   m-ModuleMainClassSelf-53-unrelated |  verdict-kind     
+   m-ModulePackages0-52-callee |  PASS             
+   m-ModulePackages0-52-entry |  PASS             
+   m-ModulePackages0-52-unrelated |  PASS             
+   m-ModulePackages0-53-callee |  verdict-kind     
+   m-ModulePackages0-53-entry |  verdict-kind     
+   m-ModulePackages0-53-unrelated |  verdict-kind     
+   53.0, ordinary reading:       6     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 1 method(s) [PartFailures.status=error]
+   53.0, ordinary reading:       3     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 2 method(s) [PartFailures.status=error]
+-- sf0:build/g3r3-p2/sf0: (stop cases at 52.0 judged by their header; verdict-kind cases at 53.0: the ordinary reading below)
+   m-ModuleMainClass-52-callee |  PASS             
+   m-ModuleMainClass-52-entry |  PASS             
+   m-ModuleMainClass-52-unrelated |  PASS             
+   m-ModuleMainClass-53-callee |  verdict-kind     
+   m-ModuleMainClass-53-entry |  verdict-kind     
+   m-ModuleMainClass-53-unrelated |  verdict-kind     
+   m-ModuleMainClassSelf-52-callee |  PASS             
+   m-ModuleMainClassSelf-52-entry |  PASS             
+   m-ModuleMainClassSelf-52-unrelated |  PASS             
+   m-ModuleMainClassSelf-53-callee |  verdict-kind     
+   m-ModuleMainClassSelf-53-entry |  verdict-kind     
+   m-ModuleMainClassSelf-53-unrelated |  verdict-kind     
+   m-ModulePackages0-52-callee |  PASS             
+   m-ModulePackages0-52-entry |  PASS             
+   m-ModulePackages0-52-unrelated |  PASS             
+   m-ModulePackages0-53-callee |  verdict-kind     
+   m-ModulePackages0-53-entry |  verdict-kind     
+   m-ModulePackages0-53-unrelated |  verdict-kind     
+   53.0, ordinary reading:       6     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 1 method(s) [PartFailures.status=error]
+   53.0, ordinary reading:       3     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 2 method(s) [PartFailures.status=error]
+-- cf4off+sf0:build/g3r3-p2/plant/lift-cf4-off-P/cls:build/g3r3-p2/sf0: (stop cases at 52.0 judged by their header; verdict-kind cases at 53.0: the ordinary reading below)
+   m-ModuleMainClass-52-callee |  stop-mismatch    
+   m-ModuleMainClass-52-entry |  stop-mismatch    
+   m-ModuleMainClass-52-unrelated |  stop-mismatch    
+   m-ModuleMainClass-53-callee |  verdict-kind     
+   m-ModuleMainClass-53-entry |  verdict-kind     
+   m-ModuleMainClass-53-unrelated |  verdict-kind     
+   m-ModuleMainClassSelf-52-callee |  stop-mismatch    
+   m-ModuleMainClassSelf-52-entry |  stop-mismatch    
+   m-ModuleMainClassSelf-52-unrelated |  stop-mismatch    
+   m-ModuleMainClassSelf-53-callee |  verdict-kind     
+   m-ModuleMainClassSelf-53-entry |  verdict-kind     
+   m-ModuleMainClassSelf-53-unrelated |  verdict-kind     
+   m-ModulePackages0-52-callee |  stop-mismatch    
+   m-ModulePackages0-52-entry |  stop-mismatch    
+   m-ModulePackages0-52-unrelated |  stop-mismatch    
+   m-ModulePackages0-53-callee |  verdict-kind     
+   m-ModulePackages0-53-entry |  verdict-kind     
+   m-ModulePackages0-53-unrelated |  verdict-kind     
+   53.0, ordinary reading:       6     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 1 method(s) [PartFailures.status=error]
+   53.0, ordinary reading:       3     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 2 method(s) [PartFailures.status=error]
+-- cf3used+sf0:build/g3r3-p2/plant/lift-cf3-checks-used-classes-only-P/cls:build/g3r3-p2/sf0: (stop cases at 52.0 judged by their header; verdict-kind cases at 53.0: the ordinary reading below)
+   m-ModuleMainClass-52-callee |  PASS             
+   m-ModuleMainClass-52-entry |  PASS             
+   m-ModuleMainClass-52-unrelated |  stop-mismatch    
+   m-ModuleMainClass-53-callee |  verdict-kind     
+   m-ModuleMainClass-53-entry |  verdict-kind     
+   m-ModuleMainClass-53-unrelated |  verdict-kind     
+   m-ModuleMainClassSelf-52-callee |  PASS             
+   m-ModuleMainClassSelf-52-entry |  PASS             
+   m-ModuleMainClassSelf-52-unrelated |  stop-mismatch    
+   m-ModuleMainClassSelf-53-callee |  verdict-kind     
+   m-ModuleMainClassSelf-53-entry |  verdict-kind     
+   m-ModuleMainClassSelf-53-unrelated |  verdict-kind     
+   m-ModulePackages0-52-callee |  PASS             
+   m-ModulePackages0-52-entry |  PASS             
+   m-ModulePackages0-52-unrelated |  stop-mismatch    
+   m-ModulePackages0-53-callee |  verdict-kind     
+   m-ModulePackages0-53-entry |  verdict-kind     
+   m-ModulePackages0-53-unrelated |  verdict-kind     
+   53.0, ordinary reading:       6     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 1 method(s) [PartFailures.status=error]
+   53.0, ordinary reading:       3     ordinary: stop-mismatch: assembler: expected the stop - -; got a document of 2 method(s) [PartFailures.status=error]
+-- HotSpot: a plain loader defines and links each m-* class (the attribute in an ordinary class, at 52 and 53)
+   m-ModuleMainClass-52-callee                  defined, linked, initialized
+   m-ModuleMainClass-52-entry                   defined, linked, initialized
+   m-ModuleMainClass-52-unrelated               defined, linked, initialized
+   m-ModuleMainClass-53-callee                  defined, linked, initialized
+   m-ModuleMainClass-53-entry                   defined, linked, initialized
+   m-ModuleMainClass-53-unrelated               defined, linked, initialized
+   m-ModuleMainClassSelf-52-callee              defined, linked, initialized
+   m-ModuleMainClassSelf-52-entry               defined, linked, initialized
+   m-ModuleMainClassSelf-52-unrelated           defined, linked, initialized
+   m-ModuleMainClassSelf-53-callee              defined, linked, initialized
+   m-ModuleMainClassSelf-53-entry               defined, linked, initialized
+   m-ModuleMainClassSelf-53-unrelated           defined, linked, initialized
+   m-ModulePackages0-52-callee                  defined, linked, initialized
+   m-ModulePackages0-52-entry                   defined, linked, initialized
+   m-ModulePackages0-52-unrelated               defined, linked, initialized
+   m-ModulePackages0-53-callee                  defined, linked, initialized
+   m-ModulePackages0-53-entry                   defined, linked, initialized
+   m-ModulePackages0-53-unrelated               defined, linked, initialized
+== 3. Q19: SF1's entry rule (round 3) over every stop case of rounds 1 to 3
+   -- refused (ANY reading):
+   q4-wrong-entry: p.Entry#g()I: no method of that name and descriptor
+   q4-wrong-entry-in-bad-class: p.Bad#nosuch()I: no method of that name and descriptor
+   e-abstract-code: p.Bad#f()I: abstract or native
+   e-code-length-0: p.Bad#f()I: code_length 0
+   e-code-length-65536: p.Bad#f()I: code_length 65536
+   e-code-name-overlong: p.Bad#f()I: 0 Code attributes
+   e-native-code: p.Bad#f()I: abstract or native
+   e-no-code: p.Bad#f()I: 0 Code attributes
+   e-two-code: p.Bad#f()I: 2 Code attributes
+   -- the two readings differ:
+   e-dup-entry-abstract-first: p.Bad#f()I: abstract or native; ok  [ANY admits, ALL refuses]
+   e-dup-entry-abstract-last: p.Bad#f()I: ok; abstract or native  [ANY admits, ALL refuses]
+   stop cases checked: 167; admitted 158; refused 9; ANY/ALL differ 2
+-- the e-* cases through the judge: control, and lift-cf2-off with SF0
+   control: e-abstract-code | PASS | 44863 us	 stop: PASS
+   control: e-code-length-0 | PASS | 421 us	 stop: PASS
+   control: e-code-length-1 | PASS | 312 us	 stop: PASS
+   control: e-code-length-65535 | PASS | 412 us	 stop: PASS
+   control: e-code-length-65536 | PASS | 361 us	 stop: PASS
+   control: e-code-name-overlong | PASS | 2239 us	 stop: PASS
+   control: e-dup-entry-abstract-first | PASS | 297 us	 stop: PASS
+   control: e-dup-entry-abstract-last | PASS | 284 us	 stop: PASS
+   control: e-native-code | PASS | 251 us	 stop: PASS
+   control: e-no-code | PASS | 256 us	 stop: PASS
+   control: e-two-code | PASS | 261 us	 stop: PASS
+   cf2off+sf0: e-abstract-code | stop-mismatch | 46414 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got the method has no code (abstract or native): p.Bad#f()I [PartFailures.status=error]
+   cf2off+sf0: e-code-length-0 | stop-mismatch | 504 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got the method has no code (abstract or native): p.Bad#f()I [PartFailures.status=error]
+   cf2off+sf0: e-code-length-1 | stop-mismatch | 47663 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad#v()V: the class p.Bad cannot be linked on this JVM (21.0.12.1+1-LTS; linked in a scratch class loader, not initialized): java.lang
+   cf2off+sf0: e-code-length-65535 | stop-mismatch | 147408 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad#f()I: the class p.Bad cannot be linked on this JVM (21.0.12.1+1-LTS; linked in a scratch class loader, not initialized): java
+   cf2off+sf0: e-code-length-65536 | stop-mismatch | 18784 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad#f()I: code_length 65536 is outside 1..65535 [PartFailures.status=error]
+   cf2off+sf0: e-code-name-overlong | PASS | 2098 us	 stop: PASS
+   cf2off+sf0: e-dup-entry-abstract-first | stop-mismatch | 299 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad#f()I: the class has two methods of this name and descriptor [PartFailures.status=error]
+   cf2off+sf0: e-dup-entry-abstract-last | stop-mismatch | 267 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad#f()I: the class has two methods of this name and descriptor [PartFailures.status=error]
+   cf2off+sf0: e-native-code | stop-mismatch | 253 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got the method has no code (abstract or native): p.Bad#f()I [PartFailures.status=error]
+   cf2off+sf0: e-no-code | stop-mismatch | 253 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got the method has no code (abstract or native): p.Bad#f()I [PartFailures.status=error]
+   cf2off+sf0: e-two-code | stop-mismatch | 2869 us	 stop: stop-mismatch: assembler: expected the stop p.Bad CF2; got p.Bad#f()I: the class file has 1 methods of this name and descriptor, with 2 Code attributes; expected one of each [PartFailures.status=error]
+== 4. Q22: SF0 below the LinkageError (control, then SF0)
+   control: A  decided / NoClassDefFoundError / IllegalStateException / internal LiftFailure                               | stop END             | ordinary END              
+   control: A0 decided / IllegalStateException / internal LiftFailure (no Error)                                           | stop stop-mismatch   | ordinary ir-extract-failed
+   control: A+ decided / NoClassDefFoundError / IllegalStateException / internal LiftFailure + OOM suppressed at the bottom | stop END             | ordinary END              
+   control: A0+ decided / IllegalStateException / internal LiftFailure + OOM suppressed at the bottom (no LinkageError)    | stop stop-mismatch   | ordinary ir-extract-failed
+   control: B  decided / ExceptionInInitializerError / NullPointerException                                                | stop END             | ordinary END              
+   control: B0 decided / NullPointerException (no Error)                                                                   | stop stop-mismatch   | ordinary ir-extract-failed
+   control: B+ decided / ExceptionInInitializerError / NullPointerException + OOM suppressed at the bottom                 | stop END             | ordinary END              
+   control: B0+ decided / NullPointerException + OOM suppressed at the bottom (no LinkageError)                            | stop stop-mismatch   | ordinary ir-extract-failed
+   control: C  decided / VerifyError / StackOverflowError (an Error below the LinkageError)                                | stop END             | ordinary END              
+   control: D  decided / NoClassDefFoundError / ThreadDeath (an Error that is no LinkageError below one)                   | stop END             | ordinary END              
+   SF0:     A  decided / NoClassDefFoundError / IllegalStateException / internal LiftFailure                               | stop stop-mismatch   | ordinary ir-extract-failed
+   SF0:     A0 decided / IllegalStateException / internal LiftFailure (no Error)                                           | stop stop-mismatch   | ordinary ir-extract-failed
+   SF0:     A+ decided / NoClassDefFoundError / IllegalStateException / internal LiftFailure + OOM suppressed at the bottom | stop END             | ordinary END              
+   SF0:     A0+ decided / IllegalStateException / internal LiftFailure + OOM suppressed at the bottom (no LinkageError)    | stop stop-mismatch   | ordinary ir-extract-failed
+   SF0:     B  decided / ExceptionInInitializerError / NullPointerException                                                | stop stop-mismatch   | ordinary ir-extract-failed
+   SF0:     B0 decided / NullPointerException (no Error)                                                                   | stop stop-mismatch   | ordinary ir-extract-failed
+   SF0:     B+ decided / ExceptionInInitializerError / NullPointerException + OOM suppressed at the bottom                 | stop END             | ordinary END              
+   SF0:     B0+ decided / NullPointerException + OOM suppressed at the bottom (no LinkageError)                            | stop stop-mismatch   | ordinary ir-extract-failed
+   SF0:     C  decided / VerifyError / StackOverflowError (an Error below the LinkageError)                                | stop END             | ordinary END              
+   SF0:     D  decided / NoClassDefFoundError / ThreadDeath (an Error that is no LinkageError below one)                   | stop END             | ordinary END              

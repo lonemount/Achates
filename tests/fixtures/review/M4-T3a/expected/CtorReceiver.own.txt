@@ -1,0 +1,7 @@
+review.Box#<init>(I)V ACCEPT reads=[] writes=[] ret=fresh callees=[review.Box#<init>(II)V] assumes=[clinit_ok, no_stack_overflow, no_oom]
+review.Box#<init>(II)V ACCEPT reads=[] writes=[] ret=fresh callees=[] assumes=[clinit_ok, no_stack_overflow, no_oom]
+review.Box#<init>(Lreview/Cell;I)V REJECT [ALIAS_STORE]
+review.CtorReceiver#chainThenWrite(I)I ACCEPT reads=[] writes=[] ret=value callees=[review.Box#<init>(I)V] assumes=[clinit_ok, no_stack_overflow, no_oom]
+review.CtorReceiver#leakStore(Lreview/Cell;I)V REJECT [UNKNOWN_EXTERNAL:review.Box#<init>(Lreview/Cell;I)V]
+review.CtorReceiver#moveAfter(Lreview/Cell;I)V ACCEPT reads=[] writes=[c] ret=void callees=[review.Box#<init>(II)V] assumes=[nonnull(c), unshared(c), clinit_ok, no_stack_overflow, no_oom]
+review.CtorReceiver#useAfter(I)I ACCEPT reads=[] writes=[] ret=value callees=[review.Box#<init>(II)V] assumes=[clinit_ok, no_stack_overflow, no_oom]

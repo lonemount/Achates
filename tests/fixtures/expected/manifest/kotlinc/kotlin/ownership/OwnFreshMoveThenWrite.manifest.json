@@ -1,0 +1,54 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "1c7f1919cf9c7c37e7dd44e865f3871b5aecb4402775e5c3a88d73d878e105f4",
+  "methods": [
+    {
+      "id": "ownership.Box#<init>(II)V",
+      "lean": "ownership.Box.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveThenWrite#resetWrite()V",
+      "lean": "ownership.OwnFreshMoveThenWrite.resetWrite",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveThenWriteKt#makeThenWrite(Lownership/Cell;I)V",
+      "lean": "ownership.OwnFreshMoveThenWriteKt.makeThenWrite",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["c"],
+      "returns": {"kind":"void","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Box#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveThenWriteKt#setThenWrite(Lownership/Box;I)V",
+      "lean": "ownership.OwnFreshMoveThenWriteKt.setThenWrite",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

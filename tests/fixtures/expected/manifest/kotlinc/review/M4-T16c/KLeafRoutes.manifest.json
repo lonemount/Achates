@@ -1,0 +1,104 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "79da5f6f7492cbe22a743d4e5291874415605cedd22ddc5c66ef7afb51aa6945",
+  "methods": [
+    {
+      "id": "review.KCtr#<init>(I)V",
+      "lean": "review.KCtr.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KCtr#next()I",
+      "lean": "review.KCtr.next",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"value","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KFrame#<init>(I)V",
+      "lean": "review.KFrame.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.KCtr#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.KFrame#k2()I",
+      "lean": "review.KFrame.k2",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KLeafRoutesKt#frameK(Lreview/KFrame;)I",
+      "lean": "review.KLeafRoutesKt.frameK",
+      "status": "ACCEPTED",
+      "reads": ["f"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(f)","unshared(f)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KLeafRoutesKt#tickK(Lreview/KCtr;)I",
+      "lean": "review.KLeafRoutesKt.tickK",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.KCtr#next()I"],
+      "hazards": []
+    },
+    {
+      "id": "review.KLeafRoutesKt#useKCtr(Lreview/KCtr;)I",
+      "lean": "review.KLeafRoutesKt.useKCtr",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.KLeafRoutesKt#useKOpen(Lreview/KOpen;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KOpen;"}
+      ]
+    },
+    {
+      "id": "review.KLeafRoutesKt#useKSub(Lreview/KSub;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/KSub;"}
+      ]
+    }
+  ]
+}

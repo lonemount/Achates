@@ -1,0 +1,6 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Throwable#addSuppressed(Ljava/lang/Throwable;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupTryResources#useResource(I)I at=29 line=21
+-- site: caller=spec.UnsupTryResources#useResourceLocal(I)I at=34 line=27
+-- model: user supplies receiver, types, reads and writes

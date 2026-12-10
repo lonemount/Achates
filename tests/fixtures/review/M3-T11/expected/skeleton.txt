@@ -1,0 +1,56 @@
+RandomFlowRunTest.java: @Test
+RandomFlowRunTest.java: void randomProgramsWithControlFlowRunAsTheIrSays() throws Exception {
+RandomFlowRunTest.java: run(0xF10, 6, 9, 150, LeanEmitter.Recursion.FIXPOINT);
+RandomFlowRunTest.java: @Test
+RandomFlowRunTest.java: @Tag("deep")
+RandomFlowRunTest.java: void manyRandomProgramsWithControlFlow() throws Exception {
+RandomFlowRunTest.java: run(0xF11, 60, 9, 300, LeanEmitter.Recursion.FIXPOINT);
+RandomFlowRunTest.java: @Test
+RandomFlowRunTest.java: @Tag("deep")
+RandomFlowRunTest.java: void manyRandomProgramsWithControlFlowInFuel() throws Exception {
+RandomFlowRunTest.java: run(0xF11, 60, 9, 300, LeanEmitter.Recursion.FUEL);
+RandomFlowRunTest.java: private void run(long seed, int docs, int perDoc, int cap, LeanEmitter.Recursion mode) throws Exception {
+RandomFlowRunTest.java: RandomFlow gen = new RandomFlow(seed);
+RandomFlowRunTest.java: for (int d = 0; d < docs; d++) {
+RandomFlowRunTest.java: Ir.Document doc = gen.document(perDoc, d % 2 == 0);
+RandomFlowRunTest.java: for (Ir.Method m : doc.methods()) {
+RandomFlowRunTest.java: if (all.containsKey(m.id())) {
+RandomFlowRunTest.java: continue;
+RandomFlowRunTest.java: Ir.Document doc = Samples.document(new ArrayList<>(all.values()));
+RandomFlowRunTest.java: assertEquals(ids, emitted.methods().stream().map(Emitted.Method::id).toList());
+RandomFlowRunTest.java: try (LeanScratch scratch = LeanScratch.build(emitted)) {
+RandomFlowRunTest.java: for (Ir.Method im : doc.methods()) {
+RandomFlowRunTest.java: List<List<Value>> r = Samples.rows(Harness.paramTypes(m), cap, seed ^ m.id().hashCode());
+RandomFlowRunTest.java: rows += Harness.compare(scratch, doc, m, null, r, threw);
+RandomFlowRunTest.java: assertTrue(rows > 200, "rows run: " + rows);
+RandomFlowRunTest.java: ? Long.parseLong(LeanScratch.run(List.of("getconf", "CLK_TCK"), Path.of("."), "", 10).out().trim())
+RandomFlowRunTest.java: return new Clock(System.nanoTime(), childCpuSeconds(hz), hz);
+RandomFlowRunTest.java: return new Cost(wall, cpu, load());
+RandomFlowRunTest.java: if (!Files.isReadable(STAT)) {
+RandomFlowRunTest.java: return -1;
+RandomFlowRunTest.java: return (double) (Long.parseLong(f[13]) + Long.parseLong(f[14])) / hz;
+RandomFlowRunTest.java: return Files.isReadable(p) ? String.join(" ", List.of(Files.readString(p).split(" ")).subList(0, 3)) : "?";
+RandomFlowRunTest.java: private static void report(long seed, LeanEmitter.Recursion mode, int methods, Cost c) throws Exception {
+RandomFlowRunTest.java: if (!Files.exists(out)) {
+ScaleFlowTest.java: @Tag("deep")
+ScaleFlowTest.java: @Test
+ScaleFlowTest.java: void documentsOfRandomStructuredMethodsAtScale() throws Exception {
+ScaleFlowTest.java: for (boolean wide : new boolean[] {false, true}) {
+ScaleFlowTest.java: for (int d = 0; d < docs; d++) {
+ScaleFlowTest.java: Ir.Document doc = new RandomFlow(0x5700 + d, wide).document(9, d % 2 == 0);
+ScaleFlowTest.java: for (LeanEmitter.Recursion mode : LeanEmitter.Recursion.values()) {
+ScaleFlowTest.java: LeanScratch.Attempt a = LeanScratch.attempt(e, 150);
+ScaleFlowTest.java: if (!a.built()) {
+ScaleFlowTest.java: e.writeTo(FAILED.resolve((wide ? "wide" : "small") + "-" + d + "-" + mode.name().toLowerCase()));
+ScaleFlowTest.java: for (Row r : rows) {
+ScaleFlowTest.java: for (String group : List.of("small", "wide")) {
+ScaleFlowTest.java: for (LeanEmitter.Recursion mode : LeanEmitter.Recursion.values()) {
+ScaleFlowTest.java: assertEquals(24 * 2 + 12 * 2, rows.size());
+ScaleFlowTest.java: for (Row r : rows) {
+ScaleFlowTest.java: assertTrue(r.built(), r + ": Lean did not build it; its package is in "
+ScaleFlowTest.java: @Test
+ScaleFlowTest.java: void aLoopRunsAtTheSpeedOfD2() throws Exception {
+ScaleFlowTest.java: for (LeanEmitter.Recursion mode : LeanEmitter.Recursion.values()) {
+ScaleFlowTest.java: try (LeanScratch scratch = LeanScratch.build(LeanEmitter.emit(Cf.doc(m), new LeanEmitter.Options(false, mode)))) {
+ScaleFlowTest.java: assertEquals(0, p.exit(), p.err());
+ScaleFlowTest.java: assertTrue(ns < 3000, mode + ": " + ns + " ns an iteration");

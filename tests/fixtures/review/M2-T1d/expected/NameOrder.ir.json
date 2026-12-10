@@ -1,0 +1,58 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.NameOrder#flushOrder(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0_1","type":"I"},
+        {"name":"s0","type":"J"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0_1","value":{"k":"const","type":"I","value":"1"}},
+            {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"s0_1"}},"right":{"k":"load","place":{"k":"local","name":"p0"}}}}
+          ],
+          "else": []
+        },
+        {"k":"assign","local":"s0","value":{"k":"const","type":"J","value":"1"}},
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"s0"}}}}
+      ]
+    },
+    {
+      "id": "review.NameOrder#twoPositions(IJ)J",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false},
+        {"name":"p1","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"J"},
+        {"name":"s0_1","type":"I"},
+        {"name":"s1","type":"J"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"p0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"p1"}}},
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}}}
+          ],
+          "else": []
+        },
+        {"k":"assign","local":"s0_1","value":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"assign","local":"s1","value":{"k":"load","place":{"k":"local","name":"p1"}}},
+        {"k":"return","value":{"k":"conv","op":"i2l","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"s0_1"}},"right":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"s1"}}}}}}
+      ]
+    }
+  ]
+}

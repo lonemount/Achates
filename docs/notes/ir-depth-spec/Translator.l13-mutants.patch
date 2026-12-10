@@ -1,0 +1,94 @@
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -43,17 +43,17 @@
+     private record SlotKey(int slot, Ir.Type type) {}
+ 
+     /** A pending expression: the tree, its type, the IR locals it reads, and its number of nodes. */
+-    private record Entry(Ir.Expr expr, Ir.Type type, Set<String> reads, int nodes) {
++    private record Entry(Ir.Expr expr, Ir.Type type, Set<String> reads, int nodes, int depth) {
+         int words() {
+             return type == Ir.Type.J ? 2 : 1;
+         }
+ 
+         static Entry constant(Ir.Type type, String value) {
+-            return new Entry(new Ir.Const(type, value), type, Set.of(), 1);
++            return new Entry(new Ir.Const(type, value), type, Set.of(), 1, 1);
+         }
+ 
+         static Entry load(String name, Ir.Type type) {
+-            return new Entry(new Ir.Load(new Ir.LocalPlace(name)), type, Set.of(name), 1);
++            return new Entry(new Ir.Load(new Ir.LocalPlace(name)), type, Set.of(name), 1, 1);
+         }
+     }
+ 
+@@ -278,20 +278,29 @@
+     private void binary(int i, Ir.BinOp op) throws LiftFailure {
+         Entry right = pop(i, op.right());
+         Entry left = pop(i, op.left());
+-        if (op.needsDivisorCheck()) {
++        // L13: stores first (left before right), then L4's check on the divisor as it now stands.
++        if (MUTANT_CHECK_FIRST && op.needsDivisorCheck()) {
+             body.add(new Ir.CheckDivisor(right.expr, line()));
+         }
+-        stack.add(new Entry(new Ir.Binop(op, left.expr, right.expr), op.result(), union(left.reads, right.reads), 1 + left.nodes + right.nodes));
++        left = deepToTemporary(left);
++        if (!MUTANT_NO_RIGHT) {
++            right = deepToTemporary(right);
++        }
++        if (!MUTANT_CHECK_FIRST && op.needsDivisorCheck()) {
++            body.add(new Ir.CheckDivisor(right.expr, line()));
++        }
++        stack.add(new Entry(new Ir.Binop(op, left.expr, right.expr), op.result(), union(left.reads, right.reads), 1 + left.nodes + right.nodes,
++                1 + Math.max(left.depth, right.depth)));
+     }
+ 
+     private void unary(int i, Ir.UnOp op) throws LiftFailure {
+-        Entry arg = pop(i, op.arg());
+-        stack.add(new Entry(new Ir.Unop(op, arg.expr), op.result(), arg.reads, 1 + arg.nodes));
++        Entry arg = deepToTemporary(pop(i, op.arg()));
++        stack.add(new Entry(new Ir.Unop(op, arg.expr), op.result(), arg.reads, 1 + arg.nodes, 1 + arg.depth));
+     }
+ 
+     private void convert(int i, Ir.ConvOp op) throws LiftFailure {
+-        Entry arg = pop(i, op.arg());
+-        stack.add(new Entry(new Ir.Conv(op, arg.expr), op.result(), arg.reads, 1 + arg.nodes));
++        Entry arg = deepToTemporary(pop(i, op.arg()));
++        stack.add(new Entry(new Ir.Conv(op, arg.expr), op.result(), arg.reads, 1 + arg.nodes, 1 + arg.depth));
+     }
+ 
+     /** L7, L8: the value leaves through {@code toBool} in a method that returns {@code Z}. */
+@@ -299,6 +308,9 @@
+         Entry value = pop(i, type);
+         Ir.Expr result;
+         if (type == Ir.Type.I && returnType == Ir.Type.Z) {
++            if (!MUTANT_NO_TOBOOL) {
++                value = deepToTemporary(value);
++            }
+             result = new Ir.Conv(Ir.ConvOp.toBool, value.expr);
+         } else if (type == returnType) {
+             result = value.expr;
+@@ -372,6 +384,24 @@
+         stack.set(index, Entry.load(temporary, e.type));
+     }
+ 
++    /** L13: an entry of depth N is stored to a fresh temporary at the instruction that pops it; the node is built over its load. */
++    private Entry deepToTemporary(Entry e) {
++        if (MUTANT_SKIP_L13 || e.depth < MUTANT_THRESHOLD) {
++            return e;
++        }
++        String temporary = names.fresh("t" + (++temporaries));
++        locals.add(new Ir.Local(temporary, e.type));
++        body.add(new Ir.Assign(temporary, e.expr, line()));
++        return Entry.load(temporary, e.type);
++    }
++
++    static final int MAX_DEPTH = 64;
++    static boolean MUTANT_SKIP_L13 = false;
++    static int MUTANT_THRESHOLD = MAX_DEPTH;
++    static boolean MUTANT_CHECK_FIRST = false;
++    static boolean MUTANT_NO_RIGHT = false;
++    static boolean MUTANT_NO_TOBOOL = false;
++
+     /** Immediately before an assignment to {@code name}: every entry that reads it is stored, bottom of the stack first. */
+     private void materializeReading(String name) {
+         for (int k = 0; k < stack.size(); k++) {

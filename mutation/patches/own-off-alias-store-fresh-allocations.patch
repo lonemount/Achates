@@ -1,0 +1,35 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -133,6 +133,7 @@ final class MethodAnalysis {
+     private final SortedSet<Shape> reads = new TreeSet<>();
+     private final SortedSet<Shape> writes = new TreeSet<>();
+     private final SortedMap<StmtAddr, Facts> facts = new TreeMap<>();
++    private final Set<Path> movedSlots = new LinkedHashSet<>();
+ 
+     private MethodAnalysis(Ir.Lifted method, Map<String, Ir.Type> types, Map<StmtAddr, Integer> allocations, TypeClasses classes,
+             Map<String, Ir.Lifted> callees, Map<String, Summary> summaries, Budget budget, int maxDepth, boolean classFlowsOnly) {
+@@ -1004,6 +1005,7 @@ final class MethodAnalysis {
+         if (!reference || value.isNull() || !value.isRef()) return out;
+         Path p = value.path();
+         if (!p.root().allocation() || !p.parts().isEmpty()) {
++            if (p.root().allocation() || movedSlots.contains(p)) return out;
+             rep("ALIAS_STORE", line);
+             return out;
+         }
+@@ -1061,6 +1063,7 @@ final class MethodAnalysis {
+         } else if (p.root().allocation() && p.parts().isEmpty()) {
+             if (slot != null) {
+                 if (report) facts(a).moves = p.root();
++                movedSlots.add(slot);
+                 if (value.isMaybe()) {
+                     String local = ((Ir.LocalPlace) ((Ir.Load) s.value()).place()).name();
+                     out = out.maybeMove(local, p.root(), slot);
+@@ -1110,6 +1113,7 @@ final class MethodAnalysis {
+     /** Keep the move's mutation sites intact; TJ2 surrounds this transfer. */
+     private State rewriteMove(Path slot, Root moved, StmtAddr a, State st, boolean indexOk) {
+         if (report) facts(a).moves = moved;
++        movedSlots.add(slot);
+         return st.transform(b -> {
+             Set<Path> paths = new LinkedHashSet<>();
+             boolean rewritten = false;

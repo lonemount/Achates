@@ -1,0 +1,48 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "afe0de0769fd5dd17838b758964fc7a990d2787722c403281eb2b906b48c2c51",
+  "methods": [
+    {
+      "id": "jpf_regression.ExSymExe20True#<init>()V",
+      "lean": "jpf_regression.ExSymExe20True.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.ExSymExe20True#entry()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MUTABLE_STATIC","at":12,"line":57},
+        {"code":"MUTABLE_STATIC","at":17,"line":58},
+        {"code":"MUTABLE_STATIC","at":20,"line":58},
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExSymExe20True#test(III)V","at":23,"line":58}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExe20True#test(III)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":0,"line":67},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":3,"line":67},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":5,"line":67},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":27,"line":72},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":30,"line":72},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":32,"line":72},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":38,"line":73},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":41,"line":73},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":43,"line":73},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":51,"line":75},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":55,"line":75},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":59,"line":77},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":62,"line":77},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":64,"line":77}
+      ]
+    }
+  ]
+}

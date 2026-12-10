@@ -1,0 +1,15 @@
+trace: build/c2-t1zu/trace-d-if-int-route/trace.log, 350687 bytes
+-- division lookups (IR division =?= a model quotient's operation; a later quotient first):
+[Meta.isDefEq] ✅️ Java.idiv v0 3#32 =?= Java.idiv a (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat)))
+[Meta.isDefEq] ✅️ Java.idiv a (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat))) = JResult.ok q =?= Java.idiv v0 3#32 = JResult.ok q
+[Meta.isDefEq] ✅️ Java.idiv v0 3#32 =?= Java.idiv v0 (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat)))
+[Meta.isDefEq] ✅️ Java.idiv v0 (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat))) = JResult.ok q =?= Java.idiv v0 3#32 = JResult.ok q
+[Meta.isDefEq] ✅️ Java.idiv v0 3#32 =?= Java.idiv a (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat)))
+[Meta.isDefEq] ✅️ Java.idiv a (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat))) = JResult.ok q =?= Java.idiv v0 3#32 = JResult.ok q
+[Meta.isDefEq] ✅️ Java.idiv v0 3#32 =?= Java.idiv v0 (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat)))
+[Meta.isDefEq] ✅️ Java.idiv v0 (BitVec.ofInt 32 (Int.ofNat ({ val := "3".toByteArray[0].toUInt32, valid := ⋯ }.toNat - '0'.toNat))) = JResult.ok q =?= Java.idiv v0 3#32 = JResult.ok q
+-- the failing comparison (model's condition =?= the walk's):
+  [Meta.isDefEq] ❌️ Java.icmpge q✝ q =?= Java.icmpge q q
+error: Tv.lean:74:2: achates_tv: t.X#h(I)I: stuck at statement /body/3 (if), forward
+model condition differs
+info: Tv.lean:73:116: [Meta.isDefEq] ✅️ Sem.tv Ir.doc "t.X#h(I)I" h []

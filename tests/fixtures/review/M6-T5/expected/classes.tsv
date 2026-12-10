@@ -1,0 +1,52 @@
+# The kind the rules give each declared method of the pinned Intrinsics class (reviewer's reading, M6-T5 round 1):
+#   modeled        L29's three: `check.nonnull`
+#   text-adopted   the row M6-T1a's text adopts into L29 ("M6 adds one exact row", docs/ir-spec.md on branch M6-T1a, approved):
+#                  the catalog records the text's outcome (KI3); the lifter writes check.nonnull from M6-T1c, UNKNOWN_EXTERNAL until then
+#   task2          KI1's one exception: KU1's K row, classified by nothing in the catalog
+#   rejected       every other method: an ordinary call, UNKNOWN_EXTERNAL (7.1), whatever its name says
+<init>()V	rejected
+stringPlus(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;	rejected
+checkNotNull(Ljava/lang/Object;)V	modeled
+checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V	text-adopted
+throwNpe()V	rejected
+throwNpe(Ljava/lang/String;)V	rejected
+throwJavaNpe()V	rejected
+throwJavaNpe(Ljava/lang/String;)V	rejected
+throwUninitializedProperty(Ljava/lang/String;)V	rejected
+throwUninitializedPropertyAccessException(Ljava/lang/String;)V	rejected
+throwAssert()V	rejected
+throwAssert(Ljava/lang/String;)V	rejected
+throwIllegalArgument()V	rejected
+throwIllegalArgument(Ljava/lang/String;)V	rejected
+throwIllegalState()V	rejected
+throwIllegalState(Ljava/lang/String;)V	rejected
+checkExpressionValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V	rejected
+checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V	modeled
+checkReturnedValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V	rejected
+checkReturnedValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V	rejected
+checkFieldIsNotNull(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V	rejected
+checkFieldIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V	rejected
+checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V	rejected
+checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V	modeled
+throwParameterIsNullIAE(Ljava/lang/String;)V	rejected
+throwParameterIsNullNPE(Ljava/lang/String;)V	rejected
+createParameterIsNullExceptionMessage(Ljava/lang/String;)Ljava/lang/String;	rejected
+compare(JJ)I	rejected
+compare(II)I	task2
+areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z	rejected
+areEqual(Ljava/lang/Double;Ljava/lang/Double;)Z	rejected
+areEqual(Ljava/lang/Double;D)Z	rejected
+areEqual(DLjava/lang/Double;)Z	rejected
+areEqual(Ljava/lang/Float;Ljava/lang/Float;)Z	rejected
+areEqual(Ljava/lang/Float;F)Z	rejected
+areEqual(FLjava/lang/Float;)Z	rejected
+throwUndefinedForReified()V	rejected
+throwUndefinedForReified(Ljava/lang/String;)V	rejected
+reifiedOperationMarker(ILjava/lang/String;)V	rejected
+reifiedOperationMarker(ILjava/lang/String;Ljava/lang/String;)V	rejected
+needClassReification()V	rejected
+needClassReification(Ljava/lang/String;)V	rejected
+checkHasClass(Ljava/lang/String;)V	rejected
+checkHasClass(Ljava/lang/String;Ljava/lang/String;)V	rejected
+sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;	rejected
+sanitizeStackTrace(Ljava/lang/Throwable;Ljava/lang/String;)Ljava/lang/Throwable;	rejected

@@ -1,0 +1,12 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+@@ -118,7 +118,7 @@
+
+     private static boolean target(Code code, int branch, LabelNode label, Set<Integer> targets) {
+         int t = code.position(label);
+-        if (t <= branch || t >= code.size()) {
++        if (t < 0 || t >= code.size()) {
+             return false;
+         }
+         targets.add(t);

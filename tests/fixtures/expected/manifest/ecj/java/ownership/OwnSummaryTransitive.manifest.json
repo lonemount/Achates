@@ -1,0 +1,37 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "63ce51c42e829a7f3b8fcf18607ab81b9387f320c50ad0da47db7df429247795",
+  "methods": [
+    {
+      "id": "ownership.OwnSummaryTransitive#callWrapSame([II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":30}
+      ]
+    },
+    {
+      "id": "ownership.OwnSummaryTransitive#copy([I[II)V",
+      "lean": "ownership.OwnSummaryTransitive.copy",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnSummaryTransitive#wrapCopy([I[II)V",
+      "lean": "ownership.OwnSummaryTransitive.wrapCopy",
+      "status": "ACCEPTED",
+      "reads": ["x","y"],
+      "writes": ["x"],
+      "returns": {"kind":"void","updated":["x"]},
+      "assumes": ["nonnull(x)","nonnull(y)","unshared(x)","unshared(y)","disjoint(x, y)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryTransitive#copy([I[II)V"],
+      "hazards": []
+    }
+  ]
+}

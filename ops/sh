@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Run a command, or an interactive shell, in the agent image.
+#
+# Usage: ops/sh [-t <task-id>] [-C <dir>] [--as claude|codex|ops] [-d <name>] [command [args ...]]
+#   -t <task-id>   run in wt/<task-id> (created from main if missing)
+#   -C <dir>       run in <dir> (default: the main checkout)
+#   --as <home>    home volume: claude or codex for their logins; default ops
+#   -d <name>      run in the background; its log is: ops/logs <name>
+source "$(dirname "$0")/lib.sh"
+
+usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+dir="$REPO" as=ops detach="" task=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -t) task="${2:?}"; valid_task "$task"; ensure_worktree "$task"; dir="$(wt_path "$task")"; shift 2 ;;
+    -C) dir="$(cd "${2:?}" && pwd)"; shift 2 ;;
+    --as) as="${2:?}"; shift 2 ;;
+    -d) detach="${2:?}"; valid_task "$detach"; shift 2 ;;
+    -h|--help) usage ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+done
+case "$as" in claude|codex|ops) ;; *) die "--as takes claude, codex or ops" ;; esac
+case "$dir/" in "$REPO"/*) ;; *) die "$dir is not inside $REPO" ;; esac
+[ $# -gt 0 ] || set -- bash
+
+set_run_args "$as" "$dir" "achates-${task:-${detach:-sh}}-sh-$(date +%H%M%S)-$RANDOM"
+# Put the repository's bin/ (the achates launcher) on PATH, then run the command.
+wrap=(bash -c 'top="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"; export PATH="$top/bin:$PATH"; exec "$@"' achates-sh)
+
+if [ -n "$detach" ]; then
+  log="$LOG_ROOT/$detach/$(stamp)-sh.log"; mkdir -p "$(dirname "$log")"
+  printf '== %s · %s · %s\n' "$(date '+%F %T')" "$dir" "$*" >"$log"
+  setsid nohup docker "${RUN_ARGS[@]}" "$IMAGE" "${wrap[@]}" "$@" >>"$log" 2>&1 </dev/null &
+  note "running in the background · ops/logs $detach -f"
+  exit 0
+fi
+if [ -t 0 ] && [ -t 1 ]; then RUN_ARGS+=(-it); elif [ ! -t 0 ]; then RUN_ARGS+=(-i); fi
+exec docker "${RUN_ARGS[@]}" "$IMAGE" "${wrap[@]}" "$@"

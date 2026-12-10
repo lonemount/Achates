@@ -1,0 +1,555 @@
+{
+ "schema": "achates-ir/0.1",
+ "methods": [
+  {
+   "id": "u.T#<init>(I)V",
+   "compiler": "javac",
+   "params": [
+    {
+     "name": "this",
+     "type": "Lu/T;",
+     "nullable": false,
+     "unsigned": false
+    },
+    {
+     "name": "v",
+     "type": "I",
+     "nullable": false,
+     "unsigned": false
+    }
+   ],
+   "ret": {
+    "type": "V",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [],
+   "body": [
+    {
+     "k": "check.nonnull",
+     "place": {
+      "k": "local",
+      "name": "this"
+     },
+     "line": 4
+    },
+    {
+     "k": "store",
+     "place": {
+      "k": "field",
+      "base": {
+       "k": "local",
+       "name": "this"
+      },
+      "class": "u.T",
+      "name": "v"
+     },
+     "value": {
+      "k": "load",
+      "place": {
+       "k": "local",
+       "name": "v"
+      }
+     },
+     "line": 4
+    },
+    {
+     "k": "return",
+     "line": 4
+    }
+   ]
+  },
+  {
+   "id": "u.T#bump(Lu/T;I)V",
+   "compiler": "javac",
+   "params": [
+    {
+     "name": "t",
+     "type": "Lu/T;",
+     "nullable": false,
+     "unsigned": false
+    },
+    {
+     "name": "a",
+     "type": "I",
+     "nullable": false,
+     "unsigned": false
+    }
+   ],
+   "ret": {
+    "type": "V",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [
+    {
+     "name": "s",
+     "type": "I"
+    }
+   ],
+   "body": [
+    {
+     "k": "if",
+     "cond": {
+      "k": "cmp",
+      "op": "icmple",
+      "left": {
+       "k": "load",
+       "place": {
+        "k": "local",
+        "name": "a"
+       }
+      },
+      "right": {
+       "k": "const",
+       "type": "I",
+       "value": "0"
+      }
+     },
+     "then": [
+      {
+       "k": "assign",
+       "local": "s",
+       "value": {
+        "k": "const",
+        "type": "I",
+        "value": "2"
+       },
+       "line": 7
+      }
+     ],
+     "else": [
+      {
+       "k": "assign",
+       "local": "s",
+       "value": {
+        "k": "const",
+        "type": "I",
+        "value": "1"
+       },
+       "line": 6
+      }
+     ],
+     "line": 5
+    },
+    {
+     "k": "check.nonnull",
+     "place": {
+      "k": "local",
+      "name": "t"
+     },
+     "line": 8
+    },
+    {
+     "k": "store",
+     "place": {
+      "k": "field",
+      "base": {
+       "k": "local",
+       "name": "t"
+      },
+      "class": "u.T",
+      "name": "v"
+     },
+     "value": {
+      "k": "load",
+      "place": {
+       "k": "local",
+       "name": "s"
+      }
+     },
+     "line": 8
+    },
+    {
+     "k": "throw",
+     "class": "java.lang.IllegalStateException",
+     "line": 9
+    }
+   ]
+  },
+  {
+   "id": "u.T#find([II)I",
+   "compiler": "javac",
+   "params": [
+    {
+     "name": "a",
+     "type": "[I",
+     "nullable": false,
+     "unsigned": false
+    },
+    {
+     "name": "k",
+     "type": "I",
+     "nullable": false,
+     "unsigned": false
+    }
+   ],
+   "ret": {
+    "type": "I",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [
+    {
+     "name": "i",
+     "type": "I"
+    },
+    {
+     "name": "t1",
+     "type": "I"
+    },
+    {
+     "name": "t2",
+     "type": "I"
+    }
+   ],
+   "body": [
+    {
+     "k": "assign",
+     "local": "i",
+     "value": {
+      "k": "const",
+      "type": "I",
+      "value": "0"
+     },
+     "line": 15
+    },
+    {
+     "k": "loop",
+     "id": 0,
+     "body": [
+      {
+       "k": "check.nonnull",
+       "place": {
+        "k": "local",
+        "name": "a"
+       },
+       "line": 15
+      },
+      {
+       "k": "if",
+       "cond": {
+        "k": "cmp",
+        "op": "icmpge",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "alen",
+         "array": {
+          "k": "local",
+          "name": "a"
+         }
+        }
+       },
+       "then": [
+        {
+         "k": "break",
+         "target": 0
+        }
+       ],
+       "else": [],
+       "line": 15
+      },
+      {
+       "k": "check.nonnull",
+       "place": {
+        "k": "local",
+        "name": "a"
+       },
+       "line": 16
+      },
+      {
+       "k": "check.index",
+       "array": {
+        "k": "local",
+        "name": "a"
+       },
+       "index": {
+        "k": "load",
+        "place": {
+         "k": "local",
+         "name": "i"
+        }
+       },
+       "line": 16
+      },
+      {
+       "k": "assign",
+       "local": "t1",
+       "value": {
+        "k": "load",
+        "place": {
+         "k": "elem",
+         "array": {
+          "k": "local",
+          "name": "a"
+         },
+         "index": {
+          "k": "load",
+          "place": {
+           "k": "local",
+           "name": "i"
+          }
+         }
+        }
+       },
+       "line": 16
+      },
+      {
+       "k": "if",
+       "cond": {
+        "k": "cmp",
+        "op": "icmpne",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "t1"
+         }
+        },
+        "right": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "k"
+         }
+        }
+       },
+       "then": [],
+       "else": [
+        {
+         "k": "return",
+         "value": {
+          "k": "load",
+          "place": {
+           "k": "local",
+           "name": "i"
+          }
+         },
+         "line": 16
+        }
+       ],
+       "line": 16
+      },
+      {
+       "k": "check.nonnull",
+       "place": {
+        "k": "local",
+        "name": "a"
+       },
+       "line": 17
+      },
+      {
+       "k": "check.index",
+       "array": {
+        "k": "local",
+        "name": "a"
+       },
+       "index": {
+        "k": "load",
+        "place": {
+         "k": "local",
+         "name": "i"
+        }
+       },
+       "line": 17
+      },
+      {
+       "k": "assign",
+       "local": "t2",
+       "value": {
+        "k": "load",
+        "place": {
+         "k": "elem",
+         "array": {
+          "k": "local",
+          "name": "a"
+         },
+         "index": {
+          "k": "load",
+          "place": {
+           "k": "local",
+           "name": "i"
+          }
+         }
+        }
+       },
+       "line": 17
+      },
+      {
+       "k": "if",
+       "cond": {
+        "k": "cmp",
+        "op": "icmpge",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "t2"
+         }
+        },
+        "right": {
+         "k": "const",
+         "type": "I",
+         "value": "0"
+        }
+       },
+       "then": [],
+       "else": [
+        {
+         "k": "throw",
+         "class": "java.lang.IllegalArgumentException",
+         "line": 17
+        }
+       ],
+       "line": 17
+      },
+      {
+       "k": "assign",
+       "local": "i",
+       "value": {
+        "k": "binop",
+        "op": "iadd",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "const",
+         "type": "I",
+         "value": "1"
+        }
+       },
+       "line": 15
+      }
+     ]
+    },
+    {
+     "k": "return",
+     "value": {
+      "k": "const",
+      "type": "I",
+      "value": "-1"
+     },
+     "line": 19
+    }
+   ]
+  },
+  {
+   "id": "u.T#spin(I)V",
+   "compiler": "javac",
+   "params": [
+    {
+     "name": "n",
+     "type": "I",
+     "nullable": false,
+     "unsigned": false
+    }
+   ],
+   "ret": {
+    "type": "V",
+    "nullable": false,
+    "unsigned": false
+   },
+   "locals": [
+    {
+     "name": "i",
+     "type": "I"
+    }
+   ],
+   "body": [
+    {
+     "k": "assign",
+     "local": "i",
+     "value": {
+      "k": "const",
+      "type": "I",
+      "value": "0"
+     },
+     "line": 11
+    },
+    {
+     "k": "loop",
+     "id": 0,
+     "body": [
+      {
+       "k": "if",
+       "cond": {
+        "k": "cmp",
+        "op": "icmpgt",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "n"
+         }
+        }
+       },
+       "then": [
+        {
+         "k": "throw",
+         "class": "java.lang.IllegalArgumentException",
+         "line": 12
+        }
+       ],
+       "else": [],
+       "line": 12
+      },
+      {
+       "k": "assign",
+       "local": "i",
+       "value": {
+        "k": "binop",
+        "op": "iadd",
+        "left": {
+         "k": "load",
+         "place": {
+          "k": "local",
+          "name": "i"
+         }
+        },
+        "right": {
+         "k": "const",
+         "type": "I",
+         "value": "1"
+        }
+       },
+       "line": 13
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "name": "u.T",
+   "kind": "final",
+   "super": "java.lang.Object",
+   "fields": [
+    {
+     "name": "v",
+     "type": "I",
+     "final": false,
+     "nullable": false,
+     "unsigned": false
+    }
+   ]
+  }
+ ]
+}

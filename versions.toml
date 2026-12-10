@@ -1,0 +1,32 @@
+# Pinned versions: decision D0 (docs/decisions.md), 2026-09-30. `make bootstrap` checks these.
+# Change a pin only with a new decision entry. gradle/wrapper, gradle/libs.versions.toml and lean/lean-toolchain must match.
+[java]
+jdk = "21.0.12.1+1"        # `java -version` prints "Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)"; also produces the ground truth
+vendor = "Temurin"
+# M6-P1, round 8; recompute from the checkout root (builds the class path first):
+# ./gradlew -q :frontend:cli:installDist && java -cp 'frontend/cli/build/install/achates/lib/*' achates.verify.JdkImage /opt/java/openjdk
+image = "f1926dd87b4beb18eb3c966d6055d1f720842679ea335348f3f606884902c90e"
+[gradle]
+version = "8.10"           # via the wrapper
+distribution_sha256 = "5b9c5eb3f9fc2c94abaea57d90bd78747ca117ddbbf96c859d3741181a12bf2a"   # gradle-8.10-bin.zip
+[lean]
+toolchain = "leanprover/lean4:v4.34.1"   # newest stable on 2026-09-30; has partial_fixpoint and bv_decide; core only
+[asm]
+version = "9.10.1"         # org.ow2.asm: asm, asm-tree, asm-analysis, asm-util
+[ecj]
+version = "3.46.100"       # org.eclipse.jdt:ecj, the batch compiler jar (needs Java 17+)
+[kotlin]
+kotlinc = "2.4.20"         # kotlin-compiler-2.4.20.zip (GitHub release) = org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.20
+metadata_jvm = "2.4.20"    # org.jetbrains.kotlin:kotlin-metadata-jvm
+[aeneas]                   # M9 only: pinned when M9 starts (D0); make bootstrap skips this table until then
+commit = "deferred-M9"
+lean_toolchain = "deferred-M9"
+[spdx]                     # M4-T8a (decision "M4-T8a"): the SPDX License List the license matcher reads; the files are frontend/license/src/main/resources/spdx/
+license_list = "3.29.0"
+tag = "v3.29.0"            # the tag of both repositories below
+license_list_data_commit = "31ba1a50e5397e00a304dbadc76531740e89ee48"   # github.com/spdx/license-list-data, template/ and text/ of the seven licenses of docs/promise/licenses.md section 1
+license_list_xml_commit = "b1dbeb5c8bca21af860a90e187f71d60b84a7a40"    # github.com/spdx/license-list-XML, equivalentwords.txt
+[sv_benchmarks]            # M4-T8b (decision "M4-T8b"): the SV-Benchmarks checkout that `achates adapt` reads; scripts/fetch-sv-benchmarks.sh makes it
+url = "https://gitlab.com/sosy-lab/benchmarking/sv-benchmarks"
+commit = "4722a2aeea224f89669edb1d4eba8a9bb8324f4c"   # main on 2026-10-05, "Merge branch 'locked-creation-race-challenges' into 'main'"
+sets = "jbmc-regression, jpf-regression, algorithms"   # the sets of java/ that M4 mines (tests/fixtures/CATALOG.md section 7)

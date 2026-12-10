@@ -1,0 +1,26 @@
+# M6-T1a step 0: the CLI install gives kotlinc (K2JVMCompiler, the fixture flags), the pinned ASM and kotlin-stdlib jars and
+# `achates extract` / `check`. The Facts checks read the metadata with the pinned kotlin-metadata-jvm: the jar from the install's
+# lib (M6-T1b puts it there) or ACHATES_KOTLIN_METADATA_JAR; without it they are skipped, and run.sh says so.
+# M12-T2d (2026-11-12): `cli`, no longer `cli loaded`. bin/achates now starts `extract` in an environment built from nothing
+# (LANG, TZ, JAVA_HOME), so the gate's class-loading trace (JAVA_OPTS) does not reach the JVMs of this set's `bin/achates extract`
+# runs: a world cut by the set's own trace lacks the classes they load (review/M5-T10b-port, README.md, "M12-T2d").
+cli
+
+# Text round 1 (tools/inventory.py): the inventory of docs/ownership.md 6.2 against the parts on record (F1).
+path docs/ownership.md
+
+# The files tools/inventory.py opens: every path that expected/nullable-parts.txt lists (first column; the file says the format).
+# Gate red of 2026-10-18 (STATUS.md, "Failures under triage", M6-T1a-gate-triage): without these lines the gate's selected tree
+# lacks them and every pinned part prints MISSING. A part added to nullable-parts.txt under a new path adds its `path` line here.
+path tests/fixtures/kotlin/ownership/OwnNullFieldSetter.kt
+path tests/fixtures/kotlin/ownership/OwnNullReturn.kt
+path tests/fixtures/review/M3-T1a/Intrinsics.kt
+path tests/fixtures/review/M3-T1c/Kt.kt
+path tests/fixtures/review/M3-T4b/Arrs.kt
+path tests/fixtures/review/M3-T6/tools/probes/KtAlias.kt
+path tests/fixtures/review/M4-T3a/ValueInitLeak.kt
+path tests/fixtures/review/M4-T3a/ValueInitOrder.kt
+path tests/fixtures/review/M4/KAccepts.kt
+path tests/fixtures/review/M4/KRejects.kt
+path tests/fixtures/review/M5-F3a/expected/plant.tsv
+path tests/fixtures/review/M5-T2a/expected/probes.txt

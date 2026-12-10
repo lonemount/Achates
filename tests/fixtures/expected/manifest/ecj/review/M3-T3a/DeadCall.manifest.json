@@ -1,0 +1,90 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "7197ec47914b681f810a69df8ce29d5b75797165a1a585a3ff95be542b147fa0",
+  "methods": [
+    {
+      "id": "review.DeadCall#afterNpe(I)I",
+      "lean": "review.DeadCall.afterNpe",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.DeadCall#bad(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadCall#afterNpeGood(I)I",
+      "lean": "review.DeadCall.afterNpeGood",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.DeadCall#good(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadCall#bad(I)I",
+      "lean": "review.DeadCall.bad",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadCall#callerOfDead(I)I",
+      "lean": "review.DeadCall.callerOfDead",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.DeadCall#afterNpe(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadCall#deadArmCall([II)I",
+      "lean": "review.DeadCall.deadArmCall",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.DeadCall#bad(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadCall#good(I)I",
+      "lean": "review.DeadCall.good",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.DeadCall#liveCall(I)I",
+      "lean": "review.DeadCall.liveCall",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.DeadCall#good(I)I"],
+      "hazards": []
+    }
+  ]
+}

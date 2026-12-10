@@ -1,0 +1,32 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..8b30bc96a 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -149,7 +149,8 @@ def methodName (types : Environment) (m : Method) : IO Name := do
+       refuse m.id "manifest.lean" "manifest names must omit _root_"
+     return name
+ 
+-def checkMethod (l : Layout) (types imported : Environment) (m : Method) (fn : Name) : IO Unit := do
++def checkMethod (l : Layout) (types imported : Environment) (m : Method) (fn : Name)
++    (stated : String) : IO Unit := do
+   let name := fn ++ `tv
+   let some ci := imported.checked.get.find? name
+     | refuse m.id "theorem.missing" s!"expected {name}"
+@@ -166,7 +167,7 @@ def checkMethod (l : Layout) (types imported : Environment) (m : Method) (fn : N
+     unless types.contains n do
+       refuse m.id "instance.constant" s!"{n} is outside the reconstructed library environment"
+   let expected := mkAppN (mkConst ``Sem.tv) #[fci.type, mkConst (l.mod `Ir ++ `doc),
+-    toExpr m.id, inst, mkConst fn,
++    toExpr stated, inst, mkConst fn,
+     listExpr (mkConst ``Nat) (m.writes.map natExpr),
+     listExpr (mkConst ``Sem.Word) (m.words.map wordExpr)]
+   unless Expr.equal ci.type expected do
+@@ -281,7 +282,7 @@ def validateTerms (l : Layout) (types : Environment) (methods : Array Method)
+     if !(imported.checked.get.find? (fn ++ `tv)).isSome && uncovered.contains m.id then
+       skipped := skipped.push m.id
+     else
+-      checkMethod l types imported m fn
++      checkMethod l types imported m fn methods[0]!.id
+       validated := validated.push m.id
+       validatedNames := validatedNames.insert (fn ++ `tv)
+   for (n, ci) in moduleConstants imported (l.mod `Tv) l.origins do

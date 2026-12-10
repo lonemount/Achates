@@ -1,0 +1,61 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.StaticSameNameTypes#lengths()I",
+      "compiler": "assembler",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"[J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.SnPair","name":"T","type":"[I"}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"}},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"static","class":"spec.SnPair","name":"T","type":"[J"}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"t2"}},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"alen","array":{"k":"local","name":"t1"}},"right":{"k":"binop","op":"imul","left":{"k":"alen","array":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"10"}}}}
+      ]
+    },
+    {
+      "id": "spec.StaticSameNameTypes#readInts(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.SnPair","name":"T","type":"[I"}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"}},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"p0"}}}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}}}
+      ]
+    },
+    {
+      "id": "spec.StaticSameNameTypes#readLongs(I)J",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[J"},
+        {"name":"t2","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"static","class":"spec.SnPair","name":"T","type":"[J"}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"}},
+        {"k":"check.index","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"t1"},"index":{"k":"load","place":{"k":"local","name":"p0"}}}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}}}
+      ]
+    }
+  ],
+  "constants": [{"class":"spec.SnPair","name":"T","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["10","20"]}]},{"class":"spec.SnPair","name":"T","type":"[J","root":0,"arrays":[{"id":0,"type":"[J","elements":["1000","2000","3000"]}]}]
+}

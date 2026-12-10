@@ -1,0 +1,58 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "00aeab26a58c5c6395366b7b17099cec2fe9ebc9be1a12c0c720275be8f454ab",
+  "methods": [
+    {
+      "id": "review.FieldRules#both(Lreview/Shadow;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Shadow;"}
+      ]
+    },
+    {
+      "id": "review.FieldRules#finalInCtor()I",
+      "lean": "review.FieldRules.finalInCtor",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Fin#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.FieldRules#readInner(Lreview/FieldRules$Inner;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"getfield","at":1,"line":49}
+      ]
+    },
+    {
+      "id": "review.FieldRules#viaStatic()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"MUTABLE_STATIC","at":0,"line":57}
+      ]
+    },
+    {
+      "id": "review.FieldRules#writeInner(Lreview/FieldRules$Inner;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"putfield","at":2,"line":53}
+      ]
+    },
+    {
+      "id": "review.Fin#<init>(I)V",
+      "lean": "review.Fin.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

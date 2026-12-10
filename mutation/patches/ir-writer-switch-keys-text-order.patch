@@ -1,0 +1,22 @@
+diff --git a/frontend/ir/src/main/java/achates/ir/IrWriter.java b/frontend/ir/src/main/java/achates/ir/IrWriter.java
+index 0a75aff..06f9072 100644
+--- a/frontend/ir/src/main/java/achates/ir/IrWriter.java
++++ b/frontend/ir/src/main/java/achates/ir/IrWriter.java
+@@ -205,11 +205,14 @@ public final class IrWriter {
+                 node(sb, w.selector());
+                 sb.append(",\n");
+                 key(sb, depth + 1, "cases");
+-                expanded(sb, depth + 1, w.cases(), (b, c, dd) -> {
++                expanded(sb, depth + 1, w.cases().stream()
++                        .sorted(java.util.Comparator.comparing(c -> c.keys().stream().map(String::valueOf).sorted().findFirst().orElseThrow()))
++                        .toList(), (b, c, dd) -> {
+                     b.append("{\n");
+                     key(b, dd + 1, "keys").append('[');
+-                    for (int k = 0; k < c.keys().size(); k++) {
+-                        b.append(k == 0 ? "" : ",").append('"').append(c.keys().get(k)).append('"');
++                    List<String> keys = c.keys().stream().map(String::valueOf).sorted().toList();
++                    for (int k = 0; k < keys.size(); k++) {
++                        b.append(k == 0 ? "" : ",").append('"').append(keys.get(k)).append('"');
+                     }
+                     b.append("],\n");
+                     key(b, dd + 1, "body");

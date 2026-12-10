@@ -1,0 +1,165 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "53ff6169d2f6a76c915c4e997b94d40dad0e2d5ebe087c1a784a9cbf84fc2139",
+  "methods": [
+    {
+      "id": "review.ABox#<init>([I[I)V",
+      "lean": "review.ABox.new",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"fresh","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ABox#fill([I)V",
+      "lean": "review.ABox.fill",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["this","a"],
+      "returns": {"kind":"void","updated":["this","a"]},
+      "assumes": ["nonnull(this)","nonnull(a)","unshared(this)","unshared(a)","disjoint(this, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ANode#ping(Lreview/ANode;I)V",
+      "lean": "review.ANode.ping",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["o"],
+      "returns": {"kind":"void","updated":["o"]},
+      "assumes": ["nonnull(this)","nonnull(o)","unshared(this)","unshared(o)","disjoint(this, o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.ANode#pong(Lreview/ANode;I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.ANode#pong(Lreview/ANode;I)V",
+      "lean": "review.ANode.pong",
+      "status": "ACCEPTED",
+      "reads": ["o"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","nonnull(o)","unshared(this)","unshared(o)","disjoint(this, o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.ANode#ping(Lreview/ANode;I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.ShareArgs#argAssign(Lreview/ABox;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":72}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#callW([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":76}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#copy([I[I)V",
+      "lean": "review.ShareArgs.copy",
+      "status": "ACCEPTED",
+      "reads": ["a","c"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(c)","unshared(a)","unshared(c)","disjoint(a, c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ShareArgs#ctorArgs([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":79}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#deep(Lreview/ACell;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":73}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#freshTwice()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":78}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#pingSelf(Lreview/ANode;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":77}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#sameRowVar(Lreview/ACell;II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":74}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#sameTwo(Lreview/AOuter;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":75}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#selfFill(Lreview/ABox;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":71}
+      ]
+    },
+    {
+      "id": "review.ShareArgs#twoLevels(Lreview/AOuter;Lreview/AOuter;)V",
+      "lean": "review.ShareArgs.twoLevels",
+      "status": "ACCEPTED",
+      "reads": ["o","p"],
+      "writes": ["o"],
+      "returns": {"kind":"void","updated":["o"]},
+      "assumes": ["nonnull(o)","nonnull(p)","unshared(o)","unshared(p)","disjoint(o, p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ShareArgs#wEv([I[II)V",
+      "lean": "review.ShareArgs.wEv",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a","b"],
+      "returns": {"kind":"void","updated":["a","b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.ShareArgs#wOd([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.ShareArgs#wOd([I[II)V",
+      "lean": "review.ShareArgs.wOd",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a","b"],
+      "returns": {"kind":"void","updated":["a","b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.ShareArgs#wEv([I[II)V"],
+      "hazards": []
+    }
+  ]
+}

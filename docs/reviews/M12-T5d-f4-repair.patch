@@ -1,0 +1,131 @@
+--- a/lean/AchatesProof/Tv/ReadIndex.lean
++++ b/lean/AchatesProof/Tv/ReadIndex.lean
+@@ -55,14 +55,50 @@
+       simp only [selectRows, List.filter_cons] at ih ⊢
+       split <;> simp_all
+ 
+-theorem selectRows_index {α : Type} (rows relevant : List (String × List α))
+-    (active : List String) (filtered : List (String × List α))
++/-- The rows whose character-list key is active: the rows the String test keeps. -/
++def pickRows {α : Type} : List (String × List α) → List (List Char) → List (List Char) → List (String × List α)
++  | row :: rows, key :: keys, chars =>
++    if chars.contains key then row :: pickRows rows keys chars else pickRows rows keys chars
++  | _, _, _ => []
++
++theorem contains_ofList (chars : List (List Char)) (key : List Char) :
++    (chars.map String.ofList).contains (String.ofList key) = chars.contains key := by
++  induction chars with
++  | nil => rfl
++  | cons head tail ih =>
++    simp only [List.map_cons, List.contains_cons, ih]
++    congr 1
++    apply Bool.eq_iff_iff.mpr
++    simp only [beq_iff_eq]
++    exact ⟨fun same => String.ofList_injective same, fun same => congrArg String.ofList same⟩
++
++theorem filter_keys {α : Type} (rows : List (String × List α)) (keys chars : List (List Char))
++    (active : List String) (indexed : rows.map Prod.fst = keys.map String.ofList)
++    (encoding : active = chars.map String.ofList) :
++    rows.filter (fun e => active.contains e.1) = pickRows rows keys chars := by
++  subst encoding
++  induction rows generalizing keys with
++  | nil => cases keys <;> rfl
++  | cons row rows ih =>
++    cases keys with
++    | nil => simp at indexed
++    | cons key keys =>
++      simp only [List.map_cons, List.cons.injEq] at indexed
++      simp only [List.filter_cons, pickRows, indexed.1, contains_ofList, ih keys indexed.2]
++
++/-- One selection: the non-empty rows and their ids as character lists are
++named once for the document; the active ids are compared as character lists,
++never as Strings, and no term carries a copy of the rows. -/
++theorem selectRows_keys {α : Type} (rows relevant : List (String × List α))
++    (keys chars : List (List Char)) (active : List String) (filtered : List (String × List α))
+     (nonempty : rows.filter (fun e => !e.2.isEmpty) = relevant)
+-    (selected : relevant.filter (fun e => active.contains e.1) = filtered) :
++    (indexed : relevant.map Prod.fst = keys.map String.ofList)
++    (encoding : active = chars.map String.ofList)
++    (picked : pickRows relevant keys chars = filtered) :
+     selectRows rows active = filtered.flatMap Prod.snd := by
+   rw [selectRows_nonempty, nonempty]
+   unfold selectRows
+-  rw [selected]
++  rw [filter_keys relevant keys chars active indexed encoding, picked]
+ 
+ def activationStep (edges : List (String × List String)) (active : List String) : List String :=
+   (active ++ (edges.filter (fun e => active.contains e.1)).flatMap Prod.snd).eraseDups
+@@ -160,23 +196,61 @@
+   remember query value proof
+   return (value,proof)
+ 
+-/-- One reduction over the named index, with no suffix or tail in the
+-proof term. Only the selected rows enter the filter's literal result. -/
+-private def selected (rows active : Expr) : MetaM (Expr × Expr) := do
+-  let query ← mkAppM ``Sem.Tv.selectRows #[rows,active]
+-  if let some result ← ClosedMetadata.find? results query then return result
++private structure Keyed where
++  relevant : Expr
++  nonempty : Expr
++  rows : Array (String × Expr)
++  keys : Expr
++  indexed : Expr
++
++private initialize keyed : EnvExtension (ClosedMetadata.Cache Keyed) ←
++  ClosedMetadata.register Keyed
++
++private def charsType : Expr := mkApp (mkConst ``List [Level.zero]) (mkConst ``Char)
++
++private def literal (e : Expr) : MetaM String := do
++  let .lit (.strVal text) ← withTransparency .all <| whnf e | throwError "expected a literal method id"
++  return text
++
++/-- The non-empty rows of a named index and their ids as character lists,
++named and checked once for the document. -/
++private def keys (rows : Expr) : MetaM Keyed := do
++  if let some result ← ClosedMetadata.find? keyed rows then return result
+   let rowType := (← inferType rows).appArg!
+   let keep ← withLocalDeclD `row rowType fun row => do
+     let values ← mkAppM ``Prod.snd #[row]
+     mkLambdaFVars #[row] (← mkAppM ``Bool.not #[← mkAppM ``List.isEmpty #[values]])
+   let (relevant,nonempty) ← indexed (← mkAppM ``List.filter #[keep,rows])
+-  let predicate ← withLocalDeclD `row rowType fun row => do
+-    let id ← mkAppM ``Prod.fst #[row]
+-    mkLambdaFVars #[row] (← mkAppM ``List.contains #[active,id])
+-  let filter ← mkAppM ``List.filter #[predicate,relevant]
+-  let filtered ← normalized filter
+-  let checked ← DocumentFacts.equation filter filtered
+-  let reduced ← mkAppM ``Sem.Tv.selectRows_index #[rows,relevant,active,filtered,nonempty,checked]
++  let mut items := #[]
++  for row in ← elements relevant do
++    let row ← withTransparency .all <| whnf row
++    unless row.isAppOfArity ``Prod.mk 4 do throwError "expected an indexed row"
++    items := items.push (← literal row.getAppArgs[2]!,row)
++  let keys ← DocumentFacts.namedValue (← mkListLit charsType (items.toList.map fun item => toExpr item.1.toList))
++  let first ← withLocalDeclD `row rowType fun row => do
++    mkLambdaFVars #[row] (← mkAppM ``Prod.fst #[row])
++  let indexed ← DocumentFacts.equation (← mkAppM ``List.map #[first,relevant])
++    (← mkAppM ``List.map #[mkConst ``String.ofList,keys])
++  let result := {relevant,nonempty,rows := items,keys,indexed}
++  ClosedMetadata.remember keyed rows result
++  return result
++
++/-- One reduction over the named rows and their named character-list ids.
++The elaborator chooses the selected rows from the literals; the kernel checks
++the choice by comparing character lists, never Strings. -/
++private def selected (rows active : Expr) : MetaM (Expr × Expr) := do
++  let query ← mkAppM ``Sem.Tv.selectRows #[rows,active]
++  if let some result ← ClosedMetadata.find? results query then return result
++  let rowType := (← inferType rows).appArg!
++  let table ← keys rows
++  let names ← (← elements active).mapM literal
++  let chars ← mkListLit charsType (names.map fun name => toExpr name.toList)
++  let encoding ← DocumentFacts.equation active (← mkAppM ``List.map #[mkConst ``String.ofList,chars])
++  let kept := table.rows.toList.filter fun row => names.contains row.1
++  let filtered ← mkListLit rowType (kept.map (·.2))
++  let picked ← DocumentFacts.equation (← mkAppM ``Sem.Tv.pickRows #[table.relevant,table.keys,chars]) filtered
++  let reduced ← mkAppM ``Sem.Tv.selectRows_keys
++    #[rows,table.relevant,table.keys,chars,active,filtered,table.nonempty,table.indexed,encoding,picked]
+   let rhs := (← inferType reduced).getAppArgs[2]!
+   let result ← normalized rhs
+   let proof ← DocumentFacts.proof (← mkEqTrans reduced (← DocumentFacts.equation rhs result))

@@ -1,0 +1,24 @@
+# M6-F7: tools/reading7.py reads the three AllStatic fixtures' headers and their IR, manifest, evidence and Lean goldens; check 2 copies
+# the listings (tools/listings7.py twins) and the IR, manifest and Lean goldens into a scratch root with a copy of versions.toml and
+# lean/lean-toolchain and runs the CLI there (`fixtures build --root`, `fixtures golden --root`); tools/Link7.java loads the class files
+# of the three (build/fixtures, which a declared fixture brings into the proof's copy) and of the near misses on the JVM; check 4 runs the
+# CLI (`fixtures build --root`, `extract --closure`, `check`) on the near misses that tools/listings7.py writes from the three listings
+# into a scratch root. --deep runs `evidence` on the twins (with the checkout's lean/), `fixtures golden --no-cache` and `evidence`.
+cli
+path versions.toml
+path lean/lean-toolchain
+fixture tests/fixtures/java/spec/AllStaticLink.asm
+output ir assembler tests/fixtures/java/spec/AllStaticLink.asm
+output manifest assembler tests/fixtures/java/spec/AllStaticLink.asm
+output lean assembler tests/fixtures/java/spec/AllStaticLink.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/AllStaticLink.evidence.json
+fixture tests/fixtures/java/spec/AllStaticNew.asm
+output ir assembler tests/fixtures/java/spec/AllStaticNew.asm
+output manifest assembler tests/fixtures/java/spec/AllStaticNew.asm
+output lean assembler tests/fixtures/java/spec/AllStaticNew.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/AllStaticNew.evidence.json
+fixture tests/fixtures/java/spec/AllStaticField.asm
+output ir assembler tests/fixtures/java/spec/AllStaticField.asm
+output manifest assembler tests/fixtures/java/spec/AllStaticField.asm
+output lean assembler tests/fixtures/java/spec/AllStaticField.asm
+path tests/fixtures/expected/evidence/assembler/java/spec/AllStaticField.evidence.json

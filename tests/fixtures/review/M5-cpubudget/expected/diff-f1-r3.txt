@@ -1,0 +1,126 @@
+# M5-cpubudget-f1, reviewer step round 3 (2026-10-10, on the builder's b966ef87): a record, not a pin.
+# run.sh as committed with this round (check 6's unbound and check 10's capunbound run the branch's supervisor as the t0 tier).
+
+## 1. run.sh on the branch (b966ef87): all checks pass. Host load 19 to 36 during the run; 3m52s wall, 19.9 user + 6.9 sys s.
+== 0. the supervisor compiles
+== 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+   (a) a helper that ignores TERM and reaps the children it forks; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 1 of 2)
+   | total ok wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 2 of 2)
+   | total ok wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   (c) the helper of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=<s> limit=2 C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=--supervisor-test host-load=<load>
+== 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+   | total ok wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   orphaned when the tier's bash exits with no verdict (round 2: the walk must signal it, not try to reap it)
+   | total FAILED, no verdict wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+== 3. guard: the same process with its main thread kept
+   | total ok wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   | total FAILED, no verdict wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+== 4. a process whose name is not UTF-8 (D3, round 2): the walk must not drop a process by its name
+   (a) sleep run by a name of 14 ASCII bytes and an e-acute, cut by the kernel to 15 bytes; processes_end ends it
+   | total ok wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   (b) a process that names itself with a Latin-1 byte; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   (c) the process of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=<s> limit=2 C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=--supervisor-test host-load=<load>
+== 5. guard (round 3): a name that imitates the stat's fields; the walk must read them after the last ')'
+   (a) a process named 'm5cb) Z 1 '; processes_end ends it
+   | total ok wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+   (b) the same process; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=<s> limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=<load>
+== 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+   | foreground: total FAILED, wall-clock limit wall=<s> limit=15 C=0.8 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | pipeline: total FAILED, wall-clock limit wall=<s> limit=15 C=0.9 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | wait: total FAILED, wall-clock limit wall=<s> limit=15 C=0.8 f=1.19 judged=0.6 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | return: total FAILED, wall-clock limit wall=<s> limit=15 C=0.8 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | substitution: total FAILED, wall-clock limit wall=<s> limit=15 C=0.9 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | poll: total FAILED, wall-clock limit wall=<s> limit=15 C=1.0 f=1.19 judged=0.8 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | stopped: total FAILED, wall-clock limit wall=<s> limit=15 C=1.1 f=1.19 judged=0.9 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | unbound: total FAILED, no verdict wall=<s> limit=180 C=0.6 f=1.19 judged=0.5 Q=200000/100000 S=1200.0 tier=t0 host-load=<load>
+== 7. the normal end (TL2): the whole output of a tier with constant readings, against main's (expected/normal-main.txt)
+== 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+   | probe                                        FAILED                -        -        -
+   | total FAILED, no verdict wall=<s> limit=2 C=0.1 f=1.00 judged=0.1 Q=200000/100000 S=0.0 tier=--supervisor-test host-load=<load>
+   (b) the processes check fails (a bash between the supervisor and gate.sh); the tier ends with no verdict
+   | processes                                    FAILED                -        -        -
+   | total FAILED, no verdict wall=<s> limit=15 C=0.2 f=1.00 judged=0.2 Q=200000/100000 S=0.0 tier=--supervisor-test host-load=<load>
+   (c) the same, with gate.sh t0: run_tier ends the tier
+   | processes                                    FAILED                -        -        -
+   | total FAILED wall=<s> budget=60 limit=180.0 C=0.2 f=1.00 judged=0.2 Q=200000/100000 S=120.0
+== 9. F2 (TL2): the real gate.sh t0, whose committed quiet CPU of the probe is not a number
+   | probe                                        FAILED                -        -        -
+   | total FAILED wall=<s> budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=200000/100000 S=120.0
+   | probe                                        FAILED                -        -        -
+   | total FAILED wall=<s> budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=200000/100000 S=120.0
+== 10. F3 (round 2): a capped set that ended uncollected, at an abnormal end; the committed quiet CPU 2^63, which probe_check accepts
+   gate.sh's probe_check accepts 'probe quiet cpu<TAB>9223372036854775808<TAB>b70e669c16374321'
+   | caplimit: review fixtures: M5-T2a                      ok                  0.0   1798.8      0.0     1.00      0.0             -
+   | caplimit: total FAILED, wall-clock limit wall=<s> limit=15 C=1.0 f=1.00 judged=1.0 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | capunbound: review fixtures: M5-T2a                      ok                  0.6   1799.0      0.0     1.00      0.0             -
+   | capunbound: total FAILED, no verdict wall=<s> limit=180 C=0.7 f=1.00 judged=0.7 Q=200000/100000 S=1200.0 tier=t0 host-load=<load>
+M5-cpubudget review: all checks pass
+
+
+## 2. run.sh --fixed: all checks pass (tools/fixed.py writes b966ef87's supervisor unchanged: cmp equal). 2m57s wall, 25.7 user + 11.0 sys s.
+== 0. the supervisor compiles
+== 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+== 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+== 3. guard: the same process with its main thread kept
+== 4. a process whose name is not UTF-8 (D3, round 2): the walk must not drop a process by its name
+== 5. guard (round 3): a name that imitates the stat's fields; the walk must read them after the last ')'
+== 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+   | unbound: total FAILED, no verdict wall=<s> limit=180 C=0.6 f=1.19 judged=0.5 Q=200000/100000 S=1200.0 tier=t0 host-load=<load>
+== 7. the normal end (TL2): the whole output of a tier with constant readings, against main's (expected/normal-main.txt)
+== 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+== 9. F2 (TL2): the real gate.sh t0, whose committed quiet CPU of the probe is not a number
+== 10. F3 (round 2): a capped set that ended uncollected, at an abnormal end; the committed quiet CPU 2^63, which probe_check accepts
+   | caplimit: review fixtures: M5-T2a                      ok                  0.0   1798.9      0.0     1.00      0.0             -
+   | caplimit: total FAILED, wall-clock limit wall=<s> limit=15 C=1.0 f=1.00 judged=1.0 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=<load>
+   | capunbound: review fixtures: M5-T2a                      ok                  0.0   1796.8      0.0     1.00      0.0             -
+   | capunbound: total FAILED, no verdict wall=<s> limit=180 C=0.6 f=1.00 judged=0.6 Q=200000/100000 S=1200.0 tier=t0 host-load=<load>
+M5-cpubudget review: all checks pass
+
+## 3. Power of check 10 (unchanged in substance, capunbound now on t0): run.sh with root = a scratch copy of b74249ba's scripts/
+##    (tests/ symlinked). Checks 0 to 9 pass; check 10 FAILED, 8 lines, both modes.
+== 10. F3 (round 2): a capped set that ended uncollected, at an abnormal end; the committed quiet CPU 2^63, which probe_check accepts
+   | caplimit: Exception in thread "main" java.lang.NumberFormatException: For input string: "9223372036854775808"
+   FAIL 10 (caplimit): no total line 'FAILED, wall-clock limit' with the host's load (exit 1)
+   FAIL 10 (caplimit): no total line by T_0 + L + G = 30 s
+   FAIL 10 (caplimit): 'review fixtures: M5-T2a' has 0 rows in the table (wanted 1)
+   FAIL 10 (caplimit): errors in the output: Exception in thread "main" java.lang.NumberFormatException: For input string: "9223372036854775808"|	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)|
+   | capunbound: Exception in thread "main" java.lang.NumberFormatException: For input string: "9223372036854775808"
+   FAIL 10 (capunbound): no total line 'FAILED, no verdict' with the host's load (exit 1)
+   FAIL 10 (capunbound): no total line by T_0 + L + G = 195 s
+   FAIL 10 (capunbound): 'review fixtures: M5-T2a' has 0 rows in the table (wanted 1)
+   FAIL 10 (capunbound): errors other than the planted unbound variable: tools/limit.sh: line 147: m5cb_unset_variable: unbound variable|Exception in thread "main" jav
+M5-cpubudget review: 8 check(s) FAILED
+
+## 4. Power of check 6 (unbound, now on t0): run.sh with root = a scratch copy of main's scripts/ (7f4bc4eb). 125 FAIL lines:
+      3 10 (caplimit)
+      2 10 (capunbound)
+     14 6 (foreground)
+     17 6 (pipeline)
+     18 6 (poll)
+      1 6 (return)
+     17 6 (stopped)
+     17 6 (substitution)
+     17 6 (unbound)
+     17 6 (wait)
+      1 8
+      1 8 (b)
+   FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=2.0 limit=180 C=unavailable f=unavailable Q=unavailable S=unavailable tier=t0
+   FAIL 6 (unbound): 'install the achates command' has 0 rows in the table (wanted 1)
+   FAIL 6 (unbound): 'achates fixtures lint' has 0 rows in the table (wanted 1)
+
+## 5. Probe (not a check): the real gate.sh t0 in a copy whose quiet CPU is 2^64 (18446744073709551616), which probe_check accepts
+##    and bash's arithmetic reads as 0. The boundary reading divides by 0: bash drops the rest of the prelude's if (shift 2 too),
+##    the dispatcher exits on usage, and the supervisor prints the table and 'FAILED, no verdict' (META's quiet: the fallback 0).
+scripts/gate-budget.sh: line 156: ms * 1000 / q : division by 0 (error token is "q ")
+usage: scripts/gate.sh t0|gate|deep|--self-test|--budgets|--prove-t0-key|--prove-gradle-lock|--prove-keys|--prove-reads [set...]
+
+tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
+Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=200000 100000
+total FAILED, no verdict wall=6.4 limit=180 C=2.2 f=1.00 judged=2.2 Q=200000/100000 S=120.0 tier=t0 host-load=12.24

@@ -1,0 +1,17 @@
+diff --git a/frontend/ir/src/main/java/achates/ir/IrValidator.java b/frontend/ir/src/main/java/achates/ir/IrValidator.java
+index 79cb764..90cd9fb 100644
+--- a/frontend/ir/src/main/java/achates/ir/IrValidator.java
++++ b/frontend/ir/src/main/java/achates/ir/IrValidator.java
+@@ -2064,7 +2064,11 @@ public final class IrValidator {
+                 if (isCheck.test(s)) {
+                     return;
+                 }
+-                for (String w : writes(s)) {
++                Set<String> touched = new HashSet<>(writes(s));
++                if (rule.equals("V-DIV-1")) {
++                    reads(s, touched);
++                }
++                for (String w : touched) {
+                     if (reads.contains(w)) {
+                         err(rule, p, what + " is not guarded: statement " + j + " of its array assigns \"" + w + "\", which the check read, after the check");
+                         return;

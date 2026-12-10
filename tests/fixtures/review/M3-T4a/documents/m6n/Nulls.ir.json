@@ -1,0 +1,193 @@
+{
+  "schema": "achates-ir/0.1",
+  "classes": [
+    {
+      "name": "r.A",
+      "kind": "final",
+      "super": "r.M",
+      "fields": []
+    },
+    {
+      "name": "r.B",
+      "kind": "final",
+      "super": "r.S",
+      "fields": []
+    },
+    {
+      "name": "r.H",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "final": false,
+          "nullable": true,
+          "unsigned": false
+        }
+      ]
+    },
+    {
+      "name": "r.M",
+      "kind": "abstract",
+      "super": "r.S",
+      "fields": [],
+      "sealed": true,
+      "permitted": [
+        "r.A"
+      ]
+    },
+    {
+      "name": "r.S",
+      "kind": "abstract",
+      "super": "java.lang.Object",
+      "fields": [],
+      "sealed": true,
+      "permitted": [
+        "r.M",
+        "r.B"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "r.C#id(Lr/S;)I",
+      "compiler": "kotlinc",
+      "params": [
+        {
+          "name": "s",
+          "type": "Lr/S;",
+          "nullable": true,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "return",
+          "value": {
+            "k": "const",
+            "type": "I",
+            "value": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.E#nul()Lr/S;",
+      "compiler": "kotlinc",
+      "params": [],
+      "ret": {
+        "type": "Lr/S;",
+        "nullable": true,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "return",
+          "value": {
+            "k": "const",
+            "type": "Lr/A;",
+            "value": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.E#nulArg()I",
+      "compiler": "kotlinc",
+      "params": [],
+      "ret": {
+        "type": "I",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [
+        {
+          "name": "t",
+          "type": "I"
+        }
+      ],
+      "body": [
+        {
+          "k": "assign",
+          "local": "t",
+          "value": {
+            "k": "call",
+            "target": "r.C#id(Lr/S;)I",
+            "args": [
+              {
+                "k": "const",
+                "type": "Lr/A;",
+                "value": "null"
+              }
+            ]
+          }
+        },
+        {
+          "k": "return",
+          "value": {
+            "k": "load",
+            "place": {
+              "k": "local",
+              "name": "t"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.E#nulPut(Lr/H;)V",
+      "compiler": "kotlinc",
+      "params": [
+        {
+          "name": "h",
+          "type": "Lr/H;",
+          "nullable": false,
+          "unsigned": false
+        }
+      ],
+      "ret": {
+        "type": "V",
+        "nullable": false,
+        "unsigned": false
+      },
+      "locals": [],
+      "body": [
+        {
+          "k": "check.nonnull",
+          "place": {
+            "k": "local",
+            "name": "h"
+          }
+        },
+        {
+          "k": "store",
+          "place": {
+            "k": "field",
+            "base": {
+              "k": "local",
+              "name": "h"
+            },
+            "class": "r.H",
+            "name": "s"
+          },
+          "value": {
+            "k": "const",
+            "type": "Lr/A;",
+            "value": "null"
+          }
+        },
+        {
+          "k": "return"
+        }
+      ]
+    }
+  ]
+}

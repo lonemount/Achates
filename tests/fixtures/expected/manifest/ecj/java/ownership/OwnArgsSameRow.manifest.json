@@ -1,0 +1,44 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "c2bf0ec6ca714b16a747be483c764cda05b29256f41e054ab322c07197724ddc",
+  "methods": [
+    {
+      "id": "ownership.OwnArgsSameRow#mix([I[I)V",
+      "lean": "ownership.OwnArgsSameRow.mix",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a","b"],
+      "returns": {"kind":"void","updated":["a","b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsSameRow#rowsDiffer([[I)V",
+      "lean": "ownership.OwnArgsSameRow.rowsDiffer",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsSameRow#mix([I[I)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsSameRow#sameRow([[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":40}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsSameRow#sameRowVar([[III)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":42}
+      ]
+    }
+  ]
+}

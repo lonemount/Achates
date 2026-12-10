@@ -1,0 +1,331 @@
+C1-host-probe: review/M5-cpubudget, checks 6 and 7 plant the quiet CPU they were written for (reviewer, 2026-10-15).
+A record, not a pin (README, "C1-host-probe"). Host: cores 16-19 (cpuset 16-19, nproc 4, cpu.max 400000 100000), the slow cores;
+TMPDIR and ACHATES_CACHE under /var/tmp/rv-c1hp; nothing else of the project running. Branch C1-host-probe at c5099f18 plus this
+change; its scripts/gate-costs.tsv line `probe quiet cpu<TAB>847<TAB>b70e669c16374321` (NEW's, ed1ae158).
+
+== 1. The pin expected/normal-main-847.txt
+oracle.sh <scripts rev> <limit.sh rev | wt> <quiet ms> <out> (a scratch driver; run.sh's tier_run for `normal`, tier deep): the files
+copy_root copies, taken from <rev> (review-loaded.sh where it exists), <rev>'s scripts/GateSupervisor.java compiled, the tsv line
+planted as `probe quiet cpu<TAB><quiet ms><TAB><gate-probe.sh --hash in the copy>`, the output without `Terminated` lines.
+  3f825762 + limit.sh of a6a5d575 (the round that pinned normal-main.txt), 1906  == expected/normal-main.txt (cmp)
+  3f825762 + this round's limit.sh,                                          1906  == expected/normal-main.txt (cmp)
+  3f825762 + limit.sh of a6a5d575,                                            847  -> expected/normal-main-847.txt
+  3f825762 + this round's limit.sh, 847; HEAD (c5099f18) + this limit.sh, 847       == expected/normal-main-847.txt (cmp)
+  HEAD + this limit.sh, 1906                                                        == expected/normal-main.txt (cmp)
+diff expected/normal-main.txt expected/normal-main-847.txt:
+  28c28
+  < review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     1.19      1.0         0/0ms
+  ---
+  > review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     2.70      0.4         0/0ms
+  35,38c35,38
+  < probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+  <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+  <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+  < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+  ---
+  > probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
+  >   at    700.0  took   0.0  cpu   2.2  factor 2.70
+  >   at    700.0  took   0.0  cpu   2.2  factor 2.70
+  > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=2.70 judged=11.1 Q=4/1 S=2400.0 (wall over the budget)
+By hand (gate.sh's integer arithmetic, truncated; secs() and factor() print truncated digits):
+  1906: factor 2287000/1906 = 1199 -> 1.19; M5-T2a judged 1234000/1199 = 1029 ms -> 1.0; total judged 30000000/1199 = 25020 -> 25.0;
+        quiet CPU 1906000 us -> 1.9
+  847:  factor 2287000/847 = 2700 -> 2.70;  M5-T2a judged 1234000/2700 = 457 ms -> 0.4;   total judged 30000000/2700 = 11111 -> 11.1;
+        quiet CPU 847000 us -> 0.8
+
+== 2. run.sh alone on the branch (tsv 847): exit 0; real 47.266 s, user 21.324 s, sys 12.894 s; nr_throttled 0 before and after;
+load 0.30 before, 1.69 after
+  == 0. the supervisor compiles
+  == 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+     (a) a helper that ignores TERM and reaps the children it forks; the tier's bash exits with no verdict
+     | total FAILED, no verdict wall=5.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.30
+     (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 1 of 2)
+     | total ok wall=5.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.41
+     (b) run 2 of 2 and (c): with --deep
+  == 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+     | total ok wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.41
+     orphaned when the tier's bash exits with no verdict (round 2: the walk must signal it, not try to reap it)
+     | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.41
+  == 3. guard: the same process with its main thread kept
+     | total ok wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.41
+     | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.41
+  == 4. a process whose name is not UTF-8 (D3, round 2): the walk must not drop a process by its name
+     (a) sleep run by a name of 14 ASCII bytes and an e-acute, cut by the kernel to 15 bytes; processes_end ends it
+     | total ok wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.53
+     (b) a process that names itself with a Latin-1 byte; the tier's bash exits with no verdict
+     | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.53
+     (c) the process of (a); the tier hangs past the limit
+     | total FAILED, wall-clock limit wall=2.1 limit=2 C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=--supervisor-test host-load=0.53
+  == 5. guard (round 3): a name that imitates the stat's fields; the walk must read them after the last ')'
+     (a) a process named 'm5cb) Z 1 '; processes_end ends it
+     | total ok wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.53
+     (b) the same process; the tier's bash exits with no verdict
+     | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=0.53
+  == 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+     (checks 6 and 7 (a): a copy whose quiet CPU of the probe is planted at 1906 ms; the root commits 847 ms)
+     (modes pipeline, wait, return, substitution, poll and stopped: with --deep)
+     | foreground: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.5 f=1.19 judged=1.3 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.91
+     | unbound: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=1.19 judged=0.4 Q=4/1 S=2400.0 tier=t0 host-load=1.91
+  == 7. the normal end (TL2): the whole output of a tier with constant readings, against main's at the planted quiet CPU
+     (a) quiet CPU 1906 ms, against expected/normal-main.txt
+     (b) quiet CPU 847 ms, against expected/normal-main-847.txt
+  == 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+     | probe                                        FAILED                -        -        -
+     | total FAILED, no verdict wall=0.1 limit=2 C=0.0 f=1.00 judged=0.0 Q=4/1 S=0.0 tier=--supervisor-test host-load=1.91
+     (b) the processes check fails (a bash between the supervisor and gate.sh); the tier ends with no verdict
+     | processes                                    FAILED                -        -        -
+     | total FAILED, no verdict wall=1.1 limit=15 C=0.5 f=1.00 judged=0.5 Q=4/1 S=0.0 tier=--supervisor-test host-load=1.91
+     (c) the same, with gate.sh t0: run_tier ends the tier
+     | processes                                    FAILED                -        -        -
+     | total FAILED wall=1.0 budget=60 limit=180.0 C=0.4 f=1.00 judged=0.4 Q=4/1 S=240.0
+  == 9. F2 (TL2): the real gate.sh t0, whose committed quiet CPU of the probe is not a number
+     | probe                                        FAILED                -        -        -
+     | total FAILED wall=0.0 budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=4/1 S=240.0
+     | probe                                        FAILED                -        -        -
+     | total FAILED wall=0.0 budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=4/1 S=240.0
+  == 10. F3 (round 2): a capped set that ended uncollected, at an abnormal end; the committed quiet CPU 2^63, which probe_check accepts
+     gate.sh's probe_check accepts 'probe quiet cpu<TAB>9223372036854775808<TAB>b70e669c16374321'
+     (mode caplimit: with --deep)
+     | capunbound: review fixtures: M5-T2a                      ok                  0.0   1799.6      0.0     1.00      0.0             -
+     | capunbound: total FAILED, no verdict wall=0.6 limit=180 C=0.6 f=1.00 judged=0.6 Q=4/1 S=2400.0 tier=t0 host-load=1.84
+  == 11 to 14 (M5-cpubudget-f3): the supervisor reaps what it adopts at the sample after it ends (tools/reap.sh)
+  == 11. Z1, Z4 (a): no zombie of the supervisor a second after 1,500 orphans (and late, twice-reparented ones) have ended
+     | total ok wall=4.0 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=1.84
+     | census lag 139 ms (from the end of the last orphan until no zombie of the supervisor; - when not within the second)
+     | census 1 supervisor-zombies 0 kept-leaders 1 holder-zombies 5 running 0
+     | census 2 supervisor-zombies 0 kept-leaders 0 holder-zombies 0 running 0
+  == 12. Z2, Z4 (c): the daemon row keeps each daemon's final CPU
+     | row 920000 us, the daemons' own 92 ticks at their end (CLK_TCK 100)
+  == 13. Z1, Z4 (d): the tier's bash is never reaped by the supervisor; its exit code 37 stays (the JDK's waiting thread stopped)
+     | total FAILED, stand-in exit 37 wall=1.1 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=1.69
+     | reaper: process reaper stopped
+     | reaper: the tier's bash stayed a zombie 1 s
+     | reaper: supervisor exit 37
+  == 14. Z4 (e): the tier's bash ends with no verdict, or at the limit, just after it leaves 200 orphans
+     | total FAILED, no verdict wall=0.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=1.69
+     | total FAILED, wall-clock limit wall=2.1 limit=2 C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=--supervisor-test host-load=1.69
+     checks 11 to 14 pass
+  M5-cpubudget review: all checks pass
+
+== 3. run.sh alone on a copy whose tsv line is 1906 (main's line; `git archive HEAD scripts tests/fixtures/review/M5-cpubudget`,
+this set over it, the line's value 847 -> 1906, `cd <copy> && bash tests/fixtures/review/M5-cpubudget/run.sh`): exit 0; real 47.384 s,
+user 21.296 s, sys 13.246 s; nr_throttled 0; load 1.64 before, 1.23 after. Its checks 6 to 7:
+  == 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+     (checks 6 and 7 (a): a copy whose quiet CPU of the probe is planted at 1906 ms; the root commits 1906 ms)
+     (modes pipeline, wait, return, substitution, poll and stopped: with --deep)
+     | foreground: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.6 f=1.19 judged=1.4 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.46
+     | unbound: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=1.19 judged=0.4 Q=4/1 S=2400.0 tier=t0 host-load=1.46
+  == 7. the normal end (TL2): the whole output of a tier with constant readings, against main's at the planted quiet CPU
+     (a) quiet CPU 1906 ms, against expected/normal-main.txt
+     (b) quiet CPU 847 ms, against expected/normal-main-847.txt
+  == 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+  M5-cpubudget review: all checks pass
+
+== 4. Also on the branch: run.sh --deep exit 0 (real 373.1 s, user 53.1, sys 35.4; every check-6 mode at the planted 1906);
+run.sh --fixed exit 0 (46.7 s, 32.8 CPU s); scripts/gate.sh --prove-reads M5-cpubudget: "passes with only what it declares" (50.8 s).
+--deep, check 6:
+  == 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+     (checks 6 and 7 (a): a copy whose quiet CPU of the probe is planted at 1906 ms; the root commits 847 ms)
+     | foreground: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.6 f=1.19 judged=1.3 Q=4/1 S=2400.0 tier=--supervisor-test host-load=3.72
+     | pipeline: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.7 f=1.19 judged=1.4 Q=4/1 S=2400.0 tier=--supervisor-test host-load=3.03
+     | wait: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.7 f=1.19 judged=1.4 Q=4/1 S=2400.0 tier=--supervisor-test host-load=2.72
+     | return: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.6 f=1.19 judged=1.3 Q=4/1 S=2400.0 tier=--supervisor-test host-load=2.39
+     | substitution: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.5 f=1.19 judged=1.2 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.86
+     | poll: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.9 f=1.19 judged=1.6 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.45
+     | stopped: total FAILED, wall-clock limit wall=16.2 limit=15 C=2.1 f=1.19 judged=1.8 Q=4/1 S=2400.0 tier=--supervisor-test host-load=2.80
+     | unbound: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=1.19 judged=0.4 Q=4/1 S=2400.0 tier=t0 host-load=2.80
+  == 7. the normal end (TL2): the whole output of a tier with constant readings, against main's at the planted quiet CPU
+     (a) quiet CPU 1906 ms, against expected/normal-main.txt
+     (b) quiet CPU 847 ms, against expected/normal-main-847.txt
+  == 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+
+== 5. Plants (power). A scratch root: `git archive HEAD scripts tests/fixtures/review/M5-cpubudget`, the tsv line's value set,
+one plant (the text below, exactly once in the file), then `cd <root> && bash <set>/run.sh <root>`. "unrepaired" is HEAD's set
+(c5099f18) on a root whose tsv is 1906, where it passes unplanted (triage's run); "repaired" is this set on a root whose tsv is 847
+(the branch's).
+  P = {
+      # A: the boundary/sampler reading's factor rounded up, not truncated (bash, gate-budget.sh probe_reading)
+      "A-factor-roundup": ("gate-budget.sh", "factor=$(( ms * 1000 / q ))", "factor=$(( (ms * 1000 + q - 1) / q ))"),
+      # B: the supervisor prints a factor rounded, not truncated (Java, GateSupervisor.factor)
+      "B-java-factor-round": ("GateSupervisor.java", "milli / 1000, milli % 1000 / 10)", "milli / 1000, (milli % 1000 + 5) / 10)"),
+      # C: span_start reads the tsv with the default IFS: the label never matches, the META quiet CPU is 0 (bash)
+      "C-meta-ifs": ("gate-budget.sh", "while IFS=$'\\t' read -r label value hash; do", "while read -r label value hash; do"),
+      # D: probe_quiet_line drops the value's last digit (bash: probe_reading, probe_factor_milli, probe_table)
+      "D-quiet-lastdigit": ("gate-budget.sh", "printf '%s %s\\n' \"$cpu\" \"$hash\"; return 0", "printf '%s %s\\n' \"${cpu%?}\" \"$hash\"; return 0"),
+      # E: the supervisor parses the META field before the quiet CPU (the tier's limit)
+      "E-java-meta-field": ("GateSupervisor.java", "try { quiet = number(meta.get(9)); }", "try { quiet = number(meta.get(8)); }"),
+      # F: the quiet CPU of probe_quiet_ms fixed in the code at OLD's 1906 (the line still read, so a missing line still fails)
+      "F-fixed-1906": ("gate-budget.sh", "probe_quiet_ms() { local q h; read -r q h < <(probe_quiet_line) || return 1; printf '%s\\n' \"$q\"; }",
+                       "probe_quiet_ms() { local q h; read -r q h < <(probe_quiet_line) || return 1; printf '%s\\n' 1906; }"),
+      # G: the same, fixed at NEW's 847
+      "G-fixed-847": ("gate-budget.sh", "probe_quiet_ms() { local q h; read -r q h < <(probe_quiet_line) || return 1; printf '%s\\n' \"$q\"; }",
+                      "probe_quiet_ms() { local q h; read -r q h < <(probe_quiet_line) || return 1; printf '%s\\n' 847; }"),
+  }
+-- A-factor-roundup, unrepaired set, tsv 1906: 5 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.7 f=1.20 judged=1.4 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.17
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=1.20 judged=0.4 Q=4/1 S=2400.0 tier=t0 host-load=1.17
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7: the output differs from main's:
+     36,38c36,38
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.20 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+-- A-factor-roundup, repaired set, tsv 847: 5 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.6 f=1.20 judged=1.3 Q=4/1 S=2400.0 tier=--supervisor-test host-load=0.95
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=1.20 judged=0.4 Q=4/1 S=2400.0 tier=t0 host-load=0.95
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7 (a): the output differs from main's at the quiet CPU 1906 (normal-main.txt):
+     36,38c36,38
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.20 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+-- B-java-factor-round, unrepaired set, tsv 1906: 5 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=0.8 f=1.20 judged=0.7 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.88
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=1.20 judged=0.4 Q=4/1 S=2400.0 tier=t0 host-load=1.88
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7: the output differs from main's:
+     36,37c36,37
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+-- B-java-factor-round, repaired set, tsv 847: 5 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.6 f=1.20 judged=1.3 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.32
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=1.20 judged=0.4 Q=4/1 S=2400.0 tier=t0 host-load=1.32
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7 (a): the output differs from main's at the quiet CPU 1906 (normal-main.txt):
+     36,37c36,37
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.20
+-- C-meta-ifs, unrepaired set, tsv 1906: all checks pass
+-- C-meta-ifs, repaired set, tsv 847: all checks pass
+-- D-quiet-lastdigit, unrepaired set, tsv 1906: 5 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.7 f=12.03 judged=0.1 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.12
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=12.03 judged=0.0 Q=4/1 S=2400.0 tier=t0 host-load=1.27
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7: the output differs from main's:
+     28c28
+     < review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     1.19      1.0         0/0ms
+     > review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2    12.03      0.1         0/0ms
+     35,38c35,38
+     < probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+     > probe readings (quiet CPU 0.1): at s, took s, CPU s, factor
+     >   at    700.0  took   0.0  cpu   2.2  factor 12.03
+     >   at    700.0  took   0.0  cpu   2.2  factor 12.03
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=12.03 judged=2.4 Q=4/1 S=2400.0 (wall over the budget)
+-- D-quiet-lastdigit, repaired set, tsv 847: 6 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.6 f=12.03 judged=0.1 Q=4/1 S=2400.0 tier=--supervisor-test host-load=2.54
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=12.03 judged=0.0 Q=4/1 S=2400.0 tier=t0 host-load=2.49
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7 (a): the output differs from main's at the quiet CPU 1906 (normal-main.txt):
+     28c28
+     < review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     1.19      1.0         0/0ms
+     > review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2    12.03      0.1         0/0ms
+     35,38c35,38
+     < probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+     > probe readings (quiet CPU 0.1): at s, took s, CPU s, factor
+     >   at    700.0  took   0.0  cpu   2.2  factor 12.03
+     >   at    700.0  took   0.0  cpu   2.2  factor 12.03
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=12.03 judged=2.4 Q=4/1 S=2400.0 (wall over the budget)
+     FAIL 7 (b): the output differs from main's at the quiet CPU 847 (normal-main-847.txt):
+     28c28
+     < review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     2.70      0.4         0/0ms
+     > review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2    27.22      0.0         0/0ms
+     35,38c35,38
+     < probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
+     <   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     <   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=2.70 judged=11.1 Q=4/1 S=2400.0 (wall over the budget)
+     > probe readings (quiet CPU 0.0): at s, took s, CPU s, factor
+     >   at    700.0  took   0.0  cpu   2.2  factor 27.22
+     >   at    700.0  took   0.0  cpu   2.2  factor 27.22
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=27.22 judged=1.1 Q=4/1 S=2400.0 (wall over the budget)
+-- E-java-meta-field, unrepaired set, tsv 1906: 3 check(s) FAILED
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7: the output differs from main's:
+     35c35
+     < probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+     > probe readings (quiet CPU 1800000.0): at s, took s, CPU s, factor
+-- E-java-meta-field, repaired set, tsv 847: 4 check(s) FAILED
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7 (a): the output differs from main's at the quiet CPU 1906 (normal-main.txt):
+     35c35
+     < probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+     > probe readings (quiet CPU 1800000.0): at s, took s, CPU s, factor
+     FAIL 7 (b): the output differs from main's at the quiet CPU 847 (normal-main-847.txt):
+     35c35
+     < probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
+     > probe readings (quiet CPU 1800000.0): at s, took s, CPU s, factor
+-- F-fixed-1906, unrepaired set, tsv 1906: all checks pass
+-- F-fixed-1906, repaired set, tsv 847: 1 check(s) FAILED
+     FAIL 7 (b): the output differs from main's at the quiet CPU 847 (normal-main-847.txt):
+     28c28
+     < review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     2.70      0.4         0/0ms
+     > review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     1.19      1.0         0/0ms
+     35,38c35,38
+     < probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
+     <   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     <   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=2.70 judged=11.1 Q=4/1 S=2400.0 (wall over the budget)
+     > probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     >   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+-- G-fixed-847, unrepaired set, tsv 1906: 5 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.7 f=2.70 judged=0.6 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.58
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=2.70 judged=0.1 Q=4/1 S=2400.0 tier=t0 host-load=1.58
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7: the output differs from main's:
+     28c28
+     < review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     1.19      1.0         0/0ms
+     > review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     2.70      0.4         0/0ms
+     35,38c35,38
+     < probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+     > probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
+     >   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     >   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=2.70 judged=11.1 Q=4/1 S=2400.0 (wall over the budget)
+-- G-fixed-847, repaired set, tsv 847: 5 check(s) FAILED
+     FAIL 6 (foreground): no total line 'FAILED, wall-clock limit' with the host's load: total FAILED, wall-clock limit wall=15.1 limit=15 C=1.5 f=2.70 judged=0.5 Q=4/1 S=2400.0 tier=--supervisor-test host-load=1.66
+     FAIL 6 (foreground): the probe's reading is not in the table
+     FAIL 6 (unbound): no total line 'FAILED, no verdict' with the host's load: total FAILED, no verdict wall=0.4 limit=180 C=0.5 f=2.70 judged=0.1 Q=4/1 S=2400.0 tier=t0 host-load=1.66
+     FAIL 6 (unbound): the probe's reading is not in the table
+     FAIL 7 (a): the output differs from main's at the quiet CPU 1906 (normal-main.txt):
+     28c28
+     < review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     1.19      1.0         0/0ms
+     > review fixtures: M5-T2a                      ok                  0.0   1100.0      1.2     2.70      0.4         0/0ms
+     35,38c35,38
+     < probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     <   at    700.0  took   0.0  cpu   2.2  factor 1.19
+     < total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=1.19 judged=25.0 Q=4/1 S=2400.0 (wall over the budget)
+     > probe readings (quiet CPU 0.8): at s, took s, CPU s, factor
+     >   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     >   at    700.0  took   0.0  cpu   2.2  factor 2.70
+     > total ok wall=700.0 budget=600 limit=1800.0 C=30.0 f=2.70 judged=11.1 Q=4/1 S=2400.0 (wall over the budget)

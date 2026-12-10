@@ -1,0 +1,52 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -335,5 +335,5 @@
+                     }
+                     Scanned callee = run.get(site.callee());
+-                    achates.ir.JdkModels.Row row = world.objects() && callee == null ? achates.ir.JdkModels.lookup(site.callee()) : null;
++                    achates.ir.JdkModels.Row row = world.objects() && callee == null ? Calls.rangeFillRow(site.callee()) : null;
+                     boolean external = row != null && !site.instance() && !site.itf();
+                     if (external && row.arraycopy()) {
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -861,5 +861,5 @@
+             values.add(args[k].form == Form.NULL ? new Ir.Const(world.irType(parameters[k]).orElse(NULL_TEST_TYPE), NULL_VALUE) : args[k].expr);
+         }
+-        var row = world.objects() && !instance && !insn.itf ? achates.ir.JdkModels.lookup(World.binary(insn.owner) + "#" + insn.name + insn.desc) : null;
++        var row = world.objects() && !instance && !insn.itf ? Calls.rangeFillRow(World.binary(insn.owner) + "#" + insn.name + insn.desc) : null;
+         if (row != null) {
+             Ir.Type copyType = null;
+@@ -890,4 +890,7 @@
+         Ir.Call node = new Ir.Call(target, values, instance ? Optional.of(resolution.dispatch()) : Optional.empty());
+         callsByOffset.put(code.offset[i], node);
++        if (row != null && row.params().size() == 4 && row.id().contains("#fill(")) {
++            node = new Ir.Call(row.id(), List.of(values.get(0), values.get(3)), Optional.empty());
++        }
+         Type returned = Type.getReturnType(insn.desc);
+         if (returned.getSort() == Type.VOID) { // a callee that returns nothing leaves no entry
+diff --git a/frontend/lift/src/main/java/achates/lift/Calls.java b/frontend/lift/src/main/java/achates/lift/Calls.java
+--- a/frontend/lift/src/main/java/achates/lift/Calls.java
++++ b/frontend/lift/src/main/java/achates/lift/Calls.java
+@@ -50,4 +50,20 @@
+     }
+
++    static achates.ir.JdkModels.Row rangeFillRow(String id) {
++        var listed = achates.ir.JdkModels.lookup(id);
++        if (listed != null) return listed;
++        if (!id.startsWith("java.util.Arrays#fill(") || !id.endsWith(")V")) return null;
++        String descriptor = id.substring(id.indexOf('('));
++        Type[] args = Type.getArgumentTypes(descriptor);
++        if (args.length != 4 || args[0].getSort() != Type.ARRAY || args[0].getDimensions() != 1
++                || !args[1].equals(Type.INT_TYPE) || !args[2].equals(Type.INT_TYPE)
++                || !args[0].getDescriptor().substring(1).equals(args[3].getDescriptor())) return null;
++        String canonical = "java.util.Arrays#fill(" + args[0].getDescriptor() + args[3].getDescriptor() + ")V";
++        var row = achates.ir.JdkModels.lookup(canonical);
++        if (row == null) return null;
++        return new achates.ir.JdkModels.Row(row.id(), java.util.List.of(row.params().get(0), achates.ir.Ir.Type.I, achates.ir.Ir.Type.I, row.params().get(1)),
++                row.ret(), row.model(), row.writes(), row.closure());
++    }
++
+     /** The class of the three Kotlin functions that test for {@code null} (L29). */
+     static final String INTRINSICS = "kotlin/jvm/internal/Intrinsics";

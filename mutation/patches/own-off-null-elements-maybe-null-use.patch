@@ -1,0 +1,11 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -308,6 +308,7 @@ final class MethodAnalysis {
+             // failure and not a verdict: the checker gives no manifest rather than a verdict on a binding it does not have.
+             throw new IllegalStateException(method.id() + ": the local " + x + " is used before it is assigned (V-USE-2)");
+         }
++        if (!permitsNull && b.isMaybe() && maybeNullCode.equals("NULL_ELEMENTS")) b = Binding.ref(b.path());
+         if (b.isRef() || b.isNull() || b.isMaybe() && permitsNull) {
+             if (report && !classFlowsOnly) {
+                 facts(a).uses.put(x, b.bound());

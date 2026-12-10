@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.coroutines.jvm.internal.Boxing#boxInt(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupCoroutineKt#plainSuspend(ILkotlin/coroutines/Continuation;)Ljava/lang/Object; at=3 line=24
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.coroutines.jvm.internal.Boxing#boxLong(J)Ljava/lang/Long;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupCoroutineKt#suspendLong(JILkotlin/coroutines/Continuation;)Ljava/lang/Object; at=4 line=26
+-- model: user supplies receiver, types, reads and writes

@@ -1,0 +1,34 @@
+diff --git a/frontend/ir/src/main/java/achates/ir/IrReader.java b/frontend/ir/src/main/java/achates/ir/IrReader.java
+--- a/frontend/ir/src/main/java/achates/ir/IrReader.java
++++ b/frontend/ir/src/main/java/achates/ir/IrReader.java
+@@ -160,15 +160,27 @@
+             case "if" -> new Ir.If(cond(child(o, "cond")), code(arr(o, "then")), code(arr(o, "else")), line);
+             case "switch" -> {
+                 List<Ir.Case> cases = new ArrayList<>();
++                List<Ir.Case> signed = new ArrayList<>();
++                boolean ordered = true;
++                java.util.Set<Integer> seen = new java.util.HashSet<>();
++                Integer previousFirst = null;
+                 for (Node n : arr(o, "cases")) {
+                     Obj c = (Obj) n;
+                     List<Integer> keys = new ArrayList<>();
++                    List<Integer> asWritten = new ArrayList<>();
+                     for (Node k : arr(c, "keys")) {
+-                        keys.add(Integer.parseInt(((Str) k).value()));
++                        asWritten.add(Integer.parseInt(((Str) k).value()));
++                        int key = Integer.parseUnsignedInt(((Str) k).value().replaceFirst("^-", ""));
++                        if (!seen.add(key) || !keys.isEmpty() && key <= keys.get(keys.size() - 1)) ordered = false;
++                        keys.add(key);
+                     }
+-                    cases.add(new Ir.Case(keys, code(arr(c, "body"))));
++                    if (previousFirst != null && !keys.isEmpty() && keys.get(0) <= previousFirst) ordered = false;
++                    if (!keys.isEmpty()) previousFirst = keys.get(0);
++                    List<Ir.Code> body = code(arr(c, "body"));
++                    cases.add(new Ir.Case(keys, body));
++                    signed.add(new Ir.Case(asWritten, body));
+                 }
+-                yield new Ir.Switch(expr(child(o, "selector")), cases, code(arr(o, "default")), line);
++                yield new Ir.Switch(expr(child(o, "selector")), ordered ? cases : signed, code(arr(o, "default")), line);
+             }
+             case "loop" -> new Ir.Loop(integer(o, "id"), code(arr(o, "body")));
+             case "block" -> new Ir.Block(integer(o, "id"), code(arr(o, "body")));

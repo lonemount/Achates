@@ -1,0 +1,97 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "jpf_regression.ExDarkoTrue#<init>()V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Ljpf_regression/ExDarkoTrue;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","line":56}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#boxed(II)V",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":0,"line":75},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#<init>(I)V","at":5,"line":75},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":8,"line":75},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#<init>(I)V","at":13,"line":75},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#equals(Ljava/lang/Object;)Z","at":16,"line":75},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":22,"line":76},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":25,"line":76},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":27,"line":76}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#customBoxed(II)V",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.MyInteger#equals(Ljava/lang/Object;)Z","at":16,"line":81},
+        {"code":"UNSUPPORTED_INSN","detail":"getstatic","at":22,"line":82},
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":25,"line":82},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.io.PrintStream#println(Ljava/lang/String;)V","at":27,"line":82}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#entry(II)V",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExDarkoTrue#unboxed(II)V","at":19,"line":62},
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExDarkoTrue#boxed(II)V","at":31,"line":63},
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExDarkoTrue#customBoxed(II)V","at":43,"line":64}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExDarkoTrue#unboxed(II)V",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":5,"line":69},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":9,"line":69}
+      ]
+    },
+    {
+      "id": "jpf_regression.MyInteger#<init>(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Ljpf_regression/MyInteger;","nullable":false,"unsigned":false},
+        {"name":"value","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":91},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"jpf_regression.MyInteger","name":"value"},"value":{"k":"load","place":{"k":"local","name":"value"}},"line":91},
+        {"k":"return","line":92}
+      ]
+    },
+    {
+      "id": "jpf_regression.MyInteger#equals(Ljava/lang/Object;)Z",
+      "compiler": "ecj",
+      "refused": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
+        {"code":"UNSUPPORTED_INSN","detail":"instanceof","at":8,"line":99}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "jpf_regression.ExDarkoTrue",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": []
+    },
+    {
+      "name": "jpf_regression.MyInteger",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"value","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

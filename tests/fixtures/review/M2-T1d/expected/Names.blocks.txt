@@ -1,0 +1,114 @@
+method review.Names#flips(ZI)I
+params b:Z n:I
+ret I
+locals b_1:I acc:I s0:I s1:I
+block 0 at 0
+  assign b_1 := (ofBool (load b))
+  goto 1
+block 1 at 0 line 52
+  assign acc := (const I 0) line 52
+  goto 2
+block 2 at 2 line 53
+  branch (icmple (load n) (const I 0)) taken 10 fall 3 line 53
+block 3 at 6 line 54
+  branch (icmpne (load b_1) (const I 0)) taken 5 fall 4 line 54
+block 4 at 10 line 54
+  assign s0 := (const I 1) line 54
+  goto 6
+block 5 at 14 line 54
+  assign s0 := (const I 0) line 54
+  goto 6
+block 6 at 15 line 54
+  assign b_1 := (load s0) line 54
+  assign s0 := (load acc) line 55
+  branch (icmpeq (load b_1) (const I 0)) taken 8 fall 7 line 55
+block 7 at 21 line 55
+  assign s1 := (load n) line 55
+  goto 9
+block 8 at 25 line 55
+  assign s1 := (ineg (load n)) line 55
+  goto 9
+block 9 at 27 line 55
+  assign acc := (iadd (load s0) (load s1)) line 55
+  assign n := (iadd (load n) (const I -1)) line 56
+  goto 2
+block 10 at 35 line 58
+  return (load acc) line 58
+  exit
+method review.Names#longTernary(JI)J
+params a:J b:I
+ret J
+locals s0:J
+block 0 at 0 line 36
+  branch (icmple (load b) (const I 0)) taken 2 fall 1 line 36
+block 1 at 4 line 36
+  assign s0 := (ladd (load a) (const J 1)) line 36
+  goto 3
+block 2 at 10 line 36
+  assign s0 := (lmul (load a) (const J 2)) line 36
+  goto 3
+block 3 at 15 line 36
+  return (load s0) line 36
+  exit
+method review.Names#nestedTernary(III)I
+params a:I b:I c:I
+ret I
+locals s0:I
+block 0 at 0 line 40
+  branch (icmple (load a) (load b)) taken 4 fall 1 line 40
+block 1 at 5 line 41
+  branch (icmple (load b) (load c)) taken 3 fall 2 line 41
+block 2 at 10 line 41
+  assign s0 := (load b) line 41
+  goto 7
+block 3 at 14 line 41
+  assign s0 := (load c) line 41
+  goto 7
+block 4 at 18 line 42
+  branch (icmple (load a) (load c)) taken 6 fall 5 line 42
+block 5 at 23 line 43
+  assign s0 := (load a) line 43
+  goto 7
+block 6 at 27 line 44
+  assign s0 := (load c) line 44
+  goto 7
+block 7 at 28 line 40
+  return (load s0) line 40
+  exit
+method review.Names#shortCircuit(II)I
+params a:I b:I
+ret I
+locals s0:I
+block 0 at 0 line 48
+  branch (icmple (load a) (const I 0)) taken 2 fall 1 line 48
+block 1 at 4 line 48
+  branch (icmpgt (load b) (const I 0)) taken 3 fall 2 line 48
+block 2 at 8 line 48
+  branch (icmpne (load a) (load b)) taken 4 fall 3 line 48
+block 3 at 13 line 48
+  assign s0 := (const I 1) line 48
+  goto 5
+block 4 at 17 line 48
+  assign s0 := (const I 0) line 48
+  goto 5
+block 5 at 18 line 48
+  return (load s0) line 48
+  exit
+method review.Names#stackName(II)I
+params s0:I s0_1:I
+ret I
+locals s0_2:I t1:I t1_1:I
+block 0 at 0 line 29
+  branch (icmple (load s0) (load s0_1)) taken 2 fall 1 line 29
+block 1 at 5 line 30
+  assign s0_2 := (isub (load s0) (load s0_1)) line 30
+  goto 3
+block 2 at 11 line 31
+  assign s0_2 := (isub (load s0_1) (load s0)) line 31
+  goto 3
+block 3 at 14 line 31
+  assign t1 := (load s0_2) line 31
+  assign t1_1 := (load t1) line 32
+  assign t1 := (iadd (load t1) (const I 1)) line 32
+  return (iadd (load t1_1) (load t1)) line 32
+  exit

@@ -1,0 +1,32 @@
+checkout <checkout> at f93f81f9; locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; load 1.51 2.21 2.95; 4 cores
+== P21: round 7's search (P20) again
+   identical to round 7's record: 32 lines, 26 calls of run
+== P21: the variable names RunCatalog's source gives a command today, against the classes' names
+   ACHATES_NO_REBUILD: listed by E_D
+   GIT_CONFIG_GLOBAL: listed by E_G
+   GIT_CONFIG_NOSYSTEM: listed by E_G
+== P21: table C's rows, each command with exactly one class, and every class named by a row
+         8 E_D
+         1 E_G
+         4 E_L
+         2 in-JVM:E_L
+         1 row's
+   every command's environment is E_L, E_D or E_G (a stand-in runs in its row's); each class is named
+== P22: row C13's git in E_G exactly (env -i), in a temporary directory of its own
+   (cd <S>/selftest-git && env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null git init -q --template=): exit 0 
+   (cd <S>/selftest-git && env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null git add -- STATUS.md): exit 0 
+   (cd <S>/selftest-git && env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null git -c user.name=Key -c user.email=key@example.invalid -c commit.gpgsign=false commit -qm inputs): exit 0 
+   the config files git reads in E_G: [file:.git/config ]
+   /etc/gitconfig in this image: absent; E_G reads no system or global file whether or not it is
+== P22: L7.java (round 7) in table L's launch: C13's git in E_G (its gitEnv is E_L and the two variables), its javac, f6's launcher check
+   C1 java.class.path=<S>/D/cp user.dir=<S>/D environment=[LANG, LC_ALL, PATH] input=[--add-modules=ALL-DEFAULT] java.home=<jh>
+   C1 ok  the launch is table L's
+   C2 ok  git ls-files: 21168 paths
+   C3 ok  git rev-parse --short HEAD: f93f81f9
+   C12 ok  plant's javac, compiles
+   C12 ok  plant's javac, refuses at a position
+   C13 ok  the self-test's git init, add, commit
+   C13 ok  the self-test's javac
+   C13 ok  f6's launcher check: another class path stops with exit 2
+   L7.java: exit 0 (expected 0)
+== 0 BAD; 2 s; load 1.55 2.21 2.95

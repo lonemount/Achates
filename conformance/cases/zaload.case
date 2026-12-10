@@ -1,0 +1,47 @@
+# zaload: baload on a boolean[]: the element is 0 or 1 as an int.
+# Operands: boolean[] array, index. Order of tests (JVMS 6.5): the reference first (NullPointerException), then the index (ArrayIndexOutOfBoundsException), so null with index -1 is NPE and a real array with index -1 is AIOOBE.
+# Edges: empty array, one element, the extremes of the element type, null; indexes -1, 0, length-1, length, MAX, MIN. The domain is every curated array against every index from -3 to 9 and the ends of int.
+format: achates-conformance/0.1
+op: zaload
+operands: boolean[] int
+edge.0: [] [false] [true] [true,false] [false,true] [true,true,false] [false,false,true,true] [true,false,true,false,true] [true,true,true,true,true,true,true,true] null
+edge.1: 0 -1 1 2 3 4 5 8 9 6 7 -2 -3 2147483647 -2147483648 2147483646 -2147483647 16 255 256
+domain.0: edge
+domain.1: -3..9,-2147483648,-2147483647,2147483647,2147483646
+row: null 0
+row: null -1
+row: null 2147483647
+row: null -2147483648
+row: [] 0
+row: [] -1
+row: [] 2147483647
+row: [] -2147483648
+row: [false] -1
+row: [false] 0
+row: [false] 1
+row: [false] 2
+row: [true,false,true,false,true] -1
+row: [true,false,true,false,true] 0
+row: [true,false,true,false,true] 1
+row: [true,false,true,false,true] 2
+row: [true,false,true,false,true] 3
+row: [true,false,true,false,true] 4
+row: [true,false,true,false,true] 5
+row: [true,false,true,false,true] 6
+row: [true,false,true,false,true] 2147483647
+row: [true,false,true,false,true] -2147483648
+row: [true] 0
+row: [true] -1
+row: [true] 1
+row: [true,false] 0
+row: [true,false] -1
+row: [true,false] 1
+row: [false,true] 0
+row: [false,true] -1
+row: [false,true] 1
+row: [true,true,false] 0
+row: [true,true,false] -1
+row: [true,true,false] 1
+row: [false,false,true,true] 0
+row: [false,false,true,true] -1
+row: [false,false,true,true] 1

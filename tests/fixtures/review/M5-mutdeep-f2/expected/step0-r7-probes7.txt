@@ -1,0 +1,138 @@
+checkout <checkout> at e780f70f; scratch <S>; java.home /opt/java/openjdk; toolchain /cache/elan/toolchains/leanprover--lean4---v4.34.1; locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
+load 7.44 5.51 4.19; 4 cores
+== P20: every process start and tool call (the search behind table C)
+mutation/RunCatalog.java:31:import javax.tools.ToolProvider;
+mutation/RunCatalog.java:1187:    JavaCompiler javac = ToolProvider.getSystemJavaCompiler();
+mutation/RunCatalog.java:2425:      check(f, "the private exception and runner-shadow stand-ins compile", ToolProvider.getSystemJavaCompiler().run(null, null, n
+mutation/RunCatalog.java:3003:    ProcessBuilder pb = new ProcessBuilder(cmd).directory(cwd.toFile()).redirectErrorStream(true);
+frontend/cli/src/main/java/achates/cli/MutateCommand.java:96:            child = new ProcessBuilder(args).directory(repo.toFile()).start();
+calls of RunCatalog.run:
+  238  cwd root  List.of(root.resolve("bin/achates").toString(), "--version"), Map.of(), 600);
+  268  cwd root  List.of(root.resolve("bin/achates").toString(), "fixtures", "build", "--out", root.resolve
+  592  cwd dir.resolve("lean")  targets, Map.of(), 900);
+  945  cwd dir.resolve("lean")  List.of("lake", "build", module), Map.of(), 1800);
+  979  cwd root  cmd, Map.of("ACHATES_NO_REBUILD", "1"), 3600);
+  1024  cwd root  List.of(root.resolve("bin/achates").toString(), "conformance", "--root", dir.toString(), "
+  1072  cwd root  List.of("cp", "-a", root.resolve("lean").toString(), dir.resolve("lean").toString()), Map.
+  1078  cwd root  List.of("cp", "-a", root.resolve("tests/values").toString(), dir.resolve("tests/values").t
+  1129  cwd tree  List.of("git", "apply", "-p1", "--whitespace=nowarn", patch.toString()), Map.of(), 120);
+  1158  cwd root  List.of("cp", "-a", from.toString(), src.toString()), Map.of(), 300);
+  1206  cwd root  List.of("cp", "-a", installed.toString(), install.toString()), Map.of(), 300);
+  1289  cwd root  cmd, Map.of("ACHATES_NO_REBUILD", "1"), 3600);
+  1329  cwd root  cmd, Map.of("ACHATES_NO_REBUILD", "1"), 1800);
+  1584  cwd root  List.of(root.resolve("bin/achates").toString(), "--version"), Map.of(), 600);
+  1589  cwd root  cmd, Map.of("ACHATES_NO_REBUILD", "1"), 1800);
+  1672  cwd dir  List.of("git", "ls-files", "-z", "-co", "--exclude-standard"), Map.of(), 120);
+  1687  cwd root.resolve("lean")  List.of("lake", "--version"), Map.of(), 60);
+  1814  cwd root  List.of("git", "rev-parse", "--short", "HEAD"), Map.of(), 30).out.strip();
+  1903  cwd root  List.of("git", "rev-parse", "--short", "HEAD"), Map.of(), 30);
+  1904  cwd root.resolve("lean")  List.of("lake", "--version"), Map.of(), 60);
+  2315  cwd root  List.of(javaCommand, "--class-path", cp, source, "--self-test"), Map.of(), 60);
+  2583  cwd dir  List.of("git", "init", "-q", "--template="), gitEnv, 60);
+  2596  cwd dir  List.of("git", "add", "--", "STATUS.md", ".gitignore", "corpora"), gitEnv, 60);
+  2598  cwd dir  List.of("git", "-c", "user.name=Key self-test", "-c", "user.email=key@example.invalid",
+  2840  cwd dir.resolve("lean")  List.of("lake", "build", "AchatesExec"), Map.of(), 900);
+  2854  cwd lean  List.of("lake", "env", "lean", module.toString()), Map.of(), 1800);
+== the probe's snapshot and roots (made by cp and chmod here; in f2 by the copy rule of MC5 (a) and (b))
+listed 21161 paths; made in 3 s
+== P18: table C, rows C1 to C3, C12 and C13, from a JVM launched as table L launches RunCatalog (L7.java)
+C1 ok exit 0 (expected 0), 4028 ms: (cd D && env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 /opt/java/openjdk/bin/java --class-path <S>/D/cp <S>/D/L7.java <checkout>)
+     C13 ok  the self-test's javac
+        $ (cd <checkout> && env -i LANG LC_ALL PATH /opt/java/openjdk/bin/java --class-path <T>/nonempty /home/wenye/projects/codetrans/ac
+     C13 ok  f6's launcher check: another class path stops with exit 2
+  C1 java.class.path=<S>/D/cp user.dir=<S>/D environment=[LANG, LC_ALL, PATH] input=[--add-modules=ALL-DEFAULT] java.home=/opt/java/openjdk
+  C1 ok  the launch is table L's
+     $ (cd <checkout> && env -i LANG LC_ALL PATH git ls-files -z -co --exclude-standard) -> exit 0
+  C2 ok  git ls-files: 21161 paths
+     $ (cd <checkout> && env -i LANG LC_ALL PATH git rev-parse --short HEAD) -> exit 0
+  C3 ok  git rev-parse --short HEAD: e780f70f
+     javac getTask [--release, 21, -encoding, UTF-8, -Xlint:all, -Werror] on a source that compiles -> true [] classes in memory [p.A]
+  C12 ok  plant's javac, compiles
+     javac getTask [--release, 21, -encoding, UTF-8, -Xlint:all, -Werror] on a source with an unknown name -> false [ERROR:compiler.err.cant.resolve.location@1] classes in memory []
+  C12 ok  plant's javac, refuses at a position
+     $ (cd <T> && env -i GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM LANG LC_ALL PATH git init -q --template=) -> exit 0
+     $ (cd <T> && env -i GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM LANG LC_ALL PATH git add -- STATUS.md) -> exit 0
+     $ (cd <T> && env -i GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM LANG LC_ALL PATH git -c user.name=Key self-test -c user.email=key@example.invalid -c commit.gpgsign=false commit -qm key inputs) -> exit 0
+  C13 ok  the self-test's git init, add, commit
+     javac run --release 21 -d <T>/out <T>/S.java -> 0
+  C13 ok  the self-test's javac
+     $ (cd <checkout> && env -i LANG LC_ALL PATH /opt/java/openjdk/bin/java --class-path <T>/nonempty <checkout>/mutation/RunCatalog.java --self-test) -> exit 2
+  C13 ok  f6's launcher check: another class path stops with exit 2
+== P18: table C, rows C4 to C11, each with env -i and its row's variables (E_D(o, store) is MC5 (d)'s for owner o)
+-- before round 7, phase A's first command ran the checkout's launcher in table L's environment (F15); that row is gone:
+C4-r6 ok exit 1 (expected 1), 23 ms: (cd <checkout> && env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 <checkout>/bin/achates --version)
+     Please set the JAVA_HOME variable in your environment to match the
+     location of your Java installation.
+     
+C4 ok exit 0 (expected 0), 384 ms: (cd control/root && E_D(control, store) <S>/shared/cli/bin/achates --version)
+     achates 0.1.0
+C5 ok exit 0 (expected 0), 57 ms: (cd shared/tree/lean && E_D(control, store) /cache/elan/toolchains/leanprover--lean4---v4.34.1/bin/lake --version)
+     Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+C6 ok exit 0 (expected 0), 1954 ms: (cd control/root && E_D(control, store) <S>/shared/cli/bin/achates fixtures build --out <S>/shared/fixtures tests/fixtures/java/spec/StaticTableByte.java)
+     built ecj java/spec/StaticTableByte.java: 1 class file(s), 4 judged method(s)
+     compile memo: 0 from the store, 2 compiled
+     2 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+C7 ok exit 0 (expected 0), 13057 ms: (cd control/root/lean && E_D(control, store) lake build AchatesExec conformance)
+     ✔ [38/39] Built Conformance.Main:c.o (2.1s)
+     ✔ [39/39] Built conformance:exe (811ms)
+     Build completed successfully (39 jobs).
+C7 ok exit 0 (expected 0), 4977 ms: (cd control/root/lean && E_D(control, store) lake build AchatesProof.Array)
+     ✔ [19/20] Built AchatesProof.SealedEquations (1.3s)
+     ✔ [20/20] Built AchatesProof.Array (3.6s)
+     Build completed successfully (20 jobs).
+C8 ok exit 0 (expected 0), 380 ms: (cd control/root/lean && E_D(m/equiv-check, store) lake env lean <S>/m/equiv-check/Check.lean)
+     'probe7' does not depend on any axioms
+C9 ok exit 0 (expected 0), 1750 ms: (cd control/root && E_D(control, store) <S>/shared/cli/bin/achates conformance --cases <S>/shared/tree/conformance/cases --ops ishl --profile smoke --jobs 1 --mutation-rows)
+     ishl           pass            60         0        0        0         0        187         43 
+     1 operation(s) run, 0 failed
+     0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 JVM row(s) not run, 0 model row(s) not run; 0 JVM failure(s), 0 model failure(s) stopped batches
+C9 ok exit 0 (expected 0), 6019 ms: (cd control/root && E_D(control, store) <S>/shared/cli/bin/achates diff --method spec.StaticTableByte#at(I)I --profile smoke --built <S>/shared/fixtures --jobs 1 --mutation-rows tests/fixtures/java/spec/StaticTableByte.java)
+     pass              60         0        0        0         0       114         6  spec.StaticTableByte#at(I)I (ecj/java/spec/StaticTableByte)
+     2 method(s) in 2 unit(s): 2 pass, 0 fail, 0 not modeled, 0 error(s); 120 row(s), 0 mismatch(es); 0 memoized
+     0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 model row(s) not run; 0 failure(s) stopped batches
+C9 ok exit 0 (expected 0), 1324 ms: (cd control/root && E_D(control, store) <S>/shared/cli/bin/achates evidence --profile smoke --built <S>/shared/fixtures tests/fixtures/java/spec/StaticTableByte.java)
+     evidence results: 2 equal to tests/fixtures/expected/evidence, 0 differ or are stale or missing, 0 missing (a fixture of M5, listed)
+     evidence: 8 method(s) judged, 8 pass, 0 pending, 0 fail, milestone M5, 8 differential result(s) read
+C10 ok exit 0 (expected 0), 895 ms: (cd control/root && E_D(control, store) <S>/shared/cli/bin/achates fixtures dump --built <S>/shared/fixtures --out <S>/control/dump tests/fixtures/java/spec/StaticTableByte.java)
+     2 document(s), 2 manifest(s), 10 module(s), 0 error(s) written to <S>/control/dump, milestone M5
+C11 ok exit 0 (expected 0), 4 ms: (cd m/lift-icmp-operands-swapped/plant/tree && E_D(m/<id>, store) git apply -p1 --whitespace=nowarn <S>/shared/tree/mutation/patches/lift-icmp-operands-swapped.patch)
+     the plant differs in: frontend/lift/src/main/java/achates/lift/Translator.java; the patch names: frontend/lift/src/main/java/achates/lift/Translator.java
+C9 ok exit 0 (expected 0), 270 ms: (cd control/root && E_D(m/<id>, store) <S>/m/lift-icmp-operands-swapped/plant/cli/bin/achates --version)
+     achates 0.1.0
+C9 ok exit 0 (expected 0), 2171 ms: (cd control/root && E_D(m/<id>, store) <S>/m/lift-icmp-operands-swapped/plant/cli/bin/achates diff --method spec.StaticTableByte#at(I)I --profile smoke --built <S>/shared/fixtures --jobs 1 --mutation-rows --stop-at-first-mismatch tests/fixtures/java/spec/StaticTableByte.java)
+     pass              60         0        0        0         0       220        18  spec.StaticTableByte#at(I)I (ecj/java/spec/StaticTableByte)
+     2 method(s) in 2 unit(s): 2 pass, 0 fail, 0 not modeled, 0 error(s); 120 row(s), 0 mismatch(es); 0 memoized
+     0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 model row(s) not run; 0 failure(s) stopped batches
+     after the rows, control's private home, caches, config, temporary and ELAN_HOME hold: 
+     after the rows, lift-icmp-operands-swapped's private home, caches, config, temporary and ELAN_HOME hold: 
+     after the rows, equiv-check's private home, caches, config, temporary and ELAN_HOME hold: 
+== P19: javac's input family I by rule, in table L's launch (Keys7.java)
+P19 ok exit 0 (expected 0), 863 ms: (cd D && env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 /opt/java/openjdk/bin/java --class-path <S>/D/cp <S>/D/Keys7.java)
+       compiler.warn.source.no.bootclasspath
+       compiler.warn.source.no.system.modules.path
+       compiler.warn.unexpected.archive.file
+  keys: 501 error, 159 warning
+  I: 99 (58 error, 41 warning)
+  W: 48 keys, all keys of the running javac and in I: true
+  N: 17 keys, none in I: true
+  I: compiler.err.addmods.all.module.path.invalid compiler.err.bad.file.name compiler.err.cant.access compiler.err.cant.read.file compiler.err.class.cant.write compiler.err.class.public.should.be.in.file c
+  I: ompiler.err.duplicate.module.on.path compiler.err.error.reading.file compiler.err.error.writing.file compiler.err.file.not.directory compiler.err.file.not.file compiler.err.file.not.found compiler.err
+  I: .file.patched.and.msp compiler.err.file.sb.on.source.or.patch.path.for.module compiler.err.invalid.path compiler.err.io.exception compiler.err.locn.bad.module-info compiler.err.locn.cant.get.module.na
+  I: me.for.jar compiler.err.locn.cant.read.directory compiler.err.locn.cant.read.file compiler.err.locn.invalid.arg.for.xpatch compiler.err.locn.module-info.not.allowed.on.patch.path compiler.err.module.n
+  I: ot.found compiler.err.module.not.found.in.module.source.path compiler.err.module.not.found.on.module.source.path compiler.err.modulesourcepath.must.be.specified.with.dash.m.option compiler.err.multi-m
+  I: odule.outdir.cannot.be.exploded.module compiler.err.multiple.values.for.module.source.path compiler.err.no.output.dir compiler.err.no.source.files compiler.err.no.source.files.classes compiler.err.no.
+  I: zipfs.for.archive compiler.err.not.in.module.on.module.source.path compiler.err.output.dir.must.be.specified.with.dash.m.option compiler.err.package.empty.or.not.found compiler.err.plugin.not.found co
+  I: mpiler.err.preview.feature.disabled.classfile compiler.err.proc.bad.config.file compiler.err.proc.cant.access compiler.err.proc.cant.access.1 compiler.err.proc.cant.create.loader compiler.err.proc.can
+  I: t.find.class compiler.err.proc.cant.load.class compiler.err.proc.messager compiler.err.proc.no.explicit.annotation.processing.requested compiler.err.proc.no.service compiler.err.proc.processor.bad.opt
+  I: ion.name compiler.err.proc.processor.cant.instantiate compiler.err.proc.processor.not.found compiler.err.proc.processor.wrong.type compiler.err.proc.service.problem compiler.err.processorpath.no.proce
+  I: ssormodulepath compiler.err.profile.bootclasspath.conflict compiler.err.release.bootclasspath.conflict compiler.err.repeated.value.for.module.source.path compiler.err.source.cant.overwrite.input.file 
+  I: compiler.err.sourcepath.modulesourcepath.conflict compiler.err.unsupported.release.version compiler.warn.annotation.method.not.found compiler.warn.annotation.method.not.found.reason compiler.warn.auxi
+  I: liary.class.accessed.from.outside.of.its.source.file compiler.warn.big.major.version compiler.warn.dir.path.element.not.directory compiler.warn.dir.path.element.not.found compiler.warn.file.from.futur
+  I: e compiler.warn.future.attr compiler.warn.invalid.archive.file compiler.warn.invalid.path compiler.warn.invalid.utf8.in.classfile compiler.warn.locn.unknown.file.on.module.path compiler.warn.module.fo
+  I: r.option.not.found compiler.warn.module.not.found compiler.warn.outdir.is.in.exploded.module compiler.warn.output.file.clash compiler.warn.package.empty.or.not.found compiler.warn.path.element.not.fou
+  I: nd compiler.warn.preview.feature.use.classfile compiler.warn.proc.annotations.without.processors compiler.warn.proc.duplicate.option.name compiler.warn.proc.duplicate.supported.annotation compiler.war
+  I: n.proc.file.create.last.round compiler.warn.proc.file.reopening compiler.warn.proc.illegal.file.name compiler.warn.proc.malformed.supported.string compiler.warn.proc.messager compiler.warn.proc.packag
+  I: e.does.not.exist compiler.warn.proc.proc-only.requested.no.procs compiler.warn.proc.processor.incompatible.source.version compiler.warn.proc.redundant.types.with.wildcard compiler.warn.proc.suspicious
+  I: .class.name compiler.warn.proc.type.already.exists compiler.warn.proc.type.recreate compiler.warn.proc.unclosed.type.files compiler.warn.proc.unmatched.processor.options compiler.warn.proc.use.implici
+  I: t compiler.warn.proc.use.proc.or.implicit compiler.warn.source.no.bootclasspath compiler.warn.source.no.system.modules.path compiler.warn.unexpected.archive.file 
+== 0 row(s) BAD; 41 s; load 8.84 6.13 4.46

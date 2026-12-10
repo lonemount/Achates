@@ -1,0 +1,14 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupKotlinLambdaKt#applyTwice(Lkotlin/jvm/functions/Function1;I)I at=9 line=23
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Number#intValue()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupKotlinLambdaKt#applyTwice(Lkotlin/jvm/functions/Function1;I)I at=25 line=23
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.jvm.functions.Function1#invoke(Ljava/lang/Object;)Ljava/lang/Object;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupKotlinLambdaKt#applyTwice(Lkotlin/jvm/functions/Function1;I)I at=12 line=23
+-- site: caller=spec.UnsupKotlinLambdaKt#applyTwice(Lkotlin/jvm/functions/Function1;I)I at=17 line=23
+-- model: user supplies receiver, types, reads and writes

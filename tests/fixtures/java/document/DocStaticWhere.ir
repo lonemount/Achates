@@ -1,0 +1,238 @@
+// achates-fixture
+// source: ir-document
+// feature: DocStaticWhere
+// compilers: document
+// milestone: M6
+// method: whereStraight()V
+// verdict: REJECT
+// reason: STATIC_ARRAY_WRITE
+// method: whereIfArm(I)V
+// verdict: REJECT
+// reason: STATIC_ARRAY_WRITE
+// method: whereLoopBody()V
+// verdict: REJECT
+// reason: STATIC_ARRAY_WRITE
+// method: whereSwitchCase(I)V
+// verdict: REJECT
+// reason: STATIC_ARRAY_WRITE
+// method: whereOutline()V
+// verdict: REJECT
+// reason: STATIC_ARRAY_WRITE
+// method: whereNullArm()V
+// verdict: REJECT
+// reason: STATIC_ARRAY_WRITE
+// method: whereDeadArm()V
+// verdict: ACCEPT
+// method: whereAfterNullCheck()V
+// verdict: ACCEPT
+
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "document.DocStaticWhere#whereAfterNullCheck()V",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"x","type":"[I"},
+        {"name":"a","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"x","value":{"k":"const","type":"[I","value":"null"},"line":45},
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":46},
+        {"k":"check.nonnull","place":{"k":"local","name":"x"},"line":47},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":48},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":49},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":50},
+        {"k":"return","line":51}
+      ]
+    },
+    {
+      "id": "document.DocStaticWhere#whereDeadArm()V",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a","type":"[I"},
+        {"name":"x","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":38},
+        {"k":"assign","local":"x","value":{"k":"const","type":"[I","value":"null"},"line":39},
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"notnull","arg":{"k":"load","place":{"k":"local","name":"x"}}},
+          "then": [
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":40},
+            {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":41},
+            {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":42}
+          ],
+          "else": [],
+          "line": 43
+        },
+        {"k":"return","line":44}
+      ]
+    },
+    {
+      "id": "document.DocStaticWhere#whereIfArm(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"c","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":6},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":7},
+            {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":8},
+            {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":9}
+          ],
+          "else": [],
+          "line": 10
+        },
+        {"k":"return","line":11}
+      ]
+    },
+    {
+      "id": "document.DocStaticWhere#whereLoopBody()V",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a","type":"[I"},
+        {"name":"i","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":12},
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":13},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"3"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 14
+            },
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":15},
+            {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":16},
+            {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"load","place":{"k":"local","name":"i"}}},"value":{"k":"const","type":"I","value":"1"},"line":17},
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":18}
+          ]
+        },
+        {"k":"return","line":19}
+      ]
+    },
+    {
+      "id": "document.DocStaticWhere#whereNullArm()V",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a","type":"[I"},
+        {"name":"x","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":31},
+        {"k":"assign","local":"x","value":{"k":"const","type":"[I","value":"null"},"line":32},
+        {
+          "k": "if",
+          "cond": {"k":"nullcmp","op":"isnull","arg":{"k":"load","place":{"k":"local","name":"x"}}},
+          "then": [
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":33},
+            {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":34},
+            {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":35}
+          ],
+          "else": [],
+          "line": 36
+        },
+        {"k":"return","line":37}
+      ]
+    },
+    {
+      "id": "document.DocStaticWhere#whereOutline()V",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":26},
+        {"k":"outlined","outline":0},
+        {"k":"return","line":27}
+      ],
+      "outlines": [
+        {
+          "id": 0,
+          "body": [
+            {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":28},
+            {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":29},
+            {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":30}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "document.DocStaticWhere#whereStraight()V",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":1},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":2},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":3},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":4},
+        {"k":"return","line":5}
+      ]
+    },
+    {
+      "id": "document.DocStaticWhere#whereSwitchCase(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"c","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a","value":{"k":"load","place":{"k":"static","class":"document.Tables","name":"vec1","type":"[I"}},"line":20},
+        {
+          "k": "switch",
+          "selector": {"k":"load","place":{"k":"local","name":"c"}},
+          "cases": [
+            {
+              "keys": ["1"],
+              "body": [
+                {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":21},
+                {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":22},
+                {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":23}
+              ]
+            }
+          ],
+          "default": [],
+          "line": 24
+        },
+        {"k":"return","line":25}
+      ]
+    }
+  ],
+  "constants": [
+    {"class":"document.Tables","name":"vec1","type":"[I","root":0,"arrays":[{"id":0,"type":"[I","elements":["1","2","3","4"]}]}
+  ]
+}

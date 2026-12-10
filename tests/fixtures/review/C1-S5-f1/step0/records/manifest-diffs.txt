@@ -1,0 +1,24 @@
+# own-extracted-constants-word-not-listed, javac/java/spec/StaticTableRead (document byte-equal)
+spec.StaticTableRead#at(I)I
+  control assumes: ['clinit_ok', 'extracted_constants', 'no_stack_overflow', 'no_oom']
+  plant   assumes: ['clinit_ok', 'no_stack_overflow', 'no_oom']
+spec.StaticTableRead#last()I
+  control assumes: ['clinit_ok', 'extracted_constants', 'no_stack_overflow', 'no_oom']
+  plant   assumes: ['clinit_ok', 'no_stack_overflow', 'no_oom']
+spec.StaticTableRead#size()I
+  control assumes: ['clinit_ok', 'extracted_constants', 'no_stack_overflow', 'no_oom']
+  plant   assumes: ['clinit_ok', 'no_stack_overflow', 'no_oom']
+spec.StaticTableRead#sum(I)I
+  control assumes: ['clinit_ok', 'extracted_constants', 'no_stack_overflow', 'no_oom']
+  plant   assumes: ['clinit_ok', 'no_stack_overflow', 'no_oom']
+# own-jdk-externals-list-direct-only, javac/java/spec/JdkArraysCopyOf (document byte-equal), first two entries
+spec.JdkArraysCopyOf#copyEmpty([I)[I
+  control externals: ['java.lang.Math#min(II)I', 'java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V', 'java.util.Arrays#copyOf([II)[I']
+  plant   externals: ['java.util.Arrays#copyOf([II)[I']
+spec.JdkArraysCopyOf#copyEqual([I)[I
+  control externals: ['java.lang.Math#min(II)I', 'java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V', 'java.util.Arrays#copyOf([II)[I']
+  plant   externals: ['java.util.Arrays#copyOf([II)[I']
+# own-extracted-constants-word-not-listed, gen/javac/s1/c0000 (a generated chunk: no golden; document byte-equal), first entry that differs
+gen.G0000#gridSum()J
+  control assumes: ['clinit_ok', 'extracted_constants', 'no_stack_overflow', 'no_oom']
+  plant   assumes: ['clinit_ok', 'no_stack_overflow', 'no_oom']

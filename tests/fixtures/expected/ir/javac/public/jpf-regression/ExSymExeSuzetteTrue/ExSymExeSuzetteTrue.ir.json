@@ -1,0 +1,101 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "jpf_regression.ExSymExeSuzetteTrue#<init>()V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Ljpf_regression/ExSymExeSuzetteTrue;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","line":54}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeSuzetteTrue#entry(I)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.ExSymExeSuzetteTrue#test(II)V","at":24,"line":91}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeSuzetteTrue#method_a(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Ljpf_regression/ExSymExeSuzetteTrue;","nullable":false,"unsigned":false},
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"10"}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":72}
+          ],
+          "else": [],
+          "line": 72
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"y"}},"right":{"k":"const","type":"I","value":"10"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":76}
+          ],
+          "else": [],
+          "line": 74
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"y"}},"line":74}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeSuzetteTrue#method_b(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Ljpf_regression/ExSymExeSuzetteTrue;","nullable":false,"unsigned":false},
+        {"name":"z","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t2","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"z"}},"right":{"k":"const","type":"I","value":"10"}},
+          "then": [
+            {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"local","name":"z"}},"line":82},
+            {"k":"assign","local":"z","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"z"}},"right":{"k":"const","type":"I","value":"-1"}},"line":82},
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":82}
+          ],
+          "else": [],
+          "line": 81
+        },
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"local","name":"z"}},"line":81},
+        {"k":"assign","local":"z","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"z"}},"right":{"k":"const","type":"I","value":"1"}},"line":81},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":81}
+      ]
+    },
+    {
+      "id": "jpf_regression.ExSymExeSuzetteTrue#test(II)V",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":11,"line":60},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":15,"line":60}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "jpf_regression.ExSymExeSuzetteTrue",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": []
+    }
+  ]
+}

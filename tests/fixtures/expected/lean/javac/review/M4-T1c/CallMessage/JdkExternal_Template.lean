@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#lineSeparator()Ljava/lang/String;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.CallMessage#jdk()V at=4 line=33
+-- model: user supplies receiver, types, reads and writes

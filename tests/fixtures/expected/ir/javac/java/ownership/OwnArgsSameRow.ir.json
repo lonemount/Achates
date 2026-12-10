@@ -1,0 +1,103 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnArgsSameRow#mix([I[I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false},
+        {"name":"b","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":33},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":33},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}}},"line":33},
+        {"k":"assign","local":"t","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":33},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":34},
+        {"k":"check.index","array":{"k":"local","name":"b"},"index":{"k":"const","type":"I","value":"0"},"line":34},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"b"},"index":{"k":"const","type":"I","value":"0"}}},"line":34},
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":34},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":34},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"1"}},"line":34},
+        {"k":"check.nonnull","place":{"k":"local","name":"b"},"line":35},
+        {"k":"check.index","array":{"k":"local","name":"b"},"index":{"k":"const","type":"I","value":"0"},"line":35},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"b"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t"}},"right":{"k":"const","type":"I","value":"2"}},"line":35},
+        {"k":"return","line":36}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsSameRow#rowsDiffer([[I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":38},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"},"line":38},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"}}},"line":38},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":38},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"1"},"line":38},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"1"}}},"line":38},
+        {"k":"call","target":"ownership.OwnArgsSameRow#mix([I[I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"t2"}}],"line":38},
+        {"k":"return","line":38}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsSameRow#sameRow([[I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":40},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"},"line":40},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"}}},"line":40},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":40},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"},"line":40},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"}}},"line":40},
+        {"k":"call","target":"ownership.OwnArgsSameRow#mix([I[I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"t2"}}],"line":40},
+        {"k":"return","line":40}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsSameRow#sameRowVar([[III)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false},
+        {"name":"i","type":"I","nullable":false,"unsigned":false},
+        {"name":"j","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"},
+        {"name":"t2","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":42},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}},"line":42},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"i"}}}},"line":42},
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":42},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"j"}},"line":42},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"load","place":{"k":"local","name":"j"}}}},"line":42},
+        {"k":"call","target":"ownership.OwnArgsSameRow#mix([I[I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"t2"}}],"line":42},
+        {"k":"return","line":42}
+      ]
+    }
+  ]
+}

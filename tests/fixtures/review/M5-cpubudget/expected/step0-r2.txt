@@ -1,0 +1,181 @@
+# Reviewer step 0 of M5-cpubudget, round 2 (2026-10-09): the output of probes2.sh in this session. A record, not a pin: it reads the host.
+# Part 1: bash tests/fixtures/review/M5-cpubudget/probes2.sh all   (host load 7 to 17 during it)
+probes2: 2026-10-09T07:21:44Z, host load 15.24 10.45 8.44, quiet CPU 1966 ms, scratch <root>/build/rvcpu2-4007
+q: /proc/self/cgroup '0::/', cpu.max '200000 100000', cpuset.cpus.effective '0-3', cpu.max.burst '0'
+q: B3 as written, the gate (B 600): plain:                    cpus 4 (from '0-3'), S 1200.000000 s, Q 2.000
+q: B3 as written, the gate: OMP_NUM_THREADS=64:               cpus 4 (from '0-3'), S 1200.000000 s, Q 2.000
+q: B3 as written, the gate: an exported nproc function:       cpus 4 (from '0-3'), S 1200.000000 s, Q 2.000
+q: B3 as written, the gate: an nproc first on PATH:           cpus 4 (from '0-3'), S 1200.000000 s, Q 2.000
+q: B3 as written, the gate: under taskset -c 0:               cpus 4 (from '0-3'), S 1200.000000 s, Q 2.000
+q: B3 as written, t0 (B 60):                                  cpus 4 (from '0-3'), S 120.000000 s, Q 2.000
+cores: a JVM that sees 1: CICompilerCount=2 ParallelGCThreads=0 UseG1GC=false UseSerialGC=true 
+cores: a JVM that sees 2: CICompilerCount=2 ParallelGCThreads=2 UseG1GC=true UseSerialGC=false 
+cores: a JVM that sees 4: CICompilerCount=3 ParallelGCThreads=4 UseG1GC=true UseSerialGC=false 
+cores: this container's JVM: CICompilerCount=2 ParallelGCThreads=2 UseG1GC=true UseSerialGC=false ; under taskset -c 0: CICompilerCount=2 ParallelGCThreads=0 UseG1GC=false UseSerialGC=true 
+cores: round 1, none : probe 2208 ms (exit 0), factor 1.123, load 15.81
+cores: round 1, apc1 : probe 2041 ms (exit 0), factor 1.038, load 16.30
+cores: round 1, apc2 : probe 1973 ms (exit 0), factor 1.003, load 16.56
+cores: round 1, apc4 : probe 2144 ms (exit 0), factor 1.090, load 16.20
+cores: round 1, mask0: probe 1841 ms (exit 0), factor 1.000, load 15.46
+cores: round 2, none : probe 2037 ms (exit 0), factor 1.036, load 15.46
+cores: round 2, apc1 : probe 1821 ms (exit 0), factor 1.000, load 14.86
+cores: round 2, apc2 : probe 1859 ms (exit 0), factor 1.000, load 14.86
+cores: round 2, apc4 : probe 2064 ms (exit 0), factor 1.049, load 14.39
+cores: round 2, mask0: probe 1734 ms (exit 0), factor 1.000, load 14.39
+cores: round 3, none : probe 1747 ms (exit 0), factor 1.000, load 14.39
+cores: round 3, apc1 : probe 1744 ms (exit 0), factor 1.000, load 13.48
+cores: round 3, apc2 : probe 1724 ms (exit 0), factor 1.000, load 13.48
+cores: round 3, apc4 : probe 1932 ms (exit 0), factor 1.000, load 13.48
+cores: round 3, mask0: probe 1643 ms (exit 0), factor 1.000, load 13.48
+cores: round 4, none : probe 1726 ms (exit 0), factor 1.000, load 12.64
+cores: round 4, apc1 : probe 1674 ms (exit 0), factor 1.000, load 12.64
+cores: round 4, apc2 : probe 1738 ms (exit 0), factor 1.000, load 12.64
+cores: round 4, apc4 : probe 2103 ms (exit 0), factor 1.069, load 12.64
+cores: round 4, mask0: probe 1678 ms (exit 0), factor 1.000, load 11.95
+cores: round 5, none : probe 1782 ms (exit 0), factor 1.000, load 11.95
+cores: round 5, apc1 : probe 1664 ms (exit 0), factor 1.000, load 11.95
+cores: round 5, apc2 : probe 1795 ms (exit 0), factor 1.000, load 11.95
+cores: round 5, apc4 : probe 1948 ms (exit 0), factor 1.000, load 11.31
+cores: round 5, mask0: probe 1677 ms (exit 0), factor 1.000, load 11.31
+cores: none : 2208 2037 1747 1726 1782 ms; lowest 1726, median 1782, highest 2208; factors against 1966: 1.000 to 1.123
+cores: apc1 : 2041 1821 1744 1674 1664 ms; lowest 1664, median 1744, highest 2041; factors against 1966: 1.000 to 1.038
+cores: apc2 : 1973 1859 1724 1738 1795 ms; lowest 1724, median 1795, highest 1973; factors against 1966: 1.000 to 1.003
+cores: apc4 : 2144 2064 1932 2103 1948 ms; lowest 1932, median 2064, highest 2144; factors against 1966: 1.000 to 1.090
+cores: mask0: 1841 1734 1643 1678 1677 ms; lowest 1643, median 1678, highest 1841; factors against 1966: 1.000 to 1.000
+cores: the highest of the two-core runs (none and N = 2; B7's way of measuring a quiet CPU, in an agent's container): 2208 ms; against it the four-core runs read 1.000 (lowest) and 1.000 (median)
+path: the agent image's PATH starts with <root>/bin (the checkout's bin/), then /cache/elan/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/us
+path: probe_factor_milli (today's, B2 'exactly as for a set') of a 1,900 ms reading: plain PATH 1000, an awk first on PATH 2000
+path: cpu_record (today's; B1's P is read so) of a small loop: plain PATH 164 ms, a sed first on PATH 600000 ms
+path: probe_file_hash (today's: the hash probe_check compares with the quiet CPU's line) after Probe.lean is changed in a copy of the probe:
+path:   plain PATH 71c77f9310318ea3; a bash first on PATH b3cb47e57534f7e5 (the line's: b3cb47e57534f7e5)
+path: probe_cpu_ms with a bash first on PATH: stand-in bash ran: scripts/gate-probe.sh
+benv: round 1, B7's probe, plain:    probe 1742 ms (exit 0), factor 1.000, wall 1107 ms, rest 8 ms against 55 ms (a reading), load 11.31
+benv: round 1, B7's probe, BASH_ENV: probe 2440 ms (exit 0), factor 1.241, wall 1783 ms, rest 11 ms against 89 ms (a reading), load 10.73
+benv: round 2, B7's probe, plain:    probe 1734 ms (exit 0), factor 1.000, wall 1092 ms, rest 21 ms against 54 ms (a reading), load 10.73
+benv: round 2, B7's probe, BASH_ENV: probe 2448 ms (exit 0), factor 1.245, wall 1817 ms, rest 9 ms against 90 ms (a reading), load 10.73
+benv: round 3, B7's probe, plain:    probe 1777 ms (exit 0), factor 1.000, wall 1095 ms, rest 9 ms against 54 ms (a reading), load 10.35
+benv: round 3, B7's probe, BASH_ENV: probe 2534 ms (exit 0), factor 1.288, wall 1901 ms, rest 13 ms against 95 ms (a reading), load 10.35
+benv: plain 1742 1734 1777 ms; with BASH_ENV 2440 2448 2534 ms (lowest 2440, factor 1.241); the rest over each reading: 8 11 21 9 9 13 ms
+orphan:   a step that detaches its work                ok                  0.0      1.9      0.0
+orphan:   total                                        ok                  0.0      2.0
+orphan: today's run_tier and step, budget 2 s (L 6 s under B4, G 15 s): the total line at 0.0 s, C over the tier 23 ms; the step's process 6116 ( 6116 bash /home/wenye/projects/codetrans/achates/wt/M5-cpub...)
+orphan: 22 s after the verdict (past T_0 + L + G = 21 s): the process is still running; the container used 4282 ms after the verdict (the process worked 1.2 million loop rounds after a sleep of 4 s, about 2 CPU s; it sleeps now)
+orphan: a tier under one timeout (3 s, KILL 1 s later) ended with exit 124 at 3.3 s; the process its step left: still running (session 6151)
+orphan: ended by its session id: yes
+elan: ELAN_HOME of the image /cache/elan (on the shared volume: agent -rw-r--r--); toolchains: leanprover--lean4---v4.0.0 leanprover--lean4---v4.34.0 leanprover--lean4---v4.34.1 
+elan: lean under B7's constants, the shared ELAN_HOME: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+elan: the same constants, a copy of ELAN_HOME whose settings.toml overrides <root>/lean to v4.34.0: Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release); the probe's hash b3cb47e57534f7e5
+elan: the same constants, a copy of ELAN_HOME whose settings.toml overrides <root>/lean to v4.0.0: Lean (version 4.0.0, commit ec941735c80d, Release); the probe's hash b3cb47e57534f7e5
+elan: round 1, v4.34.1: the probe's Lean part 515 ms (exit 0), load 7.16
+elan: round 1, v4.34.0: the probe's Lean part 515 ms (exit 0), load 7.16
+elan: round 1, v4.0.0: the probe's Lean part 192 ms (exit 1), load 7.16
+elan: round 2, v4.34.1: the probe's Lean part 512 ms (exit 0), load 7.22
+elan: round 2, v4.34.0: the probe's Lean part 510 ms (exit 0), load 7.22
+elan: round 2, v4.0.0: the probe's Lean part 191 ms (exit 1), load 7.22
+elan: round 3, v4.34.1: the probe's Lean part 510 ms (exit 0), load 7.22
+elan: round 3, v4.34.0: the probe's Lean part 513 ms (exit 0), load 7.22
+elan: round 3, v4.0.0: the probe's Lean part 195 ms (exit 1), load 7.22
+elan: the shared settings.toml unchanged: yes
+rule2: readings used: agent_quiet_max_ms=2208, alone_max_ms=1900, alone_median_ms=1773, benv_min_ms=2440, cpu_max=200000 100000, cpuset=0-3, merge_median_ms=2064, merge_min_ms=1932, rest_ms=21, self_max_ms=3687, self_min_ms=2001
+rule2: Q of this container (B3): cpuset 0-3, cpu.max 200000 100000: S gate 1200.0, S t0 120.0
+rule2 1 (F2): gate, quiet host, R_0 alone (1773 ms), sampler beside the pool (2001 ms), C 1250: FAILED, over budget [C 1250.00, f 1.000, C/f 1250.00, S 1200.0, W 590.0, L 1800, R_end taken]
+rule2 1:   the same with a quiet CPU of 1900 (B7: the highest of the quiet runs), C 1300: FAILED, over budget [C 1300.00, f 1.000, C/f 1300.00, S 1200.0, W 590.0, L 1800, R_end taken]
+rule2 2 (F3): gate, 1100 CPU s quiet then 400 at 1.3, R_0 quiet, every sampler reading 1.3, C 1500: FAILED, over budget (wall over the budget) [C 1500.00, f 1.000, C/f 1500.00, S 1200.0, W 900.0, L 1800, R_end taken]
+rule2 3 (F3): t0 of 150 on a quiet host, R_0 clean, R_end beside four JVMs of the container: FAILED, over budget (wall over the budget) [C 150.00, f 1.000, C/f 150.00, S 120.0, W 95.0, L 180, R_end taken]
+rule2 3:   the same with the four JVMs beside R_0 too: FAILED, over budget (wall over the budget) [C 150.00, f 1.000, C/f 150.00, S 120.0, W 95.0, L 180, R_end taken]
+rule2 4 (F1): quota max, cpuset 0-3, OMP_NUM_THREADS=64 not read; gate 3000 CPU s in 1500 s: FAILED, over budget (wall over the budget) [C 3000.00, f 1.000, C/f 3000.00, S 2400.0, W 1500.0, L 1800, R_end taken]
+rule2 5 (F1): taskset -c 0 (the cgroup's cpuset stays 0-3), quota 2; gate 1083 CPU s in 570 s: ok [C 1083.00, f 1.000, C/f 1083.00, S 1200.0, W 570.0, L 1800, R_end not taken]
+rule2 6 (B6): no usage_usec at T_0, W 590: ok [fallback: W 590.0 against B 600]
+rule2 6 (B6): no reading at the end, W 590: ok [fallback: W 590.0 against B 600]
+rule2 6 (B6): no usage_usec at T_0, W 601: FAILED, over budget (wall over the budget) [fallback: W 601.0 against B 600]
+rule2 6 (B6): no reading at the end, W 601: FAILED, over budget (wall over the budget) [fallback: W 601.0 against B 600]
+rule2 7 (F5): t0 whose steps end at 175 s and whose end takes it to W 200, C 125: FAILED, wall-clock limit (wall over the budget)
+rule2 N3: cpu.max 150000 100000: S gate 900.0 (exactly 1.5 B)
+rule2 N4: two tiers; each one's boundary readings beside the other (rest about two cores): t0 of 130: FAILED, over budget (wall over the budget) [C 130.00, f 1.000, C/f 130.00, S 120.0, W 70.0, L 180, R_end taken]
+rule2 r2-F8: merge gate (Q 4, S 2400), quiet host, R_0 and R_end in a four-core JVM (lowest 1932, median 2064 ms), against the committed quiet CPU (1966): C 2500: FAILED, over budget (wall over the budget) [C 2500.00, f 1.000, C/f 2500.00, S 2400.0, W 700.0, L 1800, R_end taken]; C 2550: FAILED, over budget (wall over the budget) [C 2550.00, f 1.049, C/f 2430.89, S 2400.0, W 700.0, L 1800, R_end taken]
+rule2 r2-F8: merge gate (Q 4, S 2400), quiet host, R_0 and R_end in a four-core JVM (lowest 1932, median 2064 ms), against a quiet CPU measured as B7 says in a two-core container (2208): C 2500: FAILED, over budget (wall over the budget) [C 2500.00, f 1.000, C/f 2500.00, S 2400.0, W 700.0, L 1800, R_end taken]; C 2550: FAILED, over budget (wall over the budget) [C 2550.00, f 1.000, C/f 2550.00, S 2400.0, W 700.0, L 1800, R_end taken]
+rule2 r2-F7: t0 of 150 on a quiet host, BASH_ENV in the caller's environment (probe 2440 ms at both ends): FAILED, over budget (wall over the budget) [C 150.00, f 1.241, C/f 120.87, S 120.0, W 95.0, L 180, R_end taken]
+rule2 r2-F7: t0 of 150 on a quiet host, an awk first on PATH that prints 2000 for probe_factor_milli's program: ok (wall over the budget) [C 150.00, f 2.000, C/f 75.00, S 120.0, W 95.0, L 180, R_end taken]
+rule2 r2-F7: t0 whose usage_usec grew by 150 CPU s, a sed first on PATH making cpu_record report P = 600 s: C 0.0: ok (wall over the budget) [C 0.00, f 1.000, C/f 0.00, S 120.0, W 95.0, L 180, R_end not taken]
+rule2 r2-F9: t0 whose step detaches 100 CPU s of work and returns; at the end reading 1 s of it is done: C 21: ok [C 21.00, f 1.000, C/f 21.00, S 120.0, W 12.0, L 180, R_end not taken]; the other 99 CPU s are after the verdict, and past T_0 + L + G
+rule2 r2-N5: gate, host busy at both ends (1.05), quiet between, C 1220; sampler beside the pool (2001 ms): ok [C 1220.00, f 1.017, C/f 1199.61, S 1200.0, W 590.0, L 1800, R_end taken]; sampler readings without the pool (quiet, 1773 ms): FAILED, over budget [C 1220.00, f 1.000, C/f 1220.00, S 1200.0, W 590.0, L 1800, R_end taken]
+rule2 r2-N6: t0, R_0 1.05 (busy start), C read for the decision 120.000 (= S: R_end not taken), final C 120.050: ok (wall over the budget) [C 120.05, f 1.049, C/f 114.44, S 120.0, W 70.0, L 180, R_end not taken]
+probes2: done, host load 7.22 9.56 8.38
+
+# Part 2: bash tests/fixtures/review/M5-cpubudget/probes2.sh cores . 6   (host load 5.6 to 11)
+probes2: 2026-10-09T07:23:52Z, host load 5.59 9.04 8.23, quiet CPU 1966 ms, scratch <root>/build/rvcpu2-6317
+cores: a JVM that sees 1: CICompilerCount=2 ParallelGCThreads=0 UseG1GC=false UseSerialGC=true 
+cores: a JVM that sees 2: CICompilerCount=2 ParallelGCThreads=2 UseG1GC=true UseSerialGC=false 
+cores: a JVM that sees 4: CICompilerCount=3 ParallelGCThreads=4 UseG1GC=true UseSerialGC=false 
+cores: this container's JVM: CICompilerCount=2 ParallelGCThreads=2 UseG1GC=true UseSerialGC=false ; under taskset -c 0: CICompilerCount=2 ParallelGCThreads=0 UseG1GC=false UseSerialGC=true 
+cores: round 1, none : probe 1780 ms (exit 0), factor 1.000, load 5.59
+cores: round 1, apc1 : probe 1744 ms (exit 0), factor 1.000, load 5.71
+cores: round 1, apc2 : probe 1788 ms (exit 0), factor 1.000, load 5.71
+cores: round 1, apc4 : probe 1960 ms (exit 0), factor 1.000, load 5.71
+cores: round 1, mask0: probe 1740 ms (exit 0), factor 1.000, load 5.71
+cores: round 2, none : probe 1848 ms (exit 0), factor 1.000, load 5.73
+cores: round 2, apc1 : probe 1780 ms (exit 0), factor 1.000, load 5.73
+cores: round 2, apc2 : probe 1833 ms (exit 0), factor 1.000, load 5.73
+cores: round 2, apc4 : probe 1916 ms (exit 0), factor 1.000, load 5.73
+cores: round 2, mask0: probe 1652 ms (exit 0), factor 1.000, load 5.51
+cores: round 3, none : probe 1859 ms (exit 0), factor 1.000, load 5.51
+cores: round 3, apc1 : probe 1748 ms (exit 0), factor 1.000, load 6.75
+cores: round 3, apc2 : probe 1982 ms (exit 0), factor 1.008, load 7.97
+cores: round 3, apc4 : probe 2242 ms (exit 0), factor 1.140, load 8.46
+cores: round 3, mask0: probe 1824 ms (exit 0), factor 1.000, load 9.46
+cores: round 4, none : probe 1992 ms (exit 0), factor 1.013, load 9.82
+cores: round 4, apc1 : probe 1777 ms (exit 0), factor 1.000, load 10.00
+cores: round 4, apc2 : probe 1880 ms (exit 0), factor 1.000, load 10.08
+cores: round 4, apc4 : probe 2285 ms (exit 0), factor 1.162, load 9.67
+cores: round 4, mask0: probe 1761 ms (exit 0), factor 1.000, load 9.67
+cores: round 5, none : probe 1908 ms (exit 0), factor 1.000, load 9.78
+cores: round 5, apc1 : probe 1893 ms (exit 0), factor 1.000, load 9.80
+cores: round 5, apc2 : probe 1914 ms (exit 0), factor 1.000, load 9.80
+cores: round 5, apc4 : probe 2070 ms (exit 0), factor 1.052, load 9.81
+cores: round 5, mask0: probe 1863 ms (exit 0), factor 1.000, load 9.81
+cores: round 6, none : probe 2234 ms (exit 0), factor 1.136, load 10.91
+cores: round 6, apc1 : probe 1815 ms (exit 0), factor 1.000, load 10.91
+cores: round 6, apc2 : probe 1927 ms (exit 0), factor 1.000, load 10.99
+cores: round 6, apc4 : probe 2274 ms (exit 0), factor 1.156, load 11.56
+cores: round 6, mask0: probe 1851 ms (exit 0), factor 1.000, load 11.27
+cores: none : 1780 1848 1859 1992 1908 2234 ms; lowest 1780, median 1883, highest 2234; factors against 1966: 1.000 to 1.136
+cores: apc1 : 1744 1780 1748 1777 1893 1815 ms; lowest 1744, median 1778, highest 1893; factors against 1966: 1.000 to 1.000
+cores: apc2 : 1788 1833 1982 1880 1914 1927 ms; lowest 1788, median 1897, highest 1982; factors against 1966: 1.000 to 1.008
+cores: apc4 : 1960 1916 2242 2285 2070 2274 ms; lowest 1916, median 2156, highest 2285; factors against 1966: 1.000 to 1.162
+cores: mask0: 1740 1652 1824 1761 1863 1851 ms; lowest 1652, median 1792, highest 1863; factors against 1966: 1.000 to 1.000
+cores: paired by round, four cores minus two (N = 2 / none): 172/180 83/68 260/383 405/293 156/162 347/40 ms; the four-core run above both two-core runs of its round in 6 of 6 rounds
+cores: the highest of the two-core runs (none and N = 2; B7's way of measuring a quiet CPU, in an agent's container): 2234 ms; against it the four-core runs read 1.000 (lowest) and 1.000 (median)
+probes2: done, host load 11.27 10.02 8.66
+
+# Part 3: python3 tools/rule2.py --measured <file>, with the cores readings of the quiet series (expected/session-readings-r2.txt, part 1: host load 1.8 to 3.1) and the benv readings of part 1 above. The file:
+#   agent_quiet_max_ms 1872
+#   merge_min_ms 1936
+#   merge_median_ms 2024
+#   benv_min_ms 2440
+#   rest_ms 21
+#   cpuset 0-3
+#   cpu_max 200000 100000
+rule2: readings used: agent_quiet_max_ms=1872, alone_max_ms=1900, alone_median_ms=1773, benv_min_ms=2440, cpu_max=200000 100000, cpuset=0-3, merge_median_ms=2024, merge_min_ms=1936, rest_ms=21, self_max_ms=3687, self_min_ms=2001
+rule2: Q of this container (B3): cpuset 0-3, cpu.max 200000 100000: S gate 1200.0, S t0 120.0
+rule2 1 (F2): gate, quiet host, R_0 alone (1773 ms), sampler beside the pool (2001 ms), C 1250: FAILED, over budget [C 1250.00, f 1.000, C/f 1250.00, S 1200.0, W 590.0, L 1800, R_end taken]
+rule2 1:   the same with a quiet CPU of 1900 (B7: the highest of the quiet runs), C 1300: FAILED, over budget [C 1300.00, f 1.000, C/f 1300.00, S 1200.0, W 590.0, L 1800, R_end taken]
+rule2 2 (F3): gate, 1100 CPU s quiet then 400 at 1.3, R_0 quiet, every sampler reading 1.3, C 1500: FAILED, over budget (wall over the budget) [C 1500.00, f 1.000, C/f 1500.00, S 1200.0, W 900.0, L 1800, R_end taken]
+rule2 3 (F3): t0 of 150 on a quiet host, R_0 clean, R_end beside four JVMs of the container: FAILED, over budget (wall over the budget) [C 150.00, f 1.000, C/f 150.00, S 120.0, W 95.0, L 180, R_end taken]
+rule2 3:   the same with the four JVMs beside R_0 too: FAILED, over budget (wall over the budget) [C 150.00, f 1.000, C/f 150.00, S 120.0, W 95.0, L 180, R_end taken]
+rule2 4 (F1): quota max, cpuset 0-3, OMP_NUM_THREADS=64 not read; gate 3000 CPU s in 1500 s: FAILED, over budget (wall over the budget) [C 3000.00, f 1.000, C/f 3000.00, S 2400.0, W 1500.0, L 1800, R_end taken]
+rule2 5 (F1): taskset -c 0 (the cgroup's cpuset stays 0-3), quota 2; gate 1083 CPU s in 570 s: ok [C 1083.00, f 1.000, C/f 1083.00, S 1200.0, W 570.0, L 1800, R_end not taken]
+rule2 6 (B6): no usage_usec at T_0, W 590: ok [fallback: W 590.0 against B 600]
+rule2 6 (B6): no reading at the end, W 590: ok [fallback: W 590.0 against B 600]
+rule2 6 (B6): no usage_usec at T_0, W 601: FAILED, over budget (wall over the budget) [fallback: W 601.0 against B 600]
+rule2 6 (B6): no reading at the end, W 601: FAILED, over budget (wall over the budget) [fallback: W 601.0 against B 600]
+rule2 7 (F5): t0 whose steps end at 175 s and whose end takes it to W 200, C 125: FAILED, wall-clock limit (wall over the budget)
+rule2 N3: cpu.max 150000 100000: S gate 900.0 (exactly 1.5 B)
+rule2 N4: two tiers; each one's boundary readings beside the other (rest about two cores): t0 of 130: FAILED, over budget (wall over the budget) [C 130.00, f 1.000, C/f 130.00, S 120.0, W 70.0, L 180, R_end taken]
+rule2 r2-F8: merge gate (Q 4, S 2400), quiet host, R_0 and R_end in a four-core JVM (lowest 1936, median 2024 ms), against the committed quiet CPU (1966): C 2500: FAILED, over budget (wall over the budget) [C 2500.00, f 1.000, C/f 2500.00, S 2400.0, W 700.0, L 1800, R_end taken]; C 2550: FAILED, over budget (wall over the budget) [C 2550.00, f 1.029, C/f 2478.13, S 2400.0, W 700.0, L 1800, R_end taken]
+rule2 r2-F8: merge gate (Q 4, S 2400), quiet host, R_0 and R_end in a four-core JVM (lowest 1936, median 2024 ms), against a quiet CPU measured as B7 says in a two-core container (1872): C 2500: FAILED, over budget (wall over the budget) [C 2500.00, f 1.034, C/f 2417.79, S 2400.0, W 700.0, L 1800, R_end taken]; C 2550: ok (wall over the budget) [C 2550.00, f 1.081, C/f 2358.93, S 2400.0, W 700.0, L 1800, R_end taken]
+rule2 r2-F7: t0 of 150 on a quiet host, BASH_ENV in the caller's environment (probe 2440 ms at both ends): FAILED, over budget (wall over the budget) [C 150.00, f 1.241, C/f 120.87, S 120.0, W 95.0, L 180, R_end taken]
+rule2 r2-F7: t0 of 150 on a quiet host, an awk first on PATH that prints 2000 for probe_factor_milli's program: ok (wall over the budget) [C 150.00, f 2.000, C/f 75.00, S 120.0, W 95.0, L 180, R_end taken]
+rule2 r2-F7: t0 whose usage_usec grew by 150 CPU s, a sed first on PATH making cpu_record report P = 600 s: C 0.0: ok (wall over the budget) [C 0.00, f 1.000, C/f 0.00, S 120.0, W 95.0, L 180, R_end not taken]
+rule2 r2-F9: t0 whose step detaches 100 CPU s of work and returns; at the end reading 1 s of it is done: C 21: ok [C 21.00, f 1.000, C/f 21.00, S 120.0, W 12.0, L 180, R_end not taken]; the other 99 CPU s are after the verdict, and past T_0 + L + G
+rule2 r2-N5: gate, host busy at both ends (1.05), quiet between, C 1220; sampler beside the pool (2001 ms): ok [C 1220.00, f 1.017, C/f 1199.61, S 1200.0, W 590.0, L 1800, R_end taken]; sampler readings without the pool (quiet, 1773 ms): FAILED, over budget [C 1220.00, f 1.000, C/f 1220.00, S 1200.0, W 590.0, L 1800, R_end taken]
+rule2 r2-N6: t0, R_0 1.05 (busy start), C read for the decision 120.000 (= S: R_end not taken), final C 120.050: ok (wall over the budget) [C 120.05, f 1.049, C/f 114.44, S 120.0, W 70.0, L 180, R_end not taken]

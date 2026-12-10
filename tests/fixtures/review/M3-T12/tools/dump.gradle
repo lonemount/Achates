@@ -1,0 +1,16 @@
+// Gradle init script (Groovy) of the M3-T12 review: prints, for every Test task in the graph, its system properties and the
+// -Dachates.* arguments its test JVM gets (jvmArgumentProviders included: Test.allJvmArgs is what the worker is started with),
+// the ACHATES_ variables of its environment (M5-T1-f1: a harness setting travels there, never as a JVM argument; the worker's
+// environment also inherits the daemon's, so only the variables properties.tsv names are judged) and its declared output files
+// (the record directory of M5-T8-f1 must be one).
+// Read by tools/keys.py (the ACHATES-REVIEW lines). An init script is not an input of any task: the keys do not change.
+gradle.taskGraph.whenReady { graph ->
+    graph.allTasks.each { t ->
+        if (t instanceof org.gradle.api.tasks.testing.Test) {
+            println "ACHATES-REVIEW ${t.path} systemProperties ${t.systemProperties.sort()}"
+            t.allJvmArgs.findAll { it.startsWith('-Dachates.') }.each { println "ACHATES-REVIEW ${t.path} jvmArg ${it}" }
+            t.environment.findAll { k, v -> k.toString().startsWith('ACHATES_') }.sort().each { k, v -> println "ACHATES-REVIEW ${t.path} environment ${k}=${v}" }
+            t.outputs.files.files.each { println "ACHATES-REVIEW ${t.path} output ${it}" }
+        }
+    }
+}

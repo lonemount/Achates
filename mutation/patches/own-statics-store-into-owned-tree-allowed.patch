@@ -1,0 +1,21 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -1003,7 +1003,7 @@ final class MethodAnalysis {
+         State out = slot == null ? st : write(st, new CallAccess(slot, List.of()), line);
+         if (!reference || value.isNull() || !value.isRef()) return out;
+         Path p = value.path();
+-        if (!p.root().allocation() || !p.parts().isEmpty()) {
++        if ((!p.root().allocation() || !p.parts().isEmpty()) && !p.root().frozen()) {
+             rep("ALIAS_STORE", line);
+             return out;
+         }
+@@ -1058,7 +1058,7 @@ final class MethodAnalysis {
+                 if (!st.da().containsAll(refFields)) rep("NULLABLE_FIELD", line);
+                 out = out.leaves();
+             }
+-        } else if (p.root().allocation() && p.parts().isEmpty()) {
++        } else if (p.root().allocation() && p.parts().isEmpty() || p.root().frozen()) {
+             if (slot != null) {
+                 if (report) facts(a).moves = p.root();
+                 if (value.isMaybe()) {

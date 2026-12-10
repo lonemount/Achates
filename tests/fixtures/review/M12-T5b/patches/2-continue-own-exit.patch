@@ -1,0 +1,12 @@
+# M12-T5b review plant: a continue of an enclosing loop leaves the region by its first exit (the inner loop's own break).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1028,7 +1028,7 @@
+                     }
+                 }
+                 case BREAK -> brk.put(x.target(), exit);
+-                case CONTINUE -> cont.put(x.target(), exit);
++                case CONTINUE -> cont.put(x.target(), new Leave(r, 0));
+                 case RETURN -> ret = exit;
+             }
+         }

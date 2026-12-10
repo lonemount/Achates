@@ -1,0 +1,32 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "7a6ef1494000806d5571ef7dbb000e342a04ebe8efb70ae53fc2d798963351cd",
+  "methods": [
+    {
+      "id": "ownership.OwnIdentityCopyLinkedKt#compareFirst([I[II)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IDENTITY","at":14,"line":32}
+      ]
+    },
+    {
+      "id": "ownership.OwnIdentityCopyLinkedKt#copyOnly([I[II)V",
+      "lean": "ownership.OwnIdentityCopyLinkedKt.copyOnly",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnIdentityCopyLinkedKt#copyThenSame([I[II)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"IDENTITY","at":22,"line":28}
+      ]
+    }
+  ]
+}

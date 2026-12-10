@@ -1,0 +1,15 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -572,7 +572,10 @@
+                 if (summary.staticReads().stream().anyMatch(key -> key.type().isArray())) { rep("ALIAS_ARGS", line); }
+             }
+         }
+-        independence(params, summary, refs, row != null && row.arraycopy(), line);
++        // Planted: leave the receiver out of independence, but retain all call effects.
++        Map<Integer, Path> independentRefs = new TreeMap<>(refs);
++        if (callee != null && callee.hasReceiver()) independentRefs.remove(0);
++        independence(params, summary, independentRefs, row != null && row.arraycopy(), line);
+         State out = st;
+         for (Shape r : summary.reads()) {
+             Path p = refs.get(r.param());

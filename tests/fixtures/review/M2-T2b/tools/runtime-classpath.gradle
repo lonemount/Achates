@@ -1,0 +1,13 @@
+// Gradle init script of the M2-T2b review set (run.sh): prints the resolved runtime class path of frontend/fixture, the
+// pinned kotlinc (kotlin-compiler-embeddable, its dependencies and kotlin-stdlib) and ECJ as the fixture build runs them,
+// so that tools/Nop.java compiles a .kt fixture with the same compiler and flags as `achates fixtures`.
+//   ./gradlew -q -I tests/fixtures/review/M2-T2b/tools/runtime-classpath.gradle :frontend:fixture:reviewRuntimeClasspath
+gradle.projectsEvaluated {
+    if (gradle.parent != null) return                      // not in an included build (build-logic)
+    def p = gradle.rootProject.findProject(":frontend:fixture")
+    if (p == null) return
+    p.tasks.register("reviewRuntimeClasspath") {
+        notCompatibleWithConfigurationCache("prints a resolved configuration")
+        doLast { println p.configurations.runtimeClasspath.resolve().join(File.pathSeparator) }
+    }
+}

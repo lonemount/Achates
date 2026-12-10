@@ -1,0 +1,13 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+index f6b164e..bdeece5 100644
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1235,7 +1235,7 @@ final class Translator {
+             case Ir.Cmp cmp -> {
+                 Text left = expr(cmp.left(), steps, line);
+                 Text right = expr(cmp.right(), steps, line);
+-                yield new Text(java(cmp.op().name()) + " " + left.arg() + " " + right.arg(), false);
++                yield new Text(java(cmp.op().name()) + " " + right.arg() + " " + left.arg(), false);
+             }
+             // a test of a reference reads no object (L27): the snapshot is null or it is not
+             case Ir.NullCmp n -> app(java(n.op().name()), expr(n.arg(), steps, line));

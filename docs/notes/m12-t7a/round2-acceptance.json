@@ -1,0 +1,247 @@
+{
+  "task": "M12-T7a round 2",
+  "start_commit": "d34a976b8",
+  "role": "builder-trusted",
+  "lane": "S1, cores 12-15, 16 GB",
+  "commands": [
+    {
+      "command": "bash tests/fixtures/review/M12-T7a/run.sh --deep .",
+      "exit_code": 0,
+      "result": "29 PASS; 0 failures; 52 Round4e theorems at default heartbeats; 12592 entries / 2184 packages",
+      "log": {
+        "path": "build/m12-t7a-r2/review-deep.log",
+        "bytes": 2957,
+        "sha256": "815926f126a75b693a51b0365f0253077d6cc15cef3c00d21beaff3036238206"
+      }
+    },
+    {
+      "command": "scripts/tv-build.sh --fixtures 'kotlinc/review/M6-T4e/*'",
+      "exit_code": 0,
+      "result": "2 69 68 0 0",
+      "log": {
+        "path": "build/m12-t7a-r2/tv-round4e.log",
+        "bytes": 365,
+        "sha256": "5d7cf7ca81b2148e78071ae673e3d5386cc4da89f8348f7ab8131fff7dd94edc"
+      }
+    },
+    {
+      "command": "make proofs",
+      "exit_code": 0,
+      "result": "proofs: ok; 12 statements / 12 witnesses / 4 templates; 54 IR entries / 54 Sem.tv; axioms and statements ok",
+      "log": {
+        "path": "build/m12-t7a-r2/proofs-final.log",
+        "bytes": 102081,
+        "sha256": "a1082fe9c9c7af5eec599e88d9ae95141916b074562092c76a5c288823232eef"
+      }
+    },
+    {
+      "command": "scripts/tv-build.sh --fixtures 'javac/*/tricky/*'",
+      "exit_code": 0,
+      "result": "73 544 543 0 0",
+      "log": {
+        "path": "build/m12-t7a-r2/tv-tricky.log",
+        "bytes": 384,
+        "sha256": "ce9b0de7283dc7fd29abfd2106231fbae6c29cfa1c1124c0b07ed38b3981e574"
+      }
+    },
+    {
+      "command": "bash scripts/lake.sh build AchatesProof.Tv.Tests AchatesProof.Tv.TotalReaderTests AchatesProof.Tv.TotalTests AchatesProof.Tv.ClassDomainTests AchatesProof.Tv.TotalPremiseTests AchatesProof.Tv.TotalEntryTests",
+      "exit_code": 0,
+      "result": "Build completed successfully (217 jobs)",
+      "log": {
+        "path": "build/m12-t7a-r2/units.log",
+        "bytes": 53651,
+        "sha256": "e66e5a849e885dad32771f7e6d9a4c030073363006990a3f3a0428ff1ee0be99"
+      }
+    },
+    {
+      "command": "python3 lean/AchatesProof/Tv/Plants/totality.py",
+      "exit_code": 0,
+      "result": "P2 / P3 / ApplicationDomain refused; both baselines build",
+      "log": {
+        "path": "build/m12-t7a-r2/totality-plants-final.log",
+        "bytes": 179,
+        "sha256": "7a3cf284dcce689cd0bd4fd4f3802db37764d4fd49eaddc717da6ca80d0bf39f"
+      }
+    },
+    {
+      "command": "bash lean/AchatesProof/Tv/Plants/words.sh",
+      "exit_code": 0,
+      "result": "WordDomain / DroppedClosedWorld refused",
+      "log": {
+        "path": "build/m12-t7a-r2/word-plants.log",
+        "bytes": 142,
+        "sha256": "d30faf79cdaf2e7cdfb3f4cd7091414ccea07f3eea183429b260250cb8c18365"
+      }
+    },
+    {
+      "command": "bash docs/notes/m12-t7a/domain.sh",
+      "exit_code": 0,
+      "result": "JVM/Sem interface 0/0; ordinary null/prefix 0,7 / 0,7",
+      "log": {
+        "path": "build/m12-t7a-r2/domain.log",
+        "bytes": 113,
+        "sha256": "dd41a98d589e7c853775f17fadf99d3b74b0a8c950715d7378cc3d120034e1c0"
+      }
+    },
+    {
+      "command": "bash docs/notes/m12-t7a/premises.sh",
+      "exit_code": 0,
+      "result": "JVM 0; UNSUPPORTED_TYPE; signature refused; retained-domain/empty-application regressions build",
+      "log": {
+        "path": "build/m12-t7a-r2/premises.log",
+        "bytes": 435,
+        "sha256": "bf962dc6088a11ed50aa24abd2fb12ef5d4a42511b811487b996e719560df046"
+      }
+    },
+    {
+      "command": "bash scripts/sem-sentences.sh",
+      "exit_code": 0,
+      "result": "126 required table/grammar keys; 197 citations",
+      "log": {
+        "path": "build/m12-t7a-r2/sentences.log",
+        "bytes": 144,
+        "sha256": "d98594af42c0462f3e1a3db8a378d9109ab4fc61f2e1d24008bd78b8cf204423"
+      }
+    },
+    {
+      "command": "bin/achates diff --method all --affected --profile smoke",
+      "exit_code": 0,
+      "result": "20606/20606 methods; 1562 units; 1024411 rows; all failure/mismatch/timeout/crash/skipped counters zero; 0 memoized",
+      "log": {
+        "path": "build/m12-t7a-r2/smoke.log",
+        "bytes": 482752,
+        "sha256": "643f3f5e19559c260d048751df0f04e8b027841886589b441aa8d2cae60d2249"
+      }
+    },
+    {
+      "command": "bash -c './gradlew -q -Pachates.t0=true \"$0\" :frontend:cli:installDist && rm -f frontend/cli/build/install/achates/.built && touch frontend/cli/build/install/.built' test",
+      "exit_code": 0,
+      "result": "exit 0; unchanged scripts/gate.sh:830,860 command",
+      "log": {
+        "path": "build/m12-t7a-r2/gradle-warm.log",
+        "bytes": 43,
+        "sha256": "181d929ce39c08733e25555f550a110154c0f071cbfeed426945197604641bd3"
+      }
+    },
+    {
+      "command": "make t0",
+      "exit_code": 0,
+      "result": "total ok wall=64.6 C=170.2 f=1.00 judged=170.2 / 240 CPU s; all steps ok",
+      "log": {
+        "path": "build/m12-t7a-r2/t0-final.log",
+        "bytes": 383884,
+        "sha256": "876e4b32c8a8981a95fb5ce5312ac0ba512e231f826841b912d9c6959d52ec44"
+      }
+    }
+  ],
+  "supporting_logs": [
+    {
+      "path": "build/m12-t7a-r2/tags-before.log",
+      "bytes": 71,
+      "sha256": "c30f0bed804a808b08e630ee8ebf87d85c4592bfa2ee1d2ee00022adca8cf547"
+    },
+    {
+      "path": "build/m12-t7a-r2/tags-after.log",
+      "bytes": 71,
+      "sha256": "f9bb0547d6a7b48862b8e56c9b7af67888e5e43833fab35186a34ba99aaf9786"
+    },
+    {
+      "path": "build/m12-t7a-r2/total-before.log",
+      "bytes": 354,
+      "sha256": "e662787313c98ff3a89b51080e2d21c5a569c291e25fcb57eb3a28238a19c771"
+    },
+    {
+      "path": "build/m12-t7a-r2/total-indexed.log",
+      "bytes": 396,
+      "sha256": "b6fe5b8317dd20175b9d33da18af61d4547e1884a92d36aed875e79c08aceb31"
+    },
+    {
+      "path": "build/m12-t7a-r2/total-profile.log",
+      "bytes": 1179,
+      "sha256": "fc58684ec8e4ab8f639b853d8c734ca8894166e6135484b42aa9b021916ceb79"
+    },
+    {
+      "path": "build/m12-t7a-r2/total-column.log",
+      "bytes": 122,
+      "sha256": "9ab8eefdceb57e881fe83aa07a49d813092fc9937e1d8efc05b3cddb0fbe22b9"
+    },
+    {
+      "path": "build/m12-t7a-r2/total-shared.log",
+      "bytes": 162,
+      "sha256": "15eafbaed2b1fa9dc9405dcfc6d025836369a34465686f08107aeeed5e8531b8"
+    },
+    {
+      "path": "build/m12-t7a-r2/same-kind-search.log",
+      "bytes": 5777,
+      "sha256": "9e5b98aa31bd7cddfc3029812a31a80b5f293c264a410ff3f49d933c8af40338"
+    },
+    {
+      "path": "build/m12-t7a-r2/same-kind-expanded.log",
+      "bytes": 2188,
+      "sha256": "382ae2380a25f508bc73bf4fe91b3f78d0788f6f87ee4f1c65dc0827b37da2ef"
+    },
+    {
+      "path": "build/m12-t7a-r2/proofs.log",
+      "bytes": 94352,
+      "sha256": "af4cd70a6c0b8d935d989e20c3f7f1be54ee191ca4a5ff6a5fe67de04601cdcb"
+    },
+    {
+      "path": "build/m12-t7a-r2/stage-four-unit-final.log",
+      "bytes": 44,
+      "sha256": "a8bca7e15c005d9a343f4a3f158446bf20e20443ef633971b2f4a4532d687ace"
+    },
+    {
+      "path": "build/m12-t7a-r2/totality-plants.log",
+      "bytes": 137,
+      "sha256": "8e5def46be3786f597a20544c7466d1e48d4fb05d04a4e8cfeff31b10a43258c"
+    },
+    {
+      "path": "build/m12-t7a-r2/t0.log",
+      "bytes": 2783,
+      "sha256": "c430ee37598d80aaea7fafb5f0e4dd5ac1ddbbd777b2874cc399b559b4d4887c"
+    },
+    {
+      "path": "build/m12-t7a-r2/tv-before.sha256",
+      "bytes": 122,
+      "sha256": "c2af299786c39f39c0840d47edf02365a500fd44d658d754135dc5ad2953618c"
+    },
+    {
+      "path": "build/m12-t7a-r2/gradle-thread-dump.txt",
+      "bytes": 19363,
+      "sha256": "0b78b3ae9e12bc5f48572f9dcf2cf6ad8c03ad0bce1822a359af425fae26ebc3"
+    }
+  ],
+  "proof_listing": {
+    "command": "make proofs (scripts/proofs.sh step 6)",
+    "result": "53541 declarations audited; audit-axioms and statement check ok",
+    "path": "build/proofs/listing.txt",
+    "bytes": 6693986,
+    "sha256": "90c7680747dee9c09c71d657d4eae9715d311711a7201d2ba8c7927ee8edaf0e"
+  },
+  "round4e_tv": {
+    "path": "build/tv-packages/kotlinc/review/M6-T4e/Round4e/Tv.lean",
+    "bytes": 26221,
+    "sha256": "c1286e0891a884192634a2a8890e9cd18b19216bd534108cd95d8943fcbeca09"
+  },
+  "unchanged_round4e_tv": true,
+  "production_sources": [
+    {
+      "path": "lean/AchatesExec/Sem/Tv.lean",
+      "bytes": 14038,
+      "sha256": "6ff8d9fd1e6247d9931b81131f32d2f3f58fb1be2c2a7da4675abbfa604537a6"
+    },
+    {
+      "path": "lean/AchatesProof/Tv/ClassFacts.lean",
+      "bytes": 74527,
+      "sha256": "0f099f2e1c085bb546aec8e821955e9f8ac11561d0f3aa61882713b4b453f1bd"
+    },
+    {
+      "path": "lean/AchatesProof/Tv/TotalReader.lean",
+      "bytes": 22560,
+      "sha256": "365cd38f818976bc468806331717168af977c9f704259d5077d0f25e818395b3"
+    }
+  ],
+  "gate": "next session; review first line unchanged",
+  "commit_hook": "normal pre-commit hook enforces another make t0; no bypass"
+}

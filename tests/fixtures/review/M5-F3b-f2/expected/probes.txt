@@ -1,0 +1,116 @@
+# review/M5-F3b-f2: the preflight on the real checkout (probe/probes.sh), branch M5-F3b-f2 at 5aa75230, install current, 2026-10-11.
+# Each section ran once, in the foreground. Load 2-3 (1-minute) throughout; four cores.
+
+## r2: broken replace-def and rewrite entries (probe/catalog-real.toml)
+$  bin/achates mutate --catalog tests/fixtures/review/M5-F3b-f2/probe/catalog-real.toml --check-planting --tier quick
+planting rv-rd-works                              ok:  (8.2 s)
+planting rv-rd-no-definition                      FAILED: no definition of Java.ishlx in lean/AchatesExec (0.1 s)
+planting rv-rd-lean-refuses                       FAILED: AchatesExec/Java/Prim.lean:86:39: failed to synthesize instance of type class (0.6 s)
+planting rv-rd-proof-module-absent                FAILED: no module AchatesProof.ReviewAbsent in lean/ (a `proofs:<module>` names a module of AchatesProof) (4.5 s)
+planting rv-ir-unknown-name                       FAILED: achates diff: --ir-rewrite: no rewrite drop-elsewhere (break-outer, continue-as-break, drop-else, swap-arms, cmp-strict, fallthrough-break) (0.4 s)
+planting rv-lean-unknown-name                     FAILED: achates diff: --lean-rewrite: no rewrite exit-tag-swapped (exit-tag-swap, tuple-swap) (0.4 s)
+planting rv-rd-works (replace-def, runtime)
+planting rv-rd-no-definition (replace-def, runtime)
+planting rv-rd-lean-refuses (replace-def, runtime)
+planting rv-rd-proof-module-absent (replace-def, runtime)
+planting rv-ir-unknown-name (ir-rewrite, structure)
+planting rv-lean-unknown-name (lean-rewrite, emit)
+exit 2, wall 18.7 s
+before = after:
+  memo: 14b79f806d45a9ad (744 files)
+  scratch: 0 achates-mutants-* in /tmp
+  git status: c2da9c43e187325e (11 lines)
+  reports: 
+
+## r4: two working entries with a lake first on PATH that cannot build (probe/catalog-nolake.toml)
+# (A first attempt passed the stand-in lake as a relative PATH entry; RunCatalog starts lake in its scratch copies, so the real lake ran
+#  and both entries passed in 600.7 s: the probe's error, not the product's. probes.sh now makes the path absolute.)
+$ PATH=/home/wenye/projects/codetrans/achates/wt/M5-F3b-f2/build/rv-f3bf2/probes4/r4bin:/home/wenye/projects/codetrans/achates/wt/M5-F3b-f2/bin:/cache/elan/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bin/achates mutate --catalog tests/fixtures/review/M5-F3b-f2/probe/catalog-nolake.toml --check-planting --tier quick
+planting rv-rd-works                              FAILED: L2: error: review/M5-F3b-f2 probe r4: this lake cannot build (0.1 s)
+planting rv-lean-works                            FAILED: 0 JVM timeout(s), 0 model timeout(s), 0 crash(es); 0 model row(s) not run; 0 failure(s) stopped batches (108.3 s)
+planting rv-rd-works (replace-def, runtime)
+planting rv-lean-works (lean-rewrite, emit)
+exit 2, wall 113.1 s
+before = after:
+  memo: 14b79f806d45a9ad (744 files)
+  scratch: 0 achates-mutants-* in /tmp
+  git status: c2da9c43e187325e (11 lines)
+  reports: 
+
+## r3: java-patch entries into the real lift module (probe/farm.py)
+farm with lift-drop-check-index, lift-cf2-name-only, rv-lift-stale, rv-lift-does-not-compile, rv-lift-changes-nothing, rv-lift-crash
+$  bin/achates mutate --root /home/wenye/projects/codetrans/achates/wt/M5-F3b-f2/build/rv-f3bf2/probes3/farm --check-planting --tier quick
+planting lift-drop-check-index                    ok: applies, compiles, changed 618 (30.6 s)
+planting lift-cf2-name-only                       FAILED: F3: assembler/java/spec/ArrStoreNarrow.error:1: internal-error: assembler: achates.lift.JvmVerifier$MeasurementFailure at achates.lift.JvmVerifier.link: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link (4.0 s)
+planting rv-lift-stale                            FAILED: patch failed: frontend/lift/src/main/java/achates/lift/Translator.java:1027; frontend/lift/src/main/java/achates/lift/Translator.java: patch does not apply (0.0 s)
+planting rv-lift-does-not-compile                 FAILED: Translator.java:1192: illegal start of expression (0.1 s)
+planting rv-lift-changes-nothing                  not applicable: applies, compiles, changed 0 (16.8 s)
+planting rv-lift-crash                            FAILED: F3: assembler/java/spec/ArrStoreNarrow.error:1: internal-error: assembler: java.lang.IllegalStateException at achates.lift.Translator.arrayRead: planted crash of review/M5-F3b-f2 (12.7 s)
+planting lift-drop-check-index (java-patch, lift)
+planting lift-cf2-name-only (java-patch, lift)
+planting rv-lift-stale (java-patch, lift)
+planting rv-lift-does-not-compile (java-patch, lift)
+planting rv-lift-changes-nothing (java-patch, lift)
+planting rv-lift-crash (java-patch, lift)
+exit 2, wall 70.2 s
+before = after:
+  memo: 14b79f806d45a9ad (744 files)
+  scratch: 0 achates-mutants-* in /tmp
+  git status: c2da9c43e187325e (11 lines)
+  reports: 
+
+## lift sweep: the 24 other lift java-patch entries that M5-T6a recorded as caught (bin/achates mutate --check-planting --only <24> --tier quick)
+# W469 s (7m49s), exit 0. Every changed count equals M5-T6a's (docs/runs/M5-mutation.json).
+planting lift-drop-check-index-store              ok: applies, compiles, changed 452 (30.9 s)
+planting lift-const-d2-superinterface-allowed     ok: applies, compiles, changed 2 (16.9 s)
+planting lift-const-d2-interface-holder-allowed   ok: applies, compiles, changed 2 (16.8 s)
+planting lift-const-d3-backward-branch-allowed    ok: applies, compiles, changed 3 (17.1 s)
+planting lift-const-d3-invokestatic-allowed       ok: applies, compiles, changed 3 (16.6 s)
+planting lift-const-d3-multianew-sum-of-counts    ok: applies, compiles, changed 2 (16.7 s)
+planting lift-const-d3-bound-exclusive            ok: applies, compiles, changed 3 (17.3 s)
+planting lift-const-d3-bound-per-allocation       ok: applies, compiles, changed 2 (16.5 s)
+planting lift-const-d4-loader-defines-classpath   ok: applies, compiles, changed 3 (16.7 s)
+planting lift-const-walk-identity-unchecked       ok: applies, compiles, changed 3 (20.8 s)
+planting lift-const-walk-sharing-within-field-only ok: applies, compiles, changed 3 (16.6 s)
+planting lift-const-walk-sharing-first-field-only ok: applies, compiles, changed 3 (21.7 s)
+planting lift-const-null-row-allowed              ok: applies, compiles, changed 2 (16.6 s)
+planting lift-jdk-arraycopy-unequal-types-linked  ok: applies, compiles, changed 3 (17.2 s)
+planting lift-jdk-range-fill-linked               ok: applies, compiles, changed 3 (21.7 s)
+planting lift-jdk-link-owner-ignored              ok: applies, compiles, changed 14 (20.9 s)
+planting lift-jdk-link-unlisted-same-class        ok: applies, compiles, changed 27 (19.9 s)
+planting lift-jdk-narrow-arg-range-unchecked      ok: applies, compiles, changed 1 (32.5 s)
+planting lift-jdk-nonnull-checks-dropped          ok: applies, compiles, changed 41 (18.2 s)
+planting lift-jdk-copyof-newsize-before-null      ok: applies, compiles, changed 13 (16.3 s)
+planting lift-no-freshness-store                  ok: applies, compiles, changed 57 (16.4 s)
+planting lift-iinc-immediate-unsigned             ok: applies, compiles, changed 90 (16.6 s)
+planting lift-icmp-operands-swapped               ok: applies, compiles, changed 516 (16.6 s)
+planting lift-iushr-as-ishr                       ok: applies, compiles, changed 95 (16.6 s)
+
+## the runner self-test, three launch forms
+bin/achates mutate --self-test                     -> RunCatalog self-test: all checks pass (W2.5 s)
+java mutation/RunCatalog.java --self-test          -> RunCatalog self-test: all checks pass (W1.9 s, install present)
+the same from a copy with RunCatalog.java and the lake-report resources, no install:
+  FAIL the planting document checks ran into java.nio.file.NoSuchFileException: <copy>/frontend/cli/build/install/achates/lib
+  RunCatalog self-test: 1 check(s) fail
+
+## Round 2 (step 1r-c), r3 on the branch at bd53d91e (2026-10-12; load 4.1 at its start): probe/probes.sh <out> r3
+farm with lift-drop-check-index, lift-cf2-name-only, rv-lift-stale, rv-lift-does-not-compile, rv-lift-changes-nothing, rv-lift-crash
+$  bin/achates mutate --root <out>/farm --check-planting --tier quick
+planting lift-drop-check-index                    ok: step=apply/compile/dump status=survived: applies, compiles, changed 618 (30.4 s)
+planting lift-cf2-name-only                       FAILED: step=apply/compile/dump status=harness error: harness error: assembler/java/spec/ArrStoreNarrow.error:1: internal-failure: assembler: spec.ArrStoreNarrow#boolStore(I)I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link (4.0 s)
+planting rv-lift-stale                            FAILED: step=apply/compile/dump status=stale: patch failed: frontend/lift/src/main/java/achates/lift/Translator.java:1027; frontend/lift/src/main/java/achates/lift/Translator.java: patch does not apply (0.0 s)
+planting rv-lift-does-not-compile                 FAILED: step=apply/compile/dump status=does not compile: Translator.java:1192: illegal start of expression (0.1 s)
+planting rv-lift-changes-nothing                  not applicable: step=apply/compile/dump status=not applicable: applies, compiles, changed 0 (16.7 s)
+planting rv-lift-crash                            FAILED: step=apply/compile/dump status=harness error: harness error: assembler/java/spec/ArrStoreNarrow.error:1: internal-failure: assembler: spec.ArrStoreNarrow#boolStore(I)I: internal error: java.lang.IllegalStateException: planted crash of review/M5-F3b-f2 (12.6 s)
+planting lift-drop-check-index (java-patch, lift)
+planting lift-cf2-name-only (java-patch, lift)
+planting rv-lift-stale (java-patch, lift)
+planting rv-lift-does-not-compile (java-patch, lift)
+planting rv-lift-changes-nothing (java-patch, lift)
+planting rv-lift-crash (java-patch, lift)
+exit 2, wall 70.1 s
+before = after:
+  memo: 14b79f806d45a9ad (744 files)
+  scratch: 0 achates-mutants-* in /tmp
+  git status: a142a63e3ad1036a (7 lines)
+  reports: 

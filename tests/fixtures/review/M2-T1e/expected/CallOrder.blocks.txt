@@ -1,0 +1,226 @@
+method review.CallOrder#boolArith(I)I
+params p0:I
+ret I
+locals t1:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#isPos(I)Z (load p0))
+  return (iadd (load t1) (load p0))
+  exit
+method review.CallOrder#callInCall(I)I
+params p0:I
+ret I
+locals t1:I t2:I t3:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (load p0))
+  assign t2 := (call review.CallOrder#g(I)I (load p0))
+  assign t3 := (call review.CallOrder#g(I)I (load t2))
+  return (iadd (load t1) (load t3))
+  exit
+method review.CallOrder#deepArg(I)I
+params p0:I
+ret I
+locals t1:I t2:I
+block 0 at 0
+  assign t1 := (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (load p0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  assign t2 := (call review.CallOrder#g(I)I (load t1))
+  return (load t2)
+  exit
+method review.CallOrder#divThenSpin(II)I
+params p0:I p1:I
+ret I
+locals t1:I
+block 0 at 0
+  check.divisor (load p1)
+  assign t1 := (call review.CallOrder#spin(I)I (load p0))
+  return (iadd (idiv (load p0) (load p1)) (load t1))
+  exit
+method review.CallOrder#dup2Long(J)J
+params p0:J
+ret J
+locals t1:J
+block 0 at 0
+  assign t1 := (call review.CallOrder#lg(J)J (load p0))
+  return (ladd (load t1) (load t1))
+  exit
+method review.CallOrder#dupX1Result(I)I
+params p0:I
+ret I
+locals t1:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (load p0))
+  return (iadd (load t1) (iadd (load p0) (load t1)))
+  exit
+method review.CallOrder#flushResult(I)I
+params p0:I
+ret I
+locals t1:I s0:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (load p0))
+  assign s0 := (load t1)
+  branch (icmple (load p0) (const I 0)) taken 2 fall 1
+block 1 at 8
+  assign s0 := (iadd (load s0) (const I 1))
+  goto 2
+block 2 at 10
+  return (load s0)
+  exit
+method review.CallOrder#g(I)I
+params p0:I
+ret I
+locals
+block 0 at 0
+  return (iadd (load p0) (const I 1))
+  exit
+method review.CallOrder#iincBetween(I)I
+params p0:I
+ret I
+locals t1:I t2:I
+block 0 at 0
+  assign t1 := (load p0)
+  assign p0 := (iadd (load p0) (const I 1))
+  assign t2 := (call review.CallOrder#g(I)I (load t1))
+  return (iadd (load t2) (load p0))
+  exit
+method review.CallOrder#isPos(I)Z
+params p0:I
+ret Z
+locals
+block 0 at 0
+  branch (icmple (load p0) (const I 0)) taken 2 fall 1
+block 1 at 4
+  return (toBool (const I 1))
+  exit
+block 2 at 6
+  return (toBool (const I 0))
+  exit
+method review.CallOrder#lg(J)J
+params p0:J
+ret J
+locals
+block 0 at 0
+  return (lmul (load p0) (const J 3))
+  exit
+method review.CallOrder#mix(JI)J
+params p0:J p1:I
+ret J
+locals
+block 0 at 0
+  return (lsub (load p0) (i2l (load p1)))
+  exit
+method review.CallOrder#mixed(JI)J
+params p0:J p1:I
+ret J
+locals t1:J
+block 0 at 0
+  assign t1 := (call review.CallOrder#mix(JI)J (load p0) (load p1))
+  return (ladd (load t1) (load p0))
+  exit
+method review.CallOrder#pop2TwoResults(I)I
+params p0:I
+ret I
+locals t1:I t2:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (load p0))
+  assign t2 := (call review.CallOrder#g(I)I (load p0))
+  return (load p0)
+  exit
+method review.CallOrder#resultDivisor(II)I
+params p0:I p1:I
+ret I
+locals t1:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (load p1))
+  check.divisor (load t1)
+  return (idiv (load p0) (load t1))
+  exit
+method review.CallOrder#shallowArg(I)I
+params p0:I
+ret I
+locals t1:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (load p0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  return (load t1)
+  exit
+method review.CallOrder#spin(I)I
+params p0:I
+ret I
+locals
+block 0 at 0
+  branch (icmpeq (load p0) (const I 0)) taken 2 fall 1
+block 1 at 4
+  assign p0 := (iadd (load p0) (const I -1))
+  goto 0
+block 2 at 10
+  return (load p0)
+  exit
+method review.CallOrder#storeAcross(I)I
+params p0:I
+ret I
+locals t1:I t2:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (load p0))
+  assign t2 := (load p0)
+  assign p0 := (load t1)
+  return (isub (load t2) (load p0))
+  exit
+method review.CallOrder#swapResult(I)I
+params p0:I
+ret I
+locals t1:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#g(I)I (load p0))
+  return (isub (load t1) (load p0))
+  exit
+method review.CallOrder#switchArms(II)I
+params p0:I p1:I
+ret I
+locals s0:I t1:I t2:I
+block 0 at 0
+  assign s0 := (load p0)
+  switch (load p1) keys 0:1 1:2 default 3
+block 1 at 24
+  assign t1 := (call review.CallOrder#g(I)I (load s0))
+  return (load t1)
+  exit
+block 2 at 28
+  assign t2 := (call review.CallOrder#g(I)I (load p1))
+  return (iadd (load s0) (load t2))
+  exit
+block 3 at 34
+  return (load p1)
+  exit
+method review.CallOrder#two(II)I
+params p0:I p1:I
+ret I
+locals
+block 0 at 0
+  return (isub (load p0) (load p1))
+  exit
+method review.CallOrder#twoDeepArgs(II)I
+params p0:I p1:I
+ret I
+locals t1:I t2:I t3:I
+block 0 at 0
+  assign t1 := (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (load p0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  assign t2 := (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (ineg (load p1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  assign t3 := (call review.CallOrder#two(II)I (load t1) (load t2))
+  return (load t3)
+  exit
+method review.CallOrder#wideSlots(I)I
+params p0:I
+ret I
+locals l300:I t1:I l301:I
+block 0 at 0
+  assign l300 := (load p0)
+  assign t1 := (call review.CallOrder#g(I)I (load l300))
+  assign l301 := (load t1)
+  return (iadd (load l301) (load l300))
+  exit
+method review.CallOrder#zChain(I)Z
+params p0:I
+ret Z
+locals t1:I
+block 0 at 0
+  assign t1 := (call review.CallOrder#isPos(I)Z (load p0))
+  return (toBool (load t1))
+  exit

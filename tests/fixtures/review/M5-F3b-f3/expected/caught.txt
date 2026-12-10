@@ -1,0 +1,90 @@
+L1a	caught by L1.asm(FAIL) L1.check-crash(FAIL)	forgets the crash form: ASM's or another RuntimeException of the reader is decided
+L1b	caught by L1.cf2(FAIL)	marks a check internal: a CF check's failure (Malformed) is internal
+L1c	caught by L1.cf2(FAIL)	marks a check internal: malformed() throws a plain IllegalArgumentException, not the checks' own type
+L2a	caught by L2.asm(FAIL)	forgets the crash form: ASM's accept after the CF walk is decided
+L2b	caught by L2.cf2(FAIL)	marks a check internal: the reader's decided failure is wrapped as internal by parse
+L3a	caught by L3.crash(FAIL)	forgets the crash form: any IndexOutOfBoundsException is decided
+L3b	caught by L3.lnt(FAIL)	marks a check internal: the explicit bound's failure (CutShort) is internal
+L3c	caught by L3.lnt(FAIL)	marks a check internal: the explicit byte bound throws a plain IndexOutOfBoundsException
+L4a	caught by L4.crash(FAIL)	forgets the crash form: the wrapper of steps 1 and 2 makes a crash decided
+L4b	caught by L4.decided(FAIL)	marks a check internal: the wrapper of steps 1 and 2 also catches a component's LiftFailure
+L5a	caught by L5.crash(FAIL)	forgets the crash form: the wrapper of step 3 makes a crash decided
+L5b	caught by L5.decided(FAIL)	marks a check internal: L12's answer inside step 3 is made internal
+L6a	caught by L6.crash(FAIL)	forgets the crash form: M1's wrapper makes a crash decided
+L6b	caught by L6.decided(FAIL)	marks a check internal: L12's answer in M1's lift is made internal
+L7a	caught by L7.crash(FAIL)	forgets the crash form: a throwing writer or validator is decided
+L7b	caught by L7.decided(FAIL)	marks a check internal: the validator's returned errors are internal
+L8a	caught by L8.crash(FAIL)	forgets the crash form: a solo check that throws is a culprit like any other
+L8b	caught by L8.decided(FAIL)	marks a check internal: a culprit picked by a returned error carries a throwable
+L9a	caught by L9.crash(FAIL)	forgets the crash form: every throwable of the last instruction's execute is decided
+L9b	caught by L9.decided(FAIL)	marks a check internal: the analysis's own AnalyzerException is internal
+L10a	caught by L10.crash(FAIL) L10.bounds(FAIL)	forgets the crash form: every throwable of the analysis is decided
+L10b	caught by L10.decided(FAIL) L10.dup(FAIL)	marks a check internal: a chain of AnalyzerExceptions is internal
+L10c	caught by L10.crash(FAIL) L10.bounds(FAIL)	forgets the crash form by its reading: any AnalyzerException at the top is decided (ASM wraps crashes in one)
+L10d	caught by L10.world-decided(FAIL)	marks a check internal: the world's decided failure is rewrapped as internal
+L11a	caught by L11.crash(FAIL)	forgets the crash form: a caught throwable of the measurement is decided
+L11c	caught by L11.worker-crash(FAIL) L11.define-crash(FAIL)	forgets the crash form: the measurement's worker crash is a decided problem
+L11d	caught by L11.define-linkage(FAIL) L11.define-crash(FAIL)	round 2: L11's measurement through the new loader forgets define() (forName's ClassNotFoundException: the measurement fails, every read with it; L11e: the JVM's LinkageError of define given the crash form)
+L12a	caught by L12.interrupt(FAIL)	forgets the crash form: an interrupted wait is decided
+L12b	caught by L13.clinit-runtime(FAIL) L13.clinit-error(FAIL) L13.verify(FAIL) L13.getter(FAIL) L13.walk(moved) L13.define-name(FAIL) L13.define-format(FAIL) L13.getter-instance(FAIL) L13.getter-type(FAIL) L13.clinit-vm(moved)	marks a check internal: the worker's every throwable, the JVM's answers included, is internal
+L12c	caught by L12.vm(FAIL)	forgets the crash form: a VM error in the worker's chain is decided
+L13a	caught by L13.walk(FAIL) L13.bookkeeping(FAIL) L13.loader-crash(FAIL) L13.name-crash(FAIL) L13.type-crash(FAIL) L13.list-crash(FAIL)	the constants worker plant: a bare RuntimeException of the worker gives CLINIT_SIDE_EFFECT
+L13b	caught by L13.getter(FAIL) L13.getter-instance(FAIL) L13.getter-type(FAIL)	marks a check internal: findStaticGetter's answer (NoSuchFieldException, IllegalAccessException) is internal (round 2: re-planted in the getter's own try)
+L13c	caught by L13.clinit-runtime(FAIL) L13.clinit-error(FAIL) L13.verify(FAIL)	marks a check internal: forName's answer (an ExceptionInInitializerError, an Error, a VerifyError) is internal (round 2: re-planted in forName's own try)
+F1a	caught by F1.java-package(FAIL) F1.java(FAIL)	round 2, F1 again: define's SecurityException (a D in a package java.*) given the crash form, the answer read by type (L13k: every answer of define is internal)
+L13j	caught by L13.loader-crash(FAIL)	round 2: an answer try that encloses a second call: D's loader constructed inside define's try (its crash refuses)
+L13e	caught by L13.type-crash(FAIL)	round 2: an answer try that encloses a second call: the getter's type made inside findStaticGetter's try (L13f: the key's name read there)
+L13g	caught by L13.list-crash(FAIL)	round 2: an answer try that encloses a second call: the list's value made inside invoke's try (L13h: the walk called there)
+L13i	caught by L13.walk(FAIL) L13.bookkeeping(FAIL) L13.value(FAIL) L13.name-crash(FAIL) L13.type-crash(FAIL) L13.list-crash(FAIL) L13.clinit-vm(FAIL) F1.javax(FAIL)	round 2: D's loader overrides loadClass and throws there (the tool's code inside define and forName: its crash refuses)
+L13l	caught by L13.clinit-vm(FAIL)	round 2: the answer read before the VM-error check (a VM error that leaves one of the five calls refuses)
+L13d	caught by L13.walk(moved)	forgets the crash form: the walk's throwable is decided where it is caught
+L14a	caught by L14.vm(FAIL)	forgets the crash form: a VM error reading the verification closure is decided
+L14b	caught by L14.decided(FAIL)	marks a check internal: the closure's decided failure is rewrapped as internal
+L15a	caught by L15.tool(FAIL)	forgets the crash form: Link(T)'s TOOL outcome is decided
+L15b	caught by L15.not-linked(FAIL) L15.java-package(FAIL) L15.java-super(FAIL)	marks a check internal: G5's answer NOT_LINKED is internal
+L15c	caught by L16.crash(FAIL) L17.crash(FAIL)	forgets the crash form: a MeasurementFailure of a caught throwable is decided
+L15e	caught by L15.java-package(FAIL) L15.java-super(FAIL)	round 2, the premise of G5's complete list: the scratch loader defines a java/ name of the run (defineClass's SecurityException: TOOL)
+L16a	caught by L16.crash(FAIL)	forgets the crash form: G0's fourth check's other throwable is a decided problem
+L16b	caught by L16.premise(FAIL)	marks a check internal: G0's fourth check's failed premise (no throwable) is internal
+L17a	caught by L17.crash(FAIL)	forgets the crash form: a caught throwable of G0's measurement is a decided problem
+L18a	caught by L18.crash(FAIL)	forgets the crash form: a RuntimeException of the header read stops the index as the class's decided failure
+L18b	caught by L18.cf2(FAIL)	marks a check internal: the reader's decided refusal stops the index as an internal failure
+L18c	caught by L18.asm(FAIL)	forgets the crash form: the reader's internal failure stops the index as a decided one
+L18d	caught by L18.cf2(moved) L18.cp4(moved) L18.p2k(moved)	forgets CF3's form: the index's decided stop leaves World.index as the class path's "cannot be read" failure (main's L18 form before M6-T2g)
+L19a	caught by L19.crash(FAIL)	forgets the crash form: a RuntimeException of the reader refuses the reads (false), as before
+L19b	caught by L19.decided(FAIL)	marks a check internal: the reader's decided failure is an internal failure, not a refusal (L19c: the internal one refuses)
+L20a	caught by L20.internal(FAIL)	forgets the crash form: an internal leaders failure is no leaders (null)
+L21a	caught by L21.internal(FAIL)	forgets the crash form: an internal failure of the image's class file is no answer (L21b: a decided one is rethrown internal)
+V1a	caught by V1.crash(FAIL)	the old value: ran = false (the walk's throwable skips the end-of-block check; V1b: it is a decided failure)
+V2a	caught by V2.linked-crash(FAIL) V2.not-linked-crash(FAIL)	the old value: the flow's throwable swallowed at step 3, no crash form (V2c: a guard by the throwable's type; since M5-T2-f1's J6 the flow is step 3's row and its failure is the tool's where it is caught)
+V2b	caught by V2.refused-crash(FAIL)	the flow asked at step 1 of a method that step 1 refuses too (main's place before M5-T2-f1's J6; V2.refused-crash asks that the flow is not run on h)
+V2d	caught by V2.linked-crash(FAIL) V2.not-linked-crash(FAIL)	the old value at its source: the flow's throwable is dropped (an empty list, no throwable)
+V3a	caught by V3.no-unit(FAIL)	the old value for no kotlin.Unit: Optional.empty() (V3c: for any other throwable; V3d: an IOException)
+V3b	caught by V3.no-source(FAIL) V3.no-location(FAIL)	the old value for no code source or location: Optional.empty()
+S1a	caught by S1.crash(FAIL)	forgets the crash form: the method's wrapper makes a crash decided
+S1b	caught by S1.decided(FAIL)	marks a check internal: the method's wrapper also catches a check's StructureFailure
+S2a	caught by S2.runtime(FAIL)	forgets the crash form: the worker's RuntimeException is decided (S2c: its StackOverflowError; S2d: another checked throwable)
+S2d	caught by S2.checked(FAIL)	forgets the crash form: the worker's other checked throwable is decided
+S2e	caught by S2.interrupt(FAIL)	forgets the crash form: an interrupted wait is decided
+S2b	caught by S2.decided(FAIL)	marks a check internal: the worker's decided StructureFailure is rewrapped as internal
+S3a	caught by S3.crash(FAIL)	forgets the crash form: a throwing writer or validator is decided
+S3b	caught by S3.decided(FAIL)	marks a check internal: the validator's returned errors are internal
+O1a	caught by O1.crash(FAIL)	forgets the crash form: the checker's StackOverflowError is decided
+O1b	caught by O1.decided(FAIL) E2.decided(FAIL)	marks a check internal: the worker's decided OwnException (O1's and O2's method) is rewrapped as internal
+O2a	caught by O2.interrupt(FAIL)	forgets the crash form: an interrupted wait is decided
+E1a	caught by E1.crash(FAIL)	forgets the crash form: the emitter's StackOverflowError is decided
+E1b	caught by E1.decided(FAIL)	marks a check internal: the worker's decided EmitException is rewrapped as internal
+E2a	caught by E2.crash(FAIL)	the E2 plant: the OwnException's internal() is dropped (E2b: a decided one is marked internal)
+L19c	caught by L19.internal(FAIL)	forgets the crash form: the reader's internal failure refuses the reads (false), in L19b's text
+L20b	caught by L20.decided(FAIL)	marks a check internal: the leaders' decided failure is rethrown internal, in L20a's text
+L21b	caught by L21.decided(FAIL)	marks a check internal: the image's decided failure is rethrown internal, in L21a's text
+V1b	caught by V1.crash(FAIL)	a decided failure in place of the crash form, in V1a's text
+V2c	caught by V2.linked-crash(FAIL) V2.not-linked-crash(FAIL)	a guard that reads the throwable's type (an AnalyzerException passes), in V2a's text
+V3c	caught by V3.not-a-file(FAIL) V3.linkage(FAIL)	the old value for any other throwable (a LinkageError, a RuntimeException), in V3a's text
+V3d	caught by V3.no-unit(FAIL) V3.no-source(FAIL) V3.no-location(FAIL) V3.not-a-file(FAIL) V3.directory(FAIL) V3.missing(FAIL) V3.linkage(FAIL) V3.runtime(FAIL)	an IOException in place of the tool's error, in V3a's text
+S2c	caught by S2.stack(FAIL)	forgets the crash form: the worker's StackOverflowError is decided, in S2a's text
+E2b	caught by E2.decided(FAIL)	marks a check internal: a decided OwnException gives an internal EmitException, in E2a's text
+L13f	caught by L13.name-crash(FAIL)	round 2: an answer try that encloses a second call: the key's name read inside findStaticGetter's try, in L13e's text
+L13h	caught by L13.walk(FAIL)	round 2: an answer try that encloses a second call: the walk called inside invoke's try, in L13g's text
+L13k	caught by F1.java-package(FAIL) L13.define-name(FAIL) L13.define-format(FAIL) F1.java(FAIL)	round 2: every answer of define (a ClassFormatError, a NoClassDefFoundError, the SecurityException) is internal, in F1a's text
+L11e	caught by L11.define-linkage(FAIL)	round 2: the JVM's LinkageError defining MaximumFrame given the crash form, in L11d's text

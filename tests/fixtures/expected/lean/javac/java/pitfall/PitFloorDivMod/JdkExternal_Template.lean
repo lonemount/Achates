@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Math#floorDiv(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=pitfall.PitFloorDivMod#floorDivLib(II)I at=2 line=53
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Math#floorMod(II)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=pitfall.PitFloorDivMod#floorModLib(II)I at=2 line=55
+-- model: user supplies receiver, types, reads and writes

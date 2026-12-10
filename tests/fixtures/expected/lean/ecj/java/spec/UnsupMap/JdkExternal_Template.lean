@@ -1,0 +1,22 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#valueOf(I)Ljava/lang/Integer;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupMap#local(I)I at=10 line=27
+-- site: caller=spec.UnsupMap#local(I)I at=14 line=27
+-- site: caller=spec.UnsupMap#putOne(Ljava/util/Map;II)V at=2 line=24
+-- site: caller=spec.UnsupMap#putOne(Ljava/util/Map;II)V at=6 line=24
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.HashMap#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupMap#local(I)I at=4 line=26
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Map#put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupMap#local(I)I at=17 line=27
+-- site: caller=spec.UnsupMap#putOne(Ljava/util/Map;II)V at=9 line=24
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Map#size()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupMap#local(I)I at=24 line=28
+-- site: caller=spec.UnsupMap#sizeOf(Ljava/util/Map;)I at=1 line=23
+-- model: user supplies receiver, types, reads and writes

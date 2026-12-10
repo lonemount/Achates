@@ -1,0 +1,20 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1053,9 +1053,15 @@
+                 writeBack(s, local.name(), wb, steps, line);
+             }
+         } else {
+-            String binder = target == null ? "_" : scope.get(target);
++            String binder = target == null ? (row.ret().isReference() && heap.resolved(s) ? scope.fresh("wb") : "_") : scope.get(target);
+             step(steps, "let " + binder + " ← " + LeanNames.ROOT + row.model() + args, line);
+             if (target != null) heap.allocated(s).ifPresent(r -> step(steps, "let " + scope.get(r.name()) + " := " + binder, line));
++            if (row.ret().isReference() && heap.resolved(s)) {
++                var source = (Ir.LocalPlace) ((Ir.Load) call.args().get(0)).place();
++                if (heap.access(s, source.name()) instanceof Heap.Via v && !v.root().root().frozen()) {
++                    writeBack(s, source.name(), binder, steps, line);
++                }
++            }
+         }
+     }
+

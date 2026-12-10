@@ -1,0 +1,320 @@
+--- a/docs/runs/M5.md
++++ b/docs/runs/M5.md
+@@ -37868,3 +37868,317 @@
+ review-triggering path changed; no review request is required. No deep or
+ catalog measurement, gate rerun, host-load wait, resource/cap change or push.
+ The normal completion-commit hook enforces T0 again.
++
++## M5-F3b-f3 — trusted crash forms, stopped for patch refresh (2026-10-11/12)
++
++Builder-trusted, worktree M5-F3b-f3, base main dd54dd5c, implementation commits 5bd6a34b and 16a7a485, followed by the final L10 WorldFailure object-preservation correction in the handoff commit. Rule/plan/architect census read on M5-F3b-f2 at 429fc922. Four-core priority slot, no host-load wait, no affected deep or push. **No make gate run; four stale patches require builder step 1b before it.** Task remains in progress, no review request yet.
++
++The four exception APIs and all 28 sites distinguish decided failures from crashes. Five parser census tests account for all 74 current catches (the parser finds 64 original, not the architect note's reported 65). The three excluded findings remain byte-identical and explicit. Only the permitted one sentence of ir-spec L38.4 changes; promise/PLAN unchanged.
++
++| Check | Result | Wall s | CPU s |
++|---|---|---:|---:|
++| First focused five-module run | 33/33 pass | 75 Gradle | not measured |
++| Full five-module test/gateTest | pass, zero failure/error/skip | 146 Gradle | not measured |
++| Added lift propagation cases | 21/21 pass | 2 Gradle | not measured |
++| Final L13 scopes, lift focused | 23/23 pass | 3 Gradle | not measured |
++| L10 world-object preservation, lift focused | 24/24 pass | 2 Gradle | not measured |
++| Handoff full goldens | 1,884 IR + 1,884 manifests + 9,732 Lean equal | 16.556 | 53.642 U+S |
++| Handoff evidence | 12,239/12,239; all 1,884 stored results equal | 35.183 | 127.899 U+S |
++| First selected patch check (5bd6a34b) | 27 apply/compile/count, four stale, exit 1 | 502.318 | not measured |
++| Last full selected patch check (16a7a485) | 27 apply/compile/count, same four stale, exit 1 | 485.351 | not measured |
++
++Final normal module reports contain 1,579 passing tests; 24 gate-tag tests passed in the earlier full module run. All 15,384 tracked expected files byte-identical to main, aggregate SHA256 c9109b622f47ca5b15a7e4f0dd826fef72858654c3bb50ecd457684f8fb8a74b. No mutant suites or catalog verdict runs here: --check-patches builds/dumps controls and counts changed parts. Current-main changed part-set comparison remains after refresh; the older mutation report predates activated fixtures and is not substituted for it.
++
++The four stale patches, all same-bug context refreshes for step 1b: lift-const-d3-handler-allowed (ConstantGrammar:52), lift-const-d4-loader-defines-classpath (ConstantExtraction:86), lift-const-d4-loader-reused (ConstantExtraction:41), lift-const-d4-all-fields-not-fixed (Lifter:264). All 31 selected rows accounted for, none uncompilable, no dump/control failure. Raw rows follow.
++
++```text
++own-summary-scc-single-round             applies, compiles, changed 7 (33 s)
++lift-const-d2-writer-scan-reachable-only applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (33 s)
++lift-const-d3-backward-branch-allowed    applies, compiles, changed 3 (17 s)
++lift-const-d3-invokestatic-allowed       applies, compiles, changed 3 (17 s)
++lift-const-d3-handler-allowed            stale: patch failed: frontend/lift/src/main/java/achates/lift/ConstantGrammar.java:52; frontend/lift/src/main/java/achates/lift/ConstantGrammar.java: patch does not apply (0 s)
++lift-const-d3-second-clinit-unchecked    applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-const-d3-multianew-sum-of-counts    applies, compiles, changed 2 (17 s)
++lift-const-d3-bound-exclusive            applies, compiles, changed 3 (17 s)
++lift-const-d3-bound-per-allocation       applies, compiles, changed 2 (17 s)
++lift-const-d3-aconst-null-allowed        applies, compiles, changed 2 (17 s)
++lift-const-d4-loader-defines-classpath   stale: patch failed: frontend/lift/src/main/java/achates/lift/ConstantExtraction.java:86; frontend/lift/src/main/java/achates/lift/ConstantExtraction.java: patch does not apply (0 s)
++lift-const-d4-loader-reused              stale: patch failed: frontend/lift/src/main/java/achates/lift/ConstantExtraction.java:41; frontend/lift/src/main/java/achates/lift/ConstantExtraction.java: patch does not apply (0 s)
++lift-const-d4-all-fields-not-fixed       stale: patch failed: frontend/lift/src/main/java/achates/lift/Lifter.java:264; frontend/lift/src/main/java/achates/lift/Lifter.java: patch does not apply (0 s)
++lift-cf1-compare-decoded-only            applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (18 s)
++lift-cf1-unused-entries-skipped          applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (16 s)
++lift-cf2-off                             applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (16 s)
++lift-cf2-name-only                       applies, compiles, changed 1769 (4 s)
++lift-cf4-off                             applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-cf4-nesthost-threshold-56           applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-cf4-code-attributes-unchecked       applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-cf3-checks-used-classes-only        applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-jdk-arraycopy-unequal-types-linked  applies, compiles, changed 3 (17 s)
++lift-jdk-arraycopy-merge-typed-linked    applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (19 s)
++lift-jdk-range-fill-linked               applies, compiles, changed 3 (25 s)
++lift-jdk-link-unlisted-same-class        applies, compiles, changed 27 (17 s)
++lift-jdk-link-interface-methodref        applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-jdk-narrow-arg-range-unchecked      applies, compiles, changed 1 (17 s)
++own-statics-pass-to-static-reader-allowed applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (16 s)
++own-extracted-constants-word-not-listed  applies, compiles, changed 53 (17 s)
++own-jdk-externals-list-direct-only       applies, compiles, changed 26 (16 s)
++own-summary-writes-last-param-readonly   applies, compiles, changed 60 (17 s)
++```
++
++T0 tables: cold executions finish all steps but exceed the CPU share; warm executions and both implementation hooks pass. No cold result is accepted as a hook pass. Each shares Q4/f1.00, budget60/share240, limit180. Generated smoke 4,221/4,221 memoized, 190,569 rows, no mismatch/error/timeout/crash.
++
++`cold-implementation-t0.log`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++gradle test (excluding deep, gate)           ok                 88.3    175.2      0.8
++install the achates command                  ok                  0.2     86.2      0.3
++achates fixtures lint                        ok                  0.4     85.9      0.6
++achates fixtures build (--affected)          ok                  1.7     85.4      3.7
++achates fixtures list                        ok                  0.7     83.6      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3     82.8      4.3
++lake build AchatesExec                       ok                  0.1    176.9      0.0
++achates diff --affected --profile smoke      ok                 18.8     80.5     32.3
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -    301.2
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.0  cpu   1.6  factor 1.00
++  at    118.9  took   1.0  cpu   1.5  factor 1.00
++total FAILED, over budget wall=118.9 budget=60 limit=180.0 C=344.7 f=1.00 judged=344.7 Q=4/1 S=240.0 (wall over the budget)
++```
++
++`implementation-t0.log`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++gradle test (excluding deep, gate)           ok (memoized)       0.0        -        -
++install the achates command                  ok                  0.2    174.5      0.2
++achates fixtures lint                        ok                  0.4    174.3      0.7
++achates fixtures build (--affected)          ok                  1.7    173.8      3.7
++achates fixtures list                        ok                  0.8    172.0      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3    171.2      4.3
++lake build AchatesExec                       ok                  0.1    176.8      0.0
++achates diff --affected --profile smoke      ok                 10.6    168.8     23.2
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -      6.1
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.1  cpu   1.6  factor 1.00
++total ok wall=22.0 budget=60 limit=180.0 C=39.6 f=1.00 judged=39.6 Q=4/1 S=240.0
++```
++
++`implementation-hook.table`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++gradle test (excluding deep, gate)           ok (memoized)       0.0        -        -
++install the achates command                  ok                  0.2    174.5      0.3
++achates fixtures lint                        ok                  0.4    174.3      0.7
++achates fixtures build (--affected)          ok                  1.7    173.8      3.7
++achates fixtures list                        ok                  0.7    172.0      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3    171.2      4.3
++lake build AchatesExec                       ok                  0.1    176.9      0.0
++achates diff --affected --profile smoke      ok                 10.6    168.9     23.2
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -      6.3
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.0  cpu   1.5  factor 1.00
++total ok wall=22.0 budget=60 limit=180.0 C=39.8 f=1.00 judged=39.8 Q=4/1 S=240.0
++```
++
++`cold-l13-origin-t0.log`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++gradle test (excluding deep, gate)           ok                 88.8    175.1      0.8
++install the achates command                  ok                  0.2     85.5      0.3
++achates fixtures lint                        ok                  0.4     85.3      0.7
++achates fixtures build (--affected)          ok                  2.0     84.8      3.8
++achates fixtures list                        ok                  0.9     82.7      1.1
++golden IR and Lean of the fixtures (--affected) ok                  2.7     81.8      4.3
++lake build AchatesExec                       ok                  0.1    176.8      0.0
++achates diff --affected --profile smoke      ok                 19.1     79.0     32.0
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -    296.4
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.1  cpu   1.6  factor 1.00
++  at    120.5  took   1.0  cpu   1.6  factor 1.00
++total FAILED, over budget wall=120.5 budget=60 limit=180.0 C=339.8 f=1.00 judged=339.8 Q=4/1 S=240.0 (wall over the budget)
++```
++
++`l13-origin-t0.log`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  2.0        -        -
++gradle test (excluding deep, gate)           ok (memoized)       0.0        -        -
++install the achates command                  ok                  0.2    174.1      0.3
++achates fixtures lint                        ok                  0.5    173.8      0.7
++achates fixtures build (--affected)          ok                  2.0    173.3      3.7
++achates fixtures list                        ok                  0.8    171.2      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3    170.3      4.3
++lake build AchatesExec                       ok                  0.1    176.6      0.0
++achates diff --affected --profile smoke      ok                 10.5    167.9     23.2
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -      6.6
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.2  cpu   1.6  factor 1.00
++total ok wall=22.9 budget=60 limit=180.0 C=40.1 f=1.00 judged=40.1 Q=4/1 S=240.0
++```
++
++`l13-origin-hook.table`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++gradle test (excluding deep, gate)           ok (memoized)       0.0        -        -
++install the achates command                  ok                  0.2    174.5      0.2
++achates fixtures lint                        ok                  0.4    174.3      0.7
++achates fixtures build (--affected)          ok                  1.7    173.8      3.7
++achates fixtures list                        ok                  0.8    172.1      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3    171.3      4.3
++lake build AchatesExec                       ok                  0.1    176.9      0.0
++achates diff --affected --profile smoke      ok                 10.5    168.9     23.1
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -      6.1
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.0  cpu   1.5  factor 1.00
++total ok wall=21.9 budget=60 limit=180.0 C=39.5 f=1.00 judged=39.5 Q=4/1 S=240.0
++```
++
++Full notes, API/spec readings and raw outputs: docs/notes/m5-f3b-f3-build.md and docs/notes/m5-f3b-f3-data/. Next: builder step 1b, trusted acceptance and one gate, review request, independent reviewer, operator merge and C1 retag. No new promise/PLAN decision needed.
++
++After the last patch check, L10 preserves an already-internal WorldFailure's original LiftFailure even with a VM cause; the focused module test pins both forms and the VM form by object identity. No new catch or production seam. TypeAnalysis is the target of no catalog java-patch. The selected current-source check remains required after step 1b; the old result is not represented as the final branch's acceptance. Full goldens/evidence repeat on the handoff source with the equal counts above.
++
++`cold-world-preservation-t0.log`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  2.0        -        -
++gradle test (excluding deep, gate)           ok                 89.1    175.1      0.8
++install the achates command                  ok                  0.2     85.2      0.3
++achates fixtures lint                        ok                  0.4     84.9      0.7
++achates fixtures build (--affected)          ok                  1.7     84.4      3.7
++achates fixtures list                        ok                  0.7     82.6      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3     81.8      4.4
++lake build AchatesExec                       ok                  0.1    176.7      0.0
++achates diff --affected --profile smoke      ok                 18.3     79.4     31.7
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -    293.3
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.1  cpu   1.7  factor 1.00
++  at    119.2  took   1.0  cpu   1.5  factor 1.00
++total FAILED, over budget wall=119.2 budget=60 limit=180.0 C=336.2 f=1.00 judged=336.2 Q=4/1 S=240.0 (wall over the budget)
++```
++
++`world-preservation-t0.log`
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++gradle test (excluding deep, gate)           ok (memoized)       0.0        -        -
++install the achates command                  ok                  0.2    174.5      0.3
++achates fixtures lint                        ok                  0.4    174.3      0.7
++achates fixtures build (--affected)          ok                  1.7    173.8      3.7
++achates fixtures list                        ok                  0.8    172.0      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3    171.2      4.3
++lake build AchatesExec                       ok                  0.1    176.9      0.0
++achates diff --affected --profile smoke      ok                 10.5    168.9     23.1
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -      6.2
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.0  cpu   1.6  factor 1.00
++total ok wall=21.9 budget=60 limit=180.0 C=39.5 f=1.00 judged=39.5 Q=4/1 S=240.0
++```
++
++
++
++## M5-F3b-f3 — step 1c, value sites before the patch refresh (2026-10-12)
++
++Builder-trusted continuation from ac8e2d19. The added plan/decision is read on M5-F3b-f2 at 2690ad55: "M5-F3b-f3, the value sites", the person's "include them". The operator moved 1c ahead of 1b: implement V1–V3, module tests, the rule-selected patch check once, commit and stop before the gate. No long command ran beside another long command in this session. No host-load wait, input/budget/cap change, deep or push.
++
++V1's caught walk throwables are internal; completed blocks always get the end-stack check. V2 keeps step 1's rows and exact caught object, guarded only after verifier.require; no type reading or second run. V3 keeps the Optional<Path> signature but is never empty: each failure to name the existing regular-file pin is IllegalStateException with the cause. The same three census entries now take those forms (74 catches overall). No spec or promise text changes in 1c. Production seams: the static-flow parameter through Refusal.scan/Lifter.candidates and KotlinPin's loader; V1 uses the pre-existing in-memory Code/ASM API in the tests.
++
++| Check | Result | Wall s | CPU |
++|---|---|---:|---|
++| Final focused lift tests | 10 value-site tests + census pass | 28.442 | Gradle client only, not tier CPU |
++| Five-module acceptance | 1,589 normal + 24 gate-tag pass, zero failure/error/skip | 140.835 | Gradle client only, not tier CPU |
++| Full goldens | 1,884 IR + 1,884 manifests + 9,732 Lean equal | 18.524 | 55.018 U+S s |
++| Evidence --all | 12,239/12,239 pass; all 1,884 stored results equal | 35.181 | 127.699 U+S s |
++| Recorded method/site audit | 1,884 documents, 633 actual V2 flows, zero catches | 9.813 | 23.664 U+S s |
++| Single rule-selected patch check | 31 rows, 26 apply/compile/count, 5 stale, exit 1 | 468.383 | 1,453.934 U+S s |
++
++All 15,384 tracked expected files byte-identical to main, aggregate SHA256 c9109b622f47ca5b15a7e4f0dd826fef72858654c3bb50ecd457684f8fb8a74b. No recorded fixture reaches a changed failure path. Dynamic review sets await the unused gate; no pinned regression/corpus exists. No patch/catalog/fixture/golden/verdict/message/reason/manifest is adjusted. The initial compile/test failures were test-probe errors and a stale incremental dependency after moving KotlinPin out of an auxiliary class: recorded, corrected, and the complete module acceptance then passed; no comparison was weakened.
++
++Step 1b now refreshes five patches, all same bugs: lift-const-d2-writer-scan-reachable-only (new: Lifter:245), lift-const-d3-handler-allowed (ConstantGrammar:52), lift-const-d4-loader-defines-classpath (ConstantExtraction:86), lift-const-d4-loader-reused (ConstantExtraction:41), lift-const-d4-all-fields-not-fixed (Lifter:264). No uncompilable or dump/control failure. All 26 available changed counts equal step 1's; current-main changed part-set comparison remains after refresh. The operator then starts the trusted gate/review continuation. No gate, Done line or review request in this session; no new design/spec/promise decision needed.
++
++Full raw patch-check output:
++
++```text
++own-summary-scc-single-round             applies, compiles, changed 7 (33 s)
++lift-const-d2-writer-scan-reachable-only stale: patch failed: frontend/lift/src/main/java/achates/lift/Lifter.java:245; frontend/lift/src/main/java/achates/lift/Lifter.java: patch does not apply (0 s)
++lift-const-d3-backward-branch-allowed    applies, compiles, changed 3 (33 s)
++lift-const-d3-invokestatic-allowed       applies, compiles, changed 3 (16 s)
++lift-const-d3-handler-allowed            stale: patch failed: frontend/lift/src/main/java/achates/lift/ConstantGrammar.java:52; frontend/lift/src/main/java/achates/lift/ConstantGrammar.java: patch does not apply (0 s)
++lift-const-d3-second-clinit-unchecked    applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-const-d3-multianew-sum-of-counts    applies, compiles, changed 2 (17 s)
++lift-const-d3-bound-exclusive            applies, compiles, changed 3 (17 s)
++lift-const-d3-bound-per-allocation       applies, compiles, changed 2 (16 s)
++lift-const-d3-aconst-null-allowed        applies, compiles, changed 2 (16 s)
++lift-const-d4-loader-defines-classpath   stale: patch failed: frontend/lift/src/main/java/achates/lift/ConstantExtraction.java:86; frontend/lift/src/main/java/achates/lift/ConstantExtraction.java: patch does not apply (0 s)
++lift-const-d4-loader-reused              stale: patch failed: frontend/lift/src/main/java/achates/lift/ConstantExtraction.java:41; frontend/lift/src/main/java/achates/lift/ConstantExtraction.java: patch does not apply (0 s)
++lift-const-d4-all-fields-not-fixed       stale: patch failed: frontend/lift/src/main/java/achates/lift/Lifter.java:264; frontend/lift/src/main/java/achates/lift/Lifter.java: patch does not apply (0 s)
++lift-cf1-compare-decoded-only            applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-cf1-unused-entries-skipped          applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-cf2-off                             applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (16 s)
++lift-cf2-name-only                       applies, compiles, changed 1769 (4 s)
++lift-cf4-off                             applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-cf4-nesthost-threshold-56           applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-cf4-code-attributes-unchecked       applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (19 s)
++lift-cf3-checks-used-classes-only        applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (17 s)
++lift-jdk-arraycopy-unequal-types-linked  applies, compiles, changed 3 (16 s)
++lift-jdk-arraycopy-merge-typed-linked    applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (16 s)
++lift-jdk-range-fill-linked               applies, compiles, changed 3 (17 s)
++lift-jdk-link-unlisted-same-class        applies, compiles, changed 27 (17 s)
++lift-jdk-link-interface-methodref        applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (16 s)
++lift-jdk-narrow-arg-range-unchecked      applies, compiles, changed 1 (16 s)
++own-statics-pass-to-static-reader-allowed applies, compiles, changed 0 (no fixture part is changed; the fixtures that wait are not counted without --with-waiting) (16 s)
++own-extracted-constants-word-not-listed  applies, compiles, changed 53 (16 s)
++own-jdk-externals-list-direct-only       applies, compiles, changed 26 (16 s)
++own-summary-writes-last-param-readonly   applies, compiles, changed 60 (16 s)
++RUN wall=468.383 user=1299.825 sys=154.109
++```
++
++The pre-commit T0's official results and the handoff commit are recorded in docs/notes/m5-f3b-f3-build.md and its value-sites data files. This append is for the builder/triage role to apply to docs/runs/M5.md; builder-trusted writes no path outside its allowlist.
++
++Final step-1c foreground T0 PASS, exit 0: W69.5/180 s, C/f112.4/240 CPU s, Q4/f1.00. Wall over 60 s is within the CPU share: a normal pass. Every step passes; smoke 4,221/4,221 memoized, 190,569 rows, zero mismatch/error/timeout/crash. No standalone T0 retry, load wait or hook bypass. Normal commit hook enforces T0 again.
++
++```text
++tier t0: step                                result          seconds    limit      cpu   factor   judged     throttled
++content hash of the checkout                 ok                  1.9        -        -
++gradle test (excluding deep, gate)           ok                 39.5    175.2      0.7
++install the achates command                  ok                  0.2    135.0      0.3
++achates fixtures lint                        ok                  0.4    134.7      0.7
++achates fixtures build (--affected)          ok                  1.7    134.2      3.7
++achates fixtures list                        ok                  0.7    132.5      1.0
++golden IR and Lean of the fixtures (--affected) ok                  2.3    131.7      4.3
++lake build AchatesExec                       ok                  0.1    176.9      0.0
++achates diff --affected --profile smoke      ok                 18.4    129.3     31.7
++gradle daemons                               accounting            -        -      0.0
++the gate's own shell                         accounting            -        -     69.6
++Q sources: cpuset=/sys/fs/cgroup/cpuset.cpus.effective (fallback /sys/devices/system/cpu/online); /sys/fs/cgroup/cpu.max=400000 100000
++probe readings (quiet CPU 1.9): at s, took s, CPU s, factor
++  at      0.0  took   1.0  cpu   1.6  factor 1.00
++total ok wall=69.5 budget=60 limit=180.0 C=112.4 f=1.00 judged=112.4 Q=4/1 S=240.0 (wall over the budget)
++```

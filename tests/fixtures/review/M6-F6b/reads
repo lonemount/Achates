@@ -1,0 +1,10 @@
+# M6-F6b: run.sh copies the one file of frontend/lift that each of the four patches touches, applies the patch strictly, compiles the
+# four against the install's jars and runs `achates extract` and `achates check` (the install and variants of it whose lift jar holds
+# the patched classes) on the probe classes of tools/Gen6b.java (ASM and kotlin-stdlib from the install's lib). --deep runs `bin/achates
+# mutate --check-patches` on the four, which reads the whole checkout; it is not under the gate.
+cli
+path frontend/lift/src/main/java
+path mutation/patches/lift-kd2-marker-ctor-body-unchecked.patch
+path mutation/patches/lift-kd3-marker-slot-read-allowed.patch
+path mutation/patches/lift-ks1-final-check-dropped.patch
+path mutation/patches/lift-ks3-cast-without-must-analysis.patch

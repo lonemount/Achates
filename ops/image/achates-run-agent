@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Runs one agent session inside the container. Started by ops/agent; not meant to be run by hand.
+# Permission prompts are bypassed on purpose: the container is the sandbox.
+set -euo pipefail
+
+role_file=/achates-run/role.md
+task="$(cat /achates-run/task.md)"
+vendor="${ACHATES_VENDOR:?}" model="${ACHATES_MODEL:?}"
+fallback="${ACHATES_FALLBACK:-}" effort="${ACHATES_EFFORT:-}"
+mode="${ACHATES_MODE:-headless}" limit="${ACHATES_TIMEOUT:-8h}"
+
+top="$(git rev-parse --show-toplevel)"
+export PATH="$top/bin:$PATH"            # the achates launcher (bin/achates) once M1 adds it
+echo "== $(date -u '+%F %T')Z · $vendor $model${effort:+ ($effort)} · branch $(git branch --show-current)"
+
+# Turns Claude Code's stream-json events into a readable log; unknown lines are skipped.
+filter='fromjson? |
+  if .type == "assistant" then
+    (.message.content // [])[] |
+    if .type == "text" then "» " + .text
+    elif .type == "tool_use" then "  · " + .name + " " + (((.input.command // .input.file_path // .input.path // .input.pattern // .input.description // "") | tostring | gsub("\n"; " "))[0:200])
+    else empty end
+  elif .type == "result" then
+    "== result: " + (.subtype // "?") + (if .total_cost_usd then " · $" + (.total_cost_usd | tostring) else "" end) + "\n" + ((.result // "") | tostring)
+  else empty end'
+
+case "$vendor" in
+  claude)
+    args=(--model "$model" --append-system-prompt "$(cat "$role_file")" --dangerously-skip-permissions)
+    [ -z "$fallback" ] || args+=(--fallback-model "$fallback")
+    [ -z "$effort" ] || args+=(--effort "$effort")
+    if [ "$mode" = interactive ]; then exec claude "${args[@]}" "$task"; fi
+    [ -z "${ACHATES_MAX_USD:-}" ] || args+=(--max-budget-usd "$ACHATES_MAX_USD")
+    timeout --kill-after=60 "$limit" \
+      claude -p "$task" "${args[@]}" --output-format stream-json --verbose \
+      | jq -R -r --unbuffered "$filter"
+    ;;
+  codex)
+    args=(-m "$model" --dangerously-bypass-approvals-and-sandbox -C "$PWD")
+    [ -z "$effort" ] || args+=(-c "model_reasoning_effort=\"$effort\"")
+    prompt="$(cat "$role_file")"$'\n\n---\n\n# Your task\n\n'"$task"
+    if [ "$mode" = interactive ]; then exec codex "${args[@]}" "$prompt"; fi
+    timeout --kill-after=60 "$limit" codex exec "${args[@]}" "$prompt" 2>&1
+    ;;
+  *) echo "unknown vendor '$vendor'" >&2; exit 2 ;;
+esac

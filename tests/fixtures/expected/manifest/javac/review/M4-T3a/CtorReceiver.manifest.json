@@ -1,0 +1,80 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "ae5b02d8909ae51d8c2ed3260e72b7ba13ef443e409792cb72da2d21a2db8494",
+  "methods": [
+    {
+      "id": "review.Box#<init>(I)V",
+      "lean": "review.Box.new_I_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Box#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Box#<init>(II)V",
+      "lean": "review.Box.new_II_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Box#<init>(Lreview/Cell;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":54}
+      ]
+    },
+    {
+      "id": "review.CtorReceiver#chainThenWrite(I)I",
+      "lean": "review.CtorReceiver.chainThenWrite",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Box#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.CtorReceiver#leakStore(Lreview/Cell;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Box#<init>(Lreview/Cell;I)V","line":46}
+      ]
+    },
+    {
+      "id": "review.CtorReceiver#moveAfter(Lreview/Cell;I)V",
+      "lean": "review.CtorReceiver.moveAfter",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["c"],
+      "returns": {"kind":"void","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Box#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.CtorReceiver#useAfter(I)I",
+      "lean": "review.CtorReceiver.useAfter",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.Box#<init>(II)V"],
+      "hazards": []
+    }
+  ]
+}

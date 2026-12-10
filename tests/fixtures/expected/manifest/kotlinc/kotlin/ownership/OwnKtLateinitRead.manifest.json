@@ -1,0 +1,26 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "806d5a1e2fb3db831cdf8debfcf7fc0c3e756a0b74425dfbf10ea858aeb0a2a1",
+  "methods": [
+    {
+      "id": "ownership.OwnKtLateinitRead#first()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":9,"line":30},
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#throwUninitializedPropertyAccessException(Ljava/lang/String;)V","at":11,"line":30}
+      ]
+    },
+    {
+      "id": "ownership.OwnKtLateinitRead#setUp(I)V",
+      "lean": "ownership.OwnKtLateinitRead.setUp",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+== probes3: toolchain leanprover/lean4:v4.34.1 at <toolchain> (by elan's naming, elan not run); jdk <jdk>; 2 cores; load 7.20 9.77 12.96
+== key: RunCatalog.codeKey on a scratch checkout (its CODE_ROOTS: frontend lean tests ... versions.toml; this repo's STATUS.md)
+(a) base: codeKey 784bb0b39fe81261; the CLI's milestone (Milestone.current) 5
+    a pin corpora/regression/review.Bools_mix_ZZ_Z.ndjson added, untracked: codeKey 784bb0b39fe81261
+    the pin committed: codeKey 784bb0b39fe81261 (the differential reads <root>/corpora/regression: DiffCommand.java:226, DiffUnits.java:104)
+(b) STATUS.md with that paragraph above its token line: codeKey 784bb0b39fe81261; statusKey 3dd6e6e3ea8561d5 (milestone 5) against 3dd6e6e3ea8561d5 (milestone 5) before; the CLI's milestone 6
+(c) the token line written with two spaces, `**Milestone:**  M5` then `**Milestone:**  M6`: codeKey 87149ac648a2e557 then 87149ac648a2e557; statusKey 4cf007fd8f1b8b00 (milestone ) then 4cf007fd8f1b8b00 (milestone ); the CLI's milestone 5 then 6
+== link: a scratch checkout with four untracked links (two in tests/values, one to a directory, one module of lean/)
+the listing (git ls-files -z -co --exclude-standard): lean/AchatesExec/Linked.lean tests/extra tests/values/built.ndjson tests/values/linked.ndjson .gitignore lean/AchatesExec.lean lean/Main.lean lean/lakefile.toml lean/lean-toolchain tests/values/v.ndjson versions.toml 
+the snapshot, copied with tar (cp -a keeps links the same way) and made read only (chmod -R a-w); its links:
+    lean/AchatesExec/Linked.lean -> <work>/link/outside/Linked.lean
+    tests/extra -> <work>/link/outside/dir
+    tests/values/built.ndjson -> <work>/link/co/build/out.ndjson
+    tests/values/linked.ndjson -> <work>/link/outside/v2.ndjson
+a root made by MC5 (b), and MC5 (c) as written:
+  lean/ holds exactly the files of shared/tree/lean (diff -r --no-dereference): yes; build/ empty: yes
+  a copied file of lean/ that names the checkout or the scratch directory (grep -rlF): none other
+  the root's own links, each into shared/tree: tests versions.toml .gitignore 
+  every link under the root that a walk without following links sees (find -type l): versions.toml -> <work>/link/scratch/shared/tree/versions.toml; lean/AchatesExec/Linked.lean -> <work>/link/outside/Linked.lean; .gitignore -> <work>/link/scratch/shared/tree/.gitignore; tests -> <work>/link/scratch/shared/tree/tests; 
+the code key's hash of the three files of tests/values over shared/tree (RunCatalog.hashFiles), at the snapshot: a140ceb2dbd47ee4; a reader in the root sees: {"line":"outside, one"} {"line":"build output, one"}
+  writable through the root although shared/tree is read only: linked.ndjson yes, built.ndjson yes, v.ndjson no
+-- lake build in the root's lean/ (MC5 (d)'s environment, the toolchain's own lake):
+    info: Achates: no previous manifest, creating one from scratch
+    info: toolchain not updated; already up-to-date
+    ✔ [2/8] Built AchatesExec.Linked (<t>)
+    ✔ [3/8] Built AchatesExec.Linked:c.o (<t>)
+    ✔ [4/8] Built AchatesExec (<t>)
+    ✔ [5/8] Built AchatesExec:c.o (<t>)
+    ✔ [6/8] Built Main (<t>)
+    ✔ [7/8] Built Main:c.o (<t>)
+    ✔ [8/8] Built main:exe (<t>)
+    Build completed successfully (8 jobs).
+    main: answer=1
+-- after the snapshot, the outside file, the checkout's ignored build/out.ndjson and the outside module change:
+the same hash over shared/tree now: 6d7eba5d44c85e8f (the run keeps a140ceb2dbd47ee4); a reader in the root sees: {"line":"outside, two"} {"line":"build output, two"}
+-- lake build in the root's lean/ again:
+    ✔ [2/8] Built AchatesExec.Linked (<t>)
+    ✔ [3/8] Built AchatesExec.Linked:c.o (<t>)
+    ✔ [4/8] Built AchatesExec (<t>)
+    ✔ [5/8] Built AchatesExec:c.o (<t>)
+    ✔ [6/8] Built Main (<t>)
+    ✔ [7/8] Built Main:c.o (<t>)
+    ✔ [8/8] Built main:exe (<t>)
+    Build completed successfully (8 jobs).
+    main: answer=2; the files of the root's .lake/ that name Linked.lean: "<work>/link/scratch/m/x/root/lean/AchatesExec/Linked.lean" 
+== env: MC5 (d)'s PATH puts the toolchain's bin/ first
+the toolchain's bin/: cadical clang lake ld.lld lean leanc leanchecker leanir leanmake leantar llvm-ar ; names that come before another of the same name on PATH: none
+what `lake env` sets, in a package, with MC5 (d)'s environment (the variables that name a place):
+info: p: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+    ACHATES_CACHE=<work>/env/own/store
+    ELAN_HOME=<work>/env/own/elan
+    ELAN_TOOLCHAIN=leanprover/lean4:4.34.1
+    GIT_CEILING_DIRECTORIES=<work>/env/own
+    HOME=<work>/env/own/home
+    JAVA_HOME=<jdk>
+    LAKE_CACHE_DIR=<work>/env/own/elan/toolchains/leanprover--lean4---4.34.1/lake/cache
+    LAKE_CONFIG=<work>/env/own/home/.lake/config.toml
+    LAKE_HOME=<toolchain>
+    LAKE=<toolchain>/bin/lake
+    LD_LIBRARY_PATH=<toolchain>/lib/lean:<toolchain>/lib:<work>/env/pkg/.lake/build/lib
+    LEAN_AR=<toolchain>/bin/llvm-ar
+    LEAN_PATH=<work>/env/pkg/.lake/build/lib/lean:<toolchain>/lib/lean
+    LEAN_SRC_PATH=<work>/env/pkg:<toolchain>/src/lean/lake
+    LEAN_SYSROOT=<toolchain>
+    LEAN=<toolchain>/bin/lean
+    OLDPWD=<repo>
+    PWD=<work>/env/pkg
+    TMPDIR=<work>/env/own/tmp
+    _=<toolchain>/bin/lake
+    XDG_CACHE_HOME=<work>/env/own/cache
+    XDG_CONFIG_HOME=<work>/env/own/config
+    PATH: <work>/env/pkg/.lake/build/bin:<toolchain>/bin:<toolchain>/bin:<jdk>/bin:/usr/local/bin:/usr/bin:/bin
+Lake's job lines, its output a pipe or a file: on standard output 1, on standard error 0: ✔ [2/3] Built P (<t>) Build completed successfully (3 jobs). 
+after the builds: the private elan, home, cache, config and tmp hold: (end); files of the toolchain newer than the start: 0
+== run: snapshot of this checkout: 20763 listed files, 153 MB, copied in 0.7 s; install and built fixtures 72+32 MB in 0.5 s; read only in 0.3 s
+shared/tree has lean/.lake: no; links in shared/tree: 0; top-level names: agents AGENTS.md bin build.gradle.kts build-logic .claude CLAUDE.md conformance containers demo docs frontend generator .gitattributes .gitignore gradle gradle.properties gradlew gradlew.bat lean Makefile mutation ops plan PLAN.md PLAN.rev1.md RUNBOOK.md scripts settings.gradle.kts STATUS.md tests versions.toml 
+MC5 (c) at the root's making: lean/ equal yes; build/ empty yes; lean/ files naming the checkout or the scratch: 0; links: 31, outside shared/tree: 0
+-- first: exit 0, 16.1 s wall, peak RSS of the command's processes 1983 MB
+    1 method(s) in 1 unit(s): 1 pass, 0 fail, 0 not modeled, 0 error(s); 60 row(s), 0 mismatch(es); 0 memoized
+    mutation-result	review.Bools#unused(ZI)I	javac/review/M1-T1a/Bools	60	-1		pass
+the files of the root that name the root: 70; the places outside the root that files of its lean/ and build/ name (this scratch lies in the checkout's build/, RunCatalog's outside it): <toolchain> <toolchain>/bin <toolchain>/include <toolchain>/lib /usr/bin/env (end)
+outside the mutant's directory, after it: new names in /tmp (hsperfdata aside): (end); files of the toolchain newer than the start: 0; of the JDK: 0; under the passwd home outside .claude*: 0; under the checkout outside build/ and .git: 0
+the mutant's own elan, home, cache, config and tmp hold: (end)
+-- the snapshot of a checkout that differs only by corpora/regression/review.Bools_unused_ZI_I.ndjson (two input lines): the root gets a link corpora; lean/ and the store are kept, so only the key's pins move
+-- pinned: exit 0, 2.2 s wall, peak RSS of the command's processes 228 MB
+    1 method(s) in 1 unit(s): 1 pass, 0 fail, 0 not modeled, 0 error(s); 62 row(s), 0 mismatch(es); 0 memoized
+    mutation-result	review.Bools#unused(ZI)I	javac/review/M1-T1a/Bools	62	-1		pass
+-- evidence on the same fixture, in the root: exit 0; evidence: 4 method(s) judged, 4 pass, 0 pending, 0 fail, milestone M5, 4 differential result(s) read 
+-- lake build conformance in the root's lean/: exit 0, 3 jobs
+-- conformance --ops aaload, in the root: exit 0; mutation-result	aaload		60	-1		pass 1 operation(s) run, 0 failed 
+outside the mutant's directory, after evidence and conformance: new names in /tmp (hsperfdata aside): (end); toolchain newer: 0; JDK newer: 0; passwd home outside .claude*: 0; checkout outside build/ and .git: 0; own dirs: (end)
+-- git apply of lift-cf2-name-only.patch in a plant under the mutant's directory, GIT_CEILING_DIRECTORIES the mutant directory (this scratch lies inside a git work tree): exit 0, files changed 1 
+-- git apply of lift-cf2-name-only.patch in a plant under the mutant's directory, GIT_CEILING_DIRECTORIES unset (this scratch lies inside a git work tree): exit 0, files changed 0 
+probes3: record in <work>/record.txt
+
+== appendix (by hand, after this run; not part of probes3.sh): the two proof modules of the catalog's proofs suites, in this run's root (library, conformance runner and the diff's package already built)
+(1) MC5 (d)'s environment (env -i: PATH toolchain bin first, ELAN_HOME empty read only, HOME/XDG/TMPDIR private, LANG), load 13.6 then 26.4: lake build AchatesProof.Array AchatesProof.Runtime: exit 1, 46.4 s wall, 4.8 s user and 6.6 s system CPU of its children:
+    ✔ [19/21] Built AchatesProof.SealedEquations (4.0s)
+    ✖ [20/21] Building AchatesProof.Runtime (36s)
+    error: Lean exited with code 139
+    ✖ [21/21] Building AchatesProof.Array (40s)
+    error: Lean exited with code 139
+    Some required targets logged failures:
+    - AchatesProof.Runtime
+    - AchatesProof.Array
+    no event in /sys/fs/cgroup/memory.events (max 0, oom 0, oom_kill 0); core dumps go to systemd-coredump on the host
+(2) the same modules again, inherited environment with the toolchain's bin first: exit 0, 6.4 s; Runtime 5.1 s, Array 6.3 s
+(3) MC5 (d)'s environment, the two modules' outputs removed each time (envtry.sh): exit 0 four times, 10.4, 18.3, 15.3, 15.8 s, at load 23 to 37
+(4) two fresh roots from the same snapshot, MC5 (d)'s environment, cold: lake build AchatesExec AchatesExec:static.export; lake build conformance; lake build AchatesProof.Array AchatesProof.Runtime:
+    a: load 46.2; exits 0 0 0; 189 s; Runtime 18 s, Array 29 s
+    b: load 24.7; exits 0 0 0; 115 s; Runtime 23 s, Array 32 s

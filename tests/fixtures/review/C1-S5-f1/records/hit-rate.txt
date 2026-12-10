@@ -1,0 +1,50 @@
+# C1-S5-f1 step 2 (reviewer, 2026-10-18): exceptional rows of the free form ("changed", counted and not asserted since Xi1), per run of 200 opens.
+# Host: the review shape (4 cores, cpu.max 400000 100000), 1-minute load 0.1 to 0.9, nothing heavy beside; JVMs -Xint (the target) under
+# tools/Psi5.java's launch (NativeTrace --record, as MutationNativeTraceTest launches it). Each line is one run.
+#
+# main's methods (tools/old/, spliced into the branch's file; main's test: every row against one predicted number)
+main gone: 197 196 194
+main file: 196 183
+main pipe: 197 189
+#
+# the branch (the fix: the observer scans /proc/self/fd/0..63 by link each spin; the test: row i against open i)
+fix gone: 31 32 30 11 3
+fix file: 28 19 8 7
+fix pipe: 22 17 5 3
+#
+# the fix with the observer reading the previously located number's link first, then the scan (plant order-free; a measurement, not a fix)
+order gone: 53 67 71
+order file: 48
+order pipe: 58
+#
+# the fix with the observer scanning only once the open has returned to user space (plant after-free): the race cannot happen
+after gone: 0 0
+after file: 0 0
+after pipe: 0 0
+#
+# the fix with one more taker (taker-free), movers at 25/75/150 (movers-free), a racing opener thread (racer-free), a lower descriptor closed in the window (lower-free)
+taker gone: 33 10
+movers gone: 32 10   movers file: 28 4
+racer gone: 39 10    racer pipe: 21 8
+lower gone: 35 9
+#
+# the fix's observer acting on the located number plus one and publishing the located one (plant plus-free)
+plus gone: red, "race action: errno 9" (close of a number that is not open)
+plus file: 0 (dup2 onto the number above succeeds; every check passes)
+plus pipe: 0 (the same)
+#
+# Reading: the fix still acts inside the window, but in 1.5 % to 17 % of the opens where main's methods acted in about 95 %; a probe whose
+# observer never acts in the window (after-free, plus-free in dup2 modes) passes every check with the count at 0. See docs/reviews/C1-S5-f1.md, O1.
+#
+# Since M6-G7 (reviewer, 2026-10-21; records/m6-g7-port.txt): the free observer reads its own table with one getdents64 per spin. Lane T
+# (4 cores, cpu.max 400000 100000), load 1.5 to 4.4, the same launch as above; one run each unless more are given.
+main gone: 198   main file: 195   main pipe: 197
+fix gone: 0 0    fix file: 0 0    fix pipe: 0 0
+after gone: 0    after file: 0    after pipe: 0
+order gone: 0    order file: 0    order pipe: 0
+movers gone: 0   movers file: 0   racer gone: 0   racer pipe: 0   lower gone: 0   taker gone: 0
+plus gone: red, "race table rewind: errno 9" (5 of 5; the close hit the table descriptor)
+plus file: red, "race getdents64: errno 20" (5 of 5)   plus pipe: red, "race table rewind: errno 29" (5 of 5)
+# Reading: under this launch (the tracer and the target with -XX:TieredStopAtLevel=1 -XX:+UseSerialGC, the target -Xint) the fix acted in
+# the window in none of the opens; the builder's module-test launch (docs/notes/m6-g7.md) measured 48 to 106. getdents64 (217) is among
+# NativeTrace.CALLS, readlinkat (267) and lseek (8) are not. An observation for M6-G7's round 1, not a check.

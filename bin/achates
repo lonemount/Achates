@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# The `achates` command from a checkout: runs the CLI built by `./gradlew -q :frontend:cli:installDist` and rebuilds it
+# first when a source or build file is newer than the last build. Works from any directory (the checkout is found from
+# this file's own path, symlinks resolved). The build's messages go to stderr, so stdout is the command's alone.
+#   ACHATES_NO_REBUILD=1   use the installed build as it is (for a caller that has just built it)
+set -euo pipefail
+
+self="$(readlink -f "${BASH_SOURCE[0]}")"
+root="$(dirname "$(dirname "$self")")"
+install="$root/frontend/cli/build/install/achates"
+# The install is Gradle Sync's output; keep launcher state beside it.
+stamp="$install/../.built"
+
+stale() {
+  [ -x "$install/bin/achates" ] && [ -f "$stamp" ] || return 0
+  [ -z "$(find "$root/frontend" "$root/generator" "$root/build-logic" "$root/gradle" "$root/build.gradle.kts" "$root/settings.gradle.kts" "$root/gradle.properties" "$root/versions.toml" \
+            -name build -prune -o -name .gradle -prune -o -type f -newer "$stamp" \
+            \( -path '*/src/*' -o -name '*.kts' -o -name '*.toml' -o -name '*.properties' \) -print -quit 2>/dev/null)" ] && return 1
+  return 0
+}
+
+if [ "${ACHATES_NO_REBUILD:-}" != 1 ] && stale; then
+  # One build at a time: two shells that both find the install stale must not both run gradle into it.
+  mkdir -p "$root/build"
+  exec 9>"$root/build/.achates-launcher.lock"
+  if command -v flock >/dev/null; then flock 9; fi
+  if stale; then
+    ( cd "$root" && ./gradlew -q :frontend:cli:installDist ) >&2
+    rm -f "$install/.built"   # migrate an install from the former marker location
+    touch "$stamp"
+  fi
+  exec 9>&-
+fi
+
+# Picocli's root has only no-argument help/version options.  Skip those and
+# other leading option spellings to find the command it will route.  An
+# argument-file word before the command takes the isolated route because
+# Picocli may expand it to `extract`, which this launcher cannot inspect.  `ex`
+# and its longer prefixes are the one unambiguous command prefix today; route
+# them conservatively even though an invalid spelling may ultimately print usage.
+extract_route() {
+  local argument
+  for argument in "$@"; do
+    case "$argument" in
+      --) return 1 ;;
+      -*) ;;
+      @*) return 0 ;;
+      ex|ext|extr|extra|extrac|extract) return 0 ;;
+      *) return 1 ;;
+    esac
+  done
+  return 1
+}
+
+if extract_route "$@"; then
+  launch_home=""
+  launch_home_records=0
+  while IFS= read -r launcher_line; do
+    case "$launcher_line" in
+      '# ACHATES_BUILD_JAVA_HOME='*)
+        launch_home="${launcher_line#*=}"
+        launch_home_records=$((launch_home_records + 1))
+        ;;
+    esac
+  done < "$install/bin/achates"
+  if [ "$launch_home_records" != 1 ]; then
+    echo "achates: installed launcher has $launch_home_records recorded JDK homes (expected 1)" >&2
+    exit 2
+  fi
+  case "$launch_home" in
+    /*) ;;
+    *) echo "achates: installed build has an invalid JDK home: $launch_home" >&2; exit 2 ;;
+  esac
+  if [ ! -x "$launch_home/bin/java" ]; then
+    echo "achates: installed build's java is not executable: $launch_home/bin/java" >&2
+    exit 2
+  fi
+  # Invoke Java directly: the generated start script would add PWD while
+  # starting under env -i.  The tool JVM therefore receives exactly these
+  # three entries, and none of the caller's JVM/start-script option variables.
+  exec /usr/bin/env -i LANG=C.UTF-8 TZ=UTC JAVA_HOME="$launch_home" \
+    "$launch_home/bin/java" -classpath "$install/lib/*" achates.cli.Main "$@"
+fi
+
+exec "$install/bin/achates" "$@"

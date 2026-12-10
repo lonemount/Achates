@@ -1,0 +1,12 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.internal.ProgressionUtilKt#getProgressionLastElement(III)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepKt#stepClosed(I)I at=7 line=45
+-- site: caller=tricky.KtStepKt#stepDown(I)I at=8 line=40
+-- site: caller=tricky.KtStepKt#stepThree(I)I at=11 line=50
+-- site: caller=tricky.KtStepKt#stepToLast(I)I at=11 line=35
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.internal.ProgressionUtilKt#getProgressionLastElement(JJJ)J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepKt#stepLong(J)J at=16 line=55
+-- model: user supplies receiver, types, reads and writes

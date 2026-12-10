@@ -1,0 +1,46 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "ownership.OwnCalleeRow#clear([[I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"m"},"line":24},
+        {"k":"check.index","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"},"line":24},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"m"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"[I","value":"null"},"line":24},
+        {"k":"return","line":24}
+      ]
+    },
+    {
+      "id": "ownership.OwnCalleeRow#wrap([[I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"ownership.OwnCalleeRow#clear([[I)V","args":[{"k":"load","place":{"k":"local","name":"m"}}],"line":25},
+        {"k":"return","line":25}
+      ]
+    },
+    {
+      "id": "ownership.OwnCalleeRow#wrapTwice([[I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"m","type":"[[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"ownership.OwnCalleeRow#wrap([[I)V","args":[{"k":"load","place":{"k":"local","name":"m"}}],"line":26},
+        {"k":"return","line":26}
+      ]
+    }
+  ]
+}

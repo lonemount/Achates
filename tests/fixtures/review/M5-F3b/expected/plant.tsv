@@ -1,0 +1,490 @@
+# The probes' table (tools/probes6.py over tools/Plant6.java's runs of the groups of tools/runs.txt): kind, variant, group, where, what.
+# The control's verdicts, constants and errors are pinned whole; a variant's lines are its differences from the control. Each variant row
+# was derived from the entry's bug (and docs/ir-spec.md, docs/ownership.md, docs/naming.md) before the table was read off; the three
+# findings of round 1 (docs/reviews/M5-F3b.md) are pinned as their entries read, and the patches fixed at f152a852 (round 2) give these
+# rows unchanged: F1 lift-const-d4-all-fields-not-fixed (BAlias and BRowField read both fields in one run: their sharing is among the requested
+# fields, so they stay CLINIT_SIDE_EFFECT; only BAliasOne, whose B no method reads, is extracted), F2 lift-jdk-arraycopy-merge-typed-linked
+# (jdk-box: an operand of an object class is neither java/lang/Object nor a merge, so boxSrc stays as it is), F3
+# emit-jdk-copyof-writes-back-source (no `:= _`: a dropped result is still written back as a value).
+# M5-T1-f1 step 1a4 (reviewer, 2026-10-11), the rows derived from the text first: a D of major 50 is L38.4's VERIFIER_CHOICE, and
+# BV50's reader at() is in BV50 itself, so step 1's class row (L12: V(BV50) holds BV50 at 50) refuses it too: the control's row is
+# VERIFIER_CHOICE, and lift-const-d4-version50-allowed (re-based: D4's version refusal deleted) drops only D4's reason there (.refused 2
+# items -> 1). BV50R (65) reads BV50.T with no class row: VERIFIER_CHOICE in the control, extracted ([0,0,0]) and ACCEPT under that
+# mutant. lift-cf2-name-only: G4's P reads the image's supertypes through the reader (L12), whose CF2 by name alone rejects
+# java/lang/Object's overloaded wait methods, so L12's measurement fails and CfE#f()I in cf-nest55 is the tool's ("A failed
+# measurement makes these links the tool's"). lift-const-d4-all-fields-not-fixed (re-based on the class row) gives its rows unchanged.
+# M6-T3b reviewer step before round 1 (2026-10-21; docs/reviews/M6-T3b.md): the rows the change moves, each from the text or the entry first.
+# d4std (tools/Std6.java, the class path ending with the install's kotlin-stdlib jar): BStd's verifier loads kotlin.NotImplementedError, so
+# L38.4's loader of N(D) leaves it unlinked (control: LIFT CLINIT_SIDE_EFFECT); BStdOk throws a platform exception (ACCEPT, [1,2,3]). Finding
+# F1 for round 1: the entry lift-const-d4-loader-defines-classpath defines "any class of the class path", the library's too (7.1: on the
+# class path of every kotlinc fixture), so BStd is extracted under it; the two rows are the entry's and the rewritten patch (analysed
+# classes only) does not give them. tools/lift-const-d4-plant-any-classpath.patch, a World-backed reading of the entry, gives exactly these
+# rows and the d4 and reused rows. lift-const-d3-multianew-sum-of-counts: the culprit is checked with the constants it reads (plan/M6.md,
+# "Carried from M5-S3"), so the failure names BMulti#at(II)I, the reader of the oversized table, not the first method. lift-cf3-checks-
+# used-classes-only on cf-dupused: CfDupUsed is a class the entry calls, so the cut-scope CF3 still checks it and the run stops as in the
+# control (the entry; M5-F3b's own reading: "the entry's class and a callee's class stop"); its two rows were the patch's over-reach,
+# which M6-T3b's L40 lookup of every call's owner (World.classFile) closed.
+# M6-T1c, reviewer step before round 1 (2026-10-21): lift-const-d3-multianew-sum-of-counts's error row names review.BMulti#at(II)I, the
+# one reader of the invalid constant (BMulti.G, 1025 elements, extracted under the mutant), where it named review.BExact#at(I)I: since
+# M6-T1c's code, Lifter.culprit checks each method with the constants it reads (plan/M6.md, "Carried from M5-S3": culprit "can name a
+# static reader in place of the true culprit"; "culprit checks each method with the constants that it reads"). The message only.
+# M12-T4 (2026-10-30, reviewer, sets before the gate): the seven-module package (docs/naming.md "The package"). Ir.entries holds each
+# accepted entry's id, written positions and words, so each checker plant whose variant still emits and changes the accepted set or an
+# accepted entry's assumes or writes now has the row `Ir.lean:entries differs` (8 rows; checked: every such plant has it, and no other
+# plant does: a plant whose emit fails has no Lean rows, a plant of the lifter none of Ir's).
+# M12-T5d (2026-11-08, reviewer, the set brought to the change before round 1): stage 4 of translation validation emits a Tv theorem for
+# every accepted method whose kinds are in the covered set, so the group own's static readers (place.static) and JDK callers (call.jdk)
+# now have `Tv.lean:review.BOwn.<m>.tv` declarations. Sixteen rows follow from rows this table already pinned, by the lean rule (a
+# declaration whose text differs, or that only one side has): a verdict row `ACCEPT -> REJECT` removes the method's theorem (`only in the
+# control`: equal-path-rejected shift; copyof-result-shares-source grow, viaGrow; pass-scalar-reader-refused passK), `REJECT -> ACCEPT`
+# adds one (`only in the variant`: dst-write-missing rowsVar; unequal-paths-accepted rowsVar; statics-return-allowed retRow, retT), a
+# manifest assumes row changes the theorem's words (`differs`: extracted-constants-word-not-listed callRd, passK, rd, rdK, rdT: the
+# `.extractedConstants` word dropped) and a manifest writes row its written positions and the kind `written-parameter` (`differs`:
+# dst-write-missing cp, rowsConst, shift: `[1]`/`[0]` -> `[]`). No other row changed (the table was regenerated whole and compared).
+verdict	control	d1	BHost#own(I)I	ACCEPT
+verdict	control	d1	BHost$Peer#read(I)I	LIFT UNSUPPORTED_INSN:getstatic
+verdict	control	d1	BOwner#viaBase(I)I	ACCEPT
+verdict	control	d1	BOwner#viaSub(I)I	LIFT UNSUPPORTED_INSN:getstatic
+const	control	d1	BBase.T:[I	[I root=0 0:[I[1,2,3]
+const	control	d1	BHost.P:[I	[I root=0 0:[I[1,2]
+verdict	control	d2	BExtJdk#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d2	BExtOwn#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d2	BIfaceReader#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d2	BImplJdk#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d2	BImplOwn#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BCallJdk#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BCallOwn#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BCallOwn#twice(I)I	ACCEPT
+verdict	control	d3	BExact#at(I)I	ACCEPT
+verdict	control	d3	BLoop#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BMulti#at(II)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BMultiOk#at(II)I	ACCEPT
+verdict	control	d3	BNullConst#none(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BNullConst#ok(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BTwo600#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d3	BUnder#at(I)I	ACCEPT
+const	control	d3	BExact.T:[I	[I root=0 1 arrays, 1024 elements, sha 8a3e2ede7b25
+const	control	d3	BMultiOk.G:[[I	[[I root=16 17 arrays, 1024 elements, sha 6bdba520a034
+const	control	d3	BUnder.T:[I	[I root=0 1 arrays, 1023 elements, sha 8ab7ede20bc7
+verdict	control	d4	BLinks#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d4	BLinks#up(Lreview/BLkDerived;)Lreview/BLkBase;	REJECT UNSUPPORTED_TYPE
+verdict	control	d4	BV50#at()I	LIFT VERIFIER_CHOICE
+verdict	control	d4	BV50R#at()I	LIFT VERIFIER_CHOICE
+verdict	control	d4std	BStd#at(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	d4std	BStdOk#at(I)I	ACCEPT
+const	control	d4std	BStdOk.T:[I	[I root=0 0:[I[1,2,3]
+verdict	control	walk	BAlias#aAt(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	walk	BAlias#bAt(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	walk	BAliasOne#aAt(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	walk	BDistinct#at(II)I	ACCEPT
+verdict	control	walk	BNullRow#at(II)I	LIFT NULL_ELEMENTS
+verdict	control	walk	BNullTop#readK()I	ACCEPT
+verdict	control	walk	BNullTop#readN()I	LIFT NULL_ELEMENTS
+verdict	control	walk	BRowField#gAt(II)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	walk	BRowField#rAt(I)I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	walk	BShareGrid#at(II)I	LIFT CLINIT_SIDE_EFFECT
+const	control	walk	BDistinct.D:[[I	[[I root=2 0:[I[1,2];1:[I[1,2];2:[[I[0,1]
+const	control	walk	BNullTop.K:[I	[I root=0 0:[I[0]
+verdict	control	asm	BHandler#at()I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	asm	BTwoClinit#at()I	LIFT CLINIT_SIDE_EFFECT
+verdict	control	asm	BTwoT#readInts()I	ACCEPT
+verdict	control	asm	BTwoT#readLongs()J	ACCEPT
+verdict	control	asm	BWr#at()I	LIFT MUTABLE_STATIC
+verdict	control	asm	BWr#reset()V	LIFT MUTABLE_STATIC
+verdict	control	asm	BWr2#at()I	LIFT MUTABLE_STATIC
+verdict	control	asm	BWr3#at()I	LIFT MUTABLE_STATIC UNKNOWN_EXTERNAL
+const	control	asm	BTwoT.T:[I	[I root=0 0:[I[5]
+const	control	asm	BTwoT.T:[J	[J root=0 0:[J[9]
+verdict	control	reused	BRa#at()I	ACCEPT
+verdict	control	reused	BRb#at()I	ACCEPT
+verdict	control	reused	BRz#at()I	LIFT CLINIT_SIDE_EFFECT
+const	control	reused	BRa.T:[I	[I root=0 0:[I[0]
+const	control	reused	BRb.T:[I	[I root=0 0:[I[0,0]
+verdict	control	jdk	BItfRef#viaCls(I)I	ACCEPT
+verdict	control	jdk	BItfRef#viaItf(I)I	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk	BJdk#abs(I)I	ACCEPT
+verdict	control	jdk	BJdk#fillByte([BI)V	ACCEPT
+verdict	control	jdk	BJdk#grow([II)[I	ACCEPT
+verdict	control	jdk	BJdk#i2i([I[I)V	ACCEPT
+verdict	control	jdk	BJdk#rangeFill([II)V	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk	BJdk#rows([[I[[I)V	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk	BJdk#viaJdkAbs(I)I	ACCEPT
+verdict	control	jdk	BJdk#viaOwnAbs(I)I	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk	BJdk#wholeFill([II)V	ACCEPT
+verdict	control	jdk-unequal	BJdk#b2z([B[Z)V	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk-unequal	BJdk#i2l([I[J)V	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk-merge	BJdk#mergeSrc(Z[I[J[I)V	LIFT UNKNOWN_EXTERNAL UNSUPPORTED_INSN:iconst_0
+verdict	control	jdk-merge	BJdk#objDst([ILjava/lang/Object;)V	LIFT UNKNOWN_EXTERNAL UNSUPPORTED_TYPE
+verdict	control	jdk-merge	BJdk#objSrc(Ljava/lang/Object;[I)V	LIFT UNKNOWN_EXTERNAL UNSUPPORTED_TYPE
+verdict	control	jdk-box	BJdk#boxSrc(Lreview/BBox;[I)V	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk-unlisted	BJdk#floorMod(II)I	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk-unlisted	BJdk#reverse(I)I	LIFT UNKNOWN_EXTERNAL
+verdict	control	jdk-narrow	BRawNarrow#fillCast([BI)V	ACCEPT
+verdict	control	jdk-narrow	BRawNarrow#fillRaw([BI)V	LIFT UNKNOWN_EXTERNAL
+verdict	control	emit	BEmit#b()I	ACCEPT
+verdict	control	emit	BEmit#c()I	ACCEPT
+verdict	control	emit	BEmit#cp([I[II)V	ACCEPT
+verdict	control	emit	BEmit#discard([I)V	ACCEPT
+verdict	control	emit	BEmit#fillB([BB)V	ACCEPT
+verdict	control	emit	BEmit#fillI([II)V	ACCEPT
+verdict	control	emit	BEmit#g(II)I	ACCEPT
+verdict	control	emit	BEmit#growThenRead([I)I	ACCEPT
+verdict	control	emit	BEmit#i()I	ACCEPT
+verdict	control	emit	BEmit#s()I	ACCEPT
+verdict	control	emit	BEmit#shift([II)V	ACCEPT
+verdict	control	emit	BEmit#t(I)I	ACCEPT
+verdict	control	emit	BEmit#z()Z	ACCEPT
+const	control	emit	BEmit.B:B	B value=-100
+const	control	emit	BEmit.C:C	C value=65000
+const	control	emit	BEmit.G:[[I	[[I root=2 0:[I[1,2];1:[I[3,4];2:[[I[0,1]
+const	control	emit	BEmit.I:I	I value=7
+const	control	emit	BEmit.S:S	S value=-30000
+const	control	emit	BEmit.T:[I	[I root=0 0:[I[1,2,3]
+const	control	emit	BEmit.Z:Z	Z value=1
+verdict	control	emit-two	BTwoT#readInts()I	ACCEPT
+verdict	control	emit-two	BTwoT#readLongs()J	ACCEPT
+const	control	emit-two	BTwoT.T:[I	[I root=0 0:[I[5]
+const	control	emit-two	BTwoT.T:[J	[J root=0 0:[J[9]
+verdict	control	own	BOwn#callRd(I)I	ACCEPT
+verdict	control	own	BOwn#cp([I[II)V	ACCEPT
+verdict	control	own	BOwn#fill([I)V	ACCEPT
+verdict	control	own	BOwn#fillT()V	REJECT STATIC_ARRAY_WRITE
+verdict	control	own	BOwn#grow([II)[I	ACCEPT
+verdict	control	own	BOwn#nullCopy(I)[I	ACCEPT
+verdict	control	own	BOwn#passK()I	ACCEPT
+verdict	control	own	BOwn#passR()I	REJECT ALIAS_ARGS
+verdict	control	own	BOwn#passW()V	REJECT STATIC_ARRAY_WRITE
+verdict	control	own	BOwn#plain(I)I	ACCEPT
+verdict	control	own	BOwn#rd(I)I	ACCEPT
+verdict	control	own	BOwn#rdK([I)I	ACCEPT
+verdict	control	own	BOwn#rdT([I)I	ACCEPT
+verdict	control	own	BOwn#retRow(I)[I	REJECT ALIAS_RETURN
+verdict	control	own	BOwn#retT()[I	REJECT ALIAS_RETURN
+verdict	control	own	BOwn#rowsConst([[II)V	ACCEPT
+verdict	control	own	BOwn#rowsVar([[IIII)V	REJECT ALIAS_ARGS
+verdict	control	own	BOwn#shift([II)V	ACCEPT
+verdict	control	own	BOwn#storeRow()[[I	REJECT ALIAS_STORE
+verdict	control	own	BOwn#viaGrow([I)[I	ACCEPT
+verdict	control	own	BOwn#w([I)V	ACCEPT
+const	control	own	BOwn.K:I	I value=3
+const	control	own	BOwn.M:[[I	[[I root=2 0:[I[1,2];1:[I[3,4];2:[[I[0,1]
+const	control	own	BOwn.T:[I	[I root=0 0:[I[2,3,5,7]
+error	control	cf-unused	*	lift: achates.lift.LiftFailure: review.CfBadUnused: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8]
+error	control	cf-name	*	lift: achates.lift.LiftFailure: review.CfBadName: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8]
+error	control	cf-entry	*	lift: achates.lift.LiftFailure: review.CfE#f()I: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8]
+error	control	cf-dup	*	lift: achates.lift.LiftFailure: review.CfDup: the class file cannot be read: CF2: duplicate field x:I [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate field x:I]
+error	control	cf-dupused	*	lift: achates.lift.LiftFailure: review.CfDupUsed: the class file cannot be read: CF2: duplicate field x:I [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate field x:I]
+verdict	control	cf-types	CfE#f()I	ACCEPT
+verdict	control	cf-over	CfE#f()I	ACCEPT
+error	control	cf-sig48	*	lift: achates.lift.LiftFailure: review.CfSig48: the class file cannot be read: CF4: attribute Signature in CLASS at 48.0 predates 49.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute Signature in CLASS at 48.0 predates 49.0]
+error	control	cf-code48	*	lift: achates.lift.LiftFailure: review.CfCode48: the class file cannot be read: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0]
+verdict	control	cf-nest55	CfE#f()I	ACCEPT
+error	control	cf-nest54	*	lift: achates.lift.LiftFailure: review.CfNest54: the class file cannot be read: CF4: attribute NestHost in CLASS at 54.0 predates 55.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute NestHost in CLASS at 54.0 predates 55.0]
+error	control	cf-rec60	*	lift: achates.lift.LiftFailure: review.CfRec60: the class file cannot be read: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0]
+stat	control	stat	p.S#copyPut()V	REJECT STATIC_ARRAY_WRITE
+stat	control	stat	p.S#copyRowPut()V	REJECT STATIC_ARRAY_WRITE
+stat	control	stat	p.S#copyRowReplace()V	REJECT STATIC_ARRAY_WRITE
+stat	control	stat	p.S#put()V	REJECT STATIC_ARRAY_WRITE
+stat	control	stat	p.S#reuse()V	REJECT STATIC_ARRAY_WRITE
+stat	control	stat	p.S#rowPut()V	REJECT STATIC_ARRAY_WRITE
+stat	control	stat	p.S#rowReplace()V	REJECT STATIC_ARRAY_WRITE
+stat	control	stat	p.S#sum()I	ACCEPT
+lean	emit-const-array-child-id-off-by-one	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49_a2	differs
+lean	emit-const-array-elements-reversed	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49_a0	differs
+lean	emit-const-array-elements-reversed	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49_a1	differs
+lean	emit-const-array-elements-reversed	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49_a2	differs
+lean	emit-const-array-elements-reversed	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_54_5b49_a0	differs
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_42	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_42_42	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_43	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_43_43	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49_a0	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49_a1	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_5b5b49_a2	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_a0	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_a1	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_47_a2	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_49	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_49_49	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_53	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_53_53	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_54	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_54_5b49	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_54_5b49_a0	only in the control
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_54_a0	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_5a	only in the variant
+lean	emit-const-name-from-class-only	emit	Consts.lean:«#constants».f_7265766965772e42456d6974_5a_5a	only in the control
+lean	emit-const-name-from-class-only	emit	Funs.lean:review.BEmit.b	differs
+lean	emit-const-name-from-class-only	emit	Funs.lean:review.BEmit.c	differs
+lean	emit-const-name-from-class-only	emit	Funs.lean:review.BEmit.g	differs
+lean	emit-const-name-from-class-only	emit	Funs.lean:review.BEmit.i	differs
+lean	emit-const-name-from-class-only	emit	Funs.lean:review.BEmit.s	differs
+lean	emit-const-name-from-class-only	emit	Funs.lean:review.BEmit.t	differs
+lean	emit-const-name-from-class-only	emit	Funs.lean:review.BEmit.z	differs
+twice	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54	declared twice: the generated code cannot elaborate
+twice	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54_a0	declared twice: the generated code cannot elaborate
+lean	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54	only in the variant
+lean	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54_5b49	only in the control
+lean	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54_5b49_a0	only in the control
+lean	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54_5b4a	only in the control
+lean	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54_5b4a_a0	only in the control
+lean	emit-const-name-from-class-only	emit-two	Consts.lean:«#constants».f_7265766965772e4254776f54_54_a0	only in the variant
+lean	emit-const-name-from-class-only	emit-two	Funs.lean:review.BTwoT.readInts	differs
+lean	emit-const-name-from-class-only	emit-two	Funs.lean:review.BTwoT.readLongs	differs
+lean	emit-const-scalar-no-width-conversion	emit	Funs.lean:review.BEmit.b	differs
+lean	emit-const-scalar-no-width-conversion	emit	Funs.lean:review.BEmit.c	differs
+lean	emit-const-scalar-no-width-conversion	emit	Funs.lean:review.BEmit.s	differs
+lean	emit-const-scalar-no-width-conversion	emit	Funs.lean:review.BEmit.z	differs
+lean	emit-jdk-arraycopy-equal-path-reads-after-rebind	emit	Funs.lean:review.BEmit.shift	differs
+lean	emit-jdk-arraycopy-no-writeback	emit	Funs.lean:review.BEmit.cp	differs
+lean	emit-jdk-arraycopy-no-writeback	emit	Funs.lean:review.BEmit.shift	differs
+lean	emit-jdk-copyof-writes-back-source	emit	Funs.lean:review.BEmit.discard	differs
+lean	emit-jdk-copyof-writes-back-source	emit	Funs.lean:review.BEmit.growThenRead	differs
+lean	emit-jdk-fill-narrow-no-conversion	emit	Funs.lean:review.BEmit.fillB	differs
+error	lift-cf1-compare-decoded-only	cf-unused	*	lift: achates.lift.LiftFailure: review.CfBadUnused: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> none
+verdict	lift-cf1-compare-decoded-only	cf-unused	CfE#f()I	absent -> ACCEPT
+error	lift-cf1-compare-decoded-only	cf-name	*	lift: achates.lift.LiftFailure: review.CfBadName: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> none
+verdict	lift-cf1-compare-decoded-only	cf-name	CfE#f()I	absent -> ACCEPT
+error	lift-cf1-compare-decoded-only	cf-entry	*	lift: achates.lift.LiftFailure: review.CfE#f()I: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> lift: achates.lift.LiftFailure: review.CfE#f()I: the class review.CfE cannot be linked on this JVM (21.0.12.1+1-LTS; linked in a scratch class loader, not initialized): java.lang.ClassFormatError: Illegal UTF8 string in constant pool in class file review/CfE [root java.lang.ClassFormatError at achates.lift.JvmVerifier$Scratch.loadClass: Illegal UTF8 string in constant pool in class file review/CfE]
+error	lift-cf1-unused-entries-skipped	cf-unused	*	lift: achates.lift.LiftFailure: review.CfBadUnused: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> none
+verdict	lift-cf1-unused-entries-skipped	cf-unused	CfE#f()I	absent -> ACCEPT
+error	lift-cf1-unused-entries-skipped	cf-name	*	lift: achates.lift.LiftFailure: review.CfBadName: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> lift: achates.lift.LiftFailure: review.CfBadName: the class file cannot be read: CF1: nonstandard name or descriptor [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: nonstandard name or descriptor]
+error	lift-cf1-unused-entries-skipped	cf-entry	*	lift: achates.lift.LiftFailure: review.CfE#f()I: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> lift: achates.lift.LiftFailure: review.CfE#f()I: the class review.CfE cannot be linked on this JVM (21.0.12.1+1-LTS; linked in a scratch class loader, not initialized): java.lang.ClassFormatError: Illegal UTF8 string in constant pool in class file review/CfE [root java.lang.ClassFormatError at achates.lift.JvmVerifier$Scratch.loadClass: Illegal UTF8 string in constant pool in class file review/CfE]
+error	lift-cf2-name-only	d1	*	none -> lift: achates.lift.LiftFailure: review.BTwoClinit: the class file cannot be read: CF2: duplicate method <clinit>:(I)V [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate method <clinit>:(I)V]
+error	lift-cf2-name-only	cf-types	*	none -> lift: achates.lift.LiftFailure: review.CfTypes: the class file cannot be read: CF2: duplicate field x:J [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate field x:J]
+error	lift-cf2-name-only	cf-over	*	none -> lift: achates.lift.LiftFailure: review.CfOver: the class file cannot be read: CF2: duplicate method m:(J)V [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate method m:(J)V]
+error	lift-cf2-name-only	cf-nest55	*	none -> lift: achates.lift.LiftFailure: review.CfE#f()I: the JVM's check class failed for another reason than the verifier: java.lang.IllegalStateException: the reader failed during a link [root achates.lift.LiftFailure at achates.lift.JvmVerifier.paths: java.lang.Object: the image class cannot be read for P]
+error	lift-cf2-off	cf-dup	*	lift: achates.lift.LiftFailure: review.CfDup: the class file cannot be read: CF2: duplicate field x:I [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate field x:I] -> none
+verdict	lift-cf2-off	cf-dup	CfE#f()I	absent -> ACCEPT
+error	lift-cf2-off	cf-dupused	*	lift: achates.lift.LiftFailure: review.CfDupUsed: the class file cannot be read: CF2: duplicate field x:I [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate field x:I] -> none
+verdict	lift-cf2-off	cf-dupused	CfE#f()I	absent -> LIFT UNKNOWN_EXTERNAL
+error	lift-cf3-checks-used-classes-only	cf-unused	*	lift: achates.lift.LiftFailure: review.CfBadUnused: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> none
+verdict	lift-cf3-checks-used-classes-only	cf-unused	CfE#f()I	absent -> ACCEPT
+error	lift-cf3-checks-used-classes-only	cf-name	*	lift: achates.lift.LiftFailure: review.CfBadName: the class file cannot be read: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF1: CONSTANT_Utf8 #1 is not standard modified UTF-8] -> none
+verdict	lift-cf3-checks-used-classes-only	cf-name	CfE#f()I	absent -> ACCEPT
+error	lift-cf3-checks-used-classes-only	cf-dup	*	lift: achates.lift.LiftFailure: review.CfDup: the class file cannot be read: CF2: duplicate field x:I [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF2: duplicate field x:I] -> none
+verdict	lift-cf3-checks-used-classes-only	cf-dup	CfE#f()I	absent -> ACCEPT
+error	lift-cf3-checks-used-classes-only	cf-sig48	*	lift: achates.lift.LiftFailure: review.CfSig48: the class file cannot be read: CF4: attribute Signature in CLASS at 48.0 predates 49.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute Signature in CLASS at 48.0 predates 49.0] -> none
+verdict	lift-cf3-checks-used-classes-only	cf-sig48	CfE#f()I	absent -> ACCEPT
+error	lift-cf3-checks-used-classes-only	cf-code48	*	lift: achates.lift.LiftFailure: review.CfCode48: the class file cannot be read: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0] -> none
+verdict	lift-cf3-checks-used-classes-only	cf-code48	CfE#f()I	absent -> ACCEPT
+error	lift-cf3-checks-used-classes-only	cf-nest54	*	lift: achates.lift.LiftFailure: review.CfNest54: the class file cannot be read: CF4: attribute NestHost in CLASS at 54.0 predates 55.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute NestHost in CLASS at 54.0 predates 55.0] -> none
+verdict	lift-cf3-checks-used-classes-only	cf-nest54	CfE#f()I	absent -> ACCEPT
+error	lift-cf3-checks-used-classes-only	cf-rec60	*	lift: achates.lift.LiftFailure: review.CfRec60: the class file cannot be read: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0] -> none
+verdict	lift-cf3-checks-used-classes-only	cf-rec60	CfE#f()I	absent -> ACCEPT
+error	lift-cf4-code-attributes-unchecked	cf-code48	*	lift: achates.lift.LiftFailure: review.CfCode48: the class file cannot be read: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0] -> none
+verdict	lift-cf4-code-attributes-unchecked	cf-code48	CfE#f()I	absent -> ACCEPT
+error	lift-cf4-code-attributes-unchecked	cf-rec60	*	lift: achates.lift.LiftFailure: review.CfRec60: the class file cannot be read: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0] -> none
+verdict	lift-cf4-code-attributes-unchecked	cf-rec60	CfE#f()I	absent -> ACCEPT
+error	lift-cf4-nesthost-threshold-56	cf-nest55	*	none -> lift: achates.lift.LiftFailure: review.CfNest55: the class file cannot be read: CF4: attribute NestHost in CLASS at 55.0 predates 56.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute NestHost in CLASS at 55.0 predates 56.0]
+error	lift-cf4-nesthost-threshold-56	cf-nest54	*	lift: achates.lift.LiftFailure: review.CfNest54: the class file cannot be read: CF4: attribute NestHost in CLASS at 54.0 predates 55.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute NestHost in CLASS at 54.0 predates 55.0] -> lift: achates.lift.LiftFailure: review.CfNest54: the class file cannot be read: CF4: attribute NestHost in CLASS at 54.0 predates 56.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute NestHost in CLASS at 54.0 predates 56.0]
+error	lift-cf4-off	cf-sig48	*	lift: achates.lift.LiftFailure: review.CfSig48: the class file cannot be read: CF4: attribute Signature in CLASS at 48.0 predates 49.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute Signature in CLASS at 48.0 predates 49.0] -> none
+verdict	lift-cf4-off	cf-sig48	CfE#f()I	absent -> ACCEPT
+error	lift-cf4-off	cf-code48	*	lift: achates.lift.LiftFailure: review.CfCode48: the class file cannot be read: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute LocalVariableTypeTable in CODE at 48.0 predates 49.0] -> none
+verdict	lift-cf4-off	cf-code48	CfE#f()I	absent -> ACCEPT
+error	lift-cf4-off	cf-nest54	*	lift: achates.lift.LiftFailure: review.CfNest54: the class file cannot be read: CF4: attribute NestHost in CLASS at 54.0 predates 55.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute NestHost in CLASS at 54.0 predates 55.0] -> none
+verdict	lift-cf4-off	cf-nest54	CfE#f()I	absent -> ACCEPT
+error	lift-cf4-off	cf-rec60	*	lift: achates.lift.LiftFailure: review.CfRec60: the class file cannot be read: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0 [root achates.lift.ClassFiles$Malformed at achates.lift.ClassFiles.malformed: CF4: attribute PermittedSubclasses in COMPONENT at 60.0 predates 61.0] -> none
+verdict	lift-cf4-off	cf-rec60	CfE#f()I	absent -> ACCEPT
+error	lift-const-d1-descriptor-ignored	asm	*	none -> lift: achates.lift.LiftFailure: review.BTwoT#readLongs()J: at offset 4 (laload): laload on an array of type [I [at achates.lift.Translator.fail]
+error	lift-const-d1-descriptor-ignored	emit-two	*	none -> lift: achates.lift.LiftFailure: review.BTwoT#readLongs()J: at offset 4 (laload): laload on an array of type [I [at achates.lift.Translator.fail]
+verdict	lift-const-d1-nestmate-link	d1	BHost$Peer#read(I)I	LIFT UNSUPPORTED_INSN:getstatic -> ACCEPT
+verdict	lift-const-d1-owner-subclass-link	d1	BOwner#viaSub(I)I	LIFT UNSUPPORTED_INSN:getstatic -> ACCEPT
+verdict	lift-const-d2-interface-holder-allowed	d2	BIfaceReader#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d2-interface-holder-allowed	d2	BIfaceTable.T:[I	absent -> [I root=0 0:[I[8,9]
+verdict	lift-const-d2-superclass-not-object-allowed	d2	BExtJdk#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d2-superclass-not-object-allowed	d2	BExtJdk.T:[I	absent -> [I root=0 0:[I[6]
+verdict	lift-const-d2-superinterface-allowed	d2	BImplJdk#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d2-superinterface-allowed	d2	BImplJdk.T:[I	absent -> [I root=0 0:[I[4]
+verdict	lift-const-d2-writer-scan-named-owner-only	asm	BWr#at()I	LIFT MUTABLE_STATIC -> ACCEPT
+const	lift-const-d2-writer-scan-named-owner-only	asm	BWr.T:[I	absent -> [I root=0 0:[I[0]
+verdict	lift-const-d2-writer-scan-reachable-only	asm	BWr2#at()I	LIFT MUTABLE_STATIC -> ACCEPT
+const	lift-const-d2-writer-scan-reachable-only	asm	BWr2.T:[I	absent -> [I root=0 0:[I[0]
+verdict	lift-const-d3-aconst-null-allowed	d3	BNullConst#none(I)I	LIFT CLINIT_SIDE_EFFECT -> LIFT NULL_ELEMENTS
+verdict	lift-const-d3-aconst-null-allowed	d3	BNullConst#ok(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d3-aconst-null-allowed	d3	BNullConst.OK:[I	absent -> [I root=0 0:[I[1]
+verdict	lift-const-d3-backward-branch-allowed	d3	BLoop#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d3-backward-branch-allowed	d3	BLoop.T:[I	absent -> [I root=0 0:[I[0,1,4,9]
+verdict	lift-const-d3-bound-exclusive	d3	BExact#at(I)I	ACCEPT -> LIFT CLINIT_SIDE_EFFECT
+verdict	lift-const-d3-bound-exclusive	d3	BMultiOk#at(II)I	ACCEPT -> LIFT CLINIT_SIDE_EFFECT
+const	lift-const-d3-bound-exclusive	d3	BExact.T:[I	[I root=0 1 arrays, 1024 elements, sha 8a3e2ede7b25 -> absent
+const	lift-const-d3-bound-exclusive	d3	BMultiOk.G:[[I	[[I root=16 17 arrays, 1024 elements, sha 6bdba520a034 -> absent
+verdict	lift-const-d3-bound-per-allocation	d3	BTwo600#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d3-bound-per-allocation	d3	BTwo600.A:[I	absent -> [I root=0 1 arrays, 600 elements, sha 5f1e4de2615c
+verdict	lift-const-d3-handler-allowed	asm	BHandler#at()I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d3-handler-allowed	asm	BHandler.T:[I	absent -> [I root=0 0:[I[0]
+verdict	lift-const-d3-invokestatic-allowed	d3	BCallJdk#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d3-invokestatic-allowed	d3	BCallJdk.T:[I	absent -> [I root=0 0:[I[-2147483648]
+error	lift-const-d3-multianew-sum-of-counts	d3	*	none -> lift: achates.lift.LiftFailure: review.BMulti#at(II)I: the lifted document is invalid (a bug of the lifter): V-CST-4 - /constants/1: more than 1024 constant array elements for review.BMulti [at achates.lift.Lifter.validate]
+verdict	lift-const-d3-second-clinit-unchecked	asm	BTwoClinit#at()I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d3-second-clinit-unchecked	asm	BTwoClinit.T:[I	absent -> [I root=0 0:[I[0]
+verdict	lift-const-d4-all-fields-not-fixed	walk	BAliasOne#aAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d4-all-fields-not-fixed	walk	BAliasOne.A:[I	absent -> [I root=0 0:[I[3]
+verdict	lift-const-d4-loader-defines-classpath	d4	BLinks#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d4-loader-defines-classpath	d4	BLinks.T:[I	absent -> [I root=0 0:[I[11]
+verdict	lift-const-d4-loader-defines-classpath	d4std	BStd#at(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d4-loader-defines-classpath	d4std	BStd.T:[I	absent -> [I root=0 0:[I[1,2,3]
+verdict	lift-const-d4-loader-defines-classpath	reused	BRz#at()I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d4-loader-defines-classpath	reused	BRz.T:[I	absent -> [I root=0 0:[I[0,0,0,0]
+verdict	lift-const-d4-loader-reused	reused	BRz#at()I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-d4-loader-reused	reused	BRz.T:[I	absent -> [I root=0 0:[I[0,0,0,0]
+ir	lift-const-d4-version50-allowed	d4	BV50#at()I	.refused: 2 items -> 1
+verdict	lift-const-d4-version50-allowed	d4	BV50R#at()I	LIFT VERIFIER_CHOICE -> ACCEPT
+const	lift-const-d4-version50-allowed	d4	BV50.T:[I	absent -> [I root=0 0:[I[0,0,0]
+verdict	lift-const-null-row-allowed	walk	BNullRow#at(II)I	LIFT NULL_ELEMENTS -> ACCEPT
+const	lift-const-null-row-allowed	walk	BNullRow.R:[[I	absent -> [[I root=2 0:[I[1];1:[I[];2:[[I[0,1]
+verdict	lift-const-null-value-unchecked	walk	BNullTop#readN()I	LIFT NULL_ELEMENTS -> ACCEPT
+const	lift-const-null-value-unchecked	walk	BNullTop.N:[I	absent -> [I root=0 0:[I[]
+verdict	lift-const-walk-identity-unchecked	walk	BAlias#aAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-identity-unchecked	walk	BAlias#bAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-identity-unchecked	walk	BAliasOne#aAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-identity-unchecked	walk	BRowField#gAt(II)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-identity-unchecked	walk	BRowField#rAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-identity-unchecked	walk	BShareGrid#at(II)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-walk-identity-unchecked	walk	BAlias.A:[I	absent -> [I root=0 0:[I[7,7]
+const	lift-const-walk-identity-unchecked	walk	BAlias.B:[I	absent -> [I root=0 0:[I[7,7]
+const	lift-const-walk-identity-unchecked	walk	BAliasOne.A:[I	absent -> [I root=0 0:[I[3]
+const	lift-const-walk-identity-unchecked	walk	BRowField.G:[[I	absent -> [[I root=1 0:[I[1];1:[[I[0]
+const	lift-const-walk-identity-unchecked	walk	BRowField.R:[I	absent -> [I root=0 0:[I[1]
+const	lift-const-walk-identity-unchecked	walk	BShareGrid.GRID:[[I	absent -> [[I root=2 0:[I[1,2];1:[I[1,2];2:[[I[0,1]
+verdict	lift-const-walk-sharing-first-field-only	walk	BAlias#aAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-sharing-first-field-only	walk	BAliasOne#aAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-sharing-first-field-only	walk	BRowField#gAt(II)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-walk-sharing-first-field-only	walk	BAlias.A:[I	absent -> [I root=0 0:[I[7,7]
+const	lift-const-walk-sharing-first-field-only	walk	BAliasOne.A:[I	absent -> [I root=0 0:[I[3]
+const	lift-const-walk-sharing-first-field-only	walk	BRowField.G:[[I	absent -> [[I root=1 0:[I[1];1:[[I[0]
+verdict	lift-const-walk-sharing-within-field-only	walk	BAlias#aAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-sharing-within-field-only	walk	BAlias#bAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-sharing-within-field-only	walk	BAliasOne#aAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-sharing-within-field-only	walk	BRowField#gAt(II)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+verdict	lift-const-walk-sharing-within-field-only	walk	BRowField#rAt(I)I	LIFT CLINIT_SIDE_EFFECT -> ACCEPT
+const	lift-const-walk-sharing-within-field-only	walk	BAlias.A:[I	absent -> [I root=0 0:[I[7,7]
+const	lift-const-walk-sharing-within-field-only	walk	BAlias.B:[I	absent -> [I root=0 0:[I[7,7]
+const	lift-const-walk-sharing-within-field-only	walk	BAliasOne.A:[I	absent -> [I root=0 0:[I[3]
+const	lift-const-walk-sharing-within-field-only	walk	BRowField.G:[[I	absent -> [[I root=1 0:[I[1];1:[[I[0]
+const	lift-const-walk-sharing-within-field-only	walk	BRowField.R:[I	absent -> [I root=0 0:[I[1]
+verdict	lift-jdk-arraycopy-merge-typed-linked	jdk-merge	BJdk#mergeSrc(Z[I[J[I)V	LIFT UNKNOWN_EXTERNAL UNSUPPORTED_INSN:iconst_0 -> LIFT UNSUPPORTED_INSN:iconst_0
+error	lift-jdk-arraycopy-unequal-types-linked	jdk-unequal	*	none -> lift: achates.lift.LiftFailure: review.BJdk#b2z([B[Z)V: the lifted document is invalid (a bug of the lifter): V-JDK-1 review.BJdk#b2z([B[Z)V /methods/0/body/2/args: arraycopy needs local operands of one primitive array type (and 1 more) [at achates.lift.Lifter.validate]
+ir	lift-jdk-copyof-newsize-before-null	jdk	BJdk#grow([II)[I	.body: 3 items -> 4
+ir	lift-jdk-copyof-newsize-before-null	emit	BEmit#discard([I)V	.body: 3 items -> 4
+ir	lift-jdk-copyof-newsize-before-null	emit	BEmit#growThenRead([I)I	.body: 6 items -> 7
+ir	lift-jdk-copyof-newsize-before-null	own	BOwn#grow([II)[I	.body: 3 items -> 4
+ir	lift-jdk-copyof-newsize-before-null	own	BOwn#nullCopy(I)[I	.body: 4 items -> 5
+verdict	lift-jdk-link-interface-methodref	jdk	BItfRef#viaItf(I)I	LIFT UNKNOWN_EXTERNAL -> ACCEPT
+verdict	lift-jdk-link-owner-ignored	jdk	BJdk#viaOwnAbs(I)I	LIFT UNKNOWN_EXTERNAL -> ACCEPT
+error	lift-jdk-link-unlisted-same-class	jdk	*	none -> lift: achates.lift.LiftFailure: review.BJdk#rangeFill([II)V: the lifted document is invalid (a bug of the lifter): V-CALL-2 review.BJdk#rangeFill([II)V /methods/6/body/0/target: "java.util.Arrays#fill([IIII)V" is not the id of a lifted method of this document [at achates.lift.Lifter.validate]
+error	lift-jdk-link-unlisted-same-class	jdk-unlisted	*	none -> lift: achates.lift.LiftFailure: review.BJdk#floorMod(II)I: the lifted document is invalid (a bug of the lifter): V-CALL-2 review.BJdk#floorMod(II)I /methods/0/body/0/value/target: "java.lang.Math#floorMod(II)I" is not the id of a lifted method of this document (and 1 more) [at achates.lift.Lifter.validate]
+error	lift-jdk-narrow-arg-range-unchecked	jdk-narrow	*	none -> lift: achates.lift.LiftFailure: review.BRawNarrow#fillRaw([BI)V: the lifted document is invalid (a bug of the lifter): V-JDK-2 review.BRawNarrow#fillRaw([BI)V /methods/1/body/1/args/1: a JDK narrow argument must be in range of B (3.2.3) [at achates.lift.Lifter.validate]
+error	lift-jdk-nonnull-checks-dropped	jdk	*	none -> lift: achates.lift.LiftFailure: review.BJdk#fillByte([BI)V: the lifted document is invalid (a bug of the lifter): V-JDK-2 review.BJdk#fillByte([BI)V /methods/3/body/0/args/0: a JDK array argument has no earlier check of the same operand in its array (and 4 more) [at achates.lift.Lifter.validate]
+error	lift-jdk-nonnull-checks-dropped	jdk-narrow	*	none -> lift: achates.lift.LiftFailure: review.BRawNarrow#fillCast([BI)V: the lifted document is invalid (a bug of the lifter): V-JDK-2 review.BRawNarrow#fillCast([BI)V /methods/0/body/0/args/0: a JDK array argument has no earlier check of the same operand in its array [at achates.lift.Lifter.validate]
+error	lift-jdk-nonnull-checks-dropped	emit	*	none -> lift: achates.lift.LiftFailure: review.BEmit#cp([I[II)V: the lifted document is invalid (a bug of the lifter): V-JDK-2 review.BEmit#cp([I[II)V /methods/2/body/0/args/0: a JDK array argument has no earlier check of the same operand in its array (and 7 more) [at achates.lift.Lifter.validate]
+error	lift-jdk-nonnull-checks-dropped	own	*	none -> lift: achates.lift.LiftFailure: review.BOwn#cp([I[II)V: the lifted document is invalid (a bug of the lifter): V-JDK-2 review.BOwn#cp([I[II)V /methods/1/body/0/args/0: a JDK array argument has no earlier check of the same operand in its array (and 11 more) [at achates.lift.Lifter.validate]
+verdict	lift-jdk-range-fill-linked	jdk	BJdk#rangeFill([II)V	LIFT UNKNOWN_EXTERNAL -> ACCEPT
+manifest	own-extracted-constants-word-not-listed	own	BOwn#callRd(I)I	assumes: ["clinit_ok", "extracted_constants", "no_stack_overflow", "no_oom"] -> ["clinit_ok", "no_stack_overflow", "no_oom"]
+manifest	own-extracted-constants-word-not-listed	own	BOwn#passK()I	assumes: ["clinit_ok", "extracted_constants", "no_stack_overflow", "no_oom"] -> ["clinit_ok", "no_stack_overflow", "no_oom"]
+manifest	own-extracted-constants-word-not-listed	own	BOwn#rd(I)I	assumes: ["clinit_ok", "extracted_constants", "no_stack_overflow", "no_oom"] -> ["clinit_ok", "no_stack_overflow", "no_oom"]
+manifest	own-extracted-constants-word-not-listed	own	BOwn#rdK([I)I	assumes: ["nonnull(p0)", "unshared(p0)", "clinit_ok", "extracted_constants", "no_stack_overflow", "no_oom"] -> ["nonnull(p0)", "unshared(p0)", "clinit_ok", "no_stack_overflow", "no_oom"]
+manifest	own-extracted-constants-word-not-listed	own	BOwn#rdT([I)I	assumes: ["nonnull(p0)", "unshared(p0)", "clinit_ok", "extracted_constants", "no_stack_overflow", "no_oom"] -> ["nonnull(p0)", "unshared(p0)", "clinit_ok", "no_stack_overflow", "no_oom"]
+lean	own-extracted-constants-word-not-listed	own	Ir.lean:entries	differs
+lean	own-extracted-constants-word-not-listed	own	Tv.lean:review.BOwn.callRd.tv	differs
+lean	own-extracted-constants-word-not-listed	own	Tv.lean:review.BOwn.passK.tv	differs
+lean	own-extracted-constants-word-not-listed	own	Tv.lean:review.BOwn.rd.tv	differs
+lean	own-extracted-constants-word-not-listed	own	Tv.lean:review.BOwn.rdK.tv	differs
+lean	own-extracted-constants-word-not-listed	own	Tv.lean:review.BOwn.rdT.tv	differs
+verdict	own-jdk-arraycopy-dst-write-missing	own	BOwn#rowsVar([[IIII)V	REJECT ALIAS_ARGS -> ACCEPT
+manifest	own-jdk-arraycopy-dst-write-missing	own	BOwn#cp([I[II)V	writes: ["p1"] -> []
+manifest	own-jdk-arraycopy-dst-write-missing	own	BOwn#rowsConst([[II)V	writes: ["p0"] -> []
+manifest	own-jdk-arraycopy-dst-write-missing	own	BOwn#shift([II)V	writes: ["p0"] -> []
+lean	own-jdk-arraycopy-dst-write-missing	own	Bridge.lean:review.BOwn.cp.«#call»	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Bridge.lean:review.BOwn.rowsConst.«#call»	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Bridge.lean:review.BOwn.rowsVar.«#call»	only in the variant
+lean	own-jdk-arraycopy-dst-write-missing	own	Bridge.lean:review.BOwn.shift.«#call»	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Funs.lean:review.BOwn.cp	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Funs.lean:review.BOwn.rowsConst	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Funs.lean:review.BOwn.rowsVar	only in the variant
+lean	own-jdk-arraycopy-dst-write-missing	own	Funs.lean:review.BOwn.shift	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Ir.lean:entries	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Main.lean:registry	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Tv.lean:review.BOwn.cp.tv	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Tv.lean:review.BOwn.rowsConst.tv	differs
+lean	own-jdk-arraycopy-dst-write-missing	own	Tv.lean:review.BOwn.rowsVar.tv	only in the variant
+lean	own-jdk-arraycopy-dst-write-missing	own	Tv.lean:review.BOwn.shift.tv	differs
+verdict	own-jdk-arraycopy-equal-path-rejected	own	BOwn#shift([II)V	ACCEPT -> REJECT ALIAS_ARGS
+lean	own-jdk-arraycopy-equal-path-rejected	own	Bridge.lean:review.BOwn.shift.«#call»	only in the control
+lean	own-jdk-arraycopy-equal-path-rejected	own	Funs.lean:review.BOwn.shift	only in the control
+lean	own-jdk-arraycopy-equal-path-rejected	own	Ir.lean:entries	differs
+lean	own-jdk-arraycopy-equal-path-rejected	own	Main.lean:registry	differs
+lean	own-jdk-arraycopy-equal-path-rejected	own	Tv.lean:review.BOwn.shift.tv	only in the control
+verdict	own-jdk-arraycopy-unequal-paths-accepted	own	BOwn#rowsVar([[IIII)V	REJECT ALIAS_ARGS -> ACCEPT
+lean	own-jdk-arraycopy-unequal-paths-accepted	own	Bridge.lean:review.BOwn.rowsVar.«#call»	only in the variant
+lean	own-jdk-arraycopy-unequal-paths-accepted	own	Funs.lean:review.BOwn.rowsVar	only in the variant
+lean	own-jdk-arraycopy-unequal-paths-accepted	own	Ir.lean:entries	differs
+lean	own-jdk-arraycopy-unequal-paths-accepted	own	Main.lean:registry	differs
+lean	own-jdk-arraycopy-unequal-paths-accepted	own	Tv.lean:review.BOwn.rowsVar.tv	only in the variant
+verdict	own-jdk-copyof-result-shares-source	own	BOwn#grow([II)[I	ACCEPT -> REJECT ALIAS_RETURN
+verdict	own-jdk-copyof-result-shares-source	own	BOwn#viaGrow([I)[I	ACCEPT -> REJECT UNKNOWN_EXTERNAL
+lean	own-jdk-copyof-result-shares-source	own	Bridge.lean:review.BOwn.grow.«#call»	only in the control
+lean	own-jdk-copyof-result-shares-source	own	Bridge.lean:review.BOwn.viaGrow.«#call»	only in the control
+lean	own-jdk-copyof-result-shares-source	own	Funs.lean:review.BOwn.grow	only in the control
+lean	own-jdk-copyof-result-shares-source	own	Funs.lean:review.BOwn.viaGrow	only in the control
+lean	own-jdk-copyof-result-shares-source	own	Ir.lean:entries	differs
+lean	own-jdk-copyof-result-shares-source	own	Main.lean:registry	differs
+lean	own-jdk-copyof-result-shares-source	own	Tv.lean:review.BOwn.grow.tv	only in the control
+lean	own-jdk-copyof-result-shares-source	own	Tv.lean:review.BOwn.viaGrow.tv	only in the control
+manifest	own-jdk-externals-list-direct-only	own	BOwn#grow([II)[I	externals: ["java.lang.Math#min(II)I", "java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V", "java.util.Arrays#copyOf([II)[I"] -> ["java.util.Arrays#copyOf([II)[I"]
+manifest	own-jdk-externals-list-direct-only	own	BOwn#nullCopy(I)[I	externals: ["java.lang.Math#min(II)I", "java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V", "java.util.Arrays#copyOf([II)[I"] -> ["java.util.Arrays#copyOf([II)[I"]
+manifest	own-jdk-externals-list-direct-only	own	BOwn#viaGrow([I)[I	externals: ["java.lang.Math#min(II)I", "java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V", "java.util.Arrays#copyOf([II)[I"] -> []
+error	own-jdk-fill-summary-no-write	own	*	none -> emit: java.lang.IllegalStateException: internal: the checker accepted a write to a static constant [at achates.emit.Flow.refuseFrozenWrite]
+verdict	own-jdk-fill-summary-no-write	own	BOwn#fillT()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+manifest	own-jdk-fill-summary-no-write	own	BOwn#fill([I)V	writes: ["p0"] -> []
+stat	own-statics-array-write-allowed	stat	p.S#copyPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-allowed	stat	p.S#copyRowPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-allowed	stat	p.S#copyRowReplace()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-allowed	stat	p.S#put()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-allowed	stat	p.S#reuse()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-allowed	stat	p.S#rowPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-allowed	stat	p.S#rowReplace()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-local-alias-missed	stat	p.S#copyPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-local-alias-missed	stat	p.S#copyRowPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-array-write-local-alias-missed	stat	p.S#copyRowReplace()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+verdict	own-statics-pass-scalar-reader-refused	own	BOwn#passK()I	ACCEPT -> REJECT ALIAS_ARGS
+lean	own-statics-pass-scalar-reader-refused	own	Bridge.lean:review.BOwn.passK.«#call»	only in the control
+lean	own-statics-pass-scalar-reader-refused	own	Funs.lean:review.BOwn.passK	only in the control
+lean	own-statics-pass-scalar-reader-refused	own	Ir.lean:entries	differs
+lean	own-statics-pass-scalar-reader-refused	own	Main.lean:registry	differs
+lean	own-statics-pass-scalar-reader-refused	own	Tv.lean:review.BOwn.passK.tv	only in the control
+verdict	own-statics-pass-to-static-reader-allowed	own	BOwn#passR()I	REJECT ALIAS_ARGS -> ACCEPT
+lean	own-statics-pass-to-static-reader-allowed	own	Bridge.lean:review.BOwn.passR.«#call»	only in the variant
+lean	own-statics-pass-to-static-reader-allowed	own	Funs.lean:review.BOwn.passR	only in the variant
+lean	own-statics-pass-to-static-reader-allowed	own	Ir.lean:entries	differs
+lean	own-statics-pass-to-static-reader-allowed	own	Main.lean:registry	differs
+error	own-statics-pass-writer-allowed	own	*	none -> emit: java.lang.IllegalStateException: internal: the checker accepted a write to a static constant [at achates.emit.Flow.refuseFrozenWrite]
+verdict	own-statics-pass-writer-allowed	own	BOwn#fillT()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+verdict	own-statics-pass-writer-allowed	own	BOwn#passW()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+error	own-statics-read-anchored-as-allocation	own	*	none -> emit: java.lang.IllegalStateException: internal: review.BOwn#fillT()V reaches A(0), whose allocation the resolution does not show [at achates.emit.Heap.<init>]
+verdict	own-statics-read-anchored-as-allocation	own	BOwn#fillT()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+verdict	own-statics-read-anchored-as-allocation	own	BOwn#passR()I	REJECT ALIAS_ARGS -> ACCEPT
+verdict	own-statics-read-anchored-as-allocation	own	BOwn#passW()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+verdict	own-statics-read-anchored-as-allocation	own	BOwn#retRow(I)[I	REJECT ALIAS_RETURN -> ACCEPT
+verdict	own-statics-read-anchored-as-allocation	own	BOwn#retT()[I	REJECT ALIAS_RETURN -> ACCEPT
+stat	own-statics-read-anchored-as-allocation	stat	p.S#copyPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-read-anchored-as-allocation	stat	p.S#copyRowPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-read-anchored-as-allocation	stat	p.S#copyRowReplace()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-read-anchored-as-allocation	stat	p.S#put()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-read-anchored-as-allocation	stat	p.S#reuse()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-read-anchored-as-allocation	stat	p.S#rowPut()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+stat	own-statics-read-anchored-as-allocation	stat	p.S#rowReplace()V	REJECT STATIC_ARRAY_WRITE -> ACCEPT
+verdict	own-statics-return-allowed	own	BOwn#retRow(I)[I	REJECT ALIAS_RETURN -> ACCEPT
+verdict	own-statics-return-allowed	own	BOwn#retT()[I	REJECT ALIAS_RETURN -> ACCEPT
+lean	own-statics-return-allowed	own	Bridge.lean:review.BOwn.retRow.«#call»	only in the variant
+lean	own-statics-return-allowed	own	Bridge.lean:review.BOwn.retT.«#call»	only in the variant
+lean	own-statics-return-allowed	own	Funs.lean:review.BOwn.retRow	only in the variant
+lean	own-statics-return-allowed	own	Funs.lean:review.BOwn.retT	only in the variant
+lean	own-statics-return-allowed	own	Ir.lean:entries	differs
+lean	own-statics-return-allowed	own	Main.lean:registry	differs
+lean	own-statics-return-allowed	own	Tv.lean:review.BOwn.retRow.tv	only in the variant
+lean	own-statics-return-allowed	own	Tv.lean:review.BOwn.retT.tv	only in the variant
+error	own-statics-store-into-owned-tree-allowed	own	*	none -> emit: java.lang.IllegalStateException: internal: _root_.«#constants».f_7265766965772e424f776e_4d_5b5b49 is not a variable of review.BOwn#storeRow()[[I [at achates.emit.Flow.var]
+verdict	own-statics-store-into-owned-tree-allowed	own	BOwn#storeRow()[[I	REJECT ALIAS_STORE -> ACCEPT

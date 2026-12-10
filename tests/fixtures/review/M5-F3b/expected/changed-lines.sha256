@@ -1,0 +1,123 @@
+# sha256 of the changed lines of mutation/patches/<id>.patch (the + and - lines, headers left out, one per line), pinned at the
+# M5-F3b review (docs/reviews/M5-F3b.md), read by review/M3-T18's tools/patches.py beside its own pins (PIN_SETS). A patch whose
+# changed lines differ is checked against its entry again and re-pinned here. Round 1 pinned 62 of the 65; round 2 pins the other three
+# (lift-const-d4-all-fields-not-fixed, lift-jdk-arraycopy-merge-typed-linked, emit-jdk-copyof-writes-back-source) as fixed at f152a852,
+# read again against their entries (findings F1 to F3). M5-T1-f1 step 1a4 (2026-10-11) re-pins the two that its step 1a2 re-based
+# (lift-const-d4-version50-allowed: D4's version refusal, now VERIFIER_CHOICE, deleted; lift-const-d4-all-fields-not-fixed: the same
+# requested-fields plant, with step 1's class row kept in both places that compute the reasons), read again against their entries.
+# M5-F3b-f3's reviewer step (2026-10-12) re-pins the two of its step 1b's five refreshed patches whose changed lines moved, read again
+# against their entries (lift-const-d4-loader-defines-classpath: the same World-backed OnlyD, its World parameter carried through the
+# new forwarding overload of read; lift-const-d4-all-fields-not-fixed: the same deferred scan and requested-field filter, the L12 guard
+# of V2 reading the deferred scan's throwable). The other three moved by context alone.
+# M5-F3b-f3's round 2 (2026-10-12) re-pins the two loader patches that builder step 1b refreshed again after round 1's repair
+# (OnlyD overrides nothing and defines D by define() before forName), read again against their entries: lift-const-d4-loader-defines-
+# classpath plants the same World-backed definition of class-path classes by adding the whole loadClass override around it;
+# lift-const-d4-loader-reused keeps the one shared loader and the caller's thread, its define(binary) guarded by the loaded class.
+# C1-N1's merge of main, step (e) (2026-10-20), re-pins the two lift patches that the branch moves, read again against their entries
+# on the merged Lifter. lift-jdk-narrow-arg-range-unchecked is the builder's port of 69b8ded8, which the merge keeps: in
+# Stage.rangeLinks, where the branch decides L19 (d) after the caller's complete step-3 verdict, the same bypass of the range proof for an
+# external (JDK) link, and only for it. lift-const-d4-all-fields-not-fixed, ported again from main's by the builder (4bc472c0): step 1
+# is Refusal.scan, step 1 alone (step 2, Refusal.unreachable, is the hunk's context, after the class and link rows as in the control);
+# the same empty scan at step 1, the same deferred scan and requested-field filter; its Lifter hunks are still 7 added and 3 deleted.
+# Carried onto main's file at C1-N1's merge of main before round 4, step (3) (2026-10-21): the two hashes replace main's (main's D4
+# hash is the one the M5-T2-f1 paragraph below pins, its port on Refusal.reasons); the patches and the files they plant are step (e)'s.
+# M5-T2-f1's reviewer step before round 1 (2026-10-20) re-pins lift-const-d4-all-fields-not-fixed, ported by the builder (7b28ff20) to
+# J6's step 1 (the scan is a List<Ir.Reason> of Refusal.reasons, J4's catch and J7's Meter line are context; the hunk that read the
+# scan's static-flow failure is gone with it, L38's flow being step 3's): the same empty scan at step 1, the same deferred scan and
+# requested-field filter, read again against the entry; its Lifter hunks are 7 added and 3 deleted lines (9 and 5 before). The four
+# CF ports of the same commit moved by context alone (their changed lines hash as pinned).
+# M6-T1e (2026-10-20, reviewer step before round 1): seven own patches (six statics, own-jdk-copyof-result-shares-source) re-based by a
+# builder on KN4's checker (copy groups, write(q)), read again against their entries and re-pinned.
+# M6-T3b reviewer step before round 1 (2026-10-21): lift-const-d4-loader-reused re-pinned (b4f3a1e4e: the shared loader takes the batch's whole
+# definitions map, D and its companion, and defines D through it; the caller's thread as before: the entry's bug). lift-const-d4-loader-
+# defines-classpath is not: its rewrite defines the analysed classes only, not the class path's library (finding F1, docs/reviews/M6-T3b.md).
+# M6-T3b, F1's repair (d6f0373a1, docs/notes/m6-t3b-f1-repair.md), read by the reviewer at M6-T3b-F2 step (4) (2026-10-21):
+# lift-const-d4-loader-defines-classpath re-pinned. N(D)'s extraction loader gets the World through a new overload of read and, for any
+# name outside D and its companion, defines what World.classFile finds (analysed or library), before the platform delegation: the
+# entry's bug, as the M5-F3b-f3 round-2 form and this set's tools/lift-const-d4-plant-any-classpath.patch plant it. Counts 1/1, 26/3.
+# M6-T3b's merge of main after C1-N1 (17ba31bc2, 2026-10-21): each pin re-derived from the merged branch's patch. Git merges
+# lift-const-d4-all-fields-not-fixed from both sides: C1-N1's Lifter hunks (its port above, step 1 Refusal.scan) and this branch's
+# ExtractedConstants hunk, whose move was context alone (the companion's lines); its changed lines hash as C1-N1's pin, read again on
+# the merged Lifter: the same empty scan at step 1, the same deferred scan and requested-field filter. The two loader patches are this
+# branch's (main left them as at the base) and lift-jdk-narrow-arg-range-unchecked is C1-N1's (this branch left it): each hashes as its
+# side's pin. All 103 patches apply to the merged tree.
+# M6-T1c (2026-10-21, reviewer step before round 1): lift-const-d4-all-fields-not-fixed re-based by a builder (e8afd2a6a) past the
+# branch's `KotlinFlags flags = new KotlinFlags(compiler);` (one context line, the hunk at 357 for 345), read again against its entry:
+# the same empty scan at step 1, deferred scan and requested-field filter; its 23 changed lines hashed as pinned then (680d710c, the
+# M5-T2-f1 port's). M6-T1c's merge of main after C1-N1, step (3) (2026-10-21): the builder's resolution (2c015f04b) is C1-N1's port
+# above with that one context line, read again against its entry on the merged Lifter (step 1's scan empty, the deferred
+# Refusal.scan, class row, instruction classes and Refusal.unreachable in the control's order, the same requested-field filter); its 23
+# changed lines hash as C1-N1's pin e79fa29d, 12/1 and 7/3 (no pin moves).
+# M6-T1c's merge of main after M6-T3b, step (5) (2026-10-22): the merged patch (af530f0b3) is main's with that one context
+# line; its 23 changed lines hash as e79fa29d, 12/1 and 7/3 (no pin moves).
+# M12-S4 (2026-11-12, reviewer): emit-jdk-copyof-writes-back-source re-pinned after a299d3e00 (the builder's repair of the entry: 7
+# added lines, 5 before). Read against its entry again: the planted write-back of copyOf's result to the source is the same call,
+# now inside `if (heap.access(s, source.name()) instanceof Heap.Via v && !v.root().root().frozen())`. `writeBack` itself returns for
+# an access that is no `Via`, so the one case taken out is a source whose root is frozen (a static constant's read-only S(F), which
+# has no variable to write: `Scope.get` ended in an internal error there since M12). A parameter's or an allocation's source is
+# written back as before; this set's probes show it (expected/plant.tsv: BEmit.discard and growThenRead differ, unchanged).
+334ea45383d239479bca7fdcd40dd53bd21035a49f65a8494f18d5e3450065cc  emit-const-array-child-id-off-by-one
+06259925f851de67a7bf4274dc5c152f29fd7d81525dec816170a749c1f53a08  emit-const-array-elements-reversed
+2945aeffc9f1b530323cb2107ed573734ffc96dc696807cf12f575aa7a47c607  emit-const-name-from-class-only
+b13e7eaeb5e1884ed447af9a28b7bb4957f8f4bc6c92c8762aded3f4db1154aa  emit-const-scalar-no-width-conversion
+78affc740462c52eca96c6c942a56f863ad96aba9cc9cd995fc4f7cebad65875  emit-jdk-arraycopy-equal-path-reads-after-rebind
+f1e0859c1c603b57bbe5e51b9e6d5c89706f2f13116d7e13753351888fb71583  emit-jdk-arraycopy-no-writeback
+7359146ca29574ef61f1a89b0c59ac328ca393b93b8d8ae963bda268aea247d5  emit-jdk-copyof-writes-back-source
+6552f67e2ce93d39f4bcf8cbccabc997453f0aaa0fa4ba91f8cf09d16e8eb55f  emit-jdk-fill-narrow-no-conversion
+a76e87942eed730f40a38abd0cc039ff7e414793ee7e8c0fb4a52bba1bc9644a  lift-cf1-compare-decoded-only
+643c756029737fc93676b9d14e9de64507ca0874c4d6395f3ea23987243f58b1  lift-cf1-unused-entries-skipped
+ffbca42151cdea668e82a26fc13feebeca03bff3e49dd119da961724079520e9  lift-cf2-name-only
+a00566e1842259327d227da2f73bd416954d2494d39ef78656f5e67b93a587d9  lift-cf2-off
+aa899d48a241b22a3e162361a1e6e8ac6662ab4a9266402c90b38ac6dacc8723  lift-cf3-checks-used-classes-only
+4c13959f1764b7a7ec285414692c9717c18a841ac61d6dd79a0f33ca5ba4f918  lift-cf4-code-attributes-unchecked
+7b066f631c6f0236f0dc44b6b4973874d37209f546ea4cfe965098523fbff53c  lift-cf4-nesthost-threshold-56
+91961fb50ce6ae5824c3ab4d3928e239deacc29bd68e3f5b5c770a546d6d220f  lift-cf4-off
+541456628c882f3927c69a6fdb4eeca800263f8c0cb0fc35fa308cab1d26198e  lift-const-d1-descriptor-ignored
+13a97436308e5da1e07628fe666100f45b12392685071e2b06d60370cb184ba1  lift-const-d1-nestmate-link
+cfc19e2cce6e925a882e99e388e1a1c396b2446ea317740bf61e686e5d568d06  lift-const-d1-owner-subclass-link
+e0b8029ee251dbee8911a8bc960d0e8e50591c9651f11257f06b2a9a9b07f640  lift-const-d2-interface-holder-allowed
+3bc609f93ac0425a0863165a59b555701421da5b0ea2849bd7784c4082d01bc0  lift-const-d2-superclass-not-object-allowed
+83da526c4f3509a6b57b67d814dedfd2605f79cb33507db8496d177a87649c34  lift-const-d2-superinterface-allowed
+1785dfdc2d346c64deb99ed9fa331d271405aa3044c1acfb9a807594a3acf70d  lift-const-d2-writer-scan-named-owner-only
+71b0462ba00cd98df225806b007335f127a8abd8b14607a4fa9c3d5cf19ec687  lift-const-d2-writer-scan-reachable-only
+b258d17a1d48fac70108a4b4c0cfb127e835d0ffce0a0591233137806daecf7d  lift-const-d3-aconst-null-allowed
+052fc888a64e9b07b82b78dd9d3414987da2b34c4e2efc8c17682b7ae188ed8c  lift-const-d3-backward-branch-allowed
+9ae7cfccb02360d4ce67c41c7f66fe4c5ab049a53b14a74dd8db11eb94723fa6  lift-const-d3-bound-exclusive
+86a9e02876b0fa89b2e86bc21260ce55e7d4b6666877bddbef733e70379bd444  lift-const-d3-bound-per-allocation
+16c28c291f9b15a65b5bc8094071694d20af461b6282cff4e2f484250710f27d  lift-const-d3-handler-allowed
+7624265e097cf337fde15990b8b6a300df3eaaea61a3d25d39bbde423a997854  lift-const-d3-invokestatic-allowed
+f0ba69403dfa6797054cc52ae850eaae267c9c810c2fcc23685b052ae6e1a17b  lift-const-d3-multianew-sum-of-counts
+6dc6480161a399283dac475d8ce92ecf74bc946bdbfb36d91f5234f3a7034241  lift-const-d3-second-clinit-unchecked
+e79fa29ddae6be5b8ea30d12a7634086b1d10de3e21cffe3adf100d40edcda0f  lift-const-d4-all-fields-not-fixed
+31d873cba5aa94f566cb641c8b4711dc1c9923d73feb34a26192451ab0c72ad2  lift-const-d4-loader-defines-classpath
+b5c373ab9756048b3ab7d650d68de55cd492369f8aa70aa28b33a93d0baf92f8  lift-const-d4-loader-reused
+87eba7acf6facadd98fd8a2f2c34cb5b0c538497a6a5d9e9661acf517fa11b26  lift-const-d4-version50-allowed
+7d5de835cd5fe0ca260a9bc4ae710072b1da5ef6070d2b01fc7679cf164bb48c  lift-const-null-row-allowed
+820ec774fdd09b4cf27b2a853c7af53f77dff16c1aa9d3c8275102958b6b163c  lift-const-null-value-unchecked
+ed7a04ea8a0753f050e774fee6dccff0f3d38e6759414e4319c6f83a3a9ec24b  lift-const-walk-identity-unchecked
+7409519509d63212c37d096aee08a6bae0dc70a15547a40b1efba80ef8831fc8  lift-const-walk-sharing-first-field-only
+19f4929416a0c984c408aaa2ef673fea0eac455280c2a92d3bcf5cd145c52d33  lift-const-walk-sharing-within-field-only
+6fa0462d458f286b9b8ee7cb58cebdaf7951458df6e77f830e95f27db7ef0f55  lift-jdk-arraycopy-merge-typed-linked
+43ccac63cdb63d574dfbfc88668fb43b2d29b86be28b3b678c2a000e312ea729  lift-jdk-arraycopy-unequal-types-linked
+5d13c1a39e797f13aefc95f8ef4d17fbf8d6b199c5299309f394f0adea7c987d  lift-jdk-copyof-newsize-before-null
+b89d0e246bd6f4b84b64467f4969008abd7c6e662e0ba5e8fcbf045a6b9eec3d  lift-jdk-link-interface-methodref
+73b6f81c2a7e63e8ca6ebd5748810f50c7cf53b20eb183d56bd265b851e23cac  lift-jdk-link-owner-ignored
+404d8a7ca5b8059c76cb88e85934ff5766b6a6f3b7f247f6030f4331f7d0710c  lift-jdk-link-unlisted-same-class
+4c660aa552a79aa090975b4d5763ef2960f612ba7adbff8cbb64caa8c5f97563  lift-jdk-narrow-arg-range-unchecked
+107b64783376ba6956c055a375ba00d0ae857edee594497c69ba39fd1f45f94c  lift-jdk-nonnull-checks-dropped
+1ab814c29c6cec1b8f3e5171275bed10b71b60d746150f2d55c625731f491d5e  lift-jdk-range-fill-linked
+a5c82a4c568f0c19a357241d46d463c54dff26e47a3906c666a4e73032e6296e  own-extracted-constants-word-not-listed
+43d1f1853e125adc73a48a639ea91862115eb61f2f9a1a3aa8924d0ca855f002  own-jdk-arraycopy-dst-write-missing
+865d69d3f807d973ff43973b6dc72050a8252d10f818924c9573538cf1bdd169  own-jdk-arraycopy-equal-path-rejected
+d4a5e8599c94d879c9c75f4d273a9c696bc9a778167b1a2d3d00228465c3ec59  own-jdk-arraycopy-unequal-paths-accepted
+744a6df6a4f1bee223ae2cf2c53cc1bb8ad3e4fbd978ee600135501ee9423e4d  own-jdk-copyof-result-shares-source
+692fe49fafc82f684ef314930e5e20131da2e3a9b8ac3e19b3657b7b650ec017  own-jdk-externals-list-direct-only
+95e943292bdf2b0072f0898d25993e60687abedc36fa75b1db920819579ffe01  own-jdk-fill-summary-no-write
+f6db19a757a599fc7ac6e9fc54cc6d38362ea869391a75de689b52e87f13e78d  own-statics-array-write-allowed
+dbf53ebcf13c4ecc84edf0415672fda57eec85d69bf293216c3bdd1ee5815e12  own-statics-array-write-local-alias-missed
+81433e9c35660eaa089468a0a2b8d57ae8f1fade5810505bb6fbd79e150c1c82  own-statics-pass-scalar-reader-refused
+cad6413c5d281a3078514bf67078970b27f48a774493f147991b7ee9f1507ffb  own-statics-pass-to-static-reader-allowed
+86fd8adf441a70bc755bad1882bb9e02ba2ad39bedbcc8c31bde6171a6b2cc16  own-statics-pass-writer-allowed
+b7ff39fbc1b9d15ccc6e66c732bc92d8fe0954bec03f4c712f99df26d2d73f0a  own-statics-read-anchored-as-allocation
+dce9590e130f892405eda24477185e150e61f614376e18eed432cc04d65aba6b  own-statics-return-allowed
+9f1e0649236deab5f741fec52259ac51ce7b616bf028b898ec33728b60f822fe  own-statics-store-into-owned-tree-allowed

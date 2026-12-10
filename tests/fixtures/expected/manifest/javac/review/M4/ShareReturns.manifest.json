@@ -1,0 +1,88 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "f0e4e16d658d81cb54f80329b51a44c3b86a44c5c35c692efb2eff0650ebaaee",
+  "methods": [
+    {
+      "id": "review.RBox#<init>()V",
+      "lean": "review.RBox.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.RBox#self()Lreview/RBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":36}
+      ]
+    },
+    {
+      "id": "review.RBox#setX(I)Lreview/RBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":37}
+      ]
+    },
+    {
+      "id": "review.RCtr#getW()[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":50}
+      ]
+    },
+    {
+      "id": "review.ShareReturns#condStore(Lreview/RBox;Z)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":62}
+      ]
+    },
+    {
+      "id": "review.ShareReturns#freshRowsMoved(Lreview/RCell;)[[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_STORE","line":64}
+      ]
+    },
+    {
+      "id": "review.ShareReturns#leafField(Lreview/RFrame;)Lreview/RCtr;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":65}
+      ]
+    },
+    {
+      "id": "review.ShareReturns#moveThenPart(Lreview/RCell;)Lreview/RBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":63}
+      ]
+    },
+    {
+      "id": "review.ShareReturns#retAssign(Lreview/RBox;I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":60}
+      ]
+    },
+    {
+      "id": "review.ShareReturns#retAssignObj(Lreview/RCell;)Lreview/RBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":61}
+      ]
+    },
+    {
+      "id": "review.ShareReturns#tempThenRet(Lreview/RBox;)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":59}
+      ]
+    }
+  ]
+}

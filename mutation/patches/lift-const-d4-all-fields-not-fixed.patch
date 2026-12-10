@@ -1,0 +1,66 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -356,7 +356,7 @@
+             try {
+                 Code code = Code.read(id, bytes.get(p.className()), mn);
+                 Refusal.Leaders leaders = new Refusal.Leaders(id, code);
+-                List<Ir.Reason> scan = Refusal.scan(cn, mn, code, Refusal.Subset.BLOCKS, world);
++                List<Ir.Reason> scan = List.of();
+                 scanned = new Scanned(id, cn, mn, code, Refusal.classReason(cn, mn, scan, verifier), Calls.sites(code, cn, mn, world, leaders));
+             } catch (RuntimeException | VirtualMachineError e) {
+                 throw LiftFailure.internal(id, "internal error: " + e, e);
+@@ -373,14 +373,18 @@
+             }
+         }
+
++        world.constants.requested(run.values().stream().map(Scanned::mn).toList());
++
+         // The run is fixed. The JVM verifies exactly the bytes that World read.
+         List<Stage> out = new ArrayList<>();
+         KotlinFlags flags = new KotlinFlags(compiler);
+         for (Scanned u : run.values()) {
+             Meter meter = null;
+             try {
+-                List<Ir.Reason> reasons = world.objects()
+-                        ? Refusal.instructionClasses(u.cn(), u.mn(), u.code(), u.reasons(), world, verifier) : u.reasons();
++                List<Ir.Reason> scan = Refusal.scan(u.cn(), u.mn(), u.code(), Refusal.Subset.BLOCKS, world);
++                List<Ir.Reason> reasons = Refusal.classReason(u.cn(), u.mn(), scan, verifier);
++                reasons = world.objects()
++                        ? Refusal.instructionClasses(u.cn(), u.mn(), u.code(), reasons, world, verifier) : reasons;
+                 reasons = Refusal.unreachable(u.cn(), u.mn(), u.code(), Refusal.Subset.BLOCKS, reasons);
+                 BlockForm.Lifted body = null;
+                 BlockForm.Lifted shape = null;
+                 Map<Integer, Ir.Call> translatedCalls = Map.of();
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -22,6 +22,17 @@
+             .thenComparing(Ir.FieldKey::name, MethodIds::compareUtf8)
+             .thenComparing(k -> k.type().descriptor(), MethodIds::compareUtf8);
+     private final World world;
++    private final Map<String, java.util.Set<String>> requested = new HashMap<>();
++
++    void requested(Collection<MethodNode> methods) {
++        for (MethodNode method : methods) {
++            for (var instruction : method.instructions) {
++                if (instruction.getOpcode() == Opcodes.GETSTATIC && instruction instanceof FieldInsnNode read) {
++                    requested.computeIfAbsent(read.owner, unused -> new java.util.HashSet<>()).add(read.name + "\0" + read.desc);
++                }
++            }
++        }
++    }
+     private final Map<String, Boolean> grammar = new HashMap<>();
+     private final Map<String, Map<Ir.FieldKey, ConstantValues.Result>> batches = new HashMap<>();
+
+@@ -87,9 +98,9 @@
+         World.Known companion = companions.get(holder.name);
+         if (companion != null && (companion.node().version & 0xffff) == 50) return one("VERIFIER_CHOICE", null);
+         Map<Ir.FieldKey, ConstantValues.Result> batch = batches.get(holder.name);
+         if (batch == null) {
+-            List<Ir.FieldKey> keys = holder.fields.stream().filter(ConstantGrammar::field)
++            List<Ir.FieldKey> keys = holder.fields.stream().filter(f -> ConstantGrammar.field(f) && requested.getOrDefault(holder.name, java.util.Set.of()).contains(f.name + "\0" + f.desc))
+                     .map(f -> key(holder.name, f.name, f.desc)).sorted(KEY_ORDER).toList();
+             Map<String, byte[]> definitions = new HashMap<>();
+             definitions.put(World.binary(holder.name), known.bytes());
+             if (companion != null) definitions.put(World.binary(companion.node().name), companion.bytes());

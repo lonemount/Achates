@@ -1,0 +1,12 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -752,7 +752,7 @@ final class MethodAnalysis {
+                 Binding b = use(p.name(), st, a, x.line(), "NULL_ELEMENTS", nullable);
+                 flow(result, types.get(p.name()), x.line());
+                 // A value class is a value: the result is a copy of the tree at its path, so only the types of the footprint are ALIAS_RETURN.
+-                if ((b.isRef() || b.isMaybe()) && (b.path().root().parameter() || b.path().root().frozen()) && classes.isTracked(result)) {
++                if ((b.isRef() || b.isMaybe()) && b.path().root().parameter() && classes.isTracked(result)) {
+                     rep("ALIAS_RETURN", x.line());
+                 } else if (b.isNull() && !nullable) {
+                     rep("NULL_ELEMENTS", x.line());

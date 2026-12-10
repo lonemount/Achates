@@ -1,0 +1,935 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.NopsKt#callThenIgnore(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"review.NopsKt#half(I)I","args":[{"k":"load","place":{"k":"local","name":"n"}}],"line":234},
+        {"k":"call","target":"review.NopsKt#triple(I)I","args":[{"k":"load","place":{"k":"local","name":"n"}}],"line":235},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"n"}},"line":236}
+      ]
+    },
+    {
+      "id": "review.NopsKt#closedRangeEnds(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"i","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "block",
+          "id": 0,
+          "body": [
+            {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":214},
+            {"k":"assign","local":"i","value":{"k":"load","place":{"k":"local","name":"n"}},"line":215},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"2147483647"}},
+              "then": [
+                {
+                  "k": "loop",
+                  "id": 1,
+                  "body": [
+                    {"k":"assign","local":"acc","value":{"k":"binop","op":"ixor","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},"line":216},
+                    {
+                      "k": "if",
+                      "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"2147483647"}},
+                      "then": [
+                        {"k":"break","target":0}
+                      ],
+                      "else": [],
+                      "line": 215
+                    },
+                    {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":215}
+                  ]
+                }
+              ],
+              "else": [],
+              "line": 215
+            }
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":218}
+      ]
+    },
+    {
+      "id": "review.NopsKt#continueInDoWhile(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"k","type":"I"},
+        {"name":"acc","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"k","value":{"k":"load","place":{"k":"local","name":"n"}},"line":161},
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":162},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {"k":"assign","local":"k","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"-1"}},"line":164},
+            {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"2"},"line":165},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"binop","op":"irem","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"2"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"k"}}},"line":166}
+              ],
+              "else": [],
+              "line": 165
+            },
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 167
+            }
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":168}
+      ]
+    },
+    {
+      "id": "review.NopsKt#downToNegative(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"i","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":206},
+        {"k":"assign","local":"i","value":{"k":"load","place":{"k":"local","name":"n"}},"line":207},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"const","type":"I","value":"-4"},"right":{"k":"load","place":{"k":"local","name":"i"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 207
+            },
+            {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},"line":208},
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"-1"}},"line":207}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":210}
+      ]
+    },
+    {
+      "id": "review.NopsKt#emptyThen(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"k","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"k","value":{"k":"load","place":{"k":"local","name":"n"}},"line":172},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"10"}},
+          "then": [],
+          "else": [],
+          "line": 173
+        },
+        {"k":"assign","local":"k","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"1"}},"line":175},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 176
+            },
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"5"}},
+              "then": [
+                {"k":"assign","local":"k","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"-2"}},"line":179}
+              ],
+              "else": [],
+              "line": 177
+            },
+            {"k":"assign","local":"k","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"-1"}},"line":181}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"k"}},"line":183}
+      ]
+    },
+    {
+      "id": "review.NopsKt#half(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"2"},"line":121},
+        {"k":"return","value":{"k":"binop","op":"idiv","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"2"}},"line":121}
+      ]
+    },
+    {
+      "id": "review.NopsKt#ifExpressionWithCalls(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t2","type":"I"},
+        {"name":"s0","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"v","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"assign","local":"t2","value":{"k":"call","target":"review.NopsKt#triple(I)I","args":[{"k":"load","place":{"k":"local","name":"b"}}]},"line":128},
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":128}
+          ],
+          "else": [
+            {"k":"assign","local":"t1","value":{"k":"call","target":"review.NopsKt#half(I)I","args":[{"k":"load","place":{"k":"local","name":"a"}}]},"line":126},
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":126}
+          ],
+          "line": 125
+        },
+        {"k":"assign","local":"v","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":125},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"v"}},"right":{"k":"const","type":"I","value":"1"}},"line":130}
+      ]
+    },
+    {
+      "id": "review.NopsKt#ifThenBlankLines(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"k","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"k","value":{"k":"load","place":{"k":"local","name":"n"}},"line":222},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"3"}},
+          "then": [
+            {"k":"assign","local":"k","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"-1"}},"line":227}
+          ],
+          "else": [],
+          "line": 224
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"k"}},"line":230}
+      ]
+    },
+    {
+      "id": "review.NopsKt#nestedInline(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"l2","type":"I"},
+        {"name":"i","type":"I"},
+        {"name":"_i_a__repeat_NopsKt_nestedInline_1","type":"I"},
+        {"name":"l5","type":"I"},
+        {"name":"j","type":"I"},
+        {"name":"_i_a__repeat_NopsKt_nestedInline_1_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":151},
+        {"k":"assign","local":"l2","value":{"k":"const","type":"I","value":"0"},"line":152},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"l2"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 152
+            },
+            {"k":"assign","local":"i","value":{"k":"load","place":{"k":"local","name":"l2"}},"line":152},
+            {"k":"assign","local":"_i_a__repeat_NopsKt_nestedInline_1","value":{"k":"const","type":"I","value":"0"},"line":152},
+            {"k":"assign","local":"l5","value":{"k":"const","type":"I","value":"0"},"line":153},
+            {
+              "k": "loop",
+              "id": 1,
+              "body": [
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"l5"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},
+                  "then": [
+                    {"k":"break","target":1}
+                  ],
+                  "else": [],
+                  "line": 153
+                },
+                {"k":"assign","local":"j","value":{"k":"load","place":{"k":"local","name":"l5"}},"line":153},
+                {"k":"assign","local":"_i_a__repeat_NopsKt_nestedInline_1_1","value":{"k":"const","type":"I","value":"0"},"line":153},
+                {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"j"}}},"line":154},
+                {"k":"assign","local":"l5","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"l5"}},"right":{"k":"const","type":"I","value":"1"}},"line":153}
+              ]
+            },
+            {"k":"assign","local":"l2","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"l2"}},"right":{"k":"const","type":"I","value":"1"}},"line":152}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":157}
+      ]
+    },
+    {
+      "id": "review.NopsKt#repeatReturnAt(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"l2","type":"I"},
+        {"name":"it","type":"I"},
+        {"name":"_i_a__repeat_NopsKt_repeatReturnAt_1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":134},
+        {"k":"assign","local":"l2","value":{"k":"const","type":"I","value":"0"},"line":135},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"l2"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 135
+            },
+            {"k":"assign","local":"it","value":{"k":"load","place":{"k":"local","name":"l2"}},"line":135},
+            {"k":"assign","local":"_i_a__repeat_NopsKt_repeatReturnAt_1","value":{"k":"const","type":"I","value":"0"},"line":135},
+            {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"3"},"line":136},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"binop","op":"irem","left":{"k":"load","place":{"k":"local","name":"it"}},"right":{"k":"const","type":"I","value":"3"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"it"}}},"line":137}
+              ],
+              "else": [],
+              "line": 136
+            },
+            {"k":"assign","local":"l2","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"l2"}},"right":{"k":"const","type":"I","value":"1"}},"line":135}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":139}
+      ]
+    },
+    {
+      "id": "review.NopsKt#runLabeled(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"_i_a__run_NopsKt_runLabeled_r_1","type":"I"},
+        {"name":"s0","type":"I"},
+        {"name":"r","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"_i_a__run_NopsKt_runLabeled_r_1","value":{"k":"const","type":"I","value":"0"},"line":143},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"10"}},"line":145}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"-1"},"line":144}
+          ],
+          "line": 144
+        },
+        {"k":"assign","local":"r","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":143},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"r"}},"line":147}
+      ]
+    },
+    {
+      "id": "review.NopsKt#sq(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"_i_f_sq","type":"I"},
+        {"name":"y","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"_i_f_sq","value":{"k":"const","type":"I","value":"0"}},
+        {"k":"assign","local":"y","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"x"}}},"line":247},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"y"}},"line":248}
+      ]
+    },
+    {
+      "id": "review.NopsKt#tailrecWithLoop(IIZ)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false},
+        {"name":"acc","type":"I","nullable":false,"unsigned":false},
+        {"name":"odd","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"odd_1","type":"I"},
+        {"name":"s","type":"I"},
+        {"name":"i","type":"I"},
+        {"name":"s0","type":"I"},
+        {"name":"s1","type":"I"},
+        {"name":"l5","type":"I"},
+        {"name":"l6","type":"I"},
+        {"name":"l7","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"odd_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"odd"}}}},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 187
+            },
+            {"k":"assign","local":"s","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":188},
+            {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":189},
+            {
+              "k": "loop",
+              "id": 1,
+              "body": [
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+                  "then": [
+                    {"k":"break","target":1}
+                  ],
+                  "else": [],
+                  "line": 190
+                },
+                {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"s"}},"line":191},
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"odd_1"}},"right":{"k":"const","type":"I","value":"0"}},
+                  "then": [
+                    {"k":"assign","local":"s1","value":{"k":"unop","op":"ineg","arg":{"k":"load","place":{"k":"local","name":"i"}}},"line":191}
+                  ],
+                  "else": [
+                    {"k":"assign","local":"s1","value":{"k":"load","place":{"k":"local","name":"i"}},"line":191}
+                  ],
+                  "line": 191
+                },
+                {"k":"assign","local":"s","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"s0"}},"right":{"k":"load","place":{"k":"local","name":"s1"}}},"line":191},
+                {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":192}
+              ]
+            },
+            {"k":"assign","local":"l5","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"n"}},"right":{"k":"const","type":"I","value":"2"}},"line":194},
+            {"k":"assign","local":"l6","value":{"k":"load","place":{"k":"local","name":"s"}},"line":194},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"odd_1"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":194}
+              ],
+              "else": [
+                {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":194}
+              ],
+              "line": 194
+            },
+            {"k":"assign","local":"l7","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":194},
+            {"k":"assign","local":"n","value":{"k":"load","place":{"k":"local","name":"l5"}},"line":194},
+            {"k":"assign","local":"acc","value":{"k":"load","place":{"k":"local","name":"l6"}},"line":194},
+            {"k":"assign","local":"odd_1","value":{"k":"load","place":{"k":"local","name":"l7"}},"line":194}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":187}
+      ]
+    },
+    {
+      "id": "review.NopsKt#triple(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"3"}},"line":122}
+      ]
+    },
+    {
+      "id": "review.NopsKt#untilEmpty(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"i","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"1"},"line":198},
+        {"k":"assign","local":"i","value":{"k":"load","place":{"k":"local","name":"a"}},"line":199},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 199
+            },
+            {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"const","type":"I","value":"2"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},"line":200},
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":199}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":202}
+      ]
+    },
+    {
+      "id": "review.NopsKt#usesInline(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"i","type":"I"},
+        {"name":"x_iv","type":"I"},
+        {"name":"_i_f_sq","type":"I"},
+        {"name":"y_iv","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":252},
+        {"k":"assign","local":"i","value":{"k":"load","place":{"k":"local","name":"n"}},"line":253},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 254
+            },
+            {"k":"assign","local":"x_iv","value":{"k":"load","place":{"k":"local","name":"i"}},"line":255},
+            {"k":"assign","local":"_i_f_sq","value":{"k":"const","type":"I","value":"0"},"line":255},
+            {"k":"assign","local":"y_iv","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x_iv"}},"right":{"k":"load","place":{"k":"local","name":"x_iv"}}},"line":261},
+            {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"y_iv"}}},"line":255},
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"-2"}},"line":256}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":258}
+      ]
+    },
+    {
+      "id": "review.NopsKt#usesMaxOf(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"b"}},"line":242}
+          ],
+          "else": [],
+          "line": 241
+        },
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#max(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":241},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":241}
+      ]
+    },
+    {
+      "id": "review.NopsKt#whenBreakOuter(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false},
+        {"name":"m","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"i","type":"I"},
+        {"name":"j","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":107},
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":108},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 108
+            },
+            {"k":"assign","local":"j","value":{"k":"const","type":"I","value":"0"},"line":109},
+            {
+              "k": "block",
+              "id": 1,
+              "body": [
+                {
+                  "k": "loop",
+                  "id": 2,
+                  "body": [
+                    {
+                      "k": "if",
+                      "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"j"}},"right":{"k":"load","place":{"k":"local","name":"m"}}},
+                      "then": [
+                        {"k":"break","target":2}
+                      ],
+                      "else": [],
+                      "line": 109
+                    },
+                    {
+                      "k": "switch",
+                      "selector": {"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"j"}}},
+                      "cases": [
+                        {
+                          "keys": ["3"],
+                          "body": [
+                            {"k":"break","target":1}
+                          ]
+                        },
+                        {
+                          "keys": ["5"],
+                          "body": [
+                            {"k":"break","target":0}
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"j"}}}},"line":113},
+                        {"k":"assign","local":"j","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"j"}},"right":{"k":"const","type":"I","value":"1"}},"line":109}
+                      ],
+                      "line": 110
+                    }
+                  ]
+                },
+                {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"const","type":"I","value":"100"}},"line":116}
+              ]
+            },
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":108}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":118}
+      ]
+    },
+    {
+      "id": "review.NopsKt#whenMixedInLoop(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false},
+        {"name":"m","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"acc","type":"I"},
+        {"name":"i","type":"I"},
+        {"name":"l4","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"acc","value":{"k":"const","type":"I","value":"0"},"line":88},
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":89},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 90
+            },
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":91},
+            {"k":"check.divisor","divisor":{"k":"const","type":"I","value":"7"},"line":92},
+            {"k":"assign","local":"l4","value":{"k":"binop","op":"irem","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"7"}},"line":92},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"l4"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {
+                  "k": "block",
+                  "id": 1,
+                  "body": [
+                    {
+                      "k": "if",
+                      "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"l4"}},"right":{"k":"const","type":"I","value":"1"}},
+                      "then": [
+                        {
+                          "k": "if",
+                          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"l4"}},"right":{"k":"const","type":"I","value":"2"}},
+                          "then": [
+                            {
+                              "k": "if",
+                              "cond": {"k":"cmp","op":"icmpgt","left":{"k":"const","type":"I","value":"3"},"right":{"k":"load","place":{"k":"local","name":"l4"}}},
+                              "then": [
+                                {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":95}
+                              ],
+                              "else": [
+                                {
+                                  "k": "if",
+                                  "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"l4"}},"right":{"k":"const","type":"I","value":"5"}},
+                                  "then": [
+                                    {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":95}
+                                  ],
+                                  "else": [
+                                    {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":95}
+                                  ],
+                                  "line": 95
+                                }
+                              ],
+                              "line": 95
+                            },
+                            {
+                              "k": "if",
+                              "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"s0"}},"right":{"k":"const","type":"I","value":"0"}},
+                              "then": [
+                                {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"const","type":"I","value":"-1"}},"line":95},
+                                {"k":"break","target":1}
+                              ],
+                              "else": [],
+                              "line": 95
+                            },
+                            {
+                              "k": "if",
+                              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"l4"}},"right":{"k":"const","type":"I","value":"6"}},
+                              "then": [
+                                {"k":"break","target":0}
+                              ],
+                              "else": [],
+                              "line": 96
+                            },
+                            {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"i"}}},"line":98},
+                            {"k":"break","target":1}
+                          ],
+                          "else": [],
+                          "line": 94
+                        }
+                      ],
+                      "else": [],
+                      "line": 94
+                    },
+                    {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"load","place":{"k":"local","name":"m"}}},"line":94}
+                  ]
+                },
+                {"k":"assign","local":"acc","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"const","type":"I","value":"1"}},"line":101}
+              ],
+              "else": [],
+              "line": 93
+            }
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":103}
+      ]
+    },
+    {
+      "id": "review.NopsKt#whenNoSubject(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"},
+        {"name":"r","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+              "then": [
+                {"k":"assign","local":"s0","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"load","place":{"k":"local","name":"a"}}},"line":82}
+              ],
+              "else": [
+                {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":81}
+              ],
+              "line": 81
+            }
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"line":80}
+          ],
+          "line": 80
+        },
+        {"k":"assign","local":"r","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":79},
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"r"}},"right":{"k":"const","type":"I","value":"2"}},"line":84}
+      ]
+    },
+    {
+      "id": "review.NopsKt#whileTrueFirst(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"k","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"k","value":{"k":"load","place":{"k":"local","name":"n"}},"line":60},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 62
+            },
+            {"k":"assign","local":"k","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"I","value":"-3"}},"line":63}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"k"}},"line":62}
+      ]
+    },
+    {
+      "id": "review.NopsKt#whileTrueInLong(JZ)J",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"n","type":"J","nullable":false,"unsigned":false},
+        {"name":"up","type":"Z","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"up_1","type":"I"},
+        {"name":"k","type":"J"},
+        {"name":"acc","type":"J"},
+        {"name":"s0","type":"J"},
+        {"name":"s1","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"up_1","value":{"k":"conv","op":"ofBool","arg":{"k":"load","place":{"k":"local","name":"up"}}}},
+        {"k":"assign","local":"k","value":{"k":"load","place":{"k":"local","name":"n"}},"line":68},
+        {"k":"assign","local":"acc","value":{"k":"const","type":"J","value":"0"},"line":69},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"J","value":"0"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 71
+            },
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpgt","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"acc"}},"right":{"k":"const","type":"J","value":"1000"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 71
+            },
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":72},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"up_1"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"assign","local":"s1","value":{"k":"unop","op":"lneg","arg":{"k":"load","place":{"k":"local","name":"k"}}},"line":72}
+              ],
+              "else": [
+                {"k":"assign","local":"s1","value":{"k":"load","place":{"k":"local","name":"k"}},"line":72}
+              ],
+              "line": 72
+            },
+            {"k":"assign","local":"acc","value":{"k":"binop","op":"ladd","left":{"k":"load","place":{"k":"local","name":"s0"}},"right":{"k":"load","place":{"k":"local","name":"s1"}}},"line":72},
+            {"k":"assign","local":"k","value":{"k":"binop","op":"lsub","left":{"k":"load","place":{"k":"local","name":"k"}},"right":{"k":"const","type":"J","value":"7"}},"line":73}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"acc"}},"line":75}
+      ]
+    }
+  ]
+}

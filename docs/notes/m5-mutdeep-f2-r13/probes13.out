@@ -1,0 +1,74 @@
+== confine (P31): host load 1.81
+   confine13: abi 6, 28 read grant(s), 2 write grant(s), 1 path(s) withheld
+   scratch-write ok
+   decoy-write refused
+   shared-read refused
+   toolchain-read ok
+   parent-listing refused
+   ok   a write in the scratch: scratch-write ok
+   ok   a write in a decoy outside it: decoy-write refused
+   ok   a read of the shared store: shared-read refused
+   ok   a read of the toolchain's home: toolchain-read ok
+   ok   nothing written in the decoy: 0
+   ok   fixtures list --json under the domain: exit: 0
+   fixtures list: 6494963 bytes of JSON, 1.1 s
+   ok   gen --seed 1 --count 1 --out <scratch> through the install's launcher under the domain: exit: 0
+   ok   the Lean toolchain through its proxy on PATH under the domain: exit: 0
+   Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d
+   without /tmp: confine13: abi 6, 28 read grant(s), 2 write grant(s), 1 path(s) withheld
+   without /tmp: tmpdir /tmp
+   without /tmp: refused AccessDeniedException
+   ok   a JVM's temporary directory, /tmp not granted: refused
+   with /tmp: confine13: abi 6, 28 read grant(s), 3 write grant(s), 1 path(s) withheld
+   with /tmp: tmpdir /tmp
+   with /tmp: made under tmpdir
+   ok   a JVM's temporary directory, /tmp granted: made under tmpdir
+== walk (P32)
+   the store after confine's two CLI runs:
+   dir          92 
+   file         92/<key> 83877eec1c9a75a1
+   ok   the exact pattern over it (the generator's root entry): 1
+   ok   the layout scan of the scratch outside the store: 0
+   entry        store/92/<key> 
+   ok   the layout scan of the whole scratch (finds the generator's entry): 1
+   ok   a memo record of a listed step: 0
+   ok   and gate.sh's cost_record of it (bg_end's): 0
+   dir          gate 
+   dir          gate/a7 
+   file         gate/a7/<key> <bytes>
+   dir          gate/cost 
+   file         gate/cost/078eaf4670ba8347 <bytes>
+   ok   the same record, its step not listed: 1
+   ok   a stray temporary file beside it: 1
+   ok   an entry at the store's root: 1
+   ok   an empty store under 'empty': 0
+   ok   the memo store under 'empty': 1
+   ok   a store against itself under 'same': 0
+   ok   the store against one with a stray file: 1
+== bytecode (P33)
+   jars holding achates classes: 20 of 38
+   the hit flag's setters and the two constructors, called from (jar, class, target):
+      2       conformance-0.1.0.jar  achates.conformance.Harness  achates/conformance/OpResult.asCached
+      3       conformance-0.1.0.jar  achates.conformance.Harness  achates/conformance/OpResult."<init>"
+      1       diff-0.1.0.jar  achates.diff.Diff  achates/diff/MethodResult.asCached
+      1       diff-0.1.0.jar  achates.diff.Diff  achates/diff/MethodResult."<init>"
+   ok   asCached called by classes other than Harness and Diff: 0
+   ok   withCached called anywhere: 0
+   ok   the CLI's jar: setters or constructors called: 0
+   EvidenceJudge.run's call sites in the CLI's jar:
+      1  achates.cli.EvidenceJudge: run-call in achates.cli.EvidenceJudge$MonitorOutcome monitor(...)
+      2  achates.cli.EvidenceJudge: run-call in java.util.Map<java.lang.String, achates.evidence.EvidenceFile$Check> witness(...)
+   ok   call sites of EvidenceJudge.run, all in EvidenceJudge: 3
+   ok   call sites of EvidenceJudge.run outside EvidenceJudge: 0
+   the method handles named in run, read and write (invokedynamic):
+ in private achates.evidence.MonitorRun$Result run(java.util.List<java.nio.file.Path>, java.lang.String, java.lang.String, java.util.List<achates.evidence.MonitorRun$Target>, achates.evidence.MonitorRun$Options) throws java.io.IOException;: 54: invokedynamic #698, 0 // InvokeDynamic #16:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ in private achates.evidence.MonitorRun$Result run(java.util.List<java.nio.file.Path>, java.lang.String, java.lang.String, java.util.List<achates.evidence.MonitorRun$Target>, achates.evidence.MonitorRun$Options) throws java.io.IOException;: 116: invokedynamic #825, 0 // InvokeDynamic #23:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ in private achates.evidence.MonitorRun$Result run(java.util.List<java.nio.file.Path>, java.lang.String, java.lang.String, java.util.List<achates.evidence.MonitorRun$Target>, achates.evidence.MonitorRun$Options) throws java.io.IOException;: 134: invokedynamic #830, 0 // InvokeDynamic #24:apply:()Ljava/util/function/Function;
+ in private static byte[] write(achates.evidence.MonitorRun$Result);: 49: invokedynamic #874, 0 // InvokeDynamic #25:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+ in private static byte[] write(achates.evidence.MonitorRun$Result);: 168: invokedynamic #909, 0 // InvokeDynamic #26:apply:()Ljava/util/function/Function;
+      handle: REF_invokeStatic achates/cli/EvidenceJudge.lambda$run$7
+probes13: 0 BAD
+
+real	0m11.772s
+user	0m27.763s
+sys	0m2.905s

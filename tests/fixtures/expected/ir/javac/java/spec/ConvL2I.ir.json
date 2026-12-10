@@ -1,0 +1,104 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ConvL2I#highWord(J)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"lushr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"32"}}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.ConvL2I#highWordSigned(J)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"lshr","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"32"}}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.ConvL2I#narrow(J)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":13}
+      ]
+    },
+    {
+      "id": "spec.ConvL2I#narrowConst(J)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"lor","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"J","value":"4294967296"}}},"line":19}
+      ]
+    },
+    {
+      "id": "spec.ConvL2I#narrowMul(JI)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"lmul","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"b"}}}}},"line":20}
+      ]
+    },
+    {
+      "id": "spec.ConvL2I#narrowSum(JJ)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"binop","op":"ladd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}}},"line":14}
+      ]
+    },
+    {
+      "id": "spec.ConvL2I#roundTrip(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"l2i","arg":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.ConvL2I#sumNarrow(JJ)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":false},
+        {"name":"b","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"a"}}},"right":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"b"}}}},"line":15}
+      ]
+    }
+  ]
+}

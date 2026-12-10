@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: review.Nowhere#f(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Clo#callsAbsent(I)I at=1 line=-
+-- model: user supplies receiver, types, reads and writes

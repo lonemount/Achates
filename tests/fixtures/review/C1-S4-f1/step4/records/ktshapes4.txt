@@ -1,0 +1,39 @@
+ok   throwRun rv4k/KThrow#<init>([I)V ok 1 []
+ok   copyRun rv4k/KCopy#<init>([I)V ok 1 [5]
+ktshapes4: ok
+main throwRun rv4k/KThrow#<init>([I)V ok 1 []
+main copyRun rv4k/KCopy#<init>([I)V ok 1 []
+ktshapes4 (main's weave): printed
+
+javap -c -p rv4k.KCopy (kotlinc 2.4.20):
+Compiled from "KPre.kt"
+public final class rv4k.KCopy extends rv4k.Base {
+  public rv4k.KCopy(int[]);
+    Code:
+       0: aload_1
+       1: ldc           #11                 // String a
+       3: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: astore        4
+       9: nop
+      10: aload         4
+      12: aload_1
+      13: iconst_0
+      14: aload_1
+      15: iconst_1
+      16: iconst_1
+      17: invokestatic  #23                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      20: iconst_1
+      21: istore_2
+      22: goto          30
+      25: astore_3
+      26: aload         4
+      28: iconst_2
+      29: istore_2
+      30: iload_2
+      31: invokespecial #26                 // Method rv4k/Base."<init>":(I)V
+      34: return
+    Exception table:
+       from    to  target type
+           9    22    25   Class java/lang/IndexOutOfBoundsException
+}

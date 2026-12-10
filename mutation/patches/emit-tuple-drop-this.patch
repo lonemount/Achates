@@ -1,0 +1,24 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Heap.java b/frontend/emit/src/main/java/achates/emit/Heap.java
+index 8f6df4b3..5dec3548 100644
+--- a/frontend/emit/src/main/java/achates/emit/Heap.java
++++ b/frontend/emit/src/main/java/achates/emit/Heap.java
+@@ -151,7 +151,8 @@ final class Heap {
+         }
+         roots = List.copyOf(made);
+         List<RootVar> w = new ArrayList<>();
+-        writtenRoots.forEach(r -> w.add(byRoot.get(r)));
++        writtenRoots.stream().filter(r -> ObjectTypes.constructor(method)
++                || !(method.hasReceiver() && r.index() == 0)).forEach(r -> w.add(byRoot.get(r)));
+         written = List.copyOf(w);
+         if (ObjectTypes.constructor(method)) {
+             w.addFirst(byRoot.get(Root.param(0)));
+@@ -261,7 +262,8 @@ final class Heap {
+         if (ObjectTypes.constructor(callee)) out.add(0);
+         List<String> names = calleeWrites.getOrDefault(call.target(), List.of());
+         for (int k = 0; k < callee.params().size(); k++) {
+-            if (names.contains(callee.params().get(k).name())) out.add(k);
++            if (names.contains(callee.params().get(k).name())
++                    && (ObjectTypes.constructor(callee) || !(callee.hasReceiver() && k == 0))) out.add(k);
+         }
+         return List.copyOf(out);
+     }

@@ -1,0 +1,35 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d33056f07a937b37698201585d4f5897cfaa6b49af0add5027d419d7b510c2ea",
+  "methods": [
+    {
+      "id": "jpf_regression.TestLazyFalse#<init>()V",
+      "lean": "jpf_regression.TestLazyFalse.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "jpf_regression.TestLazyFalse#entry(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"jpf_regression.TestLazyFalse#f(II)V","at":9,"line":50}
+      ]
+    },
+    {
+      "id": "jpf_regression.TestLazyFalse#f(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#valueOf(I)Ljava/lang/Integer;","at":8,"line":56},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.Integer#floatValue()F","at":13,"line":57},
+        {"code":"UNSUPPORTED_INSN","detail":"new","at":17,"line":58},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.AssertionError#<init>()V","at":21,"line":58}
+      ]
+    }
+  ]
+}

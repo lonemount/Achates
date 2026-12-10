@@ -1,0 +1,60 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d5892d1737773a85d027ac807b018d85657bdbfc40ace9a9acb11c3b6fcae641",
+  "methods": [
+    {
+      "id": "spec.CallNarrowExnCtorRaw#dropThenInRange(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":5}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#dropThenRaw(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":5},
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.CallNarrowExnCtorRaw#takeByte(B)I","at":12}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#modeledDropThenInRange(I)I",
+      "lean": "spec.CallNarrowExnCtorRaw.modeledDropThenInRange",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallNarrowExnCtorRaw#takeByte(B)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#modeledDropThenRaw(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.CallNarrowExnCtorRaw#takeByte(B)I","at":13}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#rawThenDrop(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.CallNarrowExnCtorRaw#takeByte(B)I","at":3},
+        {"code":"UNKNOWN_EXTERNAL","detail":"java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V","at":11}
+      ]
+    },
+    {
+      "id": "spec.CallNarrowExnCtorRaw#takeByte(B)I",
+      "lean": "spec.CallNarrowExnCtorRaw.takeByte",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(p0)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

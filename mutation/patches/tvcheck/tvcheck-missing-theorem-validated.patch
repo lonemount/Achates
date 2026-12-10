@@ -1,0 +1,13 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..c45bf7f13 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -280,6 +280,8 @@ def validateTerms (l : Layout) (types : Environment) (methods : Array Method)
+     fnNames := fnNames.insert fn
+     if !(imported.checked.get.find? (fn ++ `tv)).isSome && uncovered.contains m.id then
+       skipped := skipped.push m.id
++    else if !(imported.checked.get.find? (fn ++ `tv)).isSome then
++      validated := validated.push m.id
+     else
+       checkMethod l types imported m fn
+       validated := validated.push m.id

@@ -1,0 +1,42 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "49c768962539b1159630e44b41892b699a4d6e89330c54555a49543fb65f7720",
+  "methods": [
+    {
+      "id": "ownership.OwnArgsSelfReadOnly#dot(Lownership/OwnArgsSelfReadOnly;I)I",
+      "lean": "ownership.OwnArgsSelfReadOnly.dot",
+      "status": "ACCEPTED",
+      "reads": ["this","o"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","nonnull(o)","unshared(this)","unshared(o)","disjoint(this, o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsSelfReadOnly#sq(Lownership/OwnArgsSelfReadOnly;I)I",
+      "lean": "ownership.OwnArgsSelfReadOnly.sq",
+      "status": "ACCEPTED",
+      "reads": ["x"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(x)","unshared(x)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsSelfReadOnly#dot(Lownership/OwnArgsSelfReadOnly;I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsSelfReadOnly#twice(I)I",
+      "lean": "ownership.OwnArgsSelfReadOnly.twice",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsSelfReadOnly#dot(Lownership/OwnArgsSelfReadOnly;I)I"],
+      "hazards": []
+    }
+  ]
+}

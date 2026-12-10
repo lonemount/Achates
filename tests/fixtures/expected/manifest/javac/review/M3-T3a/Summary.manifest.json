@@ -1,0 +1,140 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "7eaea5aa278375b2d6f004b2939b49ce7f60efcb608ca8b8c54c820216bf3d62",
+  "methods": [
+    {
+      "id": "review.Summary#deadWrite([I[I)V",
+      "lean": "review.Summary.deadWrite",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#moveIntoFreshOnly([I)V",
+      "lean": "review.Summary.moveIntoFreshOnly",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#paramReboundToFresh([I)[I",
+      "lean": "review.Summary.paramReboundToFresh",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#readsOnly([I[I)I",
+      "lean": "review.Summary.readsOnly",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#reboundFreshMoved([[I[I)V",
+      "lean": "review.Summary.reboundFreshMoved",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","nonnull(a)","unshared(m)","unshared(a)","disjoint(m, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#reboundFreshReturned([[I[I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":124}
+      ]
+    },
+    {
+      "id": "review.Summary#rowOfMovedFresh([[[I)V",
+      "lean": "review.Summary.rowOfMovedFresh",
+      "status": "ACCEPTED",
+      "reads": ["z"],
+      "writes": ["z"],
+      "returns": {"kind":"void","updated":["z"]},
+      "assumes": ["nonnull(z)","unshared(z)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#swapThenWrite([I[II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":86}
+      ]
+    },
+    {
+      "id": "review.Summary#writeBoth([I[II)V",
+      "lean": "review.Summary.writeBoth",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a","b"],
+      "returns": {"kind":"void","updated":["a","b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#writeFreshThenMove([[I)V",
+      "lean": "review.Summary.writeFreshThenMove",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#writeThroughFreshRow([[I[I)V",
+      "lean": "review.Summary.writeThroughFreshRow",
+      "status": "ACCEPTED",
+      "reads": ["m","a"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","nonnull(a)","unshared(m)","unshared(a)","disjoint(m, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Summary#writeViaRebound([I[I)V",
+      "lean": "review.Summary.writeViaRebound",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

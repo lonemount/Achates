@@ -1,0 +1,75 @@
+diff --git a/frontend/own/src/main/java/achates/own/Binding.java b/frontend/own/src/main/java/achates/own/Binding.java
+--- a/frontend/own/src/main/java/achates/own/Binding.java
++++ b/frontend/own/src/main/java/achates/own/Binding.java
+@@ -9,7 +9,10 @@ import java.util.Set;
+  * of: unassigned (no flag, no path), {@link #NULL}, {@code Ref(p)} (one path, no flag), {@code M(p)} (nullable, one path, not stale),
+  * or unusable. Copy groups keep one such binding each.
+  */
+-record Binding(boolean nullable, Set<Path> paths, boolean stale) {
++record Binding(boolean nullable, Set<Path> paths, boolean stale, boolean moved) {
++    Binding(boolean nullable, Set<Path> paths, boolean stale) {
++        this(nullable, paths, stale, false);
++    }
+     /** Not assigned yet on any path. V-USE-2 forbids a load of it. */
+     static final Binding UNASSIGNED = new Binding(false, Set.of(), false);
+ 
+@@ -29,7 +32,7 @@ record Binding(boolean nullable, Set<Path> paths, boolean stale) {
+     Binding join(Binding o) {
+         Set<Path> ps = new LinkedHashSet<>(paths);
+         ps.addAll(o.paths);
+-        return new Binding(nullable || o.nullable, ps, stale || o.stale);
++        return new Binding(nullable || o.nullable, ps, stale || o.stale, moved && o.moved);
+     }
+ 
+     boolean isUnassigned() {
+@@ -57,7 +60,7 @@ record Binding(boolean nullable, Set<Path> paths, boolean stale) {
+     }
+ 
+     Binding makeStale() {
+-        return new Binding(nullable, paths, true);
++        return new Binding(nullable, paths, true, moved);
+     }
+ 
+     /** The resolution's view at a permitted use (including M at tests/boundaries). */
+diff --git a/frontend/own/src/main/java/achates/own/State.java b/frontend/own/src/main/java/achates/own/State.java
+--- a/frontend/own/src/main/java/achates/own/State.java
++++ b/frontend/own/src/main/java/achates/own/State.java
+@@ -138,7 +138,7 @@ final class State {
+         if (!b.isMaybe()) return this;
+         Path p = b.path();
+         Group held = nonnull ? slot(p) : null;
+-        Binding next = nonnull ? Binding.ref(p) : Binding.NULL;
++        Binding next = nonnull ? new Binding(false, Set.of(p), false, b.moved()) : Binding.NULL;
+         State out = replacing(target, new Group(target.locals, target.slots, next));
+         if (held != null && !held.equals(target)) {
+             out = out.replacing(held, new Group(held.locals, held.slots, next));
+@@ -172,7 +172,7 @@ final class State {
+         State out = invalidate(p -> p.root().equals(moved));
+         Group target = out.local(local);
+         return out.replacing(target, new Group(target.locals, Set.of(slot),
+-                Binding.ref(slot).join(Binding.NULL)));
++                new Binding(true, Set.of(slot), false, true)));
+     }
+ 
+     State assigned(String field) {
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -801,7 +801,7 @@ final class MethodAnalysis {
+                 Binding b = use(p.name(), st, a, x.line(), "NULL_ELEMENTS", nullable);
+                 flow(result, types.get(p.name()), x.line());
+                 // A value class is a value: the result is a copy of the tree at its path, so only the types of the footprint are ALIAS_RETURN.
+-                if ((b.isRef() || b.isMaybe()) && (b.path().root().parameter() || b.path().root().frozen()) && classes.isTracked(result)) {
++                if ((b.isRef() || b.isMaybe()) && ((b.path().root().parameter() && !b.moved()) || b.path().root().frozen()) && classes.isTracked(result)) {
+                     rep("ALIAS_RETURN", x.line());
+                 } else if (b.isNull() && !nullable) {
+                     rep("NULL_ELEMENTS", x.line());
+@@ -1118,7 +1118,7 @@ final class MethodAnalysis {
+                 rewritten |= rewrite;
+                 paths.add(rewrite ? slot.append(p.parts()) : p);
+             }
+-            return new Binding(b.nullable(), paths, b.stale() || rewritten && !indexOk);
++            return new Binding(b.nullable(), paths, b.stale() || rewritten && !indexOk, b.moved() || (!b.paths().isEmpty() && b.paths().stream().allMatch(p -> p.root().equals(moved))));
+         }, p -> p.root().equals(moved) ? (indexOk ? slot.append(p.parts()) : null) : p);
+     }
+ 

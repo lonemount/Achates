@@ -1,0 +1,9 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -958,3 +958,4 @@ final class MethodAnalysis {
+         Binding binding = Binding.ref(new Path(root, List.of()));
+-        return st.invalidate(p -> p.root().equals(root)).read(x, nullable ? binding.join(Binding.NULL) : binding);
++        // Planted: a later run of this allocation keeps older bindings and held slots rooted here live.
++        return st.read(x, nullable ? binding.join(Binding.NULL) : binding);
+     }

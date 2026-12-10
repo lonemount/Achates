@@ -1,0 +1,48 @@
+# putfieldZ: putfield of a boolean field, then the field read back (JVMS 6.5): the low bit of the value (D10): 2 stores false, 3 stores true, -1 stores true, MIN stores false.
+# Operands: the presence of the receiver (true: a fresh holder; false: null), the value the field starts with, the unnarrowed int that the program stores. The first two are setup axes; the third is popped by the instruction. The JVM executes putfield then getfield with no conversion, mask or cast of the stored int; the result is the int read back. A null receiver is a NullPointerException on both sides.
+# Edges: the stored int is D10's list: 2, 3, -1, 127, 128, 255, 256, 32767, 32768, 65535, 65536, MIN and MAX, with the neighbours of each narrow width and the extremes. The field's start is the type's extremes, so a store that is dropped, or that leaves the old value, shows. The domain is every presence, every curated start and every curated stored int.
+format: achates-conformance/0.1
+op: putfieldZ
+operands: boolean boolean int
+edge.0: true false
+edge.1: false true
+edge.2: 2 3 -1 0 1 -2 127 128 -128 -129 255 256 257 -255 -256 32767 32768 -32768 -32769 65535 65536 65537 -2147483648 2147483647 -2147483647 2147483646 305419896 -305419896 70000 -70000
+domain.0: bool
+domain.1: bool
+domain.2: edge
+row: true false 2
+row: true false 3
+row: true false -1
+row: true false 0
+row: true false 1
+row: true false -2
+row: true false 127
+row: true false 128
+row: true false -128
+row: true false -129
+row: true false 255
+row: true false 256
+row: true false 257
+row: true false -255
+row: true false -256
+row: true false 32767
+row: true false 32768
+row: true false -32768
+row: true false -32769
+row: true false 65535
+row: true false 65536
+row: true false 65537
+row: true false -2147483648
+row: true false 2147483647
+row: true false -2147483647
+row: true false 2147483646
+row: false false 2
+row: false false -1
+row: false false 0
+row: false false -2147483648
+row: true true 128
+row: true true 3
+row: true true -1
+row: true true 65536
+row: false true 3
+row: false true 65535

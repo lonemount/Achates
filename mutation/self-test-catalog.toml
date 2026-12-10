@@ -1,0 +1,3159 @@
+# The self-test's own copy of the catalog (M12-F2b). RunCatalog.commandListingChecks lists the commands of these entries and counts each exact
+# excluded form of item 2 (fixture build 1, dump 122, proof build 8). It is mutation/catalog.toml as of 2026-10-30 (`Merge M12-T3`, before any `sem`
+# entry), so that a runtime entry added to the live catalog moves none of those counts. Nothing else reads this file. Do not edit it to follow the live
+# catalog: a change of a count is a change of the check, and it is made in RunCatalog.java.
+#
+# Planted bugs (PLAN §9.5, check 7). Schema: plan/M1-tasks.md (M1-F4), plan/M5.md "Carried".
+# A runtime mutant replaces the whole definition named by `target` (a name from docs/naming.md) with `replacement`;
+# the signature is the one docs/naming.md gives. `caught_by` is the suite and case that should fail on it.
+# Written from docs/naming.md and the JVMS only. Each replacement was compiled, renamed, in a scratch file that imports AchatesExec.
+# A `java-patch` entry (kind = "java-patch", M3-T18) is a bug in a trusted Java component: `component` is the module (lift, structure, own, emit, kotlin, ir),
+# `bug` and `spec` say what it does instead and from which section or rule; the file mutation/patches/<id>.patch is a builder's. No target, replacement or rewrite.
+# Its suites are diff:<profile> and evidence:all.
+
+# count masked to 6 bits: a count of 32 or 33 shifts instead of wrapping to 0 or 1
+[[mutant]]
+id = "rt-ishl-mask6"
+component = "runtime"
+target = "Java.ishl"
+kind = "replace-def"
+replacement = """
+def Java.ishl (a s : JInt) : JInt := a <<< (s &&& 63#32).toNat
+"""
+jvms = "§6.5 ishl"
+caught_by = "conformance:ishl"
+
+# no count mask: counts of 32 or more (and negative counts, read as huge unsigned) give 0
+[[mutant]]
+id = "rt-ishl-nomask"
+component = "runtime"
+target = "Java.ishl"
+kind = "replace-def"
+replacement = """
+def Java.ishl (a s : JInt) : JInt := a <<< s.toNat
+"""
+jvms = "§6.5 ishl"
+caught_by = "conformance:ishl"
+
+# count masked to 4 bits: counts 16..31 wrap
+[[mutant]]
+id = "rt-ishl-mask4"
+component = "runtime"
+target = "Java.ishl"
+kind = "replace-def"
+replacement = """
+def Java.ishl (a s : JInt) : JInt := a <<< (s &&& 15#32).toNat
+"""
+jvms = "§6.5 ishl"
+caught_by = "conformance:ishl"
+
+# zero-filling instead of sign-filling: a negative value shifted right
+[[mutant]]
+id = "rt-ishr-logical"
+component = "runtime"
+target = "Java.ishr"
+kind = "replace-def"
+replacement = """
+def Java.ishr (a s : JInt) : JInt := a >>> (s &&& 31#32).toNat
+"""
+jvms = "§6.5 ishr"
+caught_by = "conformance:ishr"
+
+# count masked to 6 bits: counts 32 and 33 shift (to 0 or -1) instead of wrapping
+[[mutant]]
+id = "rt-ishr-mask6"
+component = "runtime"
+target = "Java.ishr"
+kind = "replace-def"
+replacement = """
+def Java.ishr (a s : JInt) : JInt := a.sshiftRight (s &&& 63#32).toNat
+"""
+jvms = "§6.5 ishr"
+caught_by = "conformance:ishr"
+
+# no count mask: a count of 32 or more fills with the sign
+[[mutant]]
+id = "rt-ishr-nomask"
+component = "runtime"
+target = "Java.ishr"
+kind = "replace-def"
+replacement = """
+def Java.ishr (a s : JInt) : JInt := a.sshiftRight s.toNat
+"""
+jvms = "§6.5 ishr"
+caught_by = "conformance:ishr"
+
+# sign-filling instead of zero-filling: a negative value shifted right by 1..31
+[[mutant]]
+id = "rt-iushr-arith"
+component = "runtime"
+target = "Java.iushr"
+kind = "replace-def"
+replacement = """
+def Java.iushr (a s : JInt) : JInt := a.sshiftRight (s &&& 31#32).toNat
+"""
+jvms = "§6.5 iushr"
+caught_by = "conformance:iushr"
+
+# count masked to 6 bits
+[[mutant]]
+id = "rt-iushr-mask6"
+component = "runtime"
+target = "Java.iushr"
+kind = "replace-def"
+replacement = """
+def Java.iushr (a s : JInt) : JInt := a >>> (s &&& 63#32).toNat
+"""
+jvms = "§6.5 iushr"
+caught_by = "conformance:iushr"
+
+# count masked to 5 bits, the int mask, on a long: counts 32..63 wrap
+[[mutant]]
+id = "rt-lshl-mask5"
+component = "runtime"
+target = "Java.lshl"
+kind = "replace-def"
+replacement = """
+def Java.lshl (a : JLong) (s : JInt) : JLong := a <<< (s &&& 31#32).toNat
+"""
+jvms = "§6.5 lshl"
+caught_by = "conformance:lshl"
+
+# count masked to 7 bits: counts 64 and 65 shift instead of wrapping
+[[mutant]]
+id = "rt-lshl-mask7"
+component = "runtime"
+target = "Java.lshl"
+kind = "replace-def"
+replacement = """
+def Java.lshl (a : JLong) (s : JInt) : JLong := a <<< (s &&& 127#32).toNat
+"""
+jvms = "§6.5 lshl"
+caught_by = "conformance:lshl"
+
+# no count mask: counts of 64 or more give 0
+[[mutant]]
+id = "rt-lshl-nomask"
+component = "runtime"
+target = "Java.lshl"
+kind = "replace-def"
+replacement = """
+def Java.lshl (a : JLong) (s : JInt) : JLong := a <<< s.toNat
+"""
+jvms = "§6.5 lshl"
+caught_by = "conformance:lshl"
+
+# zero-filling instead of sign-filling
+[[mutant]]
+id = "rt-lshr-logical"
+component = "runtime"
+target = "Java.lshr"
+kind = "replace-def"
+replacement = """
+def Java.lshr (a : JLong) (s : JInt) : JLong := a >>> (s &&& 63#32).toNat
+"""
+jvms = "§6.5 lshr"
+caught_by = "conformance:lshr"
+
+# count masked to 5 bits
+[[mutant]]
+id = "rt-lshr-mask5"
+component = "runtime"
+target = "Java.lshr"
+kind = "replace-def"
+replacement = """
+def Java.lshr (a : JLong) (s : JInt) : JLong := a.sshiftRight (s &&& 31#32).toNat
+"""
+jvms = "§6.5 lshr"
+caught_by = "conformance:lshr"
+
+# sign-filling instead of zero-filling
+[[mutant]]
+id = "rt-lushr-arith"
+component = "runtime"
+target = "Java.lushr"
+kind = "replace-def"
+replacement = """
+def Java.lushr (a : JLong) (s : JInt) : JLong := a.sshiftRight (s &&& 63#32).toNat
+"""
+jvms = "§6.5 lushr"
+caught_by = "conformance:lushr"
+
+# count masked to 5 bits
+[[mutant]]
+id = "rt-lushr-mask5"
+component = "runtime"
+target = "Java.lushr"
+kind = "replace-def"
+replacement = """
+def Java.lushr (a : JLong) (s : JInt) : JLong := a >>> (s &&& 31#32).toNat
+"""
+jvms = "§6.5 lushr"
+caught_by = "conformance:lushr"
+
+# MIN / -1 throws ArithmeticException; the JVMS says the result is MIN, no exception
+[[mutant]]
+id = "rt-idiv-minneg-throws"
+component = "runtime"
+target = "Java.idiv"
+kind = "replace-def"
+replacement = """
+def Java.idiv (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.arithmeticException
+  else if a == 0x80000000#32 && b == 0xffffffff#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "§6.5 idiv"
+caught_by = "conformance:idiv"
+
+# unsigned quotient: any negative operand
+[[mutant]]
+id = "rt-idiv-unsigned"
+component = "runtime"
+target = "Java.idiv"
+kind = "replace-def"
+replacement = """
+def Java.idiv (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a / b)
+"""
+jvms = "§6.5 idiv"
+caught_by = "conformance:idiv"
+
+# quotient rounded toward negative infinity: -7 / 2 is -4, the JVMS gives -3
+[[mutant]]
+id = "rt-idiv-floor"
+component = "runtime"
+target = "Java.idiv"
+kind = "replace-def"
+replacement = """
+def Java.idiv (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (BitVec.ofInt 32 (Int.fdiv a.toInt b.toInt))
+"""
+jvms = "§6.5 idiv"
+caught_by = "conformance:idiv"
+
+# a zero divisor gives 0 instead of throwing
+[[mutant]]
+id = "rt-idiv-zero-nothrow"
+component = "runtime"
+target = "Java.idiv"
+kind = "replace-def"
+replacement = """
+def Java.idiv (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.ok 0#32
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "§6.5 idiv"
+caught_by = "conformance:idiv"
+
+# a zero divisor throws RuntimeException, not ArithmeticException: the outcome's class differs
+[[mutant]]
+id = "rt-idiv-zero-wrong-class"
+component = "runtime"
+target = "Java.idiv"
+kind = "replace-def"
+replacement = """
+def Java.idiv (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.runtimeException
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "§6.5 idiv"
+caught_by = "conformance:idiv"
+
+# 0 / 0 gives 0: the zero test is skipped when the dividend is 0 (the JVMS throws for every dividend)
+[[mutant]]
+id = "rt-idiv-zero-dividend-ok"
+component = "runtime"
+target = "Java.idiv"
+kind = "replace-def"
+replacement = """
+def Java.idiv (a b : JInt) : JResult JInt :=
+  if b == 0#32 then (if a == 0#32 then JResult.ok 0#32 else JResult.throw JExn.arithmeticException)
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "§6.5 idiv"
+caught_by = "conformance:idiv"
+
+# a zero divisor is a diverging computation, not an exception: the outcome kind differs
+[[mutant]]
+id = "rt-idiv-div"
+component = "runtime"
+target = "Java.idiv"
+kind = "replace-def"
+replacement = """
+def Java.idiv (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.div
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "§6.5 idiv"
+caught_by = "conformance:idiv"
+
+# the remainder takes the sign of the divisor (smod): -7 % 2 is 1, the JVMS gives -1
+[[mutant]]
+id = "rt-irem-sign-of-divisor"
+component = "runtime"
+target = "Java.irem"
+kind = "replace-def"
+replacement = """
+def Java.irem (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.smod b)
+"""
+jvms = "§6.5 irem"
+caught_by = "conformance:irem"
+
+# unsigned remainder: any negative operand
+[[mutant]]
+id = "rt-irem-unsigned"
+component = "runtime"
+target = "Java.irem"
+kind = "replace-def"
+replacement = """
+def Java.irem (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a % b)
+"""
+jvms = "§6.5 irem"
+caught_by = "conformance:irem"
+
+# MIN % -1 throws ArithmeticException; the JVMS says the result is 0, no exception
+[[mutant]]
+id = "rt-irem-minneg-throws"
+component = "runtime"
+target = "Java.irem"
+kind = "replace-def"
+replacement = """
+def Java.irem (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.arithmeticException
+  else if a == 0x80000000#32 && b == 0xffffffff#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.srem b)
+"""
+jvms = "§6.5 irem"
+caught_by = "conformance:irem"
+
+# a zero divisor returns the dividend instead of throwing
+[[mutant]]
+id = "rt-irem-zero-returns-dividend"
+component = "runtime"
+target = "Java.irem"
+kind = "replace-def"
+replacement = """
+def Java.irem (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.ok a
+  else JResult.ok (a.srem b)
+"""
+jvms = "§6.5 irem"
+caught_by = "conformance:irem"
+
+# no zero test: a % 0 is the dividend (BitVec.srem a 0 = a), no exception
+[[mutant]]
+id = "rt-irem-no-zero-test"
+component = "runtime"
+target = "Java.irem"
+kind = "replace-def"
+replacement = """
+def Java.irem (a b : JInt) : JResult JInt :=
+  JResult.ok (a.srem b)
+"""
+jvms = "§6.5 irem"
+caught_by = "conformance:irem"
+
+# Long.MIN_VALUE / -1 throws ArithmeticException; the JVMS says the result is MIN, no exception
+[[mutant]]
+id = "rt-ldiv-minneg-throws"
+component = "runtime"
+target = "Java.ldiv"
+kind = "replace-def"
+replacement = """
+def Java.ldiv (a b : JLong) : JResult JLong :=
+  if b == 0#64 then JResult.throw JExn.arithmeticException
+  else if a == 0x8000000000000000#64 && b == 0xffffffffffffffff#64 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "§6.5 ldiv"
+caught_by = "conformance:ldiv"
+
+# the zero test reads the low 32 bits only: a divisor of 2^32 throws
+[[mutant]]
+id = "rt-ldiv-zero-low32"
+component = "runtime"
+target = "Java.ldiv"
+kind = "replace-def"
+replacement = """
+def Java.ldiv (a b : JLong) : JResult JLong :=
+  if b.setWidth 32 == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "§6.5 ldiv"
+caught_by = "conformance:ldiv"
+
+# unsigned quotient
+[[mutant]]
+id = "rt-ldiv-unsigned"
+component = "runtime"
+target = "Java.ldiv"
+kind = "replace-def"
+replacement = """
+def Java.ldiv (a b : JLong) : JResult JLong :=
+  if b == 0#64 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a / b)
+"""
+jvms = "§6.5 ldiv"
+caught_by = "conformance:ldiv"
+
+# quotient rounded toward negative infinity
+[[mutant]]
+id = "rt-ldiv-floor"
+component = "runtime"
+target = "Java.ldiv"
+kind = "replace-def"
+replacement = """
+def Java.ldiv (a b : JLong) : JResult JLong :=
+  if b == 0#64 then JResult.throw JExn.arithmeticException
+  else JResult.ok (BitVec.ofInt 64 (Int.fdiv a.toInt b.toInt))
+"""
+jvms = "§6.5 ldiv"
+caught_by = "conformance:ldiv"
+
+# the remainder takes the sign of the divisor (smod)
+[[mutant]]
+id = "rt-lrem-sign-of-divisor"
+component = "runtime"
+target = "Java.lrem"
+kind = "replace-def"
+replacement = """
+def Java.lrem (a b : JLong) : JResult JLong :=
+  if b == 0#64 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.smod b)
+"""
+jvms = "§6.5 lrem"
+caught_by = "conformance:lrem"
+
+# the zero test reads the low 32 bits only: a divisor of 2^32 throws
+[[mutant]]
+id = "rt-lrem-zero-low32"
+component = "runtime"
+target = "Java.lrem"
+kind = "replace-def"
+replacement = """
+def Java.lrem (a b : JLong) : JResult JLong :=
+  if b.setWidth 32 == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.srem b)
+"""
+jvms = "§6.5 lrem"
+caught_by = "conformance:lrem"
+
+# Long.MIN_VALUE % -1 throws ArithmeticException; the JVMS says the result is 0
+[[mutant]]
+id = "rt-lrem-minneg-throws"
+component = "runtime"
+target = "Java.lrem"
+kind = "replace-def"
+replacement = """
+def Java.lrem (a b : JLong) : JResult JLong :=
+  if b == 0#64 then JResult.throw JExn.arithmeticException
+  else if a == 0x8000000000000000#64 && b == 0xffffffffffffffff#64 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.srem b)
+"""
+jvms = "§6.5 lrem"
+caught_by = "conformance:lrem"
+
+# the divisor is tested at 32 bits whatever its width: a long of 2^32 is not zero but its low 32 bits are
+[[mutant]]
+id = "rt-checkdivisor-low32"
+component = "runtime"
+target = "Java.checkDivisor"
+kind = "replace-def"
+replacement = """
+def Java.checkDivisor {w : Nat} (d : BitVec w) : JResult Unit :=
+  if d.setWidth 32 == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok ()
+"""
+jvms = "§6.5 idiv (check.divisor, ir-spec 3.3)"
+caught_by = "diff:quick (a method that divides by a long of 2^32, in the generator's seed set and the M1 spec fixtures); AchatesProof.Runtime checkDivisor_ne_zero"
+
+# saturating sum: MAX + 1 stays MAX; the JVMS wraps to MIN
+[[mutant]]
+id = "rt-iadd-saturating"
+component = "runtime"
+target = "Java.iadd"
+kind = "replace-def"
+replacement = """
+def Java.iadd (a b : JInt) : JInt := BitVec.ofInt 32 (max (-2147483648) (min 2147483647 (a.toInt + b.toInt)))
+"""
+jvms = "§6.5 iadd"
+caught_by = "conformance:iadd"
+
+# operands swapped: b - a; the JVMS computes value1 - value2
+[[mutant]]
+id = "rt-isub-swapped"
+component = "runtime"
+target = "Java.isub"
+kind = "replace-def"
+replacement = """
+def Java.isub (a b : JInt) : JInt := b - a
+"""
+jvms = "§6.5 isub"
+caught_by = "conformance:isub"
+
+# saturating product: 65536 * 65536 is MAX; the JVMS gives 0
+[[mutant]]
+id = "rt-imul-saturating"
+component = "runtime"
+target = "Java.imul"
+kind = "replace-def"
+replacement = """
+def Java.imul (a b : JInt) : JInt := BitVec.ofInt 32 (max (-2147483648) (min 2147483647 (a.toInt * b.toInt)))
+"""
+jvms = "§6.5 imul"
+caught_by = "conformance:imul"
+
+# -MIN is MAX; the JVMS gives MIN
+[[mutant]]
+id = "rt-ineg-saturating"
+component = "runtime"
+target = "Java.ineg"
+kind = "replace-def"
+replacement = """
+def Java.ineg (a : JInt) : JInt :=
+  if a == 0x80000000#32 then 0x7fffffff#32 else -a
+"""
+jvms = "§6.5 ineg"
+caught_by = "conformance:ineg"
+
+# bitwise complement instead of negation: off by one everywhere
+[[mutant]]
+id = "rt-ineg-complement"
+component = "runtime"
+target = "Java.ineg"
+kind = "replace-def"
+replacement = """
+def Java.ineg (a : JInt) : JInt := ~~~a
+"""
+jvms = "§6.5 ineg"
+caught_by = "conformance:ineg"
+
+# saturating sum
+[[mutant]]
+id = "rt-ladd-saturating"
+component = "runtime"
+target = "Java.ladd"
+kind = "replace-def"
+replacement = """
+def Java.ladd (a b : JLong) : JLong := BitVec.ofInt 64 (max (-9223372036854775808) (min 9223372036854775807 (a.toInt + b.toInt)))
+"""
+jvms = "§6.5 ladd"
+caught_by = "conformance:ladd"
+
+# operands swapped
+[[mutant]]
+id = "rt-lsub-swapped"
+component = "runtime"
+target = "Java.lsub"
+kind = "replace-def"
+replacement = """
+def Java.lsub (a b : JLong) : JLong := b - a
+"""
+jvms = "§6.5 lsub"
+caught_by = "conformance:lsub"
+
+# the product of the low 32 bits, sign-extended: wrong whenever an operand does not fit an int
+[[mutant]]
+id = "rt-lmul-32bit"
+component = "runtime"
+target = "Java.lmul"
+kind = "replace-def"
+replacement = """
+def Java.lmul (a b : JLong) : JLong := BitVec.signExtend 64 (a.setWidth 32 * b.setWidth 32)
+"""
+jvms = "§6.5 lmul"
+caught_by = "conformance:lmul"
+
+# bitwise complement instead of negation
+[[mutant]]
+id = "rt-lneg-complement"
+component = "runtime"
+target = "Java.lneg"
+kind = "replace-def"
+replacement = """
+def Java.lneg (a : JLong) : JLong := ~~~a
+"""
+jvms = "§6.5 lneg"
+caught_by = "conformance:lneg"
+
+# -Long.MIN_VALUE is Long.MAX_VALUE; the JVMS gives MIN
+[[mutant]]
+id = "rt-lneg-saturating"
+component = "runtime"
+target = "Java.lneg"
+kind = "replace-def"
+replacement = """
+def Java.lneg (a : JLong) : JLong :=
+  if a == 0x8000000000000000#64 then 0x7fffffffffffffff#64 else -a
+"""
+jvms = "§6.5 lneg"
+caught_by = "conformance:lneg"
+
+# or instead of and
+[[mutant]]
+id = "rt-iand-as-or"
+component = "runtime"
+target = "Java.iand"
+kind = "replace-def"
+replacement = """
+def Java.iand (a b : JInt) : JInt := a ||| b
+"""
+jvms = "§6.5 iand"
+caught_by = "conformance:iand"
+
+# exclusive or instead of or: differs when a bit is set in both operands
+[[mutant]]
+id = "rt-ior-as-xor"
+component = "runtime"
+target = "Java.ior"
+kind = "replace-def"
+replacement = """
+def Java.ior (a b : JInt) : JInt := a ^^^ b
+"""
+jvms = "§6.5 ior"
+caught_by = "conformance:ior"
+
+# or instead of exclusive or: differs when a bit is set in both operands
+[[mutant]]
+id = "rt-ixor-as-or"
+component = "runtime"
+target = "Java.ixor"
+kind = "replace-def"
+replacement = """
+def Java.ixor (a b : JInt) : JInt := a ||| b
+"""
+jvms = "§6.5 ixor"
+caught_by = "conformance:ixor"
+
+# or instead of and
+[[mutant]]
+id = "rt-land-as-or"
+component = "runtime"
+target = "Java.land"
+kind = "replace-def"
+replacement = """
+def Java.land (a b : JLong) : JLong := a ||| b
+"""
+jvms = "§6.5 land"
+caught_by = "conformance:land"
+
+# exclusive or instead of or
+[[mutant]]
+id = "rt-lor-as-xor"
+component = "runtime"
+target = "Java.lor"
+kind = "replace-def"
+replacement = """
+def Java.lor (a b : JLong) : JLong := a ^^^ b
+"""
+jvms = "§6.5 lor"
+caught_by = "conformance:lor"
+
+# or instead of exclusive or
+[[mutant]]
+id = "rt-lxor-as-or"
+component = "runtime"
+target = "Java.lxor"
+kind = "replace-def"
+replacement = """
+def Java.lxor (a b : JLong) : JLong := a ||| b
+"""
+jvms = "§6.5 lxor"
+caught_by = "conformance:lxor"
+
+# the high 32 bits are cleared: wrong whenever an operand has a high bit set
+[[mutant]]
+id = "rt-land-low32"
+component = "runtime"
+target = "Java.land"
+kind = "replace-def"
+replacement = """
+def Java.land (a b : JLong) : JLong := (a &&& b) &&& 0xffffffff#64
+"""
+jvms = "§6.5 land"
+caught_by = "conformance:land"
+
+# zero extension: the sign extension is missing, every negative int gives a large positive long
+[[mutant]]
+id = "rt-i2l-zero-extend"
+component = "runtime"
+target = "Java.i2l"
+kind = "replace-def"
+replacement = """
+def Java.i2l (a : JInt) : JLong := a.setWidth 64
+"""
+jvms = "§6.5 i2l"
+caught_by = "conformance:i2l"
+
+# the long is clamped to the int range (a sign-aware read) instead of keeping the low 32 bits
+[[mutant]]
+id = "rt-l2i-saturate"
+component = "runtime"
+target = "Java.l2i"
+kind = "replace-def"
+replacement = """
+def Java.l2i (a : JLong) : JInt := BitVec.ofInt 32 (max (-2147483648) (min 2147483647 (a.toInt)))
+"""
+jvms = "§6.5 l2i"
+caught_by = "conformance:l2i"
+
+# the high 32 bits instead of the low 32 bits
+[[mutant]]
+id = "rt-l2i-high-bits"
+component = "runtime"
+target = "Java.l2i"
+kind = "replace-def"
+replacement = """
+def Java.l2i (a : JLong) : JInt := (a >>> 32).setWidth 32
+"""
+jvms = "§6.5 l2i"
+caught_by = "conformance:l2i"
+
+# the low 31 bits, sign-extended from bit 30: wrong when bit 31 and bit 30 differ
+[[mutant]]
+id = "rt-l2i-low31-signext"
+component = "runtime"
+target = "Java.l2i"
+kind = "replace-def"
+replacement = """
+def Java.l2i (a : JLong) : JInt := ((a.setWidth 31).signExtend 32)
+"""
+jvms = "§6.5 l2i"
+caught_by = "conformance:l2i"
+
+# non-zero is true: 2 is true, the low bit says false
+[[mutant]]
+id = "rt-tobool-nonzero"
+component = "runtime"
+target = "Java.toBool"
+kind = "replace-def"
+replacement = """
+def Java.toBool (a : JInt) : Bool := a != 0#32
+"""
+jvms = "§6.5 ireturn (a boolean return keeps the low bit)"
+caught_by = "conformance:toBool"
+
+# true only for 1: 3 and -1 are false, the low bit says true
+[[mutant]]
+id = "rt-tobool-eq-one"
+component = "runtime"
+target = "Java.toBool"
+kind = "replace-def"
+replacement = """
+def Java.toBool (a : JInt) : Bool := a == 1#32
+"""
+jvms = "§6.5 ireturn (a boolean return keeps the low bit)"
+caught_by = "conformance:toBool"
+
+# the sign bit: 1 is false, -1 is true
+[[mutant]]
+id = "rt-tobool-sign"
+component = "runtime"
+target = "Java.toBool"
+kind = "replace-def"
+replacement = """
+def Java.toBool (a : JInt) : Bool := a.msb
+"""
+jvms = "§6.5 ireturn (a boolean return keeps the low bit)"
+caught_by = "conformance:toBool"
+
+# true enters the body as -1, not 1
+[[mutant]]
+id = "rt-ofbool-minus1"
+component = "runtime"
+target = "Java.ofBool"
+kind = "replace-def"
+replacement = """
+def Java.ofBool (b : Bool) : JInt := if b then 0xffffffff#32 else 0#32
+"""
+jvms = "§2.3.4 boolean as int (D10)"
+caught_by = "conformance:ofBool"
+
+# true is 0, false is 1
+[[mutant]]
+id = "rt-ofbool-inverted"
+component = "runtime"
+target = "Java.ofBool"
+kind = "replace-def"
+replacement = """
+def Java.ofBool (b : Bool) : JInt := if b then 0#32 else 1#32
+"""
+jvms = "§2.3.4 boolean as int (D10)"
+caught_by = "conformance:ofBool"
+
+# the class is named java.lang.ArithmeticExeption: every throwing division prints another class
+[[mutant]]
+id = "rt-exn-arith-name"
+component = "runtime"
+target = "JExn.arithmeticException"
+kind = "replace-def"
+replacement = """
+def JExn.arithmeticException : JExn :=
+  JExn.sub "java.lang.ArithmeticExeption" JExn.runtimeException
+"""
+jvms = "§6.5 idiv (ArithmeticException)"
+caught_by = "conformance:idiv"
+
+# the superclass chain skips RuntimeException; `cls` is right, so no conformance case sees it before the catch of M4
+[[mutant]]
+id = "rt-exn-arith-chain"
+component = "runtime"
+target = "JExn.arithmeticException"
+kind = "replace-def"
+replacement = """
+def JExn.arithmeticException : JExn :=
+  JExn.sub "java.lang.ArithmeticException" JExn.exception
+"""
+jvms = "§6.5 idiv (ArithmeticException)"
+caught_by = "proofs:AchatesProof.Runtime (exception chains); not caught by conformance at M1, the outcome carries `cls` only"
+
+# Comparisons (M2-F4; docs/naming.md "Comparisons", decision "M2-T3a"): unsigned, off by one, swapped operands, truncated, lcmp wrong
+
+# unsigned comparison (`<` on a BitVec is unsigned): -1 is not less than 1
+[[mutant]]
+id = "rt-icmplt-unsigned"
+component = "runtime"
+target = "Java.icmplt"
+kind = "replace-def"
+replacement = """
+def Java.icmplt (a b : JInt) : Bool :=
+  a.toNat < b.toNat
+"""
+jvms = "§6.5 if_icmplt (signed)"
+caught_by = "conformance:icmplt"
+
+# unsigned comparison: -1 is not at most 1
+[[mutant]]
+id = "rt-icmple-unsigned"
+component = "runtime"
+target = "Java.icmple"
+kind = "replace-def"
+replacement = """
+def Java.icmple (a b : JInt) : Bool :=
+  a.toNat ≤ b.toNat
+"""
+jvms = "§6.5 if_icmple (signed)"
+caught_by = "conformance:icmple"
+
+# unsigned comparison: -1 is greater than 1
+[[mutant]]
+id = "rt-icmpgt-unsigned"
+component = "runtime"
+target = "Java.icmpgt"
+kind = "replace-def"
+replacement = """
+def Java.icmpgt (a b : JInt) : Bool :=
+  a.toNat > b.toNat
+"""
+jvms = "§6.5 if_icmpgt (signed)"
+caught_by = "conformance:icmpgt"
+
+# unsigned comparison: MIN is at least MAX
+[[mutant]]
+id = "rt-icmpge-unsigned"
+component = "runtime"
+target = "Java.icmpge"
+kind = "replace-def"
+replacement = """
+def Java.icmpge (a b : JInt) : Bool :=
+  a.toNat ≥ b.toNat
+"""
+jvms = "§6.5 if_icmpge (signed)"
+caught_by = "conformance:icmpge"
+
+# off by one: `<` made `≤`; equal operands say true
+[[mutant]]
+id = "rt-icmplt-nonstrict"
+component = "runtime"
+target = "Java.icmplt"
+kind = "replace-def"
+replacement = """
+def Java.icmplt (a b : JInt) : Bool :=
+  a.sle b
+"""
+jvms = "§6.5 if_icmplt"
+caught_by = "conformance:icmplt"
+
+# off by one: `≤` made `<`; equal operands say false
+[[mutant]]
+id = "rt-icmple-strict"
+component = "runtime"
+target = "Java.icmple"
+kind = "replace-def"
+replacement = """
+def Java.icmple (a b : JInt) : Bool :=
+  a.slt b
+"""
+jvms = "§6.5 if_icmple"
+caught_by = "conformance:icmple"
+
+# off by one: `>` made `≥`; equal operands say true
+[[mutant]]
+id = "rt-icmpgt-nonstrict"
+component = "runtime"
+target = "Java.icmpgt"
+kind = "replace-def"
+replacement = """
+def Java.icmpgt (a b : JInt) : Bool :=
+  b.sle a
+"""
+jvms = "§6.5 if_icmpgt"
+caught_by = "conformance:icmpgt"
+
+# off by one: `≥` made `>`; equal operands say false
+[[mutant]]
+id = "rt-icmpge-strict"
+component = "runtime"
+target = "Java.icmpge"
+kind = "replace-def"
+replacement = """
+def Java.icmpge (a b : JInt) : Bool :=
+  b.slt a
+"""
+jvms = "§6.5 if_icmpge"
+caught_by = "conformance:icmpge"
+
+# operands exchanged: `a < b` becomes `a > b`
+[[mutant]]
+id = "rt-icmplt-swapped"
+component = "runtime"
+target = "Java.icmplt"
+kind = "replace-def"
+replacement = """
+def Java.icmplt (a b : JInt) : Bool :=
+  b.slt a
+"""
+jvms = "§6.5 if_icmplt (value1 is the first operand)"
+caught_by = "conformance:icmplt"
+
+# operands exchanged: `a ≥ b` becomes `a ≤ b`
+[[mutant]]
+id = "rt-icmpge-swapped"
+component = "runtime"
+target = "Java.icmpge"
+kind = "replace-def"
+replacement = """
+def Java.icmpge (a b : JInt) : Bool :=
+  a.sle b
+"""
+jvms = "§6.5 if_icmpge (value1 is the first operand)"
+caught_by = "conformance:icmpge"
+
+# only the low 16 bits compared: 0 and 65536 are equal
+[[mutant]]
+id = "rt-icmpeq-low16"
+component = "runtime"
+target = "Java.icmpeq"
+kind = "replace-def"
+replacement = """
+def Java.icmpeq (a b : JInt) : Bool :=
+  (a &&& 65535#32) == (b &&& 65535#32)
+"""
+jvms = "§6.5 if_icmpeq"
+caught_by = "conformance:icmpeq"
+
+# only the low 16 bits compared: 0 and 65536 are not different
+[[mutant]]
+id = "rt-icmpne-low16"
+component = "runtime"
+target = "Java.icmpne"
+kind = "replace-def"
+replacement = """
+def Java.icmpne (a b : JInt) : Bool :=
+  (a &&& 65535#32) != (b &&& 65535#32)
+"""
+jvms = "§6.5 if_icmpne"
+caught_by = "conformance:icmpne"
+
+# `==` computed as `≤`: a smaller first operand says true
+[[mutant]]
+id = "rt-icmpeq-as-le"
+component = "runtime"
+target = "Java.icmpeq"
+kind = "replace-def"
+replacement = """
+def Java.icmpeq (a b : JInt) : Bool :=
+  a.sle b
+"""
+jvms = "§6.5 if_icmpeq"
+caught_by = "conformance:icmpeq"
+
+# `≠` computed as `<`: a greater first operand says false
+[[mutant]]
+id = "rt-icmpne-as-lt"
+component = "runtime"
+target = "Java.icmpne"
+kind = "replace-def"
+replacement = """
+def Java.icmpne (a b : JInt) : Bool :=
+  a.slt b
+"""
+jvms = "§6.5 if_icmpne"
+caught_by = "conformance:icmpne"
+
+# unsigned order: -1 compares above 1
+[[mutant]]
+id = "rt-lcmp-unsigned"
+component = "runtime"
+target = "Java.lcmp"
+kind = "replace-def"
+replacement = """
+def Java.lcmp (a b : JLong) : JInt :=
+  if b.toNat < a.toNat then 1#32 else if a = b then 0#32 else -1#32
+"""
+jvms = "§6.5 lcmp (signed)"
+caught_by = "conformance:lcmp"
+
+# sign inverted: 1 when value1 < value2, -1 when greater
+[[mutant]]
+id = "rt-lcmp-inverted"
+component = "runtime"
+target = "Java.lcmp"
+kind = "replace-def"
+replacement = """
+def Java.lcmp (a b : JLong) : JInt :=
+  if a.slt b then 1#32 else if a = b then 0#32 else -1#32
+"""
+jvms = "§6.5 lcmp"
+caught_by = "conformance:lcmp"
+
+# only the low 32 bits compared: 2^32 and 0 are equal
+[[mutant]]
+id = "rt-lcmp-low32"
+component = "runtime"
+target = "Java.lcmp"
+kind = "replace-def"
+replacement = """
+def Java.lcmp (a b : JLong) : JInt :=
+  if (a.truncate 32).slt (b.truncate 32) then -1#32 else if a.truncate 32 = b.truncate 32 then 0#32 else 1#32
+"""
+jvms = "§6.5 lcmp (the whole 64 bits)"
+caught_by = "conformance:lcmp"
+
+# no zero result: equal operands give 1
+[[mutant]]
+id = "rt-lcmp-equal-is-1"
+component = "runtime"
+target = "Java.lcmp"
+kind = "replace-def"
+replacement = """
+def Java.lcmp (a b : JLong) : JInt :=
+  if a.slt b then -1#32 else 1#32
+"""
+jvms = "§6.5 lcmp"
+caught_by = "conformance:lcmp"
+
+# no zero result: equal operands give -1
+[[mutant]]
+id = "rt-lcmp-equal-is-neg1"
+component = "runtime"
+target = "Java.lcmp"
+kind = "replace-def"
+replacement = """
+def Java.lcmp (a b : JLong) : JInt :=
+  if b.slt a then 1#32 else -1#32
+"""
+jvms = "§6.5 lcmp"
+caught_by = "conformance:lcmp"
+
+# the difference cut to 32 bits instead of a three-valued result: 2 for 5 against 3
+[[mutant]]
+id = "rt-lcmp-difference"
+component = "runtime"
+target = "Java.lcmp"
+kind = "replace-def"
+replacement = """
+def Java.lcmp (a b : JLong) : JInt :=
+  (a - b).truncate 32
+"""
+jvms = "§6.5 lcmp"
+caught_by = "conformance:lcmp"
+
+# Rewrite mutants (M2-F4; kinds and names: plan/M2-tasks.md M2-T11, matching: docs/notes/mutation.md). Each is caught by `diff:smoke`,
+# then `diff:quick`. The fixtures named are the ones whose method has a place for the rewrite, read off the sources
+# (docs/ir-spec.md for the shape of the IR); a rewrite that finds no place in the run is "not applicable", a gap in the fixtures.
+
+# a `break` of an inner loop (not the first of its loop) leaves the loop around it instead. The fixture with a place is
+# NestedLoopsTwoBreaks (M2-F7, decision "M2-plan2" item 4): an inner loop with two `break`s of its own, and a statement after it
+[[mutant]]
+id = "ir-break-outer"
+component = "structure"
+kind = "ir-rewrite"
+rewrite = "break-outer"
+jvms = "§6.5 goto (a break is a jump to the end of the loop it names)"
+caught_by = "diff:smoke, then diff:quick; NestedLoopsTwoBreaks.twoBreaksFor (the second break of the inner for, `i + j == 7`, leaves the outer loop, so `s += 100` and the later turns are lost), NestedLoopsTwoBreaks.twoBreaksWhile, NestedLoopsTwoBreaks.threeLevels (the innermost loop has two breaks and two loops around it)"
+
+# a `continue` becomes a `break` of the same loop: the loop ends at the first skipped turn
+[[mutant]]
+id = "ir-continue-as-break"
+component = "structure"
+kind = "ir-rewrite"
+rewrite = "continue-as-break"
+jvms = "§6.5 goto (a continue is a jump to the update or the test)"
+caught_by = "diff:smoke, then diff:quick; ForBreakContinue.sumSkipBreak (the continue on i % 3 == 0 ends the loop at i = 0), SwitchContinueInLoop.skipCases, LabeledContinue"
+
+# an `if` loses its else: the code of the else arm never runs
+[[mutant]]
+id = "ir-drop-else"
+component = "structure"
+kind = "ir-rewrite"
+rewrite = "drop-else"
+jvms = "§6.5 if<cond> (the fall-through arm and the jump arm)"
+caught_by = "diff:smoke, then diff:quick; TernaryInt (each ternary is an if with two arms), NestingElseIfChain.thresholds"
+
+# the two arms of an `if` exchanged with the condition kept: each input takes the other arm
+[[mutant]]
+id = "ir-swap-arms"
+component = "structure"
+kind = "ir-rewrite"
+rewrite = "swap-arms"
+jvms = "§6.5 if<cond> (the fall-through arm and the jump arm)"
+caught_by = "diff:smoke, then diff:quick; TernaryInt, NestingElseIfChain.thresholds"
+
+# a strict comparison becomes non-strict and the reverse: an off-by-one on every boundary
+[[mutant]]
+id = "ir-cmp-strict"
+component = "structure"
+kind = "ir-rewrite"
+rewrite = "cmp-strict"
+jvms = "§6.5 if_icmp<cond>"
+caught_by = "diff:smoke, then diff:quick; ForBreakContinue.sumSkipBreak (i > stop becomes i >= stop; the loop test i < n becomes i <= n), LoopZeroIter.whileZero (n = 0 and the turn at i = n)"
+
+# a break out of a switch ends the enclosing loop instead of falling out to the code after the switch
+[[mutant]]
+id = "ir-fallthrough-break"
+component = "structure"
+kind = "ir-rewrite"
+rewrite = "fallthrough-break"
+jvms = "§6.5 tableswitch, lookupswitch; §6.5 goto"
+caught_by = "diff:smoke, then diff:quick; NestedLoopsTwoBreaks.switchThenRead and NestedLoopsTwoBreaks.whileSwitchThenRead (a switch in a loop whose arms end in `break`, and `s += t * (i + 1)` after it reads what the arm wrote), SwitchBreakInLoop.loopSwitch (the break of case 0 ends the loop, `s += 3` and later turns are lost), SwitchBreakInLoop.fixedLoop, SwitchDense"
+
+# the exit tags of a loop with two exits are exchanged where the loop is called: the normal exit runs the arm of the break
+[[mutant]]
+id = "lean-exit-tag-swap"
+component = "emit"
+kind = "lean-rewrite"
+rewrite = "exit-tag-swap"
+jvms = "§6.5 goto (which exit of a loop was taken)"
+caught_by = "diff:smoke, then diff:quick; ForBreakContinue.firstMultiple (a loop with a break and the test), ReturnInNestedLoops.findFirst (a return from inside the loops and the fall-out), LabeledBreak.firstProduct"
+
+# two components of the same type in a loop function's result exchanged: the caller reads the values in the wrong order
+[[mutant]]
+id = "lean-tuple-swap"
+component = "emit"
+kind = "lean-rewrite"
+rewrite = "tuple-swap"
+jvms = "§2.6 local variables (the values a loop leaves in its locals)"
+caught_by = "diff:smoke, then diff:quick; NestedLoopsTwoBreaks.twoInts, twoIntsParam (two int locals the loop changes, read as `a * 3 - b` and `a * 5 - b`), NestedLoopsTwoBreaks.twoLongs, twoLongsParam (the same with two long locals), LabeledBreak.whileOuter (s and i are both int and both read after the loop), ForMultiVar.mixedSteps, ForMultiVar.converge"
+
+# Array and narrow-type mutants (M3-F4). Written from docs/naming.md ("Arrays (M3)", "Conversions", "At the boundary of a narrow type"),
+# docs/ir-spec.md and the JVMS; each replacement was compiled, renamed, in a scratch file that imports AchatesExec. A runtime operation is a
+# `sealed def`; the runner keeps the keyword (M3-T17), the text here stays `def Java.<f> …`. The plumbing `JArray.storeElem` and `JArray.filled`
+# is used where a store or an allocation is not the point of the mutant. Conformance is `smoke` then `quick`, as for M1.
+
+# baload: the byte is zero-extended, so -1 reads as 255 and -128 as 128 (a missing sign extension)
+[[mutant]]
+id = "rt-baload-zeroext"
+component = "runtime"
+target = "Java.baload"
+kind = "replace-def"
+replacement = """
+def Java.baload (a : JArrayRef JByte) (i : JInt) : JResult JInt :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat < arr.val.length then .ok (BitVec.ofNat 32 (arr.val[i.toNat]!).toNat)
+    else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 baload (the byte is sign-extended to an int)"
+caught_by = "conformance:baload"
+
+# saload: the short is zero-extended, so -1 reads as 65535
+[[mutant]]
+id = "rt-saload-zeroext"
+component = "runtime"
+target = "Java.saload"
+kind = "replace-def"
+replacement = """
+def Java.saload (a : JArrayRef JShort) (i : JInt) : JResult JInt :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat < arr.val.length then .ok (BitVec.ofNat 32 (arr.val[i.toNat]!).toNat)
+    else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 saload (the short is sign-extended to an int)"
+caught_by = "conformance:saload"
+
+# caload: the char is sign-extended, so '￿' reads as -1 (the other way round: a char is zero-extended)
+[[mutant]]
+id = "rt-caload-signext"
+component = "runtime"
+target = "Java.caload"
+kind = "replace-def"
+replacement = """
+def Java.caload (a : JArrayRef JChar) (i : JInt) : JResult JInt :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat < arr.val.length then .ok (BitVec.signExtend 32 (arr.val[i.toNat]!))
+    else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 caload (the char is zero-extended to an int)"
+caught_by = "conformance:caload"
+
+# a byte parameter enters the body zero-extended: -1 becomes 255
+[[mutant]]
+id = "rt-ofbyte-zeroext"
+component = "runtime"
+target = "Java.ofByte"
+kind = "replace-def"
+replacement = """
+def Java.ofByte (b : JByte) : JInt := BitVec.ofNat 32 b.toNat
+"""
+jvms = "§2.11.1 (a byte parameter is an int of the same value), §6.5 i2b"
+caught_by = "conformance:ofByte"
+
+# i2b keeps the low 8 bits and does not extend: 128..255 stay, a negative byte reads as 255 or less
+[[mutant]]
+id = "rt-i2b-zeroext"
+component = "runtime"
+target = "Java.i2b"
+kind = "replace-def"
+replacement = """
+def Java.i2b (a : JInt) : JInt := a &&& 255#32
+"""
+jvms = "§6.5 i2b (truncate to a byte, then sign-extend)"
+caught_by = "conformance:i2b"
+
+# i2s keeps the low 16 bits and does not extend
+[[mutant]]
+id = "rt-i2s-zeroext"
+component = "runtime"
+target = "Java.i2s"
+kind = "replace-def"
+replacement = """
+def Java.i2s (a : JInt) : JInt := a &&& 65535#32
+"""
+jvms = "§6.5 i2s (truncate to a short, then sign-extend)"
+caught_by = "conformance:i2s"
+
+# i2c sign-extends: a char above 0x7fff becomes negative
+[[mutant]]
+id = "rt-i2c-signext"
+component = "runtime"
+target = "Java.i2c"
+kind = "replace-def"
+replacement = """
+def Java.i2c (a : JInt) : JInt := (a <<< 16).sshiftRight 16
+"""
+jvms = "§6.5 i2c (truncate to a char, then zero-extend)"
+caught_by = "conformance:i2c"
+
+# zastore: a non-zero value stores true; the JVM stores `v & 1`, so 2 stores false
+[[mutant]]
+id = "rt-zastore-nonzero"
+component = "runtime"
+target = "Java.zastore"
+kind = "replace-def"
+replacement = """
+def Java.zastore (a : JArrayRef Bool) (i : JInt) (v : JInt) : JResult (JArray Bool) :=
+  JArray.storeElem a i (v != 0#32)
+"""
+jvms = "§6.5 bastore (a boolean array stores value AND 1)"
+caught_by = "conformance:zastore"
+
+# bastore: the value is masked to 7 bits before it is stored, so a byte of 128..255 (or negative) loses its top bit
+[[mutant]]
+id = "rt-bastore-mask7"
+component = "runtime"
+target = "Java.bastore"
+kind = "replace-def"
+replacement = """
+def Java.bastore (a : JArrayRef JByte) (i : JInt) (v : JInt) : JResult (JArray JByte) :=
+  JArray.storeElem a i (BitVec.ofNat 8 (v &&& 127#32).toNat)
+"""
+jvms = "§6.5 bastore (the low 8 bits of the value are stored)"
+caught_by = "conformance:bastore"
+
+# iaload: the index test is `≤`, so the index `length` reads a default 0 instead of throwing
+[[mutant]]
+id = "rt-iaload-index-le"
+component = "runtime"
+target = "Java.iaload"
+kind = "replace-def"
+replacement = """
+def Java.iaload (a : JArrayRef JInt) (i : JInt) : JResult JInt :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat ≤ arr.val.length then .ok (arr.val[i.toNat]!)
+    else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iaload (index not within the bounds: ArrayIndexOutOfBoundsException)"
+caught_by = "conformance:iaload"
+
+# iaload: a null array reads 0 instead of throwing NullPointerException
+[[mutant]]
+id = "rt-iaload-null-zero"
+component = "runtime"
+target = "Java.iaload"
+kind = "replace-def"
+replacement = """
+def Java.iaload (a : JArrayRef JInt) (i : JInt) : JResult JInt :=
+  match a with
+  | none => .ok 0#32
+  | some arr =>
+    if i.toNat < arr.val.length then .ok (arr.val[i.toNat]!)
+    else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iaload (arrayref is null: NullPointerException)"
+caught_by = "conformance:iaload"
+
+# iaload: the order of the tests is reversed for a null array with a negative index: ArrayIndexOutOfBoundsException instead of NullPointerException
+[[mutant]]
+id = "rt-iaload-index-first"
+component = "runtime"
+target = "Java.iaload"
+kind = "replace-def"
+replacement = """
+def Java.iaload (a : JArrayRef JInt) (i : JInt) : JResult JInt :=
+  match a with
+  | none => if i.toInt < 0 then .throw JExn.arrayIndexOutOfBoundsException else .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat < arr.val.length then .ok (arr.val[i.toNat]!)
+    else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iaload (the null test comes before the bounds test)"
+caught_by = "conformance:iaload"
+
+# iastore: the store is lost, the array comes back as it was
+[[mutant]]
+id = "rt-iastore-lost"
+component = "runtime"
+target = "Java.iastore"
+kind = "replace-def"
+replacement = """
+def Java.iastore (a : JArrayRef JInt) (i : JInt) (_v : JInt) : JResult (JArray JInt) :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat < arr.val.length then .ok arr
+    else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iastore (the value is stored at the index)"
+caught_by = "conformance:iastore"
+
+# arraylength: a null array has length 0 instead of throwing NullPointerException
+[[mutant]]
+id = "rt-arraylength-null-zero"
+component = "runtime"
+target = "Java.arraylength"
+kind = "replace-def"
+replacement = """
+def Java.arraylength {α : Type} (a : JArrayRef α) : JResult JInt :=
+  match a with
+  | none => .ok 0#32
+  | some arr => .ok (BitVec.ofNat 32 arr.val.length)
+"""
+jvms = "§6.5 arraylength (arrayref is null: NullPointerException)"
+caught_by = "conformance:arraylength"
+
+# newarray: a negative count makes an empty array instead of throwing NegativeArraySizeException
+[[mutant]]
+id = "rt-newarrayi-neg-empty"
+component = "runtime"
+target = "Java.newarrayI"
+kind = "replace-def"
+replacement = """
+def Java.newarrayI (n : JInt) : JResult (JArray JInt) :=
+  if n.toInt < 0 then .ok (JArray.filled 0 0#32) else .ok (JArray.filled n.toNat 0#32)
+"""
+jvms = "§6.5 newarray (count less than zero: NegativeArraySizeException)"
+caught_by = "conformance:newarrayI"
+
+# newarray: a negative count throws the wrong class
+[[mutant]]
+id = "rt-newarrayi-neg-class"
+component = "runtime"
+target = "Java.newarrayI"
+kind = "replace-def"
+replacement = """
+def Java.newarrayI (n : JInt) : JResult (JArray JInt) :=
+  if n.toInt < 0 then .throw JExn.arrayIndexOutOfBoundsException else .ok (JArray.filled n.toNat 0#32)
+"""
+jvms = "§6.5 newarray (count less than zero: NegativeArraySizeException)"
+caught_by = "conformance:newarrayI"
+
+# newarray of boolean: the elements start true; Java's default value is false
+[[mutant]]
+id = "rt-newarrayz-fill-true"
+component = "runtime"
+target = "Java.newarrayZ"
+kind = "replace-def"
+replacement = """
+def Java.newarrayZ (n : JInt) : JResult (JArray Bool) :=
+  if n.toInt < 0 then .throw JExn.negativeArraySizeException else .ok (JArray.filled n.toNat true)
+"""
+jvms = "§6.5 newarray (each element is initialized to the default value of the type: false)"
+caught_by = "conformance:newarrayZ"
+
+# check.index dropped: the step checks nothing. Each load and store keeps its own tests ("Each operation is exact by itself", docs/naming.md),
+# so no outcome of a method changes, and neither conformance nor the differential can see it; the statements of `AchatesProof.Array`
+# (`checkIndex_ok_iff`, and `iaload_throw_iff` and its 13 siblings: the load throws exactly when `checkIndex` does) are what the check is for
+[[mutant]]
+id = "rt-checkindex-dropped"
+component = "runtime"
+target = "Java.checkIndex"
+kind = "replace-def"
+replacement = """
+def Java.checkIndex {α : Type} (_a : JArrayRef α) (_i : JInt) : JResult Unit := .ok ()
+"""
+jvms = "§6.5 iaload (the null and bounds tests of every array load and store; the IR's check.index)"
+caught_by = "proofs:AchatesProof.Array"
+
+# check.index: the test is `≤`, so the index `length` passes the check (the load after it still throws)
+[[mutant]]
+id = "rt-checkindex-le"
+component = "runtime"
+target = "Java.checkIndex"
+kind = "replace-def"
+replacement = """
+def Java.checkIndex {α : Type} (a : JArrayRef α) (i : JInt) : JResult Unit :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat ≤ arr.val.length then .ok () else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iaload (index not within the bounds of the array)"
+caught_by = "proofs:AchatesProof.Array"
+
+# check.index: a null array passes; the load after it still throws NullPointerException
+[[mutant]]
+id = "rt-checkindex-null-ok"
+component = "runtime"
+target = "Java.checkIndex"
+kind = "replace-def"
+replacement = """
+def Java.checkIndex {α : Type} (a : JArrayRef α) (i : JInt) : JResult Unit :=
+  match a with
+  | none => .ok ()
+  | some arr =>
+    if i.toNat < arr.val.length then .ok () else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iaload (arrayref is null: NullPointerException)"
+caught_by = "proofs:AchatesProof.Array"
+
+# check.index: the index is read as signed, so a negative index is below the length and passes (the load after it still throws)
+[[mutant]]
+id = "rt-checkindex-signed"
+component = "runtime"
+target = "Java.checkIndex"
+kind = "replace-def"
+replacement = """
+def Java.checkIndex {α : Type} (a : JArrayRef α) (i : JInt) : JResult Unit :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toInt < arr.val.length then .ok () else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iaload (index not within the bounds of the array: a negative index is out of bounds)"
+caught_by = "proofs:AchatesProof.Array"
+
+# check.index: the last element is out of bounds. Here the outcome changes: a method that reads or writes `a[a.length - 1]` throws,
+# so the differential sees it as well as the proofs
+[[mutant]]
+id = "rt-checkindex-last-out"
+component = "runtime"
+target = "Java.checkIndex"
+kind = "replace-def"
+replacement = """
+def Java.checkIndex {α : Type} (a : JArrayRef α) (i : JInt) : JResult Unit :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some arr =>
+    if i.toNat + 1 < arr.val.length then .ok () else .throw JExn.arrayIndexOutOfBoundsException
+"""
+jvms = "§6.5 iaload (index not within the bounds of the array: length - 1 is within)"
+caught_by = "diff:smoke, then diff:quick; proofs:AchatesProof.Array; ArrInt.load, ArrInt.store, ArrInt.sum (the last element of a non-empty array), ArrPrefixSum.difference (starts at a.length - 1)"
+
+# ---- java-patch entries (M3-T18; decision "M3-mutkinds"): a bug in a trusted Java component, planted as a patch of its sources.
+# Written from docs/ir-spec.md and docs/ownership.md. `bug` says what the component does instead, `spec` is the section or rule it is written from.
+# The suites are diff:<profile> and evidence:all; the fixtures named are array fixtures, so each entry is "not applicable" until the seven pipeline tasks lift them.
+
+# the lifter does not write check.index before an array load or store: the statement list of iaload, laload, baload, caload, saload, aaload
+# and of the six stores is check.nonnull then the access, with no index check between. The document breaks V-IDX-1, so the validator
+# (an error on the part) or the evidence step (a part that was an ACCEPT is not one) is what shows it; the model of no method changes.
+[[mutant]]
+id = "lift-drop-check-index"
+component = "lift"
+kind = "java-patch"
+bug = "For an array load (L23) or store (L24) the lifter writes check.nonnull and the access but no check.index, so the index is never tested against the length in the document."
+spec = "docs/ir-spec.md L23, L24, V-IDX-1 (section 10)"
+jvms = "§6.5 iaload, iastore (index not within the bounds of the array)"
+caught_by = "diff:smoke, then diff:quick; evidence:all; ArrInt.load, ArrInt.store, ArrInt.storeLoad, ArrInt.sum, ArrInt.swap, ArrNested.get, ArrNested.set (a load or a store each), ArrByte, ArrChar, ArrShort, ArrBoolean, ArrLong (the narrow and wide element types), ArrPrefixSum"
+
+# the same on stores alone: a store keeps no index check, a load keeps its own. Methods that only read an array lift as before.
+[[mutant]]
+id = "lift-drop-check-index-store"
+component = "lift"
+kind = "java-patch"
+bug = "For an array store (L24) the lifter writes check.nonnull and the store but no check.index; array loads (L23) keep theirs."
+spec = "docs/ir-spec.md L24, V-IDX-1 (section 10)"
+jvms = "§6.5 iastore, bastore, castore, sastore, lastore, aastore (index not within the bounds of the array)"
+caught_by = "diff:smoke, then diff:quick; evidence:all; ArrInt.store, ArrInt.storeLoad, ArrInt.swap, ArrNested.set, ArrNested.fillAll, ArrPrefixSum (a method with a store)"
+
+# the rule params-borrowed switched off for stores: a reference rooted at a parameter (the parameter, a row read from it, a local bound
+# to either) is accepted when stored into a slot. The fresh-allocations rule is kept. The checker then writes an ordinary manifest for
+# m[0] = m[1], and the monitor sees one row in two slots.
+[[mutant]]
+id = "own-off-alias-store-params-borrowed"
+component = "own"
+kind = "java-patch"
+bug = "The checker accepts a store into a slot of an array whose value is a reference rooted at a parameter (a parameter, a row read from one, or a local bound to either), where docs/ownership.md rule params-borrowed rejects it with ALIAS_STORE; the fresh-allocations cases still reject."
+spec = "docs/ownership.md section 6, rule: params-borrowed (ALIAS_STORE); section 11 example 2"
+caught_by = "evidence:all (the header REJECT ALIAS_STORE against an ACCEPT); diff:smoke, then diff:quick (a heap violation: the monitor sees m[0] and m[1], or m[0] and a, as one object after the call); OwnStoreRowAlias (rowAlias, rowAliasLocal), OwnStoreParamIntoNested (storeParam)"
+
+# the rule fresh-allocations switched off: a fresh array moved a second time, a part of a fresh array stored, a fresh array stored
+# after it was moved are accepted. The first move of a whole fresh array is still the move. params-borrowed is kept for the
+# parameters' own references (m[0] = m[1]).
+[[mutant]]
+id = "own-off-alias-store-fresh-allocations"
+component = "own"
+kind = "java-patch"
+bug = "The checker accepts a second store of a fresh array that was already moved into a slot, and a store of a part of a fresh array, where docs/ownership.md rule fresh-allocations rejects them with ALIAS_STORE; a reference rooted at a parameter as it was passed in still rejects."
+spec = "docs/ownership.md section 6, rule: fresh-allocations (ALIAS_STORE); section 11 example 3"
+caught_by = "evidence:all (the header REJECT ALIAS_STORE against an ACCEPT); diff:smoke, then diff:quick (a heap violation: the sharing shows after the call); OwnMoveRowTwice (moveTwice), OwnMoveIntoTwoRows (moveBoth), OwnMovePartOfFresh (partOfFresh, which returns g so that both places stay reachable)"
+
+# ---- M4-F4 java-patch entries (decision "M3-mutkinds"): the checker's call-site rule and summaries, and the emitter's `this` component.
+# Written from docs/ownership.md (sections 5.1, 6, 8, 11) and docs/naming.md ("Objects, calls and exceptions (M4)", "The result of a method"), no component's code.
+# The fixtures named are M4 fixtures: until the pipeline tasks lift objects and calls each entry is "not applicable", a gap that M4-T9a closes by running them.
+# A rejected part that the bug accepts is shown by evidence:all (the header's REJECT against an ACCEPT) and by diff (the monitor sees the sharing, or the model and the JVM
+# differ). A wrong accept of an ACCEPT part shows only in diff, as a mismatch of the values or of the heap after the call.
+
+# rule 3 of the call-site rule (the independence of arguments) is not applied: neither 3a nor 3b. Every call with two arguments whose paths may overlap is judged by rules 1, 2, 4 to 7 only.
+[[mutant]]
+id = "own-off-alias-args"
+component = "own"
+kind = "java-patch"
+bug = "The checker does not apply rule 3 of section 5.1 at a call site: arguments whose paths may overlap are accepted whatever the callee writes and reads, where docs/ownership.md rejects them with ALIAS_ARGS; the callee's effects (rule 4) are still added to the caller's summary."
+spec = "docs/ownership.md section 5.1, call sites rule 3 (a) and (b); section 6, rule: call-sites (ALIAS_ARGS); section 11 (callCopySame, sameRow, callWrapSame, callEvenSame)"
+jvms = "§6.5 invokevirtual, invokestatic (the arguments are references, and two of them can be one object)"
+caught_by = "evidence:all (the header REJECT ALIAS_ARGS against an ACCEPT); diff:smoke, then diff:quick (the monitor sees one object under two parameters of a call that writes it, or the model's write-back differs from the JVM's); OwnArgsSelf (twice, doubleIt), OwnArgsSameArray (copySame, selfCopy), OwnArgsSameRow (sameRow, sameRowVar), OwnArgsInterior (both, interiorBoth), OwnSummaryTransitive (callWrapSame), OwnSummaryMutualWrite (callEvenSame), ObjectMethodCalls (selfAdd), RecursionArray (selfCopyRec)"
+
+# only rule 3a is off: rule 3b (both arguments are written and may overlap) stays. The places 3a alone rejects are a callee that writes through one parameter what it reads through another that it does not write.
+[[mutant]]
+id = "own-off-alias-args-write-read"
+component = "own"
+kind = "java-patch"
+bug = "The checker does not apply rule 3 (a) of section 5.1: a call whose callee writes, through one argument, a place that it reaches through another argument is accepted when the callee does not also write that other argument; rule 3 (b) still rejects two written arguments that may overlap."
+spec = "docs/ownership.md section 5.1, call sites rule 3 (a); section 6, rule: call-sites (ALIAS_ARGS); section 11 (callCopySame)"
+caught_by = "evidence:all (the header REJECT ALIAS_ARGS against an ACCEPT); diff:smoke, then diff:quick; OwnArgsSelf (twice, doubleIt: add writes this.w[*] and reads o.w[*], and only the receiver is written), OwnArgsSameArray (copySame, selfCopy: copy writes a and reads b), OwnSummaryTransitive (callWrapSame), OwnSummaryMutualWrite (callEvenSame), ObjectMethodCalls (selfAdd), RecursionArray (selfCopyRec); not OwnArgsInterior, whose two writes (.x and the array) are different places and which only rule 3 (b) rejects"
+
+# only rule 3b is off: two written arguments whose paths overlap (one inside the other) are accepted when no place that the callee writes is a place that it reads through the other.
+[[mutant]]
+id = "own-off-alias-args-both-written"
+component = "own"
+kind = "java-patch"
+bug = "The checker does not apply rule 3 (b) of section 5.1: a call whose callee writes two arguments that may overlap (an object and its own array) is accepted when rule 3 (a) does not fire, where docs/ownership.md rejects it with ALIAS_ARGS because the model hands back both trees and one write-back could put a stale copy of the shared part over the other."
+spec = "docs/ownership.md section 5.1, call sites rule 3 (b); section 6, rule: call-sites (ALIAS_ARGS); section 11 (the writeBoth example: rule 3a holds, rule 3b rejects)"
+caught_by = "evidence:all (the header REJECT ALIAS_ARGS against an ACCEPT); diff:smoke, then diff:quick (the second write-back puts the array back as it was before the callee's write); OwnArgsInterior (both, interiorBoth: writeBoth(b, b.w) writes b.x and the array b.w, whose places differ, so only rule 3 (b) rejects it); the places where rule 3 (a) also fires do not show this entry"
+
+# two index steps that are different variables are taken as different places: `swap(m[i], m[j])` is accepted though i may equal j.
+[[mutant]]
+id = "own-alias-args-index-vars-distinct"
+component = "own"
+kind = "java-patch"
+bug = "When the checker asks whether two argument paths may overlap, it takes an index step on one local variable and an index step on another local variable as different places; docs/ownership.md (section 4, Covering) says that a step may equal the other unless they are the same constant or the same variable with the same value, so m[i] and m[j] may overlap."
+spec = "docs/ownership.md section 4, Covering ('each step of one may equal the same step of the other'); section 5.1, call sites rule 3; section 11 (sameRowVar)"
+caught_by = "evidence:all (the header REJECT ALIAS_ARGS against an ACCEPT); diff:smoke, then diff:quick (a generated input with i = j makes the callee write one row through both names); OwnArgsSameRow (sameRowVar: swap(m[i], m[j]); rowsDiffer, swap(m[0], m[1]), stays an ACCEPT)"
+
+# the receiver is not one of the arguments the independence rule looks at: `x.add(x)` and `this.add(this)` are accepted.
+[[mutant]]
+id = "own-alias-args-receiver-skipped"
+component = "own"
+kind = "java-patch"
+bug = "The checker leaves the receiver (position 0) out of the set of arguments whose independence rule 3 of section 5.1 judges: a call of an instance method with the receiver also passed as an argument, or with an argument inside the receiver's tree, is accepted where docs/ownership.md rejects it with ALIAS_ARGS (PLAN §7: `x.add(x)` when `add` writes `this`); two static arguments are still judged."
+spec = "docs/ownership.md section 5.1, call sites ('the arguments e0 ... en (the receiver first)') and rule 3; section 6, rule: call-sites (ALIAS_ARGS); PLAN §7"
+caught_by = "evidence:all (the header REJECT ALIAS_ARGS against an ACCEPT); diff:smoke, then diff:quick (the monitor sees the receiver and the argument as one object at a call that writes it); OwnArgsSelf (twice: this.add(this, i); doubleIt: x.add(x, i)), ObjectMethodCalls (selfAdd: addInto(this.w, i) reads this.w through the receiver and writes the array); the static cases (OwnArgsSameArray, OwnArgsSameRow) stay rejected"
+
+# too strict, as the entries above are too lax: an overlap is rejected even when the callee only reads both arguments.
+[[mutant]]
+id = "own-alias-args-read-only-rejected"
+component = "own"
+kind = "java-patch"
+bug = "The checker rejects with ALIAS_ARGS a call whose arguments may overlap whenever the callee reaches both of them, with no regard to what it writes (rule 3 without its reading of W); docs/ownership.md accepts two arguments that overlap when the callee only reads them (`x.dot(x)`), and when the places that it writes and reads through them differ."
+spec = "docs/ownership.md section 5.1, call sites rule 3 ('So two arguments that overlap are fine when the callee only reads them'); section 6, rule: call-sites"
+caught_by = "evidence:all (a part whose header is ACCEPT is rejected: the verdict differs); OwnArgsSelfReadOnly (twice, sq: x.dot(x)), OwnSummaryReadOnlyChain (callWrapSame: a read-only callee of a callee), OwnSummaryMutualRead (selfDot: a read-only component), ObjectMethodCalls (countOwn: this.w passed to a method that writes only .count and reads the array), OwnArgsInterior (interiorOk: writeX(b, b.w) writes b.x and reads the array); diff does not apply, since a rejected method has no model to run"
+
+# summaries: a call's writes are not added to the caller's summary, so the caller's own writes are only the ones made by its own statements.
+[[mutant]]
+id = "own-summary-drop-callee-writes"
+component = "own"
+kind = "java-patch"
+bug = "When the checker records the effects of a call in the caller's summary (rule 4 of section 5.1) it adds the shapes of the callee's R and not those of its W: a method that writes only through a call has an empty W, so its manifest lists no `writes` for the parameter and a call of it with two overlapping arguments passes rule 3."
+spec = "docs/ownership.md section 5.1, summaries ('R has the shape of every read(q), and W the shape of every write(q) ... those that its calls make there included (rule 4 below)'); section 8, writes"
+caught_by = "evidence:all (the header REJECT ALIAS_ARGS against an ACCEPT; the manifest's `writes` of a method that writes through a call); diff:smoke, then diff:quick (the model of a caller returns no new array or object for the parameter that its callee wrote, so the heap after the call differs from the JVM's); OwnSummaryTransitive (callWrapSame: wrapCopy writes only through copy), OwnSummaryMutualWrite (callEvenSame: evenPair writes only through oddPair), ObjectMethodCalls (scaleAll, pushPair: methods that write this only through put and push), CallFinalMethod (run: a.deposit(d) writes the receiver of a parameter), CallLeaf (scaleBy)"
+
+# the same, for the receiver only (a write through position 0 of the callee).
+[[mutant]]
+id = "own-summary-drop-receiver-writes"
+component = "own"
+kind = "java-patch"
+bug = "When the checker adds the writes of a callee to the caller's summary it leaves out the shapes of position 0 of the callee (the receiver); the shapes at the other positions are added."
+spec = "docs/ownership.md section 5.1, summaries and call sites rule 4 ('each shape (k, w) of W(f) is write(pk ++ w)'; position 0 is the receiver of an instance method)"
+caught_by = "evidence:all (the manifest's `writes` and the ALIAS_ARGS rejects); diff:smoke, then diff:quick (a method that changes `this` only by calling an instance method returns no `this`); ObjectMethodCalls (scaleAll, pushPair), CallFinalMethod (run, viaNew: the receiver `a` of deposit), CallLeaf (scaleBy: v.scale(k)); the static copy chains (OwnSummaryTransitive) are not shown by this one"
+
+# a strongly connected component is analysed once: a member that is analysed before the member that writes does not see the write.
+[[mutant]]
+id = "own-summary-scc-single-round"
+component = "own"
+kind = "java-patch"
+bug = "The checker analyses the members of a strongly connected component once, each with the summaries of the members as they stand, and does not repeat the round until no summary changes (section 5.1, 'Strongly connected components'): a member that comes before the member that writes keeps an empty W."
+spec = "docs/ownership.md section 5.1, Strongly connected components ('the round is repeated until no summary changes'); section 6, rule: summaries"
+caught_by = "evidence:all (OwnSummaryMutualWrite.callEvenSame is accepted though evenPair writes through oddPair; evenPair is the first member of the document); diff:smoke, then diff:quick (the model of evenPair has no write-back, so the array differs after the call); OwnSummaryMutualWrite (evenPair, callEvenSame); the direct writers of RecursionArray (ping, pong) show nothing"
+
+# ---- emit: `this` in the result of a method that writes it (docs/naming.md, "The result of a method").
+
+# the receiver's tree is not part of the result: the function of a method that writes `this` returns its value (or nothing) and no `this'`, in its type, in every return and at every call that reads it.
+[[mutant]]
+id = "emit-tuple-drop-this"
+component = "emit"
+kind = "java-patch"
+bug = "For a method whose manifest lists `writes` of `this`, the emitter leaves the component `«#P0»` out of the result's tuple (`JResult (ret × this' × p1' ...)` becomes `JResult (ret × p1' ...)`), in the type, at every return and at every call, so the Lean is well typed and the model hands back no new receiver."
+spec = "docs/naming.md, 'Objects, calls and exceptions (M4)', 'The result of a method' (this is parameter 0 and, when written, a component in the position of this among the written parameters); PLAN §6.3"
+caught_by = "diff:smoke, then diff:quick (a method that writes `this`: the harness reads the object after the call and the model's no longer changes it); FieldInt (IntBox#addGet(I)I: writes this and returns an int; IntBox#reset()V), CallFinalMethod (Acct#deposit(J)V), CallLeaf (Vec#scale(I)V), ObjectMethodCalls (put, push), OwnParamWriteInPlace (setW, setX, tab), OwnSummarySelfRecursion (fillThis)"
+
+# the right component, the wrong value: every return gives back the receiver as it was at entry.
+[[mutant]]
+id = "emit-return-entry-this"
+component = "emit"
+kind = "java-patch"
+bug = "A method that writes `this` returns, as its `this'` component, the parameter `«this»` as it was passed in and not the root `«#P0»` that its statements wrote; the type and the position are right."
+spec = "docs/naming.md, 'Objects, calls and exceptions (M4)', 'The result of a method' (`return` mentions the roots of the written parameters; 'the component is «#P0»'); 'Roots and snapshots'"
+caught_by = "diff:smoke, then diff:quick; FieldInt (IntBox#addGet(I)I, whose value is read after the write and whose receiver is not), IntBox#reset()V, CallFinalMethod (Acct#deposit(J)V), CallLeaf (Vec#scale(I)V), ObjectMethodCalls (put, push), OwnParamWriteInPlace (setW, setX, tab), OwnSummarySelfRecursion (fillThis)"
+
+# the write-back of a call on a receiver: the caller goes on with the receiver as it was before the call.
+[[mutant]]
+id = "emit-call-no-writeback-this"
+component = "emit"
+kind = "java-patch"
+bug = "At a call whose callee writes its receiver, the emitter binds the component of the callee's result that holds the new receiver but does not rebind the caller's root of the receiver's path (`let «#P0» := wb1` is not written), so the caller's later statements read the object as it was before the call."
+spec = "docs/naming.md, 'Objects, calls and exceptions (M4)' (a call hands over copies of trees and writes back; 'a call mentions the roots of its reference arguments and writes the roots of its write-backs'); docs/ownership.md section 2 and 5.1"
+caught_by = "diff:smoke, then diff:quick (the caller's result and its own `this'` lose what the callee wrote); ObjectMethodCalls (push: put then pos = pos + 1; pushPair: two push calls then total(); scaleAll: put in a loop; countOwn), OwnSummarySelfRecursion (fillThis: the recursive call's write is lost), CallFinalMethod (run: two deposits then sign(); viaNew), CallLeaf (scaleBy)"
+
+# a constructor's result is the receiver it was given, not the object it built.
+[[mutant]]
+id = "emit-ctor-result-zero-object"
+component = "emit"
+kind = "java-patch"
+bug = "The function of a constructor returns its receiver as it was passed in (the zero object) and not the root `«#P0»` after the constructor's statements: every `return` of `C.new` is `.ok «this»`."
+spec = "docs/naming.md, 'Objects, calls and exceptions (M4)', 'A constructor' ('its result is the tree of the receiver at the return, which is the object that it built'; 'every return of it is .ok «#P0»'); docs/promise/same-behavior.md 3.4"
+caught_by = "diff:smoke, then diff:quick (the constructed object is the result: its fields differ from the JVM's); CallFinalMethod (Acct#<init>(J)V, viaNew), CallLeaf (Vec#<init>(II)V), CtorInstanceInit, CtorChain, ObjNewGet"
+
+# ---- M5-F3b (decision "M5-plan", item 10; plan/M5-tasks.md, M5-F3a and M5-F3b): the mutants of M5's code. Written from docs/naming.md ("JDK models"),
+# docs/ir-spec.md (2.7, 7.2, L38.1 to L38.5, CF1 to CF4, 10d) and docs/ownership.md (5.2, `statics`), no component's code.
+# `component = "jdk"` is new: a `replace-def` of a model of AchatesExec/Jdk, named by docs/naming.md ("JDK models"). Each replacement is the whole definition of the
+# model, with the signature naming.md gives, and was compiled (renamed) in a scratch file that imports AchatesExec. A runtime mutant of a sealed model keeps it sealed
+# (plan/M5.md, "Carried from M3-D2"). Each `caught_by` names conformance:<op> (the operation of naming.md's table), the differential and the fixtures that use the model.
+# The `java-patch` entries that follow say what the component does instead and from which rule; the patches are a builder's (the builder step of M5-F3b).
+# A class file that breaks CF1, CF2 or CF4 stops the run and writes no document, so a fixture cannot hold it: those entries, and a few that no compiler's class file can show,
+# name evidence:all and diff:smoke because RunCatalog takes a java-patch's suites from those two kinds (expected `survived`), and then the review set or module test that should catch them.
+
+
+# ---- jdk: the models of AchatesExec/Jdk (replace-def)
+
+# abs(Integer.MIN_VALUE) saturates to MAX_VALUE; the JDK (and naming.md) give MIN_VALUE back by wrapping negation
+[[mutant]]
+id = "rt-jdk-abs-i-saturate"
+component = "jdk"
+target = "Jdk.Math.abs_i"
+kind = "replace-def"
+replacement = """
+def Jdk.Math.abs_i (a : JInt) : JResult JInt :=
+  if a == (0x80000000#32) then .ok (0x7fffffff#32) else .ok (if a.slt 0#32 then -a else a)
+"""
+jvms = "JDK Math.abs(int): \"if the argument is equal to the value of Integer.MIN_VALUE, the result is that same value, which is negative\""
+caught_by = "conformance:jdk_math_abs_i (abs(MIN)); diff:smoke, then diff:quick; PitAbsMin, JdkMathAbs (the MIN argument)"
+
+# abs(long) negates only values below -1: abs(-1L) comes back as -1
+[[mutant]]
+id = "rt-jdk-abs-j-minus-one"
+component = "jdk"
+target = "Jdk.Math.abs_j"
+kind = "replace-def"
+replacement = """
+def Jdk.Math.abs_j (a : JLong) : JResult JLong :=
+  .ok (if a.slt (-1#64) then -a else a)
+"""
+jvms = "JDK Math.abs(long)"
+caught_by = "conformance:jdk_math_abs_j (-1, and the neighbours of 0); diff:smoke, then diff:quick; JdkMathAbs"
+
+# min compares as unsigned 32-bit values: min(-1, 1) is 1
+[[mutant]]
+id = "rt-jdk-min-i-unsigned"
+component = "jdk"
+target = "Jdk.Math.min_i"
+kind = "replace-def"
+replacement = """
+def Jdk.Math.min_i (a b : JInt) : JResult JInt :=
+  .ok (if a.ule b then a else b)
+"""
+jvms = "JDK Math.min(int,int): signed comparison"
+caught_by = "conformance:jdk_math_min_i (a negative argument against a positive one); diff:smoke, then diff:quick; JdkMathMinMax"
+
+# max(long,long) returns the smaller operand
+[[mutant]]
+id = "rt-jdk-max-j-picks-min"
+component = "jdk"
+target = "Jdk.Math.max_j"
+kind = "replace-def"
+replacement = """
+def Jdk.Math.max_j (a b : JLong) : JResult JLong :=
+  .ok (if a.sle b then a else b)
+"""
+jvms = "JDK Math.max(long,long)"
+caught_by = "conformance:jdk_math_max_j; diff:smoke, then diff:quick; JdkMathMinMax"
+
+# min(long,long) takes the difference's sign (a - b < 0) instead of comparing: wrong when the subtraction overflows
+[[mutant]]
+id = "rt-jdk-min-j-difference-sign"
+component = "jdk"
+target = "Jdk.Math.min_j"
+kind = "replace-def"
+replacement = """
+def Jdk.Math.min_j (a b : JLong) : JResult JLong :=
+  .ok (if (a - b).slt 0#64 then a else b)
+"""
+jvms = "JDK Math.min(long,long): signed comparison, no subtraction"
+caught_by = "conformance:jdk_math_min_j (MIN against a positive value, MAX against a negative one); diff:smoke, then diff:quick; JdkMathMinMax"
+
+# numberOfLeadingZeros(0) is 0, where the JDK says 32
+[[mutant]]
+id = "rt-jdk-nlz-i-zero-is-zero"
+component = "jdk"
+target = "Jdk.Integer.numberOfLeadingZeros"
+kind = "replace-def"
+replacement = """
+def Jdk.Integer.numberOfLeadingZeros (a : JInt) : JResult JInt :=
+  if a == 0#32 then .ok 0#32 else .ok a.clz
+"""
+jvms = "JDK Integer.numberOfLeadingZeros: \"If the specified value has no one-bits in its two's complement binary representation, that is, if it is equal to zero, 32 is returned\""
+caught_by = "conformance:jdk_integer_nlz (0); diff:smoke, then diff:quick; JdkIntNlz"
+
+# Long.numberOfTrailingZeros(0) is 0, where the JDK says 64
+[[mutant]]
+id = "rt-jdk-ntz-j-zero-is-zero"
+component = "jdk"
+target = "Jdk.Long.numberOfTrailingZeros"
+kind = "replace-def"
+replacement = """
+def Jdk.Long.numberOfTrailingZeros (a : JLong) : JResult JInt :=
+  if a == 0#64 then .ok 0#32 else .ok (BitVec.ofNat 32 a.ctz.toNat)
+"""
+jvms = "JDK Long.numberOfTrailingZeros: zero gives 64"
+caught_by = "conformance:jdk_long_ntz (0); diff:smoke, then diff:quick; JdkLongNtz"
+
+# bitCount counts the low 31 bits only: bitCount(-1) is 31
+[[mutant]]
+id = "rt-jdk-bitcount-i-sign-dropped"
+component = "jdk"
+target = "Jdk.Integer.bitCount"
+kind = "replace-def"
+replacement = """
+def Jdk.Integer.bitCount (a : JInt) : JResult JInt :=
+  .ok (BitVec.ofNat 32 ((List.range 31).foldl (fun c i => if a.getLsbD i then c + 1 else c) 0))
+"""
+jvms = "JDK Integer.bitCount: \"the number of one-bits in the two's complement binary representation\""
+caught_by = "conformance:jdk_integer_bitcount (negative operands, MIN); diff:smoke, then diff:quick; JdkIntBitCount"
+
+# Long.bitCount counts the low 32 bits only
+[[mutant]]
+id = "rt-jdk-bitcount-j-low-word"
+component = "jdk"
+target = "Jdk.Long.bitCount"
+kind = "replace-def"
+replacement = """
+def Jdk.Long.bitCount (a : JLong) : JResult JInt :=
+  .ok (BitVec.ofNat 32 ((List.range 32).foldl (fun c i => if a.getLsbD i then c + 1 else c) 0))
+"""
+jvms = "JDK Long.bitCount: all 64 bits"
+caught_by = "conformance:jdk_long_bitcount (an operand with a bit above 31); diff:smoke, then diff:quick; JdkLongBitCount"
+
+# the rotate distance is masked to 4 bits: distances 16 to 31 wrap
+[[mutant]]
+id = "rt-jdk-rotl-i-mask4"
+component = "jdk"
+target = "Jdk.Integer.rotateLeft"
+kind = "replace-def"
+replacement = """
+def Jdk.Integer.rotateLeft (a d : JInt) : JResult JInt :=
+  .ok (a.rotateLeft (d &&& 15#32).toNat)
+"""
+jvms = "JDK Integer.rotateLeft: only the low five bits of the distance matter; \"Note that ... rotateLeft(i, -distance) == rotateRight(i, distance)\""
+caught_by = "conformance:jdk_integer_rotl (distances 16 and above, 32, negative); diff:smoke, then diff:quick; JdkIntRotate"
+
+# rotateRight rotates left
+[[mutant]]
+id = "rt-jdk-rotr-i-direction"
+component = "jdk"
+target = "Jdk.Integer.rotateRight"
+kind = "replace-def"
+replacement = """
+def Jdk.Integer.rotateRight (a d : JInt) : JResult JInt :=
+  .ok (a.rotateLeft (d &&& 31#32).toNat)
+"""
+jvms = "JDK Integer.rotateRight"
+caught_by = "conformance:jdk_integer_rotr; diff:smoke, then diff:quick; JdkIntRotate"
+
+# the distance of Long.rotateLeft is masked to 5 bits (the int width): distances 32 to 63 rotate by 0 to 31
+[[mutant]]
+id = "rt-jdk-rotl-j-mask5"
+component = "jdk"
+target = "Jdk.Long.rotateLeft"
+kind = "replace-def"
+replacement = """
+def Jdk.Long.rotateLeft (a : JLong) (d : JInt) : JResult JLong :=
+  .ok (a.rotateLeft (d &&& 31#32).toNat)
+"""
+jvms = "JDK Long.rotateLeft: the distance is taken modulo 64"
+caught_by = "conformance:jdk_long_rotl (distances 32, 63 and 64); diff:smoke, then diff:quick; JdkLongRotate"
+
+# the distance is its unsigned value modulo 32, not the low six bits: distances 32 to 63 and negative distances rotate by the wrong amount
+[[mutant]]
+id = "rt-jdk-rotr-j-mod32"
+component = "jdk"
+target = "Jdk.Long.rotateRight"
+kind = "replace-def"
+replacement = """
+def Jdk.Long.rotateRight (a : JLong) (d : JInt) : JResult JLong :=
+  .ok (a.rotateRight (d.toNat % 32))
+"""
+jvms = "JDK Long.rotateRight: the distance is taken modulo 64"
+caught_by = "conformance:jdk_long_rotr (distances 32 to 63, 64, negative); diff:smoke, then diff:quick; JdkLongRotate"
+
+# the copy runs cell by cell upward, reading the destination as it is rewritten: the model has no saved slice, so an overlapping copy to a higher position repeats cells
+[[mutant]]
+id = "rt-jdk-arraycopy-forward-overlap"
+component = "jdk"
+target = "Jdk.System.arraycopy"
+kind = "replace-def"
+replacement = """
+def Jdk.System.arraycopy {α : Type} (src : JArrayRef α) (sp : JInt) (dst : JArrayRef α) (dp : JInt) (n : JInt) : JResult (JArrayRef α) :=
+  match src with
+  | none => .throw JExn.nullPointerException
+  | some s =>
+    match dst with
+    | none => .throw JExn.nullPointerException
+    | some d =>
+      let sl : Int := s.val.length
+      let dl : Int := d.val.length
+      if sp.toInt < 0 || dp.toInt < 0 || n.toInt < 0 || sp.toInt > sl || dp.toInt > dl || n.toInt > sl - sp.toInt || n.toInt > dl - dp.toInt then
+        .throw JExn.arrayIndexOutOfBoundsException
+      else
+        let l := (List.range n.toNat).foldl (fun acc i =>
+          match acc[sp.toNat + i]? with
+          | some x => acc.set (dp.toNat + i) x
+          | none => acc) d.val
+        if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok dst
+"""
+jvms = "JVMS §6.5 / JDK System.arraycopy: \"as if the components at positions srcPos through srcPos+length-1 were first copied to a temporary array\""
+caught_by = "conformance:jdk_arraycopy_i (the same array, destination above source, overlapping); OwnExternalArraycopyAlias, JdkArraycopyOverlap; diff:smoke, then diff:quick"
+
+# the source range is not checked against the source length (only each position is): a copy that runs past the end of the source does not throw
+[[mutant]]
+id = "rt-jdk-arraycopy-no-source-end"
+component = "jdk"
+target = "Jdk.System.arraycopy"
+kind = "replace-def"
+replacement = """
+def Jdk.System.arraycopy {α : Type} (src : JArrayRef α) (sp : JInt) (dst : JArrayRef α) (dp : JInt) (n : JInt) : JResult (JArrayRef α) :=
+  match src with
+  | none => .throw JExn.nullPointerException
+  | some s =>
+    match dst with
+    | none => .throw JExn.nullPointerException
+    | some d =>
+      let sl : Int := s.val.length
+      let dl : Int := d.val.length
+      if sp.toInt < 0 || dp.toInt < 0 || n.toInt < 0 || sp.toInt > sl || dp.toInt > dl || n.toInt > dl - dp.toInt then
+        .throw JExn.arrayIndexOutOfBoundsException
+      else
+        let slice := (s.val.drop sp.toNat).take n.toNat
+        let l := d.val.take dp.toNat ++ slice ++ d.val.drop (dp.toNat + n.toNat)
+        if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok dst
+"""
+jvms = "JDK System.arraycopy: IndexOutOfBounds if srcPos+length > src.length"
+caught_by = "conformance:jdk_arraycopy_i (length past the source end, source shorter than destination); JdkArraycopyBad; diff:smoke, then diff:quick"
+
+# a position equal to the array's length is refused even for length 0 (< in place of ≤ in the position test)
+[[mutant]]
+id = "rt-jdk-arraycopy-zero-at-end"
+component = "jdk"
+target = "Jdk.System.arraycopy"
+kind = "replace-def"
+replacement = """
+def Jdk.System.arraycopy {α : Type} (src : JArrayRef α) (sp : JInt) (dst : JArrayRef α) (dp : JInt) (n : JInt) : JResult (JArrayRef α) :=
+  match src with
+  | none => .throw JExn.nullPointerException
+  | some s =>
+    match dst with
+    | none => .throw JExn.nullPointerException
+    | some d =>
+      let sl : Int := s.val.length
+      let dl : Int := d.val.length
+      if sp.toInt < 0 || dp.toInt < 0 || n.toInt < 0 || sp.toInt >= sl || dp.toInt >= dl || n.toInt > sl - sp.toInt || n.toInt > dl - dp.toInt then
+        .throw JExn.arrayIndexOutOfBoundsException
+      else
+        let slice := (s.val.drop sp.toNat).take n.toNat
+        let l := d.val.take dp.toNat ++ slice ++ d.val.drop (dp.toNat + n.toNat)
+        if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok dst
+"""
+jvms = "JDK System.arraycopy: positions up to and including the length are valid when length is 0"
+caught_by = "conformance:jdk_arraycopy_i (length 0 at positions equal to the lengths, empty arrays); JdkArraycopy; diff:smoke, then diff:quick"
+
+# a negative length is not tested; it is read as a huge natural number and copies to the end
+[[mutant]]
+id = "rt-jdk-arraycopy-negative-length"
+component = "jdk"
+target = "Jdk.System.arraycopy"
+kind = "replace-def"
+replacement = """
+def Jdk.System.arraycopy {α : Type} (src : JArrayRef α) (sp : JInt) (dst : JArrayRef α) (dp : JInt) (n : JInt) : JResult (JArrayRef α) :=
+  match src with
+  | none => .throw JExn.nullPointerException
+  | some s =>
+    match dst with
+    | none => .throw JExn.nullPointerException
+    | some d =>
+      let sl : Int := s.val.length
+      let dl : Int := d.val.length
+      if sp.toInt < 0 || dp.toInt < 0 || sp.toInt > sl || dp.toInt > dl || n.toInt > sl - sp.toInt || n.toInt > dl - dp.toInt then
+        .throw JExn.arrayIndexOutOfBoundsException
+      else
+        let slice := (s.val.drop sp.toNat).take n.toNat
+        let l := d.val.take dp.toNat ++ slice ++ d.val.drop (dp.toNat + n.toNat)
+        if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok dst
+"""
+jvms = "JDK System.arraycopy: length < 0 throws"
+caught_by = "conformance:jdk_arraycopy_i (length -1, MIN); JdkArraycopyBad; diff:smoke, then diff:quick"
+
+# an out-of-range copy throws IndexOutOfBoundsException, the class the API specification names; the pinned JDK throws ArrayIndexOutOfBoundsException
+[[mutant]]
+id = "rt-jdk-arraycopy-wrong-class"
+component = "jdk"
+target = "Jdk.System.arraycopy"
+kind = "replace-def"
+replacement = """
+def Jdk.System.arraycopy {α : Type} (src : JArrayRef α) (sp : JInt) (dst : JArrayRef α) (dp : JInt) (n : JInt) : JResult (JArrayRef α) :=
+  match src with
+  | none => .throw JExn.nullPointerException
+  | some s =>
+    match dst with
+    | none => .throw JExn.nullPointerException
+    | some d =>
+      let sl : Int := s.val.length
+      let dl : Int := d.val.length
+      if sp.toInt < 0 || dp.toInt < 0 || n.toInt < 0 || sp.toInt > sl || dp.toInt > dl || n.toInt > sl - sp.toInt || n.toInt > dl - dp.toInt then
+        .throw JExn.indexOutOfBoundsException
+      else
+        let slice := (s.val.drop sp.toNat).take n.toNat
+        let l := d.val.take dp.toNat ++ slice ++ d.val.drop (dp.toNat + n.toNat)
+        if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok dst
+"""
+jvms = "naming.md, JDK models: the exception class is the pinned JDK's"
+caught_by = "conformance:jdk_arraycopy_i (any bad range, exact class compared); JdkArraycopyBad; diff:smoke, then diff:quick"
+
+# a negative position or length is tested before the null operand: arraycopy(null, -1, ...) throws ArrayIndexOutOfBoundsException, where the JDK throws NullPointerException
+[[mutant]]
+id = "rt-jdk-arraycopy-range-before-null"
+component = "jdk"
+target = "Jdk.System.arraycopy"
+kind = "replace-def"
+replacement = """
+def Jdk.System.arraycopy {α : Type} (src : JArrayRef α) (sp : JInt) (dst : JArrayRef α) (dp : JInt) (n : JInt) : JResult (JArrayRef α) :=
+  match src, dst with
+  | none, _ => if sp.toInt < 0 || n.toInt < 0 then .throw JExn.arrayIndexOutOfBoundsException else .throw JExn.nullPointerException
+  | some _, none => if dp.toInt < 0 || n.toInt < 0 then .throw JExn.arrayIndexOutOfBoundsException else .throw JExn.nullPointerException
+  | some s, some d =>
+      let sl : Int := s.val.length
+      let dl : Int := d.val.length
+      if sp.toInt < 0 || dp.toInt < 0 || n.toInt < 0 || sp.toInt > sl || dp.toInt > dl || n.toInt > sl - sp.toInt || n.toInt > dl - dp.toInt then
+        .throw JExn.arrayIndexOutOfBoundsException
+      else
+        let slice := (s.val.drop sp.toNat).take n.toNat
+        let l := d.val.take dp.toNat ++ slice ++ d.val.drop (dp.toNat + n.toNat)
+        if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok dst
+"""
+jvms = "naming.md, JDK models: \"arraycopy tests source and destination nulls before ranges\""
+caught_by = "conformance:jdk_arraycopy_i (a null operand with a negative position or length); JdkArraycopyBad; diff:smoke, then diff:quick"
+
+# fill of a null array returns null instead of throwing NullPointerException
+[[mutant]]
+id = "rt-jdk-fill-i-null-returns-null"
+component = "jdk"
+target = "Jdk.Arrays.fill_i"
+kind = "replace-def"
+replacement = """
+def Jdk.Arrays.fill_i (a : JArrayRef JInt) (v : JInt) : JResult (JArrayRef JInt) :=
+  match a with
+  | none => .ok none
+  | some x =>
+    let l := x.val.map (fun _ => v)
+    if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok a
+"""
+jvms = "JDK Arrays.fill(int[],int): NullPointerException on null"
+caught_by = "conformance:jdk_arrays_fill_i (null array); JdkArraysFill; diff:smoke, then diff:quick"
+
+# fill leaves the last cell as it was
+[[mutant]]
+id = "rt-jdk-fill-b-last-cell"
+component = "jdk"
+target = "Jdk.Arrays.fill_b"
+kind = "replace-def"
+replacement = """
+def Jdk.Arrays.fill_b (a : JArrayRef JByte) (v : JByte) : JResult (JArrayRef JByte) :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some x =>
+    let n := x.val.length
+    let l := (x.val.take (n - 1)).map (fun _ => v) ++ x.val.drop (n - 1)
+    if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok a
+"""
+jvms = "JDK Arrays.fill(byte[],byte): every element"
+caught_by = "conformance:jdk_arrays_fill_b (length 1 and longer); JdkArraysFill; diff:smoke, then diff:quick"
+
+# fill of an empty array throws ArrayIndexOutOfBoundsException
+[[mutant]]
+id = "rt-jdk-fill-j-empty-throws"
+component = "jdk"
+target = "Jdk.Arrays.fill_j"
+kind = "replace-def"
+replacement = """
+def Jdk.Arrays.fill_j (a : JArrayRef JLong) (v : JLong) : JResult (JArrayRef JLong) :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some x =>
+    if x.val.length == 0 then .throw JExn.arrayIndexOutOfBoundsException
+    else
+      let l := x.val.map (fun _ => v)
+      if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok a
+"""
+jvms = "JDK Arrays.fill(long[],long): an empty array is filled with nothing and returns normally"
+caught_by = "conformance:jdk_arrays_fill_j (empty array); JdkArraysFill; diff:smoke, then diff:quick"
+
+# a shorter requested length returns the whole source: the copy is not cut
+[[mutant]]
+id = "rt-jdk-copyof-i-no-truncate"
+component = "jdk"
+target = "Jdk.Arrays.copyOf_i"
+kind = "replace-def"
+replacement = """
+def Jdk.Arrays.copyOf_i (a : JArrayRef JInt) (n : JInt) : JResult (JArrayRef JInt) :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some x =>
+    if n.toInt < 0 then .throw JExn.negativeArraySizeException
+    else
+      let l := x.val ++ List.replicate (n.toNat - x.val.length) 0#32
+      if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok a
+"""
+jvms = "JDK Arrays.copyOf(int[],int): the result has exactly newLength elements"
+caught_by = "conformance:jdk_arrays_copyof_i (newLength below the source length, 0); JdkArraysCopyOf; diff:smoke, then diff:quick"
+
+# growing a boolean array pads with true
+[[mutant]]
+id = "rt-jdk-copyof-z-pads-true"
+component = "jdk"
+target = "Jdk.Arrays.copyOf_z"
+kind = "replace-def"
+replacement = """
+def Jdk.Arrays.copyOf_z (a : JArrayRef Bool) (n : JInt) : JResult (JArrayRef Bool) :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some x =>
+    if n.toInt < 0 then .throw JExn.negativeArraySizeException
+    else
+      let l := x.val.take n.toNat ++ List.replicate (n.toNat - x.val.length) true
+      if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok a
+"""
+jvms = "JDK Arrays.copyOf(boolean[],int): padded with false"
+caught_by = "conformance:jdk_arrays_copyof_z (growing); JdkArraysCopyOf; diff:smoke, then diff:quick"
+
+# the requested length is tested before the array: copyOf(null, -1) throws NegativeArraySizeException
+[[mutant]]
+id = "rt-jdk-copyof-j-negative-first"
+component = "jdk"
+target = "Jdk.Arrays.copyOf_j"
+kind = "replace-def"
+replacement = """
+def Jdk.Arrays.copyOf_j (a : JArrayRef JLong) (n : JInt) : JResult (JArrayRef JLong) :=
+  if n.toInt < 0 then .throw JExn.negativeArraySizeException
+  else
+    match a with
+    | none => .throw JExn.nullPointerException
+    | some x =>
+      let l := x.val.take n.toNat ++ List.replicate (n.toNat - x.val.length) 0#64
+      if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok a
+"""
+jvms = "naming.md, JDK models: \"copyOf tests null before negative requested length\""
+caught_by = "conformance:jdk_arrays_copyof_j (null with a negative length); JdkArraysCopyOf; diff:smoke, then diff:quick"
+
+# growing a byte array pads with -1
+[[mutant]]
+id = "rt-jdk-copyof-b-sign-pad"
+component = "jdk"
+target = "Jdk.Arrays.copyOf_b"
+kind = "replace-def"
+replacement = """
+def Jdk.Arrays.copyOf_b (a : JArrayRef JByte) (n : JInt) : JResult (JArrayRef JByte) :=
+  match a with
+  | none => .throw JExn.nullPointerException
+  | some x =>
+    if n.toInt < 0 then .throw JExn.negativeArraySizeException
+    else
+      let l := x.val.take n.toNat ++ List.replicate (n.toNat - x.val.length) (-1#8)
+      if h : l.length ≤ 2147483647 then .ok (some ⟨l, h⟩) else .ok a
+"""
+jvms = "JDK Arrays.copyOf(byte[],int): padded with zero"
+caught_by = "conformance:jdk_arrays_copyof_b (growing); JdkArraysCopyOf; diff:smoke, then diff:quick"
+
+
+# ---- java-patch entries (M5-F3b): the extraction of constants, the class-file reader, the JDK link, the emitter and the checker
+
+
+# D1: the nestmate's private read.
+
+[[mutant]]
+id = "lift-const-d1-nestmate-link"
+component = "lift"
+kind = "java-patch"
+bug = "The lifter links a `getstatic` of a private field of D from a class of D's nest (a nestmate), as the JVM would, instead of refusing it: `StaticNestmateRead$Peer#read` is lifted as a read of the constant."
+spec = "docs/ir-spec.md L38.1 (D1: L19's strict form (b) and (c), with no nestmate and no superclass search; the read of a private field by a nestmate is `UNSUPPORTED_INSN:getstatic`)"
+jvms = "JVMS §5.4.4 (private access among nestmates), §6.5 getstatic"
+caught_by = "evidence:all (the header REJECT UNSUPPORTED_INSN:getstatic against an ACCEPT); diff:smoke, then diff:quick (a method the header refuses is modeled); StaticNestmateRead (Peer#read, javac and ECJ); review/M5-T1a (PrivateRead.asm)"
+
+[[mutant]]
+id = "lift-const-d1-owner-subclass-link"
+component = "lift"
+kind = "java-patch"
+bug = "The lifter looks for the field in the superclass chain of the class that the `getstatic` names, so `getstatic StaticViaSub.TABLE` (a field that `StaticViaBase` declares) is lifted as a read of the constant of `StaticViaBase.TABLE`."
+spec = "docs/ir-spec.md L38.1 (D1: the reference must name the declaring class D itself; a field found only through a superclass or superinterface is unlinked, `UNSUPPORTED_INSN:getstatic`)"
+jvms = "JVMS §5.4.3.2 (field resolution searches the superclasses), §6.5 getstatic"
+caught_by = "evidence:all; diff:smoke, then diff:quick; StaticReadViaSubclass (viaSubclass, lengthViaSubclass: javac and ECJ write the subclass as the owner); StaticSuperInit (a read of the base table by its simple name)"
+
+[[mutant]]
+id = "lift-const-d1-descriptor-ignored"
+component = "lift"
+kind = "java-patch"
+bug = "When it looks for the declared field of a `getstatic`, the lifter compares the name only and takes the first field of that name: a read of `T` as `[J` in a class with two static fields `T` (`[I` and `[J`) is looked up as the `[I` field."
+spec = "docs/ir-spec.md L38.1 (a declared field with that name and descriptor); 2.7 (a field key is the triple (class, name, type), never a field name alone)"
+jvms = "JVMS §5.4.3.2 (a field is found by name and descriptor), §4.5"
+caught_by = "diff:smoke, then diff:quick (the model reads an array of the wrong type, or the document breaks V-STATIC-1 where the place names a triple the record does not hold: an error); evidence:all; StaticSameNameTypes (readLongs, lengths)"
+
+
+# D2: the class clauses.
+
+[[mutant]]
+id = "lift-const-d2-superinterface-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The class clause \"declares no superinterface\" is dropped: a class that implements an interface is a class D, so its table is extracted."
+spec = "docs/ir-spec.md L38.2 (D2: D directly extends Object and declares no superinterface; a class outside these clauses is `CLINIT_SIDE_EFFECT`)"
+jvms = "JVMS §5.5 (initialization of D initializes its superinterfaces that declare default methods)"
+caught_by = "evidence:all (REJECT CLINIT_SIDE_EFFECT against an ACCEPT); diff:smoke, then diff:quick; StaticTableImplements (both classes: an interface of the JDK and one of the fixture); review/M5-T1a (SuperIface.asm)"
+
+[[mutant]]
+id = "lift-const-d2-superclass-not-object-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The class clause \"directly extends Object\" is dropped: a class with another superclass is a class D, so the table of `StaticSuperInit` (whose superclass has a table and an initializer) is extracted."
+spec = "docs/ir-spec.md L38.2 (D2: D directly extends `java/lang/Object`)"
+jvms = "JVMS §5.5 (the superclass is initialized first)"
+caught_by = "evidence:all; diff:smoke, then diff:quick; StaticSuperInit (ownAt, ownSize)"
+
+[[mutant]]
+id = "lift-const-d2-interface-holder-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The class clause \"D is a class, not an interface\" is dropped: the field of an interface is extracted."
+spec = "docs/ir-spec.md L38.2 (D2: D is a class, not an interface)"
+jvms = "JVMS §4.5 (an interface's fields are `public static final`), §5.5"
+caught_by = "evidence:all; diff:smoke, then diff:quick; StaticInterfaceTable (Java and Kotlin)"
+
+[[mutant]]
+id = "lift-const-d2-writer-scan-named-owner-only"
+component = "lift"
+kind = "java-patch"
+bug = "The scan for another method of D that writes F counts a `putstatic` only when it names D as its owner; a `putstatic` that names another class and resolves to F (a subclass of D) is not a writer."
+spec = "docs/ir-spec.md L38.2 (no method of D whose name is not `<clinit>` may hold `putstatic` with F's name and descriptor, whatever owner that instruction names, reachable or not; otherwise reads of F are `MUTABLE_STATIC`)"
+jvms = "JVMS §5.4.3.2 (resolution of the `putstatic` finds the superclass's field), §6.5 putstatic"
+caught_by = "evidence:all (StaticWriterViaSubclass#at: a `putstatic` in a method of D other than `<clinit>` that names a subclass of D and resolves to D's table; the header's MUTABLE_STATIC against an ACCEPT of the read); diff:smoke, then diff:quick"
+
+[[mutant]]
+id = "lift-const-d2-writer-scan-reachable-only"
+component = "lift"
+kind = "java-patch"
+bug = "The scan for writers of F looks only at methods that the entry reaches; a `putstatic` of F in a method that no lifted method calls is not a writer."
+spec = "docs/ir-spec.md L38.2 (\"reachable or not\")"
+jvms = "JVMS §6.5 putstatic"
+caught_by = "evidence:all (StaticWriterUncalled#at: a writer of D's table in a method that nothing calls; StaticWriterViaSubclass#at holds one too; the header's MUTABLE_STATIC against an ACCEPT of the read); diff:smoke, then diff:quick"
+
+
+# D3: the initializer grammar.
+
+[[mutant]]
+id = "lift-const-d3-backward-branch-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The grammar of an initializer allows a branch whose target is at or before the branch, so a `<clinit>` that fills its table with a loop is in the closed form; the JVM runs it and the constants are extracted."
+spec = "docs/ir-spec.md L38.3 (D3: every branch target is strictly after its branch)"
+jvms = "JVMS §6.5 goto, if<cond>"
+caught_by = "evidence:all (REJECT CLINIT_SIDE_EFFECT against an ACCEPT); diff:smoke, then diff:quick; StaticClinitLoop (Java and Kotlin), OwnClinitLoopModeled; review/M5-T1a"
+
+[[mutant]]
+id = "lift-const-d3-invokestatic-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The grammar also lists `invokestatic` of a method of the JDK image (a call of an unmodeled method is no longer outside the closed form), so a `<clinit>` that calls `Integer.reverse` is extracted by running it."
+spec = "docs/ir-spec.md L38.3 (D3: every other opcode is outside the list; no call)"
+jvms = "JVMS §6.5 invokestatic"
+caught_by = "evidence:all; diff:smoke, then diff:quick; OwnClinitCallsUnmodeled (Java: also a static method of its own class), OwnClinitLoopModeled (a call of `Math.abs`), StaticClinitAssert (the call of `desiredAssertionStatus`)"
+
+[[mutant]]
+id = "lift-const-d3-handler-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The grammar no longer refuses an initializer that has an exception handler: the exception table is ignored, and the initializer is run."
+spec = "docs/ir-spec.md L38.3 (D3: no exception handler)"
+jvms = "JVMS §4.7.3 (exception_table), §6.5 athrow"
+caught_by = "evidence:all (StaticClinitHandler#at: a `<clinit>` of the closed form inside a try range with a `pop`/`return` handler; the header's CLINIT_SIDE_EFFECT against an ACCEPT of the read); diff:smoke, then diff:quick"
+
+[[mutant]]
+id = "lift-const-d3-second-clinit-unchecked"
+component = "lift"
+kind = "java-patch"
+bug = "Only the first method named `<clinit>` is inspected: a class file with a second method of that name (another descriptor or flags) is passed by the grammar if the first is in the form."
+spec = "docs/ir-spec.md L38.3 (inspect every method named `<clinit>`, regardless of descriptor, flags or class-file version)"
+jvms = "JVMS §2.9.2 (a method named `<clinit>` with another descriptor or flags is an ordinary method), §4.6"
+caught_by = "evidence:all (StaticClinitSecond#at: a class of major 49 whose first `<clinit>` is in the form and whose second, `<clinit>(I)V`, holds a `nop`; the header's CLINIT_SIDE_EFFECT against an ACCEPT of the read); diff:smoke, then diff:quick"
+
+[[mutant]]
+id = "lift-const-d3-multianew-sum-of-counts"
+component = "lift"
+kind = "java-patch"
+bug = "The element count of a `multianewarray` is the sum of its counts (`c1 + c2 + ... + ck`) in place of `c1 + c1*c2 + ... + c1*...*ck`: `new int[25][40]` counts 65, not 1025."
+spec = "docs/ir-spec.md L38.3 (the element count is exactly `c1 + c1*c2 + ... + c1*...*ck`; the sum of the counts of all allocations is at most N = 1024)"
+jvms = "JVMS §6.5 multianewarray"
+caught_by = "evidence:all (the header REJECT CLINIT_SIDE_EFFECT against an ACCEPT); diff:smoke, then diff:quick; StaticTableBound (the 25 x 40 table of N + 1 elements); review/M5-T1a (MultiProduct.asm, Counts2.asm)"
+
+[[mutant]]
+id = "lift-const-d3-bound-exclusive"
+component = "lift"
+kind = "java-patch"
+bug = "The bound test is `sum < N` in place of `sum <= N`: a table of exactly 1024 elements is refused."
+spec = "docs/ir-spec.md L38.3 (the sum must be at most N = 1024; 2.7 Bound)"
+jvms = "JVMS §6.5 newarray"
+caught_by = "evidence:all (an ACCEPT of the header against CLINIT_SIDE_EFFECT); diff:smoke, then diff:quick; StaticTableBound (the three tables of exactly 1024 elements: one allocation, two, one `multianewarray` of 16 x 63)"
+
+[[mutant]]
+id = "lift-const-d3-bound-per-allocation"
+component = "lift"
+kind = "java-patch"
+bug = "The bound N is tested for each allocation instruction alone, not for the sum over all allocations of the initializer: two arrays of 600 elements are in the form."
+spec = "docs/ir-spec.md L38.3 (\"sum these counts over all allocation instructions of each initializer\"; at most N = 1024); 2.7 Bound (the sum of the lengths of all arrays allocated by the one initializer)"
+jvms = "JVMS §6.5 newarray, anewarray"
+caught_by = "evidence:all; diff:smoke, then diff:quick; StaticTableBound (the case of two allocations whose sum is N + 1)"
+
+[[mutant]]
+id = "lift-const-d3-aconst-null-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The grammar lists `aconst_null`: an initializer that assigns `null` (`static final int[] T = null;`) is in the form and the walk then reports NULL_ELEMENTS in place of CLINIT_SIDE_EFFECT."
+spec = "docs/ir-spec.md L38.3 (outside the list: `aconst_null`; a failure of the grammar is `CLINIT_SIDE_EFFECT`)"
+jvms = "JVMS §6.5 aconst_null"
+caught_by = "evidence:all (the reason set differs: NULL_ELEMENTS where the header says CLINIT_SIDE_EFFECT); StaticClinitNullConst (javac and ECJ write `aconst_null`, `putstatic` for `static final int[] NONE = null;`; also OK, beside it); review/M5-T1a (NullTop.asm, NullShare.java)"
+
+
+# D4: extraction.
+
+[[mutant]]
+id = "lift-const-d4-version50-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "D4's refusal of a class of major version 50 is switched off: a class D of version 50, at any minor, is no longer refused with `VERIFIER_CHOICE` before it is defined; it is defined, initialized and read like any other, so its reads are accepted."
+spec = "docs/ir-spec.md L38.4 (D4: before defining D, refuse major version 50, every minor version, with `VERIFIER_CHOICE`, before reading the shared JVM measurement) and L12 (Link(T): any major version 50 is the JVM's choice)"
+jvms = "JVMS §4.10.1 (fail-over from type checking to type inference only at 50.0)"
+caught_by = "evidence:all (an ACCEPT of the tool against the header REJECT CLINIT_SIDE_EFFECT); diff:smoke, then diff:quick; StaticTableV50 (at50, len50; the control pair at 51 stays accepted); review/M5-T1a (ResetV52.asm)"
+
+[[mutant]]
+id = "lift-const-d4-loader-defines-classpath"
+component = "lift"
+kind = "java-patch"
+bug = "The loader of the extraction defines any class of the class path when the verifier asks for it, not D alone: a class D whose method makes the verifier load a class of the fixture (a subclass passed where its superclass is expected) is extracted."
+spec = "docs/ir-spec.md L38.4 (define only D; for any other name the loader delegates to the platform loader or fails, so linking fails when the verifier needs a class-path type)"
+jvms = "JVMS §4.10.1.2 (assignability checks may load classes), §5.3"
+caught_by = "evidence:all (REJECT CLINIT_SIDE_EFFECT against an ACCEPT); StaticTableLinksOther (the three classes whose methods make the verifier load a class of the fixture: a `throw` of an exception class of the fixture, a subclass passed for its superclass, for its interface; the accepted class that names others without loading them is the control); review/M5-T1a (Loader3.asm, MissingType.asm)"
+
+[[mutant]]
+id = "lift-const-d4-loader-reused"
+component = "lift"
+kind = "java-patch"
+bug = "One loader and thread are reused across the classes D of a run: the extraction of a second class D sees the classes that the first defined."
+spec = "docs/ir-spec.md L38.4 (a fresh loader and a fresh thread for each candidate class; never reuse the loader or the caller's thread)"
+jvms = "JVMS §5.3.1"
+caught_by = "evidence:all (StaticLoaderReuse#atA, #atB: two classes of major 49 whose verification each needs the other, so that a loader kept between the two extractions links the second; the header's CLINIT_SIDE_EFFECT against an ACCEPT of one of the reads); diff:smoke, then diff:quick; StaticClinitCycle (two classes whose initializers read each other's fields) when one thread's initialization state decides the result"
+
+[[mutant]]
+id = "lift-const-d4-all-fields-not-fixed"
+component = "lift"
+kind = "java-patch"
+bug = "The extraction reads only the fields that the lifted methods ask for, not every static final field that D declares of a type of 2.7: the sharing between fields is looked for among the requested fields alone."
+spec = "docs/ir-spec.md 2.7 (for each D needed by a read, extraction reads every static final field D declares whose type 2.7 allows, fixed by D's bytes, whatever the requested entries); L38.5"
+jvms = "JVMS §5.5"
+caught_by = "evidence:all (an ACCEPT of `aAt` against the header's CLINIT_SIDE_EFFECT when only field A is read and field B names the same array); diff:smoke, then diff:quick; StaticTableSharedRow (A and B name one array; GRID has two equal rows)"
+
+[[mutant]]
+id = "lift-const-walk-identity-unchecked"
+component = "lift"
+kind = "java-patch"
+bug = "The value walk does not keep the identity map: a repeated array identity (two rows of one table that are the same array, or one array in two fields) is expanded and recorded as two arrays."
+spec = "docs/ir-spec.md 2.7 (sharing is refused, not expanded: a repeated array identity, within one field or between fields, is `CLINIT_SIDE_EFFECT` at the reads of every field whose arrays participate); L38.5"
+jvms = "JVMS §2.4 (an array is a reference value; two rows can name one object)"
+caught_by = "evidence:all (an ACCEPT of the tool against CLINIT_SIDE_EFFECT); diff:smoke, then diff:quick (the model has two arrays where the JVM has one only if a write follows, so this is evidence's); StaticTableSharedRow (GRID, A, B); review/M5-T1a (SharedRows.java, NullShare.java)"
+
+[[mutant]]
+id = "lift-const-walk-sharing-within-field-only"
+component = "lift"
+kind = "java-patch"
+bug = "The identity map is a new map for each field: sharing inside one field is refused, sharing between two fields (`A` and `B` naming one array) is not."
+spec = "docs/ir-spec.md 2.7 (one identity map for the whole batch, walked in key order)"
+jvms = "JVMS §2.4"
+caught_by = "evidence:all; StaticTableSharedRow (the reads of A and B); review/M5-T1a (AliasPair.java)"
+
+[[mutant]]
+id = "lift-const-walk-sharing-first-field-only"
+component = "lift"
+kind = "java-patch"
+bug = "A repeated identity is attributed to the field that meets it second: the reads of the first field that reaches the shared array are accepted."
+spec = "docs/ir-spec.md 2.7 (a repeated identity is `CLINIT_SIDE_EFFECT` at the reads of every field whose reachable arrays participate in that sharing; \"the AliasPair's A and B are refused even with just entry f\")"
+jvms = "JVMS §2.4"
+caught_by = "evidence:all (ACCEPT against REJECT on the first field's reads: `aAt` of StaticTableSharedRow); review/M5-T1a (AliasPair.java)"
+
+
+# D5: the value walk.
+
+[[mutant]]
+id = "lift-const-null-value-unchecked"
+component = "lift"
+kind = "java-patch"
+bug = "The walk checks the elements of an array for `null` but not the value of the field itself: a `static final int[]` that is `null` after initialization is recorded as an empty constant."
+spec = "docs/ir-spec.md L38.5 (walk the value itself by identity; a top-level null is `NULL_ELEMENTS` at the reads of every field that reaches it); 2.7"
+jvms = "JVMS §5.5 (a final static field without an initializer holds its default, null)"
+caught_by = "evidence:all (an ACCEPT or a different reason against the header REJECT NULL_ELEMENTS); StaticNullTop (readNull, lengthNull; readOk is the control); review/M5-T1a (NullTop.asm)"
+
+[[mutant]]
+id = "lift-const-null-row-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "A `null` element of a two-dimensional table is read as an empty row: no NULL_ELEMENTS for a null row."
+spec = "docs/ir-spec.md 2.7 (no JSON null; a null row is `NULL_ELEMENTS` at reads of every field that reaches it), L38.5"
+jvms = "JVMS §6.5 anewarray, multianewarray (the rows of `new int[2][]` are null)"
+caught_by = "evidence:all (an ACCEPT against REJECT NULL_ELEMENTS); StaticClinitNullRow (rowLength, sumT: the table with a null row; goodAt is the control)"
+
+
+# The class-file reader (CF1 to CF4, M5-T1-f2). A class file that breaks one of them stops the whole run (CF3): there is no document, so no verdict to write.
+# From M6-G3 a stop fixture holds each case: an `.asm` listing with a raw class (docs/fixture-format.md 7.1, 14) whose header names the class and the rule that the run stops on.
+# `evidence:all` is where a stop fixture is judged, and it catches a mutant that does not stop by a `stop-mismatch`; the control fixtures `ReaderCf*` (verdict ACCEPT) catch a mutant that stops where the run must not.
+# review/M5-T1-f2 and the lift module's tests stay as the second catchers of each entry. Whether `achates mutate` runs either as a tier is task M5-T5's decision (decision "M3-mutkinds").
+
+[[mutant]]
+id = "lift-cf1-compare-decoded-only"
+component = "lift"
+kind = "java-patch"
+bug = "CF1 compares the decoded strings of two names and does not re-encode and compare the bytes of each `CONSTANT_Utf8` entry: an entry in an overlong or non-standard encoding is passed."
+spec = "docs/ir-spec.md CF1 (every `CONSTANT_Utf8` entry holds exactly the standard modified UTF-8 of the string that ASM decodes from it; the check decodes, encodes again by that rule, and compares)"
+jvms = "JVMS §4.4.7 (the structure of CONSTANT_Utf8_info: the encoding of U+0000 and of the supplementary characters)"
+caught_by = "evidence:all (a `stop-mismatch`: the run produces a document where the header expects CF1): every StopCf1Len* (the seven forms of a length: U+0000 as 00 and as e0 80 80, U+0041 and U+00E9 as three bytes, U+20AC with its continuation bits unset, a supplementary character in four bytes, an unpaired surrogate with its marker bits unset), StopCf1Place* (each place the rule names, with StopCf1PlaceTwoEntriesStandardFirst and -OverlongFirst: two entries of one decoded string, one standard) and StopCf1Overlong45, 47, 48 and 65; the controls ReaderCf1StandardEntries47 and 52 (standard forms that must pass); review/M5-T1-f2 (run.sh: section 1, 6,280 byte strings at versions 45.3, 47, 48 and 65, section 2: two fields A, one overlong); gradle test frontend/lift (ClassFiles)"
+
+[[mutant]]
+id = "lift-cf1-unused-entries-skipped"
+component = "lift"
+kind = "java-patch"
+bug = "CF1 checks only the `CONSTANT_Utf8` entries that a rule reads (names and descriptors in use): an unused entry, an attribute name, a string constant or a signature in a non-standard encoding is passed."
+spec = "docs/ir-spec.md CF1 (\"for every entry, whatever reads it ... including unused entries\")"
+jvms = "JVMS §4.4.7"
+caught_by = "evidence:all (a `stop-mismatch`): StopCf1PlaceUnused, StopCf1PlaceAttributeName, StopCf1PlaceAttributeNamePredefined, StopCf1PlaceStringConstant, StopCf1PlaceSignature, StopCf1PlaceAnnotationElementName and -ElementValue (an entry that no rule reads, or that only an attribute reads), every StopCf1Len* and StopCf1Cut* (unused entries), and StopCf1Overlong45, 47, 48 and 65; review/M5-T1-f2 (run.sh: section 1 puts the bytes in an unused entry); gradle test frontend/lift (ClassFiles)"
+
+[[mutant]]
+id = "lift-cf2-off"
+component = "lift"
+kind = "java-patch"
+bug = "CF2 is switched off: a class that declares two fields, or two methods, with one name and descriptor is read, and the later member replaces the earlier in the index."
+spec = "docs/ir-spec.md CF2 (no class declares two fields with the same name and descriptor, or two methods with the same name and descriptor, regardless of flags)"
+jvms = "JVMS §4.5, §4.6 (\"no two fields / methods may have the same name and descriptor\")"
+caught_by = "evidence:all (a `stop-mismatch`): every StopCf2* (a field and a method twice, with equal and different flags, abstract, `<init>` and `<clinit>` twice, in a `.class` block and in a `.rawclass` block, two entries of one name or descriptor, and names holding U+000A or U+2028); the control ReaderCf2SameNameDifferentDescriptor (legal repeats of a name); review/M5-T1-f2 (run.sh: section 3, 52 classes at 45.3, 47, 52 and 65; a field or a method twice, whatever the flags); gradle test frontend/lift (ClassFiles)"
+
+[[mutant]]
+id = "lift-cf2-name-only"
+component = "lift"
+kind = "java-patch"
+bug = "CF2 compares the name alone: two methods of one name and different descriptors (an overload) stop the run as a duplicate, and so do two fields `x` of different types."
+spec = "docs/ir-spec.md CF2 (same name and descriptor); \"two fields of one name with different descriptors remain legal\""
+jvms = "JVMS §4.5, §4.6"
+caught_by = "diff:smoke, then diff:quick and evidence:all (an error: the run stops on any class with an overloaded method; every fixture with overloads, such as NamesOverloadIntLong or NamesOverloadShapes, fails); FieldSameNameTypes; ReaderCf2SameNameDifferentDescriptor (two fields x with the descriptors I and J, and methods f on (I)I, (II)I and (J)J, in the primary class and in a raw class: ACCEPT); review/M5-T1-f2 (the controls of section 3)"
+
+[[mutant]]
+id = "lift-cf4-off"
+component = "lift"
+kind = "java-patch"
+bug = "CF4 is switched off: a predefined attribute below the version where JVMS Table 4.7-B first defines it (a `Record` in a version 59 class, a `StackMapTable` at 49) is read as if it counted."
+spec = "docs/ir-spec.md CF4 (no parsed class file holds a predefined attribute below its first version, at every attribute location)"
+jvms = "JVMS §4.7 Table 4.7-B"
+caught_by = "evidence:all (a `stop-mismatch`): every StopCf4* (the attributes of Table 4.7-B just below the version where each begins, at the class, a field, a method, a `Code` attribute and a record component: 45.2, 48.0, 49.0, 50.0, 51.0, 52.0, 54.0, 59.0 and 60.0); review/M5-T1-f2 (run.sh: section 4, the 30 attributes in the five tables at the version of Table 4.7-B and just below it); gradle test frontend/lift (ClassFiles)"
+
+[[mutant]]
+id = "lift-cf4-nesthost-threshold-56"
+component = "lift"
+kind = "java-patch"
+bug = "The first version of `NestHost` and `NestMembers` is taken as 56 in place of 55: a version 55 class file with a `NestHost` attribute is stopped."
+spec = "docs/ir-spec.md CF4's table (55.0: `NestHost`, `NestMembers`)"
+jvms = "JVMS §4.7 Table 4.7-B"
+caught_by = "evidence:all (the control ReaderCf4At55, a class at 55.0 with NestHost and another with NestMembers, ACCEPT: the mutant stops it); StopCf4NestHost54 and StopCf4NestMembers54 (just below 55.0, stopped by the correct tool too); review/M5-T1-f2 (run.sh: section 4, 55.0 and just below); gradle test frontend/lift (ClassFiles)"
+
+[[mutant]]
+id = "lift-cf4-code-attributes-unchecked"
+component = "lift"
+kind = "java-patch"
+bug = "CF4 looks at the attributes of the class, its fields and its methods but not at those inside a `Code` attribute or a `Record` component: a `StackMapTable` at version 49 inside a method's code is passed."
+spec = "docs/ir-spec.md CF4 (\"at every attribute location: the class, each field, each method, each `Code` attribute and each record component\")"
+jvms = "JVMS §4.7.3, §4.7.30 (Record), Table 4.7-B"
+caught_by = "evidence:all (a `stop-mismatch`): StopCf4StackMapTableCode49, StopCf4LocalVariableTypeTableCode48, StopCf4RuntimeVisibleTypeAnnotationsCode51 and StopCf4NestHostCode54 (below the threshold, inside a `Code` attribute), and StopCf4PermittedSubclassesRecordComponent60 (inside a record component of a legal `Record` at 60.0); review/M5-T1-f2 (run.sh: section 4, the five tables); gradle test frontend/lift (ClassFiles)"
+
+[[mutant]]
+id = "lift-cf3-checks-used-classes-only"
+component = "lift"
+kind = "java-patch"
+bug = "CF3's scope is cut: the checks run on the classes that an entry uses, not on every analysed class of the class path at indexing time, so a bad class that nothing uses does not stop the run."
+spec = "docs/ir-spec.md CF3 (the class-path index parses every analysed class before any lift, even when no entry or callee uses the class)"
+jvms = "JVMS §4.4.7, §4.5"
+caught_by = "evidence:all (a `stop-mismatch`): every stop fixture whose broken class nothing in the run names, that is every StopCf1Place*, StopCf1Len*, StopCf1Cut* and StopCf1Overlong*, StopCf2RawFieldTwice, -FieldTwiceFlags, -FieldTwiceDistinctNameEntries, -MethodTwiceDistinctDescriptorEntries, StopCf2FieldTwiceNewline and -LineSeparator, and every StopCf4* but StopCf4EntryClass and StopCf4CalledClass (which place the class as the entry's class and as a class the entry calls); review/M5-T1-f2 (run.sh: a class file of the class path that nothing names); gradle test frontend/lift (ClassPath)"
+
+
+# ---- the JDK link (M5-F3b): docs/ir-spec.md 7.2 (E1 to E3), 10d (V-JDK-1, V-JDK-2) and docs/ownership.md 5.2.
+
+[[mutant]]
+id = "lift-jdk-arraycopy-unequal-types-linked"
+component = "lift"
+kind = "java-patch"
+bug = "E2 item 3 is dropped: `System.arraycopy` links when its two array operands are one-dimensional primitive arrays of different types (an `int[]` source and a `long[]` destination), typed as the source's."
+spec = "docs/ir-spec.md 7.2 E2 item 3 (both array operands have the same analysis type, one of `[I`, `[J`, `[B`, `[S`, `[C`, `[Z`; `[Z` and `[B` are distinct; otherwise the call does not link: `UNKNOWN_EXTERNAL`)"
+jvms = "JDK System.arraycopy (ArrayStoreException when the component types differ); JVMS §6.5 invokestatic"
+caught_by = "evidence:all (an ACCEPT of the tool against the header REJECT UNKNOWN_EXTERNAL); diff:smoke, then diff:quick (the model copies where the JVM throws ArrayStoreException); JdkArraycopyMixed (intToLong, longToInt, byteToBoolean, shortToChar, charToInt); OwnExternalModeled"
+
+[[mutant]]
+id = "lift-jdk-arraycopy-merge-typed-linked"
+component = "lift"
+kind = "java-patch"
+bug = "E2 item 3 for a merge: when the operand's analysis type is `java/lang/Object` or a merge of two array types (no unique primitive array type), the lifter picks the type of the other operand and links the call."
+spec = "docs/ir-spec.md 7.2 E2 item 3 (\"if neither operand gives a unique one of these types, the call does not link\"; a merge typed `java/lang/Object`, mixed element types, nested arrays and object arrays do not link)"
+jvms = "JDK System.arraycopy"
+caught_by = "evidence:all; JdkArraycopyMixed (nullThenRange, bothNull, nullSrcTakesDstType, nullDstTakesSrcType, sameTypeControl are the controls that must stay linked); JdkArraycopyRows (copyRefs: an array of references)"
+
+[[mutant]]
+id = "lift-jdk-range-fill-linked"
+component = "lift"
+kind = "java-patch"
+bug = "The six range forms of `Arrays.fill` (`fill([TIIT)V`) are in the table of E1: a call of one links to the model of the whole-array form."
+spec = "docs/ir-spec.md 7.2 E1 (the range `fill` rows have no model: their callers stay `UNKNOWN_EXTERNAL`; E1 admits 29 of the 35 rows)"
+jvms = "JDK Arrays.fill(int[],int,int,int) (checks the range; throws ArrayIndexOutOfBoundsException or IllegalArgumentException)"
+caught_by = "evidence:all (REJECT UNKNOWN_EXTERNAL against an ACCEPT); diff:smoke, then diff:quick; JdkArraysFill (rangeI, rangeJ, rangeB, rangeS, rangeC, rangeZ)"
+
+[[mutant]]
+id = "lift-jdk-link-owner-ignored"
+component = "lift"
+kind = "java-patch"
+bug = "The link compares the method's name and descriptor but not its owner: a call of `spec.Math.abs(I)I` (a class of the program that shadows `java.lang.Math`) or of any static method of that name and descriptor links as the JDK's."
+spec = "docs/ir-spec.md 7.2 E2 item 1 (the symbolic owner, name and descriptor are string-equal to an E1 row); \"an inherited spelling, another owner ... never link by this rule\""
+jvms = "JVMS §5.4.3.3 (method resolution by the class named)"
+caught_by = "evidence:all; diff:smoke, then diff:quick (the lookalike's values differ from the model's); JdkLookalike (viaOwnAbs, viaOwnMinMax, viaOwnBits, viaOwnFill, viaOwnCopyOf: the file's own classes of the JDK names)"
+
+[[mutant]]
+id = "lift-jdk-link-unlisted-same-class"
+component = "lift"
+kind = "java-patch"
+bug = "Every static method of `java.lang.Math`, `Integer`, `Long` and `Arrays` with a primitive signature links, not only the 29 rows: `Math.floorMod`, `Integer.reverse`, `Integer.signum`, `Arrays.equals` get a model of another row's behaviour or none."
+spec = "docs/ir-spec.md 7.2 E1 (the table of 35 exact descriptors; \"no unlisted method gains a model by satisfying G\")"
+jvms = "JDK Math, Integer, Long, Arrays"
+caught_by = "evidence:all (REJECT UNKNOWN_EXTERNAL against an ACCEPT); diff:smoke, then diff:quick; JdkUnlisted (sum, hashInt, strictAbs, signum, compare, reverse, highestBit, floorMod, mulHigh, copyRange, equalArrays); PitFloorDivMod (floorDivLib, floorModLib)"
+
+[[mutant]]
+id = "lift-jdk-link-interface-methodref"
+component = "lift"
+kind = "java-patch"
+bug = "The link accepts a `CONSTANT_InterfaceMethodref` as well as a `Methodref` for the E1 row."
+spec = "docs/ir-spec.md 7.2 E2 item 2 (the reference is a `CONSTANT_Methodref`, not an `InterfaceMethodref`)"
+jvms = "JVMS §4.4.2 (CONSTANT_InterfaceMethodref), §4.9.1 (invokestatic at major 52 and above), §5.4.3.4 (interface method resolution), §6.5 invokestatic"
+caught_by = "evidence:all (REJECT UNKNOWN_EXTERNAL against an ACCEPT); diff:smoke, then diff:quick; JdkItfMethodref (absItf, maxItf, bitCountItf, copyItf)"
+
+[[mutant]]
+id = "lift-jdk-narrow-arg-range-unchecked"
+component = "lift"
+kind = "java-patch"
+bug = "A narrow argument of a `fill` (`Z`, `B`, `S`, `C`) is linked without the proof that it is in range of its type (3.2.3 on L19's block form): a raw `int` 200 for a `byte` parameter links."
+spec = "docs/ir-spec.md 7.2 E2 item 2 (a narrow `fill` argument of type `Z`, `B`, `S` or `C` is proved in range by 3.2.3; otherwise the call stays unknown), V-JDK-2"
+jvms = "JVMS §4.10.1.2 (an int value of a narrow parameter type is not range checked by the verifier)"
+caught_by = "evidence:all (REJECT UNKNOWN_EXTERNAL against an ACCEPT); diff:smoke, then diff:quick; JdkNarrowArgsRaw (fillBInt, fillB200, fillBMinus129, fillSInt, fillCInt, fillCMinusOne, fillZInt, fillZTwo, ...); JdkNarrowArgs; CallNarrowConstRange"
+
+[[mutant]]
+id = "lift-jdk-nonnull-checks-dropped"
+component = "lift"
+kind = "java-patch"
+bug = "The lifter writes no `check.nonnull` before the call of a JDK row: the model sees the null alone."
+spec = "docs/ir-spec.md 7.2 (at the call, write `check.nonnull` for every array argument in parameter order), V-JDK-2"
+jvms = "JDK System.arraycopy, Arrays.fill, Arrays.copyOf (NullPointerException)"
+caught_by = "evidence:all (a part is rejected by the validator, an error: V-JDK-2); diff:smoke, then diff:quick; JdkArraycopyBad, JdkArraysCopyOf (copyNegative), JdkArraysFill"
+
+[[mutant]]
+id = "lift-jdk-copyof-newsize-before-null"
+component = "lift"
+kind = "java-patch"
+bug = "The lifter writes a `check.newsize` of the requested length before the `check.nonnull` of the array of an `Arrays.copyOf` call, as for an array allocation: the IR order then tests the length first."
+spec = "docs/ir-spec.md 7.2 (no caller-side `check.index` for a bulk range and no `check.newsize` before `copyOf`'s null check: the model checks the complete range or requested length); docs/naming.md (copyOf tests null before negative requested length)"
+jvms = "JDK Arrays.copyOf(int[],int)"
+caught_by = "evidence:all (the validator reports it: V-JDK-2 or V-NS order); diff:smoke, then diff:quick (copyOf of a null with a negative length); JdkArraysCopyOf (copyNegative)"
+
+
+# ---- emit (M5-F3b): the JDK calls and the constants.
+
+[[mutant]]
+id = "emit-jdk-arraycopy-no-writeback"
+component = "emit"
+kind = "java-patch"
+bug = "The emitter calls `Jdk.System.arraycopy` and drops its result: the destination keeps its old value after the call."
+spec = "docs/naming.md (JDK models: a void model that writes returns the updated array reference, and the emitter writes it back once at the destination path); docs/ownership.md 5.2"
+jvms = "JDK System.arraycopy"
+caught_by = "diff:smoke, then diff:quick; JdkArraycopy, JdkArraycopyOverlap, JdkArraycopyRows, OwnExternalArraycopyAlias, OwnExternalModeled"
+
+[[mutant]]
+id = "emit-jdk-arraycopy-equal-path-reads-after-rebind"
+component = "emit"
+kind = "java-patch"
+bug = "For an arraycopy whose source and destination are the same path, the emitter rebinds the destination root and then reads the source from the new value: the copy reads cells it has already written."
+spec = "docs/ownership.md 5.2 (the equal-path exception: capture the source contents as a value before any destination write; the saved source value is not written back); docs/naming.md (\"equal-path arraycopy reads the source value before rebinding the destination root\")"
+jvms = "JDK System.arraycopy (the temporary-copy behaviour for either overlap direction)"
+caught_by = "diff:smoke, then diff:quick; JdkArraycopyOverlap (shiftRight, shiftLeft, shiftBy, selfEqual, insertAt, removeAt), OwnExternalArraycopyAlias (shiftUp, shiftDown, samePos, rowShift, freshShift)"
+
+[[mutant]]
+id = "emit-jdk-fill-narrow-no-conversion"
+component = "emit"
+kind = "java-patch"
+bug = "The emitter does not convert the IR's in-range `I` argument of a narrow `fill` with `Java.toByte`, `toShort`, `toChar` or `toBool` before calling the model: the argument is passed with the `int` value as is."
+spec = "docs/naming.md (JDK models: the emitter converts the IR's in-range `I` narrow argument before calling the corresponding model)"
+jvms = "JVMS §2.11.1 (int as the stack form of narrow types)"
+caught_by = "diff:smoke, then diff:quick (the generated code does not build: the build of generated code is an error on the part, or the model fills with a wrong value); JdkArraysFill (fillB, fillS, fillC, fillZ, fillByteMax, fillByteMin, fillShortMin, fillCharMax, fillTrue), JdkNarrowArgs"
+
+[[mutant]]
+id = "emit-jdk-copyof-writes-back-source"
+component = "emit"
+kind = "java-patch"
+bug = "The emitter writes the result of `Arrays.copyOf` back to the source path as well as binding it to the result: the source array becomes the copy."
+spec = "docs/naming.md (copyOf's reference is its return value, with no source write-back); docs/ownership.md 5.2 (W of copyOf is empty; the result is fresh)"
+jvms = "JDK Arrays.copyOf (the original is not changed)"
+caught_by = "diff:smoke, then diff:quick (the original changes length); JdkArraysCopyOf (growThenSet, independent, rowCopy, copyEqual)"
+
+[[mutant]]
+id = "emit-const-scalar-no-width-conversion"
+component = "emit"
+kind = "java-patch"
+bug = "A read of a scalar constant of type `B`, `S`, `C` or `Z` uses the field definition as it is, without the access-width conversion `Java.ofByte`, `ofShort`, `ofChar` or `ofBool`."
+spec = "docs/naming.md (Extracted constants: a read at the JVM access width uses `Java.ofBool`, `ofByte`, `ofShort` or `ofChar` as the field-read table does); docs/ir-spec.md 3.1 (the access-width conversion)"
+jvms = "JVMS §2.11.1, §6.5 getstatic (a byte is widened to int with sign extension; a char with zero extension)"
+caught_by = "diff:smoke, then diff:quick (a type error in the generated code, or a wrong value); StaticTableScalar (b(), s(), c(), z(), mixed(), widened())"
+
+[[mutant]]
+id = "emit-const-array-child-id-off-by-one"
+component = "emit"
+kind = "java-patch"
+bug = "In `Consts`, a nested array node refers to the node with the next id (`_a<id+1>`) where its record says `id`: the rows of a two-dimensional table are read from the wrong node."
+spec = "docs/naming.md (Extracted constants: Array: each element of an array of arrays is `Option.some <the earlier child node>`); docs/ir-spec.md 2.7 (a child id names a node of exactly the component type)"
+jvms = "JVMS §6.5 aaload"
+caught_by = "diff:smoke, then diff:quick (the build of generated code fails on a type, or the rows read are the wrong ones); StaticTable2D (at, rowSum, trace), StaticTableBound (the two-dimensional table), StaticTableSharedRow (distinctAt)"
+
+[[mutant]]
+id = "emit-const-array-elements-reversed"
+component = "emit"
+kind = "java-patch"
+bug = "The elements of a constant array are written in reverse order in `Consts`."
+spec = "docs/naming.md (Extracted constants: the value `⟨[<elements>], by decide⟩`, the elements in index order); docs/ir-spec.md 2.7 (elements in index order)"
+jvms = "JVMS §6.5 iaload"
+caught_by = "diff:smoke, then diff:quick; StaticTableRead, StaticTableLong, StaticTableByte, StaticClinitOrder"
+
+[[mutant]]
+id = "emit-const-name-from-class-only"
+component = "emit"
+kind = "java-patch"
+bug = "The name of a constant's declaration is made from the class and the field name without the descriptor, so two static fields `T` of one class (`[I` and `[J`) get one declaration."
+spec = "docs/naming.md (Extracted constants, Names: `f_<hex(D)>_<hex(n)>_<hex(desc)>`; the encoding is injective, so a field name `p.T#N:J` cannot collide with another descriptor's field)"
+jvms = "JVMS §4.5 (a field is named by name and descriptor)"
+caught_by = "diff:smoke, then diff:quick (the generated code does not build: a duplicate declaration); StaticSameNameTypes"
+
+
+# ---- the checker, statics (M5-F3b): docs/ownership.md section 6, `statics`, and 5.2.
+# M6-G4: the two array-write entries below are also caught by the checker document fixtures (`tests/fixtures/java/document/*.ir`, docs/fixture-format.md section 15):
+# a document is not written by the lifter, so a store through a table reaches the checker whatever the lifter would have refused (the lifter's STATIC_ARRAY_WRITE is a
+# bytecode flow, ir-spec.md L38). In a document every store's array operand is a local (V-ELEM-1), so the entries are decided by the header against the manifest
+# (`evidence:all`; no differential, no JVM run). The Java fixtures that these entries name stay as prose: they show the lifter's refusal of the same construct.
+
+[[mutant]]
+id = "own-statics-array-write-allowed"
+component = "own"
+kind = "java-patch"
+bug = "The rule that a store through any descendant of S(F) is `STATIC_ARRAY_WRITE` is switched off for an element store: a store into an extracted static array is an ordinary store and the method is accepted."
+spec = "docs/ownership.md section 6, `statics` (a store through any descendant of S(F) is `STATIC_ARRAY_WRITE`, whether it writes a scalar, replaces a row, or comes through a local alias)"
+jvms = "JVMS §6.5 iastore, aastore"
+caught_by = "evidence:all (the header REJECT STATIC_ARRAY_WRITE against an ACCEPT, on the document fixtures DocStaticAlias (a store through a table, a copy, a copy of a copy, a row, a row of a row, a row of a copy, a copy of a row), DocStaticJoin (joinSameTable, joinRowsSame, joinFreshRowStored), DocStaticValue (a scalar, a fresh row, null, a row of the same table or of another stored into a row slot), DocStaticWhere (an arm, a loop body, a switch case, an outline, an arm that the null test leaves reachable), DocStaticTwoStores, DocStaticTypes (writeInt3d, writeLong, writeByte, writeShort, writeChar, writeBool)); diff:smoke, then diff:quick (a static-write violation is a heap violation: the constant changes); the Java fixtures, as prose for the lifter's refusal of the same construct: OwnConstantArrayWritten (an element, through a local alias, a cell of a row, a row replaced), OwnStaticArrayWrite, OwnStaticArrayWriteLocal, OwnStaticArrayWriteNested"
+
+[[mutant]]
+id = "own-statics-array-write-local-alias-missed"
+component = "own"
+kind = "java-patch"
+bug = "A store through a local that holds a static array (`int[] a = T; a[0] = 1;`) is not `STATIC_ARRAY_WRITE`: only a store whose array operand is the `load static` itself is."
+spec = "docs/ownership.md `statics` (\"or comes through a local alias\"; local copies, row loads and joins use the existing path rules)"
+jvms = "JVMS §6.5 iastore"
+caught_by = "evidence:all (the document fixtures: every store of a document goes through a local, so each REJECT STATIC_ARRAY_WRITE part of DocStaticAlias (storeDirect, storeCopy, storeCopyOfCopy, storeRow, storeRowOfRow, storeRowOfCopy, storeCopyOfRow, storeRowOfCopyOfRow), DocStaticJoin (joinSameTable, joinRowsSame, joinFreshRowStored), DocStaticTwoStores (twoStoresOwnAndCopy, reassignCopyOnArm, reassignCopyInLoop, reassignToOtherTable) and DocStaticWhere decides it; the near-misses joinReassignedBeforeUse, reassignFreshBeforeStore, whereDeadArm are the ACCEPT controls); the Java fixtures, as prose for the lifter's refusal of the same construct: OwnConstantArrayWritten (through a local alias), OwnStaticArrayWriteLocal, OwnStaticArrayWriteNested (a row reached through a local)"
+
+[[mutant]]
+id = "own-statics-return-allowed"
+component = "own"
+kind = "java-patch"
+bug = "A static-derived array returned by a method (`return T;`, a row `T[1]`, or a row reached through a local) is not `ALIAS_RETURN`."
+spec = "docs/ownership.md `statics` (a static-derived array returned, including a row reached through a local, is `ALIAS_RETURN`: the result's footprint can have been reachable from a static at entry, same-behavior.md 3.1 item 4(b))"
+jvms = "JVMS §6.5 areturn"
+caught_by = "evidence:all (an ACCEPT against REJECT ALIAS_RETURN); diff:smoke, then diff:quick (the monitor's check (3): the result's footprint was reachable from a static at entry); OwnStaticTableReturned (the table, a row, a row through a local; a fresh copy of the values is the control)"
+
+[[mutant]]
+id = "own-statics-store-into-owned-tree-allowed"
+component = "own"
+kind = "java-patch"
+bug = "A static-derived reference stored into another owned tree is a fresh move, not `ALIAS_STORE`: the other tree then shares the constant."
+spec = "docs/ownership.md `statics` (a static-derived reference stored into another owned tree is `ALIAS_STORE`; never a fresh move)"
+jvms = "JVMS §6.5 aastore, putfield"
+caught_by = "evidence:all; diff:smoke, then diff:quick (the monitor sees one row in two slots); OwnStaticTableReturned (a row stored into a fresh array), OwnConstantArrayWritten (a row replaced)"
+
+[[mutant]]
+id = "own-statics-pass-writer-allowed"
+component = "own"
+kind = "java-patch"
+bug = "At a call, a summary write to an actual argument rooted at S(F) is not reported: a table passed to a callee that writes it is accepted."
+spec = "docs/ownership.md `statics` (any summary write to an actual argument rooted at S(F) is `STATIC_ARRAY_WRITE` at the call)"
+jvms = "JVMS §6.5 invokestatic"
+caught_by = "evidence:all (REJECT STATIC_ARRAY_WRITE against an ACCEPT); diff:smoke, then diff:quick; OwnStaticTablePassed (the table or a row passed to a callee that writes it)"
+
+[[mutant]]
+id = "own-statics-pass-to-static-reader-allowed"
+component = "own"
+kind = "java-patch"
+bug = "The set of reference-static fields read in a callee's closure is not computed: a table passed to a helper that also reads a table through `getstatic` is accepted."
+spec = "docs/ownership.md `statics` (a constant table may be passed to a callee only when its whole transitive call closure reads no reference-valued static field; otherwise `ALIAS_ARGS`)"
+jvms = "JVMS §6.5 getstatic"
+caught_by = "evidence:all (REJECT ALIAS_ARGS against an ACCEPT); OwnStaticTablePassed (the callee that reads the table it is passed through `getstatic`); the monitor's check (5) shows the shared cell if a witness writes it"
+
+[[mutant]]
+id = "own-statics-pass-scalar-reader-refused"
+component = "own"
+kind = "java-patch"
+bug = "The closure test counts every `load static`, scalar ones included: a table passed to a helper that reads only a scalar constant is `ALIAS_ARGS`."
+spec = "docs/ownership.md `statics` (\"A closure can still read scalar constants\"; only a reference-valued static read refuses the call)"
+jvms = "JVMS §6.5 getstatic"
+caught_by = "evidence:all (an ACCEPT against REJECT ALIAS_ARGS); diff:smoke, then diff:quick; OwnStaticTablePassed (the callee that reads a scalar constant is the accepted control)"
+
+[[mutant]]
+id = "own-statics-read-anchored-as-allocation"
+component = "own"
+kind = "java-patch"
+bug = "A `load static` of an array binds a fresh allocation root `A(s)` in place of `Ref(S(F))`: the table is then an owned tree that may be written, moved and returned."
+spec = "docs/ownership.md `statics` (an array is `Ref(S(F))`; it is never an allocation `A(s)`, a parameter, or a movable root)"
+jvms = "JVMS §6.5 getstatic"
+caught_by = "evidence:all (the header REJECT STATIC_ARRAY_WRITE or ALIAS_RETURN against an ACCEPT); diff:smoke, then diff:quick; OwnConstantArrayWritten, OwnStaticTableReturned, OwnStaticTablePassed"
+
+[[mutant]]
+id = "own-extracted-constants-word-not-listed"
+component = "own"
+kind = "java-patch"
+bug = "The `extracted_constants` word is left out of the `assumes` of a method that reads a static, and of a method whose callee does."
+spec = "docs/ownership.md `statics` (`extracted_constants` is listed exactly when the activation can read a static field: any `load static` in the method or its transitive callee closure, reachable or not); section 8, item 6"
+jvms = "JVMS §6.5 getstatic"
+caught_by = "evidence:all if the manifest's `assumes` is compared (docs/fixture-format.md 6); the manifest goldens (tests/fixtures/expected/manifest) of StaticTableRead, StaticTable2D and OwnStaticArrayRead, and of a caller of a reader (OwnStaticTablePassed); the harness decides whether a changed golden is a catch"
+
+
+# ---- the checker, JDK summaries (M5-F3b): docs/ownership.md 5.2.
+
+[[mutant]]
+id = "own-jdk-arraycopy-equal-path-rejected"
+component = "own"
+kind = "java-patch"
+bug = "The equal-path exception of `arraycopy` is switched off: a call whose source and destination are one path (`System.arraycopy(a, 0, a, 1, n)`) is `ALIAS_ARGS` by rule 3."
+spec = "docs/ownership.md 5.2 (the equal-path arraycopy exception: allowed through rule 3a, one written argument, write back once)"
+jvms = "JDK System.arraycopy (overlapping copy within one array)"
+caught_by = "evidence:all (REJECT ALIAS_ARGS against an ACCEPT); diff:smoke, then diff:quick (nothing is lost, an accept is wrongly refused); JdkArraycopyOverlap (shiftRight, shiftLeft, shiftBy, selfEqual), OwnExternalArraycopyAlias (shiftUp, shiftDown, samePos, rowShift, freshShift)"
+
+[[mutant]]
+id = "own-jdk-arraycopy-unequal-paths-accepted"
+component = "own"
+kind = "java-patch"
+bug = "The equal-path exception is widened to paths that may overlap without being equal: `System.arraycopy(m[0], 0, m[1], 0, n)` (two rows of one parameter) and `arraycopy(a, 0, b, 0, n)` with the independence test of rule 3 not applied."
+spec = "docs/ownership.md 5.2 (for different paths apply 5.1's independence test unchanged; paths that may overlap without being equal are `ALIAS_ARGS`; a runtime equality speculation is never enough)"
+jvms = "JDK System.arraycopy"
+caught_by = "evidence:all (an ACCEPT against REJECT ALIAS_ARGS); OwnArraycopyRowsMayOverlap (rowsVar, rowsLocal: the direct call, with its monitor evidence at the JDK call), OwnExternalArraycopyAlias (rowVar, rowLocal, callSame, callRows), JdkArraycopyRows; the monitor's check (5) if a witness aliases the two"
+
+[[mutant]]
+id = "own-jdk-fill-summary-no-write"
+component = "own"
+kind = "java-patch"
+bug = "The summary of whole-array `Arrays.fill` has an empty W: the call is a read of the array."
+spec = "docs/ownership.md 5.2 (`fill(a, v)`: R `a`, W `a[*]`)"
+jvms = "JDK Arrays.fill"
+caught_by = "diff:smoke, then diff:quick (the caller's later read or the second argument that shares the array is not seen as written: the monitor reports a violation or the emitted code does not write the argument back); evidence:all (a part with an aliasing call is ACCEPT where the header says ALIAS_ARGS); JdkArraysFill (fillThenSum, fillTwice), OwnStaticTablePassed (a table to `fill`: STATIC_ARRAY_WRITE)"
+
+[[mutant]]
+id = "own-jdk-arraycopy-dst-write-missing"
+component = "own"
+kind = "java-patch"
+bug = "The summary of `arraycopy` has an empty W: the destination is not written."
+spec = "docs/ownership.md 5.2 (`arraycopy`: R `src`, `src[*]`, `dst`; W `dst[*]`)"
+jvms = "JDK System.arraycopy"
+caught_by = "diff:smoke, then diff:quick; evidence:all; JdkArraycopyRows, OwnExternalModeled, OwnExternalArraycopyAlias (callDisjoint, callTwoRows)"
+
+[[mutant]]
+id = "own-jdk-copyof-result-shares-source"
+component = "own"
+kind = "java-patch"
+bug = "The result of `Arrays.copyOf` is bound to the source's path rather than to a fresh allocation root at the call."
+spec = "docs/ownership.md 5.2 (fresh copyOf results: rule 6 of 5.1 gives the result an allocation root at the call; it shares no owned cell with the source at every length, including equal length and zero)"
+jvms = "JDK Arrays.copyOf (a new array, even for an equal length)"
+caught_by = "evidence:all (a method that returns or stores the copy is REJECT ALIAS_RETURN or ALIAS_STORE where the header says ACCEPT); JdkArraysCopyOf (copyEqual, copyEmpty, independent, rowCopy)"
+
+[[mutant]]
+id = "own-jdk-externals-list-direct-only"
+component = "own"
+kind = "java-patch"
+bug = "The `externals` of a manifest lists the admitted JDK ids that the method calls itself, not those of its transitive lifted callees or of the E1 rows' closures (`copyOf` adds `Math.min(II)I` and `System.arraycopy`)."
+spec = "docs/ownership.md 5.2 (`externals` lists the admitted JDK target ids called by it or by its transitive lifted callees, reachable or not, and the E1 rows in each root row's fixed E3 body closure)"
+jvms = "JDK Arrays.copyOf"
+caught_by = "the manifest goldens of JdkArraysCopyOf, JdkArraycopyRows (viaWrapperConstRows) and OwnExternalModeled; evidence:all if the manifest is compared"
+
+
+# ---- M5-F3a java-patch entries (decision "M3-mutkinds"; plan/M5-tasks.md, M5-F3a): `ir` (the reader, the writer, the validator), one more for `lift`, and the checker's
+# reasons that the catalog lacked (ALIAS_RETURN, NULL_ELEMENTS, AMBIGUOUS_PATH) and PLAN §9.5's "a written argument marked read-only".
+# Written from docs/ir-spec.md (sections 3, 9, 10 to 10c, L-rules of section 6) and docs/ownership.md (sections 4, 5, 5.1, 6, 7, 8), no component's code.
+# The evidence of NULL_ELEMENTS and AMBIGUOUS_PATH is `none` (docs/ownership.md section 7): a method that the bug wrongly accepts has no monitor witness, so evidence:all
+# (the header REJECT against an ACCEPT) is the suite that shows these; diff shows one only when the accepted model also differs from the JVM.
+# An `ir` bug changes the document that the other components read, or the validator that judges it. Whether a reader or a writer is on the path of a suite is the harness's to say:
+# an entry whose `changed` is 0 is "not applicable", and that is a result of the record, not a flaw of the entry.
+
+# ---- ir: the reader
+
+# the reader parses the `value` of a `const` of type `J` through a 32-bit parse: the number wraps to the low 32 bits, sign-extended, and V-CONST-1's range check sees the wrapped number.
+[[mutant]]
+id = "ir-reader-long-const-wraps-32"
+component = "ir"
+kind = "java-patch"
+bug = "When the reader builds the record of a `const` whose `type` is `J`, it reads the decimal string of `value` into 32 bits (the low 32 bits of the number, sign-extended), so `4294967296` reads as 0, `2147483648` as -2147483648 and `9223372036854775807` as -1; a `const` of type `I` is read as before."
+spec = "docs/ir-spec.md 3.2 (`const`: `value` is a decimal string in the range of its type, for `I` and `J` alike), section 1 (J is 64 bits), V-CONST-1 (section 10)"
+jvms = "§6.5 ldc2_w (a long constant of 64 bits)"
+caught_by = "diff:smoke, then diff:quick; evidence:all; ConstLong (cIntMaxPlus1, cPow32, cMax, cMin, cHex, cShifted, addBig), PitHexLiteralSign (longLow32, addLongMinLiteral, xorLongAllOnes), PitMulOverflowLong, PitAddOverflowLong (a long constant beyond 32 bits in the method)"
+
+# a negative case key loses its sign.
+[[mutant]]
+id = "ir-reader-switch-key-sign-dropped"
+component = "ir"
+kind = "java-patch"
+bug = "When the reader reads the `keys` of a case of a `switch`, it drops a leading `-` from each key string before it converts it, so the key `-3` is read as 3; the keys of a switch with no negative key are read as before."
+spec = "docs/ir-spec.md 3.3 (a case: `keys` are canonical decimal strings of an `I`), V-SWITCH-1 (section 10a: each key in the range of `I`, the keys ascend as signed integers)"
+jvms = "§6.5 tableswitch, lookupswitch (the match values are signed 32-bit integers)"
+caught_by = "diff:smoke, then diff:quick (the model takes the wrong arm for a negative selector, or the validator reports V-SWITCH-1 for the unsorted keys: an error); evidence:all; SwitchNegKeys (negLow, negOnly, crossZero), LookupSwitch (viaShift: Integer.MIN_VALUE is a key), SwitchOnNarrow, SwitchSparse"
+
+# the class record's `final` flag is read from the wrong member.
+[[mutant]]
+id = "ir-reader-field-final-from-nullable"
+component = "ir"
+kind = "java-patch"
+bug = "When the reader builds the record of a field of a class, it takes the `final` flag from the member `nullable` (always false in a valid document), so every field reads as not final; the class `kind` is read as before."
+spec = "docs/ir-spec.md 2.6 (a field is {name, type, final, nullable, unsigned}); docs/ownership.md section 3 (a value class is a plain class whose every field is `final` and of a scalar or value-class type; a plain class with a field that is not `final` is an owned class), section 5 (a `return` of a value class is a copy and never ALIAS_RETURN)"
+caught_by = "evidence:all (a part whose class is a value class is judged as an owned class: the header ACCEPT against REJECT ALIAS_RETURN or ALIAS_STORE); OwnTypeImmutableNested (start: return s.a), OwnTypeLeafValue (same: return t), OwnTypeImmutableValue, OwnRecordValue (a record is a value class); diff:smoke, then diff:quick shows it only where the wrongly owned class changes a model"
+
+# ---- ir: the writer
+
+# the keys of a case, and the cases, are written in the order of their text.
+[[mutant]]
+id = "ir-writer-switch-keys-text-order"
+component = "ir"
+kind = "java-patch"
+bug = "The writer orders the `keys` of a case, and the `cases` by their first key, as strings (UTF-16 order of the decimal text) and not as signed integers: `-1` `-2` `-3` `0` `1` `2`, and `1` `1073741824` `16` `256`."
+spec = "docs/ir-spec.md section 9, rule 6 (`cases` by the first key of each case, and `keys` ascending, as signed integers); V-SWITCH-1 (section 10a)"
+jvms = "§6.5 lookupswitch (the pairs are sorted by match value as signed integers)"
+caught_by = "evidence:all; diff:smoke, then diff:quick (an error: the document that the writer wrote breaks V-SWITCH-1 where the next component reads it, or the cases are in the wrong order); SwitchNegKeys (negLow, crossZero), LookupSwitch (viaShift), SwitchSparse, SwitchDense (a switch whose keys differ in length)"
+
+# ---- ir: the validator
+
+# V-NN-1 is read as 'the statement just before'.
+[[mutant]]
+id = "ir-validator-nn1-adjacent-only"
+component = "ir"
+kind = "java-patch"
+bug = "The validator accepts the `check.nonnull` that V-NN-1 asks for only when it is the statement immediately before `s`, and not any earlier statement of the same array with no write of the local between; so the heap read that follows a `check.index` (which follows the `check.nonnull`, L23) is reported."
+spec = "docs/ir-spec.md section 10b, V-NN-1 ('an earlier statement of the same array as `s` is a `check.nonnull` ... and no statement strictly between it and `s` writes the local'); section 6, L23, L24, L25 (the order of the checks)"
+jvms = "§6.5 iaload, arraylength (NullPointerException)"
+caught_by = "evidence:all; diff:smoke, then diff:quick (an error on every part with an array access: the validator reports V-NN-1 on the lifter's own document); ArrInt (load, store, sum), ArrNested (get, set), ArrLength, ArrLong, ArrByte, ArrCompound"
+
+# V-DIV-1 is read as 'no statement between mentions the local', reading it as well as writing it.
+[[mutant]]
+id = "ir-validator-div1-kill-by-read"
+component = "ir"
+kind = "java-patch"
+bug = "When the validator decides whether a statement between a `check.divisor` and its division 'writes a local that this tree reads' (V-DIV-1), it also counts a statement that only reads that local, so a division whose divisor local is read by an `assign` in between is reported."
+spec = "docs/ir-spec.md section 10, V-DIV-1 ('no statement strictly between it and `s` writes a local that this tree reads; a statement writes a local when it assigns it or holds ... a statement that does'); section 6, L3, L4 (checks come at the position of the instruction)"
+jvms = "§6.5 idiv, irem, ldiv, lrem (ArithmeticException)"
+caught_by = "evidence:all; diff:smoke, then diff:quick (an error on a part that the lifter lifted and the control validated); ArithNested (treeDiv, treeDivL: divisions inside nested expressions whose operands are stored to temporaries), TrickyIncDec, LongDivRem, PitDivMinLong"
+
+# ---- lift
+
+# L3: a pending entry that reads a local is not stored before the local is assigned.
+[[mutant]]
+id = "lift-no-freshness-store"
+component = "lift"
+kind = "java-patch"
+bug = "Before it writes `assign(x, e)` for `istore`, `lstore` or `iinc`, the lifter does not take the entries of the abstract stack that read `x` into temporaries (L3), so an entry that was pushed before the assignment reads the new value of `x` when its statement runs; the freshness rule of the other stores (L13, L15) is kept."
+spec = "docs/ir-spec.md section 6, L3 (the examples `x++ + x` and `a / b + (b = 0)`); section 4 (the meaning of a pending expression)"
+jvms = "§6.5 iload, iinc, istore (the value pushed is the value at the moment of the push)"
+caught_by = "diff:smoke, then diff:quick (the model returns another value than the JVM); TrickyIncDec (selfInc, postAsValue, mixed, chainedInc, postDec), ArithNested (orderPost, orderMixed, orderAssign, orderAssignL), LocalsIinc (postValue, postThenRead, postPre)"
+
+# L6: the immediate of iinc is read unsigned.
+[[mutant]]
+id = "lift-iinc-immediate-unsigned"
+component = "lift"
+kind = "java-patch"
+bug = "The lifter reads the one-byte immediate of `iinc` as an unsigned byte, so `x--` (-1) becomes `iadd(x, 255)` and `x -= 128` becomes `iadd(x, 128)`; the `wide iinc` immediate (two bytes, signed) is read as before."
+spec = "docs/ir-spec.md section 6, L6 (the decimal spelling of the sign-extended signed immediate; `iinc_w 0 200` gives `200`)"
+jvms = "§6.5 iinc (the const is a signed byte, sign-extended to an int)"
+caught_by = "diff:smoke, then diff:quick (a decrement adds 255); evidence:all; LocalsIinc (dec1, decM128, addM128, sub127, upAndDown), TrickyIncDec (postDec, preDec), LoopInfiniteBounded, WhileTrueBreak, NestingDeep (a loop that counts down)"
+
+# L16: the operands of if_icmp<cond> are popped in the wrong order.
+[[mutant]]
+id = "lift-icmp-operands-swapped"
+component = "lift"
+kind = "java-patch"
+bug = "For `if_icmplt`, `if_icmpge`, `if_icmpgt` and `if_icmple` the lifter writes `cmp(op, b, a)`, with `b` the entry on top of the stack and `a` the one below it, and not `cmp(op, a, b)`; `if_icmpeq`, `if_icmpne` and the one-operand `ifXX` forms are written as before."
+spec = "docs/ir-spec.md section 6, L16 ('pop two entries, `b` and then `a` (`a` was pushed first), and give `cmp(op, a, b)`')"
+jvms = "§6.5 if_icmp<cond> (value1 is the next to top, value2 the top; the branch is taken if value1 cond value2)"
+caught_by = "diff:smoke, then diff:quick (every comparison of two int values branches the other way when the values differ in order); evidence:all; IfIcmp (lt, ge, gt, le, diffLess, constRight, constLeft, max, clamp), PitCompareSigned (maxAgainstMin, signedMax, unsignedLess), LoopInfiniteBounded, ExitReturnMulti"
+
+# the opcode of the unsigned shift is mapped to the signed one.
+[[mutant]]
+id = "lift-iushr-as-ishr"
+component = "lift"
+kind = "java-patch"
+bug = "The lifter maps `iushr` and `lushr` to the `op` of the signed shifts (`ishr`, `lshr`) in the `binop` that it writes; `ishl`, `lshl`, `ishr` and `lshr` are mapped as before."
+spec = "docs/ir-spec.md section 6 (the table: `iadd` ... `lxor` pop the operands and push the node of the same operation) and 3.2.1 (`iushr`, `lushr`)"
+jvms = "§6.5 iushr, lushr (zero-filling shift)"
+caught_by = "diff:smoke, then diff:quick (a negative value shifted right gets its sign back); evidence:all; IntShift (ushr, rotl, rotr), LongShift (ushr, rotl, rotr, highWord), PitCompareSigned (highBitShift)"
+
+# ---- own: the reasons ALIAS_RETURN, NULL_ELEMENTS and AMBIGUOUS_PATH, and the summaries' `writes`
+
+# ALIAS_RETURN switched off for what is rooted at a parameter (rule params-borrowed): a parameter, a row or a field of one, `this`, a local bound to any of them, is returned.
+[[mutant]]
+id = "own-off-alias-return-params-borrowed"
+component = "own"
+kind = "java-patch"
+bug = "The checker accepts a `return` of a reference rooted at a parameter (the parameter, `this`, a row read from one, the array of a field of one, or a local bound to any of them), where docs/ownership.md rejects it with ALIAS_RETURN; a `return` of a fresh array that was moved into a slot still rejects."
+spec = "docs/ownership.md section 5 (statement `return load x`: `x` is `Ref(p')` with `p'` rooted at a parameter and its type an owned type: ALIAS_RETURN); section 6, rule: params-borrowed; section 11 (retParam, retRow, getW, self, retFieldOfParam)"
+caught_by = "evidence:all (the header REJECT ALIAS_RETURN against an ACCEPT); diff:smoke, then diff:quick (the monitor's check 3: the returned reference was reachable from the arguments before the call); OwnReturnParam (retParam), OwnReturnRow (retRow, retRowAt), OwnReturnField (getW, inner), OwnReturnFieldOfParam (wOf, nestedW, viaLocal), OwnReturnThis (self), OwnReturnLocalAlias (viaCopy, viaRow)"
+
+# ALIAS_RETURN switched off for a fresh array that was moved into a slot first (rule fresh-allocations).
+[[mutant]]
+id = "own-off-alias-return-fresh-moved"
+component = "own"
+kind = "java-patch"
+bug = "The checker accepts a `return` of a local bound to a fresh array or object that the method already moved into a slot or a field (its path is the slot, `Ref(q)` with `q` rooted at a parameter after the move), where docs/ownership.md rejects it with ALIAS_RETURN; a return of a parameter's own reference still rejects."
+spec = "docs/ownership.md section 5 (the move: `t` is now `Ref(q)`; `return load x` with `x` rooted at a parameter: ALIAS_RETURN); section 6, rule: fresh-allocations; section 11 (moveThenReturn, moveRet)"
+caught_by = "evidence:all (the header REJECT ALIAS_RETURN against an ACCEPT); diff:smoke, then diff:quick (a heap violation: the returned array is also in the slot); OwnMoveRowThenReturn (moveThenReturn), OwnMoveThenReturn (moveRet, storeRet, makeRet)"
+
+# NULL_ELEMENTS switched off for a null that is returned (and for a maybe-null returned): the one that `return` reports.
+[[mutant]]
+id = "own-off-null-elements-return"
+component = "own"
+kind = "java-patch"
+bug = "The checker accepts a `return` of `const null` and of a local that is `Null` or maybe-null, where docs/ownership.md rejects it with NULL_ELEMENTS; the manifest of such a method says `fresh`."
+spec = "docs/ownership.md section 5 (`return const null`, `return load x` with `x` `Null`: NULL_ELEMENTS); section 6, rule: null-elements; section 11 (`mk`, `nothing`)"
+caught_by = "evidence:all (the header REJECT NULL_ELEMENTS against an ACCEPT; the evidence of this code is `none`, so no monitor shows it); OwnNullReturn (nothing, maybe); diff:smoke, then diff:quick only if the accepted model's result differs from the JVM's null"
+
+# NULL_ELEMENTS switched off for a null stored into a slot.
+[[mutant]]
+id = "own-off-null-elements-store"
+component = "own"
+kind = "java-patch"
+bug = "The checker accepts a `store` into a slot of an array of arrays whose value is `const null` or a `Null` local, where docs/ownership.md rejects it with NULL_ELEMENTS; the stores of a field (NULLABLE_FIELD) are judged as before."
+spec = "docs/ownership.md section 5 (`store elem(a, i) := const null`, or `:= load t` with `t` `Null`: NULL_ELEMENTS); section 6, rule: null-elements; section 11 (`clear`)"
+caught_by = "evidence:all (the header REJECT NULL_ELEMENTS against an ACCEPT); OwnNullStoreRow (clear, clearAt); diff:smoke, then diff:quick only if the accepted model differs from the JVM on a null row"
+
+# NULL_ELEMENTS switched off for the value use of a maybe-null reference (derived again at M6-T1e, decision "M6-T1e-B1M", from KN4's text).
+[[mutant]]
+id = "own-off-null-elements-maybe-null-use"
+component = "own"
+kind = "java-patch"
+bug = "The checker takes a maybe-null binding with one path (`M(p)`, the join of `Null` and a `Ref`) as usable at the value uses that docs/ownership.md sections 4 and 5.0 refuse with NULL_ELEMENTS, where the only uses it admits are the two null tests (`nullcmp` and `check.nonnull`, which refine the tested local's copy group) and a flagged boundary. Three uses reach it, with no flag on the slot: an argument for a callee parameter that is not `nullable` (`int[] t = c ? a : null; return first(t);`), the value stored into an array of arrays (`int[] t = null; if (n > 0) t = new int[n]; m[0] = t;`) and the value returned by a method whose result is not `nullable` (`int[] r = null; if (n > 0) r = new int[n]; return r;`). Each is accepted, and a callee with such a use gets a model, so its callers are accepted too. The two null tests stay as they are, so `int[] t = c ? a : null; return t[0];` and `t == null ? 0 : t[0]` remain accepted; a certain `Null` (no path: `m[0] = null`, `return null`) and the NULLABLE_FIELD of a maybe-null stored into an unflagged field keep their reports. So `first(u)` is accepted too for a `u` outside the tested local's copy group."
+spec = "docs/ownership.md section 4 ('Uses': an `M(p)` is admitted at the two null tests and at section 5.0's boundaries only; every other use reports NULL_ELEMENTS); section 5 (the rows for `return`, `store` of `Null` or `M`, and the call-site rule); section 5.0 ('call argument for a callee parameter with `nullable`', 'return where the method `ret` is `nullable`', 'array row'); section 5.1, rule 1; section 6, rules: null-elements, nonnull-params, callee-models; section 11 (examples 6, 7, 8); ir-spec.md V-NN-1 (every heap read, store, `alen` and instance call is preceded by a `check.nonnull`, so those uses of an `M` are refined first and are not the defect)"
+caught_by = "evidence:all (the header REJECT NULL_ELEMENTS against an ACCEPT, and UNKNOWN_EXTERNAL against an ACCEPT for the callers of a callee that gains a model): OwnMaybeNullEscape (Java passMaybe, twoLocals, testWrongOne, storeMaybe, returnMaybe; Kotlin storeMaybe), OwnNullReturn (maybe), PitNullDefensiveCopy (copyMaybe), OwnCalleeMaybe (mk, with useMk and useMkTwice); diff:smoke, then diff:quick only if a model differs from the JVM when the reference is null (the model returns or stores the fresh array, or passes it on, where the JVM has null); OwnMaybeNullUse (may, testedFirst), OwnMaybeNullEscape (first, sameGroup), OwnCalleeRejected, PitNullNotAssumedLocal and PitNullCompare (maybeLocal) stay accepted, and OwnNullStoreRow and OwnCalleeRow (a certain null stored into a row) stay rejected"
+
+# AMBIGUOUS_PATH switched off for the merge of two paths (rule merge-paths): a use of a binding with two or more paths.
+[[mutant]]
+id = "own-off-ambiguous-path-merge"
+component = "own"
+kind = "java-patch"
+bug = "The checker takes a binding with two or more paths (the join of `Ref(p)` and `Ref(q)` with `p` different from `q`) as usable at a use, and judges the statement by one of the paths, where docs/ownership.md section 4 rejects the use with AMBIGUOUS_PATH."
+spec = "docs/ownership.md section 4 (Join, Uses: 'stale, or with two or more paths: AMBIGUOUS_PATH'); section 6, rule: merge-paths; section 11 (ifjoin, loopRebind, `c ? m[0] : m[1]`)"
+caught_by = "evidence:all (the header REJECT AMBIGUOUS_PATH against an ACCEPT; the evidence of this code is `none`); OwnAmbigIfJoin (ifJoin), OwnAmbigIndexTernary (idxTernary), OwnAmbigLoopRebind (loopRebind), OwnAmbigParamTernary (pick), OwnAmbigTernary (pick, pickBox, pickThis), OwnUsedAfterLen (usedAfter); diff:smoke, then diff:quick shows it where the model writes through one array and the JVM through the other; OwnSamePathJoin and OwnJoinIndexOnly stay accepted"
+
+# AMBIGUOUS_PATH switched off for the second event of 'stale': a write into a slot that a path goes through does not end the paths it covers.
+[[mutant]]
+id = "own-off-ambiguous-path-slot-write-stale"
+component = "own"
+kind = "java-patch"
+bug = "A store of a reference into a slot (a move or a copy) and a write that a call makes do not set `stale` on the bindings whose path the slot covers (section 4, event 2): `t = m[0]; m[0] = new int[2]; t[0] = 1` is accepted, and the model writes into the row that is no longer in `m`."
+spec = "docs/ownership.md section 4 ('What makes a binding stale', event 2; 'Covering'); section 5.1 rule 4; section 6, rule: access-paths; section 11 (`stale`, `mayEqual`, `deep`)"
+caught_by = "evidence:all (the header REJECT AMBIGUOUS_PATH against an ACCEPT); OwnStaleRowMove (stale), OwnStaleMayEqual (mayEqual), OwnStaleDeepPath (deep); diff:smoke, then diff:quick (the write goes to the detached row: the model and the JVM end with different arrays); OwnPathStillValid (otherSlot, deadPath) stays accepted"
+
+# AMBIGUOUS_PATH switched off for the first event: an assignment to a local that an index expression of a path reads.
+[[mutant]]
+id = "own-off-ambiguous-path-index-assign-stale"
+component = "own"
+kind = "java-patch"
+bug = "An `assign z …` does not set `stale` on the bindings that have a path with an index step whose expression mentions `z` (section 4, event 1): `int[] t = m[i]; i++; t[0] = 1` is accepted, and the model evaluates `m[i]` with the new `i`."
+spec = "docs/ownership.md section 4 ('What makes a binding stale', event 1); section 5 ('After every `assign z …`'); section 6, rule: access-paths"
+caught_by = "evidence:all (the header REJECT AMBIGUOUS_PATH against an ACCEPT); OwnStaleIndexInc (idx); diff:smoke, then diff:quick (the write goes to the row at the new index in the model and to the old one in the JVM)"
+
+# summaries: a direct write of a scalar element or field through a parameter is not recorded in W.
+[[mutant]]
+id = "own-summary-writes-store-readonly"
+component = "own"
+kind = "java-patch"
+bug = "For a `store` of a scalar into an `elem` or a `field` the checker adds the shape of the path to R and not to W: a parameter that the method writes only by such stores is listed in `reads` and not in `writes` (nor in `returns.updated`), so the manifest marks a written argument read-only."
+spec = "docs/ownership.md section 5 (statement `store elem(a, i) := v`, scalar element: `write(p ++ [i])`), section 5.1 (summaries), section 8 (`writes`: the parameters that occur in W; `returns.updated` is `writes`)"
+caught_by = "diff:smoke, then diff:quick (the model returns no new array: the array after the call is unchanged in the model and written in the JVM); evidence:all (the manifest's `writes`; ALIAS_ARGS rejects that need W); OwnParamWriteArray (write, writeLong, increment, fill), OwnNestedRowWrite (rowWrite, rowAdd, cube), OwnParamWriteInPlace (setW, setX, tab, nested, crossWrite), ArrInt (store, swap)"
+
+# summaries: only the last of two written parameters is marked read-only.
+[[mutant]]
+id = "own-summary-writes-last-param-readonly"
+component = "own"
+kind = "java-patch"
+bug = "When the manifest is written the checker drops the parameter of the highest position from `writes` (and `returns.updated`) when `writes` has two or more parameters; the summary used at call sites is not changed."
+spec = "docs/ownership.md section 8 (`writes`: 'the names of the reference parameters whose arrays, rows or objects the method may write, in parameter order'; `updated` is `writes`); docs/promise/soundness.md 3.3 (PLAN §6.3: the written parameters are returned after the result)"
+caught_by = "diff:smoke, then diff:quick (the second array is not returned by the model, so its writes are lost); evidence:all (the manifest); OwnParamsDisjointWrite (copyFirst, swapAt: both a and b are written), OwnParamWriteInPlace (crossWrite: a.w is written and b.w only read, so it is not shown)"
+
+# summaries: a reference moved or copied into a slot (a write of the slot) is not recorded in W.
+[[mutant]]
+id = "own-summary-writes-move-readonly"
+component = "own"
+kind = "java-patch"
+bug = "The move and the copy of a reference into a slot or a field (section 5) do not call `write(q)` for the slot: a parameter that the method changes only by putting a fresh row or object into it is not in `writes`, and the paths that the slot covers are not ended."
+spec = "docs/ownership.md section 5 (the move: `write(q)`; the copy: `write(q)` for the slot `q`), section 8 (`writes`)"
+caught_by = "diff:smoke, then diff:quick (the model returns the old rows or the old field: the JVM has the new object); evidence:all (the manifest's `writes`; the AMBIGUOUS_PATH rejects that need the covering); OwnFreshMoveIntoRow (put, putTwo), OwnFreshMoveField (reset, setNew, makeStore), OwnStaleRowMove (stale)"
+
+# ---- M6-F6 (plan/M6-tasks.md, M6-F6; decision "M3-mutkinds"): the mutants of M6's code. Written from docs/ir-spec.md (2.6.1 KS1, 3.2.4 and L36 KS3, L38.3 KD2, L40 KD3, 6a KN1 to KN5),
+# docs/ownership.md (section 4 KN4 (a) to (c), 5.0, 5.1) and docs/naming.md ("Unsigned boundaries and external rows (M6)"), with no component's code and no patch; the patches are a builder's
+# (mutation/patches/<id>.patch for each java-patch) and the reviewer checks each against its entry. `own-off-null-elements-maybe-null-use` was derived again at M6-T1e (decision
+# "M6-T1e-B1M") and is read as it stands above: it is not written again here. It is a defect of its own, in the same checker function, when a literal `null` or a `Null` local
+# is taken for a parameter that the IR does not mark `nullable` (own-kn4-null-arg-unflagged-param below).
+# A fixture or a suite named below that does not exist yet is marked "(planned)": the catalog's rows for it are `planned` and the entry is caught only once its file is written
+# and its group is activated (CATALOG.md, "Notes on the M6-F6 entries"). The Kotlin reader's flags change the IR document and the inputs of a run, and the verdict only at a
+# slot where a `null` is stored, passed or returned; so a `kotlin` entry names `evidence:all` for the verdict it moves and the reviewer's part 6 of review/M6-T1b (the production
+# reader read against the text on every member of a class file) for the fact itself, which neither suite of RunCatalog can show alone.
+
+# ---- kotlin: the reader of the metadata (KN1 to KN3), the placement of the flags
+
+# a nullable fact dropped at a return: the matched member's `returnType` marked nullable sets no `nullable` flag on the return
+[[mutant]]
+id = "kotlin-nullable-fact-dropped-return"
+component = "kotlin"
+kind = "java-patch"
+bug = "After the three guards pass, the placement leaves the `nullable` flag false on the return of a function and on the return of a property getter, whatever `returnType.isNullable` says; a nullable value at a parameter or a field is placed as before. A Kotlin `fun mk(n: Int): IntArray?` therefore has a return with no flag: its `return null` and its return of a maybe-null local keep `NULL_ELEMENTS`, and a caller reads the result as `Ref((A(s)))`, which it may use without a test."
+spec = "docs/ir-spec.md 6a, KN1 ('a value is its `KmType` ... its classifier and `isNullable`'; the table's `returnType` row for a function and for a getter), KN2 ('Placement, after all three guards pass': 'Set `nullable` only when the metadata value is marked nullable and the descriptor position is an array or class type'), KN3 (one function supplies the flags and only sets them); docs/ownership.md 5.0 ('return where the method `ret` is `nullable`', 'call result whose callee `ret` is `nullable`')"
+caught_by = "evidence:all (the header of a Kotlin method that returns `null` or a maybe-null local from a function typed `IntArray?`: ACCEPT against NULL_ELEMENTS; and of its caller, which tests the result: ACCEPT against UNKNOWN_EXTERNAL for the callee that has no model); KtNullableOption (planned: the `IntArray?` return, handled as an `Option`), KtElvis and KtSafeCall (planned: the nullable call result tested with `?:` and `?.`), OwnKtNullableField (the getter of its `IntArray?` property); diff:smoke, then diff:quick shows it only through the callee and caller that the accepted verdict adds; review/M6-T1b part 6 (`expected/reader.txt`: the production reader against the text on every member of `probes/Kn1b.kt`, a `DISAGREE` line), review/M6-T1d (the flags of the lifted document, `expected/manifest.txt`)"
+
+# a nullable fact dropped at a parameter: no `nullable` on a value parameter, an extension receiver, a context parameter or a setter value
+[[mutant]]
+id = "kotlin-nullable-fact-dropped-param"
+component = "kotlin"
+kind = "java-patch"
+bug = "The placement sets no `nullable` flag on any parameter position of a member that the guards passed, though the value is marked nullable: a position that comes from `valueParameters`, `receiverParameterType` or `contextParameters` (a function's, a constructor's, a getter's or a setter's list), and a setter's last position, which comes from `setterParameter.type` or, when there is none, the property's `returnType`; a nullable return and a nullable field are placed as before. A Kotlin `fun f(a: IntArray?)` is lifted with an unflagged `a`: the entry binds `nonnull(a)` as for Java, a caller's `null` or maybe-null argument is `NULL_ELEMENTS`, and `a!!` and `a ?: z` are judged under `nonnull(p)`."
+spec = "docs/ir-spec.md 6a, KN1 (the table: `contextParameters`, then `receiverParameterType`, then `valueParameters`, in descriptor order; the `setterSignature` row: 'the getter's list, then the setter value', whose type is `setterParameter.type` or the property's `returnType`), KN2 (placement: nullable on an array or class position), KN3 ('False leaves the parameter under `nonnull(p)` ... exactly as for Java'; 'entry/call arguments for parameters'), KN5; docs/ownership.md 5.0 ('entry parameter with `nullable`', 'call argument for a callee parameter with `nullable`')"
+caught_by = "evidence:all (the header of a Kotlin caller that passes `null` or a maybe-null local to an `IntArray?` parameter: ACCEPT against NULL_ELEMENTS); KtNullableOption (planned: the `IntArray?` parameter), KtElvis and KtSafeCall (planned), KtBangBang (its parameters `IntArray?`, `LongArray?`, `Array<IntArray>?` and `Cell?`: the golden IR and manifest lose the flag, and the model's entry keeps `nonnull(p)` whole; a run feeds `null` only to a flagged slot, so the NPE case of `bangLen` is no longer among the inputs); review/M6-T1b part 6 (`expected/reader.txt`), review/M6-T1d (`expected/manifest.txt`: the `assumes` of a flagged parameter)"
+
+# a nullable fact dropped at a field: a property's backing field is not marked nullable
+[[mutant]]
+id = "kotlin-nullable-fact-dropped-field"
+component = "kotlin"
+kind = "java-patch"
+bug = "For a property's `fieldSignature` (a property that is not delegated, KN1) the placement sets no `nullable` flag on the instance field's record, though the matched `returnType` is nullable; the getter's and setter's lists are placed as before. `class W { @JvmField var w: IntArray? = null }` keeps the field under the bytecode's definite-non-null rule: the constructor's `putfield w := null` is `NULLABLE_FIELD`, and a read of the field is the unflagged binding."
+spec = "docs/ir-spec.md 6a, KN1 (the table: property `fieldSignature`, 'returnType, only when `isDelegated` is false'), KN2 (placement), KN3 ('stores/reads/definite assignment for an instance field'), KN5 ('a field has no compiler member; its flag reads that whole-document condition'); docs/ownership.md 5.0 ('read of a `nullable` instance reference field', 'definite assignment of a `nullable` reference field', 'store `const null` or `Null` into a `nullable` reference field')"
+caught_by = "evidence:all (the header of a Kotlin class with a nullable property whose constructor leaves it null or stores `null`: ACCEPT against NULLABLE_FIELD; OwnKtNullableField once its header is derived again from the text, group N), OwnKtSafeCallField (the field of type `IntArray?` of a parameter, read with `?.`), OwnKtInteropField; diff:smoke, then diff:quick only if the model differs from the JVM for the null field (a flagged field starts as `none`); review/M6-T1b part 6 (`expected/reader.txt`: the fields of `Kn1b.kt`), review/M6-T1d (`expected/manifest.txt`)"
+
+# a fact matched to the wrong overload: the signature guard reads the name and ignores the descriptor
+[[mutant]]
+id = "kotlin-fact-wrong-overload"
+component = "kotlin"
+kind = "java-patch"
+bug = "The signature guard matches a metadata member to a JVM method by its name alone (the first recorded signature whose name is equal), not by name and descriptor byte for byte; the guards that follow still run on the member that was matched. Two overloads `fun h(a: IntArray?, s: String): Int` and `fun h(a: IntArray, t: Any): Int` (JVM `h([ILjava/lang/String;)I`, `h([ILjava/lang/Object;)I`) differ at a position that KN2's table does not compare (`String`, `Any`), so guard 3 passes the second method read with the first's values: the flag of the first's `a` is placed on the second's position 0, whose own metadata value is not nullable. (A pair that differs at a compared position, such as `g(a: IntArray?)` and `g(a: LongArray)`, is refused by guard 3 and gives no fact: it does not show this defect.)"
+spec = "docs/ir-spec.md 6a, KN2 guard 1 ('a fact names a member of the very class file whose metadata holds it, with exactly the member's JVM name and descriptor, byte for byte. No matching fact, or two matching facts, gives no fact. Use a recorded mangled name verbatim; no name pattern ...'), guard 3 (the descriptor position must be in the compared set), KN3 ('A misorder invisible to the type guard ... is not a non-nullness proof')"
+caught_by = "evidence:all (a Kotlin file with such a pair: the second overload `h([ILjava/lang/Object;)I` gets `nullable` on parameter 0 where its metadata has none, so its own `nonnull(p)` is waived; this moves a verdict only if its body uses `a` without a test, and a caller's call to it with `null` is judged as a call to a flagged parameter); NamesOverloadArray (the Java twin has no metadata: the names stay overloaded and unflagged), KtNamedArgs and KtDefaultArgs (planned: a `$default` beside its function); review/M6-T1b part 6 (`expected/reader.txt`: members of one name in `Kn1b.kt`, such as the `@JvmOverloads` and covariant-override members, and a pair like `h` above: a `DISAGREE` line), review/M6-T1a (the set's `tools/Facts.java` `kn2` against the production on its probes)"
+
+# the arity guard dropped: a hidden parameter no longer gives the whole member no fact
+[[mutant]]
+id = "kotlin-arity-guard-dropped"
+component = "kotlin"
+kind = "java-patch"
+bug = "The arity guard (KN2, guard 2) is not applied: a member whose descriptor has more parameters than the metadata has values is mapped value by value from the start of the descriptor, so the hidden `Lkotlin/jvm/internal/DefaultConstructorMarker;` of `KU(val u: UInt, val b: IntArray?)`'s `<init>(I[ILkotlin/jvm/internal/DefaultConstructorMarker;)V` keeps the facts of `u` and `b` and a `$default` or mask-carrying member takes the flags of its listed values on the wrong descriptor positions."
+spec = "docs/ir-spec.md 6a, KN2 guard 2 ('the descriptor's parameter count equals the number of values above. Do not count the IR's leading `this` ... Any hidden parameter makes the whole member get no fact, even if another position would have matched'), 'Hidden constructor marker (R3-N1)'"
+caught_by = "review/M6-T1b part 6 (`expected/reader.txt`, `expected/reader2.txt`: the hidden-marker constructors and `Kn1b.kt`'s enum/inner/suspend members must get 'no fact (...)' and a `DISAGREE` line shows the flags); review/M6-T1a (`tools/Facts.java` `kn2` on its probes); evidence:all and diff:smoke show it only if a verdict moves: the constructor of a value class with a nullable array (`OwnKtDataCopyArray`'s `Buf`, KtDataClass and `OwnKtDataClassCopy`, group D) gains a flag on its marker position, which V-FLAG-1 (KN5) or the lifter's descriptor refuses"
+
+# an unsigned classifier read as signed: kotlin/UInt and kotlin/ULong are not mapped to `unsigned`
+[[mutant]]
+id = "kotlin-unsigned-classifier-as-signed"
+component = "kotlin"
+kind = "java-patch"
+bug = "The placement sets `unsigned` only for the classifiers `kotlin/UByte` and `kotlin/UShort`; a value whose classifier is `kotlin/UInt` or `kotlin/ULong` (its descriptor `I` or `J`) is placed as the signed `Int` and `Long` are, with no flag; a typealias to `UInt` keeps its expanded classifier and is placed the same way. The IR record of `fun addI(a: UInt, b: UInt): UInt` has no `unsigned` on `a`, `b` or the return, and the harness draws only the signed edge patterns for them."
+spec = "docs/ir-spec.md 2.3 ('The unsigned boundary (KU4, M6)': KN3's single flag function sets `unsigned` when the matched metadata classifier and JVM descriptor are respectively `kotlin/UByte` and `B`, `kotlin/UShort` and `S`, `kotlin/UInt` and `I`, or `kotlin/ULong` and `J`; an extension receiver is descriptor parameter 0; a typealias keeps its expanded classifier), 6a KN2 (placement: 'Set `unsigned` only when the value's classifier is `kotlin/UByte`, `UShort`, `UInt` or `ULong` and that position is `B`, `S`, `I` or `J`'), docs/naming.md 'Unsigned boundaries and external rows (M6)'"
+caught_by = "review/M6-T1b part 6 (`expected/reader.txt`: the unsigned fields of every width in `Kn1b.kt`, the production against the text, a `DISAGREE` line), review/M6-T1d (`expected/manifest.txt` and `tools/flags.txt`: the `unsigned` members of the lifted document), review/M6-T2a (the Kotlin probes); KtUnsignedTypes (planned: the golden IR of its `UInt` and `ULong` parameters and returns; `diff` draws the high-bit patterns 2^31 and 2^32-1 as bits for a flagged slot), KtUnsignedAdd, KtUnsignedDivRem, KtUnsignedCompare, KtUnsignedConv (planned); evidence:all and diff:smoke see no verdict move: the flag changes no operation (docs/ir-spec.md 2.3, 'unsigned changes no JVM type, operation, narrowing, comparison or call')"
+
+# ---- own: M6's KN4 (docs/ownership.md section 4, 5.0), beside own-off-null-elements-maybe-null-use
+
+# the refinement of a null test reaches every local whose binding equals the tested one, in place of its copy group
+[[mutant]]
+id = "own-kn4-refine-equal-binding"
+component = "own"
+kind = "java-patch"
+bug = "In `if (nullcmp op x) T E` and after `check.nonnull x` with `x` bound `M(p)`, the checker binds `Null` (null arm) or `Ref(p)` (non-null arm) every local whose binding equals `x`'s `M(p)`, not the locals of the group of `x`, and does the same for the group holding `p`. Two locals that are assigned apart (`t = c ? a : null; u = c ? a : null`) hold equal bindings and are different groups; testing `t` then refines `u`, so `first(u)` after `if (t != null)` is accepted, and `u` can be null on the JVM when `t` is not."
+spec = "docs/ownership.md section 4 ('Copy groups (KN4 (a))': 'Equal path bindings do not establish a copy group: `x` and `y` separately assigned on different arms can each be `M(p)` without holding the same reference on an execution'; 'The two null refinements (KN4 (b))': 'bind its whole group `Null` in the null arm ... Testing one local never refines another just because their bindings look equal'), 5.0, section 11"
+caught_by = "evidence:all (the header REJECT NULL_ELEMENTS against an ACCEPT): OwnMaybeNullEscape (twoLocals: `u` and `t` are two ternaries of equal binding, `first(u)` under `t != null`); `sameGroup` (`u = t`, one group, ACCEPT) and `testWrongOne` (REJECT) keep their verdicts, so the entry is separate from own-off-null-elements-maybe-null-use, whose uses it leaves refused; diff:smoke, then diff:quick only if the accepted model differs from the JVM when `u` is null and `t` is not; review/M6-T1e (`Kn4a`: the copy-group probes `copyTest`, `leaveGroup`, `sameNull`); docs/decisions.md 'M6-T1a-r1' (the reviewer's F1: refining every local of equal binding breaks C3 on `aliasK`)"
+
+# KN4 (c): a new run of an allocation statement does not stale the bindings rooted at it
+[[mutant]]
+id = "own-kn4-allocation-rule-dropped"
+component = "own"
+kind = "java-patch"
+bug = "Before a `newarray`, `multianewarray`, `new` or a call with a reference result binds its target, the checker no longer sets `stale` on the bindings rooted at `A(s)` and no longer ends the holds on slots rooted there. In a loop, `p = t` carries the object of the previous run of `new int[1]`; the new run binds `t` to `A(s)` again, `p` is still `M((A(s)))` or `Ref((A(s)))`, and `if (p != null)` refines it, or a use of it, as if it were the object of the present run. The older object is identified with the new root."
+spec = "docs/ownership.md section 4 ('What makes a binding stale', event 3 / KN4 (c): 'stale every binding rooted at `A(s)` and end every hold on a slot rooted at `A(s)`. ... On the JVM this run makes/returns the new object, while an older local can still hold the previous run's object; a refinement must never identify that older object with this root'), 5.0 ('call result whose callee `ret` is `nullable` ... apply event 3 before binding it'), 5.1 rule 6"
+caught_by = "evidence:all (the header REJECT AMBIGUOUS_PATH against an ACCEPT): OwnMaybeNullStale (prev: the test of `p`, the previous run's object; staleTest stays AMBIGUOUS_PATH by event 1); diff:smoke, then diff:quick only if an accepted model differs from the JVM in the loop (the model writes through the present run's array where the JVM writes through the previous one); review/M6-T1e (`Kn4a`: `twoRuns`, `loopAlloc`; `Kn4m` (flags): `prevAfterCall`, `prevBeforeCall`)"
+
+# a null or maybe-null argument is taken for a parameter that the IR does not mark `nullable`
+[[mutant]]
+id = "own-kn4-null-arg-unflagged-param"
+component = "own"
+kind = "java-patch"
+bug = "At a call, the checker waives the `NULL_ELEMENTS` report of a `const null`, a `Null` and an `M(p)` argument whatever the callee's parameter record says: the function that reads the slot's flag answers true for every callee parameter at this boundary, though the IR does not mark it `nullable`. `first(null)`, `int[] t = null; first(t)` and `first(m)` for an `M` local are accepted, and the callee's `nonnull(p)` is then broken by the caller on the JVM (the callee reads `null`). The other boundaries (a return, a store into a row, an unflagged field) and the two null tests keep their reports and refinements, and an `M` at a store or a return stays refused, which own-off-null-elements-maybe-null-use takes for its own."
+spec = "docs/ownership.md 5.0 ('call argument for a callee parameter with `nullable`': 'without that flag each reports `NULL_ELEMENTS`'; 'One checker function reads a slot's flag from the IR document'), 5.1 rule 1 ('A `const null`, a `Null` and an `M` argument report `NULL_ELEMENTS` exactly when the callee's parameter is not `nullable`'), section 6 rule: nonnull-params; docs/ir-spec.md 6a KN3 ('False leaves the parameter under `nonnull(p)` ... A true nullable flag widens a slot only because every producer and consumer of that slot reads the same document's flag')"
+caught_by = "evidence:all (the header REJECT NULL_ELEMENTS against an ACCEPT, and UNKNOWN_EXTERNAL against an ACCEPT for the callers of a callee that gains a model): OwnMaybeNullEscape (passMaybe, twoLocals, whose `first` has no flag), OwnCalleeMaybe (useMk, useMkTwice stay as they are: the callee `mk` is refused for its return); no catalog file passes a literal `null` or a `Null` local to an unflagged parameter, so those two forms are seen by the module tests of `frontend/own` and review/M6-T1e (`Kn4k`: `nullParam` ACCEPTED only where the parameter is flagged) and need a near-miss file, asked for in CATALOG.md ('Notes on the M6-F6 entries'); diff:smoke, then diff:quick only if the accepted model differs from the JVM on the NPE of the callee"
+
+# ---- lift: M6's rules of the lifter (KD2, KD3, KS1, KS3)
+
+# KD2: the companion production taken without the condition on the marker constructor's bytes
+[[mutant]]
+id = "lift-kd2-marker-ctor-body-unchecked"
+component = "lift"
+kind = "java-patch"
+bug = "The reader of a `<clinit>` that takes KD2's production tests that C is `ACC_FINAL`, extends `Object`, declares no interface, no field and no `<clinit>`, and has exactly two `<init>`, but not the code of the two constructors: a `(Lkotlin/jvm/internal/DefaultConstructorMarker;)V` whose body is more than `aload_0; invokespecial C.<init>()V; return` (a `putstatic`, a call or a second invocation) is run by extraction like the closed one. The initializer's constants are then read from a class that did more than the production allows, and D's reads are not `CLINIT_SIDE_EFFECT`."
+spec = "docs/ir-spec.md L38.3 ('The companion production (M6, KD2)': 'The `()V` constructor's code is `aload_0; invokespecial java/lang/Object.<init>()V; return`. The `(Lkotlin/jvm/internal/DefaultConstructorMarker;)V` constructor's code is `aload_0; invokespecial C.<init>()V; return`. Neither has an exception handler'; 'A failure of any grammar clause, including the clauses on C, ... is `CLINIT_SIDE_EFFECT` at reads of D's constants'), L38.4"
+caught_by = "evidence:all (the header REJECT CLINIT_SIDE_EFFECT against an ACCEPT, for a near-miss class whose marker constructor has a longer body; no compiler writes one, so the file is an assembler listing: M6-F4's part 2, 'a companion that breaks one of KD2's conditions', planned); KtCompanion, KtCompanionConst (planned: the accepted companion), KtStaticCompanion (a control: ACCEPT as M6-T3b merged it, its companion meets every clause of L38.3, so the patched reader accepts it too); review/M6-T3a and its successors (the production tested on a companion with each condition broken in turn)"
+
+# KD3: a marker method recognised though its last parameter's slot is read
+[[mutant]]
+id = "lift-kd3-marker-slot-read-allowed"
+component = "lift"
+kind = "java-patch"
+bug = "The recogniser of L40's marker method tests the flags, the `$default` name or the constructor form and the type of the last parameter, but not the 'never loaded' clause: an `aload s`, `astore s` or `iinc` on the marker's slot is not looked for, so a `$default` (or a constructor taking `DefaultConstructorMarker`) that tests or forwards its last parameter is lifted as a marker method, its parameter has `kind: \"marker\"` and no local, and the instruction that reads it has nothing to read."
+spec = "docs/ir-spec.md L40 ('No `iload`, `lload`, `fload`, `dload`, `aload`, `istore`, `lstore`, `fstore`, `dstore`, `astore`, `iinc` or `ret` names s ... Read all instructions, reachable or not, including their short and `wide` forms'; 'an open or interface member whose `$default` tests or forwards the last slot is outside the form'; 'A method outside either clause is no marker method: every parameter and call is treated as before'), 2.3 (`kind: marker`), docs/ownership.md 5.1 ('Marker callees (M6, KD3)')"
+caught_by = "evidence:all (the header of a near-miss whose `$default` reads its `Object` parameter: REJECT UNSUPPORTED_TYPE for the parameter against a lifter failure or a changed ACCEPT/REJECT; M6-F4's part 2, 'a `$default` whose marker is read (KD3)', planned), KtDefaultArgs (planned: the `$default` that is a marker method, ACCEPT as a callee), OwnKtDataCopyArray (a control: its `dup` calls `copy$default`, a marker method that reads only its mask, so it is lifted alike with and without the planted bug; R:NULL_ELEMENTS in the Kotlin file as M6-T3b merged it, R:UNKNOWN_EXTERNAL in the Java twin); diff:smoke, then diff:quick only if the lifted marker changes a model; review/M6-T3a and its successors (the marker probes of `Probe3c.kt`: private and `vararg` forms)"
+
+# KS1: a class of the tree that is neither final nor a candidate is taken as a variant
+[[mutant]]
+id = "lift-ks1-final-check-dropped"
+component = "lift"
+kind = "java-patch"
+bug = "When the lifter closes a sealed tree it does not test clause (d), 'every class of the tree is R, a class with `ACC_FINAL`, or a candidate': a class named by a node's `PermittedSubclasses` list that is not final and has no list of its own (an open subclass) is taken as a variant. The tree is marked closed, `sealed` and `permitted` are written, and `instanceof` of that class is a `test` of a hierarchy that the JVM does not close: an unlisted subclass of the open class can exist."
+spec = "docs/ir-spec.md 2.6.1 (KS1 (d): 'Every class of the tree is R, a class with `ACC_FINAL`, or a candidate'; 'R's tree is *closed* when (c), (d) and (e) hold'; the JVM argument's link 6 'It is a variant or a candidate to which links 2 to 6 apply again: (d); a final class's subclass is refused by the JVM at every version'), 10f (the validator's V rules on the records, which read 'a name whose record is of kind `final`')"
+caught_by = "evidence:all (the header of a near-miss hierarchy with an open listed class: REJECT UNSUPPORTED_TYPE or UNSUPPORTED_INSN:instanceof against an ACCEPT; M6-F4's part 2, 'a hierarchy that breaks one of KS1's conditions', planned); KtSealedInductive, KtSealedWhen, KtSealedWhenElse and ObjInstanceofSealed (planned: the closed hierarchies stay ACCEPT); UnsupInstanceof and UnsupCheckcast (a non-sealed hierarchy stays refused); the validator refuses the marked record whose listed name is not of kind `final` or a candidate (10f, V rules), so the document fails validation before it is used; review/M6-T4a (`L5`, the final-class link of the loading probes) and review/M6-T4b"
+
+# KS3: a narrowing cast written without the must-analysis
+[[mutant]]
+id = "lift-ks3-cast-without-must-analysis"
+component = "lift"
+kind = "java-patch"
+bug = "For `checkcast P` on an analysis class C of the same tree with P strictly below C, the lifter writes the marked narrowing assignment whenever P belongs to the tree and is accessible, without asking the must-analysis whether a branch on `instanceof P` dominates the cast on every route (the partition and the proved facts of L36 (KS3.3) are not consulted). A cast that the JVM would refuse with `ClassCastException` (the operand is a sibling variant, or the test is on one route only) is lifted as a narrowing."
+spec = "docs/ir-spec.md L36's test and cast (KS3): 'P strictly below C writes the marked assignment of 3.3 only when the must-analysis proves it. Every other cast in a tree is `UNSUPPORTED_INSN:checkcast`; no throwing narrowing is modeled'; 'The must-analysis, on blocks (KS3.3)' (an edge proves P for x; meet the incoming edges, so a fact present on only one is lost; only a branch on the test itself establishes a fact); 3.2.4"
+caught_by = "evidence:all (the header of a near-miss cast that its test does not dominate: REJECT UNSUPPORTED_INSN:checkcast against an ACCEPT; M6-F4's part 2, 'a cast that its test does not dominate (KS3)', planned); diff:smoke, then diff:quick (the JVM throws `ClassCastException` where the model narrows and goes on); KtSealedWhen and ObjInstanceofSealed (planned: the cast after the test stays ACCEPT), UnsupCheckcast; the validator's must-analysis (10f) refuses the marked assignment whose proof it cannot repeat, so a document that the patched lifter writes fails validation; review/M6-T4b"
+
+# ---- jdk: the models of the unsigned rows (docs/naming.md, 'Unsigned boundaries and external rows (M6)')
+# The two models are not on this branch's tree yet (they come with M6's unsigned runtime); each replacement was compiled, renamed, in a scratch file that imports AchatesExec, against the types of docs/naming.md.
+
+# Integer.divideUnsigned divides as signed values: any operand with the top bit set gives the signed quotient
+[[mutant]]
+id = "rt-jdk-integer-divide-unsigned-signed"
+component = "jdk"
+target = "Jdk.Integer.divideUnsigned"
+kind = "replace-def"
+replacement = """
+def Jdk.Integer.divideUnsigned (a b : JInt) : JResult JInt :=
+  if b == 0#32 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.sdiv b)
+"""
+jvms = "JDK Integer.divideUnsigned(int,int): both arguments are treated as unsigned (the quotient of the 32-bit patterns read as non-negative numbers)"
+caught_by = "conformance:jdk_integer_divide_unsigned (a dividend or a divisor from 2^31 up, MIN, -1; the zero divisor still throws); diff:smoke, then diff:quick; JdkUnsignedInt, KtUnsignedDivRem (planned)"
+
+# Long.remainderUnsigned takes the signed remainder
+[[mutant]]
+id = "rt-jdk-long-remainder-unsigned-signed"
+component = "jdk"
+target = "Jdk.Long.remainderUnsigned"
+kind = "replace-def"
+replacement = """
+def Jdk.Long.remainderUnsigned (a b : JLong) : JResult JLong :=
+  if b == 0#64 then JResult.throw JExn.arithmeticException
+  else JResult.ok (a.srem b)
+"""
+jvms = "JDK Long.remainderUnsigned(long,long): both arguments are treated as unsigned"
+caught_by = "conformance:jdk_long_remainder_unsigned (a dividend or a divisor from 2^63 up, MIN, -1; the zero divisor still throws); diff:smoke, then diff:quick; JdkUnsignedLong, KtUnsignedDivRem (planned)"
+
+# C2-T2b: entries of the kind `lean-patch` (component `tvcheck`: a bug in the validation check's Lean source, lean/AchatesProof/TvCheck/**). The live catalog has
+# none yet (C2-F1 writes them, C2-T2c the patches); these three, one per way of naming suites, let the self-test list the kind's rows and read its schema from a file.
+# Their rows have the role `tvcheck`: item 2's counts above are the same with and without them.
+[[mutant]]
+id = "tvcheck-assumes-word-dropped"
+component = "tvcheck"
+kind = "lean-patch"
+bug = "The statement the check builds from a manifest's assumes list leaves one word out, so a theorem about fewer assumptions is compared and found the same."
+spec = "docs/promise/soundness.md section 6.1, the validation check's row: the statement it builds from the manifest"
+caught_by = "tvcheck:self-test; tvcheck:models; review:M12-T7b"
+
+[[mutant]]
+id = "tvcheck-theorem-by-name"
+component = "tvcheck"
+kind = "lean-patch"
+bug = "The check finds a method's theorem by its name alone and does not require that its type is the statement the check built."
+spec = "docs/promise/proof-templates.md section 5, the theorem of a method"
+caught_by = "tvcheck:models"
+
+[[mutant]]
+id = "tvcheck-kernel-skips-declaration"
+component = "tvcheck"
+kind = "lean-patch"
+bug = "The kernel's re-check leaves out one declaration the theorem rests on."
+spec = "docs/naming.md, Kernel replay in the validation check (M12-T9)"
+caught_by = "review:M12-T7b, then review:M12-T7d"

@@ -1,0 +1,25 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.util.Arrays#fill([BB)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkNarrowArgsRaw#fillB200([B)V at=4 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillBFromShort([BS)V at=2 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillBInt([BI)V at=2 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillBMinus129([B)V at=4 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([CC)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkNarrowArgsRaw#fillCFromByte([CB)V at=2 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillCInt([CI)V at=2 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillCMinusOne([C)V at=2 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([SS)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkNarrowArgsRaw#fillSFromChar([SC)V at=2 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillSInt([SI)V at=2 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([ZZ)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkNarrowArgsRaw#fillZFromByte([ZB)V at=2 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillZInt([ZI)V at=2 line=-
+-- site: caller=spec.JdkNarrowArgsRaw#fillZTwo([Z)V at=2 line=-
+-- model: user supplies receiver, types, reads and writes

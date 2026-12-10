@@ -1,0 +1,74 @@
+ACCEPT  review.Accepts#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.Accepts#afterMove(Lreview/VOuter;)I  reads=["o"] writes=["o"] ret=value cw callees=2
+ACCEPT  review.Accepts#bothTrees(Lreview/VCell;)V  reads=["c"] writes=["c"] ret=void - callees=1
+ACCEPT  review.Accepts#chainCtor(I)I  reads=[] writes=[] ret=value - callees=1
+ACCEPT  review.Accepts#copy([I[I)V  reads=["a","c"] writes=["a"] ret=void - callees=0
+ACCEPT  review.Accepts#deepCall(Lreview/VOuter;I)V  reads=["o"] writes=["o"] ret=void cw callees=1
+ACCEPT  review.Accepts#deepTwo(Lreview/VOuter;Lreview/VOuter;)V  reads=["o","p"] writes=["o"] ret=void cw callees=0
+ACCEPT  review.Accepts#deepWrite(Lreview/VOuter;I)I  reads=["o"] writes=["o"] ret=value cw callees=1
+ACCEPT  review.Accepts#fillRow(Lreview/VCell;I)V  reads=["c"] writes=["c"] ret=void - callees=0
+ACCEPT  review.Accepts#freshDeep(Lreview/VOuter;)V  reads=[] writes=["o"] ret=void cw callees=2
+ACCEPT  review.Accepts#freshRowKept(Lreview/VCell;)[I  reads=[] writes=["c"] ret=fresh - callees=0
+ACCEPT  review.Accepts#incIdx(Lreview/VCell;I)V  reads=["c"] writes=["c"] ret=void - callees=0
+ACCEPT  review.Accepts#interiorWriteX(Lreview/VBox;)V  reads=["b"] writes=["b"] ret=void - callees=1
+ACCEPT  review.Accepts#keepAfterCall(Lreview/VBox;)I  reads=["b"] writes=["b"] ret=value - callees=1
+ACCEPT  review.Accepts#leafCopyCtor(Lreview/VLeaf;)I  reads=["c"] writes=[] ret=value cw callees=1
+ACCEPT  review.Accepts#leafFinalMethods(Lreview/VLeaf;)I  reads=["c"] writes=[] ret=value cw callees=2
+ACCEPT  review.Accepts#leafStatics(I)I  reads=[] writes=[] ret=value cw callees=2
+ACCEPT  review.Accepts#leafViaIface(Lreview/VSq;)I  reads=["q"] writes=[] ret=value cw callees=1
+ACCEPT  review.Accepts#loopCopy(Lreview/VHold;Lreview/VPt;I)V  reads=["h"] writes=["h"] ret=void - callees=0
+ACCEPT  review.Accepts#loopKeep(Lreview/VCell;I)I  reads=["c"] writes=["c"] ret=value - callees=1
+ACCEPT  review.Accepts#loopMove(Lreview/VCell;I)V  reads=["c"] writes=["c"] ret=void - callees=0
+ACCEPT  review.Accepts#partOfFresh()Lreview/VBox;  reads=[] writes=[] ret=fresh - callees=2
+ACCEPT  review.Accepts#recordLeaksAfter(Lreview/VHoldR;)I  reads=["h"] writes=["h"] ret=value - callees=2
+ACCEPT  review.Accepts#rowsDiffer(Lreview/VCell;)V  reads=["c"] writes=["c"] ret=void - callees=1
+ACCEPT  review.Accepts#rowsViaCall(Lreview/VCell;I)I  reads=["c"] writes=["c"] ret=value - callees=1
+ACCEPT  review.Accepts#selfFillOnly(Lreview/VBox;)V  reads=["b"] writes=["b"] ret=void - callees=1
+ACCEPT  review.Accepts#selfRead(Lreview/VBox;)I  reads=["b"] writes=[] ret=value - callees=1
+ACCEPT  review.Accepts#throwAfterMove(Lreview/VOuter;I)I  reads=["o"] writes=["o"] ret=value cw callees=1
+ACCEPT  review.Accepts#twoLevels(Lreview/VOuter;Lreview/VOuter;)V  reads=["o","p"] writes=["o"] ret=void cw callees=1
+ACCEPT  review.Accepts#valueTwice(Lreview/VWrap;Lreview/VWrap;Lreview/VPt;)Lreview/VPt;  reads=[] writes=["w","v"] ret=value - callees=0
+ACCEPT  review.VBox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.VBox#<init>(I)V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.VBox#<init>(IB)V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.VBox#<init>(IZ)V  reads=[] writes=[] ret=fresh - callees=2
+ACCEPT  review.VBox#bump()V  reads=["this"] writes=["this"] ret=void - callees=0
+ACCEPT  review.VBox#fillOnly([I)V  reads=["a"] writes=["a"] ret=void - callees=0
+ACCEPT  review.VBox#first()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.VBox#helper(Lreview/VBox;)V  reads=[] writes=["b"] ret=void - callees=0
+ACCEPT  review.VBox#readN([I)I  reads=["this","a"] writes=[] ret=value - callees=0
+ACCEPT  review.VBox#writeX([I)V  reads=["this","a"] writes=["this"] ret=void - callees=0
+ACCEPT  review.VCell#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.VCell#swapRow()V  reads=["this"] writes=["this"] ret=void - callees=0
+ACCEPT  review.VCtr#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+ACCEPT  review.VCtr#next()I  reads=["this"] writes=["this"] ret=value cw callees=0
+ACCEPT  review.VCtr#setW(II)V  reads=["this"] writes=["this"] ret=void cw callees=0
+ACCEPT  review.VFrame#<init>()V  reads=[] writes=[] ret=fresh cw callees=1
+ACCEPT  review.VHold#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+REJECT  review.VHold#gen(I)Lreview/VHold;  UNKNOWN_EXTERNAL:review.VPt#gen(I)Lreview/VPt;@92
+ACCEPT  review.VHoldR#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.VHoldR#gen(I)Lreview/VHoldR;  reads=[] writes=[] ret=fresh - callees=2
+ACCEPT  review.VLeaf#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+ACCEPT  review.VLeaf#<init>(Lreview/VLeaf;)V  reads=["o"] writes=[] ret=fresh cw callees=0
+ACCEPT  review.VLeaf#fin()I  reads=["this"] writes=[] ret=value cw callees=0
+ACCEPT  review.VLeaf#make()Lreview/VLeaf;  reads=[] writes=[] ret=fresh cw callees=1
+ACCEPT  review.VLeaf#priv()I  reads=["this"] writes=[] ret=value cw callees=0
+ACCEPT  review.VLeaf#sum(Lreview/VLeaf;Lreview/VLeaf;)I  reads=["a","b"] writes=[] ret=value cw callees=0
+ACCEPT  review.VLeaf#viaPriv()I  reads=["this"] writes=[] ret=value cw callees=1
+ACCEPT  review.VOuter#<init>()V  reads=[] writes=[] ret=fresh cw callees=1
+ACCEPT  review.VPt#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.VPt#<init>(ILjava/lang/String;I)V  UNSUPPORTED_TYPE:Ljava/lang/String;
+ACCEPT  review.VPt#<init>(ILreview/VWrap;J)V  reads=[] writes=["w"] ret=fresh - callees=0
+REJECT  review.VPt#gen(I)Lreview/VPt;  UNSUPPORTED_INSN:ldc@87, UNKNOWN_EXTERNAL:java.lang.Class#getName()Ljava/lang/String;@87, UNKNOWN_EXTERNAL:review.VPt#<init>(ILjava/lang/String;I)V@87
+ACCEPT  review.VRec#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.VRec#<init>(I)V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.VRec#<init>(ILreview/VHoldR;)V  reads=[] writes=["h"] ret=fresh - callees=1
+ACCEPT  review.VRec#a()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.VRec#equals(Ljava/lang/Object;)Z  UNSUPPORTED_TYPE:Ljava/lang/Object;, INVOKEDYNAMIC@119
+ACCEPT  review.VRec#gen(I)Lreview/VRec;  reads=[] writes=[] ret=value - callees=1
+REJECT  review.VRec#hashCode()I  INVOKEDYNAMIC@119
+REJECT  review.VRec#toString()Ljava/lang/String;  UNSUPPORTED_TYPE:Ljava/lang/String;, INVOKEDYNAMIC@119
+ACCEPT  review.VSq#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+ACCEPT  review.VSq#area()I  reads=["this"] writes=[] ret=value cw callees=0
+ACCEPT  review.VWrap#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+REJECT  review.VWrap#gen(I)Lreview/VWrap;  UNKNOWN_EXTERNAL:review.VPt#gen(I)Lreview/VPt;@91

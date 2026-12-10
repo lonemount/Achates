@@ -1,0 +1,30 @@
+# M2-S1: every ECJ golden against javac's (tests/fixtures/java, expected/{ir,lean}/{javac,ecj}); the M1-S1 judge with M1-T1a's Canon on
+# the ECJ goldens; tools/Live.java drives achates extract, achates check and achates lean on EcjShapes.java compiled here (a class path outside the
+# checkout: the CLI's build is in the key); achates lean looks for lean/lean-toolchain. Every ECJ golden must belong to a fixture
+# that lists ecj: the review fixtures with ECJ goldens are read too.
+# M12-T2d (2026-11-12): `cli`, no longer `cli loaded`. bin/achates now starts `extract` in an environment built from nothing
+# (LANG, TZ, JAVA_HOME), so the gate's class-loading trace (JAVA_OPTS) does not reach the JVMs of this set's `bin/achates extract`
+# runs: a world cut by the set's own trace lacks the classes they load (review/M5-T10b-port, README.md, "M12-T2d").
+cli
+path lean/lean-toolchain
+path tests/fixtures/java
+fixture tests/fixtures/review/M2-T6a/EmitShapes.java
+fixture tests/fixtures/review/M3-D2spike/D2Shapes.java
+# every review fixture, as review/M1-S1 reads them: the ECJ goldens of review/M3-T1a, M3-T1c, M3-T3a, M3-T3b and M3-T4b came after the two
+# lines above, and --prove-reads failed their 41 "no fixture that lists ecj" lines (found at M4-T2a's A16)
+path tests/fixtures/review
+path tests/fixtures/expected/ir/javac
+path tests/fixtures/expected/ir/ecj
+path tests/fixtures/expected/lean/javac
+path tests/fixtures/expected/lean/ecj
+path tests/fixtures/review/M1-S1/tools
+path tests/fixtures/review/M1-T1a/tools
+path frontend/emit/src/main/resources/achates/emit/lean-reserved.txt
+# the pinned ASM jars come from a Gradle dependency cache or the CLI's install, by the version in gradle/libs.versions.toml
+path gradle/libs.versions.toml
+output ir javac tests/fixtures/review/M2-S1/EcjShapes.java
+output ir ecj tests/fixtures/review/M2-S1/EcjShapes.java
+output lean javac tests/fixtures/review/M2-S1/EcjShapes.java
+output lean ecj tests/fixtures/review/M2-S1/EcjShapes.java
+# M5-T10b: the goldens under expected/ include the public fixtures' (tests/fixtures/public), whose sources the judge reads
+path tests/fixtures/public

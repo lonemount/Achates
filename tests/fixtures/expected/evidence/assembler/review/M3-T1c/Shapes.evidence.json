@@ -1,0 +1,19 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "review/M3-T1c/Shapes.asm",
+  "compiler": "assembler",
+  "methods": [
+    {"id": "review.Shapes#arrayResultCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#intResultCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#objectStoredCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;", "UNSUPPORTED_INSN:astore", "UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;", "UNSUPPORTED_INSN:pop"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#objectStoredReducible(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#floatPoppedCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#flt(I)F"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#rowOfObjectsCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#rows(I)[Ljava/lang/String;"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#nullArgCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#arrayArgReducible([II)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "review.Shapes#doubleResultCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#dbl(I)D"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#objectAtJoin(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;", "UNSUPPORTED_INSN:iinc", "UNSUPPORTED_INSN:iload"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#arrayStoredCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "review.Shapes#floatPopBlockCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#flt(I)F", "UNSUPPORTED_INSN:pop", "UNKNOWN_EXTERNAL:review.Shapes#flt(I)F", "UNSUPPORTED_INSN:pop"], "evidence": [{"kind": "none", "status": "pass"}]}
+  ]
+}

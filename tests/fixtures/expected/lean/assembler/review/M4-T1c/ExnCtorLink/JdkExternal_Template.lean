@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: review.NoStr#<init>(Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.ExnCtorLink#noCtor()V at=6 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: review.PrivCtor#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.ExnCtorLink#privCtor()V at=4 line=-
+-- model: user supplies receiver, types, reads and writes

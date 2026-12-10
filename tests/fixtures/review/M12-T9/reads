@@ -1,0 +1,15 @@
+# The set builds AchatesProof (lake, under lean/) and runs two Lean tools against it through scripts/lake.sh:
+# the replay driver (the toolchain's Lean.Kernel.Environment.replay on a forged package olean) and the library's
+# source scan (scripts/scan_sources.lean / AchatesProof.Scan); rounds 2's and 3's drivers (tools/Round2.lean, tools/Round3.lean) read the same
+# library build and the toolchain; round 3's driver is given the roots of the product's replay as step 5a of
+# scripts/proofs.sh reads them (scripts/proof-suite.sh walks lean/). run.sh checks the configuration first
+# (scripts/lake.sh --check reads the script, lean/'s three configuration files and their BuildConfig copies).
+path lean
+path scripts/lake.sh
+path scripts/scan_sources.lean
+path scripts/proof-suite.sh
+# The build's cases (build-cases.sh): the CLI writes the honest package (`cli`), scripts/tv-check.sh is the whole
+# check's route, and scripts/tv-build.sh is the deep worker (its other scripts stand in under tools/worker/).
+cli
+path scripts/tv-check.sh
+path scripts/tv-build.sh

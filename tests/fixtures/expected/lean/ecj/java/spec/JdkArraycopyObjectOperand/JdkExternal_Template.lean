@@ -1,0 +1,6 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.JdkArraycopyObjectOperand#fromMerge(Z[I[J[II)V at=14 line=25
+-- site: caller=spec.JdkArraycopyObjectOperand#intoMerge(Z[I[I[JI)V at=14 line=29
+-- model: user supplies receiver, types, reads and writes

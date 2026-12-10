@@ -1,0 +1,78 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "c333a7902de7ada4882a4bcd0b146f256c152a5afdd512b06645533a5649a643",
+  "methods": [
+    {
+      "id": "ownership.OwnRecordValue#make(II)Lownership/Pair;",
+      "lean": "ownership.OwnRecordValue.make",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Pair#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnRecordValue#shift(Lownership/Pair;I)Lownership/Pair;",
+      "lean": "ownership.OwnRecordValue.shift",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Pair#<init>(II)V","ownership.Pair#x()I","ownership.Pair#y()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnRecordValue#sum(Lownership/Pair;)I",
+      "lean": "ownership.OwnRecordValue.sum",
+      "status": "ACCEPTED",
+      "reads": ["p"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p)","unshared(p)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Pair#x()I","ownership.Pair#y()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Pair#<init>(II)V",
+      "lean": "ownership.Pair.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Pair#x()I",
+      "lean": "ownership.Pair.x",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Pair#y()I",
+      "lean": "ownership.Pair.y",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

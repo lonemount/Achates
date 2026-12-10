@@ -1,0 +1,32 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.NelCallee#g([I)[I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    },
+    {
+      "id": "spec.UnsupNelDetail#viaRejected([I)[I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.NelCallee#g([I)[I","args":[{"k":"load","place":{"k":"local","name":"p0"}}]}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+M5-cpubudget-f3, the reviewer step, on the builder's 517caf93 (implementation 148991bd; main e870a9fc). A record, not a pin: the
+loads, the pids and the CPU readings change from run to run. 2026-10-11, the container's four cores (cpu.max 400000 100000),
+nothing timed beside it; every command in the foreground, one at a time. CLK_TCK 100.
+
+== run.sh on the branch (the gate form), alone
+   all checks pass; 23.4 user + 11.6 sys = 35.0 CPU s, 48.7 s of wall, load 1.80 -> 2.16, nr_throttled 0 -> 0
+   checks 11 to 14 alone (tools/reap.sh): 4.97 + 3.81 = 8.8 CPU s, 8.7 s of wall
+   | census lag 154 ms (from the end of the last orphan until no zombie of the supervisor; - when not within the second)
+   | census 1 supervisor-zombies 0 kept-leaders 1 holder-zombies 5 running 0
+   | census 2 supervisor-zombies 0 kept-leaders 0 holder-zombies 0 running 0
+   | row 920000 us, the daemons' own 92 ticks at their end (CLK_TCK 100)
+   | reaper: process reaper stopped
+   | reaper: the tier's bash stayed a zombie 1 s
+   | reaper: supervisor exit 37
+   check 11 beside busy loops (bash `while :; do :; done`, same priority): lag 114 ms beside 8, 27 ms beside 16; passes both
+
+== run.sh --deep . on the branch, alone
+   all checks pass; 56.8 user + 38.5 sys = 95.3 CPU s, 374.6 s of wall, load 29.99 (from outside, at the start) -> 1.97
+   | 15: the supervisor's own CPU between orphaned and after: n=0 160 ticks, n=1500 137 ticks
+   | 16: the supervisor's own CPU: 88 ticks from 30 to 60 s, 54 ticks from 90 to 120 s; at most 3 of its zombies at a reading
+   check 15 in earlier runs on the branch: 154/129, 54/112 ticks; check 16 at 50 orphans a second: 113/107 ticks, 10 zombies at most
+
+== bash scripts/gate.sh --prove-reads M5-cpubudget
+   reads: M5-cpubudget: passes with only what it declares (54.5 s of wall, 42.1 CPU s with the copy)
+
+== bash scripts/gate.sh --self-test on the branch (Z4 (e): every check that held still holds)
+   self-test: all ok, 257 lines `self-test ok`, none failing; 71.0 user + 23.2 sys, 116.2 s of wall
+   bash scripts/gate.sh --budgets: t0 60 gate 600 limits t0 180 gate 1800
+
+== plants: a copy of the branch's supervisor changed in one place, compiled alone; tools/reap.sh on each (and run.sh for `cleanup`)
+   plant      the change                                                          what fails
+   main       main's supervisor (e870a9fc)                                        11: census 1 1525 zombies of the supervisor, census 2 1534, the leader `Z 1`
+                                                                                  15 (--deep): +2195 ticks (21.95 CPU s), 3 and 1503 zombies after
+                                                                                  16 (--deep): 1800 zombies, 9.77 -> 14.80 CPU s per 30 s (at 50/s: 6000, one core)
+   tier       no `if (process.pid() == tierPid) continue;` in daemonSample         13: the tier's bash taken from the zombie within 1 s; the supervisor exits 0
+   all        waitpid(-1, NULL, WNOHANG) until none, instead of by pid            12: row 730000 us < 92 ticks; 13: bash taken, the supervisor exits 0
+   early      reap, then read the stat (gone) for the daemon row                  12: row 400000 us < 92 ticks
+   noread     no daemon reading of a zombie (the builder's development copy)      12: row 490000 us < 93 ticks
+   threads    no `tasks(pid) == 1`                                                nothing: the kernel will not reap a leader whose threads run (below)
+   block      no `tasks(pid) == 1`, and waitpid without WNOHANG                   11: census 1 1509 zombies (the sampling thread waits on the leader); 12: 620000 us
+   seen       reap only a pid seen running before (a late or quick one never)     11: census 1 1438, census 2 1443 zombies
+   one        at most one reap per sample                                         11: census 1 1517, census 2 1518 zombies
+   cleanup    descendants(): `running = !Z` (a running zombie leader is ended)    2: '0 running' at E, the helper outlives the supervisor (3 failures; run.sh)
+   The builder's self-test check (d) (`Java keeps tier exit 37 ...`, scripts/gate-budget-test.sh) passes on `tier` in 3 runs of 3:
+   the JDK's reaper thread is already in waitpid(bash) and takes the status before a sample can. Check 13 stops that thread.
+
+== the order of the reading and the task count (note N1 of the verdict), on instrumented copies (not plants of the review's checks)
+   preempt        daemonSample waits, after the stat read and before tasks(pid), until the group has one task (up to 3 s): a
+                  preemption of the sampling thread at that point, as long as the leader's last thread takes to end
+                  12: row 610000 / 600000 us < 91 ticks (the leader's 0.3 s burn is lost: the reading was taken while it ran)
+   preempt-fixed  the same wait, and the stat read again after tasks(pid) == 1, merged, then the reap
+                  12: row 930000 us >= 93 ticks
+   (11 fails on both: the instrumented wait holds the sampling thread for seconds; not a reading of the branch.)
+
+== probes (build/rv-f3, not in the set)
+   cgroup-reap.py 200 (a child subreaper adopts 200 orphans that burn 10 ms each; all zombies; then 200 reaps by pid, WNOHANG):
+     usage_usec grew 2.217 / 2.211 s while they ran; across the 200 reaps +0.002 / +0.001 s, the reaper's own CPU 0.000 / 0.010 s,
+     its cutime + cstime +2.07 s: a reap moves the zombies' CPU into the reaper's process accounting, not into or out of the cgroup.
+   a zombie's /proc stat against the process's own reading before its exit: 10 ms burn 0 / 0 ticks, 50 ms 4 / 4, 300 ms 29 / 29.
+
+== tools/orphans.sh <n> M5-cpubudget on the branch (the decision's form of Z4 (b), the set's row beside it, not judged)
+   n      supervisor CPU orphaned -> after   zombies after   set row (CPU s)   the gate's own shell
+   0      169 ticks                          0               33.9              10.5
+   1500   297 ticks                          0               36.2              14.3
+   0      334 ticks                          0               35.9              11.9
+   1500   297 ticks                          0               35.9              14.2
+   0      299 ticks                          0               35.6              11.6
+   1500   322 ticks                          0               35.9              14.5
+   pairs: +1.28, -0.37, +0.23 CPU s. With this set as the stage (its check 11 starts 1,500 processes of its own, which the outer
+   supervisor's step walk reads for a few seconds) one pair crossed 1 CPU s: the form's spread at n = 0 alone is 1.7 to 3.3 s.
+   With the 40 s stand-in stage of check 15 at load below 1, three pairs: n=0 146 148 148, n=1500 139 130 133 ticks; by thread
+   (n=0 / n=1500): main 83-86 / 74-76, C2 36-40 / 45-55, C1 17-20 / 4-5, GC 2-3 / 0-3.

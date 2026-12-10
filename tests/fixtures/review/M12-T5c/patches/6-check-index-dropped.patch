@@ -1,0 +1,12 @@
+# M12-T5c review plant: a bounds check is written as a null check (the bounds check is dropped).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -406,7 +406,7 @@
+                 case Ir.CheckIndex c -> {
+                     String array = scope.get(Heap.local(c.array()));
+                     Text index = expr(c.index(), steps, line);
+-                    step(steps, java("checkIndex") + " " + array + " " + index.arg(), line);
++                    step(steps, java("checkNonnull") + " " + array, line);
+                 }
+                 case Ir.CheckNewSize c -> {
+                     Text n = expr(c.length(), steps, line);

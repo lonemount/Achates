@@ -1,0 +1,149 @@
+# M5-cpubudget-f1, the reviewer step (2026-10-10), on the builder's 4ea6a698: a record, not a pin (pids, loads and timings change).
+
+## 1. run.sh on the branch: checks 0 to 7 pass; 8 (F1) and 9 (F2) FAILED. 24.8 container CPU s, 208.8 s wall, host load 16 to 28.
+
+== 0. the supervisor compiles
+== 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+   (a) a helper that ignores TERM and reaps the children it forks; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=5.5 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.60
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 1 of 2)
+   | total ok wall=5.8 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.47
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 2 of 2)
+   | total ok wall=5.5 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.96
+   (c) the helper of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=7.1 limit=2 C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=--supervisor-test host-load=19.56
+== 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+   | total ok wall=0.7 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.27
+   orphaned when the tier's bash exits with no verdict (round 2: the walk must signal it, not try to reap it)
+   | total FAILED, no verdict wall=1.3 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.17
+== 3. guard: the same process with its main thread kept
+   | total ok wall=1.0 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.17
+   | total FAILED, no verdict wall=1.2 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.16
+== 4. a process whose name is not UTF-8 (D3, round 2): the walk must not drop a process by its name
+   (a) sleep run by a name of 14 ASCII bytes and an e-acute, cut by the kernel to 15 bytes; processes_end ends it
+   | total ok wall=2.0 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.16
+   (b) a process that names itself with a Latin-1 byte; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=0.7 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=20.03
+   (c) the process of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=2.1 limit=2 C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=--supervisor-test host-load=20.03
+== 5. guard (round 3): a name that imitates the stat's fields; the walk must read them after the last ')'
+   (a) a process named 'm5cb) Z 1 '; processes_end ends it
+   | total ok wall=0.6 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.94
+   (b) the same process; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=0.6 limit=none C=unavailable f=unavailable judged=unavailable Q=unavailable S=unavailable tier=deep host-load=19.94
+== 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+   | foreground: total FAILED, wall-clock limit wall=16.1 limit=15 C=0.8 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=19.34
+   | pipeline: total FAILED, wall-clock limit wall=15.2 limit=15 C=0.9 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=18.75
+   | wait: total FAILED, wall-clock limit wall=15.3 limit=15 C=0.8 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=17.94
+   | return: total FAILED, wall-clock limit wall=15.4 limit=15 C=0.9 f=1.19 judged=0.8 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=16.38
+   | substitution: total FAILED, wall-clock limit wall=15.1 limit=15 C=0.8 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=17.24
+   | poll: total FAILED, wall-clock limit wall=15.5 limit=15 C=1.0 f=1.19 judged=0.8 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=18.20
+   | stopped: total FAILED, wall-clock limit wall=16.8 limit=15 C=0.9 f=1.19 judged=0.8 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=16.73
+   | unbound: total FAILED, no verdict wall=3.6 limit=15 C=0.6 f=1.19 judged=0.5 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=16.51
+== 7. the normal end (TL2): the whole output of a tier with constant readings, against main's (expected/normal-main.txt)
+== 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+   | total FAILED, no verdict wall=0.2 limit=2 C=0.1 f=1.00 judged=0.1 Q=200000/100000 S=0.0 tier=--supervisor-test host-load=16.68
+   FAIL 8: 'probe' has 0 rows in the table (wanted 1)
+== 9. F2 (TL2): the real gate.sh t0, whose committed quiet CPU of the probe is not a number
+   | probe                                        FAILED                -        -        -
+   | Exception in thread "main" java.lang.NumberFormatException: For input string: "1,906"
+   | 	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+   FAIL 9 (quiet CPU line '$'1,906\tb70e669c16374321''): no total line 'total FAILED' (exit 1)
+   FAIL 9 (quiet CPU line '$'1,906\tb70e669c16374321''): errors in the output: Exception in thread "main" java.lang.NumberFormatException: For input string: "1,906"|	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)|
+   | probe                                        FAILED                -        -        -
+   | Exception in thread "main" java.lang.NumberFormatException: For input string: "b70e669c16374321"
+   | 	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+   FAIL 9 (quiet CPU line '$'\tb70e669c16374321''): no total line 'total FAILED' (exit 1)
+   FAIL 9 (quiet CPU line '$'\tb70e669c16374321''): errors in the output: Exception in thread "main" java.lang.NumberFormatException: For input string: "b70e669c16374321"|	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)|
+M5-cpubudget review: 5 check(s) FAILED
+
+## 2. run.sh --fixed: all pass (tools/fixed.py: the quiet CPU read as 0 when not a number; tools/fixed-prelude.py: the prelude
+##    records the row it decides). 24.1 container CPU s, 211.1 s wall, host load 16 to 27. From check 6:
+
+== 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+   | foreground: total FAILED, wall-clock limit wall=15.5 limit=15 C=0.9 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=24.06
+   | pipeline: total FAILED, wall-clock limit wall=15.2 limit=15 C=0.9 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=22.86
+   | wait: total FAILED, wall-clock limit wall=15.3 limit=15 C=0.9 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=19.73
+   | return: total FAILED, wall-clock limit wall=15.1 limit=15 C=0.8 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=19.33
+   | substitution: total FAILED, wall-clock limit wall=15.3 limit=15 C=0.9 f=1.19 judged=0.7 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=18.68
+   | poll: total FAILED, wall-clock limit wall=15.2 limit=15 C=1.0 f=1.19 judged=0.8 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=17.05
+   | stopped: total FAILED, wall-clock limit wall=16.4 limit=15 C=1.0 f=1.19 judged=0.8 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=17.16
+   | unbound: total FAILED, no verdict wall=2.6 limit=15 C=0.6 f=1.19 judged=0.5 Q=200000/100000 S=1200.0 tier=--supervisor-test host-load=16.67
+== 7. the normal end (TL2): the whole output of a tier with constant readings, against main's (expected/normal-main.txt)
+== 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+   | probe                                        FAILED                -        -        -
+   | total FAILED, no verdict wall=0.5 limit=2 C=0.0 f=1.00 judged=0.0 Q=200000/100000 S=0.0 tier=--supervisor-test host-load=16.02
+== 9. F2 (TL2): the real gate.sh t0, whose committed quiet CPU of the probe is not a number
+   | probe                                        FAILED                -        -        -
+   | total FAILED wall=0.1 budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=200000/100000 S=120.0
+   | probe                                        FAILED                -        -        -
+   | total FAILED wall=0.2 budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=200000/100000 S=120.0
+M5-cpubudget review: all checks pass
+
+## 3. run.sh on main's scripts (3f825762: gate.sh, gate-budget.sh, GateSupervisor.java; a scratch root with tests/ linked):
+##    116 check lines FAILED, all in checks 6 and 8; 7 and 9 pass. 26.2 container CPU s, 290.5 s wall, host load 32 to 43.
+##    Check 6 condensed: per mode, the total lines, the count of FAIL lines, and the shell errors and largest repeats.
+
+== 6. the table at the limit (M5-cpubudget-f1): the gate's own step code, bash caught in each state; L = 15 s (a copy), G = 15 s
+   | foreground: total FAILED, wall-clock limit wall=15.2 budget=600 limit=1800.0 C=0.7 f=1.19 judged=0.6 Q=200000/100000 S=1200.0
+   | foreground: total FAILED, wall-clock limit wall=15.3 limit=15 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 6 (foreground): shell errors in the output: mkdir: cannot create directory '': No such file or directory|
+   FAIL 6 (foreground): 'gradle build' has 42 rows in the table (wanted 1): OVER LIMIT            -        -   ...
+   (foreground: 14 FAIL lines)
+   | pipeline: total FAILED, wall-clock limit wall=15.7 budget=600 limit=1800.0 C=0.7 f=1.19 judged=0.6 Q=200000/100000 S=1200.0
+   | pipeline: total FAILED, wall-clock limit wall=16.0 limit=15 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 6 (pipeline): 'gradle build' has 26 rows in the table (wanted 1): OVER LIMIT            -        -     ...
+   (pipeline: 16 FAIL lines)
+   | wait: total FAILED, wall-clock limit wall=16.7 budget=600 limit=1800.0 C=0.7 f=1.19 judged=0.6 Q=200000/100000 S=1200.0
+   | wait: total FAILED, wall-clock limit wall=16.8 limit=15 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 6 (wait): shell errors in the output: scripts/gate-budget.sh: trap: line 2: unexpected EOF while looking for matching `)'|
+   FAIL 6 (wait): 'gradle build' has 50 rows in the table (wanted 1): OVER LIMIT            -        -         ...
+   (wait: 17 FAIL lines)
+   FAIL 6 (return): in three runs, bash did not reach its state before the limit (the host's load: 35.02 34.49 29.05)
+   (return: 1 FAIL lines)
+   | substitution: total FAILED, wall-clock limit wall=14.9 budget=600 limit=1800.0 C=0.7 f=1.19 judged=0.5 Q=200000/100000 S=1200.0
+   | substitution: total FAILED, wall-clock limit wall=15.3 limit=15 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 6 (substitution): 'gradle build' has 13 rows in the table (wanted 1): OVER LIMIT            -        - ...
+   (substitution: 16 FAIL lines)
+   | poll: total FAILED, wall-clock limit wall=20.9 limit=15 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 6 (poll): shell errors in the output: scripts/gate-budget.sh: trap: line 2: unexpected EOF while looking for matching `)'|scripts/gate-budget.sh: trap: line 2: unexpected EOF while looking for
+   FAIL 6 (poll): 'gradle build' has 663 rows in the table (wanted 1): OVER LIMIT            -        -        ...
+   (poll: 18 FAIL lines)
+   | stopped: total FAILED, wall-clock limit wall=16.3 limit=15 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 6 (stopped): 'gradle build' has 0 rows in the table (wanted 1) ...
+   (stopped: 16 FAIL lines)
+   | unbound: total FAILED, no verdict wall=4.4 limit=15 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 6 (unbound): 'gradle build' has 0 rows in the table (wanted 1) ...
+   (unbound: 17 FAIL lines)
+== 7. the normal end (TL2): the whole output of a tier with constant readings, against main's (expected/normal-main.txt)
+== 8. F1 (TL1): a row the prelude decided (probe FAILED), then the tier ends with no verdict
+   | total FAILED, no verdict wall=1.4 limit=2 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+   FAIL 8: 'probe' has 0 rows in the table (wanted 1)
+== 9. F2 (TL2): the real gate.sh t0, whose committed quiet CPU of the probe is not a number
+   | probe                                        FAILED                -        -        -
+   | total FAILED wall=0.2 budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=200000/100000 S=120.0
+   | probe                                        FAILED                -        -        -
+   | total FAILED wall=0.4 budget=60 limit=180.0 C=0.0 f=1.00 judged=0.0 Q=200000/100000 S=120.0
+M5-cpubudget review: 116 check(s) FAILED
+
+## 4. review/M5-T10a on the branch (repaired in this step, no check changed)
+##    tools/rows.sh before the repair: each table carries the earlier tiers' rows (counts per output file):
+   rows-no-budget.txt: gradle daemons rows 17, a step rows 8, total lines 1
+   rows-over-daemon-all.txt: gradle daemons rows 16, a step rows 7, total lines 1
+   rows-over-daemon-zero.txt: gradle daemons rows 15, a step rows 6, total lines 1
+   rows-over.txt: gradle daemons rows 14, a step rows 5, total lines 1
+   rows-within-daemon-none.txt: gradle daemons rows 11, a step rows 2, total lines 1
+   rows-within-daemon-small.txt: gradle daemons rows 13, a step rows 4, total lines 1
+   rows-within-daemon.txt: gradle daemons rows 12, a step rows 3, total lines 1
+   rows-within.txt: gradle daemons rows 10, a step rows 1, total lines 1
+##    after (run empties CONTROL/records before each tier):
+   rows-no-budget.txt: gradle daemons rows 1, a step rows 1, total lines 1
+   rows-over-daemon-all.txt: gradle daemons rows 1, a step rows 1, total lines 1
+   rows-over-daemon-zero.txt: gradle daemons rows 1, a step rows 1, total lines 1
+   rows-over.txt: gradle daemons rows 1, a step rows 1, total lines 1
+   rows-within-daemon-none.txt: gradle daemons rows 1, a step rows 1, total lines 1
+   rows-within-daemon-small.txt: gradle daemons rows 1, a step rows 1, total lines 1
+   rows-within-daemon.txt: gradle daemons rows 1, a step rows 1, total lines 1
+   rows-within.txt: gradle daemons rows 1, a step rows 1, total lines 1
+##    tools/rows.sh alone before the repair: 18.9 container CPU s (load 43). The whole set after it: all ok, 25.2 CPU s, 188.0 s wall
+##    (load 21 to 37); the builder's gate read it at 50.0 CPU s (docs/runs/M5.md).

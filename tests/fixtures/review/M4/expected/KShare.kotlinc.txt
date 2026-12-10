@@ -1,0 +1,18 @@
+ACCEPT  review.KSBox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.KSBox#fill([I)V  reads=["a"] writes=["this","a"] ret=void - callees=0
+REJECT  review.KSBox#getV()[I  ALIAS_RETURN@44
+REJECT  review.KSBox#setV([I)V  ALIAS_STORE@44
+REJECT  review.KSBox#setW2([I)V  ALIAS_STORE@45
+REJECT  review.KSCell#<init>(Lreview/KSBox;)V  ALIAS_STORE@49
+REJECT  review.KSCell#getB()Lreview/KSBox;  ALIAS_RETURN@49
+ACCEPT  review.KSCtr#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+ACCEPT  review.KSCtr#addFrom(Lreview/KSCtr;)I  reads=["this"] writes=["o"] ret=value cw callees=0
+REJECT  review.KSCtr#getW()[I  ALIAS_RETURN@53
+REJECT  review.KSCtr#setW([I)V  ALIAS_STORE@53
+ACCEPT  review.KShareDriver#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.KShareDriver#run()V  UNSUPPORTED_INSN:ldc@67, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@67, UNSUPPORTED_INSN:ldc@70, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@70, UNSUPPORTED_INSN:ldc@73, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@73, UNSUPPORTED_INSN:ldc@75, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@75, UNSUPPORTED_INSN:ldc@78, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@78, UNSUPPORTED_INSN:ldc@80, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@80, UNSUPPORTED_INSN:ldc@82, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@82, UNSUPPORTED_INSN:ldc@84, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@84, UNSUPPORTED_INSN:ldc@86, UNKNOWN_EXTERNAL:java.lang.Object#toString()Ljava/lang/String;@86
+REJECT  review.KShareKt#alsoStore(Lreview/KSBox;[I)Lreview/KSBox;  ALIAS_RETURN@58, ALIAS_STORE@58
+REJECT  review.KShareKt#applyBuilder(Lreview/KSBox;)Lreview/KSBox;  ALIAS_RETURN@59
+REJECT  review.KShareKt#selfFill(Lreview/KSBox;)V  ALIAS_ARGS@60
+REJECT  review.KShareKt#shareField(Lreview/KSBox;Lreview/KSBox;)V  ALIAS_STORE@57
+REJECT  review.KShareKt#tickSame(Lreview/KSCtr;)I  ALIAS_ARGS@61

@@ -1,0 +1,31 @@
+# Punctuation that ir-spec 2.2 allows in a class or method name and Lean must take inside guillemets:
+# `--` (a comment opener; `/` is not allowed by the grammar), `-` first and last, `'`, a backquote, `,`, `:`, `|`, `{`, `}`, `=`, and
+# `!?@%^~&*+=`, in method names, in class names, first and last; one refused method whose id and detail
+# hold `--` and `/- -/` (they reach a line comment). Every function must build, be listed and answer.
+p.A#x--y(I)I	[7]	ok 8
+p.A#x-y-(I)I	[7]	ok 9
+p.A#-x-(I)I	[7]	ok 10
+p.A#x'y(I)I	[7]	ok 11
+p.A#x`y(I)I	[7]	ok 12
+p.A#x,y(I)I	[7]	ok 13
+p.A#x:y(I)I	[7]	ok 14
+p.A#x|y(I)I	[7]	ok 15
+p.A#x{y}(I)I	[7]	ok 16
+p.A#x=y(I)I	[7]	ok 17
+p.A#x!?@%^~&*+=(I)I	[7]	ok 18
+p.A#x$y(I)I	[7]	ok 19
+p.A#-x(I)I	[7]	ok 20
+p.A#'x'(I)I	[7]	ok 21
+p.A#x-(I)I	[7]	ok 22
+p.A#x--(I)I	[7]	ok 23
+p.A#--x(I)I	[7]	ok 24
+p.B--C#f(I)I	[1]	ok 101
+p.'D'#f(I)I	[1]	ok 102
+p.E=F#f(I)I	[1]	ok 103
+G--#f(I)I	[1]	ok 104
+H$I#f(I)I	[1]	ok 105
+--J#f(I)I	[1]	ok 106
+p.A#x-y(II)I	[7,2]	ok 3
+p.A#x-y(II)I	[7,0]	throw
+p.K--L#m-n--(II)I	[9,3]	ok 3
+p.K--L#m-n--(II)I	[9,0]	throw

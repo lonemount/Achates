@@ -1,0 +1,58 @@
+--- a/frontend/own/src/test/java/achates/own/FixpointBlockTest.java	2026-11-22 03:45:09.607195030 +0000
++++ b/frontend/own/src/test/java/achates/own/FixpointBlockTest.java	2026-11-22 03:45:09.623704740 +0000
+@@ -51,6 +51,33 @@
+     }
+ 
+     @Test
++    void aCycleOfThirtyTwoMembersOfFourCallsReachesTheFaceByItsReferences() {
++        // J = nR = 32 x 128 = 4,096 carries a quarter of the bound: with n, R or their product left out of the
++        // judgement, the block one statement past the face would still fit.
++        var body = new ArrayList<Ir.Code>();
++        for (int i = 0; i < 120; i++) body.addAll(T.get("x", "a", T.v("x")));
++        for (int i = 0; i < 18; i++) body.add(INCREMENT);
++        Checked inside = T.check(ring(body));
++        assertEquals(33, inside.manifest().methods().stream().filter(Manifest.Accepted.class::isInstance).count());
++        assertEquals(1, inside.fixpointBlocks().size());
++        FixpointCheck.Block block = inside.fixpointBlocks().values().iterator().next();
++        assertTrue(block.within());
++        assertEquals(32, block.n());
++        assertEquals(BigInteger.valueOf(128), block.references());
++        assertEquals(BigInteger.valueOf(4096), block.j());
++        assertEquals(BigInteger.valueOf(2810), block.nodes());
++        assertEquals(BigInteger.valueOf(150980), block.q());
++        assertEquals(BigInteger.valueOf(584870), block.p());
++        body.add(INCREMENT);
++        Checked outside = T.check(ring(body));
++        for (int i = 0; i < 32; i++) {
++            assertTrue(T.reasons(outside, "p.A#f" + i + "(I[I)I").stream().anyMatch(r -> r.startsWith("FIXPOINT_BLOCK:")));
++        }
++        assertTrue(T.reasons(outside, "p.A#caller(I[I)I").stream().anyMatch(r -> r.startsWith("UNKNOWN_EXTERNAL:")));
++        assertTrue(outside.fixpointBlocks().isEmpty());
++    }
++
++    @Test
+     void pureStepsDoNotCountAsBinds() {
+         var pure = new ArrayList<Ir.Code>();
+         var binds = new ArrayList<Ir.Code>();
+@@ -203,6 +230,21 @@
+                 .body(T.setCall("r", FIRST_MEMBER, T.v("x"), T.v("a")), T.ret(T.v("r"))));
+     }
+ 
++    /** Thirty-two members, each calling the next four times; the first carries the extra statements. */
++    private static Ir.Document ring(List<Ir.Code> extra) {
++        var methods = new ArrayList<T.M>();
++        for (int i = 0; i < 32; i++) {
++            String next = "p.A#f" + (i + 1) % 32 + "(I[I)I";
++            methods.add(T.m("f" + i).p("x", "I").p("a", "[I").ret("I").local("r", "I").body(
++                    T.iff(T.lt(T.v("x"), T.n(1)), List.of(T.ret(T.n(0))), List.of()), i == 0 ? extra : List.of(),
++                    T.setCall("r", next, T.sub(T.v("x"), T.n(1)), T.v("a")), T.setCall("r", next, T.v("r"), T.v("a")),
++                    T.setCall("r", next, T.v("r"), T.v("a")), T.setCall("r", next, T.v("r"), T.v("a")), T.ret(T.v("r"))));
++        }
++        methods.add(T.m("caller").p("x", "I").p("a", "[I").ret("I").local("r", "I")
++                .body(T.setCall("r", "p.A#f0(I[I)I", T.v("x"), T.v("a")), T.ret(T.v("r"))));
++        return T.doc(methods.toArray(T.M[]::new));
++    }
++
+     private static T.M cycleMember(String name, String target, List<Ir.Code> extra) {
+         return T.m(name).p("x", "I").p("a", "[I").ret("I").local("r", "I").body(
+                 T.iff(T.lt(T.v("x"), T.n(1)), List.of(T.ret(T.n(0))), List.of()), extra,

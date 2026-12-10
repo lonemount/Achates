@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "b62d0b80d53e29fef23030e39441a5edf2cb4ebad0c16a7ab2d53b87470846c9",
+  "methods": [
+    {
+      "id": "review.PJV1#thisStore(I)I",
+      "lean": "review.PJV1.thisStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.PJV2#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.PJV2#<init>(I)V",
+      "lean": "review.PJV2.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.ParamJoin#ifStore(Lreview/PJV1;I)I",
+      "lean": "review.ParamJoin.ifStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.PJV2#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.ParamJoin#ifStoreCopied(Lreview/PJV1;I)I",
+      "lean": "review.ParamJoin.ifStoreCopied",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.PJV2#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.ParamJoin#loopStore(Lreview/PJV1;I)I",
+      "lean": "review.ParamJoin.loopStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.PJV2#<init>(I)V"],
+      "hazards": []
+    }
+  ]
+}

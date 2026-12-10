@@ -1,0 +1,55 @@
+# What `RunCatalog --check-patches --with-waiting` prints for each java-patch entry that fails the check on today's trees
+# (tools/checkpatches.py; C1-S2-f3, third session). Every entry not named here must print `applies, compiles, changed <n>` with n > 0.
+# <id> TAB `not applicable`: it prints `applies, compiles, changed 0 (no fixture part is changed)`; the record (docs/runs/M5-mutation.json,
+#   M5-T6a) gives it `not applicable`; these came with M5-F3b's 65 entries (merged at ce3c3b6c).
+# <id> TAB <detail>: it prints `harness error: <part>.error:1: <detail>`, and every internal-failure line of its kept dump has <detail>'s
+#   form (<compiler>, <method> and <part> any): decision "M5-F3b-f2, round 2", items 1 and 3 (not catchable under the reading;
+#   the CLI's internal-failure and the runner's harness error since M5-F3b-f2, merged at a994ec69).
+# M5-T2-f1's reviewer step before round 1 (2026-10-20) takes ten `not applicable` lines out: since C1-S4's five fixtures on main
+#   (96e7b60f, 2026-10-18, after this pin), each of those mutants changes a part (`StaticTableUnreadAlias` under javac, ecj and kotlinc for
+#   lift-const-d4-all-fields-not-fixed: `aAt` ACCEPTED where the control says CLINIT_SIDE_EFFECT, the entry's bug), as main's record
+#   docs/runs/C1-s4r-mutate-quick.md says (`caught`) and as this form printed on the branch, run on the ten alone (`changed` 3, 2, 1, 2,
+#   1, 1, 1, 3, 3 with an F2 note, 3): docs/reviews/M5-T2-f1.md, "Step before round 1", the pins after the ports.
+# M6-G3's reviewer step on the sets (2026-10-20) takes seven `not applicable` lines out: the branch's stop fixtures and raw-class controls
+#   (tests/fixtures/java/spec/Stop*.asm, Reader*.asm; docs/fixture-format.md 7.1 and 14) give each of lift-cf1-compare-decoded-only,
+#   lift-cf1-unused-entries-skipped, lift-cf2-off, lift-cf4-off, lift-cf4-nesthost-threshold-56, lift-cf4-code-attributes-unchecked and
+#   lift-cf3-checks-used-classes-only a changed part, as triage's `mutate --only` line says (docs/runs/M6.md, "M6-G3": caught, changed
+#   32, 26, 19, 36, 1, 5, 70) and as this form printed on the branch, run on the eight alone (the same seven numbers; lift-cf2-name-only
+#   its pinned line): docs/reviews/M6-G3.md, "Reviewer step on the review sets". lift-cf2-name-only's line stays (docs/notes/m6-g3.md 6).
+# M6-G4's reviewer step on the review sets (2026-10-20) takes two more out: own-statics-array-write-allowed and
+#   own-statics-array-write-local-alias-missed. The document fixtures (tests/fixtures/java/document, fixture-format.md section 15) put the
+#   stores their bugs read before the checker, and step 4's record (docs/runs/M6.md, "M6-G4", 1: `mutate --targets own,ir --check-patches
+#   --with-waiting` on b2d6c0d1) prints `applies, compiles, changed 6` and `applies, compiles, changed 2` for them, transcribed here as
+#   every entry not named (n > 0). own-jdk-arraycopy-unequal-paths-accepted still prints `changed 0` there and keeps its pin.
+# M6-G4-r's R4 (reviewer, 2026-10-21) transcribes the own and ir pins again from R3 (b)'s record on M6-G4-r (docs/runs/M6.md,
+#   "M6-G4-r — R3 (b)", 1: the same line on 4b4124db, main's 21 changed patches in it): the two statics entries `changed 6` and
+#   `changed 2`, own-jdk-arraycopy-unequal-paths-accepted `changed 0 (no fixture part is changed)`, every other of the 43 `changed <n>`
+#   with n > 0 (three with an F2 note), so no own or ir pin is added and none of main's is kept but that one. The lift pins are main's.
+# M6-F6b's reviewer step (2026-10-23) adds three `not applicable` lines: the lift entries of KD2, KD3 and KS1 print `applies, compiles,
+#   changed 0 (no fixture part is changed)` with the fixtures that wait counted (docs/runs/M6-F6b-planting.log, the builder's item 4; the
+#   same at the review, on 6cf70551b, docs/reviews/M6-F6b.md): no fixture holds a companion whose constructors' code breaks L38.3, a
+#   marker method that names its slot, or a tree that (d) alone leaves open (M6-F4's part 2 plans them). Each plant is seen at work on
+#   review/M6-F6b's probes. A line goes out when a fixture changes the entry's dump. lift-ks3-cast-without-must-analysis changes 3 (no line).
+# M12-S4 (reviewer, 2026-11-12), each line read on a kept run of the five entries alone (`mutate --check-patches --with-waiting --keep
+#   --only`, the product's launch) and on its dumps:
+#   - lift-cf2-name-only is `dump stops: CF2: duplicate method` (tools/checkpatches.py, the third kind), where it was the harness error
+#     of a part (`internal-failure: <compiler>: <method>: the JVM's check class failed for another reason than the verifier:
+#     java.lang.IllegalStateException: the reader failed during a link`). Since the class-path index (e3deb8831, M6, on main after
+#     M6-G3's step read this pin) the planted reader's refusal of kotlin-stdlib's `kotlin.ContextParametersKt__ContextKt` (two methods
+#     named `context`) is the index's stop, and the mutant's `fixtures dump` ends with `pipeline aborted` before it leaves a part; the
+#     runner prints "`fixtures dump` fails with the mutant's CLI: ... 16 more". Still a harness error, not catchable (decision
+#     "M5-F3b-f2, round 2", items 1 and 3).
+#   - lift-jdk-link-interface-methodref's line goes out: `changed 1`, assembler/java/spec/JdkItfMethodref (the test writer's fixture
+#     97524545f, M6-G5): absItf, bitCountItf, copyItf and maxItf accepted where the control says UNKNOWN_EXTERNAL, the entry's bug.
+#   - own-jdk-arraycopy-unequal-paths-accepted's line goes out: `changed 3`, OwnArraycopyRowsMayOverlap under javac, ecj and kotlinc
+#     (the test writer's fixture 6cb434259, C1-S4-f1 step 2): rowsLocal and rowsVar accepted where the control says ALIAS_ARGS.
+#   - kotlin-fact-wrong-overload and kotlin-arity-guard-dropped come in as `not applicable`: each prints `applies, compiles, changed 0
+#     (no fixture part is changed)`, as at their planting (b04832f3b, M6-F6; docs/runs/M6-F6-eight-entries.log, lines 9 and 11;
+#     STATUS.md, "Failures under triage": decision "M3-mutkinds", item 4, the test writer's gap, handed to this pin). The third entry
+#     of that record, kotlin-unsigned-classifier-as-signed, changes 15 parts now and has no line.
+lift-cf2-name-only	dump stops: CF2: duplicate method
+kotlin-fact-wrong-overload	not applicable
+kotlin-arity-guard-dropped	not applicable
+lift-kd2-marker-ctor-body-unchecked	not applicable
+lift-kd3-marker-slot-read-allowed	not applicable
+lift-ks1-final-check-dropped	not applicable

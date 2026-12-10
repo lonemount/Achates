@@ -1,0 +1,54 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "1332e13af32d2118db10f4c6304f56c94a633c52f2b647657269ed0287fd2ceb",
+  "methods": [
+    {
+      "id": "ownership.OwnArgsDisjoint#add(Lownership/OwnArgsDisjoint;I)V",
+      "lean": "ownership.OwnArgsDisjoint.add",
+      "status": "ACCEPTED",
+      "reads": ["this","o"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","nonnull(o)","unshared(this)","unshared(o)","disjoint(this, o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsDisjoint#addRow(Lownership/OwnArgsDisjoint;I)V",
+      "lean": "ownership.OwnArgsDisjoint.addRow",
+      "status": "ACCEPTED",
+      "reads": ["x"],
+      "writes": ["x"],
+      "returns": {"kind":"void","updated":["x"]},
+      "assumes": ["nonnull(x)","unshared(x)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsDisjoint#copy([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsDisjoint#addTo(Lownership/OwnArgsDisjoint;Lownership/OwnArgsDisjoint;I)V",
+      "lean": "ownership.OwnArgsDisjoint.addTo",
+      "status": "ACCEPTED",
+      "reads": ["x","y"],
+      "writes": ["x"],
+      "returns": {"kind":"void","updated":["x"]},
+      "assumes": ["nonnull(x)","nonnull(y)","unshared(x)","unshared(y)","disjoint(x, y)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsDisjoint#add(Lownership/OwnArgsDisjoint;I)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsDisjoint#copy([I[II)V",
+      "lean": "ownership.OwnArgsDisjoint.copy",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

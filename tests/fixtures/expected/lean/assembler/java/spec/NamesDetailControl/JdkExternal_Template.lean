@@ -1,0 +1,15 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: spec.Gone#m\u{E9}()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.NamesDetailControl#callLetter()I at=0 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: spec.Gone#m\u{FFFD}()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.NamesDetailControl#callNel()I at=0 line=-
+-- site: caller=spec.NamesDetailControl#callTwoControls()I at=0 line=-
+-- site: caller=spec.NamesDetailControl#callTwoControls()I at=3 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: spec.Go\u{FFFD}ne#m()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.NamesDetailControl#callNelInClass()I at=0 line=-
+-- model: user supplies receiver, types, reads and writes

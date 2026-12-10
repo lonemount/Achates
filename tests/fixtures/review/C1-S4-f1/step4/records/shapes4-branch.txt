@@ -1,0 +1,36 @@
+ok   uninitRun       rv4/S#uninit(Ljava/util/function/ToIntBiFunction;[I)I ok 1 [5] 4f
+       rule 5: arg0[1] changed in an object shared by call arguments
+       rule 5: arg1[1] changed in an object shared by call arguments
+       rule 5: arg1[1] changed in an object shared by call arguments
+       rule 5: arg1[1] changed in an object shared by call arguments
+ok   polyRun         rv4/S#poly([I)V                    ok 1 [5] 1f
+       rule 5: arg1[1] changed in an object shared by call arguments
+ok   syncRun         rv4/S#sync([I)V                    ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   loopRun         rv4/S#loop([I)V                    ok 1 [5] 3f
+       rule 5: arg0[1] changed in an object shared by call arguments
+       rule 5: arg0[2] changed in an object shared by call arguments
+       rule 5: arg0[3] changed in an object shared by call arguments
+ok   nestedRun       rv4/S#nested([I[I)V                ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   lambdaRun       rv4/S#lambda([I)V                  ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   dfltRun         rv4/S#dflt(Lrv4/Mover;[I)V         ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   recvRun         rv4/S#recv([Ljava/lang/Object;)V   ok 1 [5] 1f
+       rule 5: arg0.row[0] changed in an object shared by call arguments
+ok   plainRun        rv4/S#plain([I)V                   ok 1 [] 0f
+ok   swallowedRun    rv4/S#swallowed([I)V               ok 1 [] 0f
+ok   statRun         rv4/St#stat()V                     ok 1 [] 0f static changed
+ok   preRun          rv4/Pre#<init>([I)V                ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   preThrowRun     rv4/Pre#<init>([IZ)V               ok 1 [] 0f
+ok   preHandlerRun   rv4/PreH#<init>([II)V              failed: could not run: java.lang.VerifyError: Stack map does not match the one at exception handler 234 Exception Details:   Location:     rv4/PreH.<init>([II)V...
+ok   preHandler2Run  rv4/PreH2#<init>([II)V             ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   postHandlerRun  rv4/Pre#<init>([IJ)V               ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   kLikeRun        rv4/KLike#<init>([I)V              ok 1 [5] 1f
+       rule 5: arg0[1] changed in an object shared by call arguments
+ok   kLikeThrowRun   rv4/KLike#<init>([IZ)V             ok 1 [] 0f
+shapes4: ok

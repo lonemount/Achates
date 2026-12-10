@@ -1,0 +1,21 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.jvm.internal.IntSpreadBuilder#<init>(I)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtSpreadKt#spreadMixed([I)I at=11 line=44
+-- site: caller=ownership.OwnKtSpreadKt#spreadTwo([I[I)I at=17 line=42
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.jvm.internal.IntSpreadBuilder#add(I)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtSpreadKt#spreadMixed([I)I at=17 line=44
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.jvm.internal.IntSpreadBuilder#toArray()[I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtSpreadKt#spreadMixed([I)I at=26 line=44
+-- site: caller=ownership.OwnKtSpreadKt#spreadTwo([I[I)I at=32 line=42
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.jvm.internal.PrimitiveSpreadBuilder#addSpread(Ljava/lang/Object;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=ownership.OwnKtSpreadKt#spreadMixed([I)I at=22 line=44
+-- site: caller=ownership.OwnKtSpreadKt#spreadTwo([I[I)I at=23 line=42
+-- site: caller=ownership.OwnKtSpreadKt#spreadTwo([I[I)I at=28 line=42
+-- model: user supplies receiver, types, reads and writes

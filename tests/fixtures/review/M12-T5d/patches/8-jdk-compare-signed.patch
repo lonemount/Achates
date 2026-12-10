@@ -1,0 +1,12 @@
+# M12-T5d review plant: a JDK row that holds for most inputs only: Integer.compareUnsigned is written as the signed compare.
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1225,7 +1225,7 @@
+             }
+         } else {
+             String binder = target == null ? "_" : scope.get(target);
+-            step(steps, "let " + binder + " ← " + LeanNames.ROOT + row.model() + args, line);
++            step(steps, "let " + binder + " ← " + LeanNames.ROOT + row.model().replace("Integer.compareUnsigned", "Kotlin.compare_i") + args, line);
+             if (target != null) heap.allocated(s).ifPresent(r -> step(steps, "let " + scope.get(r.name()) + " := " + binder, line));
+         }
+     }

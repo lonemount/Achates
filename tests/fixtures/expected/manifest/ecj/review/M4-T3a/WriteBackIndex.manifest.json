@@ -1,0 +1,80 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d2f062053b6329dbe3ada7ca516190a3acf8187869d06e9ec7c9af79be0a48c2",
+  "methods": [
+    {
+      "id": "review.WriteBackIndex#callKills([[I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":46}
+      ]
+    },
+    {
+      "id": "review.WriteBackIndex#fill9([I)I",
+      "lean": "review.WriteBackIndex.fill9",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"value","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.WriteBackIndex#moveThenCall([[II)V",
+      "lean": "review.WriteBackIndex.moveThenCall",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.WriteBackIndex#fill9([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.WriteBackIndex#resetRow([[I)V",
+      "lean": "review.WriteBackIndex.resetRow",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.WriteBackIndex#twoLevels([[[III)V",
+      "lean": "review.WriteBackIndex.twoLevels",
+      "status": "ACCEPTED",
+      "reads": ["z"],
+      "writes": ["z"],
+      "returns": {"kind":"void","updated":["z"]},
+      "assumes": ["nonnull(z)","unshared(z)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.WriteBackIndex#fill9([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "review.WriteBackIndex#usedAfter([[II)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":44}
+      ]
+    },
+    {
+      "id": "review.WriteBackIndex#viaIndexLocal([[II)V",
+      "lean": "review.WriteBackIndex.viaIndexLocal",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.WriteBackIndex#fill9([I)I"],
+      "hazards": []
+    }
+  ]
+}

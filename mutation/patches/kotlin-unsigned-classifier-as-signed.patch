@@ -1,0 +1,11 @@
+diff --git a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+--- a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
++++ b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+@@ -247,6 +247,7 @@ public final class MetadataFacts {
+     static Flags widen(Flags previous, KmType value, Type descriptor) {
+         boolean reference = descriptor.getSort() == Type.ARRAY || descriptor.getSort() == Type.OBJECT;
+         boolean unsigned = value.getClassifier() instanceof KmClassifier.Class cls
++                && Set.of("kotlin/UByte", "kotlin/UShort").contains(cls.getName())
+                 && descriptor.getDescriptor().equals(UNSIGNED.get(cls.getName()));
+         return new Flags(previous.nullable() || (Attributes.isNullable(value) && reference), previous.unsigned() || unsigned);
+     }

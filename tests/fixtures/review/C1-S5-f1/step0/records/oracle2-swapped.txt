@@ -1,0 +1,35 @@
+# round 2: the premise is read on the control's bytes: each survivor's dump as the control of the other, the real goldens
+## control dump-ec, mutant dump-ex: the 12 parts ec moved are not read (control manifest differs from its golden); ex's 9 are read and caught
+round 2: snapshot .
+parts in the dumps: 27  read: 15  not read: 12
+  NOT READ ecj/java/ownership/OwnStaticArrayRead -- control .manifest.json differs from its golden
+  NOT READ ecj/java/ownership/OwnStaticTablePassed -- control .manifest.json differs from its golden
+  NOT READ ecj/java/spec/StaticTable2D -- control .manifest.json differs from its golden
+  NOT READ ecj/java/spec/StaticTableRead -- control .manifest.json differs from its golden
+  NOT READ javac/java/ownership/OwnStaticArrayRead -- control .manifest.json differs from its golden
+  NOT READ javac/java/ownership/OwnStaticTablePassed -- control .manifest.json differs from its golden
+  NOT READ javac/java/spec/StaticTable2D -- control .manifest.json differs from its golden
+  NOT READ javac/java/spec/StaticTableRead -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/ownership/OwnStaticArrayRead -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/ownership/OwnStaticTablePassed -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/spec/StaticTable2D -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/spec/StaticTableRead -- control .manifest.json differs from its golden
+read parts under gen/: 0
+verdict: caught, detection manifest; first part ecj/java/ownership/OwnExternalArraycopyAlias ; count 9
+IR goldens in the snapshot with no part in the dumps: 1857
+
+## control dump-ex, mutant dump-ec
+round 2: snapshot .
+parts in the dumps: 27  read: 18  not read: 9
+  NOT READ ecj/java/ownership/OwnExternalArraycopyAlias -- control .manifest.json differs from its golden
+  NOT READ ecj/java/spec/JdkArraycopyRows -- control .manifest.json differs from its golden
+  NOT READ ecj/java/spec/JdkArraysCopyOf -- control .manifest.json differs from its golden
+  NOT READ javac/java/ownership/OwnExternalArraycopyAlias -- control .manifest.json differs from its golden
+  NOT READ javac/java/spec/JdkArraycopyRows -- control .manifest.json differs from its golden
+  NOT READ javac/java/spec/JdkArraysCopyOf -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/ownership/OwnExternalArraycopyAlias -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/spec/JdkArraycopyRows -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/spec/JdkArraysCopyOf -- control .manifest.json differs from its golden
+read parts under gen/: 0
+verdict: caught, detection manifest; first part ecj/java/ownership/OwnStaticArrayRead ; count 12
+IR goldens in the snapshot with no part in the dumps: 1857

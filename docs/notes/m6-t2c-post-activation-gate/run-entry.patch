@@ -1,0 +1,25 @@
+--- a/docs/runs/M6.md
++++ b/docs/runs/M6.md
+@@ -7563,3 +7563,22 @@
+ - No tracked file but STATUS.md changed: no existing golden or stored result moved, none added (no group-U source fixture exists). No disagreement with a header, no finding.
+ - `evidence --all`: green, 2023 results equal to the store, 0 differ, stale or missing, 12792/12792 pass, W43.7 s. Host 1-minute load 6.3 after it.
+ - No gate run. Next: the gate on lane T, then round 2.
++
++
++## M6-T2c — lane-T gate after the activation
++
++Builder-trusted, 2026-10-22, lane T (nproc 4, cpuset `0,2,4,6`, Q4/1,
++7 GiB), nothing else timed beside it. Activation `ad2fe4d48`, placement
++`7298a7910`; `evidence --all` was committed green. Main `ddae3a8cc` is
++already merged at `c204f1454`; merge-tree has no conflict and `git merge main`
++is Already up to date. Rule 5 read in separate commit `a55a33ec3`.
++
++**One foreground `make gate` PASS, exit 0**, tested
++`a55a33ec3e8ffaac3e60be753d998078bfdce950`. All 155 check rows /
++132 review sets ok (77 fresh, 78 memoized), W316.4/1800 s, raw CPU912.0 s,
++f1.00, judged912.0/2400 CPU s. No cap failure, cancellation, wall-limit
++end, native-trace stop or rerun. Differential 14,517/14,517 pass, zero
++mismatches; evidence 12,792/12,792 pass, 2,023 stored results equal;
++all goldens equal. Full table/log/probes/load in
++`docs/notes/m6-t2c-post-activation-gate.md` and its adjacent directory.
++Round 2 requested, delta `416248e9f..M6-T2c`; round 1 and earlier steps kept.

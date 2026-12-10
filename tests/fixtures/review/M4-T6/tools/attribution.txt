@@ -1,0 +1,128 @@
+# What the probes of tools/probes must get from `achates evidence --all --verbose` on a scratch root (docs/fixture-format.md 6.2, 8,
+# 12.1; PLAN 9.4; decision "M4-S2" item 6), the reviewer's reading of the text, one line per judged method and kind:
+#   <file>  <method id>  <compilers>  <the line after "<id>: " must start with this>  [# comment]
+# separated by two or more spaces; <compilers> is `all` (javac and ecj; kotlinc for .kt files) or a list. The verdict lines of the
+# probes are not pinned: on this branch the checker refuses most of them for other reasons, and their evidence is what is judged.
+#
+# check (5), ALIAS_ARGS (Calls5.java): an object reachable from two arguments of a fixture call made within the activation, changed
+# at the call's return (primitives by value, references by identity). Since C1-S4-f1 (fixture-format 6.2), also of an invokestatic,
+# invokevirtual or invokeinterface whose named owner is a class of the JDK's image (System.arraycopy: platform, and Jdk5.java below).
+Calls5.java  probe.Calls5#twiceW([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # one array twice to a writer
+Calls5.java  probe.Calls5#twiceR([I)I  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s) of the method by probe.Calls5Driver#run; the monitor reported nothing   # a reader
+Calls5.java  probe.Calls5#twiceRestore([I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # written, equal again at the return
+Calls5.java  probe.Calls5#nestedW([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # the write in the callee's callee
+Calls5.java  probe.Calls5#distinct([I[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # two arrays
+Calls5.java  probe.Calls5#rowShared([[I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # m and m[0]: the row is in both footprints and written
+Calls5.java  probe.Calls5#rowOther([[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # another row written: only m[0] overlaps
+Calls5.java  probe.Calls5#rowRebind([[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # m's own cell rebound: m is reached from the first argument alone
+Calls5.java  probe.Calls5#recursive([I[II)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # the recursive call: recursive calls included
+Calls5.java  probe.Calls5#otherClass([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # a callee in another class of the file
+Calls5.java  probe.Calls5#throwsAfter([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # a throw closes the check too
+Calls5.java  probe.Calls5#throwsBefore([I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # thrown before any write
+Calls5.java  probe.Calls5#platform([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # System.arraycopy, an image owner since C1-S4-f1: a[1] changes (until C1-S4-f1: fail, no fixture method)
+Calls5.java  probe.Calls5#ctorCall([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # a constructor's declared arguments
+Calls5.java  probe.Calls5#delegation([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # this(x, x) inside a constructor it calls
+Calls5.java  probe.Calls5#outerJ([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # its call of another judged method
+Calls5.java  probe.Calls5#innerJ([I[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 2 activation(s)   # the calls into it are its activations, not calls it makes
+Calls5.java  probe.Calls5#direct([I[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # the witness's call into the method is not one of its calls
+Calls5.java  probe.Q#self()V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # an instance method passes its field twice
+Calls5.java  probe.P6#<init>([I)V  all  monitor pass: witness probe.Calls5Driver#run: 2 activation(s), checks [5]   # a judged constructor: its delegation this(x, x)
+Calls5.java  probe.Calls5#wide(J[ID[IZ)J  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # long and double slots around the arrays
+Calls5.java  probe.Calls5#restoreRef([[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # rows swapped and back: references compared by identity, equal
+Calls5.java  probe.Calls5#sync([I)V  all  monitor pass: witness probe.Calls5Driver#run: 1 activation(s), checks [5]   # static synchronized
+Implicit5.java  probe.Implicit5#outer2([I)V  all  monitor pass: witness probe.Implicit5Driver#run: 1 activation(s), checks [5]   # two targets of one run
+Implicit5.java  probe.Implicit5#inner2([I[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # the finding at the call into it is outer2's
+#
+# check (5) at a JDK call (Jdk5.java, C1-S4-f1's review at the gate): the same token as at a fixture call, so the same comparison of
+# the overlapping object's own cells at the return, and the same forest condition at the activation's entry. The fail lines guard
+# against a token that credits a JDK call for its arguments alone (equalCells, samePath, atEntry, bounds) or for a change outside the
+# overlap (fillRows).
+Jdk5.java  probe.Jdk5#shift([I)V  all  monitor pass: witness probe.Jdk5Driver#run: 1 activation(s), checks [5]   # arraycopy(a, 0, a, 1, 1) on {1, 2}
+Jdk5.java  probe.Jdk5#equalCells([I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # the same call on {3, 3}: no cell changes
+Jdk5.java  probe.Jdk5#samePath([I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # arraycopy(a, 0, a, 0, 2): every cell keeps its value
+Jdk5.java  probe.Jdk5#two([I[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # two arrays
+Jdk5.java  probe.Jdk5#atEntry([I[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # one array twice from the witness: not a forest at entry
+Jdk5.java  probe.Jdk5#rows([[III)V  all  monitor pass: witness probe.Jdk5Driver#run: 1 activation(s), checks [5]   # arraycopy(m[i], 0, m[j], 1, 1) with i == j: the activation makes the paths one row
+Jdk5.java  probe.Jdk5#fillRows([[I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # Arrays.fill(m, m[0]): m changes, reached from one argument
+Jdk5.java  probe.Jdk5#refs([Ljava/lang/Object;)V  all  monitor pass: witness probe.Jdk5Driver#run: 1 activation(s), checks [5]   # reference cells by identity
+Jdk5.java  probe.Jdk5#bounds([I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # IndexOutOfBoundsException before any copy, caught
+#
+# F1 (PreAlias.java): the overlap at an innocent call that the witness made before the activation is not the method's. Each method is
+# rejected for its k == 0 path; the witnesses of either and rows take the other one with aliased arguments (round 1: credited [5]).
+PreAlias.java  probe.PreAlias#either([I[II)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # F1: one array for a and b, then add(a, b)
+PreAlias.java  probe.PreAlias#rows([[II)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # F1: m[0] == m[1], then add(m[0], m[1])
+PreAlias.java  probe.PreAlias#guilty([I[II)V  all  monitor pass: witness probe.PreAliasDriver#guilty: 1 activation(s), checks [5]   # the rejected path on distinct arrays
+PreAlias.java  probe.PreAlias#made([I[II)V  all  monitor pass: witness probe.PreAliasDriver#made: 1 activation(s), checks [5]   # the activation aliases the rows itself
+#
+# F3 (FreshShared.java, round 2): the same, when the overlap is an array that the activation made after its entry and moved into the
+# matrix that the witness passed for both m and n: reached through m and n only because they are one (round 2: credited [5]).
+FreshShared.java  probe.FreshShared#fresh([[I[[II)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # F3: m[0] = new int[] {1}, then add(m[0], n[0])
+FreshShared.java  probe.FreshShared#freshCallee([[I[[II)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # F3: the move in a callee
+FreshShared.java  probe.FreshShared#freshDeep([[[I[[[II)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)   # F3: c[0][0], one level down
+FreshShared.java  probe.FreshShared#freshGuilty([[I[[II)V  all  monitor pass: witness probe.FreshSharedDriver#freshGuilty: 1 activation(s), checks [5]   # the rejected path on distinct matrices
+#
+# static-write (StaticShapes, StaticOrder, StaticEnum, StaticThrowable, StaticBodies): every class of the fixture initialised first (the primary,
+# then by binary name), a deep snapshot of all their statics before and after each activation; a change in some activation passes.
+StaticShapes.java  probe.StaticShapes#restore()V  all  static-write fail: witness probe.StaticShapesDriver#restore: no static value changed during an activation
+StaticShapes.java  probe.StaticShapes#outside()V  all  static-write fail: witness probe.StaticShapesDriver#outside: no static value changed during an activation   # the witness's writes are outside the activation
+StaticShapes.java  probe.StaticShapes#field()V  all  static-write pass: witness probe.StaticShapesDriver#field: 1 activation(s), static value changed   # a field of a fixture object
+StaticShapes.java  probe.StaticShapes#helper()V  all  static-write pass: witness probe.StaticShapesDriver#helper: 1 activation(s), static value changed   # another class's final array
+StaticShapes.java  probe.StaticShapes#sameText()V  all  static-write fail: witness probe.StaticShapesDriver#sameText: no static value changed during an activation   # String by value, arrays by element
+StaticShapes.java  probe.StaticShapes#share()V  all  static-write pass: witness probe.StaticShapesDriver#share: 1 activation(s), static value changed   # shared references are tracked: b = a changes the snapshot
+StaticShapes.java  probe.StaticShapes#deep(I)V  all  static-write fail: witness probe.StaticShapesDriver#deep: no static value changed during an activation   # a recursion whose net change is nil
+StaticShapes.java  probe.StaticShapes#throwing()V  all  static-write pass: witness probe.StaticShapesDriver#throwing: 1 activation(s), static value changed   # the change, then a throw
+StaticShapes.java  probe.StaticShapes#clinitOnly()I  all  static-write fail: witness probe.StaticShapesDriver#clinitOnly: no static value changed during an activation   # <clinit> writes are not evidence
+StaticShapes.java  probe.StaticShapes#inst()V  all  static-write pass: witness probe.StaticShapesDriver#inst: 1 activation(s), static value changed   # an instance method
+StaticShapes.java  probe.StaticShapes#superField()V  all  static-write pass: witness probe.StaticShapesDriver#superField: 1 activation(s), static value changed   # a field inherited from a class of the fixture
+StaticShapes.java  probe.StaticShapes#<init>(I)V  all  static-write pass: witness probe.StaticShapesDriver#ctor: 1 activation(s), static value changed   # a constructor
+StaticOrder.java  probe.StaticOrder#two()V  all  static-write fail: witness probe.StaticOrderDriver#two: no static value changed during an activation   # the primary first: B.x is 2 already
+StaticOrder.java  probe.StaticOrder#three()V  all  static-write pass: witness probe.StaticOrderDriver#three: 1 activation(s), static value changed   # the primary first: B.x 2 becomes 1
+StaticEnum.java  probe.StaticEnum#bump()V  all  static-write pass: witness probe.StaticEnumDriver#run: 1 activation(s), static value changed   # F2: an enum's constants are objects of a class of the fixture
+StaticThrowable.java  probe.StaticThrowable#bump()V  all  static-write pass: witness probe.StaticThrowableDriver#run: 1 activation(s), static value changed   # F2: so is an exception object of the fixture
+StaticBodies.java  probe.StaticBodies#body()V  all  static-write pass: witness probe.StaticBodiesDriver#body: 1 activation(s), static value changed   # round 2: a field of an enum constant's class body (Op$1 below Op)
+StaticBodies.java  probe.StaticBodies#detail()V  all  static-write pass: witness probe.StaticBodiesDriver#detail: 1 activation(s), static value changed   # round 2: a field of the fixture's exception class
+StaticBodies.java  probe.StaticBodies#hash()I  all  static-write fail: witness probe.StaticBodiesDriver#hash: no static value changed during an activation   # round 2: Enum.hashCode fills a JDK cache only
+StaticBodies.java  probe.StaticBodies#trace()I  all  static-write fail: witness probe.StaticBodiesDriver#trace: no static value changed during an activation   # round 2: getStackTrace fills a JDK field only
+#
+# shared-vs-copied (Paired.java): two runs, each in a fresh loader; both complete, each has an activation, and the results differ.
+Paired.java  probe.Paired#same([I[I)Z  all  shared-vs-copied pass: witness probe.PairedDriver#good: 1 activation(s), shared and copied results differ
+Paired.java  probe.Paired#sameL([I[I)J  all  shared-vs-copied fail: witness probe.PairedDriver#equal: shared and copied witness results are equal
+Paired.java  probe.Paired#sameA([I[I)[I  all  shared-vs-copied pass: witness probe.PairedDriver#arrays: 1 activation(s), shared and copied results differ   # arrays by element
+Paired.java  probe.Paired#sameE([I[I)[I  all  shared-vs-copied fail: witness probe.PairedDriver#equalArrays: shared and copied witness results are equal   # two arrays, equal elements
+Paired.java  probe.Paired#sameZ([I[I)Z  all  shared-vs-copied fail: witness probe.PairedDriver#oneRun: ran no activation of the method in one or both runs
+Paired.java  probe.Paired#sameC([I[I)Z  all  shared-vs-copied fail: witness probe.PairedDriver#counter: shared and copied witness results are equal   # fresh loaders: the counter starts at 0 in both
+Paired.java  probe.Paired#sameH([I[I)Z  all  shared-vs-copied pass: witness probe.PairedDriver#viaHelper: 1 activation(s), shared and copied results differ   # through a helper
+Paired.java  probe.Paired#write2([I[I)V  all  shared-vs-copied pass: witness probe.PairedDriver#bytes: 1 activation(s), shared and copied results differ   # a byte[] result
+Paired.java  probe.Paired#same2([I[I)Z  all  shared-vs-copied pass: witness probe.PairedDriver#caught: 1 activation(s), shared and copied results differ   # a throw caught by the witness
+#
+# One witness for two kinds (Mixed.java, fixture-format 8): run once per kind with that kind's instrumentation, each kind judged alone.
+Mixed.java  probe.Mixed#both([I)V  all  monitor pass: witness probe.MixedDriver#run: 1 activation(s), checks [5]
+Mixed.java  probe.Mixed#both([I)V  all  static-write pass: witness probe.MixedDriver#run: 1 activation(s), static value changed
+Mixed.java  probe.Mixed#staticOnly([I)V  all  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)
+Mixed.java  probe.Mixed#staticOnly([I)V  all  static-write pass: witness probe.MixedDriver#run: 1 activation(s), static value changed
+Mixed.java  probe.Mixed#argsOnly([I)V  all  monitor pass: witness probe.MixedDriver#run: 1 activation(s), checks [5]
+Mixed.java  probe.Mixed#argsOnly([I)V  all  static-write fail: witness probe.MixedDriver#run: no static value changed during an activation
+#
+# --deep, kotlinc (KtCalls.kt): the facade, a $default bridge, a class, a companion object, an object witness, a top-level var.
+KtCalls.kt  probe.KtCallsKt#twice([I)V  kotlinc  monitor pass: witness probe.KtCallsDriver#run: 1 activation(s), checks [5]
+KtCalls.kt  probe.KtCallsKt#reader([I)I  kotlinc  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s)
+KtCalls.kt  probe.KtCallsKt#withDefault([II)V  kotlinc  monitor pass: witness probe.KtCallsDriver#run: 1 activation(s), checks [5]   # called through withDefault$default
+KtCalls.kt  probe.KBox#self()V  kotlinc  monitor pass: witness probe.KtCallsDriver#run: 1 activation(s), checks [5]
+KtCalls.kt  probe.KBox$Companion#viaCompanion([I)V  kotlinc  monitor pass: witness probe.KtCallsDriver#run: 1 activation(s), checks [5]
+KtCalls.kt  probe.KtCallsKt#bump()V  kotlinc  static-write pass: witness probe.KtCallsDriver#statics: 1 activation(s), static value changed
+KtCalls.kt  probe.KtCallsKt#same([I[I)Z  kotlinc  shared-vs-copied pass: witness probe.KtCallsDriver#pair: 1 activation(s), shared and copied results differ
+#
+# F6 (M4-T6b review; Swallow.asm, SwallowPre.asm, compiler assembler): a refusal of Weave thrown inside the witness, for a class that
+# MonitorRun has not defined before it (no class records here: every class but the witness's), is caught by the judged method, whose
+# handler stores a into mat[0], a path the unwoven program never takes. Want `monitor fail` (no violation, or a refusal of the run);
+# M4-T6b: `monitor pass`, checks [1], for both; round 5's Weave: `monitor fail` for Swallow, `monitor pass` for SwallowPre.
+Swallow.asm  probe.Swallow#m([[I[I)V  assembler  monitor fail:   # CONSTRUCTOR_LOCAL0 of SwallowZ, caught in m
+SwallowPre.asm  probe.SwallowPre#m([[I[I)V  assembler  monitor fail:   # CONSTRUCTOR_PREWRITE of SwallowPreZ, caught in m
+VerifyCatch.asm  probe.VerifyCatch#m([[I[I)V  assembler  monitor fail:   # a VerifyError of the woven VerifyCatchZ, caught in m
+# Round 2 of the M4-T6b review: the three above are refused before the witness runs (MonitorRun links every fixture class first).
+# F6 under shared-vs-copied (PairSwallow.asm, PairVerify.asm): m(a, b) returns 7, or a == b when building a second class of the
+# listing throws. Unwoven both runs return 7 (equal). A refusal or VerifyError thrown inside m makes the two results differ. Want
+# `shared-vs-copied fail` (equal, or a refusal of the runs). Round 1's MonitorRun, and one that links the classes first in monitor
+# mode only: `pass` for both; main: `pass` for PairVerify (no class defined before a shared-vs-copied witness).
+PairSwallow.asm  probe.PairSwallow#m([I[I)I  assembler  shared-vs-copied fail:   # CONSTRUCTOR_LOCAL0 of PairSwallowZ, caught in m
+PairVerify.asm  probe.PairVerify#m([I[I)I  assembler  shared-vs-copied fail:   # a VerifyError of the woven PairVerifyZ, caught in m

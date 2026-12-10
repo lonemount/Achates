@@ -1,0 +1,81 @@
+== 1. the CLI: the classifier, the records, real runs before any run (tools/Parts5.java)
+   diff IOException run: exit 1; first lines: java.lang.IllegalStateException: pipeline aborted | 	at achates.cli.PipelineFailures.root(PipelineFailures.java:30)
+   evidence IOException run: exit 1; first lines: java.lang.IllegalStateException: pipeline aborted | 	at achates.cli.PipelineFailures.root(PipelineFailures.java:30)
+Parts5 plain: all ok
+Parts5 guard: all ok
+== 2. the runner: its readings of those runs, and item 9 on planted trees (tools/Judge5.java with mutation/RunCatalog.java)
+Judge5: all ok
+== 3. item 10: K (b) at a base that already holds R2 (tools/Paths5.java, tools/base/)
+Paths5: all ok
+ok   ChangedPaths reads no property and no variable
+ok   no helper restates R0, R2 or the rule
+== 4. item 11: the descriptor race (tools/Psi5.java, tools/plant5.py, tools/old/)
+   changed 13 taker 7 open100 8 open0 7
+ok   free gone
+   changed 4 taker 8 open100 9 open0 8
+ok   free file
+   changed 5 taker 9 open100 10 open0 9
+ok   free pipe
+   held gone descriptor 8 taker 7
+ok   held gone
+   held gone-nested descriptor 10 taker 9
+ok   held gone-nested
+   held file descriptor 9 taker 8
+ok   held file
+   held pipe descriptor 10 taker 9
+ok   held pipe
+ok   main's methods with a forced taker: exactly `race open got 8, expected 7` (the flake's form)
+ok   free gone is red
+ok   free gone is red
+== deep: measurements and the slower plants
+main's methods, free gone:
+   changed 194 descriptor 7
+ok   free-old gone
+main's methods, free file:
+   changed 183 descriptor 8
+ok   free-old file
+main's methods, free pipe:
+   changed 189 descriptor 9
+ok   free-old pipe
+main's held form with a taker (20 s):
+ok   main's held form with a taker is red: no completion within 20 s
+the fix, free gone, again:
+   changed 3 taker 7 open100 8 open0 7
+ok   free gone
+the fix, free file, again:
+   changed 7 taker 8 open100 9 open0 8
+ok   free file
+the fix, free pipe, again:
+   changed 3 taker 9 open100 10 open0 9
+ok   free pipe
+the fix's observer acting only after the open returned, gone (the count is the witness):
+   changed 0 taker 7 open100 8 open0 7
+ok   free gone
+the fix's observer acting only after the open returned, file (the count is the witness):
+   changed 0 taker 8 open100 9 open0 8
+ok   free file
+the fix's observer acting only after the open returned, pipe (the count is the witness):
+   changed 0 taker 9 open100 10 open0 9
+ok   free pipe
+   changed 10 taker 9 open100 10 open0 7
+ok   free gone
+   changed 4 taker 10 open100 11 open0 8
+ok   free file
+   changed 10 taker 7 open100 8 open0 7
+ok   free gone
+   changed 8 taker 9 open100 10 open0 9
+ok   free pipe
+   changed 9 taker 7 open100 8 open0 7
+ok   free gone
+   changed 10 taker 8 open100 9 open0 8
+ok   free gone
+   held gone descriptor 9 taker 7
+ok   held gone
+the plus plant in file mode (dup2 onto the number above: nothing detects it, the count is 0):
+   changed 0 taker 8 open100 10 open0 8
+ok   free file
+the plus plant in pipe mode (dup2 onto the number above: nothing detects it, the count is 0):
+   changed 0 taker 9 open100 11 open0 9
+ok   free pipe
+C1-S5-f1 review fixtures: all ok
+real 40.172 user 31.128 sys 3.122

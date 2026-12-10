@@ -1,0 +1,10 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "review/M4-T1c/Statics.java",
+  "compiler": "ecj",
+  "methods": [
+    {"id": "review.Statics#notDerived(Lreview/Cell;)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["MUTABLE_STATIC"], "evidence": [{"kind": "static-read", "status": "pass", "detail": "SR1 (a): getstatic @0 review/S.arr:[I (field lacks ACC_STATIC or ACC_FINAL); SR2: no putstatic"}]},
+    {"id": "review.Statics#writes(ZLreview/Cell;)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["MUTABLE_STATIC", "MUTABLE_STATIC", "MUTABLE_STATIC", "MUTABLE_STATIC"], "evidence": [{"kind": "static-write", "status": "pass", "detail": "witness review.StaticsDriver#run: 1 activation(s), static value changed"}]},
+    {"id": "review.Statics#viaCast(Z)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["MUTABLE_STATIC"], "evidence": [{"kind": "static-write", "status": "pass", "detail": "witness review.StaticsDriver#run: 1 activation(s), static value changed"}]}
+  ]
+}

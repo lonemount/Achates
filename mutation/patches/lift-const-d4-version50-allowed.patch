@@ -1,0 +1,15 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -81,11 +81,8 @@
+         if (!permits) {
+             return one("CLINIT_SIDE_EFFECT", null);
+         }
+-        if ((holder.version & 0xffff) == 50) {
+-            return one("VERIFIER_CHOICE", null);
+-        }
+         World.Known companion = companions.get(holder.name);
+         if (companion != null && (companion.node().version & 0xffff) == 50) return one("VERIFIER_CHOICE", null);
+         Map<Ir.FieldKey, ConstantValues.Result> batch = batches.get(holder.name);
+         if (batch == null) {
+             List<Ir.FieldKey> keys = holder.fields.stream().filter(ConstantGrammar::field)

@@ -1,0 +1,59 @@
+# jdk_arrays_copyof_z: Arrays.copyOf(boolean[] a, int n). A fresh array of exactly n elements: the first min(len, n) elements of a, then the zero of the element type (false for boolean). The result is a new array even for n == len.
+# Operands: array, new length. Order of tests on the pinned JDK (docs/naming.md): null array first, then a negative length (NegativeArraySizeException). Lengths past what the VM can allocate are no row (no_oom): the largest length here is 129, and the random draws are held to -40..70.
+# Edges: null, the empty array, lengths 1 to 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, against new lengths that shrink, keep, grow by one, grow past the width boundaries (16, 17, 32, 33, 64, 65, 128, 129), zero and negative (-1, -2, -3, -100, MIN).
+# The domain is every curated array against the lengths -3..40, 64, 65, 100, 128, 129, -100, -1000 and the two ends of the negative range.
+format: achates-conformance/0.1
+op: jdk_arrays_copyof_z
+operands: boolean[] int
+edge.0: null [] [true] [true,false] [true,false,false] [false,false,false,false] [false,false,true,true,true] [false,true,true,true,true,true,false] [true,true,false,false,false,true,true,false] [true,false,false,false,false,false,true,false,false] [true,true,false,false,false,true,true,false,true,false,true,false,false,false,false] [true,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false] [true,false,false,false,false,false,true,true,false,true,false,false,false,true,true,false,false] [true,false,false,false,false,false,true,true,false,true,false,false,false,true,true,false,false,false,true,false,true,true,false,false,false,false,false,true,true,false,true] [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false,false,true,false,true,false,false,false,false,false,false,false,true,false,true,false] [false,false,true,true,true,false,false,true,false,true,false,true,true,true,true,true,true,false,true,false,true,false,false,true,true,true,false,false,true,false,true,false,true]
+edge.1: 0 1 -1 2 3 4 5 8 9 16 17 32 33 64 65 100 128 129 -2 -3 -2147483648 -2147483647 -100 7 15 31 10 6 20 40
+uniform.1: -40..70
+domain.0: edge
+domain.1: -2147483648,-2147483647,-1000,-100,-3..40,64,65,100,128,129
+row: null 0
+row: null 1
+row: null -1
+row: null 5
+row: null -2147483648
+row: [] 0
+row: [] 1
+row: [] -1
+row: [] 3
+row: [] 17
+row: [] -2147483648
+row: [false] 0
+row: [false] 1
+row: [false] 2
+row: [false] -1
+row: [false] 33
+row: [false,true,true] 0
+row: [false,true,true] 1
+row: [false,true,true] 2
+row: [false,true,true] 3
+row: [false,true,true] 4
+row: [false,true,true] 5
+row: [false,true,true] 6
+row: [false,true,true] 16
+row: [false,true,true] 17
+row: [false,true,true] -1
+row: [false,true,true] -2147483648
+row: [false,true,true,true,true] 0
+row: [false,true,true,true,true] 4
+row: [false,true,true,true,true] 5
+row: [false,true,true,true,true] 6
+row: [false,true,true,true,true] 10
+row: [false,true,true,true,true] -1
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true] 15
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true] 16
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true] 17
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true] 32
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false] 16
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false] 17
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false] 18
+row: [false,false,false,false,false,false,false,true,false,true,false,false,true,true,true,true,false] 33
+row: [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true] 0
+row: [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true] 32
+row: [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true] 33
+row: [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true] 34
+row: [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true] 64
+row: [false,true,true,true,true,true,false,false,true,false,true,true,false,false,false,false,true,true,false,true,false,false,true,true,true,true,true,false,false,true,false,true,true] 65

@@ -1,0 +1,28 @@
+# Libraries only, at the D0 pins (docs/decisions.md, versions.toml). `make bootstrap` checks asm, ecj and kotlin-metadata.
+# ECJ and kotlinc are wired into the build by M2-T4 (frontend/fixture): the compilers run in the process, from these artifacts.
+[versions]
+asm = "9.10.1"
+ecj = "3.46.100"
+kotlin-metadata = "2.4.20"
+kotlin = "2.4.20"
+junit = "5.14.4"
+picocli = "4.7.7"
+jackson = "2.22.3"
+objenesis = "3.6"
+
+[libraries]
+asm = { module = "org.ow2.asm:asm", version.ref = "asm" }
+asm-tree = { module = "org.ow2.asm:asm-tree", version.ref = "asm" }
+asm-analysis = { module = "org.ow2.asm:asm-analysis", version.ref = "asm" }
+asm-util = { module = "org.ow2.asm:asm-util", version.ref = "asm" }
+ecj = { module = "org.eclipse.jdt:ecj", version.ref = "ecj" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin-metadata" }
+kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+picocli = { module = "info.picocli:picocli", version.ref = "picocli" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-core = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jackson" }
+objenesis = { module = "org.objenesis:objenesis", version.ref = "objenesis" }

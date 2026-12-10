@@ -1,0 +1,78 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+--- a/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
++++ b/frontend/lift/src/main/java/achates/lift/ExtractedConstants.java
+@@ -93,7 +93,7 @@
+             Map<String, byte[]> definitions = new HashMap<>();
+             definitions.put(World.binary(holder.name), known.bytes());
+             if (companion != null) definitions.put(World.binary(companion.node().name), companion.bytes());
+-            batch = ConstantExtraction.read(id, World.binary(holder.name), definitions, keys);
++            batch = ConstantExtraction.read(world, id, World.binary(holder.name), definitions, keys);
+             batches.put(holder.name, batch);
+         }
+         return batch.get(key(holder.name, field.name, field.desc)).reasons().stream().map(c -> new Refusal(c, null)).toList();
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java b/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantExtraction.java
+@@ -97,15 +97,20 @@
+     /** Small worker seam: tests inject a failure of the tool's walk, outside the JVM/JDK answers. */
+     static Map<Ir.FieldKey, ConstantValues.Result> read(String id, String binary, byte[] bytes, List<Ir.FieldKey> keys,
+             java.util.function.Function<List<ConstantValues.Value>, Map<Ir.FieldKey, ConstantValues.Result>> walk) throws LiftFailure {
+-        return read(id, binary, java.util.Collections.singletonMap(binary, bytes), keys, walk);
++        return read(null, id, binary, java.util.Collections.singletonMap(binary, bytes), keys, walk);
+     }
+
+     static Map<Ir.FieldKey, ConstantValues.Result> read(String id, String binary, Map<String, byte[]> definitions,
+             List<Ir.FieldKey> keys) throws LiftFailure {
+-        return read(id, binary, definitions, keys, ConstantValues::walk);
++        return read(null, id, binary, definitions, keys, ConstantValues::walk);
+     }
+
+-    private static Map<Ir.FieldKey, ConstantValues.Result> read(String id, String binary, Map<String, byte[]> definitions,
++    static Map<Ir.FieldKey, ConstantValues.Result> read(World world, String id, String binary, Map<String, byte[]> definitions,
++            List<Ir.FieldKey> keys) throws LiftFailure {
++        return read(world, id, binary, definitions, keys, ConstantValues::walk);
++    }
++
++    private static Map<Ir.FieldKey, ConstantValues.Result> read(World world, String id, String binary, Map<String, byte[]> definitions,
+             List<Ir.FieldKey> keys, java.util.function.Function<List<ConstantValues.Value>, Map<Ir.FieldKey, ConstantValues.Result>> walk) throws LiftFailure {
+         requireMeasurements(id);
+         List<ConstantValues.Value> values = new ArrayList<>();
+@@ -113,6 +118,7 @@
+         Throwable[] answer = new Throwable[1];
+         Throwable failed = thread(id, () -> {
+             OnlyD loader = Objects.requireNonNull(new OnlyD(binary, definitions));
++            loader.world = world;
+             try {
+                 loader.define();
+             } catch (Throwable failure) {
+@@ -231,6 +237,7 @@
+         private final String binary;
+         private final byte[] bytes;
+         private final Map<String, byte[]> definitions;
++        private World world;
+
+         OnlyD(String binary, byte[] bytes) {
+             super("achates-constant-holder", ClassLoader.getPlatformClassLoader());
+@@ -252,6 +259,22 @@
+
+         @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+             synchronized (getClassLoadingLock(name)) {
++                if (!definitions.containsKey(name) && world != null) {
++                    try {
++                        World.Known known = world.classFile(World.internal(name));
++                        if (known != null) {
++                            Class<?> c = findLoadedClass(name);
++                            if (c == null) {
++                                byte[] other = known.bytes();
++                                c = defineClass(name, other, 0, other.length);
++                            }
++                            if (resolve) resolveClass(c);
++                            return c;
++                        }
++                    } catch (LiftFailure e) {
++                        throw new ClassNotFoundException(name, e);
++                    }
++                }
+                 if (!definitions.containsKey(name)) return super.loadClass(name, resolve);
+                 Class<?> c = findLoadedClass(name);
+                 if (c == null) {

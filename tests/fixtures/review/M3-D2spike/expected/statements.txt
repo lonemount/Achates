@@ -1,0 +1,285 @@
+AchatesProof.Array.aaload_ok : ∀ {α : Type} (arr : JArray (JArrayRef α)) (i : JInt) (h : BitVec.toNat i < arr.nElems), Java.aaload (some arr) i = JResult.ok arr.val[BitVec.toNat i]
+AchatesProof.Array.aaload_throw_iff : ∀ {α : Type} (a : JArrayRef (JArrayRef α)) (i : JInt) (e : JExn), Java.aaload a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.aastore_aaload : ∀ {α : Type} (arr arr' : JArray (JArrayRef α)) (i : JInt) (v : JArrayRef α), Java.aastore (some arr) i v = JResult.ok arr' → Java.aaload (some arr') i = JResult.ok v
+AchatesProof.Array.aastore_ok : ∀ {α : Type} (arr : JArray (JArrayRef α)) (i : JInt) (v : JArrayRef α), BitVec.toNat i < arr.nElems → Java.aastore (some arr) i v = JResult.ok (arr.withElem (BitVec.toNat i) v)
+AchatesProof.Array.aastore_throw_iff : ∀ {α : Type} (a : JArrayRef (JArrayRef α)) (i : JInt) (v : JArrayRef α) (e : JExn), Java.aastore a i v = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.allocDims_cons : ∀ {α : Type} (z : α) (n m : JInt) (rest : List JInt), JArray.allocDims z n (m :: rest) = JArray.filled (BitVec.toNat n) (some (JArray.allocDims z m rest))
+AchatesProof.Array.allocDims_nil : ∀ {α : Type} (z : α) (n : JInt), JArray.allocDims z n [] = JArray.filled (BitVec.toNat n) z
+AchatesProof.Array.allocDims_spec : ∀ {α : Type} (z : α) (n m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt n → (JArray.allocDims z n (m :: rest)).nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → (JArray.allocDims z n (m :: rest)).val[j]? = some (some (JArray.allocDims z m rest))
+AchatesProof.Array.allocDims_zero_count : ∀ {α : Type} (z : α) (n m : JInt) (rest : List JInt), BitVec.toNat n = 0 → JArray.allocDims z n (m :: rest) = JArray.filled 0 none
+AchatesProof.Array.arraylength_none : ∀ {α : Type}, Java.arraylength none = JResult.throw JExn.nullPointerException
+AchatesProof.Array.arraylength_some : ∀ {α : Type} (arr : JArray α), ∃ n, Java.arraylength (some arr) = JResult.ok n ∧ BitVec.toInt n = ↑arr.nElems ∧ 0 ≤ BitVec.toInt n
+AchatesProof.Array.baload_ok : ∀ (arr : JArray JByte) (i : JInt) (h : BitVec.toNat i < arr.nElems), Java.baload (some arr) i = JResult.ok (BitVec.signExtend 32 arr.val[BitVec.toNat i])
+AchatesProof.Array.baload_range : ∀ (a : JArrayRef JByte) (i r : JInt), Java.baload a i = JResult.ok r → -128 ≤ BitVec.toInt r ∧ BitVec.toInt r ≤ 127
+AchatesProof.Array.baload_throw_iff : ∀ (a : JArrayRef JByte) (i : JInt) (e : JExn), Java.baload a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.bastore_baload : ∀ (arr arr' : JArray JByte) (i v : JInt), Java.bastore (some arr) i v = JResult.ok arr' → Java.baload (some arr') i = JResult.ok (Java.i2b v)
+AchatesProof.Array.bastore_frame : ∀ (arr arr' : JArray JByte) (i v : JInt), Java.bastore (some arr) i v = JResult.ok arr' → arr'.nElems = arr.nElems ∧ ∀ (j : Nat), j ≠ BitVec.toNat i → arr'.val[j]? = arr.val[j]?
+AchatesProof.Array.bastore_ok : ∀ (arr : JArray JByte) (i v : JInt), BitVec.toNat i < arr.nElems → Java.bastore (some arr) i v = JResult.ok (arr.withElem (BitVec.toNat i) (BitVec.setWidth 8 v))
+AchatesProof.Array.bastore_throw_iff : ∀ (a : JArrayRef JByte) (i v : JInt) (e : JExn), Java.bastore a i v = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.caload_ok : ∀ (arr : JArray JChar) (i : JInt) (h : BitVec.toNat i < arr.nElems), Java.caload (some arr) i = JResult.ok (BitVec.setWidth 32 arr.val[BitVec.toNat i])
+AchatesProof.Array.caload_range : ∀ (a : JArrayRef JChar) (i r : JInt), Java.caload a i = JResult.ok r → 0 ≤ BitVec.toInt r ∧ BitVec.toInt r ≤ 65535
+AchatesProof.Array.caload_throw_iff : ∀ (a : JArrayRef JChar) (i : JInt) (e : JExn), Java.caload a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.castore_caload : ∀ (arr arr' : JArray JChar) (i v : JInt), Java.castore (some arr) i v = JResult.ok arr' → Java.caload (some arr') i = JResult.ok (Java.i2c v)
+AchatesProof.Array.castore_ok : ∀ (arr : JArray JChar) (i v : JInt), BitVec.toNat i < arr.nElems → Java.castore (some arr) i v = JResult.ok (arr.withElem (BitVec.toNat i) (BitVec.setWidth 16 v))
+AchatesProof.Array.castore_throw_iff : ∀ (a : JArrayRef JChar) (i v : JInt) (e : JExn), Java.castore a i v = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.checkIndex_none : ∀ {α : Type} (i : JInt), Java.checkIndex none i = JResult.throw JExn.nullPointerException
+AchatesProof.Array.checkIndex_ok_iff : ∀ {α : Type} (a : JArrayRef α) (i : JInt), Java.checkIndex a i = JResult.ok () ↔ ∃ arr, a = some arr ∧ 0 ≤ BitVec.toInt i ∧ BitVec.toInt i < ↑arr.nElems
+AchatesProof.Array.checkNewsize_iff : ∀ (n : JInt), Java.checkNewsize n = JResult.ok () ↔ 0 ≤ BitVec.toInt n
+AchatesProof.Array.checkNonnull_iff : ∀ {α : Type} (a : Option α), Java.checkNonnull a = JResult.ok () ↔ Java.notnull a = true
+AchatesProof.Array.checkNonnull_none : ∀ {α : Type}, Java.checkNonnull none = JResult.throw JExn.nullPointerException
+AchatesProof.Array.filled_getElem? : ∀ {α : Type} (n : Nat) (x : α), n ≤ 2147483647 → ∀ (j : Nat), j < n → (JArray.filled n x).val[j]? = some x
+AchatesProof.Array.filled_nElems : ∀ {α : Type} (n : Nat) (x : α), n ≤ 2147483647 → (JArray.filled n x).nElems = n
+AchatesProof.Array.filled_zero : ∀ {α : Type} (x y : α), JArray.filled 0 x = JArray.filled 0 y
+AchatesProof.Array.getElem?_of_toInt_neg : ∀ {α : Type u} (a : List α) (i : JInt), a.length < 2 ^ 31 → BitVec.toInt i < 0 → a[BitVec.toNat i]? = none
+AchatesProof.Array.i2b_i2b : ∀ (a : JInt), Java.i2b (Java.i2b a) = Java.i2b a
+AchatesProof.Array.i2b_i2c : ∀ (a : JInt), Java.i2b (Java.i2c a) = Java.i2b a
+AchatesProof.Array.i2b_i2s : ∀ (a : JInt), Java.i2b (Java.i2s a) = Java.i2b a
+AchatesProof.Array.i2b_of_range : ∀ (a : JInt), -128 ≤ BitVec.toInt a ∧ BitVec.toInt a ≤ 127 → Java.i2b a = a
+AchatesProof.Array.i2b_range : ∀ (a : JInt), -128 ≤ BitVec.toInt (Java.i2b a) ∧ BitVec.toInt (Java.i2b a) ≤ 127
+AchatesProof.Array.i2c_i2c : ∀ (a : JInt), Java.i2c (Java.i2c a) = Java.i2c a
+AchatesProof.Array.i2c_of_range : ∀ (a : JInt), 0 ≤ BitVec.toInt a ∧ BitVec.toInt a ≤ 65535 → Java.i2c a = a
+AchatesProof.Array.i2c_range : ∀ (a : JInt), 0 ≤ BitVec.toInt (Java.i2c a) ∧ BitVec.toInt (Java.i2c a) ≤ 65535
+AchatesProof.Array.i2l_i2b : ∀ (a : JInt), BitVec.toInt (Java.i2l (Java.i2b a)) = BitVec.toInt (Java.i2b a)
+AchatesProof.Array.i2s_i2c : ∀ (a : JInt), Java.i2s (Java.i2c a) = Java.i2s a
+AchatesProof.Array.i2s_i2s : ∀ (a : JInt), Java.i2s (Java.i2s a) = Java.i2s a
+AchatesProof.Array.i2s_of_range : ∀ (a : JInt), -32768 ≤ BitVec.toInt a ∧ BitVec.toInt a ≤ 32767 → Java.i2s a = a
+AchatesProof.Array.i2s_range : ∀ (a : JInt), -32768 ≤ BitVec.toInt (Java.i2s a) ∧ BitVec.toInt (Java.i2s a) ≤ 32767
+AchatesProof.Array.iaload_ok : ∀ (arr : JArray JInt) (i : JInt) (h : BitVec.toNat i < arr.nElems), Java.iaload (some arr) i = JResult.ok arr.val[BitVec.toNat i]
+AchatesProof.Array.iaload_throw_iff : ∀ (a : JArrayRef JInt) (i : JInt) (e : JExn), Java.iaload a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.iastore_frame : ∀ (arr arr' : JArray JInt) (i v : JInt), Java.iastore (some arr) i v = JResult.ok arr' → arr'.nElems = arr.nElems ∧ ∀ (j : Nat), j ≠ BitVec.toNat i → arr'.val[j]? = arr.val[j]?
+AchatesProof.Array.iastore_iaload : ∀ (arr arr' : JArray JInt) (i v : JInt), Java.iastore (some arr) i v = JResult.ok arr' → Java.iaload (some arr') i = JResult.ok v
+AchatesProof.Array.iastore_ok : ∀ (arr : JArray JInt) (i v : JInt), BitVec.toNat i < arr.nElems → Java.iastore (some arr) i v = JResult.ok (arr.withElem (BitVec.toNat i) v)
+AchatesProof.Array.iastore_throw_iff : ∀ (a : JArrayRef JInt) (i v : JInt) (e : JExn), Java.iastore a i v = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.index_lt_iff : ∀ (i : JInt) (n : Nat), n ≤ 2147483647 → (BitVec.toNat i < n ↔ 0 ≤ BitVec.toInt i ∧ BitVec.toInt i < ↑n)
+AchatesProof.Array.index_lt_iff_length : ∀ {α : Type u} (i : JInt) (a : JArray α), BitVec.toNat i < a.nElems ↔ 0 ≤ BitVec.toInt i ∧ BitVec.toInt i < ↑a.nElems
+AchatesProof.Array.isnull_none : ∀ {α : Type}, Java.isnull none = true
+AchatesProof.Array.isnull_some : ∀ {α : Type} (x : α), Java.isnull (some x) = false
+AchatesProof.Array.laload_ok : ∀ (arr : JArray JLong) (i : JInt) (h : BitVec.toNat i < arr.nElems), Java.laload (some arr) i = JResult.ok arr.val[BitVec.toNat i]
+AchatesProof.Array.laload_throw_iff : ∀ (a : JArrayRef JLong) (i : JInt) (e : JExn), Java.laload a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.lastore_laload : ∀ (arr arr' : JArray JLong) (i : JInt) (v : JLong), Java.lastore (some arr) i v = JResult.ok arr' → Java.laload (some arr') i = JResult.ok v
+AchatesProof.Array.lastore_ok : ∀ (arr : JArray JLong) (i : JInt) (v : JLong), BitVec.toNat i < arr.nElems → Java.lastore (some arr) i v = JResult.ok (arr.withElem (BitVec.toNat i) v)
+AchatesProof.Array.lastore_throw_iff : ∀ (a : JArrayRef JLong) (i : JInt) (v : JLong) (e : JExn), Java.lastore a i v = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.length_lt : ∀ {α : Type u} (a : JArray α), a.nElems < 2 ^ 31
+AchatesProof.Array.loadElem_ne_div : ∀ {α : Type} (a : JArrayRef α) (i : JInt), JArray.loadElem a i ≠ JResult.div
+AchatesProof.Array.loadElem_none : ∀ {α : Type} (i : JInt), JArray.loadElem none i = JResult.throw JExn.nullPointerException
+AchatesProof.Array.loadElem_ok_signed : ∀ {α : Type} (arr : JArray α) (i : JInt), 0 ≤ BitVec.toInt i → BitVec.toInt i < ↑arr.nElems → ∃ x, JArray.loadElem (some arr) i = JResult.ok x
+AchatesProof.Array.loadElem_ok : ∀ {α : Type} (arr : JArray α) (i : JInt) (h : BitVec.toNat i < arr.nElems), JArray.loadElem (some arr) i = JResult.ok arr.val[BitVec.toNat i]
+AchatesProof.Array.loadElem_oob_signed : ∀ {α : Type} (arr : JArray α) (i : JInt), BitVec.toInt i < 0 ∨ ↑arr.nElems ≤ BitVec.toInt i → JArray.loadElem (some arr) i = JResult.throw JExn.arrayIndexOutOfBoundsException
+AchatesProof.Array.loadElem_oob : ∀ {α : Type} (arr : JArray α) (i : JInt), ¬BitVec.toNat i < arr.nElems → JArray.loadElem (some arr) i = JResult.throw JExn.arrayIndexOutOfBoundsException
+AchatesProof.Array.loadElem_storeElem : ∀ {α : Type} (arr arr' : JArray α) (i : JInt) (x : α), JArray.storeElem (some arr) i x = JResult.ok arr' → JArray.loadElem (some arr') i = JResult.ok x
+AchatesProof.Array.loadElem_throw_iff_check : ∀ {α : Type} (a : JArrayRef α) (i : JInt) (e : JExn), JArray.loadElem a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.map_ok_iff : ∀ {β γ : Type} (x : JResult β) (f : β → γ) (r : γ), (do let y ← x pure (f y)) = JResult.ok r ↔ ∃ y, x = JResult.ok y ∧ r = f y
+AchatesProof.Array.map_throw_iff : ∀ {β γ : Type} (x : JResult β) (f : β → γ) (e : JExn), (do let y ← x pure (f y)) = JResult.throw e ↔ x = JResult.throw e
+AchatesProof.Array.multianewarrayB_spec : ∀ (n : JInt) (rest : List JInt), (BitVec.toInt n < 0 ∨ ∃ m, m ∈ rest ∧ BitVec.toInt m < 0) ∧ Java.multianewarrayB n rest = JResult.throw JExn.negativeArraySizeException ∨ (0 ≤ BitVec.toInt n ∧ ∀ (m : JInt), m ∈ rest → 0 ≤ BitVec.toInt m) ∧ Java.multianewarrayB n rest = JResult.ok (JArray.allocDims (0#8) n rest)
+AchatesProof.Array.multianewarrayB_zero_outer : ∀ (m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt m → (∀ (k : JInt), k ∈ rest → 0 ≤ BitVec.toInt k) → ∃ arr, Java.multianewarrayB (0#32) (m :: rest) = JResult.ok arr ∧ arr.nElems = 0
+AchatesProof.Array.multianewarrayC_spec : ∀ (n : JInt) (rest : List JInt), (BitVec.toInt n < 0 ∨ ∃ m, m ∈ rest ∧ BitVec.toInt m < 0) ∧ Java.multianewarrayC n rest = JResult.throw JExn.negativeArraySizeException ∨ (0 ≤ BitVec.toInt n ∧ ∀ (m : JInt), m ∈ rest → 0 ≤ BitVec.toInt m) ∧ Java.multianewarrayC n rest = JResult.ok (JArray.allocDims (0#16) n rest)
+AchatesProof.Array.multianewarrayC_zero_outer : ∀ (m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt m → (∀ (k : JInt), k ∈ rest → 0 ≤ BitVec.toInt k) → ∃ arr, Java.multianewarrayC (0#32) (m :: rest) = JResult.ok arr ∧ arr.nElems = 0
+AchatesProof.Array.multianewarrayI_nil : ∀ (n : JInt), Java.multianewarrayI n [] = Java.newarrayI n
+AchatesProof.Array.multianewarrayI_spec : ∀ (n : JInt) (rest : List JInt), (BitVec.toInt n < 0 ∨ ∃ m, m ∈ rest ∧ BitVec.toInt m < 0) ∧ Java.multianewarrayI n rest = JResult.throw JExn.negativeArraySizeException ∨ (0 ≤ BitVec.toInt n ∧ ∀ (m : JInt), m ∈ rest → 0 ≤ BitVec.toInt m) ∧ Java.multianewarrayI n rest = JResult.ok (JArray.allocDims (0#32) n rest)
+AchatesProof.Array.multianewarrayI_zero_outer : ∀ (m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt m → (∀ (k : JInt), k ∈ rest → 0 ≤ BitVec.toInt k) → ∃ arr, Java.multianewarrayI (0#32) (m :: rest) = JResult.ok arr ∧ arr.nElems = 0
+AchatesProof.Array.multianewarrayJ_spec : ∀ (n : JInt) (rest : List JInt), (BitVec.toInt n < 0 ∨ ∃ m, m ∈ rest ∧ BitVec.toInt m < 0) ∧ Java.multianewarrayJ n rest = JResult.throw JExn.negativeArraySizeException ∨ (0 ≤ BitVec.toInt n ∧ ∀ (m : JInt), m ∈ rest → 0 ≤ BitVec.toInt m) ∧ Java.multianewarrayJ n rest = JResult.ok (JArray.allocDims (0#64) n rest)
+AchatesProof.Array.multianewarrayJ_zero_outer : ∀ (m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt m → (∀ (k : JInt), k ∈ rest → 0 ≤ BitVec.toInt k) → ∃ arr, Java.multianewarrayJ (0#32) (m :: rest) = JResult.ok arr ∧ arr.nElems = 0
+AchatesProof.Array.multianewarray_spec : ∀ {α : Type} (z : α) (f : JInt → (rest : List JInt) → JResult (JArray (JArrayRefN α rest.length))), (∀ (n : JInt) (rest : List JInt), f n rest = if (BitVec.slt n 0#32 || rest.any fun m => BitVec.slt m 0#32) = true then JResult.throw JExn.negativeArraySizeException else JResult.ok (JArray.allocDims z n rest)) → ∀ (n : JInt) (rest : List JInt), (BitVec.toInt n < 0 ∨ ∃ m, m ∈ rest ∧ BitVec.toInt m < 0) ∧ f n rest = JResult.throw JExn.negativeArraySizeException ∨ (0 ≤ BitVec.toInt n ∧ ∀ (m : JInt), m ∈ rest → 0 ≤ BitVec.toInt m) ∧ f n rest = JResult.ok (JArray.allocDims z n rest)
+AchatesProof.Array.multianewarrayS_spec : ∀ (n : JInt) (rest : List JInt), (BitVec.toInt n < 0 ∨ ∃ m, m ∈ rest ∧ BitVec.toInt m < 0) ∧ Java.multianewarrayS n rest = JResult.throw JExn.negativeArraySizeException ∨ (0 ≤ BitVec.toInt n ∧ ∀ (m : JInt), m ∈ rest → 0 ≤ BitVec.toInt m) ∧ Java.multianewarrayS n rest = JResult.ok (JArray.allocDims (0#16) n rest)
+AchatesProof.Array.multianewarrayS_zero_outer : ∀ (m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt m → (∀ (k : JInt), k ∈ rest → 0 ≤ BitVec.toInt k) → ∃ arr, Java.multianewarrayS (0#32) (m :: rest) = JResult.ok arr ∧ arr.nElems = 0
+AchatesProof.Array.multianewarray_zero_outer : ∀ {α : Type} (z : α) (f : JInt → (rest : List JInt) → JResult (JArray (JArrayRefN α rest.length))), (∀ (n : JInt) (rest : List JInt), f n rest = if (BitVec.slt n 0#32 || rest.any fun m => BitVec.slt m 0#32) = true then JResult.throw JExn.negativeArraySizeException else JResult.ok (JArray.allocDims z n rest)) → ∀ (m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt m → (∀ (k : JInt), k ∈ rest → 0 ≤ BitVec.toInt k) → ∃ arr, f (0#32) (m :: rest) = JResult.ok arr ∧ arr.nElems = 0
+AchatesProof.Array.multianewarrayZ_spec : ∀ (n : JInt) (rest : List JInt), (BitVec.toInt n < 0 ∨ ∃ m, m ∈ rest ∧ BitVec.toInt m < 0) ∧ Java.multianewarrayZ n rest = JResult.throw JExn.negativeArraySizeException ∨ (0 ≤ BitVec.toInt n ∧ ∀ (m : JInt), m ∈ rest → 0 ≤ BitVec.toInt m) ∧ Java.multianewarrayZ n rest = JResult.ok (JArray.allocDims false n rest)
+AchatesProof.Array.multianewarrayZ_zero_outer : ∀ (m : JInt) (rest : List JInt), 0 ≤ BitVec.toInt m → (∀ (k : JInt), k ∈ rest → 0 ≤ BitVec.toInt k) → ∃ arr, Java.multianewarrayZ (0#32) (m :: rest) = JResult.ok arr ∧ arr.nElems = 0
+AchatesProof.Array.newarrayB_spec : ∀ (n : JInt), BitVec.toInt n < 0 ∧ Java.newarrayB n = JResult.throw JExn.negativeArraySizeException ∨ 0 ≤ BitVec.toInt n ∧ ∃ arr, Java.newarrayB n = JResult.ok arr ∧ arr.nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → arr.val[j]? = some 0#8
+AchatesProof.Array.newarrayC_spec : ∀ (n : JInt), BitVec.toInt n < 0 ∧ Java.newarrayC n = JResult.throw JExn.negativeArraySizeException ∨ 0 ≤ BitVec.toInt n ∧ ∃ arr, Java.newarrayC n = JResult.ok arr ∧ arr.nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → arr.val[j]? = some 0#16
+AchatesProof.Array.newarrayI_spec : ∀ (n : JInt), BitVec.toInt n < 0 ∧ Java.newarrayI n = JResult.throw JExn.negativeArraySizeException ∨ 0 ≤ BitVec.toInt n ∧ ∃ arr, Java.newarrayI n = JResult.ok arr ∧ arr.nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → arr.val[j]? = some 0#32
+AchatesProof.Array.newarrayI_throw_iff : ∀ (n : JInt) (e : JExn), Java.newarrayI n = JResult.throw e ↔ Java.checkNewsize n = JResult.throw e
+AchatesProof.Array.newarrayJ_spec : ∀ (n : JInt), BitVec.toInt n < 0 ∧ Java.newarrayJ n = JResult.throw JExn.negativeArraySizeException ∨ 0 ≤ BitVec.toInt n ∧ ∃ arr, Java.newarrayJ n = JResult.ok arr ∧ arr.nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → arr.val[j]? = some 0#64
+AchatesProof.Array.newarray_spec : ∀ {α : Type} (z : α) (f : JInt → JResult (JArray α)), (∀ (n : JInt), f n = if BitVec.slt n 0#32 = true then JResult.throw JExn.negativeArraySizeException else JResult.ok (JArray.filled (BitVec.toNat n) z)) → ∀ (n : JInt), BitVec.toInt n < 0 ∧ f n = JResult.throw JExn.negativeArraySizeException ∨ 0 ≤ BitVec.toInt n ∧ ∃ arr, f n = JResult.ok arr ∧ arr.nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → arr.val[j]? = some z
+AchatesProof.Array.newarrayS_spec : ∀ (n : JInt), BitVec.toInt n < 0 ∧ Java.newarrayS n = JResult.throw JExn.negativeArraySizeException ∨ 0 ≤ BitVec.toInt n ∧ ∃ arr, Java.newarrayS n = JResult.ok arr ∧ arr.nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → arr.val[j]? = some 0#16
+AchatesProof.Array.newarrayZ_spec : ∀ (n : JInt), BitVec.toInt n < 0 ∧ Java.newarrayZ n = JResult.throw JExn.negativeArraySizeException ∨ 0 ≤ BitVec.toInt n ∧ ∃ arr, Java.newarrayZ n = JResult.ok arr ∧ arr.nElems = BitVec.toNat n ∧ ∀ (j : Nat), j < BitVec.toNat n → arr.val[j]? = some false
+AchatesProof.Array.notnull_eq_not_isnull : ∀ {α : Type} (a : Option α), Java.notnull a = !Java.isnull a
+AchatesProof.Array.ofByte_range : ∀ (b : JByte), -128 ≤ BitVec.toInt (Java.ofByte b) ∧ BitVec.toInt (Java.ofByte b) ≤ 127
+AchatesProof.Array.ofByte_toByte : ∀ (a : JInt), Java.ofByte (Java.toByte a) = Java.i2b a
+AchatesProof.Array.ofChar_range : ∀ (c : JChar), 0 ≤ BitVec.toInt (Java.ofChar c) ∧ BitVec.toInt (Java.ofChar c) ≤ 65535
+AchatesProof.Array.ofChar_toChar : ∀ (a : JInt), Java.ofChar (Java.toChar a) = Java.i2c a
+AchatesProof.Array.ofShort_toShort : ∀ (a : JInt), Java.ofShort (Java.toShort a) = Java.i2s a
+AchatesProof.Array.saload_ok : ∀ (arr : JArray JShort) (i : JInt) (h : BitVec.toNat i < arr.nElems), Java.saload (some arr) i = JResult.ok (BitVec.signExtend 32 arr.val[BitVec.toNat i])
+AchatesProof.Array.saload_range : ∀ (a : JArrayRef JShort) (i r : JInt), Java.saload a i = JResult.ok r → -32768 ≤ BitVec.toInt r ∧ BitVec.toInt r ≤ 32767
+AchatesProof.Array.saload_throw_iff : ∀ (a : JArrayRef JShort) (i : JInt) (e : JExn), Java.saload a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.sastore_ok : ∀ (arr : JArray JShort) (i v : JInt), BitVec.toNat i < arr.nElems → Java.sastore (some arr) i v = JResult.ok (arr.withElem (BitVec.toNat i) (BitVec.setWidth 16 v))
+AchatesProof.Array.sastore_saload : ∀ (arr arr' : JArray JShort) (i v : JInt), Java.sastore (some arr) i v = JResult.ok arr' → Java.saload (some arr') i = JResult.ok (Java.i2s v)
+AchatesProof.Array.sastore_throw_iff : ∀ (a : JArrayRef JShort) (i v : JInt) (e : JExn), Java.sastore a i v = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.slt_zero_iff : ∀ (n : JInt), BitVec.slt n 0#32 = true ↔ BitVec.toInt n < 0
+AchatesProof.Array.storeElem_none : ∀ {α : Type} (i : JInt) (x : α), JArray.storeElem none i x = JResult.throw JExn.nullPointerException
+AchatesProof.Array.storeElem_ok : ∀ {α : Type} (arr : JArray α) (i : JInt) (x : α), BitVec.toNat i < arr.nElems → JArray.storeElem (some arr) i x = JResult.ok (arr.withElem (BitVec.toNat i) x)
+AchatesProof.Array.storeElem_oob_signed : ∀ {α : Type} (arr : JArray α) (i : JInt) (x : α), BitVec.toInt i < 0 ∨ ↑arr.nElems ≤ BitVec.toInt i → JArray.storeElem (some arr) i x = JResult.throw JExn.arrayIndexOutOfBoundsException
+AchatesProof.Array.storeElem_oob : ∀ {α : Type} (arr : JArray α) (i : JInt) (x : α), ¬BitVec.toNat i < arr.nElems → JArray.storeElem (some arr) i x = JResult.throw JExn.arrayIndexOutOfBoundsException
+AchatesProof.Array.storeElem_spec : ∀ {α : Type} (arr arr' : JArray α) (i : JInt) (x : α), JArray.storeElem (some arr) i x = JResult.ok arr' → arr'.nElems = arr.nElems ∧ BitVec.toNat i < arr.nElems ∧ arr'.val[BitVec.toNat i]? = some x ∧ ∀ (j : Nat), j ≠ BitVec.toNat i → arr'.val[j]? = arr.val[j]?
+AchatesProof.Array.storeElem_throw_iff_check : ∀ {α : Type} (a : JArrayRef α) (i : JInt) (x : α) (e : JExn), JArray.storeElem a i x = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.toByte_i2b : ∀ (a : JInt), Java.toByte (Java.i2b a) = Java.toByte a
+AchatesProof.Array.toByte_ofByte : ∀ (b : JByte), Java.toByte (Java.ofByte b) = b
+AchatesProof.Array.toChar_i2c : ∀ (a : JInt), Java.toChar (Java.i2c a) = Java.toChar a
+AchatesProof.Array.toChar_ofChar : ∀ (c : JChar), Java.toChar (Java.ofChar c) = c
+AchatesProof.Array.toNat_ge_of_toInt_neg : ∀ (i : JInt), BitVec.toInt i < 0 → 2147483648 ≤ BitVec.toNat i
+AchatesProof.Array.toNat_le_of_not_slt : ∀ (n : JInt), BitVec.slt n 0#32 = false → 0 ≤ BitVec.toInt n ∧ BitVec.toNat n ≤ 2147483647
+AchatesProof.Array.toShort_i2s : ∀ (a : JInt), Java.toShort (Java.i2s a) = Java.toShort a
+AchatesProof.Array.toShort_ofShort : ∀ (s : JShort), Java.toShort (Java.ofShort s) = s
+AchatesProof.Array.zaload_bit : ∀ (a : JArrayRef Bool) (i r : JInt), Java.zaload a i = JResult.ok r → r = 0#32 ∨ r = 1#32
+AchatesProof.Array.zaload_ok : ∀ (arr : JArray Bool) (i : JInt) (h : BitVec.toNat i < arr.nElems), Java.zaload (some arr) i = JResult.ok (if arr.val[BitVec.toNat i] = true then 1#32 else 0#32)
+AchatesProof.Array.zaload_throw_iff : ∀ (a : JArrayRef Bool) (i : JInt) (e : JExn), Java.zaload a i = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.zastore_ok : ∀ (arr : JArray Bool) (i v : JInt), BitVec.toNat i < arr.nElems → Java.zastore (some arr) i v = JResult.ok (arr.withElem (BitVec.toNat i) (v &&& 1#32 == 1#32))
+AchatesProof.Array.zastore_throw_iff : ∀ (a : JArrayRef Bool) (i v : JInt) (e : JExn), Java.zastore a i v = JResult.throw e ↔ Java.checkIndex a i = JResult.throw e
+AchatesProof.Array.zastore_zaload : ∀ (arr arr' : JArray Bool) (i v : JInt), Java.zastore (some arr) i v = JResult.ok arr' → Java.zaload (some arr') i = JResult.ok (v &&& 1#32)
+AchatesProof.Compare.icmpeq_iff : ∀ (a b : JInt), Java.icmpeq a b = true ↔ BitVec.toInt a = BitVec.toInt b
+AchatesProof.Compare.icmpeq_lcmp : ∀ (a b : JLong), Java.icmpeq (Java.lcmp a b) 0#32 = true ↔ BitVec.toInt a = BitVec.toInt b
+AchatesProof.Compare.icmpeq_not : ∀ (a b : JInt), Java.icmpeq a b = !Java.icmpne a b
+AchatesProof.Compare.icmpge_iff : ∀ (a b : JInt), Java.icmpge a b = true ↔ BitVec.toInt b ≤ BitVec.toInt a
+AchatesProof.Compare.icmpge_lcmp : ∀ (a b : JLong), Java.icmpge (Java.lcmp a b) 0#32 = true ↔ BitVec.toInt b ≤ BitVec.toInt a
+AchatesProof.Compare.icmpge_not : ∀ (a b : JInt), Java.icmpge a b = !Java.icmplt a b
+AchatesProof.Compare.icmpge_swap : ∀ (a b : JInt), Java.icmpge a b = Java.icmple b a
+AchatesProof.Compare.icmpgt_iff : ∀ (a b : JInt), Java.icmpgt a b = true ↔ BitVec.toInt b < BitVec.toInt a
+AchatesProof.Compare.icmpgt_lcmp : ∀ (a b : JLong), Java.icmpgt (Java.lcmp a b) 0#32 = true ↔ BitVec.toInt b < BitVec.toInt a
+AchatesProof.Compare.icmpgt_not : ∀ (a b : JInt), Java.icmpgt a b = !Java.icmple a b
+AchatesProof.Compare.icmpgt_swap : ∀ (a b : JInt), Java.icmpgt a b = Java.icmplt b a
+AchatesProof.Compare.icmple_iff : ∀ (a b : JInt), Java.icmple a b = true ↔ BitVec.toInt a ≤ BitVec.toInt b
+AchatesProof.Compare.icmple_lcmp : ∀ (a b : JLong), Java.icmple (Java.lcmp a b) 0#32 = true ↔ BitVec.toInt a ≤ BitVec.toInt b
+AchatesProof.Compare.icmple_not : ∀ (a b : JInt), Java.icmple a b = !Java.icmpgt a b
+AchatesProof.Compare.icmplt_iff : ∀ (a b : JInt), Java.icmplt a b = true ↔ BitVec.toInt a < BitVec.toInt b
+AchatesProof.Compare.icmplt_lcmp : ∀ (a b : JLong), Java.icmplt (Java.lcmp a b) 0#32 = true ↔ BitVec.toInt a < BitVec.toInt b
+AchatesProof.Compare.icmplt_not : ∀ (a b : JInt), Java.icmplt a b = !Java.icmpge a b
+AchatesProof.Compare.icmpne_iff : ∀ (a b : JInt), Java.icmpne a b = true ↔ BitVec.toInt a ≠ BitVec.toInt b
+AchatesProof.Compare.icmpne_lcmp : ∀ (a b : JLong), Java.icmpne (Java.lcmp a b) 0#32 = true ↔ BitVec.toInt a ≠ BitVec.toInt b
+AchatesProof.Compare.icmpne_not : ∀ (a b : JInt), Java.icmpne a b = !Java.icmpeq a b
+AchatesProof.Compare.icmp_trichotomy : ∀ (a b : JInt), Java.icmplt a b = true ∧ Java.icmpeq a b = false ∧ Java.icmpgt a b = false ∨ Java.icmplt a b = false ∧ Java.icmpeq a b = true ∧ Java.icmpgt a b = false ∨ Java.icmplt a b = false ∧ Java.icmpeq a b = false ∧ Java.icmpgt a b = true
+AchatesProof.Compare.lcmp_eq : ∀ (a : JLong), Java.lcmp a a = 0#32
+AchatesProof.Compare.lcmp_eq_zero_iff : ∀ (a b : JLong), Java.lcmp a b = 0#32 ↔ a = b
+AchatesProof.Compare.lcmp_gt : ∀ (a b : JLong), BitVec.toInt b < BitVec.toInt a → Java.lcmp a b = 1#32
+AchatesProof.Compare.lcmp_lt : ∀ (a b : JLong), BitVec.toInt a < BitVec.toInt b → Java.lcmp a b = -1#32
+AchatesProof.Compare.lcmp_range : ∀ (a b : JLong), Java.lcmp a b = -1#32 ∨ Java.lcmp a b = 0#32 ∨ Java.lcmp a b = 1#32
+AchatesProof.Compare.lcmp_spec : ∀ (a b : JLong), BitVec.toInt (Java.lcmp a b) = if BitVec.toInt a < BitVec.toInt b then -1 else if BitVec.toInt a = BitVec.toInt b then 0 else 1
+AchatesProof.Compare.lcmp_swap : ∀ (a b : JLong), Java.lcmp b a = Java.ineg (Java.lcmp a b)
+AchatesProof.Exn.noError.eq_1 : ∀ (e : JExn), AchatesProof.Exn.noError e = (e.cls != "java.lang.Error" && !e.supers.contains "java.lang.Error")
+AchatesProof.Exn.noError_predefined : AchatesProof.Exn.predefined.all AchatesProof.Exn.noError = true
+AchatesProof.Exn.noError_sub : ∀ (c : String) (p : JExn), AchatesProof.Exn.noError (JExn.sub c p) = true ↔ c ≠ "java.lang.Error" ∧ AchatesProof.Exn.noError p = true
+AchatesProof.Exn.sub_cls : ∀ (c : String) (p : JExn), (JExn.sub c p).cls = c
+AchatesProof.Exn.sub_ends_in_object : ∀ (c : String) (p : JExn), p.supers.getLast? = some "java.lang.Object" → (JExn.sub c p).supers.getLast? = some "java.lang.Object"
+AchatesProof.Exn.sub_supers : ∀ (c : String) (p : JExn), (JExn.sub c p).supers = p.cls :: p.supers
+AchatesProof.Field.Cell.mk.injEq : ∀ (z : Bool) (b : JByte) (s : JShort) (c : JChar) (i : JInt) (l : JLong) (a : JArrayRef JInt) (z_1 : Bool) (b_1 : JByte) (s_1 : JShort) (c_1 : JChar) (i_1 : JInt) (l_1 : JLong) (a_1 : JArrayRef JInt), ({ z := z, b := b, s := s, c := c, i := i, l := l, a := a } = { z := z_1, b := b_1, s := s_1, c := c_1, i := i_1, l := l_1, a := a_1 }) = (z = z_1 ∧ b = b_1 ∧ s = s_1 ∧ c = c_1 ∧ i = i_1 ∧ l = l_1 ∧ a = a_1)
+AchatesProof.Field.Cell.mk.inj : ∀ {z : Bool} {b : JByte} {s : JShort} {c : JChar} {i : JInt} {l : JLong} {a : JArrayRef JInt} {z_1 : Bool} {b_1 : JByte} {s_1 : JShort} {c_1 : JChar} {i_1 : JInt} {l_1 : JLong} {a_1 : JArrayRef JInt}, { z := z, b := b, s := s, c := c, i := i, l := l, a := a } = { z := z_1, b := b_1, s := s_1, c := c_1, i := i_1, l := l_1, a := a_1 } → z = z_1 ∧ b = b_1 ∧ s = s_1 ∧ c = c_1 ∧ i = i_1 ∧ l = l_1 ∧ a = a_1
+AchatesProof.Field.Cell.mk.sizeOf_spec : ∀ (z : Bool) (b : JByte) (s : JShort) (c : JChar) (i : JInt) (l : JLong) (a : JArrayRef JInt), sizeOf { z := z, b := b, s := s, c := c, i := i, l := l, a := a } = 1 + sizeOf z + sizeOf b + sizeOf s + sizeOf c + sizeOf i + sizeOf l + sizeOf a
+AchatesProof.Field.getfieldB_none : ∀ {C : Type} (f : C → JByte), Java.getfieldB none f = JResult.throw JExn.nullPointerException
+AchatesProof.Field.getfieldB_range : ∀ {C : Type} (c : C) (f : C → JByte), ∃ v, Java.getfieldB (some c) f = JResult.ok v ∧ -128 ≤ BitVec.toInt v ∧ BitVec.toInt v ≤ 127
+AchatesProof.Field.getfieldB_some : ∀ {C : Type} (c : C) (f : C → JByte), Java.getfieldB (some c) f = JResult.ok (Java.ofByte (f c))
+AchatesProof.Field.getfieldC_none : ∀ {C : Type} (f : C → JChar), Java.getfieldC none f = JResult.throw JExn.nullPointerException
+AchatesProof.Field.getfieldC_range : ∀ {C : Type} (c : C) (f : C → JChar), ∃ v, Java.getfieldC (some c) f = JResult.ok v ∧ 0 ≤ BitVec.toInt v ∧ BitVec.toInt v ≤ 65535
+AchatesProof.Field.getfieldC_some : ∀ {C : Type} (c : C) (f : C → JChar), Java.getfieldC (some c) f = JResult.ok (Java.ofChar (f c))
+AchatesProof.Field.getfield_ne_div : ∀ {C α : Type} (o : Option C) (f : C → α), Java.getfield o f ≠ JResult.div
+AchatesProof.Field.getfield_none : ∀ {C α : Type} (f : C → α), Java.getfield none f = JResult.throw JExn.nullPointerException
+AchatesProof.Field.getfieldS_none : ∀ {C : Type} (f : C → JShort), Java.getfieldS none f = JResult.throw JExn.nullPointerException
+AchatesProof.Field.getfield_some : ∀ {C α : Type} (c : C) (f : C → α), Java.getfield (some c) f = JResult.ok (f c)
+AchatesProof.Field.getfieldS_some : ∀ {C : Type} (c : C) (f : C → JShort), Java.getfieldS (some c) f = JResult.ok (Java.ofShort (f c))
+AchatesProof.Field.getfield_throw_iff_checkNonnull : ∀ {C α : Type} (o : Option C) (f : C → α) (e : JExn), Java.getfield o f = JResult.throw e ↔ Java.checkNonnull o = JResult.throw e
+AchatesProof.Field.getfield_throw_iff : ∀ {C α : Type} (o : Option C) (f : C → α) (e : JExn), Java.getfield o f = JResult.throw e ↔ o = none ∧ e = JExn.nullPointerException
+AchatesProof.Field.getfieldZ_none : ∀ {C : Type} (f : C → Bool), Java.getfieldZ none f = JResult.throw JExn.nullPointerException
+AchatesProof.Field.getfieldZ_range : ∀ {C : Type} (c : C) (f : C → Bool), ∃ v, Java.getfieldZ (some c) f = JResult.ok v ∧ (v = 0#32 ∨ v = 1#32)
+AchatesProof.Field.getfieldZ_some : ∀ {C : Type} (c : C) (f : C → Bool), Java.getfieldZ (some c) f = JResult.ok (Java.ofBool (f c))
+AchatesProof.Field.putfieldB_frame : ∀ {C β : Type} (c : C) (set : C → JByte → C) (g : C → β), (∀ (c : C) (x : JByte), g (set c x) = g c) → ∀ (v : JInt), (do let o ← Java.putfieldB (some c) set v Java.getfield (some o) g) = JResult.ok (g c)
+AchatesProof.Field.putfieldB_getfieldB : ∀ {C : Type} (c : C) (f : C → JByte) (set : C → JByte → C), (∀ (c : C) (x : JByte), f (set c x) = x) → ∀ (v : JInt), (do let o ← Java.putfieldB (some c) set v Java.getfieldB (some o) f) = JResult.ok (Java.i2b v)
+AchatesProof.Field.putfieldB_none : ∀ {C : Type} (set : C → JByte → C) (v : JInt), Java.putfieldB none set v = JResult.throw JExn.nullPointerException
+AchatesProof.Field.putfieldB_some : ∀ {C : Type} (c : C) (set : C → JByte → C) (v : JInt), Java.putfieldB (some c) set v = JResult.ok (set c (Java.toByte v))
+AchatesProof.Field.putfieldC_frame : ∀ {C β : Type} (c : C) (set : C → JChar → C) (g : C → β), (∀ (c : C) (x : JChar), g (set c x) = g c) → ∀ (v : JInt), (do let o ← Java.putfieldC (some c) set v Java.getfield (some o) g) = JResult.ok (g c)
+AchatesProof.Field.putfieldC_getfieldC : ∀ {C : Type} (c : C) (f : C → JChar) (set : C → JChar → C), (∀ (c : C) (x : JChar), f (set c x) = x) → ∀ (v : JInt), (do let o ← Java.putfieldC (some c) set v Java.getfieldC (some o) f) = JResult.ok (Java.i2c v)
+AchatesProof.Field.putfieldC_none : ∀ {C : Type} (set : C → JChar → C) (v : JInt), Java.putfieldC none set v = JResult.throw JExn.nullPointerException
+AchatesProof.Field.putfieldC_some : ∀ {C : Type} (c : C) (set : C → JChar → C) (v : JInt), Java.putfieldC (some c) set v = JResult.ok (set c (Java.toChar v))
+AchatesProof.Field.putfield_frame : ∀ {C α β : Type} (c : C) (set : C → α → C) (g : C → β), (∀ (c : C) (x : α), g (set c x) = g c) → ∀ (v : α), (do let o ← Java.putfield (some c) set v Java.getfield (some o) g) = JResult.ok (g c)
+AchatesProof.Field.putfield_getfield : ∀ {C α : Type} (c : C) (f : C → α) (set : C → α → C), (∀ (c : C) (x : α), f (set c x) = x) → ∀ (v : α), (do let o ← Java.putfield (some c) set v Java.getfield (some o) f) = JResult.ok v
+AchatesProof.Field.putfield_ne_div : ∀ {C α : Type} (o : Option C) (set : C → α → C) (v : α), Java.putfield o set v ≠ JResult.div
+AchatesProof.Field.putfield_none : ∀ {C α : Type} (set : C → α → C) (v : α), Java.putfield none set v = JResult.throw JExn.nullPointerException
+AchatesProof.Field.putfieldS_frame : ∀ {C β : Type} (c : C) (set : C → JShort → C) (g : C → β), (∀ (c : C) (x : JShort), g (set c x) = g c) → ∀ (v : JInt), (do let o ← Java.putfieldS (some c) set v Java.getfield (some o) g) = JResult.ok (g c)
+AchatesProof.Field.putfieldS_getfieldS : ∀ {C : Type} (c : C) (f : C → JShort) (set : C → JShort → C), (∀ (c : C) (x : JShort), f (set c x) = x) → ∀ (v : JInt), (do let o ← Java.putfieldS (some c) set v Java.getfieldS (some o) f) = JResult.ok (Java.i2s v)
+AchatesProof.Field.putfieldS_none : ∀ {C : Type} (set : C → JShort → C) (v : JInt), Java.putfieldS none set v = JResult.throw JExn.nullPointerException
+AchatesProof.Field.putfield_some : ∀ {C α : Type} (c : C) (set : C → α → C) (v : α), Java.putfield (some c) set v = JResult.ok (set c v)
+AchatesProof.Field.putfieldS_some : ∀ {C : Type} (c : C) (set : C → JShort → C) (v : JInt), Java.putfieldS (some c) set v = JResult.ok (set c (Java.toShort v))
+AchatesProof.Field.putfield_throw_iff_checkNonnull : ∀ {C α : Type} (o : Option C) (set : C → α → C) (v : α) (e : JExn), Java.putfield o set v = JResult.throw e ↔ Java.checkNonnull o = JResult.throw e
+AchatesProof.Field.putfield_throw_iff : ∀ {C α : Type} (o : Option C) (set : C → α → C) (v : α) (e : JExn), Java.putfield o set v = JResult.throw e ↔ o = none ∧ e = JExn.nullPointerException
+AchatesProof.Field.putfieldZ_frame : ∀ {C β : Type} (c : C) (set : C → Bool → C) (g : C → β), (∀ (c : C) (x : Bool), g (set c x) = g c) → ∀ (v : JInt), (do let o ← Java.putfieldZ (some c) set v Java.getfield (some o) g) = JResult.ok (g c)
+AchatesProof.Field.putfieldZ_getfieldZ : ∀ {C : Type} (c : C) (f : C → Bool) (set : C → Bool → C), (∀ (c : C) (x : Bool), f (set c x) = x) → ∀ (v : JInt), (do let o ← Java.putfieldZ (some c) set v Java.getfieldZ (some o) f) = JResult.ok (v &&& 1#32)
+AchatesProof.Field.putfieldZ_none : ∀ {C : Type} (set : C → Bool → C) (v : JInt), Java.putfieldZ none set v = JResult.throw JExn.nullPointerException
+AchatesProof.Field.putfieldZ_some : ∀ {C : Type} (c : C) (set : C → Bool → C) (v : JInt), Java.putfieldZ (some c) set v = JResult.ok (set c (Java.toBool v))
+AchatesProof.Fixpoint.alwaysThrow.eq_1 : ∀ (i : JInt), AchatesProof.Fixpoint.alwaysThrow i = do let q ← Java.idiv i 0#32 AchatesProof.Fixpoint.alwaysThrow q
+AchatesProof.Fixpoint.alwaysThrow.eq_def : ∀ (i : JInt), AchatesProof.Fixpoint.alwaysThrow i = do let q ← Java.idiv i 0#32 AchatesProof.Fixpoint.alwaysThrow q
+AchatesProof.Fixpoint.alwaysThrow_throws : ∀ (i : JInt), AchatesProof.Fixpoint.alwaysThrow i = JResult.throw JExn.arithmeticException
+AchatesProof.FixpointCheck.Scan.mk.inj : ∀ {checked strays opaques : Array Name} {functions : Nat} {checked_1 strays_1 opaques_1 : Array Name} {functions_1 : Nat}, { checked := checked, strays := strays, opaques := opaques, functions := functions } = { checked := checked_1, strays := strays_1, opaques := opaques_1, functions := functions_1 } → checked = checked_1 ∧ strays = strays_1 ∧ opaques = opaques_1 ∧ functions = functions_1
+AchatesProof.FixpointCheck.Scan.mk.injEq : ∀ (checked strays opaques : Array Name) (functions : Nat) (checked_1 strays_1 opaques_1 : Array Name) (functions_1 : Nat), ({ checked := checked, strays := strays, opaques := opaques, functions := functions } = { checked := checked_1, strays := strays_1, opaques := opaques_1, functions := functions_1 }) = (checked = checked_1 ∧ strays = strays_1 ∧ opaques = opaques_1 ∧ functions = functions_1)
+AchatesProof.FixpointCheck.Scan.mk.sizeOf_spec : ∀ (checked strays opaques : Array Name) (functions : Nat), sizeOf { checked := checked, strays := strays, opaques := opaques, functions := functions } = 1 + sizeOf checked + sizeOf strays + sizeOf opaques + sizeOf functions
+AchatesProof.FixpointCheck.Shape.member.inj : ∀ {block block_1 : Name}, AchatesProof.FixpointCheck.Shape.member block = AchatesProof.FixpointCheck.Shape.member block_1 → block = block_1
+AchatesProof.FixpointCheck.Shape.member.injEq : ∀ (block block_1 : Name), (AchatesProof.FixpointCheck.Shape.member block = AchatesProof.FixpointCheck.Shape.member block_1) = (block = block_1)
+AchatesProof.FixpointCheck.Shape.member.sizeOf_spec : ∀ (block : Name), sizeOf (AchatesProof.FixpointCheck.Shape.member block) = 1 + sizeOf block
+AchatesProof.FixpointCheck.Shape.other.sizeOf_spec : sizeOf AchatesProof.FixpointCheck.Shape.other = 1
+AchatesProof.FixpointCheck.Shape.root.sizeOf_spec : sizeOf AchatesProof.FixpointCheck.Shape.root = 1
+AchatesProof.Fixpoint.search.fixpoint_induct : ∀ (n : JInt) (motive : (JInt → JInt → JResult (JInt × JInt × JInt)) → Prop), Order.admissible motive → (∀ (search : JInt → JInt → JResult (JInt × JInt × JInt)), motive search → motive fun i acc => if BitVec.slt i n = true then do let q ← Java.idiv acc i if BitVec.slt q 0#32 = true then JResult.ok (acc, i, 1#32) else search (Java.iadd i 1#32) (Java.iadd acc q) else JResult.ok (acc, i, 0#32)) → motive (AchatesProof.Fixpoint.search n)
+AchatesProof.Fixpoint.search_tag : ∀ (n i acc acc' i' t : JInt), AchatesProof.Fixpoint.search n i acc = JResult.ok (acc', i', t) → t = 0#32 ∨ t = 1#32
+AchatesProof.Fixpoint.spin_div : ∀ (i : JInt), AchatesProof.Fixpoint.spin i = JResult.div
+AchatesProof.Fixpoint.spin.fixpoint_induct : ∀ (motive : (JInt → JResult JInt) → Prop), Order.admissible motive → (∀ (spin : JInt → JResult JInt), motive spin → motive fun i => spin (Java.iadd i 1#32)) → motive AchatesProof.Fixpoint.spin
+AchatesProof.Fixpoint.spinLong_div : ∀ (i : JLong), AchatesProof.Fixpoint.spinLong i = JResult.div
+AchatesProof.Fixpoint.spinLong.fixpoint_induct : ∀ (motive : (JLong → JResult Unit) → Prop), Order.admissible motive → (∀ (spinLong : JLong → JResult Unit), motive spinLong → motive fun i => spinLong (Java.ladd i 1#64)) → motive AchatesProof.Fixpoint.spinLong
+AchatesProof.Fixpoint.spinUnit_div : AchatesProof.Fixpoint.spinUnit = JResult.div
+AchatesProof.Fixpoint.spinUnit.fixpoint_induct : ∀ (motive : JResult Unit → Prop), Order.admissible motive → (∀ (spinUnit : JResult Unit), motive spinUnit → motive spinUnit) → motive AchatesProof.Fixpoint.spinUnit
+AchatesProof.Jdk.arraycopy_length : ∀ {α : Type} (src dst : JArray α) (sp dp n : JInt) (out : JArray α), Jdk.System.arraycopy (some src) sp (some dst) dp n = JResult.ok (some out) → out.val.length = dst.val.length
+AchatesProof.Jdk.bulkRange_iff : ∀ (pos len : JInt) (n : Nat), n ≤ 2147483647 → (BitVec.toNat pos ≤ n ∧ BitVec.toNat len ≤ n - BitVec.toNat pos ↔ 0 ≤ BitVec.toInt pos ∧ 0 ≤ BitVec.toInt len ∧ BitVec.toInt pos ≤ ↑n ∧ BitVec.toInt len ≤ ↑n - BitVec.toInt pos)
+AchatesProof.Jdk.copyLength_iff : ∀ (n : JInt), BitVec.toNat n ≤ 2147483647 ↔ 0 ≤ BitVec.toInt n
+AchatesProof.Jdk.copyOf_length : ∀ {α : Type} (src out : JArray α) (n : JInt) (zero : α), JArray.jdkCopyOf (some src) n zero = JResult.ok (some out) → out.val.length = BitVec.toNat n
+AchatesProof.Runtime.checkDivisor_ne_zero : ∀ {w : Nat} (d : BitVec w), d ≠ 0#w → Java.checkDivisor d = JResult.ok ()
+AchatesProof.Runtime.checkDivisor_zero : ∀ {w : Nat}, Java.checkDivisor 0#w = JResult.throw JExn.arithmeticException
+AchatesProof.Runtime.i2l_l2i : ∀ (a : JLong), Java.i2l (Java.l2i a) = (a <<< 32).sshiftRight 32
+AchatesProof.Runtime.i2l_toInt : ∀ (a : JInt), BitVec.toInt (Java.i2l a) = BitVec.toInt a
+AchatesProof.Runtime.iadd_spec : ∀ (a b : JInt), BitVec.toInt (Java.iadd a b) = (BitVec.toInt a + BitVec.toInt b).bmod (2 ^ 32)
+AchatesProof.Runtime.idiv_eq_check : ∀ (a b : JInt), Java.idiv a b = do Java.checkDivisor b JResult.ok (BitVec.sdiv a b)
+AchatesProof.Runtime.idiv_irem_euclid : ∀ (a b : JInt), b ≠ 0#32 → ∃ q r, Java.idiv a b = JResult.ok q ∧ Java.irem a b = JResult.ok r ∧ q * b + r = a
+AchatesProof.Runtime.idiv_min_neg_one : Java.idiv (2147483648#32) (-1#32) = JResult.ok 2147483648#32
+AchatesProof.Runtime.idiv_neg_one : ∀ (a : JInt), Java.idiv a (-1#32) = JResult.ok (-a)
+AchatesProof.Runtime.idiv_ne_zero : ∀ (a b : JInt), b ≠ 0#32 → Java.idiv a b = JResult.ok (BitVec.sdiv a b)
+AchatesProof.Runtime.idiv_spec : ∀ (a b : JInt), b ≠ 0#32 → ∃ q, Java.idiv a b = JResult.ok q ∧ BitVec.toInt q = ((BitVec.toInt a).tdiv (BitVec.toInt b)).bmod (2 ^ 32)
+AchatesProof.Runtime.idiv_zero : ∀ (a : JInt), Java.idiv a 0#32 = JResult.throw JExn.arithmeticException
+AchatesProof.Runtime.imul_spec : ∀ (a b : JInt), BitVec.toInt (Java.imul a b) = (BitVec.toInt a * BitVec.toInt b).bmod (2 ^ 32)
+AchatesProof.Runtime.ineg_spec : ∀ (a : JInt), BitVec.toInt (Java.ineg a) = (-BitVec.toInt a).bmod (2 ^ 32)
+AchatesProof.Runtime.irem_eq_check : ∀ (a b : JInt), Java.irem a b = do Java.checkDivisor b JResult.ok (BitVec.srem a b)
+AchatesProof.Runtime.irem_min_neg_one : Java.irem (2147483648#32) (-1#32) = JResult.ok 0#32
+AchatesProof.Runtime.irem_ne_zero : ∀ (a b : JInt), b ≠ 0#32 → Java.irem a b = JResult.ok (BitVec.srem a b)
+AchatesProof.Runtime.irem_spec : ∀ (a b : JInt), b ≠ 0#32 → ∃ r, Java.irem a b = JResult.ok r ∧ BitVec.toInt r = (BitVec.toInt a).tmod (BitVec.toInt b)
+AchatesProof.Runtime.irem_zero : ∀ (a : JInt), Java.irem a 0#32 = JResult.throw JExn.arithmeticException
+AchatesProof.Runtime.ishl_count_mod : ∀ (a s : JInt), Java.ishl a (s + 32#32) = Java.ishl a s
+AchatesProof.Runtime.ishl_spec : ∀ (a s : JInt), BitVec.toNat (Java.ishl a s) = BitVec.toNat a * 2 ^ (BitVec.toNat s % 32) % 2 ^ 32
+AchatesProof.Runtime.ishr_count_mod : ∀ (a s : JInt), Java.ishr a (s + 32#32) = Java.ishr a s
+AchatesProof.Runtime.ishr_spec : ∀ (a s : JInt), BitVec.toInt (Java.ishr a s) = BitVec.toInt a / 2 ^ (BitVec.toNat s % 32)
+AchatesProof.Runtime.isub_spec : ∀ (a b : JInt), BitVec.toInt (Java.isub a b) = (BitVec.toInt a - BitVec.toInt b).bmod (2 ^ 32)
+AchatesProof.Runtime.iushr_count_mod : ∀ (a s : JInt), Java.iushr a (s + 32#32) = Java.iushr a s
+AchatesProof.Runtime.iushr_neg : ∀ (a s : JInt), BitVec.msb a = true → Java.iushr a s = Java.iadd (Java.ishr a s) (Java.ishl (2#32) (~~~s))
+AchatesProof.Runtime.iushr_nonneg : ∀ (a s : JInt), BitVec.msb a = false → Java.iushr a s = Java.ishr a s
+AchatesProof.Runtime.iushr_spec : ∀ (a s : JInt), BitVec.toNat (Java.iushr a s) = BitVec.toNat a / 2 ^ (BitVec.toNat s % 32)
+AchatesProof.Runtime.l2i_i2l : ∀ (a : JInt), Java.l2i (Java.i2l a) = a
+AchatesProof.Runtime.l2i_toNat : ∀ (a : JLong), BitVec.toNat (Java.l2i a) = BitVec.toNat a % 2 ^ 32
+AchatesProof.Runtime.ladd_spec : ∀ (a b : JLong), BitVec.toInt (Java.ladd a b) = (BitVec.toInt a + BitVec.toInt b).bmod (2 ^ 64)
+AchatesProof.Runtime.ldiv_eq_check : ∀ (a b : JLong), Java.ldiv a b = do Java.checkDivisor b JResult.ok (BitVec.sdiv a b)
+AchatesProof.Runtime.ldiv_lrem_euclid : ∀ (a b : JLong), b ≠ 0#64 → ∃ q r, Java.ldiv a b = JResult.ok q ∧ Java.lrem a b = JResult.ok r ∧ q * b + r = a
+AchatesProof.Runtime.ldiv_neg_one : ∀ (a : JLong), Java.ldiv a (-1#64) = JResult.ok (-a)
+AchatesProof.Runtime.ldiv_ne_zero : ∀ (a b : JLong), b ≠ 0#64 → Java.ldiv a b = JResult.ok (BitVec.sdiv a b)
+AchatesProof.Runtime.ldiv_spec : ∀ (a b : JLong), b ≠ 0#64 → ∃ q, Java.ldiv a b = JResult.ok q ∧ BitVec.toInt q = ((BitVec.toInt a).tdiv (BitVec.toInt b)).bmod (2 ^ 64)
+AchatesProof.Runtime.ldiv_zero : ∀ (a : JLong), Java.ldiv a 0#64 = JResult.throw JExn.arithmeticException
+AchatesProof.Runtime.lmul_spec : ∀ (a b : JLong), BitVec.toInt (Java.lmul a b) = (BitVec.toInt a * BitVec.toInt b).bmod (2 ^ 64)
+AchatesProof.Runtime.lneg_spec : ∀ (a : JLong), BitVec.toInt (Java.lneg a) = (-BitVec.toInt a).bmod (2 ^ 64)
+AchatesProof.Runtime.lrem_eq_check : ∀ (a b : JLong), Java.lrem a b = do Java.checkDivisor b JResult.ok (BitVec.srem a b)
+AchatesProof.Runtime.lrem_ne_zero : ∀ (a b : JLong), b ≠ 0#64 → Java.lrem a b = JResult.ok (BitVec.srem a b)
+AchatesProof.Runtime.lrem_spec : ∀ (a b : JLong), b ≠ 0#64 → ∃ r, Java.lrem a b = JResult.ok r ∧ BitVec.toInt r = (BitVec.toInt a).tmod (BitVec.toInt b)
+AchatesProof.Runtime.lrem_zero : ∀ (a : JLong), Java.lrem a 0#64 = JResult.throw JExn.arithmeticException
+AchatesProof.Runtime.lshl_count_mod : ∀ (a : JLong) (s : JInt), Java.lshl a (s + 64#32) = Java.lshl a s
+AchatesProof.Runtime.lshl_spec : ∀ (a : JLong) (s : JInt), BitVec.toNat (Java.lshl a s) = BitVec.toNat a * 2 ^ (BitVec.toNat s % 64) % 2 ^ 64
+AchatesProof.Runtime.lshr_count_mod : ∀ (a : JLong) (s : JInt), Java.lshr a (s + 64#32) = Java.lshr a s
+AchatesProof.Runtime.lshr_spec : ∀ (a : JLong) (s : JInt), BitVec.toInt (Java.lshr a s) = BitVec.toInt a / 2 ^ (BitVec.toNat s % 64)
+AchatesProof.Runtime.lsub_spec : ∀ (a b : JLong), BitVec.toInt (Java.lsub a b) = (BitVec.toInt a - BitVec.toInt b).bmod (2 ^ 64)
+AchatesProof.Runtime.lushr_count_mod : ∀ (a : JLong) (s : JInt), Java.lushr a (s + 64#32) = Java.lushr a s
+AchatesProof.Runtime.lushr_neg : ∀ (a : JLong) (s : JInt), BitVec.msb a = true → Java.lushr a s = Java.ladd (Java.lshr a s) (Java.lshl (2#64) (~~~s))
+AchatesProof.Runtime.lushr_nonneg : ∀ (a : JLong) (s : JInt), BitVec.msb a = false → Java.lushr a s = Java.lshr a s
+AchatesProof.Runtime.lushr_spec : ∀ (a : JLong) (s : JInt), BitVec.toNat (Java.lushr a s) = BitVec.toNat a / 2 ^ (BitVec.toNat s % 64)
+AchatesProof.Runtime.ofBool_false : Java.ofBool false = 0#32
+AchatesProof.Runtime.ofBool_toBool : ∀ (a : JInt), Java.ofBool (Java.toBool a) = a &&& 1#32
+AchatesProof.Runtime.ofBool_true : Java.ofBool true = 1#32
+AchatesProof.Runtime.sdiv_mul_add_srem : ∀ {w : Nat} (a b : BitVec w), a.sdiv b * b + a.srem b = a
+AchatesProof.Runtime.toBool_eq_lsb : ∀ (a : JInt), Java.toBool a = BitVec.getLsbD a 0
+AchatesProof.Runtime.toBool_ofBool : ∀ (b : Bool), Java.toBool (Java.ofBool b) = b

@@ -1,0 +1,64 @@
+t0             step       achates fixtures lint | bin/achates fixtures lint
+t0             step       achates fixtures build (--affected) | bin/achates fixtures build --out build/fixtures --affected
+t0             step       golden IR and Lean of the fixtures (--affected) | bin/achates fixtures golden --affected
+t0             step       achates diff --affected --profile smoke | bin/achates diff --method all --affected --profile smoke
+t0             4 other line(s): Gradle, the toolchain, make, the deep modules, the install (not printed)
+gate           step       achates fixtures lint | bin/achates fixtures lint
+gate           step       achates fixtures build | bin/achates fixtures build --out build/fixtures
+gate           background coverage rule (achates coverage) | bin/achates coverage
+gate           background licenses of the public fixtures (achates licenses check) | bin/achates licenses check
+gate           step       no forbidden keyword in AchatesExec | bash scripts/exec-keywords.sh
+gate           memo       mutation runner self-test | bin/achates mutate --self-test
+gate           memo       deep verdict judge self-test | bash scripts/deep-verdict.sh --self-test
+gate           queued     build of generated code | env JOBS=3 bash scripts/build-generated.sh
+gate           queued     golden IR and Lean of the fixtures | bin/achates fixtures golden
+gate           queued     JDK model closure (35 roots) | bin/achates jdk-closure --check
+gate           queued     conformance --profile quick | bin/achates conformance --ops all --profile quick
+gate           queued     determinism check (extract, lean twice, cmp) | bash scripts/determinism.sh
+gate           queued     near-miss quick (11 programs, all compilers) | bin/achates near-miss --seed 1 --count 11 --out build/near-miss-quick
+gate           queued     diff --profile quick, fixtures + generated | bin/achates diff --method all --profile quick
+gate           queued     evidence --all | bin/achates evidence --all
+gate           6 other line(s): Gradle, the toolchain, make, the deep modules, the install (not printed)
+deep           step       achates fixtures lint | bin/achates fixtures lint
+deep           step       achates fixtures build | bin/achates fixtures build --out build/fixtures
+deep           background coverage rule (achates coverage) | bin/achates coverage
+deep           background licenses of the public fixtures (achates licenses check) | bin/achates licenses check
+deep           step       no forbidden keyword in AchatesExec | bash scripts/exec-keywords.sh
+deep           memo       mutation runner self-test | bin/achates mutate --self-test
+deep           memo       deep verdict judge self-test | bash scripts/deep-verdict.sh --self-test
+deep           queued     build of generated code | env JOBS=3 bash scripts/build-generated.sh
+deep           queued     golden IR and Lean of the fixtures | bin/achates fixtures golden
+deep           queued     JDK model closure (35 roots) | bin/achates jdk-closure --check
+deep           queued     conformance --profile quick | bin/achates conformance --ops all --profile quick
+deep           queued     determinism check (extract, lean twice, cmp) | bash scripts/determinism.sh
+deep           queued     near-miss quick (11 programs, all compilers) | bin/achates near-miss --seed 1 --count 11 --out build/near-miss-quick
+deep           queued     diff --profile quick, fixtures + generated | bin/achates diff --method all --profile quick
+deep           queued     evidence --all | bin/achates evidence --all
+deep           step       conformance --profile deep | bin/achates conformance --ops all --profile deep
+deep           step       diff --profile deep, fixtures + generated | bin/achates diff --method all --profile deep
+deep           step       generator at scale (9999 programs, fresh seed) | bash scripts/gen-step.sh
+deep           step       near-miss suite (50 programs, fresh seed) | bin/achates near-miss --seed 1111111111 --count 50 --out build/near-miss-deep  [fresh: differs with the date]
+deep           step       mutation analysis | bin/achates mutate --targets all --tier deep --report build/mutation-deep.md
+deep           9 other line(s): Gradle, the toolchain, make, the deep modules, the install (not printed)
+deep-affected  step       achates fixtures lint | bin/achates fixtures lint
+deep-affected  step       achates fixtures build | bin/achates fixtures build --out build/fixtures
+deep-affected  background coverage rule (achates coverage) | bin/achates coverage
+deep-affected  background licenses of the public fixtures (achates licenses check) | bin/achates licenses check
+deep-affected  step       no forbidden keyword in AchatesExec | bash scripts/exec-keywords.sh
+deep-affected  memo       mutation runner self-test | bin/achates mutate --self-test
+deep-affected  memo       deep verdict judge self-test | bash scripts/deep-verdict.sh --self-test
+deep-affected  queued     build of generated code | env JOBS=3 bash scripts/build-generated.sh
+deep-affected  queued     golden IR and Lean of the fixtures | bin/achates fixtures golden
+deep-affected  queued     JDK model closure (35 roots) | bin/achates jdk-closure --check
+deep-affected  queued     conformance --profile quick | bin/achates conformance --ops all --profile quick
+deep-affected  queued     determinism check (extract, lean twice, cmp) | bash scripts/determinism.sh
+deep-affected  queued     near-miss quick (11 programs, all compilers) | bin/achates near-miss --seed 1 --count 11 --out build/near-miss-quick
+deep-affected  queued     diff --profile quick, fixtures + generated | bin/achates diff --method all --profile quick
+deep-affected  queued     evidence --all | bin/achates evidence --all
+deep-affected  said:      AFFECTED=1: deep checks limited to what changed since probe-revision.
+deep-affected  step       conformance --profile deep --affected | bin/achates conformance --ops all --affected --since probe-revision --profile deep
+deep-affected  step       diff --profile deep --affected | bin/achates diff --method all --affected --since probe-revision --profile deep
+deep-affected  step       generator at scale (9999 programs, fresh seed) | bash scripts/gen-step.sh
+deep-affected  step       near-miss suite (50 programs, fresh seed) | bin/achates near-miss --seed 1111111111 --count 50 --out build/near-miss-deep  [fresh: differs with the date]
+deep-affected  11 other line(s): Gradle, the toolchain, make, the deep modules, the install (not printed)
+listing exit: 0

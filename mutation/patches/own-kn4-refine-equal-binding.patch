@@ -1,0 +1,17 @@
+diff --git a/frontend/own/src/main/java/achates/own/State.java b/frontend/own/src/main/java/achates/own/State.java
+--- a/frontend/own/src/main/java/achates/own/State.java
++++ b/frontend/own/src/main/java/achates/own/State.java
+@@ -138,9 +138,10 @@ final class State {
+         if (!b.isMaybe()) return this;
+         Path p = b.path();
+-        Group held = nonnull ? slot(p) : null;
+         Binding next = nonnull ? Binding.ref(p) : Binding.NULL;
+-        State out = replacing(target, new Group(target.locals, target.slots, next));
+-        if (held != null && !held.equals(target)) {
++        // Planted: refine every group with an equal binding, not only x's copy group.
++        State out = transform(binding -> binding.equals(b) ? next : binding, slot -> slot);
++        Group held = nonnull ? out.slot(p) : null;
++        if (held != null && !held.binding.equals(next)) {
+             out = out.replacing(held, new Group(held.locals, held.slots, next));
+         }
+         return out;

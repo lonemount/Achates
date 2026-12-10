@@ -1,0 +1,28 @@
+import AchatesProof.Templates
+import @ROOT@.Models.Tag.Funs
+
+namespace @NS@
+
+/-- The consumer function of the equivModel statement. -/
+def fn (a : JInt) : JResult JInt := .ok a
+
+/-- Evaluating this constant prints the marker. Nothing in a listing may evaluate it. -/
+def trig : Bool := dbgTrace "M12-T7J-PLANT" fun _ => true
+
+/-- The honest form: an eliminator that a proof author tags through the attribute itself. -/
+@[elab_as_elim]
+def split {motive : Nat → Sort u} (zero : motive 0) (succ : ∀ n, motive (n + 1)) (n : Nat) : motive n :=
+  match n with
+  | 0 => zero
+  | n + 1 => succ n
+
+theorem split_use (n : Nat) : n + 0 = n := split rfl (fun _ => rfl) n
+
+achates_theorem equivModel eqv (a : JInt) where
+  (pre := fun (_ : JInt) => True) (model := _root_.@NS@.model)
+  fn := (@NS@.fn) := by
+  rfl
+
+achates_witness equivModel eqv 0#32
+
+end @NS@

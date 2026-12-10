@@ -1,0 +1,25 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.util.Arrays#fill([BIIB)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.TvJdk#fillRangeB([BIIB)V at=4 line=125
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([CIIC)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.TvJdk#fillRangeC([CIIC)V at=4 line=133
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([IIII)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.TvJdk#fillRangeI([IIII)V at=4 line=117
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([JIIJ)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.TvJdk#fillRangeJ([JIIJ)V at=4 line=121
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([SIIS)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.TvJdk#fillRangeS([SIIS)V at=4 line=129
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.util.Arrays#fill([ZIIZ)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.TvJdk#fillRangeZ([ZIIZ)V at=4 line=137
+-- model: user supplies receiver, types, reads and writes

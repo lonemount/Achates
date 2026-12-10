@@ -1,0 +1,842 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "tricky.KtUnsignedCompareKt#cmpB-YVftJsw(BB)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"B","nullable":false,"unsigned":true},
+        {"name":"b","type":"B","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a_1","type":"I"},
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"a"}}}},
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.jvm.internal.Intrinsics#compare(II)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"a_1"}},"right":{"k":"const","type":"I","value":"255"}},{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"255"}}]},"line":86},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":86}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#cmpL-PWzV0Is(JJ)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":84},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":84}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#cmpMix-LMfZGw8(IB)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"B","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.UInt#constructor-impl(I)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"255"}}]},"line":90},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"t1"}}]},"line":90},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":90}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#cmpS-HQPci0I(SS)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"S","nullable":false,"unsigned":true},
+        {"name":"b","type":"S","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a_1","type":"I"},
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a_1","value":{"k":"conv","op":"ofShort","arg":{"k":"load","place":{"k":"local","name":"a"}}}},
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofShort","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.jvm.internal.Intrinsics#compare(II)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"a_1"}},"right":{"k":"const","type":"I","value":"65535"}},{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"65535"}}]},"line":88},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":88}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#cmpU-feOb9K0(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":82},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":82}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#cmpWide-8GdB7C8(JI)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"J"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.ULong#constructor-impl(J)J","args":[{"k":"binop","op":"land","left":{"k":"conv","op":"i2l","arg":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"J","value":"4294967295"}}]},"line":92},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"t1"}}]},"line":92},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}},"line":92}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#countBelow-qim9Vi0(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"},
+        {"name":"i","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":111},
+        {"k":"assign","local":"i","value":{"k":"const","type":"I","value":"0"},"line":112},
+        {
+          "k": "loop",
+          "id": 0,
+          "body": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"load","place":{"k":"local","name":"n"}}},
+              "then": [
+                {"k":"break","target":0}
+              ],
+              "else": [],
+              "line": 113
+            },
+            {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.UInt#constructor-impl(I)I","args":[{"k":"load","place":{"k":"local","name":"i"}}]},"line":114},
+            {"k":"assign","local":"t2","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"a"}}]},"line":114},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"assign","local":"c","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"1"}},"line":114}
+              ],
+              "else": [],
+              "line": 114
+            },
+            {"k":"assign","local":"i","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"i"}},"right":{"k":"const","type":"I","value":"1"}},"line":115}
+          ]
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":117}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#eqL-PWzV0Is(JJ)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":72}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":72}
+          ],
+          "line": 72
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":72}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#eqU-feOb9K0(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":60}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":60}
+          ],
+          "line": 60
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":60}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#geB-YVftJsw(BB)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"B","nullable":false,"unsigned":true},
+        {"name":"b","type":"B","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a_1","type":"I"},
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"a"}}}},
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.jvm.internal.Intrinsics#compare(II)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"a_1"}},"right":{"k":"const","type":"I","value":"255"}},{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"255"}}]},"line":76},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":76}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":76}
+          ],
+          "line": 76
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":76}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#geL-PWzV0Is(JJ)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":70},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":70}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":70}
+          ],
+          "line": 70
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":70}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#geU-feOb9K0(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":58},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":58}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":58}
+          ],
+          "line": 58
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":58}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#gtL-PWzV0Is(JJ)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":68},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":68}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":68}
+          ],
+          "line": 68
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":68}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#gtS-HQPci0I(SS)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"S","nullable":false,"unsigned":true},
+        {"name":"b","type":"S","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a_1","type":"I"},
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a_1","value":{"k":"conv","op":"ofShort","arg":{"k":"load","place":{"k":"local","name":"a"}}}},
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofShort","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.jvm.internal.Intrinsics#compare(II)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"a_1"}},"right":{"k":"const","type":"I","value":"65535"}},{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"65535"}}]},"line":80},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":80}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":80}
+          ],
+          "line": 80
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":80}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#gtU-feOb9K0(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":56},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":56}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":56}
+          ],
+          "line": 56
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":56}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#isMax-WZ4Q5Ns(I)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"-1"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":100}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":100}
+          ],
+          "line": 100
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":100}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#leL-PWzV0Is(JJ)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":66},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":66}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":66}
+          ],
+          "line": 66
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":66}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#leU-feOb9K0(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":54},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":54}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":54}
+          ],
+          "line": 54
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":54}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#ltB-YVftJsw(BB)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"B","nullable":false,"unsigned":true},
+        {"name":"b","type":"B","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a_1","type":"I"},
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"a"}}}},
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofByte","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.jvm.internal.Intrinsics#compare(II)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"a_1"}},"right":{"k":"const","type":"I","value":"255"}},{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"255"}}]},"line":74},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":74}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":74}
+          ],
+          "line": 74
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":74}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#ltL-PWzV0Is(JJ)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":64},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":64}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":64}
+          ],
+          "line": 64
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":64}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#ltMix-s_vtm1Y(IS)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"S","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofShort","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.UInt#constructor-impl(I)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"65535"}}]},"line":94},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"t1"}}]},"line":94},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":94}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":94}
+          ],
+          "line": 94
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":94}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#ltS-HQPci0I(SS)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"S","nullable":false,"unsigned":true},
+        {"name":"b","type":"S","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"a_1","type":"I"},
+        {"name":"b_1","type":"I"},
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"a_1","value":{"k":"conv","op":"ofShort","arg":{"k":"load","place":{"k":"local","name":"a"}}}},
+        {"k":"assign","local":"b_1","value":{"k":"conv","op":"ofShort","arg":{"k":"load","place":{"k":"local","name":"b"}}}},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"kotlin.jvm.internal.Intrinsics#compare(II)I","args":[{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"a_1"}},"right":{"k":"const","type":"I","value":"65535"}},{"k":"binop","op":"iand","left":{"k":"load","place":{"k":"local","name":"b_1"}},"right":{"k":"const","type":"I","value":"65535"}}]},"line":78},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":78}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":78}
+          ],
+          "line": 78
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":78}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#ltU-feOb9K0(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":52},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":52}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":52}
+          ],
+          "line": 52
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":52}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#maxL-PWzV0Is(JJ)J",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true},
+        {"name":"b","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":true},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":106},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"b"}},"line":106}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"a"}},"line":106}
+          ],
+          "line": 106
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":106}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#minU-feOb9K0(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":true},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":104},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"b"}},"line":104}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"load","place":{"k":"local","name":"a"}},"line":104}
+          ],
+          "line": 104
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":104}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#neU-feOb9K0(II)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":62}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":62}
+          ],
+          "line": 62
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":62}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#ordered-zly0blg(III)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true},
+        {"name":"c","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {
+          "k": "block",
+          "id": 0,
+          "body": [
+            {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":108},
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+              "then": [
+                {"k":"assign","local":"t2","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"b"}},{"k":"load","place":{"k":"local","name":"c"}}]},"line":108},
+                {
+                  "k": "if",
+                  "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"0"}},
+                  "then": [
+                    {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":108},
+                    {"k":"break","target":0}
+                  ],
+                  "else": [],
+                  "line": 108
+                }
+              ],
+              "else": [],
+              "line": 108
+            },
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":108}
+          ]
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":108}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#signBoundary-WZ4Q5Ns(I)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"I","value":"2147483647"}]},"line":96},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":96}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":96}
+          ],
+          "line": 96
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":96}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#signBoundaryL-VKZWuLQ(J)Z",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"J","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Long#compareUnsigned(JJ)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"const","type":"J","value":"9223372036854775807"}]},"line":98},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":98}
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":98}
+          ],
+          "line": 98
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"load","place":{"k":"local","name":"s0"}}},"line":98}
+      ]
+    },
+    {
+      "id": "tricky.KtUnsignedCompareKt#three-feOb9K0(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":true},
+        {"name":"b","type":"I","nullable":false,"unsigned":true}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"s0","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Integer#compareUnsigned(II)I","args":[{"k":"load","place":{"k":"local","name":"a"}},{"k":"load","place":{"k":"local","name":"b"}}]},"line":102},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {
+              "k": "if",
+              "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+              "then": [
+                {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"1"},"line":102}
+              ],
+              "else": [
+                {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"0"},"line":102}
+              ],
+              "line": 102
+            }
+          ],
+          "else": [
+            {"k":"assign","local":"s0","value":{"k":"const","type":"I","value":"-1"},"line":102}
+          ],
+          "line": 102
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"s0"}},"line":102}
+      ]
+    }
+  ]
+}

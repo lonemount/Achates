@@ -1,0 +1,13 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Refusals#checkNotNullTwoArgs([I)I at=3 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Refusals#ldcOtherDescriptor([I)I at=3 line=-
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: review.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.Refusals#ldcOtherOwner([I)I at=3 line=-
+-- model: user supplies receiver, types, reads and writes

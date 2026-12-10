@@ -1,0 +1,46 @@
+== 1. the table read (tools/Dents7.java)
+ok   Dents7: 36 checks
+ok   getdents-141 is red at Dents7: FAIL D2 /proc/self/fd: the i386 read gives x86-64's entries: java.lang.IllegalStateException: kernel record at 0 length 58910
+ok   thunk-rwx is red at Dents7: FAIL D1 the thunk's page is r-xp: maps 4178b000-4178c000 rwxp 00000000 00:00 0 
+ok   one-read is red at Dents7: FAIL D4 3000 names: a stop, not a partial table: <no stop>
+== 2. the observer in the record (tools/Observer7.java, tools/plant7.py)
+   changed 3 taker 7 open100 9 observer-rows 1
+ok   free gone (set launch)
+   changed 1 taker 8 open100 10 observer-rows 1
+ok   free file (set launch)
+   changed 0 taker 9 open100 11 observer-rows 1
+ok   free pipe (set launch)
+   red: check failed: the observer (thread <tid>) made 208 traced call(s) after its warm-up: {getdents64 /proc/<pid>/fd=208}
+ok   free gone (set launch) is red
+   red: check failed: the observer (thread <tid>) made 202 traced call(s) after its warm-up: {getdents64 /proc/<pid>/fd=202}
+ok   free file (set launch) is red
+   red: check failed: the observer (thread <tid>) made 200 traced call(s) after its warm-up: {open /dev/null=200}
+ok   free gone (set launch) is red
+   red: STOP: trace probe: java.io.IOException: race open got 7, observer acted on 0
+ok   free gone (set launch) is red
+   red: STOP: trace probe: java.io.IOException: race open got 9, observer acted on 0
+ok   free pipe (set launch) is red
+== deep: the module test's launch
+   changed 11 taker 7 open100 9 observer-rows 1
+ok   free gone (module launch)
+   changed 10 taker 8 open100 10 observer-rows 1
+ok   free file (module launch)
+   changed 10 taker 9 open100 11 observer-rows 1
+ok   free pipe (module launch)
+   red: check failed: the observer (thread <tid>) made 229 traced call(s) after its warm-up: {getdents64 /proc/<pid>/fd=229}
+ok   free gone (module launch) is red
+   red: check failed: the observer (thread <tid>) made 200 traced call(s) after its warm-up: {open /dev/null=200}
+ok   free file (module launch) is red
+the branch, set launch, gone, again:
+   changed 2 taker 7 open100 9 observer-rows 1
+ok   free gone (set launch)
+the branch, set launch, file, again:
+   changed 5 taker 8 open100 10 observer-rows 1
+ok   free file (set launch)
+the branch, set launch, pipe, again:
+   changed 2 taker 9 open100 11 observer-rows 1
+ok   free pipe (set launch)
+one spin of the branch's observer against one predicted readlinkat, the target's -Xint (tools/Spin7.java; printed, never judged):
+   entries 7  spin 42.0 us  predicted link 7.6 us  rewind+read only 19.1 us
+   entries 7  spin 40.9 us  predicted link 6.2 us  rewind+read only 19.2 us
+M6-G7 review fixtures: all ok

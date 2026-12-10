@@ -1,0 +1,10 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.String#equals(Ljava/lang/Object;)Z
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupStringSwitch#code(Ljava/lang/String;)I at=39 line=19
+-- site: caller=spec.UnsupStringSwitch#code(Ljava/lang/String;)I at=53 line=19
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.String#hashCode()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupStringSwitch#code(Ljava/lang/String;)I at=5 line=19
+-- model: user supplies receiver, types, reads and writes

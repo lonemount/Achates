@@ -1,0 +1,9 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: review.ExnMembers$Cov#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.ExnMembers#cov()V at=4 line=97
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: review.ExnMembers$Inner#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.ExnMembers#inner()V at=4 line=66
+-- model: user supplies receiver, types, reads and writes

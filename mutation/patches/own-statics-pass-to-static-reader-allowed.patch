@@ -1,0 +1,12 @@
+diff --git a/frontend/own/src/main/java/achates/own/OwnChecker.java b/frontend/own/src/main/java/achates/own/OwnChecker.java
+--- a/frontend/own/src/main/java/achates/own/OwnChecker.java
++++ b/frontend/own/src/main/java/achates/own/OwnChecker.java
+@@ -108,7 +108,7 @@
+             }
+         }
+         Map<String, Set<Ir.FieldKey>> staticReads = CallGraph.staticReads(scans);
+-        staticReads.forEach((id, keys) -> summaries.put(id, new Summary(Set.of(), Set.of(), keys)));
++        staticReads.forEach((id, keys) -> summaries.put(id, new Summary(Set.of(), Set.of(), keys.stream().filter(k -> !k.type().isArray()).collect(java.util.stream.Collectors.toSet()))));
+         try {
+             for (List<String> component : CallGraph.components(lifted.keySet(), scans)) {
+                 boolean changed;

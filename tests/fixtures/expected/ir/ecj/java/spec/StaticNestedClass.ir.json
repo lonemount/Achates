@@ -1,0 +1,166 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.StaticNestedClass#bump(Lspec/StaticNestedClass$Cell;)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"c","type":"Lspec/StaticNestedClass$Cell;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":39},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.StaticNestedClass$Cell","name":"v"}},"line":39},
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":39},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.StaticNestedClass$Cell","name":"v"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}},"line":39},
+        {"k":"return","line":39}
+      ]
+    },
+    {
+      "id": "spec.StaticNestedClass#make(I)Lspec/StaticNestedClass$Cell;",
+      "compiler": "ecj",
+      "params": [
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Lspec/StaticNestedClass$Cell;","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/StaticNestedClass$Cell;"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.StaticNestedClass$Cell"},"line":38},
+        {"k":"call","target":"spec.StaticNestedClass$Cell#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"v"}}],"dispatch":"exact","line":38},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":38}
+      ]
+    },
+    {
+      "id": "spec.StaticNestedClass#viaDeep(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/StaticNestedClass$Mid$Leaf;"},
+        {"name":"l","type":"Lspec/StaticNestedClass$Mid$Leaf;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.StaticNestedClass$Mid$Leaf"},"line":40},
+        {"k":"call","target":"spec.StaticNestedClass$Mid$Leaf#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"v"}}],"dispatch":"exact","line":40},
+        {"k":"assign","local":"l","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":40},
+        {"k":"check.nonnull","place":{"k":"local","name":"l"},"line":40},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.StaticNestedClass$Mid$Leaf#get()I","args":[{"k":"load","place":{"k":"local","name":"l"}}],"dispatch":"exact"},"line":40},
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"2"}},"line":40}
+      ]
+    },
+    {
+      "id": "spec.StaticNestedClass#viaNested(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/StaticNestedClass$Cell;"},
+        {"name":"c","type":"Lspec/StaticNestedClass$Cell;"},
+        {"name":"t2","type":"I"},
+        {"name":"t3","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.StaticNestedClass$Cell"},"line":37},
+        {"k":"call","target":"spec.StaticNestedClass$Cell#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"v"}}],"dispatch":"exact","line":37},
+        {"k":"assign","local":"c","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":37},
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":37},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.StaticNestedClass$Cell","name":"v"}},"line":37},
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":37},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.StaticNestedClass$Cell","name":"v"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t2"}},"right":{"k":"const","type":"I","value":"1"}},"line":37},
+        {"k":"check.nonnull","place":{"k":"local","name":"c"},"line":37},
+        {"k":"assign","local":"t3","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"c"},"class":"spec.StaticNestedClass$Cell","name":"v"}},"line":37},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t3"}},"line":37}
+      ]
+    },
+    {
+      "id": "spec.StaticNestedClass$Cell#<init>(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/StaticNestedClass$Cell;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":25},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.StaticNestedClass$Cell","name":"v"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":25},
+        {"k":"return","line":25}
+      ]
+    },
+    {
+      "id": "spec.StaticNestedClass$Cell#get()I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/StaticNestedClass$Cell;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":26},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.StaticNestedClass$Cell","name":"v"}},"line":26},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":26}
+      ]
+    },
+    {
+      "id": "spec.StaticNestedClass$Mid$Leaf#<init>(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/StaticNestedClass$Mid$Leaf;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":32},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.StaticNestedClass$Mid$Leaf","name":"v"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":32},
+        {"k":"return","line":32}
+      ]
+    },
+    {
+      "id": "spec.StaticNestedClass$Mid$Leaf#get()I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"this","type":"Lspec/StaticNestedClass$Mid$Leaf;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":33},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.StaticNestedClass$Mid$Leaf","name":"v"}},"line":33},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":33}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.StaticNestedClass$Cell",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.StaticNestedClass$Mid$Leaf",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

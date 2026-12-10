@@ -1,0 +1,30 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "8455263b990844a44bb3e1cc8fbdc37cdd1fd834d02252c215e2454c65490e45",
+  "methods": [
+    {
+      "id": "ownership.Counter#bump(I)I",
+      "lean": "ownership.Counter.bump",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"value","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnDispatchFinalClass#run(Lownership/Counter;I)I",
+      "lean": "ownership.OwnDispatchFinalClass.run",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"value","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Counter#bump(I)I"],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+# REVIEW C1-S4: the records the text gives for the 19 builds, derived by hand from the listings, the compiled bytecode (javap: offsets and
+# line numbers) and the text (docs/ir-spec.md 2.7, 7 "The type rows (step 3)", 7.2 E2 item 3, L15 "Entry", L38.1 to L38.4; docs/ownership.md
+# 5.2 `statics`, 8 `extracted_constants`). Columns: build, kind (method | constant), id, value.
+#   method:   ACCEPTED +extracted_constants | ACCEPTED -extracted_constants (the word listed iff the method or a callee loads a static), or
+#             REJECTED <reason> [; <reason>]  with <reason> = CODE[:detail][@at][/line]  (at: the instruction's byte offset; line: L10's)
+#   constant: the 2.7 key class#name:type and its value as nested lists (postorder flattened back into the tree)
+# D3's grammar: ChHolder has an exception handler; CsHolder's second <clinit> holds a nop. D2: WuHolder.stash and WswHolder.poke write T outside
+# <clinit>. D4: LrA and LrB each need the other at verification (major 49) and the fresh loader has neither. 2.7: A and B of StaticTableUnreadAlias
+# share one array, so A's read is refused and C's accepted. L38.2: StaticJdkSuper extends ArrayList. E2 item 3 and L15: the merge of [I and [J is
+# an Object entry at the block after the join (its first instruction iconst_0) and the arraycopy does not link.
+assembler/java/spec/StaticClinitHandler	method	spec.StaticClinitHandler#at(I)I	REJECTED CLINIT_SIDE_EFFECT@0
+assembler/java/spec/StaticClinitHandler	method	spec.StaticClinitHandler#cleanAt(I)I	ACCEPTED +extracted_constants
+assembler/java/spec/StaticClinitHandler	constant	spec.ChClean#T:[I	[5,6,7]
+assembler/java/spec/StaticClinitSecond	method	spec.StaticClinitSecond#at(I)I	REJECTED CLINIT_SIDE_EFFECT@0
+assembler/java/spec/StaticClinitSecond	method	spec.StaticClinitSecond#cleanAt(I)I	ACCEPTED +extracted_constants
+assembler/java/spec/StaticClinitSecond	constant	spec.CsClean#T:[I	[5,6,7]
+assembler/java/spec/StaticLoaderReuse	method	spec.StaticLoaderReuse#atA(I)I	REJECTED CLINIT_SIDE_EFFECT@0
+assembler/java/spec/StaticLoaderReuse	method	spec.StaticLoaderReuse#atB(I)I	REJECTED CLINIT_SIDE_EFFECT@0
+assembler/java/spec/StaticWriterUncalled	method	spec.StaticWriterUncalled#at(I)I	REJECTED MUTABLE_STATIC@0
+assembler/java/spec/StaticWriterUncalled	method	spec.StaticWriterUncalled#cleanAt(I)I	ACCEPTED +extracted_constants
+assembler/java/spec/StaticWriterUncalled	constant	spec.WuClean#T:[I	[5,6,7]
+assembler/java/spec/StaticWriterViaSubclass	method	spec.StaticWriterViaSubclass#at(I)I	REJECTED MUTABLE_STATIC@0
+assembler/java/spec/StaticWriterViaSubclass	method	spec.StaticWriterViaSubclass#cleanAt(I)I	ACCEPTED +extracted_constants
+assembler/java/spec/StaticWriterViaSubclass	constant	spec.WswClean#T:[I	[5,6,7]
+javac/java/spec/JdkArraycopyObjectOperand	method	spec.JdkArraycopyObjectOperand#fromMerge(Z[I[J[II)V	REJECTED UNSUPPORTED_INSN:iconst_0@9/25 ; UNKNOWN_EXTERNAL:java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V@14/25
+javac/java/spec/JdkArraycopyObjectOperand	method	spec.JdkArraycopyObjectOperand#intoMerge(Z[I[I[JI)V	REJECTED UNSUPPORTED_INSN:iconst_0@11/29 ; UNKNOWN_EXTERNAL:java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V@14/29
+ecj/java/spec/JdkArraycopyObjectOperand	method	spec.JdkArraycopyObjectOperand#fromMerge(Z[I[J[II)V	REJECTED UNSUPPORTED_INSN:iconst_0@9/25 ; UNKNOWN_EXTERNAL:java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V@14/25
+ecj/java/spec/JdkArraycopyObjectOperand	method	spec.JdkArraycopyObjectOperand#intoMerge(Z[I[I[JI)V	REJECTED UNSUPPORTED_INSN:iconst_0@11/29 ; UNKNOWN_EXTERNAL:java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V@14/29
+kotlinc/kotlin/spec/JdkArraycopyObjectOperand	method	spec.JdkArraycopyObjectOperandKt#fromMerge(Z[I[J[II)V	REJECTED UNSUPPORTED_INSN:iconst_0@27/18 ; UNKNOWN_EXTERNAL:java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V@32/18
+kotlinc/kotlin/spec/JdkArraycopyObjectOperand	method	spec.JdkArraycopyObjectOperandKt#intoMerge(Z[I[I[JI)V	REJECTED UNSUPPORTED_INSN:iconst_0@29/22 ; UNKNOWN_EXTERNAL:java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V@32/22
+javac/java/spec/StaticJdkSuper	method	spec.StaticJdkSuper#tableAt(I)I	REJECTED CLINIT_SIDE_EFFECT@0/25
+javac/java/spec/StaticJdkSuper	method	spec.StaticJdkSuper#tableLen()I	REJECTED CLINIT_SIDE_EFFECT@0/29
+ecj/java/spec/StaticJdkSuper	method	spec.StaticJdkSuper#tableAt(I)I	REJECTED CLINIT_SIDE_EFFECT@0/25
+ecj/java/spec/StaticJdkSuper	method	spec.StaticJdkSuper#tableLen()I	REJECTED CLINIT_SIDE_EFFECT@0/29
+javac/java/spec/StaticTableUnreadAlias	method	spec.StaticTableUnreadAlias#aAt(I)I	REJECTED CLINIT_SIDE_EFFECT@0/34
+javac/java/spec/StaticTableUnreadAlias	method	spec.StaticTableUnreadAlias#cAt(I)I	ACCEPTED +extracted_constants
+javac/java/spec/StaticTableUnreadAlias	constant	spec.StaticTableUnreadAlias#C:[I	[3,1,4]
+ecj/java/spec/StaticTableUnreadAlias	method	spec.StaticTableUnreadAlias#aAt(I)I	REJECTED CLINIT_SIDE_EFFECT@0/34
+ecj/java/spec/StaticTableUnreadAlias	method	spec.StaticTableUnreadAlias#cAt(I)I	ACCEPTED +extracted_constants
+ecj/java/spec/StaticTableUnreadAlias	constant	spec.StaticTableUnreadAlias#C:[I	[3,1,4]
+kotlinc/kotlin/spec/StaticTableUnreadAlias	method	spec.StaticTableUnreadAliasKt#aAt(I)I	REJECTED CLINIT_SIDE_EFFECT@0/24
+kotlinc/kotlin/spec/StaticTableUnreadAlias	method	spec.StaticTableUnreadAliasKt#cAt(I)I	ACCEPTED +extracted_constants
+kotlinc/kotlin/spec/StaticTableUnreadAlias	constant	spec.StaticTableUnreadAliasKt#C:[I	[3,1,4]
+javac/java/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStored#copyRow(I)[[I	ACCEPTED +extracted_constants
+javac/java/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStored#wrapTwice(I)[[I	REJECTED ALIAS_STORE/42 ; ALIAS_STORE/43
+javac/java/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStored#installTwice([[II)V	REJECTED ALIAS_STORE/48 ; ALIAS_STORE/49
+javac/java/ownership/OwnStaticRowStored	constant	ownership.OwnStaticRowStored#M:[[I	[[1,2],[3,4],[5,6]]
+ecj/java/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStored#copyRow(I)[[I	ACCEPTED +extracted_constants
+ecj/java/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStored#wrapTwice(I)[[I	REJECTED ALIAS_STORE/42 ; ALIAS_STORE/43
+ecj/java/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStored#installTwice([[II)V	REJECTED ALIAS_STORE/48 ; ALIAS_STORE/49
+ecj/java/ownership/OwnStaticRowStored	constant	ownership.OwnStaticRowStored#M:[[I	[[1,2],[3,4],[5,6]]
+kotlinc/kotlin/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStoredKt#copyRow(I)[I	ACCEPTED +extracted_constants
+kotlinc/kotlin/ownership/OwnStaticRowStored	method	ownership.OwnStaticRowStoredKt#installTwice([[II)V	REJECTED ALIAS_STORE/33 ; ALIAS_STORE/34
+kotlinc/kotlin/ownership/OwnStaticRowStored	constant	ownership.OwnStaticRowStoredKt#M:[[I	[[1,2],[3,4],[5,6]]
+javac/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#mix([I[I)I	ACCEPTED -extracted_constants
+javac/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#mixT([I[I)I	ACCEPTED +extracted_constants
+javac/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#mixM([I[I)I	ACCEPTED +extracted_constants
+javac/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#passClean([I)I	ACCEPTED +extracted_constants
+javac/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#passSame([I)I	REJECTED ALIAS_ARGS/52
+javac/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#passOther([I)I	REJECTED ALIAS_ARGS/54
+javac/java/ownership/OwnStaticTablePassedToReader	constant	ownership.OwnStaticTablePassedToReader#M:[[I	[[1,2],[3,4]]
+javac/java/ownership/OwnStaticTablePassedToReader	constant	ownership.OwnStaticTablePassedToReader#T:[I	[2,3,5,7]
+ecj/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#mix([I[I)I	ACCEPTED -extracted_constants
+ecj/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#mixT([I[I)I	ACCEPTED +extracted_constants
+ecj/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#mixM([I[I)I	ACCEPTED +extracted_constants
+ecj/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#passClean([I)I	ACCEPTED +extracted_constants
+ecj/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#passSame([I)I	REJECTED ALIAS_ARGS/52
+ecj/java/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReader#passOther([I)I	REJECTED ALIAS_ARGS/54
+ecj/java/ownership/OwnStaticTablePassedToReader	constant	ownership.OwnStaticTablePassedToReader#M:[[I	[[1,2],[3,4]]
+ecj/java/ownership/OwnStaticTablePassedToReader	constant	ownership.OwnStaticTablePassedToReader#T:[I	[2,3,5,7]
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReaderKt#mix([I[I)I	ACCEPTED -extracted_constants
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReaderKt#mixT([I[I)I	ACCEPTED +extracted_constants
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReaderKt#mixM([I[I)I	ACCEPTED +extracted_constants
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReaderKt#passClean([I)I	ACCEPTED +extracted_constants
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReaderKt#passSame([I)I	REJECTED ALIAS_ARGS/48
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	method	ownership.OwnStaticTablePassedToReaderKt#passOther([I)I	REJECTED ALIAS_ARGS/50
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	constant	ownership.OwnStaticTablePassedToReaderKt#M:[[I	[[1,2],[3,4]]
+kotlinc/kotlin/ownership/OwnStaticTablePassedToReader	constant	ownership.OwnStaticTablePassedToReaderKt#T:[I	[2,3,5,7]

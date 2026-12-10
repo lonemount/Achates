@@ -1,0 +1,152 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "0f04d7e1b94d546f1f4e59f191a5ae43cbea397a282a43f098355707c6618ead",
+  "methods": [
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#callDisjoint([I[II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.callDisjoint",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": ["ownership.OwnExternalArraycopyAliasKt#move([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#callRows([[IIII)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":116}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#callSame([II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":112}
+      ]
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#callTwoRows([[II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.callTwoRows",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": ["ownership.OwnExternalArraycopyAliasKt#move([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#freshRead(II)I",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.freshRead",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#freshShift(II)[I",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.freshShift",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#move([I[II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.move",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#rowLocal([[II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.rowLocal",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#rowShift([[II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.rowShift",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#rowVar([[III)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.rowVar",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#samePos([II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.samePos",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#shiftDown([II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.shiftDown",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnExternalArraycopyAliasKt#shiftUp([II)V",
+      "lean": "ownership.OwnExternalArraycopyAliasKt.shiftUp",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

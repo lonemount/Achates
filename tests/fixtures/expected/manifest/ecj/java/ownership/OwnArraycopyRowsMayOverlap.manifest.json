@@ -1,0 +1,44 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "409d126d9d2c26900c629e38f58637d914ac61912f097c639d61a14874d4891c",
+  "methods": [
+    {
+      "id": "ownership.OwnArraycopyRowsMayOverlap#rowsConst([[II)V",
+      "lean": "ownership.OwnArraycopyRowsMayOverlap.rowsConst",
+      "status": "ACCEPTED",
+      "reads": ["m"],
+      "writes": ["m"],
+      "returns": {"kind":"void","updated":["m"]},
+      "assumes": ["nonnull(m)","unshared(m)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArraycopyRowsMayOverlap#rowsLocal([[IIII)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":49}
+      ]
+    },
+    {
+      "id": "ownership.OwnArraycopyRowsMayOverlap#rowsVar([[IIII)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":44}
+      ]
+    },
+    {
+      "id": "ownership.OwnArraycopyRowsMayOverlap#twoParams([I[II)V",
+      "lean": "ownership.OwnArraycopyRowsMayOverlap.twoParams",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": ["java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V"],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

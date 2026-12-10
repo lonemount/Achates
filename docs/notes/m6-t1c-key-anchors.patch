@@ -1,0 +1,23 @@
+--- a/frontend/cli/src/main/java/achates/cli/ExtractionMemo.java
++++ b/frontend/cli/src/main/java/achates/cli/ExtractionMemo.java
+@@ -60,6 +60,9 @@
+     static final List<String> CODE_ANCHORS = List.of(
+             "achates.ir.IrReader",
+             "achates.lift.Lifter",
++            "achates.kotlin.MetadataFacts",
++            "kotlin.metadata.jvm.KotlinClassMetadata",
++            "kotlin.Metadata",
+             "achates.structure.Structurer",
+             "achates.own.OwnChecker",
+             "achates.emit.LeanEmitter",
+--- a/frontend/affected/src/main/java/achates/affected/Affected.java
++++ b/frontend/affected/src/main/java/achates/affected/Affected.java
+@@ -56,7 +56,7 @@
+   private static final List<String> LAKE_FILES = List.of("lean/lakefile.toml", "lean/lean-toolchain", "lean/lake-manifest.json");
+   private static final List<String> EVERYTHING = List.of("build-logic/", "gradle/", "build.gradle.kts", "settings.gradle.kts", "gradle.properties");
+   /** Code that makes the IR or the Lean of a method. */
+-  private static final List<String> GENERATION = List.of("frontend/lift/", "frontend/structure/", "frontend/ir/", "frontend/own/", "frontend/emit/", "frontend/fixture/", "generator/",
++  private static final List<String> GENERATION = List.of("frontend/lift/", "frontend/structure/", "frontend/kotlin/", "frontend/ir/", "frontend/own/", "frontend/emit/", "frontend/fixture/", "generator/",
+       "frontend/cli/src/main/java/achates/cli/GoldenIr.java", "frontend/cli/src/main/java/achates/cli/Lifting.java", "frontend/cli/src/main/java/achates/cli/LeanPackage.java",
+       "frontend/cli/src/main/java/achates/cli/CheckCommand.java", "frontend/cli/src/main/java/achates/cli/Manifests.java");
+   /** Code that decides what a differential run compares and with which inputs. */

@@ -1,0 +1,83 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "f9864b409463471fda0d87d6a3179fc1852ef3d4c455f311240d70776239a32c",
+  "methods": [
+    {
+      "id": "spec.VcNew49#<init>()V",
+      "lean": "spec.VcNew49.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.VcNew50#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"VERIFIER_CHOICE"}
+      ]
+    },
+    {
+      "id": "spec.VcNew51#<init>()V",
+      "lean": "spec.VcNew51.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.VerifierChoiceNew#allocCtor(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"VERIFIER_CHOICE","at":0},
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.VcNew50#<init>()V","at":4}
+      ]
+    },
+    {
+      "id": "spec.VerifierChoiceNew#allocCtor49(I)I",
+      "lean": "spec.VerifierChoiceNew.allocCtor49",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.VcNew49#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.VerifierChoiceNew#allocCtor51(I)I",
+      "lean": "spec.VerifierChoiceNew.allocCtor51",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.VcNew51#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.VerifierChoiceNew#allocPop(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"VERIFIER_CHOICE","at":0}
+      ]
+    },
+    {
+      "id": "spec.VerifierChoiceNew#allocSub(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"VERIFIER_CHOICE","at":0}
+      ]
+    }
+  ]
+}

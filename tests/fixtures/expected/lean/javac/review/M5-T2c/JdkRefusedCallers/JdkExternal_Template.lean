@@ -1,0 +1,7 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.System#arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=review.JdkRefusedCallers#floatCopy([I[IF)I at=5 line=32
+-- site: caller=review.JdkRefusedCallers#handlerCopy([I[II)I at=5 line=34
+-- site: caller=review.JdkRefusedCallers#syncCopy([I[II)I at=5 line=31
+-- model: user supplies receiver, types, reads and writes

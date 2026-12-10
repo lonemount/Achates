@@ -1,0 +1,76 @@
+# patch	method	file	old line	new line (empty: the line is deleted)	use
+# One row per line a patch changes in a rv.Plant twin (the same lines change in its rv.Ctl twin under the mutant emitter, and
+# only these, per patch: tools/mutants.py). use=plant: tools/plant.py applies the row to the planted package; use=pin-only:
+# the mutant writes it too, but the row is not planted (a minimum value negated is itself, so the fold is invisible there; the
+# narrow(S)B twin is planted by patch 3; negc by patch 2).
+1-divisor-const	rv.Plant#divc(I)I	Funs	  _root_.Java.checkDivisor 0#32		plant
+1-divisor-const	rv.Plant#line3(JI)I	Funs	  _root_.Java.checkDivisor 0#64		plant
+2-neg-const	rv.Plant#negc()J	Funs	  .ok (_root_.Java.lneg (-5#64))	  .ok (-5#64)	plant
+3-i2b-as-i2s	rv.Plant#b128()I	Funs	  let b := _root_.Java.i2b 128#32	  let b := _root_.Java.i2s 128#32	plant
+3-i2b-as-i2s	rv.Plant#narrow(S)B	Funs	  let s := _root_.Java.i2b s	  let s := _root_.Java.i2s s	plant
+3-i2b-as-i2s	rv.Plant#shadow(I)I	Funs	  let x := _root_.Java.i2b x	  let x := _root_.Java.i2s x	plant
+4-throw-super	rv.Plant#thr(I)I	Funs	  .throw (_root_.JExn.sub "rv.Checked" _root_.JExn.exception)	  .throw _root_.JExn.exception	plant
+5-inrange-position	rv.Plant#rng(C)I	Tv	theorem rv.Plant.rng.tv : _root_.Sem.tv _root_.Ir.doc "rv.Plant#rng(C)I" _root_.rv.Plant.rng [] [(.inRange 0), .clinitOk, .noStackOverflow, .noOom] := by	theorem rv.Plant.rng.tv : _root_.Sem.tv _root_.Ir.doc "rv.Plant#rng(C)I" _root_.rv.Plant.rng [] [(.inRange 1), .clinitOk, .noStackOverflow, .noOom] := by	plant
+5-inrange-position	rv.Plant#bool(Z)Z	Tv	theorem rv.Plant.bool.tv : _root_.Sem.tv _root_.Ir.doc "rv.Plant#bool(Z)Z" _root_.rv.Plant.bool [] [(.inRange 0), .clinitOk, .noStackOverflow, .noOom] := by	theorem rv.Plant.bool.tv : _root_.Sem.tv _root_.Ir.doc "rv.Plant#bool(Z)Z" _root_.rv.Plant.bool [] [(.inRange 1), .clinitOk, .noStackOverflow, .noOom] := by	plant
+6-const-sign	rv.Plant#cneg()I	Funs	  let ch := _root_.Java.i2c (-1#32)	  let ch := _root_.Java.i2c 1#32	plant
+2-neg-const	rv.Plant#edges(J)I	Funs	  let l := _root_.Java.lneg (-9223372036854775808#64)	  let l := (-9223372036854775808#64)	pin-only
+2-neg-const	rv.Plant#edges(J)I	Funs	  let m := _root_.Java.ineg (-2147483648#32)	  let m := (-2147483648#32)	pin-only
+5-inrange-position	rv.Plant#narrow(S)B	Tv	theorem rv.Plant.narrow.tv : _root_.Sem.tv _root_.Ir.doc "rv.Plant#narrow(S)B" _root_.rv.Plant.narrow [] [(.inRange 0), .clinitOk, .noStackOverflow, .noOom] := by	theorem rv.Plant.narrow.tv : _root_.Sem.tv _root_.Ir.doc "rv.Plant#narrow(S)B" _root_.rv.Plant.narrow [] [(.inRange 1), .clinitOk, .noStackOverflow, .noOom] := by	pin-only
+6-const-sign	rv.Plant#negc()J	Funs	  .ok (_root_.Java.lneg (-5#64))	  .ok (_root_.Java.lneg 5#64)	pin-only
+6-const-sign	rv.Plant#edges(J)I	Funs	  let l := _root_.Java.lneg (-9223372036854775808#64)	  let l := _root_.Java.lneg 9223372036854775808#64	pin-only
+6-const-sign	rv.Plant#edges(J)I	Funs	  let m := _root_.Java.ineg (-2147483648#32)	  let m := _root_.Java.ineg 2147483648#32	pin-only
+1-divisor-const	rv.Plant#binI(II)I	Funs	  _root_.Java.checkDivisor (-1#32)		pin-only
+1-divisor-const	rv.Plant#binJ(JJI)I	Funs	  _root_.Java.checkDivisor (-1#64)		pin-only
+6-const-sign	rv.Plant#binI(II)I	Funs	  _root_.Java.checkDivisor (-1#32)	  _root_.Java.checkDivisor 1#32	pin-only
+6-const-sign	rv.Plant#binJ(JJI)I	Funs	  _root_.Java.checkDivisor (-1#64)	  _root_.Java.checkDivisor 1#64	pin-only
+6-const-sign	rv.Plant#swKeys(I)I	Funs	  if _root_.Java.icmpeq p0 (-2#32) || _root_.Java.icmpeq p0 5#32 then	  if _root_.Java.icmpeq p0 2#32 || _root_.Java.icmpeq p0 5#32 then	pin-only
+6-const-sign	rv.Plant#binI(II)I	Funs	  let q1 ← _root_.Java.idiv x (-1#32)	  let q1 ← _root_.Java.idiv x 1#32	pin-only
+6-const-sign	rv.Plant#binJ(JJI)I	Funs	  let q1 ← _root_.Java.ldiv y (-1#64)	  let q1 ← _root_.Java.ldiv y 1#64	pin-only
+6-const-sign	rv.Plant#binI(II)I	Funs	  let r1 ← _root_.Java.irem (-2147483648#32) (-1#32)	  let r1 ← _root_.Java.irem 2147483648#32 1#32	pin-only
+6-const-sign	rv.Plant#binJ(JJI)I	Funs	  let r1 ← _root_.Java.lrem (-9223372036854775808#64) (-1#64)	  let r1 ← _root_.Java.lrem 9223372036854775808#64 1#64	pin-only
+6-const-sign	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.imul (_root_.Java.iadd x (-2147483648#32)) 2147483647#32	  let x := _root_.Java.imul (_root_.Java.iadd x 2147483648#32) 2147483647#32	pin-only
+6-const-sign	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.ior (_root_.Java.iand x p1) (_root_.Java.ixor x (-1#32))	  let x := _root_.Java.ior (_root_.Java.iand x p1) (_root_.Java.ixor x 1#32)	pin-only
+6-const-sign	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.isub (_root_.Java.iadd (_root_.Java.ishl x 33#32) (_root_.Java.ishr x p1)) (_root_.Java.iushr x (-1#32))	  let x := _root_.Java.isub (_root_.Java.iadd (_root_.Java.ishl x 33#32) (_root_.Java.ishr x p1)) (_root_.Java.iushr x 1#32)	pin-only
+6-const-sign	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.lmul (_root_.Java.ladd y (-9223372036854775808#64)) 9223372036854775807#64	  let y := _root_.Java.lmul (_root_.Java.ladd y 9223372036854775808#64) 9223372036854775807#64	pin-only
+6-const-sign	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.lor (_root_.Java.land y p1) (_root_.Java.lxor y (-1#64))	  let y := _root_.Java.lor (_root_.Java.land y p1) (_root_.Java.lxor y 1#64)	pin-only
+6-const-sign	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.lsub (_root_.Java.ladd (_root_.Java.lshl y 65#32) (_root_.Java.lshr y p2)) (_root_.Java.lushr y (-1#32))	  let y := _root_.Java.lsub (_root_.Java.ladd (_root_.Java.lshl y 65#32) (_root_.Java.lshr y p2)) (_root_.Java.lushr y 1#32)	pin-only
+7-binop-operands	rv.Plant#swArm(II)I	Funs	    let x := _root_.Java.isub p0 1#32	    let x := _root_.Java.isub 1#32 p0	plant
+7-binop-operands	rv.Plant#binI(II)I	Funs	  .ok (_root_.Java.iadd q2 r2)	  .ok (_root_.Java.iadd r2 q2)	plant
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  .ok (_root_.Java.iadd r (_root_.Java.l2i y))	  .ok (_root_.Java.iadd (_root_.Java.l2i y) r)	pin-only
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  let r := _root_.Java.lcmp y p0	  let r := _root_.Java.lcmp p0 y	pin-only
+7-binop-operands	rv.Gap#bin4(II)I	Funs	  let x := _root_.Java.iadd p0 p1	  let x := _root_.Java.iadd p1 p0	pin-only
+7-binop-operands	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.iadd q1 r1	  let x := _root_.Java.iadd r1 q1	plant
+7-binop-operands	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.imul (_root_.Java.iadd x (-2147483648#32)) 2147483647#32	  let x := _root_.Java.imul 2147483647#32 (_root_.Java.iadd (-2147483648#32) x)	plant
+7-binop-operands	rv.Gap#bin4(II)I	Funs	  let x := _root_.Java.imul x p1	  let x := _root_.Java.imul p1 x	pin-only
+7-binop-operands	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.ior (_root_.Java.iand x p1) (_root_.Java.ixor x (-1#32))	  let x := _root_.Java.ior (_root_.Java.ixor (-1#32) x) (_root_.Java.iand p1 x)	plant
+7-binop-operands	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.isub (_root_.Java.iadd (_root_.Java.ishl x 33#32) (_root_.Java.ishr x p1)) (_root_.Java.iushr x (-1#32))	  let x := _root_.Java.isub (_root_.Java.iushr (-1#32) x) (_root_.Java.iadd (_root_.Java.ishr p1 x) (_root_.Java.ishl 33#32 x))	plant
+7-binop-operands	rv.Plant#binI(II)I	Funs	  let x := _root_.Java.isub p0 p1	  let x := _root_.Java.isub p1 p0	plant
+7-binop-operands	rv.Gap#bin4(II)I	Funs	  let x := _root_.Java.isub x p1	  let x := _root_.Java.isub p1 x	pin-only
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.ladd q1 r1	  let y := _root_.Java.ladd r1 q1	pin-only
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.ladd q2 r2	  let y := _root_.Java.ladd r2 q2	pin-only
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.lmul (_root_.Java.ladd y (-9223372036854775808#64)) 9223372036854775807#64	  let y := _root_.Java.lmul 9223372036854775807#64 (_root_.Java.ladd (-9223372036854775808#64) y)	pin-only
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.lor (_root_.Java.land y p1) (_root_.Java.lxor y (-1#64))	  let y := _root_.Java.lor (_root_.Java.lxor (-1#64) y) (_root_.Java.land p1 y)	pin-only
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.lsub (_root_.Java.ladd (_root_.Java.lshl y 65#32) (_root_.Java.lshr y p2)) (_root_.Java.lushr y (-1#32))	  let y := _root_.Java.lsub (_root_.Java.lushr (-1#32) y) (_root_.Java.ladd (_root_.Java.lshr p2 y) (_root_.Java.lshl 65#32 y))	pin-only
+7-binop-operands	rv.Plant#binJ(JJI)I	Funs	  let y := _root_.Java.lsub p0 p1	  let y := _root_.Java.lsub p1 p0	plant
+8-cmp-operands	rv.Plant#ifs2(II)I	Funs	    if _root_.Java.icmplt p0 p1 then	    if _root_.Java.icmplt p1 p0 then	plant
+8-cmp-operands	rv.Plant#swIf(II)I	Funs	    if _root_.Java.icmplt p0 p1 then	    if _root_.Java.icmplt p1 p0 then	plant
+8-cmp-operands	rv.Gap#if4(I)I	Funs	  else if _root_.Java.icmplt p0 10#32 then	  else if _root_.Java.icmplt 10#32 p0 then	pin-only
+8-cmp-operands	rv.Gap#if4(I)I	Funs	  else if _root_.Java.icmplt p0 20#32 then	  else if _root_.Java.icmplt 20#32 p0 then	pin-only
+8-cmp-operands	rv.Gap#if4(I)I	Funs	  else if _root_.Java.icmplt p0 30#32 then	  else if _root_.Java.icmplt 30#32 p0 then	pin-only
+8-cmp-operands	rv.Gap#if4(I)I	Funs	  if _root_.Java.icmplt p0 40#32 then	  if _root_.Java.icmplt 40#32 p0 then	pin-only
+9-switch-key	rv.Plant#swKeys(I)I	Funs	  else if _root_.Java.icmpeq p0 1#32 then	  else if _root_.Java.icmpeq p0 2#32 then	plant
+9-switch-key	rv.Gap#keys7(I)I	Funs	  else if _root_.Java.icmpeq p0 2#32 then	  else if _root_.Java.icmpeq p0 3#32 then	pin-only
+9-switch-key	rv.Gap#sw4(I)I	Funs	  else if _root_.Java.icmpeq p0 3#32 then	  else if _root_.Java.icmpeq p0 4#32 then	pin-only
+9-switch-key	rv.Plant#swArm(II)I	Funs	  else if _root_.Java.icmpeq p0 3#32 then	  else if _root_.Java.icmpeq p0 4#32 then	pin-only
+9-switch-key	rv.Gap#sw4(I)I	Funs	  else if _root_.Java.icmpeq p0 6#32 then	  else if _root_.Java.icmpeq p0 7#32 then	pin-only
+9-switch-key	rv.Gap#keys3(I)I	Funs	  else if _root_.Java.icmpeq p0 9#32 then	  else if _root_.Java.icmpeq p0 10#32 then	pin-only
+9-switch-key	rv.Gap#sw4(I)I	Funs	  else if _root_.Java.icmpeq p0 9#32 then	  else if _root_.Java.icmpeq p0 10#32 then	pin-only
+9-switch-key	rv.Plant#swKeys(I)I	Funs	  if _root_.Java.icmpeq p0 (-2#32) || _root_.Java.icmpeq p0 5#32 then	  if _root_.Java.icmpeq p0 (-1#32) || _root_.Java.icmpeq p0 6#32 then	plant
+9-switch-key	rv.Gap#sw4(I)I	Funs	  if _root_.Java.icmpeq p0 0#32 then	  if _root_.Java.icmpeq p0 1#32 then	pin-only
+9-switch-key	rv.Plant#swArm(II)I	Funs	  if _root_.Java.icmpeq p0 1#32 || _root_.Java.icmpeq p0 2#32 then	  if _root_.Java.icmpeq p0 2#32 || _root_.Java.icmpeq p0 3#32 then	pin-only
+9-switch-key	rv.Gap#keys3(I)I	Funs	  if _root_.Java.icmpeq p0 1#32 || _root_.Java.icmpeq p0 2#32 || _root_.Java.icmpeq p0 3#32 then	  if _root_.Java.icmpeq p0 2#32 || _root_.Java.icmpeq p0 3#32 || _root_.Java.icmpeq p0 4#32 then	pin-only
+9-switch-key	rv.Gap#keys7(I)I	Funs	  if _root_.Java.icmpeq p0 1#32 || _root_.Java.icmpeq p0 3#32 || _root_.Java.icmpeq p0 5#32 || _root_.Java.icmpeq p0 7#32 || _root_.Java.icmpeq p0 8#32 || _root_.Java.icmpeq p0 10#32 || _root_.Java.icmpeq p0 12#32 then	  if _root_.Java.icmpeq p0 2#32 || _root_.Java.icmpeq p0 4#32 || _root_.Java.icmpeq p0 6#32 || _root_.Java.icmpeq p0 8#32 || _root_.Java.icmpeq p0 9#32 || _root_.Java.icmpeq p0 11#32 || _root_.Java.icmpeq p0 13#32 then	pin-only
+9-switch-key	rv.Plant#swIf(II)I	Funs	  if _root_.Java.icmpeq p0 2#32 then	  if _root_.Java.icmpeq p0 3#32 then	pin-only
+7-binop-operands	rv.Gap#chain400(II)I	Funs	  let x := _root_.Java.iadd x p1	  let x := _root_.Java.iadd p1 x	pin-only
+7-binop-operands	rv.Gap#chain400(II)I	Funs	  let x := _root_.Java.imul x p0	  let x := _root_.Java.imul p0 x	pin-only
+7-binop-operands	rv.Gap#chain400(II)I	Funs	  let x := _root_.Java.ixor x p1	  let x := _root_.Java.ixor p1 x	pin-only

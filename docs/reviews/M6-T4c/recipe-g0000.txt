@@ -1,0 +1,325 @@
+# G0000 of 'achates gen --seed 1 --count 50 --features m6 --lang both --strict' on b9f6a1fc6, compiled with review/M6-T6's flags;
+# javap -c of sealedIf and sealedWhen (reviewer, M6-T4c, the step on review/M6-T6 after the m6 recipe repair)
+# G0000.kt:217:fun sealedIf(k: Int): Int { val x: G0000Shape = if (k > 0) G0000Point(k) else if (k < 0) G0000Pair(k, -k) else G0000Empty(); if (x is G0000Point) { val p: G0000Point = x; return k }; if (x is G0000Pair) { val q: G0000Pair = x; return -k }; return 0 }
+# G0000.kt:218:fun sealedWhen(k: Int): Int { val x: G0000Shape = if (k > 0) G0000Point(k) else if (k < 0) G0000Pair(k, -k) else G0000Empty(); return when { x is G0000Point && k >= 0 -> { val p: G0000Point = x; k }; x is G0000Point -> { val p: G0000Point = x; -k }; x is G0000Pair -> { val q: G0000Pair = x; k + k }; x is G0000Empty -> 0; else -> -1 } }
+# G0000.java:192:  public static int sealedIf(int k) { G0000Shape x = k > 0 ? (G0000Shape) (Object) new G0000Point(k) : k < 0 ? (G0000Shape) (Object) new G0000Pair(k, -k) : (G0000Shape) (Object) new G0000Empty(); if (x instanceof G0000Point p) return k; if (x instanceof G0000Pair q) return -k; return 0; }
+# G0000.java:193:  public static int sealedWhen(int k) { G0000Shape x = k > 0 ? (G0000Shape) (Object) new G0000Point(k) : k < 0 ? (G0000Shape) (Object) new G0000Pair(k, -k) : (G0000Shape) (Object) new G0000Empty(); if (x instanceof G0000Point p && k >= 0) return k; if (x instanceof G0000Point p) return -k; if (x instanceof G0000Pair q) return k + k; if (x instanceof G0000Empty) return 0; return -1; }
+=== kotlinc
+  public static final int sealedIf(int);
+    Code:
+       0: iload_0
+       1: ifle          18
+       4: new           #309                // class gen/G0000Point
+       7: dup
+       8: iload_0
+       9: invokespecial #312                // Method gen/G0000Point."<init>":(I)V
+      12: checkcast     #314                // class gen/G0000Shape
+      15: goto          48
+      18: iload_0
+      19: ifge          38
+      22: new           #316                // class gen/G0000Pair
+      25: dup
+      26: iload_0
+      27: iload_0
+      28: ineg
+      29: invokespecial #319                // Method gen/G0000Pair."<init>":(II)V
+      32: checkcast     #314                // class gen/G0000Shape
+      35: goto          48
+      38: new           #321                // class gen/G0000Empty
+      41: dup
+      42: invokespecial #322                // Method gen/G0000Empty."<init>":()V
+      45: checkcast     #314                // class gen/G0000Shape
+      48: astore_1
+      49: aload_1
+      50: instanceof    #309                // class gen/G0000Point
+      53: ifeq          63
+      56: aload_1
+      57: checkcast     #309                // class gen/G0000Point
+      60: astore_2
+      61: iload_0
+      62: ireturn
+      63: aload_1
+      64: instanceof    #316                // class gen/G0000Pair
+      67: ifeq          78
+      70: aload_1
+      71: checkcast     #316                // class gen/G0000Pair
+      74: astore_2
+      75: iload_0
+      76: ineg
+      77: ireturn
+      78: iconst_0
+      79: ireturn
+  public static final int sealedWhen(int);
+    Code:
+       0: iload_0
+       1: ifle          18
+       4: new           #309                // class gen/G0000Point
+       7: dup
+       8: iload_0
+       9: invokespecial #312                // Method gen/G0000Point."<init>":(I)V
+      12: checkcast     #314                // class gen/G0000Shape
+      15: goto          48
+      18: iload_0
+      19: ifge          38
+      22: new           #316                // class gen/G0000Pair
+      25: dup
+      26: iload_0
+      27: iload_0
+      28: ineg
+      29: invokespecial #319                // Method gen/G0000Pair."<init>":(II)V
+      32: checkcast     #314                // class gen/G0000Shape
+      35: goto          48
+      38: new           #321                // class gen/G0000Empty
+      41: dup
+      42: invokespecial #322                // Method gen/G0000Empty."<init>":()V
+      45: checkcast     #314                // class gen/G0000Shape
+      48: astore_1
+      49: aload_1
+      50: instanceof    #309                // class gen/G0000Point
+      53: ifeq          69
+      56: iload_0
+      57: iflt          69
+      60: aload_1
+      61: checkcast     #309                // class gen/G0000Point
+      64: astore_2
+      65: iload_0
+      66: goto          116
+      69: aload_1
+      70: instanceof    #309                // class gen/G0000Point
+      73: ifeq          86
+      76: aload_1
+      77: checkcast     #309                // class gen/G0000Point
+      80: astore_2
+      81: iload_0
+      82: ineg
+      83: goto          116
+      86: aload_1
+      87: instanceof    #316                // class gen/G0000Pair
+      90: ifeq          104
+      93: aload_1
+      94: checkcast     #316                // class gen/G0000Pair
+      97: astore_2
+      98: iload_0
+      99: iload_0
+     100: iadd
+     101: goto          116
+     104: aload_1
+     105: instanceof    #321                // class gen/G0000Empty
+     108: ifeq          115
+     111: iconst_0
+     112: goto          116
+     115: iconst_m1
+     116: ireturn
+=== javac
+  public static int sealedIf(int);
+    Code:
+       0: iload_0
+       1: ifle          18
+       4: new           #177                // class gen/G0000Point
+       7: dup
+       8: iload_0
+       9: invokespecial #179                // Method gen/G0000Point."<init>":(I)V
+      12: checkcast     #180                // class gen/G0000Shape
+      15: goto          48
+      18: iload_0
+      19: ifge          38
+      22: new           #182                // class gen/G0000Pair
+      25: dup
+      26: iload_0
+      27: iload_0
+      28: ineg
+      29: invokespecial #184                // Method gen/G0000Pair."<init>":(II)V
+      32: checkcast     #180                // class gen/G0000Shape
+      35: goto          48
+      38: new           #187                // class gen/G0000Empty
+      41: dup
+      42: invokespecial #189                // Method gen/G0000Empty."<init>":()V
+      45: checkcast     #180                // class gen/G0000Shape
+      48: astore_1
+      49: aload_1
+      50: instanceof    #177                // class gen/G0000Point
+      53: ifeq          63
+      56: aload_1
+      57: checkcast     #177                // class gen/G0000Point
+      60: astore_2
+      61: iload_0
+      62: ireturn
+      63: aload_1
+      64: instanceof    #182                // class gen/G0000Pair
+      67: ifeq          78
+      70: aload_1
+      71: checkcast     #182                // class gen/G0000Pair
+      74: astore_2
+      75: iload_0
+      76: ineg
+      77: ireturn
+      78: iconst_0
+      79: ireturn
+  public static int sealedWhen(int);
+    Code:
+       0: iload_0
+       1: ifle          18
+       4: new           #177                // class gen/G0000Point
+       7: dup
+       8: iload_0
+       9: invokespecial #179                // Method gen/G0000Point."<init>":(I)V
+      12: checkcast     #180                // class gen/G0000Shape
+      15: goto          48
+      18: iload_0
+      19: ifge          38
+      22: new           #182                // class gen/G0000Pair
+      25: dup
+      26: iload_0
+      27: iload_0
+      28: ineg
+      29: invokespecial #184                // Method gen/G0000Pair."<init>":(II)V
+      32: checkcast     #180                // class gen/G0000Shape
+      35: goto          48
+      38: new           #187                // class gen/G0000Empty
+      41: dup
+      42: invokespecial #189                // Method gen/G0000Empty."<init>":()V
+      45: checkcast     #180                // class gen/G0000Shape
+      48: astore_1
+      49: aload_1
+      50: instanceof    #177                // class gen/G0000Point
+      53: ifeq          67
+      56: aload_1
+      57: checkcast     #177                // class gen/G0000Point
+      60: astore_2
+      61: iload_0
+      62: iflt          67
+      65: iload_0
+      66: ireturn
+      67: aload_1
+      68: instanceof    #177                // class gen/G0000Point
+      71: ifeq          82
+      74: aload_1
+      75: checkcast     #177                // class gen/G0000Point
+      78: astore_2
+      79: iload_0
+      80: ineg
+      81: ireturn
+      82: aload_1
+      83: instanceof    #182                // class gen/G0000Pair
+      86: ifeq          98
+      89: aload_1
+      90: checkcast     #182                // class gen/G0000Pair
+      93: astore_2
+      94: iload_0
+      95: iload_0
+      96: iadd
+      97: ireturn
+      98: aload_1
+      99: instanceof    #187                // class gen/G0000Empty
+     102: ifeq          107
+     105: iconst_0
+     106: ireturn
+     107: iconst_m1
+     108: ireturn
+=== ecj
+  public static int sealedIf(int);
+    Code:
+       0: iload_0
+       1: ifle          18
+       4: new           #259                // class gen/G0000Point
+       7: dup
+       8: iload_0
+       9: invokespecial #261                // Method gen/G0000Point."<init>":(I)V
+      12: checkcast     #262                // class gen/G0000Shape
+      15: goto          48
+      18: iload_0
+      19: ifge          38
+      22: new           #264                // class gen/G0000Pair
+      25: dup
+      26: iload_0
+      27: iload_0
+      28: ineg
+      29: invokespecial #266                // Method gen/G0000Pair."<init>":(II)V
+      32: checkcast     #262                // class gen/G0000Shape
+      35: goto          48
+      38: new           #269                // class gen/G0000Empty
+      41: dup
+      42: invokespecial #271                // Method gen/G0000Empty."<init>":()V
+      45: checkcast     #262                // class gen/G0000Shape
+      48: astore_1
+      49: aload_1
+      50: instanceof    #259                // class gen/G0000Point
+      53: ifeq          63
+      56: aload_1
+      57: checkcast     #259                // class gen/G0000Point
+      60: astore_2
+      61: iload_0
+      62: ireturn
+      63: aload_1
+      64: instanceof    #264                // class gen/G0000Pair
+      67: ifeq          78
+      70: aload_1
+      71: checkcast     #264                // class gen/G0000Pair
+      74: astore_3
+      75: iload_0
+      76: ineg
+      77: ireturn
+      78: iconst_0
+      79: ireturn
+  public static int sealedWhen(int);
+    Code:
+       0: iload_0
+       1: ifle          18
+       4: new           #259                // class gen/G0000Point
+       7: dup
+       8: iload_0
+       9: invokespecial #261                // Method gen/G0000Point."<init>":(I)V
+      12: checkcast     #262                // class gen/G0000Shape
+      15: goto          48
+      18: iload_0
+      19: ifge          38
+      22: new           #264                // class gen/G0000Pair
+      25: dup
+      26: iload_0
+      27: iload_0
+      28: ineg
+      29: invokespecial #266                // Method gen/G0000Pair."<init>":(II)V
+      32: checkcast     #262                // class gen/G0000Shape
+      35: goto          48
+      38: new           #269                // class gen/G0000Empty
+      41: dup
+      42: invokespecial #271                // Method gen/G0000Empty."<init>":()V
+      45: checkcast     #262                // class gen/G0000Shape
+      48: astore_1
+      49: aload_1
+      50: instanceof    #259                // class gen/G0000Point
+      53: ifeq          67
+      56: aload_1
+      57: checkcast     #259                // class gen/G0000Point
+      60: astore_2
+      61: iload_0
+      62: iflt          67
+      65: iload_0
+      66: ireturn
+      67: aload_1
+      68: instanceof    #259                // class gen/G0000Point
+      71: ifeq          82
+      74: aload_1
+      75: checkcast     #259                // class gen/G0000Point
+      78: astore_3
+      79: iload_0
+      80: ineg
+      81: ireturn
+      82: aload_1
+      83: instanceof    #264                // class gen/G0000Pair
+      86: ifeq          99
+      89: aload_1
+      90: checkcast     #264                // class gen/G0000Pair
+      93: astore        4
+      95: iload_0
+      96: iload_0
+      97: iadd
+      98: ireturn
+      99: aload_1
+     100: instanceof    #269                // class gen/G0000Empty
+     103: ifeq          108
+     106: iconst_0
+     107: ireturn
+     108: iconst_m1
+     109: ireturn
+}

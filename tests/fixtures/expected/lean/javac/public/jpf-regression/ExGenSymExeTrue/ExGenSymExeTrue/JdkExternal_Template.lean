@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.AssertionError#<init>()V
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=jpf_regression.ExGenSymExeTrue$Node#swapNode()Ljpf_regression/ExGenSymExeTrue$Node; at=71 line=72
+-- model: user supplies receiver, types, reads and writes

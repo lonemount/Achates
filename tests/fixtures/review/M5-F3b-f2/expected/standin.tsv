@@ -1,0 +1,56 @@
+# What `RunCatalog --check-planting` must print for each entry of the stand-in catalog (tools/standin.py), in catalog order.
+# id	kind	component	status (ok, not applicable, FAILED)	a pattern the cause after the colon must match ("-": none)	[the verdict's status]
+# Round 2 (decision "M5-F3b-f2, F1", item 4): every line reads "<status>: step=<planting step> status=<verdict status>: <evidence>"; the
+# pattern is matched against the evidence. The optional last column is the verdict status a FAILED line must name.
+# A FAILED line names the entry and the cause (the operator's brief for this reviewer step: exit non-zero, name the path and the cause).
+# A crash's cause is its part line (its root and frame); an F3 or F4 prefix is not required, so the reading may come from either reader.
+rd-ok	replace-def	runtime	ok	-
+rd-caught	replace-def	runtime	ok	-
+rd-no-definition	replace-def	runtime	FAILED	no definition of Java\.absent
+rd-other-name	replace-def	runtime	FAILED	does not start with `def Java\.okop`
+rd-lean-refuses	replace-def	runtime	FAILED	type mismatch
+rd-lake-fails	replace-def	runtime	FAILED	L2
+rd-suite-cannot-start	replace-def	runtime	FAILED	Could not find or load main class
+rd-suite-silent	replace-def	runtime	FAILED	summary|closing line|no output|without
+rd-proof-module-absent	replace-def	runtime	FAILED	no module AchatesProof\.Absent
+rd-proof-module	replace-def	runtime	ok	-
+rd-diff	replace-def	runtime	ok	-
+rd-diff-no-summary	replace-def	runtime	FAILED	without its summary
+rd-diff-untrusted	replace-def	runtime	FAILED	internal-error: .*achates\.cli\.DiffUnits\.generated
+rd-jdk	replace-def	jdk	ok	-
+ir-caught	ir-rewrite	structure	ok	-
+ir-survives	ir-rewrite	structure	ok	-
+ir-declared-quick	ir-rewrite	structure	ok	-
+ir-changes-nothing	ir-rewrite	structure	not applicable	-
+ir-changes-nothing-and-fails	ir-rewrite	structure	FAILED	no place, and the run fails
+ir-stops-before-any-run	ir-rewrite	structure	FAILED	before any run|ir-extract-failed: .*the rewritten document is invalid: V-CST-1
+ir-unknown-name	ir-rewrite	structure	FAILED	no ir-rewrite plant-unknown
+ir-lean-refuses	ir-rewrite	structure	FAILED	type mismatch
+ir-lake-fails	ir-rewrite	structure	FAILED	L2
+ir-no-summary	ir-rewrite	structure	FAILED	summary|closing line|no output|without
+ir-exit0-no-summary	ir-rewrite	structure	FAILED	summary|closing line|no output|without
+ir-untrusted-crash	ir-rewrite	structure	FAILED	internal-error: .*achates\.cli\.IrRewrites\.apply
+ir-own-crash	ir-rewrite	structure	FAILED	internal-error: .*achates\.structure\.Regions\.arm
+ir-emitter-refuses	ir-rewrite	structure	FAILED	lean-emit-failed|refused|does not compile
+ir-lift	ir-rewrite	lift	ok	-
+lean-caught	lean-rewrite	emit	ok	-
+lean-refuses	lean-rewrite	emit	FAILED	type mismatch
+jp-change	java-patch	own	ok	applies, compiles, changed 1$
+jp-changes-nothing	java-patch	own	not applicable	changed 0
+jp-stale	java-patch	own	FAILED	does not apply|stale
+jp-does-not-compile	java-patch	own	FAILED	A\.java:8: ';' expected
+jp-own-crash	java-patch	own	FAILED	^F3: .*achates\.own\.A\.run
+jp-other-component-crash	java-patch	own	ok	changed 1 \(1 ended by another component: .*achates\.emit\.Flow
+jp-untrusted-crash	java-patch	own	FAILED	^F4: .*achates\.cli\.GoldenIr
+jp-error-root	java-patch	own	FAILED	^F4: .*OutOfMemoryError
+# jp-class-missing, read again for f2 (2026-10-16; the twenty-eighth note's Ц4): by MC7, a dump that ends with no mutation-close record is a
+# harness error whose evidence shows exit 2 (RunCatalog.dump gives it), where round 2's line had exit 1.
+jp-class-missing	java-patch	own	FAILED	`fixtures dump` fails|^fixtures dump, exit 2: 
+jp-no-patch	java-patch	own	FAILED	no patch: mutation/patches/jp-no-patch\.patch
+jp-other-module	java-patch	own	FAILED	touches frontend/lift/
+jp-refused	java-patch	own	ok	changed 1$
+jp-lift	java-patch	lift	ok	changed 1$
+rd-diff-internal	replace-def	runtime	FAILED	internal-failure: 	harness error
+ir-internal-beside	ir-rewrite	structure	FAILED	internal-failure: 	harness error
+ir-crash-beside-mismatch	ir-rewrite	structure	FAILED	internal-error: .*achates\.cli\.IrRewrites\.apply	harness error
+jp-lift-internal	java-patch	lift	FAILED	^harness error: javac/p/C\.error:1: internal-failure: 	harness error

@@ -1,0 +1,25 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "14372385addd6dec34b3edb3c4a4d7911889d5421ca4dc1a70f20f1c8379c012",
+  "methods": [
+    {
+      "id": "spec.TvNearArgsSame#both([I[I)I",
+      "lean": "spec.TvNearArgsSame.both",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"value","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.TvNearArgsSame#callSame([I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":22}
+      ]
+    }
+  ]
+}

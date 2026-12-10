@@ -1,0 +1,27 @@
+# getfieldB: getfield of a byte field (JVMS 6.5): a byte field reads sign-extended to an int.
+# Operands: the presence of the receiver (true: a fresh holder with one field; false: null), the value the field starts with. These are setup axes: the instruction pops only the reference. A null receiver is a NullPointerException on both sides.
+# Edges: both presences; the field's extremes, zero, one and minus one, and the powers of two around the sign bits. The domain is both presences against every curated field value.
+format: achates-conformance/0.1
+op: getfieldB
+operands: boolean byte
+edge.0: true false
+edge.1: 0 -1 127 -128 1 -127 126 64 -64 2 -2 100 -100
+domain.0: bool
+domain.1: edge
+row: false 0
+row: false -1
+row: false 127
+row: false -128
+row: true 0
+row: true -1
+row: true 127
+row: true -128
+row: true 1
+row: true -127
+row: true 126
+row: true 64
+row: true -64
+row: true 2
+row: true -2
+row: true 100
+row: true -100

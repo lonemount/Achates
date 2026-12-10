@@ -1,0 +1,26 @@
+# M3-T3c: the manifest goldens against their IR and Lean goldens (tools/Manifests3c.java over the kit's Json.java and the prototype's
+# OwnCheck.java; the plain-name rule skips Lean's tokens); every fixture header with a golden (tools/headers.py over the sources
+# under tests/fixtures/java, kotlin and review), cross-checked with `achates fixtures list --json` (the active set: status waiting);
+# achates check and achates lean on the goldens and on edited copies (not fixtures: `cli`); achates lean looks for lean/lean-toolchain.
+cli loaded
+status waiting
+path lean/lean-toolchain
+path tests/fixtures/java
+path tests/fixtures/kotlin
+path tests/fixtures/review
+# M5-t0cost-f2: check 3 (tools/headers.py) reads the fixture source of every manifest golden, the public goldens' too (the proof failed 12
+# ecj manifests of public/jpf-regression without it, on main's set as on this one)
+path tests/fixtures/public
+path tests/fixtures/expected/ir
+path tests/fixtures/expected/manifest
+path tests/fixtures/expected/lean
+path frontend/emit/src/main/resources/achates/emit/lean-reserved.txt
+path docs/notes/ir-spec-check-m3/src/achates/lift/Json.java
+path docs/notes/ownership-v1/src/achates/lift/OwnCheck.java
+# M5-T10b: the goldens under expected/ include the public fixtures' (tests/fixtures/public), whose sources the judge reads
+path tests/fixtures/public
+# C2-T1x reviewer step (the mutual-block bound, docs/ownership.md section 7): check 2's writer is compiled from the checkout's two
+# sources below with one line changed in each (review/C2-T1w's tools/plant.py, under tests/fixtures/review above); its `check` and
+# `lean` run on the IR goldens with the install's jars behind it (`cli loaded`) and lean/ as the library directory
+path frontend/own/src/main/java/achates/own/OwnChecker.java
+path frontend/emit/src/main/java/achates/emit/BlockCounts.java

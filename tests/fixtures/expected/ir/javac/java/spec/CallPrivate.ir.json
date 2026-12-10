@@ -1,0 +1,208 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.CallPrivate#<init>(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate;","nullable":false,"unsigned":false},
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":38},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CallPrivate","name":"n"},"value":{"k":"load","place":{"k":"local","name":"n"}},"line":38},
+        {"k":"return","line":38}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#addBumped(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":49},
+        {"k":"call","target":"spec.CallPrivate#bump(I)V","args":[{"k":"load","place":{"k":"local","name":"this"}},{"k":"load","place":{"k":"local","name":"d"}}],"dispatch":"exact","line":49},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":50},
+        {"k":"call","target":"spec.CallPrivate#bump(I)V","args":[{"k":"load","place":{"k":"local","name":"this"}},{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"d"}},"right":{"k":"const","type":"I","value":"1"}}],"dispatch":"exact","line":50},
+        {"k":"return","line":51}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#bump(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate;","nullable":false,"unsigned":false},
+        {"name":"d","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":42},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CallPrivate","name":"n"}},"line":42},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":42},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CallPrivate","name":"n"},"value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"d"}}},"line":42},
+        {"k":"return","line":42}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#callSq(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallPrivate#sq(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":55},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.CallPrivate#sq(I)I","args":[{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}}]},"line":55},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":55}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#peekInner(Lspec/CallPrivate$Inner;)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"spec.CallPrivate$Inner#secret()I","at":1,"line":57}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#sq(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"x"}}},"line":44}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#staticCaller(Lspec/CallPrivate;)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"p","type":"Lspec/CallPrivate;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p"},"line":53},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallPrivate#twice()I","args":[{"k":"load","place":{"k":"local","name":"p"}}],"dispatch":"exact"},"line":53},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":53}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#twice()I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":40},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CallPrivate","name":"n"}},"line":40},
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":40},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CallPrivate","name":"n"}},"line":40},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"t2"}}},"line":40}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate#viaTwice()I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":46},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallPrivate#twice()I","args":[{"k":"load","place":{"k":"local","name":"this"}}],"dispatch":"exact"},"line":46},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}},"line":46}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate$Inner#<init>(I)V",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate$Inner;","nullable":false,"unsigned":false},
+        {"name":"v","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":64},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CallPrivate$Inner","name":"v"},"value":{"k":"load","place":{"k":"local","name":"v"}},"line":64},
+        {"k":"return","line":64}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate$Inner#open()I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate$Inner;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":68},
+        {"k":"assign","local":"t1","value":{"k":"call","target":"spec.CallPrivate$Inner#secret()I","args":[{"k":"load","place":{"k":"local","name":"this"}}],"dispatch":"exact"},"line":68},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"1"}},"line":68}
+      ]
+    },
+    {
+      "id": "spec.CallPrivate$Inner#secret()I",
+      "compiler": "javac",
+      "params": [
+        {"name":"this","type":"Lspec/CallPrivate$Inner;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"},"line":66},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.CallPrivate$Inner","name":"v"}},"line":66},
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"2"}},"line":66}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.CallPrivate",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"n","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.CallPrivate$Inner",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

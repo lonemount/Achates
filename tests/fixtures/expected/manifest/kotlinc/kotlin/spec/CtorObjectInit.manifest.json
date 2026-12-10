@@ -1,0 +1,90 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "1c5b29f283d34421136b256798e91401431e5863f4e891d62cd242ed12bf5680",
+  "methods": [
+    {
+      "id": "spec.CtorObjectInitKt#emptyObject(I)I",
+      "lean": "spec.CtorObjectInitKt.emptyObject",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Empty#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CtorObjectInitKt#makeSum(II)I",
+      "lean": "spec.CtorObjectInitKt.makeSum",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Duo#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CtorObjectInitKt#makeWide(JIZBSC)J",
+      "lean": "spec.CtorObjectInitKt.makeWide",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(z)","in_range(b)","in_range(s)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Wide#<init>(JIZBSC)V"],
+      "hazards": ["narrow-field"]
+    },
+    {
+      "id": "spec.CtorObjectInitKt#roundTrip(II)Lspec/Duo;",
+      "lean": "spec.CtorObjectInitKt.roundTrip",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Duo#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Duo#<init>(II)V",
+      "lean": "spec.Duo.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Empty#<init>()V",
+      "lean": "spec.Empty.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Wide#<init>(JIZBSC)V",
+      "lean": "spec.Wide.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["in_range(z)","in_range(b)","in_range(s)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-field"]
+    }
+  ]
+}

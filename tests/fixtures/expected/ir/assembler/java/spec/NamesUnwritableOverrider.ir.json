@@ -1,0 +1,164 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.NamesUnwritableOverrider#viaClass(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/UoSq;"},
+        {"name":"l1","type":"Lspec/UoSq;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.UoSq"}},
+        {"k":"call","target":"spec.UoSq#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"p0"}}],"dispatch":"exact"},
+        {"k":"assign","local":"l1","value":{"k":"load","place":{"k":"local","name":"t1"}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"l1"}},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.UoSq#area()I","args":[{"k":"load","place":{"k":"local","name":"l1"}}],"dispatch":"exact"}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}}}
+      ]
+    },
+    {
+      "id": "spec.NamesUnwritableOverrider#viaIface(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNRESOLVED_DISPATCH","at":10}
+      ]
+    },
+    {
+      "id": "spec.NamesUnwritableOverrider#viaOther(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/UoSq2;"},
+        {"name":"l1","type":"Lspec/UoSq2;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.UoSq2"}},
+        {"k":"call","target":"spec.UoSq2#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"p0"}}],"dispatch":"exact"},
+        {"k":"assign","local":"l1","value":{"k":"load","place":{"k":"local","name":"t1"}}},
+        {"k":"check.nonnull","place":{"k":"local","name":"l1"}},
+        {"k":"assign","local":"t2","value":{"k":"call","target":"spec.UoSq2#area()I","args":[{"k":"load","place":{"k":"local","name":"l1"}}],"dispatch":"cha"}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}}}
+      ]
+    },
+    {
+      "id": "spec.NamesUnwritableOverrider#viaSuperIface(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNRESOLVED_DISPATCH","at":10}
+      ]
+    },
+    {
+      "id": "spec.UoSq#<init>(I)V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lspec/UoSq;","nullable":false,"unsigned":false},
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"}},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.UoSq","name":"s"},"value":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"return"}
+      ]
+    },
+    {
+      "id": "spec.UoSq#area()I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lspec/UoSq;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"}},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.UoSq","name":"s"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.UoSq2#<init>(I)V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lspec/UoSq2;","nullable":false,"unsigned":false},
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"}},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.UoSq2","name":"s"},"value":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"return"}
+      ]
+    },
+    {
+      "id": "spec.UoSq2#area()I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lspec/UoSq2;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"}},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.UoSq2","name":"s"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.UoSq3#<init>(I)V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lspec/UoSq3;","nullable":false,"unsigned":false},
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"}},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.UoSq3","name":"s"},"value":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"return"}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.UoSq",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"s","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.UoSq2",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"s","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.UoSq3",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"s","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

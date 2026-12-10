@@ -1,0 +1,66 @@
+method review.FlushReaders#cmpBothRead(I)I
+params p0:I
+ret I
+locals s0:I t1:I t2:I
+block 0 at 0
+  assign s0 := (load p0)
+  goto 1
+block 1 at 1
+  assign t1 := (load s0)
+  assign t2 := (iadd (load s0) (load p0))
+  assign s0 := (iadd (load s0) (const I 1))
+  branch (icmplt (load t1) (load t2)) taken 3 fall 2
+block 2 at 11
+  assign p0 := (iadd (load p0) (const I -1))
+  branch (icmpgt (load p0) (const I 0)) taken 1 fall 3
+block 3 at 18
+  return (load s0)
+  exit
+method review.FlushReaders#selectorReads(I)I
+params p0:I
+ret I
+locals s0:I t1:I
+block 0 at 0
+  assign s0 := (load p0)
+  goto 1
+block 1 at 1
+  assign t1 := (load s0)
+  assign s0 := (iadd (load s0) (const I 1))
+  switch (load t1) keys 0:2 1:3 default 4
+block 2 at 28
+  return (iadd (load s0) (const I 2))
+  exit
+block 3 at 31
+  return (load s0)
+  exit
+block 4 at 32
+  assign p0 := (iadd (load p0) (const I -1))
+  branch (icmpgt (load p0) (const I 0)) taken 1 fall 5
+block 5 at 39
+  return (load s0)
+  exit
+method review.FlushReaders#twoRead(II)I
+params p0:I p1:I
+ret I
+locals s0:I s1:I t1:I t2:I t3:I t4:I s2:I s3:I
+block 0 at 0
+  assign s0 := (load p0)
+  assign s1 := (load p1)
+  branch (icmpeq (load p0) (const I 0)) taken 2 fall 1
+block 1 at 6
+  assign t1 := (load s0)
+  assign s0 := (load s1)
+  assign s1 := (load t1)
+  goto 2
+block 2 at 7
+  assign t2 := (load s0)
+  assign t3 := (iadd (load s0) (load s1))
+  assign s0 := (iadd (load s0) (load s1))
+  assign t4 := (load s1)
+  assign s1 := (load t2)
+  assign s2 := (load t4)
+  assign s3 := (load t3)
+  goto 3
+block 3 at 13
+  return (isub (load s0) (isub (load s1) (isub (load s2) (load s3))))
+  exit

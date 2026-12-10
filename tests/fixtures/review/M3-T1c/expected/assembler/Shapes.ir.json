@@ -1,0 +1,181 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.Shapes#arr(I)[I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"[I"}
+      ],
+      "body": [
+        {"k":"check.newsize","length":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"assign","local":"t1","value":{"k":"newarray","type":"[I","length":{"k":"load","place":{"k":"local","name":"p0"}}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "review.Shapes#arrayArgReducible([II)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"[I","nullable":false,"unsigned":false},
+        {"name":"p1","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.Shapes#takes([I)I","args":[{"k":"load","place":{"k":"local","name":"p0"}}]}},
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"load","place":{"k":"local","name":"p1"}}}}
+      ]
+    },
+    {
+      "id": "review.Shapes#arrayResultCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":9}
+      ]
+    },
+    {
+      "id": "review.Shapes#arrayStoredCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":11}
+      ]
+    },
+    {
+      "id": "review.Shapes#dbl(I)D",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"FLOAT","detail":"D"},
+        {"code":"FLOAT","detail":"dconst_1","at":0},
+        {"code":"FLOAT","detail":"dreturn","at":1}
+      ]
+    },
+    {
+      "id": "review.Shapes#doubleResultCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#dbl(I)D","at":5}
+      ]
+    },
+    {
+      "id": "review.Shapes#floatPopBlockCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#flt(I)F","at":5},
+        {"code":"UNSUPPORTED_INSN","detail":"pop","at":11},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#flt(I)F","at":26},
+        {"code":"UNSUPPORTED_INSN","detail":"pop","at":33}
+      ]
+    },
+    {
+      "id": "review.Shapes#floatPoppedCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#flt(I)F","at":5}
+      ]
+    },
+    {
+      "id": "review.Shapes#flt(I)F",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"FLOAT","detail":"F"},
+        {"code":"FLOAT","detail":"fconst_1","at":0},
+        {"code":"FLOAT","detail":"freturn","at":1}
+      ]
+    },
+    {
+      "id": "review.Shapes#intResultCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":9}
+      ]
+    },
+    {
+      "id": "review.Shapes#nullArgCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4}
+      ]
+    },
+    {
+      "id": "review.Shapes#num(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"p0"}}}
+      ]
+    },
+    {
+      "id": "review.Shapes#obj(I)Ljava/lang/Object;",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
+      ]
+    },
+    {
+      "id": "review.Shapes#objectAtJoin(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#obj(I)Ljava/lang/Object;","at":1},
+        {"code":"UNSUPPORTED_INSN","detail":"iinc","at":8},
+        {"code":"UNSUPPORTED_INSN","detail":"iload","at":11}
+      ]
+    },
+    {
+      "id": "review.Shapes#objectStoredCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#obj(I)Ljava/lang/Object;","at":5},
+        {"code":"UNSUPPORTED_INSN","detail":"astore","at":11},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#obj(I)Ljava/lang/Object;","at":26},
+        {"code":"UNSUPPORTED_INSN","detail":"pop","at":33}
+      ]
+    },
+    {
+      "id": "review.Shapes#objectStoredReducible(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#obj(I)Ljava/lang/Object;","at":1}
+      ]
+    },
+    {
+      "id": "review.Shapes#rowOfObjectsCycle(I)I",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"IRREDUCIBLE_CFG","at":4},
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Shapes#rows(I)[Ljava/lang/String;","at":5}
+      ]
+    },
+    {
+      "id": "review.Shapes#rows(I)[Ljava/lang/String;",
+      "compiler": "assembler",
+      "refused": [
+        {"code":"UNSUPPORTED_TYPE","detail":"[Ljava/lang/String;"}
+      ]
+    },
+    {
+      "id": "review.Shapes#takes([I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"0"}}
+      ]
+    }
+  ]
+}

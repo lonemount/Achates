@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "0f2c534f2aaa80c440a62bce1eccb071fa0e8d06a3da6c9bd8b3243f7ec8d288",
+  "methods": [
+    {
+      "id": "spec.CallMutualRecursion#both(I)I",
+      "lean": "spec.CallMutualRecursion.both",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallMutualRecursion#ping(I)I","spec.CallMutualRecursion#pong(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallMutualRecursion#ping(I)I",
+      "lean": "spec.CallMutualRecursion.ping",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallMutualRecursion#pong(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallMutualRecursion#pingLong(J)J",
+      "lean": "spec.CallMutualRecursion.pingLong",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallMutualRecursion#pongLong(J)J"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallMutualRecursion#pong(I)I",
+      "lean": "spec.CallMutualRecursion.pong",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallMutualRecursion#ping(I)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallMutualRecursion#pongLong(J)J",
+      "lean": "spec.CallMutualRecursion.pongLong",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallMutualRecursion#pingLong(J)J"],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "6c5890aacbd408a68d1ab677ce52e5822ae29dbd7245ec5696c65a761db3f51a",
+  "methods": [
+    {
+      "id": "review.Hazards#chars([C[S)I",
+      "lean": "review.Hazards.chars",
+      "status": "ACCEPTED",
+      "reads": ["cs","ss"],
+      "writes": ["cs"],
+      "returns": {"kind":"value","updated":["cs"]},
+      "assumes": ["nonnull(cs)","nonnull(ss)","unshared(cs)","unshared(ss)","disjoint(cs, ss)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "review.Hazards#div(JI)J",
+      "lean": "review.Hazards.div",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["division"]
+    },
+    {
+      "id": "review.Hazards#hazards(ZBSC[BJ[I)I",
+      "lean": "review.Hazards.hazards",
+      "status": "ACCEPTED",
+      "reads": ["bs","a"],
+      "writes": ["bs"],
+      "returns": {"kind":"value","updated":["bs"]},
+      "assumes": ["nonnull(bs)","nonnull(a)","unshared(bs)","unshared(a)","disjoint(bs, a)","in_range(z)","in_range(b)","in_range(s)","in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["shift","division","narrowing","narrow-array"]
+    },
+    {
+      "id": "review.Hazards#rows([[BI)V",
+      "lean": "review.Hazards.rows",
+      "status": "ACCEPTED",
+      "reads": ["bm"],
+      "writes": ["bm"],
+      "returns": {"kind":"void","updated":["bm"]},
+      "assumes": ["nonnull(bm)","unshared(bm)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": ["narrowing","narrow-array"]
+    }
+  ]
+}

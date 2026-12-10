@@ -1,0 +1,29 @@
+--- a/scripts/gate.sh
++++ b/scripts/gate.sh
+@@ -2302,7 +2302,14 @@
+   # each way is for the load of the host: the CPU of the same loop varies with it)
+   local burn='for ((i = 0; i < 400000; i++)); do :; done' cal capms ctmp; ctmp="$(mktemp)"
+   ( bash -c "$burn"; cpu_record "$ctmp" ); read -r cal < "$ctmp"; rm -f "$ctmp"; capms=$(( cal / 2 + 1 ))
+-  st_burn() { BG_CPU_CAP_MS="$capms" bg_begin "burn $BURN" bash -c "$burn; sleep 0.4"; bg_end "burn $BURN"; }
++  # Keep the set alive until the sampler publishes a reading or failure. A sleep
++  # cannot guarantee that a reading overlaps the set on a busy host (Ξ1).
++  st_burn() { BG_CPU_CAP_MS="$capms" bg_begin "burn $BURN" bash -c "$burn"'
++    deadline=$((SECONDS + 20))
++    until [[ -s "$1/probe.log" || -s "$1/probe.fail" ]]; do
++      ((SECONDS < deadline)) || exit 124
++      /usr/bin/sleep .02
++    done' burn "$CONTROL/pool"; bg_end "burn $BURN"; }
+   st_burn_after() { BG_PROBE_AFTER=1 BG_CPU_CAP_MS="$capms" bg_begin "burn $BURN" bash -c "$burn; sleep 0.4"; bg_end "burn $BURN"; }
+   local pm; pm="$(mktemp -d)"
+   FAKE_PROBE_MS=4000; BURN=st-burn1 out="$( cd "$bgm" && ACHATES_CACHE="$pm" run_tier st-burn1 0 st_burn 2>&1 )"; rc=$?
+--- a/scripts/gate-table-test.sh
++++ b/scripts/gate-table-test.sh
+@@ -78,7 +78,7 @@
+       -XX:ActiveProcessorCount=1 -XX:MaxRAM=2g -XX:+UseSerialGC -cp "$TABLE_CLASSES" GateSupervisor "$control" "$scratch/tier.sh" --supervisor-test 2>&1)"; rc=$?
+     printf '%s\n' "$out" > "$scratch/$mode.out"
+     if [[ "$mode" == legacy ]]; then
+-      [[ "$out" != *legacy-render-complete* && "$rc" != 0 ]]
++      [[ "$out" != *legacy-render-complete* && "$rc" != 0 ]] && grep -q '^total FAILED, wall-clock limit ' <<< "$out"
+       check 'M5-T4 legacy TERM renderer loses its table during nested row substitution' "$?"
+       continue
+     fi

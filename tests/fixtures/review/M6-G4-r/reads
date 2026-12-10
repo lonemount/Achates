@@ -1,0 +1,13 @@
+# M6-G4-r: run.sh drives the CLI (fixtures build, dump and evidence with --built on a scratch build, fixtures lint --root on a scratch
+# root that holds copies of versions.toml and lean/lean-toolchain) on the fixture DocStaticAlias.ir, compares the control's dump with its
+# two goldens, plants copies of the IR reader against the install's jars, and reads the format's text. Check 4 (round 3) also builds
+# DocStaticTypes.ir and dumps it with a planted reader.
+cli
+path versions.toml
+path lean/lean-toolchain
+path docs/fixture-format.md
+fixture tests/fixtures/java/document/DocStaticAlias.ir
+path tests/fixtures/expected/ir/document/java/document/DocStaticAlias.ir.json
+path tests/fixtures/expected/manifest/document/java/document/DocStaticAlias.manifest.json
+path frontend/ir/src/main/java/achates/ir/IrReader.java
+fixture tests/fixtures/java/document/DocStaticTypes.ir

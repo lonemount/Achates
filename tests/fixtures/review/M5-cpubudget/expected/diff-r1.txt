@@ -1,0 +1,55 @@
+# M5-cpubudget, diff review round 1 (2026-10-09): run.sh on the branch at 52133e3e, then run.sh --fixed. A record, not a pin (pids, walls,
+# and which runs of 1 (b) race, change). Each part ran in its own bash; the 'times' line is that bash's children (user, sys).
+$ cat /proc/loadavg
+25.35 16.32 10.67 18/1339 119621
+$ bash tests/fixtures/review/M5-cpubudget/run.sh .
+== 0. the supervisor compiles
+== 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+   (a) a helper that ignores TERM and reaps the children it forks; the tier's bash exits with no verdict
+   | Exception in thread "main" java.io.IOException: No such process
+   | 	at GateSupervisor.descendants(GateSupervisor.java:29)
+   | 	at GateSupervisor.main(GateSupervisor.java:81)
+   FAIL walk (a): no supervisor line 'total FAILED, no verdict' (exit 1)
+   FAIL walk (a): the supervisor died: Exception in thread "main" java.io.IOException: No such process
+   FAIL walk (a): the tier's helper (pid 119661) still runs after the supervisor exited
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 1 of 2)
+   | Exception in thread "main" java.io.IOException: No such process
+   | 	at GateSupervisor.descendants(GateSupervisor.java:29)
+   | 	at GateSupervisor.main(GateSupervisor.java:81)
+   FAIL walk (b) run 1: the tier's bash never came back from processes_end to read E
+   FAIL walk (b) run 1: the supervisor exited 1 after the tier's verdict
+   FAIL walk (b) run 1: the supervisor died: Exception in thread "main" java.io.IOException: No such process
+   FAIL walk (b) run 1: the tier's helper (pid 119805) still runs after the supervisor exited
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 2 of 2)
+   (c) the helper of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=7.1 limit=2 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+== 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+   FAIL zombie leader: at E, processes_end returned and the helper: '0 running' (wanted '0 ended')
+   FAIL zombie leader: the tier's helper (pid 122181) still runs after the supervisor exited
+== 3. guard: the same process with its main thread kept
+   | total FAILED, no verdict wall=0.4 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+M5-cpubudget review: 9 check(s) FAILED
+exit 1, wall 24525 ms
+times:
+0m0.000s 0m0.001s
+0m4.368s 0m1.114s
+$ bash tests/fixtures/review/M5-cpubudget/run.sh --fixed .
+   --fixed: tools/fixed.py's copy of the supervisor
+== 0. the supervisor compiles
+== 1. the walk (D1): a descendant reaped while the supervisor reads its stat
+   (a) a helper that ignores TERM and reaps the children it forks; the tier's bash exits with no verdict
+   | total FAILED, no verdict wall=5.9 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 1 of 2)
+   (b) a helper whose TERM trap runs 400 short commands; processes_end ends it (run 2 of 2)
+   (c) the helper of (a); the tier hangs past the limit
+   | total FAILED, wall-clock limit wall=7.6 limit=2 C=unavailable f=unavailable Q=unavailable S=unavailable tier=--supervisor-test
+== 2. a running zombie leader (D2): the process's main thread has left, its second thread burns CPU
+== 3. guard: the same process with its main thread kept
+   | total FAILED, no verdict wall=1.7 limit=none C=unavailable f=unavailable Q=unavailable S=unavailable tier=deep
+M5-cpubudget review: all checks pass
+exit 0, wall 45060 ms
+times:
+0m0.000s 0m0.001s
+0m4.876s 0m1.347s
+$ cat /proc/loadavg
+26.64 18.36 11.77 24/1523 124827

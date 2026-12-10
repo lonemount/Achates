@@ -1,0 +1,32 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "e40ce06de828ff1c1cd630ca277d871926ecf9f3783672b2e968f2aae3cb7cd8",
+  "methods": [
+    {
+      "id": "ownership.OwnKtEqualsOpKt#eq([I[I)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z","at":14,"line":28}
+      ]
+    },
+    {
+      "id": "ownership.OwnKtEqualsOpKt#ne([I[I)Z",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z","at":14,"line":30}
+      ]
+    },
+    {
+      "id": "ownership.OwnKtEqualsOpKt#sameSize([I[I)Z",
+      "lean": "ownership.OwnKtEqualsOpKt.sameSize",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

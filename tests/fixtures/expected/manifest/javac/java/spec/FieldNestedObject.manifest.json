@@ -1,0 +1,138 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "2987063c58f484639a94e0a46043d5b7f3a377accbf9781c08ed50e9027a079d",
+  "methods": [
+    {
+      "id": "spec.FieldNestedObject#build(I)Lspec/Outer;",
+      "lean": "spec.FieldNestedObject.build",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Outer#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldNestedObject#bump(Lspec/Outer;)V",
+      "lean": "spec.FieldNestedObject.bump",
+      "status": "ACCEPTED",
+      "reads": ["o"],
+      "writes": ["o"],
+      "returns": {"kind":"void","updated":["o"]},
+      "assumes": ["nonnull(o)","unshared(o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldNestedObject#moveThenWrite(Lspec/Outer;I)V",
+      "lean": "spec.FieldNestedObject.moveThenWrite",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["o"],
+      "returns": {"kind":"void","updated":["o"]},
+      "assumes": ["nonnull(o)","unshared(o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Inner#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldNestedObject#readNested(Lspec/Outer;)I",
+      "lean": "spec.FieldNestedObject.readNested",
+      "status": "ACCEPTED",
+      "reads": ["o"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(o)","unshared(o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldNestedObject#replaceInner(Lspec/Outer;I)V",
+      "lean": "spec.FieldNestedObject.replaceInner",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["o"],
+      "returns": {"kind":"void","updated":["o"]},
+      "assumes": ["nonnull(o)","unshared(o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Inner#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldNestedObject#sumBoth(Lspec/Outer;Lspec/Outer;)I",
+      "lean": "spec.FieldNestedObject.sumBoth",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.FieldNestedObject#writeNested(Lspec/Outer;I)V",
+      "lean": "spec.FieldNestedObject.writeNested",
+      "status": "ACCEPTED",
+      "reads": ["o"],
+      "writes": ["o"],
+      "returns": {"kind":"void","updated":["o"]},
+      "assumes": ["nonnull(o)","unshared(o)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Inner#<init>()V",
+      "lean": "spec.Inner.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.Outer#<init>()V",
+      "lean": "spec.Outer.new__V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Inner#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Outer#<init>(I)V",
+      "lean": "spec.Outer.new_I_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.Inner#<init>()V"],
+      "hazards": []
+    },
+    {
+      "id": "spec.Outer#depth()I",
+      "lean": "spec.Outer.depth",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

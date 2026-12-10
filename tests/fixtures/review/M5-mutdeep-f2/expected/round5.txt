@@ -1,0 +1,55 @@
+== probes5: toolchain leanprover/lean4:v4.34.1; jdk <jdk> (openjdk version "21.0.12.1" 2026-08-18 LTS); 4 cores; load 0.48 2.27 4.17
+== launch: round 5's launch: mutation/RunCatalog.java copied into a private directory (sha256 5ea088c7a958880e, the same bytes as the checkout's: yes) and launched from there; <checkout> stands for MutateCommand's working directory (directory(repo)), and holds System.class (the unnamed package) and achates/own/MethodAnalysis$LimitException.class
+  (a) RunCatalog.java --bogus, working directory <checkout>, no CLASSPATH (today's MutateCommand): exit 0 :: RunCatalog: unknown argument --bogus|[System.class of the launch's class path: exit 2 becomes 0]|
+  (b) the same, working directory <private>, CLASSPATH=<checkout>: exit 0 :: RunCatalog: unknown argument --bogus|[System.class of the launch's class path: exit 2 becomes 0]|
+  (c) the same, working directory <checkout>, --class-path <private> (the smaller change): exit 2 :: RunCatalog: unknown argument --bogus|
+  (d) internalType's first lookup of achates.own.MethodAnalysis$LimitException, working directory <checkout>: found in file:<work>/launch/checkout/, a RuntimeException: false 
+  (e) the same, working directory <private>, CLASSPATH the start script's (the checkout's install): found in file:<repo>/frontend/cli/build/install/achates/lib/own-0.1.0.jar, a RuntimeException: true 
+  (f) the same, working directory <checkout>, --class-path <private>: not found (internalType goes on to the install's jars) 
+  (g) the install's start script (bin/achates of frontend/cli/build/install/achates), its java replaced by a stub that prints its CLASSPATH:
+      caller with CLASSPATH exported: the JVM is started with CLASSPATH of 38 entries in its environment, the first <repo>/frontend/cli/build/install/achates/lib/cli-0.1.0.jar 
+      caller without CLASSPATH:       the JVM is started with CLASSPATH of 0 entries in its environment, the first  
+  MutateCommand: line 87: child = new ProcessBuilder(args).directory(repo.toFile()).start();; RunCatalog.internalType: line 1250; the key's environment (tools()): JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS _JAVA_OPTIONS JAVA_OPTS ACHATES_OPTS (CLASSPATH: 0)
+== javac: plant's javac (its options; class files to memory) under ulimit -n 400, after all but <free> descriptors are taken; round 5's rule for javac on what it reports
+  a tree p/A.java that imports q.B (b.jar) and r.C (c.jar):
+    free -1: javac returned true, 0 diagnostic(s); round 5's rule: compiles (1 class files, in memory);
+    free 2: javac returned false, 1 diagnostic(s); round 5's rule: harness error; [ERROR compiler.err.error.reading.file no position: error reading A.java; A.java: Too many open files]
+    free 4: javac returned false, 1 diagnostic(s); round 5's rule: DOES NOT COMPILE; [ERROR compiler.err.cant.access p/A.java:1: cannot access p c.jar: Too many open files]
+  frontend/structure/src/main/java, on the install's other 31 jars (kotlin-* left out), as plant('structure') compiles it:
+    free -1: javac returned true, 0 diagnostic(s); round 5's rule: compiles (11 class files, in memory);
+    free 28: javac returned false, 8 diagnostic(s); round 5's rule: harness error; [ERROR compiler.err.error.reading.file no position: error reading Build.java; Build.java: Too many open files] [ERROR compiler.err.error.reading.file no position: error reading Finish.java; Finish.java: Too many open files]
+    free 36: javac returned false, 66 diagnostic(s); round 5's rule: DOES NOT COMPILE; [ERROR compiler.err.cant.access achates/structure/Build.java:1: cannot access achates.structure asm-analysis-9.10.1.jar: Too many open files] [ERROR compiler.err.cant.access achates/structure/Finish.java:23: cannot access achates asm-analysis-9.10
+== suite: a root made from a snapshot of this checkout (MC5 (b)); `achates diff --method <m> --profile smoke --generated 0 --mutation-rows` in it, each with its own empty store
+(0) MC5 (d)'s environment as written: JAVA_OPTS=-Duser.home=<own>/home -Djava.io.tmpdir=<own>/tmp (and this probe's -XX:ActiveProcessorCount=1, which main's guard permits)
+-- form (review.Bools#unused(ZI)I, killed: none, 0 process(es)): exit 1, 1.6 s
+    | tests/fixtures/review/M1-T1a/Bools.java:1: ir-extract-failed: javac: review.Bools#constTrue()Z: the JVM's verifier refuses this JVM input argument: -Duser.home=<work>/suite/m/r5/form/home
+    | achates diff: 1 error(s) before any run (run `achates fixtures build`)
+  exit 1; summary: none; detection (howCaught): error
+  main today, one()'s diff (replace-def or runtime): caught; judge (a rewrite that matched one place): harness error; judgePatch (a java patch, one part changed): caught
+  f5, one()'s diff: harness error; MC7: diff's closing line `fail` with -1 unit(s), one(): harness error
+    main's guard (frontend/lift ConstantExtraction.permitted): -D only for 14 named properties and 7 exact -D arguments; user.home among them: 0, java.io.tmpdir: 0; its last change: a89622b6 Merge branch 'main' into M5-T1-f1; in round 4's tree (10009ba4): no
+(1) to (3): MC5 (d)'s environment with those two properties left out of JAVA_OPTS, so that the commands run; (1) builds lean/ from cold
+-- pack (review.Iinc#imm(I)I, killed: pack, 2 process(es)): exit 1, 46.5 s
+    | review.Iinc#imm(I)I (javac/review/M1-T1a/Iinc): error: `lake build` failed in <work>/suite/m/r5/root/build/fixtures-lean/javac/review/M1-T1a/Iinc:
+    | error: Lean exited with code 137
+    | error: Lean exited with code 137
+  exit 1; summary: 1 method(s) in 1 unit(s): 0 pass, 0 fail, 0 not modeled, 1 error(s); detection (howCaught): error
+  main today, one()'s diff (replace-def or runtime): caught; judge (a rewrite that matched one place): does not compile; judgePatch (a java patch, one part changed): caught
+  f5, one()'s diff: harness error (iii); judge, not named in (iii): does not compile; MC7: diff's closing line `failed (MC6: the pack's L2), exit 2` with 1 unit(s), one(): harness error
+-- control (review.Bools#unused(ZI)I, killed: none, 0 process(es)): exit 0, 21.0 s
+  exit 0; summary: 1 method(s) in 1 unit(s): 1 pass, 0 fail, 0 not modeled, 0 error(s); detection (howCaught): —
+  main today, one()'s diff (replace-def or runtime): survived (this suite passes); judge (a rewrite that matched one place): survived; judgePatch (a java patch, one part changed): survived
+  f5, one()'s diff: passes; MC7: diff's closing line `pass` with 1 unit(s), one(): passes
+tests/fixtures/review/M5-mutdeep-f2/probes5.sh: line 173: /proc/7425/cmdline: No such file or directory
+tests/fixtures/review/M5-mutdeep-f2/probes5.sh: line 173: /proc/7438/cmdline: No such file or directory
+-- worker (review.Bools#unused(ZI)I, killed: worker, 1 process(es)): exit 1, 15.4 s
+    | review.Bools#unused(ZI)I (javac/review/M1-T1a/Bools): error: the worker JVM died (exit 137); the method may have called System.exit
+  exit 1; summary: 1 method(s) in 1 unit(s): 0 pass, 0 fail, 0 not modeled, 1 error(s); detection (howCaught): error
+  main today, one()'s diff (replace-def or runtime): caught; judge (a rewrite that matched one place): harness error; judgePatch (a java patch, one part changed): caught
+  f5, one()'s diff: caught; MC7: diff's closing line `fail` with 1 unit(s), one(): caught (one() has no further reading)
+== notes
+  N29 (MC7's 'after judging every unit' and the mutants' --stop-at-first-mismatch): RunCatalog line 842; DiffCommand: End the run at its first mismatch: a method stops after the first batch of rows with one, and no method starts after one failed. For a caller that only asks whether there is a mismatch (the mutation harness, docs/notes/mutation.
+  N30 (Lake outside the hidden command's two operations): frontend/diff/src/main/java/achates/diff/Fingerprints.java:26 frontend/conformance/src/main/java/achates/conformance/Harness.java:121 (the exit of `lake --version` is not read; its output is in every result key)
+  N31 (N24's 'counts neither for nor against a kill rate'): Kill rate = caught / (selected minus checked equivalent). Stale patches, compile failures, misses and harness errors remain in the denominator.
+probes5: record in <work>/record.txt
+-- assembled by hand from three runs of probes5.sh on this tree (2026-10-11, load 0.5 to 9.7): sections launch and javac from the first run (all sections), which then stopped in suite at a fault of the probe (a bare `wait` that waited for the record's tee) and at MC5 (d)'s JAVA_OPTS, section suite (0) below; section suite from `probes5.sh <repo> suite` after the probe's fix; section notes from `probes5.sh <repo> notes`. The two stderr lines of a killer reading /proc of a process that had just ended are left in. A record, not a pin.

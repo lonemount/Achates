@@ -1,0 +1,78 @@
+#!/usr/bin/bash
+set -uo pipefail
+control="$2"; root="$(<"$control/root")"; scratch="$(<"$control/scratch")"; mode="$(<"$control/mode")"
+SPAN_CLOCK="$EPOCHREALTIME"
+set -- --library
+. "$root/scripts/gate.sh"
+SPAN_CGROUP="$(cg_dir)"; CG_DIR="$SPAN_CGROUP"; SPAN_CPU="$(usage_us)"
+span_start "$control" t0
+INIT_FAILURE=""; processes_check || INIT_FAILURE=processes
+test_work() {
+  local count=200
+  if [[ "$mode" != exit ]]; then
+    /usr/bin/bash -c '"$@" >/dev/null 2>&1 &' gate /usr/bin/bash "$scratch/worker.sh" \
+      "$scratch/results/daemon" "$control/release" org.gradle.launcher.daemon.bootstrap.GradleDaemon
+    # The daemon is already adopted. Two sequential orphan sentinels prove
+    # a whole daemonSample pass completed while it was alive, regardless of
+    # enumeration order within the pass that reaped the first sentinel.
+    # A sentinel cannot exit until its launcher has returned: only then is
+    # it adopted, so its disappearance proves a supervisor reap.
+    local sentinel pid deadline value parent
+    for sentinel in 1 2; do
+      /usr/bin/bash -c '/usr/bin/bash -c '\''printf "%s\n" "$BASHPID" > "$1"; until [[ -e "$1.go" ]]; do :; done'\'' sentinel "$1" >/dev/null 2>&1 &' sentinel "$scratch/sentinel-$sentinel"
+      : > "$scratch/sentinel-$sentinel.go"
+      deadline=$((SECONDS + 20))
+      until [[ -s "$scratch/sentinel-$sentinel" ]]; do
+        ((SECONDS < deadline)) || exit 124
+        /usr/bin/sleep .02
+      done
+      read -r pid < "$scratch/sentinel-$sentinel"
+      while [[ -e "/proc/$pid/stat" ]]; do
+        ((SECONDS < deadline)) || exit 124
+        /usr/bin/sleep .02
+      done
+    done
+  fi
+  [[ "$mode" != exit ]] || count=8
+  /usr/bin/bash -c 'for ((i=0;i<$4;i++)); do /usr/bin/bash "$1" "$2/$i" "$3" >/dev/null 2>&1 & done' \
+    gate "$scratch/worker.sh" "$scratch/results" "$control/release" "$count"
+  : > "$control/release"
+  if [[ "$mode" == exit ]]; then
+    printf 'FAILED, stand-in exit 37\n' > "$control/verdict"
+    exit 37
+  fi
+  # Wait for every end report AND for its process to end, before starting the one-second check.
+  local ended i pid cpu ticks value state parent zombies=0 sum=0 daemon=0
+  local deadline=$((SECONDS + 20))
+  while :; do
+    ended=1
+    for i in {0..199} daemon; do
+      [[ -f "$scratch/results/$i" ]] || { ended=0; break; }
+      read -r pid cpu ticks < "$scratch/results/$i"
+      if { read -r value < "/proc/$pid/stat"; } 2>/dev/null; then
+        value="${value##*) }"
+        [[ "$value" == Z* ]] || { ended=0; break; }
+      fi
+    done
+    ((ended)) && break
+    ((SECONDS < deadline)) || exit 124
+    /usr/bin/sleep .02
+  done
+  /usr/bin/sleep 1
+  for value in /proc/[0-9]*/stat; do
+    { read -r value < "$value"; } 2>/dev/null || continue
+    value="${value##*) }"; read -r state parent _ <<< "$value"
+    [[ "$state" != Z || "$parent" != "$SUPERVISOR_PID" ]] || zombies=$((zombies + 1))
+  done
+  for i in {0..199}; do read -r pid cpu ticks < "$scratch/results/$i"; sum=$((sum + cpu)); done
+  read -r pid cpu ticks < "$scratch/results/daemon"
+  # Compare the daemon on /proc's tick scale; times has finer precision and
+  # separately rounded utime/stime ticks can be below that end reading.
+  daemon=$((ticks * 1000000 / $(/usr/bin/getconf CLK_TCK)))
+  printf 'orphan zombies=%s own-us=%s daemon-own-us=%s\n' "$zombies" "$sum" "$daemon"
+}
+GATE_PUBLISH=0
+run_tier orphan-reading 60 test_work
+rc=$?
+printf 'daemon final-us=%s\n' "$(< "$control/daemon-cpu-us")"
+exit "$rc"

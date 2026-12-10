@@ -1,0 +1,118 @@
+package achates.verify;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/** The bytes-only Lean entry point and its program helpers (M5-T7d, T3/T5/T6). */
+public final class LeanRunClient {
+  private LeanRunClient() {}
+
+  public record Reply(int code, String out, String log, boolean hit) {}
+
+  /** Caller-side source bytes; toolchain reads/builds still belong to the entry point. */
+  public static Path sourceTree(Path root) {
+    return script(root).toAbsolutePath().getParent().getParent().resolve("lean");
+  }
+
+  public static Path script(Path root) {
+    String configured = System.getProperty("achates.lean.run");
+    if (configured != null) return Path.of(configured);
+    Path at = root.toAbsolutePath();
+    for (Path p = at; p != null; p = p.getParent()) {
+      Path script = p.resolve("scripts/lean-run");
+      if (Files.isRegularFile(script)) return script;
+    }
+    try {
+      Path code = Path.of(LeanRunClient.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+      for (Path p = code.toAbsolutePath(); p != null; p = p.getParent()) {
+        Path script = p.resolve("scripts/lean-run");
+        if (Files.isRegularFile(script)) return script;
+      }
+    } catch (java.net.URISyntaxException e) { throw new IllegalStateException("cannot locate the Lean entry point",e); }
+    throw new IllegalStateException("lean-run: no entry point under " + root);
+  }
+
+  public static Reply request(Path root, String... arguments) throws IOException, InterruptedException {
+    return request(root, 0, arguments);
+  }
+
+  public static Reply request(Path root, long timeoutMillis, String... arguments) throws IOException, InterruptedException {
+    var command = new ArrayList<>(List.of("/usr/bin/bash", script(root).toString()));
+    boolean structured = arguments.length > 0 && List.of("identity","place","package","lean").contains(arguments[0]);
+    if (structured) command.add("--result");
+    command.addAll(List.of(arguments));
+    Process p = new ProcessBuilder(command).start();
+    var error = new java.io.ByteArrayOutputStream();
+    Thread drain = Thread.ofPlatform().start(() -> {
+      try { p.getErrorStream().transferTo(error); } catch (IOException e) { /* wait and status decide the request */ }
+    });
+    var output = new java.io.ByteArrayOutputStream();
+    Thread reader = Thread.ofPlatform().start(() -> {
+      try { p.getInputStream().transferTo(output); } catch (IOException e) { /* status decides the request */ }
+    });
+    try {
+      if (timeoutMillis > 0 && !p.waitFor(timeoutMillis, java.util.concurrent.TimeUnit.MILLISECONDS))
+        throw new IOException("lean-run request timed out: " + String.join(" ",arguments));
+      int code = p.waitFor(); drain.join();
+      reader.join();
+      String diagnostic = error.toString(StandardCharsets.UTF_8);
+      if (structured && output.size() > 0) {
+        var in = new java.io.DataInputStream(new java.io.ByteArrayInputStream(output.toByteArray()));
+        int status = in.readInt(); String entry = in.readUTF(); boolean hit = in.readBoolean();
+        int bytes = in.readInt();
+        if (status != code || bytes < 0 || bytes > 64 * 1024 * 1024)
+          throw new IOException("lean-run: invalid result header");
+        byte[] log = in.readNBytes(bytes);
+        if (log.length != bytes || in.read() != -1) throw new IOException("lean-run: incomplete or trailing result bytes");
+        String retained = new String(log,StandardCharsets.UTF_8);
+        return new Reply(code,arguments[0].equals("lean") ? retained : entry,retained+diagnostic,hit);
+      }
+      if (structured && code == 0) throw new IOException("lean-run: missing result");
+      return new Reply(code, output.toString(StandardCharsets.UTF_8), diagnostic,false);
+    } catch (InterruptedException | IOException e) {
+      p.descendants().forEach(ProcessHandle::destroyForcibly); p.destroyForcibly(); throw e;
+    }
+  }
+
+  public static String checked(Path root, String... arguments) throws IOException, InterruptedException {
+    Reply reply = request(root, arguments);
+    if (reply.code()!=0) throw new IOException("lean-run " + String.join(" ",arguments) + " failed (exit " + reply.code() + "):\n" + reply.log() + reply.out());
+    return reply.out().strip();
+  }
+
+  public static Path place(Path root, String kind, Path tree) throws IOException, InterruptedException {
+    return Path.of(checked(root,"place",kind,"--tree",tree.toString()));
+  }
+
+  public static boolean storedProgram(Path executable) {
+    Path bin = executable.toAbsolutePath().getParent();
+    return bin != null && bin.getParent()!=null && bin.getParent().getParent()!=null
+        && bin.getParent().getParent().getParent()!=null
+        && Files.isRegularFile(bin.getParent().getParent().getParent().resolve(".tripwire"));
+  }
+
+  public static Path entryOf(Path executable) {
+    if (!storedProgram(executable)) throw new IllegalArgumentException("not a stored Lean program: " + executable);
+    return executable.toAbsolutePath().getParent().getParent().getParent().getParent();
+  }
+
+  /** A command array, never shell text. The native launcher owns confinement and the address-space limit. */
+  public static List<String> program(Path root, Path entry, String name, Path vectors, long memory, String... args)
+      throws IOException, InterruptedException {
+    if (memory<0) throw new IllegalArgumentException("negative address-space limit");
+    var request = new ArrayList<>(List.of("--program",entry.toString(),name));
+    if (vectors!=null) request.addAll(List.of("--vectors",vectors.toAbsolutePath().toString()));
+    if (memory>0) request.addAll(List.of("--memory",Long.toString(memory)));
+    request.add("--"); request.addAll(List.of(args));
+    Reply reply = request(root, request.toArray(String[]::new));
+    if (reply.code()!=0) throw new IOException(reply.log());
+    String[] command = reply.out().split("\u0000",-1);
+    if (command.length<2 || !command[command.length-1].isEmpty()) throw new IOException("lean-run: invalid command array");
+    return List.copyOf(Arrays.asList(command).subList(0,command.length-1));
+  }
+}

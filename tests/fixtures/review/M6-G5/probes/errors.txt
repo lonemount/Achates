@@ -1,0 +1,77 @@
+# Reviewer probes for M6-G5 (no fixture marker): listings that docs/fixture-format.md 7 makes errors. run.sh writes each block, from
+# its `== <Name> <what>` line to the next, as tests/fixtures/java/spec/<Name>.asm of a scratch root under a nine-line header, runs
+# `achates fixtures build` once and compares its error lines with expected/errors.txt; no block may leave a class file.
+== ErrA itf on invokestatic in a class of major 51
+.class spec/ErrA 51
+.method public static f (I)I
+  iload_0
+  invokestatic java/lang/Math abs (I)I itf
+  ireturn
+.end
+== ErrB itf on invokespecial in a class of major 45
+.class spec/ErrB 45
+.method public <init> ()V
+  aload_0
+  invokespecial java/lang/Object <init> ()V itf
+  return
+.end
+== ErrC itf on invokevirtual
+.class spec/ErrC 52
+.method public static f (Ljava/lang/Object;)I
+  aload_0
+  invokevirtual java/lang/Object hashCode ()I itf
+  ireturn
+.end
+== ErrD itf on invokeinterface
+.class spec/ErrD 52
+.method public static f (Ljava/util/List;)I
+  aload_0
+  invokeinterface java/util/List size ()I itf
+  ireturn
+.end
+== ErrE itf on getstatic
+.class spec/ErrE 52
+.method public static f ()I
+  getstatic spec/ErrE x I itf
+  ireturn
+.end
+== ErrF itf twice
+.class spec/ErrF 52
+.method public static f (I)I
+  iload_0
+  invokestatic java/lang/Math abs (I)I itf itf
+  ireturn
+.end
+== ErrG ITF in upper case
+.class spec/ErrG 52
+.method public static f (I)I
+  iload_0
+  invokestatic java/lang/Math abs (I)I ITF
+  ireturn
+.end
+== ErrH itf before the descriptor
+.class spec/ErrH 52
+.method public static f (I)I
+  iload_0
+  invokestatic java/lang/Math abs itf (I)I
+  ireturn
+.end
+== ErrI itf as a bootstrap argument of invokedynamic
+.class spec/ErrI 52
+.method public static f ()V
+  invokedynamic g ()V spec/ErrI boot ()V itf
+  return
+.end
+== ErrJ a valid class of major 65, then itf in a class of major 51
+.class spec/ErrJ 65
+.method public static f (I)I
+  iload_0
+  invokestatic java/lang/Math abs (I)I itf
+  ireturn
+.end
+.class spec/ErrJ2 51
+.method public static g (I)I
+  iload_0
+  invokestatic java/lang/Math abs (I)I itf
+  ireturn
+.end

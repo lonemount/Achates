@@ -1,0 +1,453 @@
+{
+  "starting_head": "195872e00",
+  "source_commit": "40b498613",
+  "source_sha256": "8b845bc395145aaf3545b229b91c151c61c78646f8f94dfb255b31068e7b2a05",
+  "source_files": 173,
+  "source_unchanged": true,
+  "cores": "12-15",
+  "workers": 3,
+  "alone": true,
+  "round1_source": "9e308dad6",
+  "counts": {
+    "packages": 2192,
+    "accepted": 12622,
+    "theorems": 12571,
+    "failures": 0,
+    "memoized": 0
+  },
+  "outside_failures": [],
+  "runs": [
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "whole-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "env",
+        "TV_LAKE=/home/wenye/projects/codetrans/achates/wt/M12-T5d/docs/notes/m12-t5d-round2/timed-lake.sh",
+        "TV_CACHE=/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-r2/continuation/whole-cache",
+        "TV_OUT=/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-r2/continuation/whole-packages",
+        "TV_REPORTS=/home/wenye/projects/codetrans/achates/wt/M12-T5d/build/m12-t5d-r2/continuation/whole-reports",
+        "scripts/tv-build.sh",
+        "--fixtures",
+        "*"
+      ],
+      "started_utc": "2026-11-09T22:29:42.480985+00:00",
+      "exit": 0,
+      "wall_seconds": 19207.13273568405,
+      "cpu_seconds": 62033.799489000005,
+      "summary": "2192 packages / 12622 accepted / 12571 audited theorems / 0 failures / 0 memoized",
+      "log": {
+        "path": "build/m12-t5d-r2/whole-continuation.log",
+        "bytes": 458,
+        "sha256": "87ca1e5e8f7f3caeab218d5a84f76ce5cbcda5d21aaa05f80eb9b5ab301a3cf8"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "paired-costs-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "python3",
+        "docs/notes/m12-t5d-round2/paired-costs.py"
+      ],
+      "started_utc": "2026-11-10T03:52:48.000876+00:00",
+      "exit": 0,
+      "wall_seconds": 2304.9129154961556,
+      "cpu_seconds": 2973.675549,
+      "summary": "32/32 full package builds pass (two pairs, reversed source order, eight fixed packages)",
+      "log": {
+        "path": "build/m12-t5d-r2/paired-costs-continuation.log",
+        "bytes": 3981,
+        "sha256": "38ce516dd0384fe8ac901aed99706014699eee61d44a69b4c12a30b43744c564"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "profile-costs-plain-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "python3",
+        "docs/notes/m12-t5d-round2/profile-costs.py"
+      ],
+      "started_utc": "2026-11-10T04:37:54.224944+00:00",
+      "exit": 0,
+      "wall_seconds": 35.954998624976724,
+      "cpu_seconds": 38.603476,
+      "summary": "round1: full package profile passed; round2: full package profile passed",
+      "log": {
+        "path": "build/m12-t5d-r2/profile-costs-plain-continuation.log",
+        "bytes": 72,
+        "sha256": "1a3d4fb997ab06780b60f3b48fe87756e1a826a38f4090b2e4282500765eacd2"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "review-main-gate-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "bash",
+        "tests/fixtures/review/M12-T5d/run.sh",
+        "."
+      ],
+      "started_utc": "2026-11-10T04:38:36.072447+00:00",
+      "exit": 0,
+      "wall_seconds": 20.736254245974123,
+      "cpu_seconds": 24.073999999999998,
+      "summary": "M12-T5d: 0 failure(s)",
+      "log": {
+        "path": "build/m12-t5d-r2/review-main-gate-continuation.log",
+        "bytes": 3742,
+        "sha256": "15545aeff042a0e27adb0651b0bab7800201b0bc8dbab8f0263858dec1dcd411"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "review-main-deep-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "bash",
+        "tests/fixtures/review/M12-T5d/run.sh",
+        "--deep",
+        "."
+      ],
+      "started_utc": "2026-11-10T04:38:56.892082+00:00",
+      "exit": 0,
+      "wall_seconds": 591.1535834097303,
+      "cpu_seconds": 684.877147,
+      "summary": "M12-T5d: 0 failure(s)",
+      "log": {
+        "path": "build/m12-t5d-r2/review-main-deep-continuation.log",
+        "bytes": 18069,
+        "sha256": "3b1b196b9cf873ffeff2acbe792968a51b4c6f3e00022c91bc0d7e04be37f740"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "review-t4-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "bash",
+        "tests/fixtures/review/M12-T4/run.sh",
+        "."
+      ],
+      "started_utc": "2026-11-10T04:48:58.128990+00:00",
+      "exit": 0,
+      "wall_seconds": 38.12454253481701,
+      "cpu_seconds": 68.256024,
+      "summary": "M12-T4 review: 0 failure(s)",
+      "log": {
+        "path": "build/m12-t5d-r2/review-t4-continuation.log",
+        "bytes": 1608,
+        "sha256": "8828bb2a7d4af4f82250fa270e5d30e026b8016bd0e58827c3b8e3b9959891da"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "proofs-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "make",
+        "proofs"
+      ],
+      "started_utc": "2026-11-10T04:49:36.347936+00:00",
+      "exit": 0,
+      "wall_seconds": 31.042491073720157,
+      "cpu_seconds": 49.485144,
+      "summary": "proofs: ok",
+      "log": {
+        "path": "build/m12-t5d-r2/proofs-continuation.log",
+        "bytes": 98238,
+        "sha256": "7ae9c2edaf3e305ae4077fe626c90621aab7404a5e5e21dd32a865a0daa8c67d"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "t0-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "make",
+        "t0"
+      ],
+      "started_utc": "2026-11-10T04:50:27.583073+00:00",
+      "exit": 0,
+      "wall_seconds": 52.550020060967654,
+      "cpu_seconds": 60.579842,
+      "summary": "total ok wall=51.6 budget=60 limit=180.0 C=58.2 f=1.00 judged=58.2 Q=4/1 S=240.0",
+      "log": {
+        "path": "build/m12-t5d-r2/t0-continuation.log",
+        "bytes": 2578,
+        "sha256": "303e87f28d09035b6fc1e5f10ee4efbed6d47fdb348fd697cf40738572d927e9"
+      }
+    }
+  ],
+  "paired": [
+    {
+      "package": "javac/review/M2-T3b/Long",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 34.575578,
+          "current_seconds": 34.501365,
+          "delta": -0.0742130000000003
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 34.702709999999996,
+          "current_seconds": 34.605232,
+          "delta": -0.09747799999999529
+        }
+      ]
+    },
+    {
+      "package": "ecj/java/spec/LocalsWide",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 36.75048,
+          "current_seconds": 36.889462,
+          "delta": 0.1389819999999986
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 36.716747,
+          "current_seconds": 36.76792,
+          "delta": 0.05117299999999858
+        }
+      ]
+    },
+    {
+      "package": "ecj/java/ownership/OwnJdkCopyOfFresh",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 13.827241,
+          "current_seconds": 18.436825,
+          "delta": 4.609583999999998
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 13.870979,
+          "current_seconds": 18.400918,
+          "delta": 4.529939000000001
+        }
+      ]
+    },
+    {
+      "package": "ecj/java/ownership/OwnJdkConstPackage",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 15.340354,
+          "current_seconds": 19.375029,
+          "delta": 4.034675000000002
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 15.321007,
+          "current_seconds": 19.39878,
+          "delta": 4.077772999999999
+        }
+      ]
+    },
+    {
+      "package": "assembler/review/M2-T1e/CallOrder",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 58.279108,
+          "current_seconds": 58.342235,
+          "delta": 0.06312700000000149
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 58.149283,
+          "current_seconds": 59.385133,
+          "delta": 1.2358500000000063
+        }
+      ]
+    },
+    {
+      "package": "ecj/java/spec/CallChain",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 46.120129,
+          "current_seconds": 45.75989,
+          "delta": -0.360239
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 45.602082,
+          "current_seconds": 45.765355,
+          "delta": 0.16327299999999667
+        }
+      ]
+    },
+    {
+      "package": "document/java/document/DocStaticTypes",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 13.347925,
+          "current_seconds": 15.518419,
+          "delta": 2.1704939999999997
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 13.320165,
+          "current_seconds": 15.519223,
+          "delta": 2.199058000000001
+        }
+      ]
+    },
+    {
+      "package": "kotlinc/kotlin/tricky/KtDefaultArgs",
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_seconds": 65.382951,
+          "current_seconds": 58.459998,
+          "delta": -6.922953000000007
+        },
+        {
+          "rep": 1,
+          "baseline_seconds": 65.54817,
+          "current_seconds": 58.735817,
+          "delta": -6.812353000000002
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "build/m12-t5d-r2/continuation/whole-evidence.json",
+      "bytes": 3136022,
+      "sha256": "93ac5bc2ecfc8d999765e7831dfc1bcf8818cc85881453c5a8e8ceef31ab32d8"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/paired/records.json",
+      "bytes": 55040,
+      "sha256": "f2b916f3c9bf56b642601fa94b878025e41566cb6374f9f0b555b262452a19f5"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/paired/library-round1.log",
+      "bytes": 103806,
+      "sha256": "a6028e1dc9d2b993e94e291b4b6f1d9eaff602835e4541df15a3887d74954845"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/paired/profile-plain-round1.log",
+      "bytes": 2687,
+      "sha256": "86049a3a858e6e625b5069b3a1e5ccd1d38d3a369fca300fa7b6509cc23ddae0"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/paired/profile-plain-round2.log",
+      "bytes": 3234,
+      "sha256": "5f7022266aafa2e7d2da0d6c389002f53daebec939e4397132e029637a7a1609"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/whole-costs/methods.json",
+      "bytes": 3927694,
+      "sha256": "753e095adf88e97c4459cdf4accc250a35840344df3f02e14b3572daa88765d1"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/whole-costs/methods.tsv",
+      "bytes": 2666020,
+      "sha256": "a05098068ab5b5c49b7a80b99a494782578617658c8eb15d4cc5dd3a016b00f2"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/whole-costs/raw-increases.json",
+      "bytes": 1562578,
+      "sha256": "84c289ed8c156ebf3f98733f362c98abc46045af5597bf3f6c3a011a040e7c24"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/whole-costs/packages.json",
+      "bytes": 893526,
+      "sha256": "cbfb16ea2962e84818647cfbe54047ce0aca3944632bab8d93389b3f1fd86393"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/whole-costs/helpers.json",
+      "bytes": 3915,
+      "sha256": "ba559e655bc0883ed17227a4da78fc828e0ac6d8ff500036db5fba5543463e59"
+    },
+    {
+      "path": "build/m12-t5d-r2/continuation/whole-costs/increase-inspection.json",
+      "bytes": 5530388,
+      "sha256": "a56637e8645679c8fdc70d37a5aabf6032b23424037cf345b5df115c503a9aa2"
+    }
+  ],
+  "abandoned_trace_diagnostics": [
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "profile-costs-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "python3",
+        "docs/notes/m12-t5d-round2/profile-costs.py"
+      ],
+      "started_utc": "2026-11-10T04:31:46.270239+00:00",
+      "exit": 1,
+      "wall_seconds": 168.16315063089132,
+      "cpu_seconds": 183.268247,
+      "stopped_leaf_pid": 744278,
+      "diagnostic_options": [
+        "profiler true",
+        "trace.profiler true",
+        "trace.profiler.threshold 25",
+        "profiler.threshold 20",
+        "trace.Kernel true"
+      ],
+      "disposition": "detailed diagnostic tracing stopped deliberately while active; no acceptance test failure; no cost claim",
+      "log": {
+        "path": "build/m12-t5d-r2/profile-costs-continuation.log",
+        "bytes": 624,
+        "sha256": "d3fd2124df71950d2aa56502417ce62072448020e7347d660ab7fe553c7c7c2b"
+      }
+    },
+    {
+      "cpu_scope": "waited child processes; persistent Gradle daemon excluded",
+      "name": "profile-costs-light-continuation",
+      "command": [
+        "taskset",
+        "-c",
+        "12-15",
+        "python3",
+        "docs/notes/m12-t5d-round2/profile-costs.py"
+      ],
+      "started_utc": "2026-11-10T04:34:34.474884+00:00",
+      "exit": 1,
+      "wall_seconds": 199.69923547515646,
+      "cpu_seconds": 214.837522,
+      "stopped_leaf_pid": 744426,
+      "diagnostic_options": [
+        "profiler true",
+        "trace.profiler true",
+        "trace.profiler.threshold 25",
+        "profiler.threshold 20"
+      ],
+      "disposition": "detailed diagnostic tracing stopped deliberately while active; no acceptance test failure; no cost claim",
+      "log": {
+        "path": "build/m12-t5d-r2/profile-costs-light-continuation.log",
+        "bytes": 630,
+        "sha256": "9452e0af1e684e7de0332cd9aee7a61128724aab0112c16ceb46bc03ff06bc22"
+      }
+    }
+  ]
+}

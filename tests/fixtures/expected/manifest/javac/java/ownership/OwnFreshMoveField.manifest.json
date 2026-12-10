@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "40d21ebc417f686db6118442efe1c8d129714c48336613b4008619d347f78a72",
+  "methods": [
+    {
+      "id": "ownership.Box#<init>(II)V",
+      "lean": "ownership.Box.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveField#make(I)Lownership/Box;",
+      "lean": "ownership.OwnFreshMoveField.make",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Box#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveField#makeStore(Lownership/Cell;I)V",
+      "lean": "ownership.OwnFreshMoveField.makeStore",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["c"],
+      "returns": {"kind":"void","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Box#<init>(II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveField#reset(I)V",
+      "lean": "ownership.OwnFreshMoveField.reset",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnFreshMoveField#setNew(Lownership/Box;I)V",
+      "lean": "ownership.OwnFreshMoveField.setNew",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

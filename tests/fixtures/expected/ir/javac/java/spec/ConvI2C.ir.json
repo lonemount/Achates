@@ -1,0 +1,144 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ConvI2C#byteToChar(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"conv","op":"i2b","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":18}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#compoundAdd(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":21},
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"1"}}},"line":21},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":21}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#decZero()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"0"},"line":23},
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"1"}}},"line":23},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":23}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#fromLong(J)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"conv","op":"l2i","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":17}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#incMax()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"c","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"c","value":{"k":"const","type":"I","value":"65535"},"line":22},
+        {"k":"assign","local":"c","value":{"k":"conv","op":"i2c","arg":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"c"}},"right":{"k":"const","type":"I","value":"1"}}},"line":22},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"c"}},"line":22}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#minusOne()I",
+      "compiler": "javac",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"const","type":"I","value":"65535"},"line":20}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#shortToChar(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"conv","op":"i2s","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":19}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#sumNoNarrow(II)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"y","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"right":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"y"}}}},"line":24}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#toCharInt(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}},"line":15}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#toCharRet(I)C",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"C","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"toChar","arg":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":16}
+      ]
+    },
+    {
+      "id": "spec.ConvI2C#toLongFromChar(I)J",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"conv","op":"i2l","arg":{"k":"conv","op":"i2c","arg":{"k":"load","place":{"k":"local","name":"x"}}}},"line":25}
+      ]
+    }
+  ]
+}

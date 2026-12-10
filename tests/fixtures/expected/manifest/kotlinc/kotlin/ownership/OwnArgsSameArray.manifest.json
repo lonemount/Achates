@@ -1,0 +1,32 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d954221d57bfe9d41650f4be08900c083980e0b880c487d2c590b22d60d43cae",
+  "methods": [
+    {
+      "id": "ownership.OwnArgsSameArray#selfCopy(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":29}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsSameArrayKt#copy([I[II)V",
+      "lean": "ownership.OwnArgsSameArrayKt.copy",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsSameArrayKt#copySame([II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":38}
+      ]
+    }
+  ]
+}

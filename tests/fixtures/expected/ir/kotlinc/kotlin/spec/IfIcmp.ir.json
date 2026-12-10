@@ -1,0 +1,330 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.IfIcmpKt#clamp(III)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false},
+        {"name":"lo","type":"I","nullable":false,"unsigned":false},
+        {"name":"hi","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"lo"}}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"lo"}},"line":62}
+          ],
+          "else": [],
+          "line": 62
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"load","place":{"k":"local","name":"hi"}}},
+          "then": [
+            {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":64}
+          ],
+          "else": [],
+          "line": 63
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"hi"}},"line":63}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#cmp3(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":67}
+          ],
+          "else": [],
+          "line": 67
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":69}
+          ],
+          "else": [],
+          "line": 68
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":68}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#constLeft(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"const","type":"I","value":"7"},"right":{"k":"load","place":{"k":"local","name":"x"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":49}
+          ],
+          "else": [],
+          "line": 48
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":48}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#constRight(I)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"100000"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":43}
+          ],
+          "else": [],
+          "line": 43
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"-100000"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":45}
+          ],
+          "else": [],
+          "line": 44
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"-1"},"line":44}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#diffLess(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"0"},"line":40}
+          ],
+          "else": [],
+          "line": 39
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":39}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#eq(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":16}
+          ],
+          "else": [],
+          "line": 15
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":15}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#exprBoth(III)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false},
+        {"name":"c","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},"right":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"load","place":{"k":"local","name":"c"}}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"1"},"line":52}
+          ],
+          "else": [],
+          "line": 52
+        },
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpne","left":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"const","type":"I","value":"2"}},"right":{"k":"load","place":{"k":"local","name":"c"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"3"},"line":54}
+          ],
+          "else": [],
+          "line": 53
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"2"},"line":53}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#ge(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmplt","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":28}
+          ],
+          "else": [],
+          "line": 27
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":27}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#gt(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmple","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":32}
+          ],
+          "else": [],
+          "line": 31
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":31}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#le(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":36}
+          ],
+          "else": [],
+          "line": 35
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":35}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#lt(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":24}
+          ],
+          "else": [],
+          "line": 23
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":23}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#max(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"m","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"m","value":{"k":"load","place":{"k":"local","name":"a"}},"line":57},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpgt","left":{"k":"load","place":{"k":"local","name":"b"}},"right":{"k":"load","place":{"k":"local","name":"a"}}},
+          "then": [
+            {"k":"assign","local":"m","value":{"k":"load","place":{"k":"local","name":"b"}},"line":58}
+          ],
+          "else": [],
+          "line": 58
+        },
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"m"}},"line":59}
+      ]
+    },
+    {
+      "id": "spec.IfIcmpKt#ne(II)I",
+      "compiler": "kotlinc",
+      "params": [
+        {"name":"a","type":"I","nullable":false,"unsigned":false},
+        {"name":"b","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpeq","left":{"k":"load","place":{"k":"local","name":"a"}},"right":{"k":"load","place":{"k":"local","name":"b"}}},
+          "then": [
+            {"k":"return","value":{"k":"const","type":"I","value":"20"},"line":20}
+          ],
+          "else": [],
+          "line": 19
+        },
+        {"k":"return","value":{"k":"const","type":"I","value":"10"},"line":19}
+      ]
+    }
+  ]
+}

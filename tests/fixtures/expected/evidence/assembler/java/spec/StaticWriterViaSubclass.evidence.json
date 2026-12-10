@@ -1,0 +1,9 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "java/spec/StaticWriterViaSubclass.asm",
+  "compiler": "assembler",
+  "methods": [
+    {"id": "spec.StaticWriterViaSubclass#cleanAt(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "spec.StaticWriterViaSubclass#at(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["MUTABLE_STATIC"], "evidence": [{"kind": "static-read", "status": "pass", "detail": "SR1 (b): getstatic @0 spec/WswHolder.T:[I; writer spec/WswHolder#poke()V putstatic @3 spec/WswSub.T:[I; SR2: no putstatic"}]}
+  ]
+}

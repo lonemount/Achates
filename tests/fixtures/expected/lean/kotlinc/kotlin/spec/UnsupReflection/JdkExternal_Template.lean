@@ -1,0 +1,14 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Class#forName(Ljava/lang/String;)Ljava/lang/Class;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupReflectionKt#byName(Ljava/lang/String;)I at=7 line=21
+-- site: caller=spec.UnsupReflectionKt#literalName(I)I at=2 line=26
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Class#getName()Ljava/lang/String;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupReflectionKt#classNameOf([I)I at=10 line=31
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: java.lang.Object#getClass()Ljava/lang/Class;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.UnsupReflectionKt#classNameOf([I)I at=7 line=31
+-- model: user supplies receiver, types, reads and writes

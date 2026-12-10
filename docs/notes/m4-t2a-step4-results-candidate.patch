@@ -1,0 +1,1167 @@
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M2-T1a/Refusals.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M2-T1a/Refusals.evidence.json
+index 9cac2570..30645cc8 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M2-T1a/Refusals.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M2-T1a/Refusals.evidence.json
+@@ -7,7 +7,7 @@
+     {"id": "review.Refusals#innerIrreducible(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#lowestBlock(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#deadAfterGoto(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:iload"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#deadNotReported(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#deadNotReported(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:iload"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#deadSwitchArm(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:iconst_m1"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/AbsentRef.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/AbsentRef.evidence.json
+index ec7aff29..443a3663 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/AbsentRef.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/AbsentRef.evidence.json
+@@ -13,9 +13,9 @@
+     {"id": "review.AbsentRef#dupX2Absent(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#a()Lnowhere/A;", "UNKNOWN_EXTERNAL:nowhere.Gone#b()Lnowhere/B;", "UNKNOWN_EXTERNAL:nowhere.Gone#take4(Lnowhere/B;Lnowhere/A;ILnowhere/B;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.AbsentRef#absentUnderBranch(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:nowhere.Gone#a()Lnowhere/A;", "UNKNOWN_EXTERNAL:nowhere.Gone#useA(Lnowhere/A;)V", "UNSUPPORTED_INSN:invokestatic", "UNKNOWN_EXTERNAL:nowhere.Gone#useA(Lnowhere/A;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.AbsentRef#absentInCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:nowhere.Gone#make(I)Lnowhere/Thing;"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.AbsentRef#arrayThrough(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#ints(I)[I", "UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.AbsentRef#arrayJoin(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#ints(I)[I", "UNKNOWN_EXTERNAL:review.Helper#longs(I)[J", "UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.AbsentRef#arrayToCloneable(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#ints(I)[I", "UNKNOWN_EXTERNAL:review.Helper#clone(Ljava/lang/Cloneable;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.AbsentRef#arrayOfArrays(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#grid(I)[[I", "UNKNOWN_EXTERNAL:review.Helper#rows([Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.AbsentRef#arrayThrough(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.AbsentRef#arrayJoin(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.AbsentRef#arrayToCloneable(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#clone(Ljava/lang/Cloneable;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.AbsentRef#arrayOfArrays(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Helper#rows([Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Closure.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Closure.evidence.json
+index 59090c66..d5664147 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Closure.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Closure.evidence.json
+@@ -10,6 +10,6 @@
+     {"id": "review.Clo#callsF(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.CloB#f(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Clo#callsAbsent(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Nowhere#f(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Clo#callsCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.CloB#cyc1(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Clo#callsVoid(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.CloB#nothing()V"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.Clo#callsVoid(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/IrreducibleCaller.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/IrreducibleCaller.evidence.json
+index 0cf4a661..d530f6ef 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/IrreducibleCaller.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/IrreducibleCaller.evidence.json
+@@ -3,9 +3,9 @@
+   "fixture": "review/M2-T1e/IrreducibleCaller.asm",
+   "compiler": "assembler",
+   "methods": [
+-    {"id": "review.IrreducibleCaller#voidCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.IrreducibleCaller#nothing()V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.IrreducibleCaller#voidCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.IrreducibleCaller#jdkVoidCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:java.lang.System#gc()V"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.IrreducibleCaller#intCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:java.lang.Math#abs(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.IrreducibleCaller#deadAndVoid(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:iconst_0", "UNKNOWN_EXTERNAL:review.IrreducibleCaller#nothing()V"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.IrreducibleCaller#deadAndVoid(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:iconst_0"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Shape.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Shape.evidence.json
+index 1318a4d6..67cef192 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Shape.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M2-T1e/Shape.evidence.json
+@@ -4,20 +4,20 @@
+   "compiler": "assembler",
+   "methods": [
+     {"id": "review.Shape#emptyBlockThreads(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Shape#voidKeepsBlock(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#nothing()V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#voidKeepsBlock(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shape#doubleDropped(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#d()D"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shape#doubleHeld(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#d()D"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shape#doubleArg(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#d()D", "UNKNOWN_EXTERNAL:review.Shape#takeD(D)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#refDropped(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#r()[I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#refDropped(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shape#floatToFloat(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#f()F", "UNKNOWN_EXTERNAL:review.Shape#takeF(F)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#narrowResult(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#c(I)C"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#dup2x2OverRefs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#r()[I", "UNKNOWN_EXTERNAL:review.Shape#r()[I", "UNKNOWN_EXTERNAL:review.Shape#d()D"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#callBeforeCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shape#nothing()V", "IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#twoVoidCalls(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#nothing()V", "UNKNOWN_EXTERNAL:review.Shape#nothing()V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#boolParamCaller(ZI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#nothing()V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#narrowResult(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#dup2x2OverRefs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#d()D"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#callBeforeCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#twoVoidCalls(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#boolParamCaller(ZI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shape#iincKeepsBlock(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shape#intKeepsBlock(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#refAcrossBlocks(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shape#r()[I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shape#reducibleVoid(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shape#nothing()V"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.Shape#refAcrossBlocks(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shape#reducibleVoid(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M2-T2b/NopCallee.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M2-T2b/NopCallee.evidence.json
+index cdcb6fd7..e5fdd6f4 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M2-T2b/NopCallee.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M2-T2b/NopCallee.evidence.json
+@@ -8,6 +8,6 @@
+     {"id": "review.NopCallee#deadNopCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:nop"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.NopCallee#callsDeadNopCallee(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.NopCallee#deadNopCallee(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.NopCallee#voidCallee(I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.NopCallee#nopHeadedShape(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.NopCallee#voidCallee(I)V", "IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.NopCallee#nopHeadedShape(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Refusals.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Refusals.evidence.json
+index ff1f45e1..f1745b80 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Refusals.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Refusals.evidence.json
+@@ -11,17 +11,17 @@
+     {"id": "review.Refusals#multiClass(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:[[Ljava/lang/String;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#multiClassFewer(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS", "UNSUPPORTED_TYPE:[[Ljava/lang/String;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#ldcAlone(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#ldcBeforeCheckNotNull([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#ldcBeforeNop([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#ldcAtTarget([II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:ldc"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#ldcBeforeCheckNotNull([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#ldcBeforeNop([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#ldcAtTarget([II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#ldcOtherDescriptor([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)Z"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#ldcOtherOwner([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:review.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#checkNotNullTwoArgs([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#floatParam(F)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:F"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#floatArrayParam([[F)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:[[F"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#classArrayReturn(I)[Ljava/lang/Object;", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:[Ljava/lang/Object;"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#acmp([I[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:if_acmpeq"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#deadAfterReturn([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#acmp([I[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "review.Refusals#deadAfterReturn([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:nop"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#aastoreMismatch([[J[I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:aastore"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#aastoreDepth([[[I[I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:aastore"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#aastoreRow([[I[I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["ALIAS_STORE"], "evidence": [{"kind": "monitor", "status": "pass", "detail": "witness review.RefusalsDriver#run: 1 activation(s), checks [1]"}]},
+@@ -29,8 +29,8 @@
+     {"id": "review.Refusals#multiOne(I)[I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Refusals#multiThree(III)[[[J", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Refusals#paramNarrow(BSC)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Refusals#textEntry([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Refusals#checkNotNullBare([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Refusals#expressionValue([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
++    {"id": "review.Refusals#textEntry([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#checkNotNullBare([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#expressionValue([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Shapes.evidence.json b/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Shapes.evidence.json
+index bbef63b0..64b37abd 100644
+--- a/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Shapes.evidence.json
++++ b/tests/fixtures/expected/evidence/assembler/review/M3-T1c/Shapes.evidence.json
+@@ -3,17 +3,17 @@
+   "fixture": "review/M3-T1c/Shapes.asm",
+   "compiler": "assembler",
+   "methods": [
+-    {"id": "review.Shapes#arrayResultCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#arr(I)[I", "IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shapes#arrayResultCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shapes#intResultCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shapes#objectStoredCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;", "UNSUPPORTED_INSN:astore", "UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;", "UNSUPPORTED_INSN:pop"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shapes#objectStoredReducible(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shapes#floatPoppedCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#flt(I)F"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shapes#rowOfObjectsCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#rows(I)[Ljava/lang/String;"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shapes#nullArgCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#takes([I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shapes#arrayArgReducible([II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#takes([I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shapes#nullArgCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shapes#arrayArgReducible([II)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Shapes#doubleResultCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#dbl(I)D"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shapes#objectAtJoin(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#obj(I)Ljava/lang/Object;", "UNSUPPORTED_INSN:iinc", "UNSUPPORTED_INSN:iload"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Shapes#arrayStoredCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#arr(I)[I", "IRREDUCIBLE_CFG", "UNKNOWN_EXTERNAL:review.Shapes#arr(I)[I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Shapes#arrayStoredCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IRREDUCIBLE_CFG"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Shapes#floatPopBlockCycle(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Shapes#flt(I)F", "UNSUPPORTED_INSN:pop", "UNKNOWN_EXTERNAL:review.Shapes#flt(I)F", "UNSUPPORTED_INSN:pop"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/CallStatic.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/CallStatic.evidence.json
+index c239db5c..1f870b31 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/CallStatic.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/CallStatic.evidence.json
+@@ -17,6 +17,6 @@
+     {"id": "spec.CallStatic#isPos(I)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.CallStatic#callBool(II)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.CallStatic#pick(ZII)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "spec.CallStatic#callPick(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.CallStatic#callPick(II)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupClassLiteral.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupClassLiteral.evidence.json
+index 66a038f0..5031b3e5 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupClassLiteral.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupClassLiteral.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupClassLiteral.java",
+   "compiler": "ecj",
+   "methods": [
+-    {"id": "spec.UnsupClassLiteral#classHash(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupClassLiteral#classHashLong(J)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupClassLiteral#classHash(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "spec.UnsupClassLiteral#classHashLong(J)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupLambda.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupLambda.evidence.json
+index 4a477360..618e370e 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupLambda.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupLambda.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "java/spec/UnsupLambda.java",
+   "compiler": "ecj",
+   "methods": [
+-    {"id": "spec.UnsupLambda#addOne(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupLambda#capture(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupLambda#twoArgs(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupLambda#addOne(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupLambda#capture(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupLambda#twoArgs(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntBinaryOperator#applyAsInt(II)I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupMethodRef.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupMethodRef.evidence.json
+index 757ebe6c..938ad699 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupMethodRef.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupMethodRef.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupMethodRef.java",
+   "compiler": "ecj",
+   "methods": [
+-    {"id": "spec.UnsupMethodRef#viaAbs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupMethodRef#viaSum(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupMethodRef#viaAbs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupMethodRef#viaSum(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntBinaryOperator#applyAsInt(II)I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupStringConcat.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupStringConcat.evidence.json
+index 239d0eed..19232f13 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupStringConcat.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupStringConcat.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupStringConcat.java",
+   "compiler": "ecj",
+   "methods": [
+-    {"id": "spec.UnsupStringConcat#concatInt(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupStringConcat#concatLong(JI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupStringConcat#concatInt(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupStringConcat#concatLong(JI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryCatch.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryCatch.evidence.json
+index 51a5ff10..ac9ab975 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryCatch.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryCatch.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "java/spec/UnsupTryCatch.java",
+   "compiler": "ecj",
+   "methods": [
+-    {"id": "spec.UnsupTryCatch#safeDiv(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryCatch#safeRem(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryCatch#safeLongDiv(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryCatch#safeDiv(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#getMessage()Ljava/lang/String;", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryCatch#safeRem(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#getMessage()Ljava/lang/String;", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryCatch#safeLongDiv(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#getMessage()Ljava/lang/String;", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryFinally.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryFinally.evidence.json
+index 70118d3c..3884af1e 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryFinally.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryFinally.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "java/spec/UnsupTryFinally.java",
+   "compiler": "ecj",
+   "methods": [
+-    {"id": "spec.UnsupTryFinally#returnInTry(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryFinally#doubleInTry(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryFinally#longInTry(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryFinally#returnInTry(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryFinally#doubleInTry(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryFinally#longInTry(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryResources.evidence.json b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryResources.evidence.json
+index 1dd225ee..a168e085 100644
+--- a/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryResources.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/java/spec/UnsupTryResources.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupTryResources.java",
+   "compiler": "ecj",
+   "methods": [
+-    {"id": "spec.UnsupTryResources#useResource(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:new", "UNSUPPORTED_INSN:invokespecial", "UNSUPPORTED_INSN:invokevirtual", "EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:athrow", "UNSUPPORTED_INSN:if_acmpeq", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryResources#useResourceLocal(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:new", "UNSUPPORTED_INSN:invokespecial", "UNSUPPORTED_INSN:invokevirtual", "EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:athrow", "UNSUPPORTED_INSN:if_acmpeq", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryResources#useResource(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#addSuppressed(Ljava/lang/Throwable;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryResources#useResourceLocal(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#addSuppressed(Ljava/lang/Throwable;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Calls.evidence.json b/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Calls.evidence.json
+index 5f410dbe..def2f802 100644
+--- a/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Calls.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Calls.evidence.json
+@@ -9,10 +9,10 @@
+     {"id": "review.Calls#flag(Z)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Calls#plain(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Calls#caller5([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Calls#caller1([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#fill([II)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller2(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#mk(I)[I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller3(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#byteArg(B)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller4(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller6([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#caller5([I)I"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.Calls#caller1([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller2(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller3(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller4(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller6([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Refusals.evidence.json b/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Refusals.evidence.json
+index c998582b..59cf3b5f 100644
+--- a/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Refusals.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/review/M3-T1a/Refusals.evidence.json
+@@ -9,8 +9,8 @@
+     {"id": "review.Refusals#floats(I)[F", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:[F", "FLOAT:newarray"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#dblMulti(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#fewer(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#ident([I[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:if_acmpne"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#cast(Ljava/lang/Object;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Ljava/lang/Object;", "UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#ident([I[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "review.Refusals#cast(Ljava/lang/Object;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Ljava/lang/Object;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#strRow([Ljava/lang/String;I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:[Ljava/lang/String;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#upcastSelf([[I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:aastore"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#identNull([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+diff --git a/tests/fixtures/expected/evidence/ecj/review/M3-T1c/Deferred.evidence.json b/tests/fixtures/expected/evidence/ecj/review/M3-T1c/Deferred.evidence.json
+index 71a9b644..5ca064cc 100644
+--- a/tests/fixtures/expected/evidence/ecj/review/M3-T1c/Deferred.evidence.json
++++ b/tests/fixtures/expected/evidence/ecj/review/M3-T1c/Deferred.evidence.json
+@@ -14,7 +14,7 @@
+     {"id": "review.Deferred#retShort(I)S", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#boolOk(Z)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#retBool(I)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Deferred#callsBoolOk(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Deferred#callsBoolOk(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#longOnly(J)J", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#nullLocal(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#callsNullLocal(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+@@ -22,8 +22,8 @@
+     {"id": "review.Deferred#v()V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#viaTwo(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#callsViaTwo(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Deferred#callsArr(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Deferred#arr(I)[I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Deferred#callsV(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Deferred#v()V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Deferred#callsRetShort(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Deferred#retShort(I)S"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.Deferred#callsArr(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Deferred#callsV(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Deferred#callsRetShort(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/pitfall/PitNullFirst.evidence.json b/tests/fixtures/expected/evidence/javac/java/pitfall/PitNullFirst.evidence.json
+index 41e3f49e..58f33818 100644
+--- a/tests/fixtures/expected/evidence/javac/java/pitfall/PitNullFirst.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/pitfall/PitNullFirst.evidence.json
+@@ -3,6 +3,6 @@
+   "fixture": "java/pitfall/PitNullFirst.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "pitfall.PitNullFirst#nullFirst([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:if_acmpne"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "pitfall.PitNullFirst#nullFirst([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/CallStatic.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/CallStatic.evidence.json
+index 5f7d3768..b6176553 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/CallStatic.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/CallStatic.evidence.json
+@@ -17,6 +17,6 @@
+     {"id": "spec.CallStatic#isPos(I)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.CallStatic#callBool(II)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.CallStatic#pick(ZII)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "spec.CallStatic#callPick(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.CallStatic#callPick(II)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/UnsupClassLiteral.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/UnsupClassLiteral.evidence.json
+index c588fb7f..6e7c6ff2 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/UnsupClassLiteral.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/UnsupClassLiteral.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupClassLiteral.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "spec.UnsupClassLiteral#classHash(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupClassLiteral#classHashLong(J)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupClassLiteral#classHash(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "spec.UnsupClassLiteral#classHashLong(J)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/UnsupLambda.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/UnsupLambda.evidence.json
+index cd9cd599..76063ed9 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/UnsupLambda.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/UnsupLambda.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "java/spec/UnsupLambda.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "spec.UnsupLambda#addOne(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupLambda#capture(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupLambda#twoArgs(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupLambda#addOne(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupLambda#capture(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupLambda#twoArgs(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntBinaryOperator#applyAsInt(II)I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/UnsupMethodRef.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/UnsupMethodRef.evidence.json
+index 5138aa0b..6489e322 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/UnsupMethodRef.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/UnsupMethodRef.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupMethodRef.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "spec.UnsupMethodRef#viaAbs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupMethodRef#viaSum(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupMethodRef#viaAbs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupMethodRef#viaSum(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntBinaryOperator#applyAsInt(II)I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/UnsupStringConcat.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/UnsupStringConcat.evidence.json
+index e2edd1f6..771246c1 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/UnsupStringConcat.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/UnsupStringConcat.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupStringConcat.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "spec.UnsupStringConcat#concatInt(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupStringConcat#concatLong(JI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupStringConcat#concatInt(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupStringConcat#concatLong(JI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryCatch.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryCatch.evidence.json
+index 47d2f528..98ae5632 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryCatch.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryCatch.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "java/spec/UnsupTryCatch.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "spec.UnsupTryCatch#safeDiv(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryCatch#safeRem(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryCatch#safeLongDiv(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryCatch#safeDiv(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#getMessage()Ljava/lang/String;", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryCatch#safeRem(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#getMessage()Ljava/lang/String;", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryCatch#safeLongDiv(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#getMessage()Ljava/lang/String;", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryFinally.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryFinally.evidence.json
+index 8b844865..7bc0ee16 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryFinally.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryFinally.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "java/spec/UnsupTryFinally.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "spec.UnsupTryFinally#returnInTry(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryFinally#doubleInTry(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryFinally#longInTry(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryFinally#returnInTry(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryFinally#doubleInTry(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryFinally#longInTry(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryResources.evidence.json b/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryResources.evidence.json
+index 13c3b937..c703be6d 100644
+--- a/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryResources.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/java/spec/UnsupTryResources.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "java/spec/UnsupTryResources.java",
+   "compiler": "javac",
+   "methods": [
+-    {"id": "spec.UnsupTryResources#useResource(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:new", "UNSUPPORTED_INSN:invokespecial", "UNSUPPORTED_INSN:invokevirtual", "EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryResources#useResourceLocal(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:new", "UNSUPPORTED_INSN:invokespecial", "UNSUPPORTED_INSN:invokevirtual", "EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:invokevirtual", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryResources#useResource(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#addSuppressed(Ljava/lang/Throwable;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryResources#useResourceLocal(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNKNOWN_EXTERNAL:java.lang.Throwable#addSuppressed(Ljava/lang/Throwable;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/review/M1-S1/Mixed.evidence.json b/tests/fixtures/expected/evidence/javac/review/M1-S1/Mixed.evidence.json
+index fa50d9a2..9f27de9b 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M1-S1/Mixed.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M1-S1/Mixed.evidence.json
+@@ -6,6 +6,6 @@
+     {"id": "review.Mixed#add(II)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Mixed#scaled(JI)J", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Mixed#viaHelper(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Mixed#inst(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Lreview/Mixed;"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.Mixed#inst(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pending", "detail": "an instance method: the differential compares static methods (M4)"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/review/M1-T1a/Refuse.evidence.json b/tests/fixtures/expected/evidence/javac/review/M1-T1a/Refuse.evidence.json
+index 2f754750..d9c2eb7e 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M1-T1a/Refuse.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M1-T1a/Refuse.evidence.json
+@@ -6,7 +6,7 @@
+     {"id": "review.Refuse#arrays([I[I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Refuse#fl(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:i2f", "FLOAT:fstore", "FLOAT:fload", "FLOAT:f2i"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refuse#floats(FF)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:F"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refuse#inst(Lreview/Refuse;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Lreview/Refuse;"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refuse#inst(Lreview/Refuse;)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pending", "detail": "an instance method: the differential compares static methods (M4)"}]},
+     {"id": "review.Refuse#mixedRefuse([I)D", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:D", "FLOAT:dconst_0", "FLOAT:dreturn"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refuse#nb(Z)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Refuse#str(I)Ljava/lang/String;", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Ljava/lang/String;", "INVOKEDYNAMIC"], "evidence": [{"kind": "none", "status": "pass"}]},
+diff --git a/tests/fixtures/expected/evidence/javac/review/M2-T1a/Calls2.evidence.json b/tests/fixtures/expected/evidence/javac/review/M2-T1a/Calls2.evidence.json
+index 14d90662..b1f5c9e7 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M2-T1a/Calls2.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M2-T1a/Calls2.evidence.json
+@@ -20,8 +20,8 @@
+     {"id": "review.Calls2#coparity(I)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Calls2#viaJdk(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.Math#max(II)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Calls2#viaVia(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls2#viaJdk(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls2#useZ(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls2#zArgJdk(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.Boolean#hashCode(Z)I", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Calls2#useZ(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls2#zArgJdk(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.Boolean#hashCode(Z)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Calls2#fl(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:i2f", "FLOAT:ldc", "FLOAT:fmul", "FLOAT:f2i"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Calls2#callsFloat(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls2#fl(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Calls2#cyc1(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls2#cyc2(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+diff --git a/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefArgument.evidence.json b/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefArgument.evidence.json
+index a10cfc85..a2a9d40b 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefArgument.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefArgument.evidence.json
+@@ -4,9 +4,9 @@
+   "compiler": "javac",
+   "methods": [
+     {"id": "review.RefArgument#plain(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.RefArgument#toObject(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefArgument#make(I)Lreview/RefArgument$Thing;", "UNKNOWN_EXTERNAL:review.RefArgument#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.RefArgument#subToBase(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefArgument#makeSub(I)Lreview/RefArgument$Sub;", "UNKNOWN_EXTERNAL:review.RefArgument#useBase(Lreview/RefArgument$Base;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.RefArgument#exactType(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefArgument#make(I)Lreview/RefArgument$Thing;", "UNKNOWN_EXTERNAL:review.RefArgument#useThing(Lreview/RefArgument$Thing;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.RefArgument#toObject(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefArgument#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.RefArgument#subToBase(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Lreview/RefArgument$Sub;", "UNSUPPORTED_TYPE:Lreview/RefArgument$Base;"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.RefArgument#exactType(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefArgument#make(I)Lreview/RefArgument$Thing;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.RefArgument#jdkToObject(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.Integer#valueOf(I)Ljava/lang/Integer;", "UNKNOWN_EXTERNAL:review.RefArgument#use(Ljava/lang/Object;)V"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefJoin.evidence.json b/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefJoin.evidence.json
+index 966c1b74..7152b69b 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefJoin.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M2-T1e/RefJoin.evidence.json
+@@ -4,9 +4,9 @@
+   "compiler": "javac",
+   "methods": [
+     {"id": "review.RefJoin#plain(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.RefJoin#joinTwo(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefJoin#make(I)Lreview/RefJoin$Thing;", "UNKNOWN_EXTERNAL:review.RefJoin#makeOther(I)Lreview/RefJoin$Other;", "UNKNOWN_EXTERNAL:review.RefJoin#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.RefJoin#joinJdk(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefJoin#make(I)Lreview/RefJoin$Thing;", "UNKNOWN_EXTERNAL:java.lang.String#valueOf(I)Ljava/lang/String;", "UNKNOWN_EXTERNAL:review.RefJoin#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.RefJoin#joinSame(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefJoin#make(I)Lreview/RefJoin$Thing;", "UNKNOWN_EXTERNAL:review.RefJoin#make(I)Lreview/RefJoin$Thing;", "UNKNOWN_EXTERNAL:review.RefJoin#useThing(Lreview/RefJoin$Thing;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.RefJoin#joinTwo(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.RefJoin#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.RefJoin#joinJdk(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.String#valueOf(I)Ljava/lang/String;", "UNKNOWN_EXTERNAL:review.RefJoin#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.RefJoin#joinSame(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["AMBIGUOUS_PATH"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.RefJoin#joinJdkOnly(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:java.lang.Integer#valueOf(I)Ljava/lang/Integer;", "UNKNOWN_EXTERNAL:java.lang.String#valueOf(I)Ljava/lang/String;", "UNKNOWN_EXTERNAL:review.RefJoin#use(Ljava/lang/Object;)V", "UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/review/M3-T1a/Calls.evidence.json b/tests/fixtures/expected/evidence/javac/review/M3-T1a/Calls.evidence.json
+index 845939b0..0c4371f3 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M3-T1a/Calls.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M3-T1a/Calls.evidence.json
+@@ -9,10 +9,10 @@
+     {"id": "review.Calls#flag(Z)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Calls#plain(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Calls#caller5([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Calls#caller1([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#fill([II)V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller2(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#mk(I)[I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller3(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#byteArg(B)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller4(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Calls#caller6([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Calls#caller5([I)I"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.Calls#caller1([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller2(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller3(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller4(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Calls#caller6([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/javac/review/M3-T1a/Refusals.evidence.json b/tests/fixtures/expected/evidence/javac/review/M3-T1a/Refusals.evidence.json
+index d8ef92ec..d1a2db1b 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M3-T1a/Refusals.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M3-T1a/Refusals.evidence.json
+@@ -9,8 +9,8 @@
+     {"id": "review.Refusals#floats(I)[F", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["FLOAT:[F", "FLOAT:newarray"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#dblMulti(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#fewer(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#ident([I[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:if_acmpne"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Refusals#cast(Ljava/lang/Object;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Ljava/lang/Object;", "UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Refusals#ident([I[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "review.Refusals#cast(Ljava/lang/Object;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:Ljava/lang/Object;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#strRow([Ljava/lang/String;I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:[Ljava/lang/String;"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#upcastSelf([[I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:aastore"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.Refusals#identNull([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+diff --git a/tests/fixtures/expected/evidence/javac/review/M3-T1c/Deferred.evidence.json b/tests/fixtures/expected/evidence/javac/review/M3-T1c/Deferred.evidence.json
+index decead66..98def42a 100644
+--- a/tests/fixtures/expected/evidence/javac/review/M3-T1c/Deferred.evidence.json
++++ b/tests/fixtures/expected/evidence/javac/review/M3-T1c/Deferred.evidence.json
+@@ -14,7 +14,7 @@
+     {"id": "review.Deferred#retShort(I)S", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#boolOk(Z)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#retBool(I)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Deferred#callsBoolOk(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.Deferred#callsBoolOk(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#longOnly(J)J", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#nullLocal(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#callsNullLocal(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+@@ -22,8 +22,8 @@
+     {"id": "review.Deferred#v()V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#viaTwo(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.Deferred#callsViaTwo(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "review.Deferred#callsArr(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Deferred#arr(I)[I"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Deferred#callsV(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Deferred#v()V"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.Deferred#callsRetShort(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.Deferred#retShort(I)S"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "review.Deferred#callsArr(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Deferred#callsV(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "review.Deferred#callsRetShort(I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrLength.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrLength.evidence.json
+index 8392b791..450d499e 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrLength.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrLength.evidence.json
+@@ -14,6 +14,6 @@
+     {"id": "spec.ArrLengthKt#isEmpty([I)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.ArrLengthKt#lenAfterWrite([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.ArrLengthKt#lenSum([I[J[B)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "spec.ArrLengthKt#lenRows([[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.ArrLengthKt#lenRows([[I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrNested.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrNested.evidence.json
+index 952645f5..581fbd28 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrNested.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/ArrNested.evidence.json
+@@ -13,8 +13,8 @@
+     {"id": "spec.ArrNestedKt#setFirst([[III)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.ArrNestedKt#replaceRow([[III)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.ArrNestedKt#moveThenWrite([[II)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "spec.ArrNestedKt#rows([[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.ArrNestedKt#sumAll([[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.ArrNestedKt#fillAll([[II)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.ArrNestedKt#rows([[I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "spec.ArrNestedKt#sumAll([[I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "spec.ArrNestedKt#fillAll([[II)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/CallStatic.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/CallStatic.evidence.json
+index 0cb304de..b8ee905f 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/CallStatic.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/CallStatic.evidence.json
+@@ -17,6 +17,6 @@
+     {"id": "spec.CallStaticKt#isPos(I)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.CallStaticKt#callBool(II)Z", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "spec.CallStaticKt#pick(ZII)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "spec.CallStaticKt#callPick(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:invokestatic"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.CallStaticKt#callPick(II)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupClassLiteral.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupClassLiteral.evidence.json
+index 36a50070..e9582066 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupClassLiteral.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupClassLiteral.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "kotlin/spec/UnsupClassLiteral.kt",
+   "compiler": "kotlinc",
+   "methods": [
+-    {"id": "spec.UnsupClassLiteralKt#classHash(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupClassLiteralKt#classHashLong(J)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupClassLiteralKt#classHash(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "spec.UnsupClassLiteralKt#classHashLong(J)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:ldc", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupLambda.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupLambda.evidence.json
+index 5c5c1a4d..43025775 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupLambda.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupLambda.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "kotlin/spec/UnsupLambda.kt",
+   "compiler": "kotlinc",
+   "methods": [
+-    {"id": "spec.UnsupLambdaKt#addOne(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupLambdaKt#capture(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupLambdaKt#twoArgs(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupLambdaKt#addOne(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupLambdaKt#capture(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupLambdaKt#twoArgs(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntBinaryOperator#applyAsInt(II)I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupMethodRef.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupMethodRef.evidence.json
+index b70ac0a1..41722eaa 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupMethodRef.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupMethodRef.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "kotlin/spec/UnsupMethodRef.kt",
+   "compiler": "kotlinc",
+   "methods": [
+-    {"id": "spec.UnsupMethodRefKt#viaAbs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupMethodRefKt#viaSum(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokeinterface"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupMethodRefKt#viaAbs(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntUnaryOperator#applyAsInt(I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupMethodRefKt#viaSum(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.util.function.IntBinaryOperator#applyAsInt(II)I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupStringConcat.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupStringConcat.evidence.json
+index 4b95c286..a39f0628 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupStringConcat.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupStringConcat.evidence.json
+@@ -3,7 +3,7 @@
+   "fixture": "kotlin/spec/UnsupStringConcat.kt",
+   "compiler": "kotlinc",
+   "methods": [
+-    {"id": "spec.UnsupStringConcatKt#concatInt(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupStringConcatKt#concatLong(JI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupStringConcatKt#concatInt(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupStringConcatKt#concatLong(JI)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["INVOKEDYNAMIC", "UNKNOWN_EXTERNAL:java.lang.String#length()I"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryCatch.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryCatch.evidence.json
+index 6502b1ff..5233b67b 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryCatch.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryCatch.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "kotlin/spec/UnsupTryCatch.kt",
+   "compiler": "kotlinc",
+   "methods": [
+-    {"id": "spec.UnsupTryCatchKt#safeDiv(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryCatchKt#safeRem(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryCatchKt#safeLongDiv(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:invokevirtual"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryCatchKt#safeDiv(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "spec.UnsupTryCatchKt#safeRem(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]},
++    {"id": "spec.UnsupTryCatchKt#safeLongDiv(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "IDENTITY"], "evidence": [{"kind": "shared-vs-copied", "status": "pending", "detail": "checked by M4-T6"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryFinally.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryFinally.evidence.json
+index b5d76f8d..b0ac9e0a 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryFinally.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/spec/UnsupTryFinally.evidence.json
+@@ -3,8 +3,8 @@
+   "fixture": "kotlin/spec/UnsupTryFinally.kt",
+   "compiler": "kotlinc",
+   "methods": [
+-    {"id": "spec.UnsupTryFinallyKt#returnInTry(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryFinallyKt#doubleInTry(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "spec.UnsupTryFinallyKt#longInTry(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER", "UNSUPPORTED_INSN:athrow"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "spec.UnsupTryFinallyKt#returnInTry(II)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryFinallyKt#doubleInTry(I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "spec.UnsupTryFinallyKt#longInTry(JJ)J", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["EXCEPTION_HANDLER"], "evidence": [{"kind": "none", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrEnhancedFor.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrEnhancedFor.evidence.json
+index f835ae10..ffa2aaad 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrEnhancedFor.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrEnhancedFor.evidence.json
+@@ -16,8 +16,8 @@
+     {"id": "tricky.ArrEnhancedForKt#sumNonNegative([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "tricky.ArrEnhancedForKt#noWrite([I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "tricky.ArrEnhancedForKt#dot([I[I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "tricky.ArrEnhancedForKt#sumRows([[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "tricky.ArrEnhancedForKt#countEmptyRows([[I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "tricky.ArrEnhancedForKt#zeroFirst([[I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "tricky.ArrEnhancedForKt#sumRows([[I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "tricky.ArrEnhancedForKt#countEmptyRows([[I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
++    {"id": "tricky.ArrEnhancedForKt#zeroFirst([[I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrPrefixSum.evidence.json b/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrPrefixSum.evidence.json
+index 79cb1b48..9075b99b 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrPrefixSum.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/kotlin/tricky/ArrPrefixSum.evidence.json
+@@ -12,6 +12,6 @@
+     {"id": "tricky.ArrPrefixSumKt#difference([I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "tricky.ArrPrefixSumKt#prefixExclusive([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "tricky.ArrPrefixSumKt#prefixInto([I[J)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+-    {"id": "tricky.ArrPrefixSumKt#prefixRows([[I)V", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_INSN:checkcast"], "evidence": [{"kind": "none", "status": "pass"}]}
++    {"id": "tricky.ArrPrefixSumKt#prefixRows([[I)V", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]}
+   ]
+ }
+diff --git a/tests/fixtures/expected/evidence/kotlinc/review/M3-T1a/Intrinsics.evidence.json b/tests/fixtures/expected/evidence/kotlinc/review/M3-T1a/Intrinsics.evidence.json
+index 1b2ebc95..d8eff424 100644
+--- a/tests/fixtures/expected/evidence/kotlinc/review/M3-T1a/Intrinsics.evidence.json
++++ b/tests/fixtures/expected/evidence/kotlinc/review/M3-T1a/Intrinsics.evidence.json
+@@ -27,7 +27,7 @@
+     {"id": "review.IntrinsicsKt#byteParam(B[B)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.IntrinsicsKt#priv([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.IntrinsicsKt#box([Ljava/lang/Integer;)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNSUPPORTED_TYPE:[Ljava/lang/Integer;"], "evidence": [{"kind": "none", "status": "pass"}]},
+-    {"id": "review.IntrinsicsKt#callPriv([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:review.IntrinsicsKt#priv([I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
++    {"id": "review.IntrinsicsKt#callPriv([I)I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+     {"id": "review.IntrinsicsKt#grid(I)[[I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.IntrinsicsKt#last([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:kotlin.collections.ArraysKt#getLastIndex([I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+     {"id": "review.IntrinsicsKt#sumExt([I)I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["UNKNOWN_EXTERNAL:kotlin.collections.ArraysKt#sum([I)I"], "evidence": [{"kind": "none", "status": "pass"}]},
+diff --git a/tests/fixtures/expected/ir/assembler/review/M3-T1c/Refusals.ir.json b/tests/fixtures/expected/ir/assembler/review/M3-T1c/Refusals.ir.json
+index 13e960d4..3f5ebce3 100644
+--- a/tests/fixtures/expected/ir/assembler/review/M3-T1c/Refusals.ir.json
++++ b/tests/fixtures/expected/ir/assembler/review/M3-T1c/Refusals.ir.json
+@@ -1,6 +1,29 @@
+ {
+   "schema": "achates-ir/0.1",
+   "methods": [
++    {
++      "id": "kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V",
++      "compiler": "assembler",
++      "refused": [
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
++      ]
++    },
++    {
++      "id": "kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V",
++      "compiler": "assembler",
++      "refused": [
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"}
++      ]
++    },
++    {
++      "id": "kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
++      "compiler": "assembler",
++      "refused": [
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"}
++      ]
++    },
+     {
+       "id": "review.Refusals#aastoreCube([[[J[[J)V",
+       "compiler": "assembler",
+@@ -64,15 +87,8 @@
+     {
+       "id": "review.Refusals#checkNotNullBare([I)I",
+       "compiler": "assembler",
+-      "params": [
+-        {"name":"p0","type":"[I","nullable":false,"unsigned":false}
+-      ],
+-      "ret": {"type":"I","nullable":false,"unsigned":false},
+-      "locals": [],
+-      "body": [
+-        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+-        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+-        {"k":"return","value":{"k":"alen","array":{"k":"local","name":"p0"}}}
++      "refused": [
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V","at":2}
+       ]
+     },
+     {
+@@ -100,15 +116,9 @@
+     {
+       "id": "review.Refusals#expressionValue([I)I",
+       "compiler": "assembler",
+-      "params": [
+-        {"name":"p0","type":"[I","nullable":false,"unsigned":false}
+-      ],
+-      "ret": {"type":"I","nullable":false,"unsigned":false},
+-      "locals": [],
+-      "body": [
+-        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+-        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+-        {"k":"return","value":{"k":"alen","array":{"k":"local","name":"p0"}}}
++      "refused": [
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":2},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V","at":4}
+       ]
+     },
+     {
+@@ -137,21 +147,24 @@
+       "compiler": "assembler",
+       "refused": [
+         {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1},
+-        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":8}
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":8},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V","at":10}
+       ]
+     },
+     {
+       "id": "review.Refusals#ldcBeforeCheckNotNull([I)I",
+       "compiler": "assembler",
+       "refused": [
+-        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":0}
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":0},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V","at":2}
+       ]
+     },
+     {
+       "id": "review.Refusals#ldcBeforeNop([I)I",
+       "compiler": "assembler",
+       "refused": [
+-        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1}
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V","at":4}
+       ]
+     },
+     {
+@@ -274,15 +287,9 @@
+     {
+       "id": "review.Refusals#textEntry([I)I",
+       "compiler": "assembler",
+-      "params": [
+-        {"name":"p0","type":"[I","nullable":false,"unsigned":false}
+-      ],
+-      "ret": {"type":"I","nullable":false,"unsigned":false},
+-      "locals": [],
+-      "body": [
+-        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+-        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+-        {"k":"return","value":{"k":"alen","array":{"k":"local","name":"p0"}}}
++      "refused": [
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V","at":3}
+       ]
+     }
+   ]
+diff --git a/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Bridge.lean b/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Bridge.lean
+index a8c09de3..e1ba1b9f 100644
+--- a/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Bridge.lean
++++ b/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Bridge.lean
+@@ -3,14 +3,6 @@ import Funs
+ 
+ -- Generated by `achates lean` from IR achates-ir/0.1 (docs/naming.md). Do not edit.
+ 
+--- review.Refusals#checkNotNullBare([I)I: one input line to one output line.
+-def review.Refusals.checkNotNullBare.«#call» : _root_.Bridge.Entry :=
+-  fun «#l» => _root_.Bridge.respondOn [(_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)] (_root_.Option.some _root_.Bridge.Ty.int) [] (fun («#a» : _root_.Bridge.Args [(_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)]) => _root_.review.Refusals.checkNotNullBare «#a».1) «#l»
+-
+--- review.Refusals#expressionValue([I)I: one input line to one output line.
+-def review.Refusals.expressionValue.«#call» : _root_.Bridge.Entry :=
+-  fun «#l» => _root_.Bridge.respondOn [(_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)] (_root_.Option.some _root_.Bridge.Ty.int) [] (fun («#a» : _root_.Bridge.Args [(_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)]) => _root_.review.Refusals.expressionValue «#a».1) «#l»
+-
+ -- review.Refusals#multiOne(I)[I: one input line to one output line.
+ def review.Refusals.multiOne.«#call» : _root_.Bridge.Entry :=
+   fun «#l» => _root_.Bridge.respondOn [_root_.Bridge.Ty.int] (_root_.Option.some (_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)) [] (fun («#a» : _root_.Bridge.Args [_root_.Bridge.Ty.int]) => _root_.review.Refusals.multiOne «#a».1) «#l»
+@@ -22,7 +14,3 @@ def review.Refusals.multiThree.«#call» : _root_.Bridge.Entry :=
+ -- review.Refusals#paramNarrow(BSC)I: one input line to one output line.
+ def review.Refusals.paramNarrow.«#call» : _root_.Bridge.Entry :=
+   fun «#l» => _root_.Bridge.respondOn [_root_.Bridge.Ty.byte, _root_.Bridge.Ty.short, _root_.Bridge.Ty.char] (_root_.Option.some _root_.Bridge.Ty.int) [] (fun («#a» : _root_.Bridge.Args [_root_.Bridge.Ty.byte, _root_.Bridge.Ty.short, _root_.Bridge.Ty.char]) => _root_.review.Refusals.paramNarrow «#a».1 «#a».2.1 «#a».2.2.1) «#l»
+-
+--- review.Refusals#textEntry([I)I: one input line to one output line.
+-def review.Refusals.textEntry.«#call» : _root_.Bridge.Entry :=
+-  fun «#l» => _root_.Bridge.respondOn [(_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)] (_root_.Option.some _root_.Bridge.Ty.int) [] (fun («#a» : _root_.Bridge.Args [(_root_.Bridge.Ty.arr _root_.Bridge.Ty.int)]) => _root_.review.Refusals.textEntry «#a».1) «#l»
+diff --git a/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Funs.lean b/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Funs.lean
+index eb635bcb..f7b36381 100644
+--- a/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Funs.lean
++++ b/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Funs.lean
+@@ -4,19 +4,24 @@ import Consts
+ 
+ -- Generated by `achates lean` from IR achates-ir/0.1 (docs/naming.md). Do not edit.
+ -- No model, refused by the lifter (docs/ir-spec.md section 7):
++--   kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V: UNSUPPORTED_TYPE:Ljava/lang/Object;;
++--   kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V: UNSUPPORTED_TYPE:Ljava/lang/Object;; UNSUPPORTED_TYPE:Ljava/lang/String;;
++--   kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V: UNSUPPORTED_TYPE:Ljava/lang/Object;; UNSUPPORTED_TYPE:Ljava/lang/String;;
+ --   review.Refusals#aastoreDepth([[[I[I)V: UNSUPPORTED_INSN:aastore at 3;
+ --   review.Refusals#aastoreMismatch([[J[I)V: UNSUPPORTED_INSN:aastore at 3;
+ --   review.Refusals#acmp([I[I)I: IDENTITY at 2;
+ --   review.Refusals#anew(I)I: NULL_ELEMENTS at 1;
++--   review.Refusals#checkNotNullBare([I)I: UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V at 2;
+ --   review.Refusals#checkNotNullTwoArgs([I)I: UNSUPPORTED_INSN:ldc at 1; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V at 3;
+ --   review.Refusals#classArrayReturn(I)[Ljava/lang/Object;: UNSUPPORTED_TYPE:[Ljava/lang/Object;;
+ --   review.Refusals#deadAfterReturn([I)I: UNSUPPORTED_INSN:nop at 3;
++--   review.Refusals#expressionValue([I)I: UNSUPPORTED_INSN:ldc at 2; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V at 4;
+ --   review.Refusals#floatArrayParam([[F)I: FLOAT:[[F;
+ --   review.Refusals#floatParam(F)I: FLOAT:F;
+ --   review.Refusals#ldcAlone(I)I: UNSUPPORTED_INSN:ldc at 0;
+---   review.Refusals#ldcAtTarget([II)I: UNSUPPORTED_INSN:ldc at 1; UNSUPPORTED_INSN:ldc at 8;
+---   review.Refusals#ldcBeforeCheckNotNull([I)I: UNSUPPORTED_INSN:ldc at 0;
+---   review.Refusals#ldcBeforeNop([I)I: UNSUPPORTED_INSN:ldc at 1;
++--   review.Refusals#ldcAtTarget([II)I: UNSUPPORTED_INSN:ldc at 1; UNSUPPORTED_INSN:ldc at 8; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V at 10;
++--   review.Refusals#ldcBeforeCheckNotNull([I)I: UNSUPPORTED_INSN:ldc at 0; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V at 2;
++--   review.Refusals#ldcBeforeNop([I)I: UNSUPPORTED_INSN:ldc at 1; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V at 4;
+ --   review.Refusals#ldcOtherDescriptor([I)I: UNSUPPORTED_INSN:ldc at 1; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)Z at 3;
+ --   review.Refusals#ldcOtherOwner([I)I: UNSUPPORTED_INSN:ldc at 1; UNKNOWN_EXTERNAL:review.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V at 3;
+ --   review.Refusals#multiClass(I)I: UNSUPPORTED_TYPE:[[Ljava/lang/String; at 2;
+@@ -25,6 +30,7 @@ import Consts
+ --   review.Refusals#multiFloatOne(I)I: FLOAT:multianewarray at 1; NULL_ELEMENTS at 1;
+ --   review.Refusals#newDouble(I)I: FLOAT:newarray at 1;
+ --   review.Refusals#newFloat(I)I: FLOAT:newarray at 1;
++--   review.Refusals#textEntry([I)I: UNSUPPORTED_INSN:ldc at 1; UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V at 3;
+ -- No model, rejected by the checker (docs/ownership.md section 7):
+ --   review.Refusals#aastoreCube([[[J[[J)V: ALIAS_STORE;
+ --   review.Refusals#aastoreRow([[I[I)V: ALIAS_STORE;
+@@ -32,20 +38,6 @@ import Consts
+ set_option linter.unusedVariables false
+ set_option maxRecDepth 16384
+ 
+--- review.Refusals#checkNotNullBare([I)I (assembler)
+-def review.Refusals.checkNotNullBare (p0 : _root_.JArrayRef _root_.JInt) : _root_.JResult _root_.JInt := do
+-  _root_.Java.checkNonnull p0
+-  _root_.Java.checkNonnull p0
+-  let len1 ← _root_.Java.arraylength p0
+-  .ok len1
+-
+--- review.Refusals#expressionValue([I)I (assembler)
+-def review.Refusals.expressionValue (p0 : _root_.JArrayRef _root_.JInt) : _root_.JResult _root_.JInt := do
+-  _root_.Java.checkNonnull p0
+-  _root_.Java.checkNonnull p0
+-  let len1 ← _root_.Java.arraylength p0
+-  .ok len1
+-
+ -- review.Refusals#multiOne(I)[I (assembler)
+ def review.Refusals.multiOne (p0 : _root_.JInt) : _root_.JResult (_root_.JArrayRef _root_.JInt) := do
+   _root_.Java.checkNewsize p0
+@@ -70,10 +62,3 @@ def review.Refusals.paramNarrow (p0 : _root_.JByte) (p1 : _root_.JShort) (p2 : _
+   let p1_1 := _root_.Java.ofShort p1
+   let p2_1 := _root_.Java.ofChar p2
+   .ok (_root_.Java.iadd (_root_.Java.iadd p0_1 p1_1) p2_1)
+-
+--- review.Refusals#textEntry([I)I (assembler)
+-def review.Refusals.textEntry (p0 : _root_.JArrayRef _root_.JInt) : _root_.JResult _root_.JInt := do
+-  _root_.Java.checkNonnull p0
+-  _root_.Java.checkNonnull p0
+-  let len1 ← _root_.Java.arraylength p0
+-  .ok len1
+diff --git a/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Main.lean b/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Main.lean
+index cad66a30..0e014f5b 100644
+--- a/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Main.lean
++++ b/tests/fixtures/expected/lean/assembler/review/M3-T1c/Refusals/Main.lean
+@@ -4,12 +4,9 @@ import Bridge
+ -- Generated by `achates lean` from IR achates-ir/0.1 (docs/naming.md). Do not edit.
+ 
+ def registry : _root_.List (_root_.String × _root_.Bridge.Entry) :=
+-  [ ("review.Refusals#checkNotNullBare([I)I", _root_.review.Refusals.checkNotNullBare.«#call»)
+-  , ("review.Refusals#expressionValue([I)I", _root_.review.Refusals.expressionValue.«#call»)
+-  , ("review.Refusals#multiOne(I)[I", _root_.review.Refusals.multiOne.«#call»)
++  [ ("review.Refusals#multiOne(I)[I", _root_.review.Refusals.multiOne.«#call»)
+   , ("review.Refusals#multiThree(III)[[[J", _root_.review.Refusals.multiThree.«#call»)
+   , ("review.Refusals#paramNarrow(BSC)I", _root_.review.Refusals.paramNarrow.«#call»)
+-  , ("review.Refusals#textEntry([I)I", _root_.review.Refusals.textEntry.«#call»)
+   ]
+ 
+ def main (args : _root_.List _root_.String) : _root_.IO _root_.UInt32 :=
+diff --git a/tests/fixtures/expected/lean/javac/review/M2-T1e/RefArgument/Funs.lean b/tests/fixtures/expected/lean/javac/review/M2-T1e/RefArgument/Funs.lean
+index cdc3a9ac..b6269b19 100644
+--- a/tests/fixtures/expected/lean/javac/review/M2-T1e/RefArgument/Funs.lean
++++ b/tests/fixtures/expected/lean/javac/review/M2-T1e/RefArgument/Funs.lean
+@@ -11,7 +11,7 @@ import Consts
+ --   review.RefArgument#exactType(I)I: UNKNOWN_EXTERNAL:review.RefArgument#make(I)Lreview/RefArgument$Thing; line 44;
+ --   review.RefArgument#make(I)Lreview/RefArgument$Thing;: NULL_ELEMENTS line 37;
+ --   review.RefArgument#makeSub(I)Lreview/RefArgument$Sub;: UNSUPPORTED_TYPE:Lreview/RefArgument$Sub;;
+---   review.RefArgument#subToBase(I)I: UNSUPPORTED_TYPE:Lreview/RefArgument$Sub;;
++--   review.RefArgument#subToBase(I)I: UNSUPPORTED_TYPE:Lreview/RefArgument$Sub;; UNSUPPORTED_TYPE:Lreview/RefArgument$Base; line 43;
+ --   review.RefArgument#useBase(Lreview/RefArgument$Base;)V: UNSUPPORTED_TYPE:Lreview/RefArgument$Base;;
+ 
+ set_option linter.unusedVariables false
+diff --git a/tests/fixtures/expected/manifest/assembler/review/M3-T1c/Refusals.manifest.json b/tests/fixtures/expected/manifest/assembler/review/M3-T1c/Refusals.manifest.json
+index 6349901f..3abd00ef 100644
+--- a/tests/fixtures/expected/manifest/assembler/review/M3-T1c/Refusals.manifest.json
++++ b/tests/fixtures/expected/manifest/assembler/review/M3-T1c/Refusals.manifest.json
+@@ -1,7 +1,30 @@
+ {
+   "schema": "achates-manifest/0.1",
+-  "ir_sha256": "87a3ce2f24ca128ab2cb3605c98711d6c9627ed59b7a5a6b9ccba65b326d84e9",
++  "ir_sha256": "cbd2ca1a3d4b79e117d1b1df8187eaabdf30c35f081241f55b1142b5ca52e33d",
+   "methods": [
++    {
++      "id": "kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V",
++      "status": "REJECTED",
++      "reasons": [
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"}
++      ]
++    },
++    {
++      "id": "kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V",
++      "status": "REJECTED",
++      "reasons": [
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"}
++      ]
++    },
++    {
++      "id": "kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
++      "status": "REJECTED",
++      "reasons": [
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/Object;"},
++        {"code":"UNSUPPORTED_TYPE","detail":"Ljava/lang/String;"}
++      ]
++    },
+     {
+       "id": "review.Refusals#aastoreCube([[[J[[J)V",
+       "status": "REJECTED",
+@@ -46,15 +69,10 @@
+     },
+     {
+       "id": "review.Refusals#checkNotNullBare([I)I",
+-      "lean": "review.Refusals.checkNotNullBare",
+-      "status": "ACCEPTED",
+-      "reads": ["p0"],
+-      "writes": [],
+-      "returns": {"kind":"value","updated":[]},
+-      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+-      "externals": [],
+-      "callees": [],
+-      "hazards": []
++      "status": "REJECTED",
++      "reasons": [
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V","at":2}
++      ]
+     },
+     {
+       "id": "review.Refusals#checkNotNullTwoArgs([I)I",
+@@ -80,15 +98,11 @@
+     },
+     {
+       "id": "review.Refusals#expressionValue([I)I",
+-      "lean": "review.Refusals.expressionValue",
+-      "status": "ACCEPTED",
+-      "reads": ["p0"],
+-      "writes": [],
+-      "returns": {"kind":"value","updated":[]},
+-      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+-      "externals": [],
+-      "callees": [],
+-      "hazards": []
++      "status": "REJECTED",
++      "reasons": [
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":2},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V","at":4}
++      ]
+     },
+     {
+       "id": "review.Refusals#floatArrayParam([[F)I",
+@@ -116,21 +130,24 @@
+       "status": "REJECTED",
+       "reasons": [
+         {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1},
+-        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":8}
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":8},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V","at":10}
+       ]
+     },
+     {
+       "id": "review.Refusals#ldcBeforeCheckNotNull([I)I",
+       "status": "REJECTED",
+       "reasons": [
+-        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":0}
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":0},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V","at":2}
+       ]
+     },
+     {
+       "id": "review.Refusals#ldcBeforeNop([I)I",
+       "status": "REJECTED",
+       "reasons": [
+-        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1}
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V","at":4}
+       ]
+     },
+     {
+@@ -231,15 +248,11 @@
+     },
+     {
+       "id": "review.Refusals#textEntry([I)I",
+-      "lean": "review.Refusals.textEntry",
+-      "status": "ACCEPTED",
+-      "reads": ["p0"],
+-      "writes": [],
+-      "returns": {"kind":"value","updated":[]},
+-      "assumes": ["nonnull(p0)","unshared(p0)","clinit_ok","no_stack_overflow","no_oom"],
+-      "externals": [],
+-      "callees": [],
+-      "hazards": []
++      "status": "REJECTED",
++      "reasons": [
++        {"code":"UNSUPPORTED_INSN","detail":"ldc","at":1},
++        {"code":"UNKNOWN_EXTERNAL","detail":"kotlin.jvm.internal.Intrinsics#checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V","at":3}
++      ]
+     }
+   ]
+ }
+diff --git a/tests/fixtures/expected/manifest/javac/review/M2-T1e/RefArgument.manifest.json b/tests/fixtures/expected/manifest/javac/review/M2-T1e/RefArgument.manifest.json
+index 07d3c349..416e9e1a 100644
+--- a/tests/fixtures/expected/manifest/javac/review/M2-T1e/RefArgument.manifest.json
++++ b/tests/fixtures/expected/manifest/javac/review/M2-T1e/RefArgument.manifest.json
+@@ -47,7 +47,8 @@
+       "id": "review.RefArgument#subToBase(I)I",
+       "status": "REJECTED",
+       "reasons": [
+-        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/RefArgument$Sub;"}
++        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/RefArgument$Sub;"},
++        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/RefArgument$Base;","line":43}
+       ]
+     },
+     {

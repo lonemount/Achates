@@ -1,0 +1,22 @@
+--- a/frontend/jvmrun/src/main/java/achates/jvmrun/RunShape.java
++++ b/frontend/jvmrun/src/main/java/achates/jvmrun/RunShape.java
+@@ -103,7 +103,7 @@
+         used.getDeclaredConstructors();
+         used.getDeclaredMethods();
+         used.getDeclaredFields();
+-      } catch (ReflectiveOperationException | LinkageError e) {
++      } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+         // Left to the call.
+       }
+     }
+--- a/frontend/jvmrun/src/main/java/achates/jvmrun/WorkerMain.java
++++ b/frontend/jvmrun/src/main/java/achates/jvmrun/WorkerMain.java
+@@ -177,7 +177,7 @@
+     try {
+       // What an input object of this class is made of: the harness builds it inside the call.
+       for (var field : type.getDeclaredFields()) if (!Modifier.isStatic(field.getModifiers())) prepareFamily(field.getType());
+-    } catch (LinkageError e) {
++    } catch (LinkageError | RuntimeException e) {
+       // Left to the call.
+     }
+   }

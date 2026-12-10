@@ -1,0 +1,19 @@
+ACCEPT  review.SBox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.SBox#<init>([I)V  ALIAS_STORE@35
+ACCEPT  review.SCell#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.SCtr#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+ACCEPT  review.SFrame#<init>()V  reads=[] writes=[] ret=fresh cw callees=1
+ACCEPT  review.ShareStores#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.ShareStores#dupStore(Lreview/SCell;)V  ALIAS_STORE@71
+REJECT  review.ShareStores#fieldOfLeaf(Lreview/SCtr;Lreview/SCtr;)V  ALIAS_STORE@73
+REJECT  review.ShareStores#localAndRow([[I)V  ALIAS_STORE@68
+REJECT  review.ShareStores#nested(Lreview/SCell;)V  ALIAS_STORE@70
+REJECT  review.ShareStores#rowAndField(Lreview/SCell;)V  ALIAS_STORE@69
+REJECT  review.ShareStores#storeParamLeaf(Lreview/SFrame;Lreview/SCtr;)V  ALIAS_STORE@72
+REJECT  review.ShareStores#twoFields(Lreview/SBox;Lreview/SBox;)V  ALIAS_STORE@65
+REJECT  review.ShareStores#twoObjs(Lreview/SCell;Lreview/SCell;)V  ALIAS_STORE@67
+REJECT  review.ShareStores#twoRows([[I)V  ALIAS_STORE@66
+REJECT  review.ShareStores$In#<init>(Lreview/ShareStores;)V  ALIAS_STORE@60
+ACCEPT  review.ShareStores$In#first()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.ShareStoresDriver#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.ShareStoresDriver#run()V  UNKNOWN_EXTERNAL:java.util.Objects#requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;@123

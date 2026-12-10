@@ -1,0 +1,25 @@
+# The readers on record that static-read must pass (run.sh, check 2; ReadForm sweep): "<compiler> <fixture key without extension> <method id>".
+# Step 0's sweep (git show a0f17c2a:tests/fixtures/review/M5-T1d-d3/expected/sweep.txt): the 20 methods that branch M5-T1d's manifests
+# refuse with MUTABLE_STATIC from reads alone. The four judged readers of decision "M5-T1d-d3" (ExSymExeTestClassFields{False,True}#test,
+# FieldRules#viaStatic, Statics#notDerived), the four readers beside STATIC_ARRAY_WRITE (ExSymExeArrays{False,True}#test, Statics#writes,
+# #viaCast), each under javac and ECJ, and SNode#swap of the two ExSymExeGetStatic files (not judged).
+javac public/jpf-regression/ExSymExeArraysFalse/ExSymExeArraysFalse jpf_regression.ExSymExeArraysFalse#test(I)V
+ecj public/jpf-regression/ExSymExeArraysFalse/ExSymExeArraysFalse jpf_regression.ExSymExeArraysFalse#test(I)V
+javac public/jpf-regression/ExSymExeArraysTrue/ExSymExeArraysTrue jpf_regression.ExSymExeArraysTrue#test(I)V
+ecj public/jpf-regression/ExSymExeArraysTrue/ExSymExeArraysTrue jpf_regression.ExSymExeArraysTrue#test(I)V
+javac public/jpf-regression/ExSymExeGetStaticFalse/ExSymExeGetStaticFalse jpf_regression.SNode#swap()Ljpf_regression/SNode;
+ecj public/jpf-regression/ExSymExeGetStaticFalse/ExSymExeGetStaticFalse jpf_regression.SNode#swap()Ljpf_regression/SNode;
+javac public/jpf-regression/ExSymExeGetStaticTrue/ExSymExeGetStaticTrue jpf_regression.SNode#swap()Ljpf_regression/SNode;
+ecj public/jpf-regression/ExSymExeGetStaticTrue/ExSymExeGetStaticTrue jpf_regression.SNode#swap()Ljpf_regression/SNode;
+javac public/jpf-regression/ExSymExeTestClassFieldsFalse/ExSymExeTestClassFieldsFalse jpf_regression.ExSymExeTestClassFieldsFalse#test(I)V
+ecj public/jpf-regression/ExSymExeTestClassFieldsFalse/ExSymExeTestClassFieldsFalse jpf_regression.ExSymExeTestClassFieldsFalse#test(I)V
+javac public/jpf-regression/ExSymExeTestClassFieldsTrue/ExSymExeTestClassFieldsTrue jpf_regression.ExSymExeTestClassFieldsTrue#test()V
+ecj public/jpf-regression/ExSymExeTestClassFieldsTrue/ExSymExeTestClassFieldsTrue jpf_regression.ExSymExeTestClassFieldsTrue#test()V
+javac review/M4-T1c/FieldRules review.FieldRules#viaStatic()I
+ecj review/M4-T1c/FieldRules review.FieldRules#viaStatic()I
+javac review/M4-T1c/Statics review.Statics#notDerived(Lreview/Cell;)V
+javac review/M4-T1c/Statics review.Statics#viaCast(Z)V
+javac review/M4-T1c/Statics review.Statics#writes(ZLreview/Cell;)V
+ecj review/M4-T1c/Statics review.Statics#notDerived(Lreview/Cell;)V
+ecj review/M4-T1c/Statics review.Statics#viaCast(Z)V
+ecj review/M4-T1c/Statics review.Statics#writes(ZLreview/Cell;)V

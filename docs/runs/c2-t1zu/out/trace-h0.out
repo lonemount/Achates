@@ -1,0 +1,15 @@
+trace: build/c2-t1zu/trace-h0-route/trace.log, 863144 bytes
+-- division lookups (IR division =?= a model quotient's operation; a later quotient first):
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l v0) 0#64 =?= Java.ldiv (Java.i2l a) (BitVec.ofInt 64 (Int.ofNat 0))
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l a) (BitVec.ofInt 64 (Int.ofNat 0)) = JResult.ok q =?= Java.ldiv (Java.i2l v0) 0#64 = JResult.ok q
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l v0) 0#64 =?= Java.ldiv (Java.i2l v0) (BitVec.ofInt 64 (Int.ofNat 0))
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l v0) (BitVec.ofInt 64 (Int.ofNat 0)) = JResult.ok q =?= Java.ldiv (Java.i2l v0) 0#64 = JResult.ok q
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l v0) 0#64 =?= Java.ldiv (Java.i2l a) (BitVec.ofInt 64 (Int.ofNat 0))
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l a) (BitVec.ofInt 64 (Int.ofNat 0)) = JResult.ok q =?= Java.ldiv (Java.i2l v0) 0#64 = JResult.ok q
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l v0) 0#64 =?= Java.ldiv (Java.i2l v0) (BitVec.ofInt 64 (Int.ofNat 0))
+[Meta.isDefEq] ✅️ Java.ldiv (Java.i2l v0) (BitVec.ofInt 64 (Int.ofNat 0)) = JResult.ok q =?= Java.ldiv (Java.i2l v0) 0#64 = JResult.ok q
+-- the failing comparison (model's condition =?= the walk's):
+  [Meta.isDefEq] ❌️ Java.icmplt (Java.lcmp q✝ q) 0#32 =?= Java.icmplt (Java.lcmp q q) (BitVec.ofInt 32 (Int.ofNat 0))
+error: Tv.lean:80:2: achates_tv: gen.G9122#h0(I)J: stuck at statement /body/3 (if), forward
+model condition differs
+info: Tv.lean:79:137: [Meta.isDefEq] ✅️ Sem.tv Ir.doc "gen.G9122#h0(I)J" h0 []

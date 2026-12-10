@@ -1,0 +1,12 @@
+# M12-T5b review plant: a region's exit hands back a dummy where it should hand back the variable (a loop's state lost at every exit).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -277,7 +277,7 @@
+         String tuple(int exit, Text retValue) {
+             List<Text> parts = new ArrayList<>();
+             for (int v : comps) {
+-                parts.add(new Text(payload[exit].get(v) ? scope.get(flow.vars.get(v)) : dummy(flow.types.get(v)), true));
++                parts.add(new Text(payload[exit].get(v) ? dummy(flow.types.get(v)) : dummy(flow.types.get(v)), true));
+             }
+             if (hasRet && returnsValue()) {
+                 parts.add(exits.get(exit).kind() == Flow.Kind.RETURN ? retValue : new Text(dummy(method.ret().type()), true));

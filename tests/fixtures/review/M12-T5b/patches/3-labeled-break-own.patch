@@ -1,0 +1,12 @@
+# M12-T5b review plant: a labeled break of an enclosing label leaves the region by its first exit (the loop's own break).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1027,7 +1027,7 @@
+                         normalDest = exit;
+                     }
+                 }
+-                case BREAK -> brk.put(x.target(), exit);
++                case BREAK -> brk.put(x.target(), new Leave(r, 0));
+                 case CONTINUE -> cont.put(x.target(), exit);
+                 case RETURN -> ret = exit;
+             }

@@ -1,0 +1,33 @@
+# The groups of tools/Plant6.java: <group> <class dir> <variants that run it (the control runs all)> <entries>, tab-separated. An entry
+# `review.C.*` is every method of C but its initializers. A group is one lift: a class that stops the run (CF1 to CF4), or a method
+# whose lift fails the document, ends only its group. A variant runs the groups its component's code reaches (the lifter's every variant
+# runs d1, beside its own); the control runs them all.
+d1	java	lift-.*	review.BHost.*,review.BHost$Peer.*,review.BOwner.*
+d2	java	lift-const-.*	review.BImplJdk.*,review.BImplOwn.*,review.BExtJdk.*,review.BExtOwn.*,review.BIfaceReader.*
+d3	java	lift-const-.*	review.BLoop.*,review.BCallJdk.*,review.BCallOwn.*,review.BMulti.*,review.BMultiOk.*,review.BExact.*,review.BUnder.*,review.BTwo600.*,review.BNullConst.*
+d4	java	lift-const-.*	review.BLinks.*,review.BV50.*,review.BV50R.*
+d4std	std+stdlib	lift-const-.*	review.BStd#at(I)I,review.BStdOk#at(I)I
+walk	java	lift-const-.*	review.BShareGrid.*,review.BAlias.*,review.BAliasOne.*,review.BRowField.*,review.BNullRow.*,review.BDistinct.*,review.BNullTop.*
+asm	java	lift-const-.*	review.BTwoT.*,review.BWr.*,review.BWr2#at()I,review.BWr3#at()I,review.BHandler.*,review.BTwoClinit.*
+reused	java	lift-const-.*	review.BRa.*,review.BRb.*,review.BRz#at()I
+jdk	java	lift-jdk-.*	review.BJdk#i2i([I[I)V,review.BJdk#rows([[I[[I)V,review.BJdk#rangeFill([II)V,review.BJdk#wholeFill([II)V,review.BJdk#viaOwnAbs(I)I,review.BJdk#viaJdkAbs(I)I,review.BJdk#abs(I)I,review.BJdk#fillByte([BI)V,review.BJdk#grow([II)[I,review.BItfRef.*
+jdk-unequal	java	lift-jdk-.*	review.BJdk#i2l([I[J)V,review.BJdk#b2z([B[Z)V
+jdk-merge	java	lift-jdk-.*	review.BJdk#objSrc(Ljava/lang/Object;[I)V,review.BJdk#objDst([ILjava/lang/Object;)V,review.BJdk#mergeSrc(Z[I[J[I)V
+jdk-box	java	lift-jdk-.*	review.BJdk#boxSrc(Lreview/BBox;[I)V
+jdk-unlisted	java	lift-jdk-.*	review.BJdk#reverse(I)I,review.BJdk#floorMod(II)I
+jdk-narrow	java	lift-jdk-.*	review.BRawNarrow.*
+emit	java	(lift-jdk|emit)-.*	review.BEmit.*
+emit-two	java	(lift-const|emit)-.*	review.BTwoT.*
+own	java	(lift-const|lift-jdk|own)-.*	review.BOwn.*
+cf-unused	cf-unused	lift-cf.*	review.CfE#f()I
+cf-name	cf-name	lift-cf.*	review.CfE#f()I
+cf-entry	cf-entry	lift-cf.*	review.CfE#f()I
+cf-dup	cf-dup	lift-cf.*	review.CfE#f()I
+cf-dupused	cf-dupused	lift-cf.*	review.CfE#f()I
+cf-types	cf-types	lift-cf.*	review.CfE#f()I
+cf-over	cf-over	lift-cf.*	review.CfE#f()I
+cf-sig48	cf-sig48	lift-cf.*	review.CfE#f()I
+cf-code48	cf-code48	lift-cf.*	review.CfE#f()I
+cf-nest55	cf-nest55	lift-cf.*	review.CfE#f()I
+cf-nest54	cf-nest54	lift-cf.*	review.CfE#f()I
+cf-rec60	cf-rec60	lift-cf.*	review.CfE#f()I

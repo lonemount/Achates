@@ -1,0 +1,464 @@
+diff --git a/docs/ir-spec.md b/docs/ir-spec.md
+index e3da98a0..bab94c2b 100644
+--- a/docs/ir-spec.md
++++ b/docs/ir-spec.md
+@@ -621,6 +621,7 @@ The cut is a partition of the instructions: none is copied, moved or dropped, so
+ **L28. Narrowing conversions.** `i2b`, `i2s` and `i2c` pop an `I` entry (L13: stored first when its depth is 64) and push `conv` with the `op` of the same name, of type `I`. No check, no statement. A `byte`, `short` or `char` that the source narrows with a cast or a compound assignment (`b += 1` is `iload b; iconst_1; iadd; i2b; istore b`) is these nodes; a `char` that is added to an `int` is an `int` with no node.
+ 
+ **L29. Kotlin's tests for `null`.** kotlinc writes, at the start of a public function for each parameter of a non-null reference type, `aload p; ldc "p"; invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V`; for `x!!` it writes `dup; invokestatic Intrinsics.checkNotNull(Ljava/lang/Object;)V`; and after a call that returns a platform type, `dup; ldc "f()"; invokestatic Intrinsics.checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V` (`docs/notes/ir-spec-m3.md`, section 3). Each of the three tests its first argument and throws `java.lang.NullPointerException` when it is `null` (checked on the stdlib that the pin names, `docs/notes/ir-spec-m3.md`, section 3), and does nothing else that a caller can see. The IR records such a call as the statement **`check.nonnull`** of its first argument, which does the same:
++- *The library.* These three functions are those read from the pinned Kotlin standard library, a platform class under 2.6. A class of the user with the same owner name is an analysed class: its calls are ordinary calls (L19), and its messages are not text entries for this rule. Recognition checks the origin of the class file as well as the owner, name and descriptor.
+ - *The text entry.* An `ldc` of a `String` constant whose next instruction in the same block is an `invokestatic` of `checkNotNullParameter` or `checkNotNullExpressionValue` (owner, name and descriptor as above) pushes a *text entry*: no expression, no type; the call pops it. M4 adds the second place: an `ldc` of a `String` whose next instruction in the same block is an `invokespecial` of a constructor of an exception class with the descriptor `(Ljava/lang/String;)V` (L35). An `ldc` of a `String` in any other place is refused (`UNSUPPORTED_INSN:ldc`, section 7).
+ - *The call.* The `invokestatic` of one of the three callees, with the descriptors above and no others, pops its arguments (the text entry first, when it has one) and the reference entry `A` (an array or a class: a `load` of a local, or a null entry, which gets a temporary as L22 says), and writes `check.nonnull(a)` with the `line` of the instruction, and nothing else: no `call`, no temporary, and no `UNKNOWN_EXTERNAL`. The callee is not a callee of the run: it adds no record to the closure (7.1). Any other function of `Intrinsics`, and any other descriptor of these names, is an ordinary call (L19).
+ - *Why it is sound.* The one visible effect of the Kotlin function is the exception, at the place of the call, of the class that `check.nonnull` throws; its message and the stack trace it rewrites are not compared (D11, same-behavior). So the statement means what the call means, and the statement is what the checker reads: under `nonnull(p)` it is a no-op (PLAN §7; `docs/ownership.md`), while the IR keeps it (section 5, rule 3).
+diff --git a/frontend/lift/src/main/java/achates/lift/Calls.java b/frontend/lift/src/main/java/achates/lift/Calls.java
+index cebd6fc3..7ed6bd2d 100644
+--- a/frontend/lift/src/main/java/achates/lift/Calls.java
++++ b/frontend/lift/src/main/java/achates/lift/Calls.java
+@@ -58,12 +58,12 @@ final class Calls {
+      * {@code (Ljava/lang/Object;)V}, and no other function of the class and no other descriptor of these names. Such a call is
+      * the statement {@code check.nonnull} (it has no callee of the run, 7.1).
+      */
+-    static boolean isIntrinsic(AbstractInsnNode insn) {
++    static boolean isIntrinsic(AbstractInsnNode insn, World world) throws LiftFailure {
+         if (!isStatic(insn)) {
+             return false;
+         }
+         MethodInsnNode call = (MethodInsnNode) insn;
+-        if (!call.owner.equals(INTRINSICS) || call.itf) {
++        if (!call.owner.equals(INTRINSICS) || call.itf || !world.platform(call.owner)) {
+             return false;
+         }
+         return switch (call.name) {
+@@ -136,7 +136,7 @@ final class Calls {
+     static List<Site> sites(Code code, ClassNode cn, MethodNode mn, World world, Refusal.Leaders leaders) throws LiftFailure {
+         List<Site> out = new ArrayList<>();
+         for (int i = 0; i < code.size(); i++) {
+-            if (isStatic(code.insns[i]) && !isIntrinsic(code.insns[i])) { // the intrinsics of L29 are callees of no run
++            if (isStatic(code.insns[i]) && !isIntrinsic(code.insns[i], world)) { // the intrinsics of L29 are callees of no run
+                 MethodInsnNode insn = (MethodInsnNode) code.insns[i];
+                 if (callee(insn).isPresent() && !insn.name.startsWith("<") && !(world.objects() && identityHash(insn))) {
+                     out.add(site(insn, false, code.offset[i], code.line[i], null));
+diff --git a/frontend/lift/src/main/java/achates/lift/ClassPath.java b/frontend/lift/src/main/java/achates/lift/ClassPath.java
+index d7275a48..24caebea 100644
+--- a/frontend/lift/src/main/java/achates/lift/ClassPath.java
++++ b/frontend/lift/src/main/java/achates/lift/ClassPath.java
+@@ -80,7 +80,7 @@ public interface ClassPath {
+                     Path e = copy.get(i);
+                     if (Files.isDirectory(e)) {
+                         try (var paths = Files.walk(e, java.nio.file.FileVisitOption.FOLLOW_LINKS)) {
+-                            paths.filter(Files::isRegularFile).forEach(p -> addClass(names, e.relativize(p).toString().replace('\\', '/')));
++                            paths.filter(Files::isRegularFile).forEach(p -> addClass(names, e.relativize(p).toString().replace(e.getFileSystem().getSeparator(), "/"), false));
+                         } catch (java.io.UncheckedIOException ex) {
+                             throw ex.getCause();
+                         }
+@@ -90,7 +90,7 @@ public interface ClassPath {
+                             while (entries.hasMoreElements()) {
+                                 ZipEntry entry = entries.nextElement();
+                                 if (!entry.isDirectory()) {
+-                                    addClass(names, entry.getName());
++                                    addClass(names, entry.getName(), true);
+                                 }
+                             }
+                         }
+@@ -233,16 +233,17 @@ public interface ClassPath {
+         }
+     }
+ 
+-    private static void addClass(Set<String> names, String relative) {
+-        // As find(), root entries only in multi-release jars. Metadata is not a class-path root.
+-        if (relative.endsWith(".class") && !relative.startsWith("META-INF/")) {
++    private static void addClass(Set<String> names, String relative, boolean archive) {
++        // Only versioned archive entries are outside the root-only jar view (docs/scan.md 2).
++        // META-INF is a legal package name, and a backslash can be a literal name character.
++        if (relative.endsWith(".class") && !(archive && relative.startsWith("META-INF/versions/"))) {
+             names.add(relative.substring(0, relative.length() - 6).replace('/', '.'));
+         }
+     }
+ 
+     /** {@code p/A.class} for {@code p.A}; null when the name cannot be a class name (an empty part, a slash). */
+     private static String relativeName(String binaryName) {
+-        if (binaryName.isEmpty() || binaryName.indexOf('/') >= 0 || binaryName.indexOf('\\') >= 0) {
++        if (binaryName.isEmpty() || binaryName.indexOf('/') >= 0) {
+             return null;
+         }
+         for (String part : binaryName.split("\\.", -1)) {
+diff --git a/frontend/lift/src/main/java/achates/lift/Dispatch.java b/frontend/lift/src/main/java/achates/lift/Dispatch.java
+index b3c76cea..2328fbc3 100644
+--- a/frontend/lift/src/main/java/achates/lift/Dispatch.java
++++ b/frontend/lift/src/main/java/achates/lift/Dispatch.java
+@@ -89,6 +89,10 @@ final class Dispatch {
+             if (relation != World.Tri.YES) {
+                 continue;
+             }
++            if (!world.canWrite(c.name)) {
++                failed = true; // L34 step 2 counts the concrete receiver itself, not only its ancestors.
++                continue;
++            }
+             Search selection = new Search(world, call.name, call.desc);
+             Method target = selection.selection(c, resolved);
+             if (selection.missing || selection.unwritable || target == null || !hasCode(target.node())) {
+@@ -228,6 +232,11 @@ final class Dispatch {
+                 }
+                 boolean overrides = m.id().equals(resolved.id());
+                 for (Method earlier : overriding) {
++                    // JVMS 5.4.5 transitivity needs an intermediate class below the earlier declaration.
++                    // A declaration above the resolved class cannot override that class's method.
++                    if (!isInterface(earlier.owner()) && world.assignable(m.owner().name, earlier.owner().name) != World.Tri.YES) {
++                        continue;
++                    }
+                     int access = earlier.node().access;
+                     if ((access & (Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED)) != 0
+                             || ((access & Opcodes.ACC_PRIVATE) == 0 && Linking.packageOf(m.owner().name).equals(Linking.packageOf(earlier.owner().name)))) {
+diff --git a/frontend/lift/src/main/java/achates/lift/Lifter.java b/frontend/lift/src/main/java/achates/lift/Lifter.java
+index 740ccfb2..45464a4c 100644
+--- a/frontend/lift/src/main/java/achates/lift/Lifter.java
++++ b/frontend/lift/src/main/java/achates/lift/Lifter.java
+@@ -266,7 +266,8 @@ public final class Lifter {
+             run.put(id, scanned);
+             if (closure) {
+                 for (Calls.Site site : scanned.sites()) {
+-                    MethodNode callee = site.unresolved() ? null : declared(world, classes, bytes, site);
++                    MethodNode callee = site.unresolved() || (site.constructor() && !world.objectClass(site.owner()))
++                            ? null : declared(world, classes, bytes, site);
+                     if (callee != null && hasCode(callee) && ((callee.access & Opcodes.ACC_STATIC) != 0) != site.instance() && !run.containsKey(site.callee())) {
+                         todo.add(site.callee());
+                     }
+diff --git a/frontend/lift/src/main/java/achates/lift/Refusal.java b/frontend/lift/src/main/java/achates/lift/Refusal.java
+index 78d07d84..84d55400 100644
+--- a/frontend/lift/src/main/java/achates/lift/Refusal.java
++++ b/frontend/lift/src/main/java/achates/lift/Refusal.java
+@@ -245,7 +245,7 @@ final class Refusal {
+             return false;
+         }
+         AbstractInsnNode next = code.insns[i + 1];
+-        if (Calls.isIntrinsic(next) && Calls.takesText((MethodInsnNode) next)) {
++        if (Calls.isIntrinsic(next, world) && Calls.takesText((MethodInsnNode) next)) {
+             return true;
+         }
+         // M4 (L29, L35): the message of an exception, the argument of the constructor of an exception class that takes a String
+@@ -383,7 +383,7 @@ final class Refusal {
+                 return true;
+             }
+             case Opcodes.INVOKEVIRTUAL, Opcodes.INVOKEINTERFACE, Opcodes.INVOKESTATIC -> {
+-                if (Calls.isIntrinsic(insn)) {
++                if (Calls.isIntrinsic(insn, world)) {
+                     return true;
+                 }
+                 return callRows(reasons, cn, (MethodInsnNode) insn, at, line, world);
+diff --git a/frontend/lift/src/main/java/achates/lift/Translator.java b/frontend/lift/src/main/java/achates/lift/Translator.java
+index bc555b72..1e6bcab9 100644
+--- a/frontend/lift/src/main/java/achates/lift/Translator.java
++++ b/frontend/lift/src/main/java/achates/lift/Translator.java
+@@ -399,7 +399,7 @@ final class Translator {
+                     terminator = new BlockForm.Exit();
+                 }
+                 case Opcodes.INVOKESPECIAL, Opcodes.INVOKEVIRTUAL, Opcodes.INVOKEINTERFACE, Opcodes.INVOKESTATIC -> {
+-                    if (Calls.isIntrinsic(insn)) {
++                    if (Calls.isIntrinsic(insn, world)) {
+                         intrinsic(i, (MethodInsnNode) insn); // L29
+                     } else if (Constructors.isConstructorCall(insn)) {
+                         construct(i, (MethodInsnNode) insn);
+diff --git a/frontend/lift/src/test/java/achates/lift/ArraysTest.java b/frontend/lift/src/test/java/achates/lift/ArraysTest.java
+index 36a45247..0e6208f7 100644
+--- a/frontend/lift/src/test/java/achates/lift/ArraysTest.java
++++ b/frontend/lift/src/test/java/achates/lift/ArraysTest.java
+@@ -228,9 +228,10 @@ class ArraysTest {
+             mv.visitInsn(Opcodes.ICONST_0);
+             mv.visitInsn(Opcodes.IRETURN);
+         }).classes();
+-        assertEquals("0: check.nonnull(p0); return 0 -> exit\n", BlockLift.show(BlockLift.lifted(c, "a.K#param([I)I")));
+-        assertEquals("0: check.nonnull(p0); check.nonnull(p0); return alen(p0) -> exit\n", BlockLift.show(BlockLift.lifted(c, "a.K#bang([I)I")));
+-        assertEquals("0: check.nonnull(p0); check.nonnull(p0); return alen(p0) -> exit\n", BlockLift.show(BlockLift.lifted(c, "a.K#expr([I)I")));
++        Built pinned = new Built("javac", Ir.Compiler.javac, c, Compile.classPath("kotlinc", c));
++        assertEquals("0: check.nonnull(p0); return 0 -> exit\n", BlockLift.show(BlockLift.lifted(pinned, "a.K#param([I)I")));
++        assertEquals("0: check.nonnull(p0); check.nonnull(p0); return alen(p0) -> exit\n", BlockLift.show(BlockLift.lifted(pinned, "a.K#bang([I)I")));
++        assertEquals("0: check.nonnull(p0); check.nonnull(p0); return alen(p0) -> exit\n", BlockLift.show(BlockLift.lifted(pinned, "a.K#expr([I)I")));
+         // the call of any other function, or of these with another descriptor, is an ordinary call (L19); an ldc of a String elsewhere is refused
+         BlockLift.expectReasons(c, "a.K#other([I)I", "UNSUPPORTED_INSN:ldc@1", "UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V@3");
+         BlockLift.expectReasons(c, "a.K#text()I", "UNSUPPORTED_INSN:ldc@0");
+diff --git a/frontend/lift/src/test/java/achates/lift/ClassIndexTest.java b/frontend/lift/src/test/java/achates/lift/ClassIndexTest.java
+index 005b76f0..176d055e 100644
+--- a/frontend/lift/src/test/java/achates/lift/ClassIndexTest.java
++++ b/frontend/lift/src/test/java/achates/lift/ClassIndexTest.java
+@@ -154,6 +154,50 @@ class ClassIndexTest {
+         }
+     }
+ 
++    @Test void metaInfPackagesAreClassesInDirectoriesAndArchives() throws Exception {
++        Map<String, byte[]> classes = new HashMap<>(Compile.java("p.A", SOURCE));
++        classes.put("META-INF.x.Sub", subclass("META-INF/x/Sub"));
++        Path root = scratch.resolve("meta");
++        for (var e : classes.entrySet()) {
++            Path file = root.resolve(e.getKey().replace('.', '/') + ".class");
++            Files.createDirectories(file.getParent());
++            Files.write(file, e.getValue());
++        }
++        for (Path path : List.of(root, archive("meta.jar", classes))) {
++            Ir.Document d = document(ClassPath.of(List.of(path)));
++            assertTrue(d.classes().stream().anyMatch(c -> c.name().equals("META-INF.x.Sub") && c.superName().equals("p.A$Sub")));
++        }
++    }
++
++    @Test void literalBackslashesRemainAnalysedAndPoisonTheirAncestors() throws Exception {
++        Map<String, byte[]> classes = new HashMap<>(Compile.java("p.A", SOURCE));
++        classes.put("p\\Sub", subclass("p\\Sub"));
++        Ir.Document d = document(ClassPath.of(List.of(archive("backslash.jar", classes))));
++        assertTrue(d.classes().isEmpty());
++        var reason = assertInstanceOf(Ir.Refused.class, d.methods().get(0)).reasons().get(0);
++        assertEquals("UNSUPPORTED_TYPE", reason.code());
++        assertEquals("Lp/A$Base;", reason.detail().orElseThrow());
++    }
++
++    private Path archive(String name, Map<String, byte[]> classes) throws Exception {
++        Path path = scratch.resolve(name);
++        try (var zip = new java.util.zip.ZipOutputStream(Files.newOutputStream(path))) {
++            for (var e : classes.entrySet()) {
++                zip.putNextEntry(new java.util.zip.ZipEntry(e.getKey().replace('.', '/') + ".class"));
++                zip.write(e.getValue());
++                zip.closeEntry();
++            }
++        }
++        return path;
++    }
++
++    private static byte[] subclass(String name) {
++        ClassWriter cw = new ClassWriter(0);
++        cw.visit(Opcodes.V21, Opcodes.ACC_PUBLIC, name, null, "p/A$Sub", null);
++        cw.visitEnd();
++        return cw.toByteArray();
++    }
++
+     private static byte[] clazz(String name, String parent, boolean sameDescriptor) {
+         ClassWriter cw = new ClassWriter(0);
+         cw.visit(Opcodes.V21, Opcodes.ACC_PUBLIC, name, null, parent, null);
+diff --git a/frontend/own/src/main/java/achates/own/OwnChecker.java b/frontend/own/src/main/java/achates/own/OwnChecker.java
+index 9b6ba28b..65d3deb4 100644
+--- a/frontend/own/src/main/java/achates/own/OwnChecker.java
++++ b/frontend/own/src/main/java/achates/own/OwnChecker.java
+@@ -126,6 +126,20 @@ public final class OwnChecker {
+                     }
+                 } while (changed);
+             }
++            // Open types already reject the method, but do not suppress the class-flow reasons of section 3 / 5.1.
++            // Run with final summaries and retain only these type reasons; no ownership facts or summary of an open
++            // method can enter S*. The ordinary analysis preserves reachability, null checks and outline handling.
++            for (Ir.Lifted l : lifted.values()) {
++                if (judged.containsKey(l.id())) {
++                    continue;
++                }
++                MethodAnalysis.Judgement j = MethodAnalysis.judge(l, Scan.typesOf(l), scans.get(l.id()).allocations, classes,
++                        lifted, summaries, budgets.get(l.id()), MethodAnalysis.MAX_DEPTH);
++                var reasons = new java.util.TreeSet<>(Reasons.ORDER);
++                reasons.addAll(own.get(l.id()));
++                j.reasons().stream().filter(r -> r.code().equals("UNSUPPORTED_TYPE")).forEach(reasons::add);
++                own.put(l.id(), new ArrayList<>(reasons));
++            }
+         } catch (MethodAnalysis.LimitException e) {
+             throw new OwnException(e.getMessage() + " (docs/ownership.md section 1, \"Limits\"): no manifest");
+         }
+diff --git a/frontend/own/src/test/java/achates/own/DispatchCallsTest.java b/frontend/own/src/test/java/achates/own/DispatchCallsTest.java
+index 50aaff29..a6b7e47a 100644
+--- a/frontend/own/src/test/java/achates/own/DispatchCallsTest.java
++++ b/frontend/own/src/test/java/achates/own/DispatchCallsTest.java
+@@ -74,6 +74,18 @@ class DispatchCallsTest {
+         assertRejected(c, caller.id(), "UNKNOWN_EXTERNAL:" + bad.id() + "@16");
+     }
+ 
++    @Test
++    void openClassesStillReportCallArgumentFlowAndRespectReachability() {
++        T.M callee = g("base").p("b", "Lp/Base;").body(retVoid());
++        T.M caller = g("sub").p("s", "Lp/Derived;")
++                .body(at(4, callStmt(callee.id(), v("s"))), retVoid());
++        T.M dead = g("deadFlow").p("s", "Lp/Derived;").local("n", "[I")
++                .body(setNull("n", "[I"), nonnull("n"), at(5, callStmt(callee.id(), v("s"))), retVoid());
++        Checked c = check(Cls.ALL, callee, caller, dead);
++        assertRejected(c, caller.id(), "UNSUPPORTED_TYPE:Lp/Derived;", "UNSUPPORTED_TYPE:Lp/Base;@4");
++        assertRejected(c, dead.id(), "UNSUPPORTED_TYPE:Lp/Derived;");
++    }
++
+     @Test
+     void aClassArgumentAndAClassResultMustHaveExactlyTheReceivingDescriptor() {
+         T.M id = g("id").p("p", Cls.PT_T).ret(Cls.PT_T).body(ret(v("p")));
+diff --git a/frontend/structure/src/test/java/achates/structure/ReviewedM3DocumentsTest.java b/frontend/structure/src/test/java/achates/structure/ReviewedM3DocumentsTest.java
+index 724a368b..0719402c 100644
+--- a/frontend/structure/src/test/java/achates/structure/ReviewedM3DocumentsTest.java
++++ b/frontend/structure/src/test/java/achates/structure/ReviewedM3DocumentsTest.java
+@@ -104,7 +104,7 @@ class ReviewedM3DocumentsTest {
+                 Ir.Document want = IrReader.read(Files.readAllBytes(dir.resolve("expected").resolve(c.compiler()).resolve(c.name() + ".ir.json")));
+                 String source = Files.readString(c.source());
+                 Map<String, byte[]> classes = compiled(c, source);
+-                String compiler = c.compiler().equals("assembler") ? "javac" : c.compiler();
++                String compiler = c.compiler().equals("assembler") ? (c.name().equals("Intrinsics") ? "kotlinc" : "javac") : c.compiler();
+                 Pipeline.Built built = new Pipeline.Built(c.compiler(), want.methods().get(0).compiler(), classes, Compile.classPath(compiler, classes));
+                 Map<String, Map<String, long[]>> bounds = headerBounds(source);
+                 for (Ir.Method m : want.methods()) {
+@@ -165,7 +165,7 @@ class ReviewedM3DocumentsTest {
+         Map<String, byte[]> classes = compiled(c, source);
+         List<String> ids = new ArrayList<>();
+         want.methods().forEach(m -> ids.add(m.id()));
+-        Ir.Document got = Lifter.liftDocument(Compile.classPath(c.compiler().equals("assembler") ? "javac" : c.compiler(), classes), ids,
++        Ir.Document got = Lifter.liftDocument(Compile.classPath(c.compiler().equals("assembler") ? (c.name().equals("Intrinsics") ? "kotlinc" : "javac") : c.compiler(), classes), ids,
+                 want.methods().get(0).compiler(), false, Structurer::structure, Lifter.Dialect.M3);
+         assertEquals(IrWriter.text(want), IrWriter.text(got), c.compiler() + "/" + c.name());
+     }
+diff --git a/frontend/lift/src/test/java/achates/lift/ReviewFindingsTest.java b/frontend/lift/src/test/java/achates/lift/ReviewFindingsTest.java
+new file mode 100644
+index 00000000..fe727a26
+--- /dev/null
++++ b/frontend/lift/src/test/java/achates/lift/ReviewFindingsTest.java
+@@ -0,0 +1,155 @@
++package achates.lift;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++import java.util.List;
++import org.junit.jupiter.api.Tag;
++import org.junit.jupiter.api.Test;
++
++/** Step-3 findings: whole run sets and JVM-selected targets, including a user shadow of Kotlin's library. */
++@Tag("fast")
++class ReviewFindingsTest {
++    @Test void declarationsAboveTheResolvedClassCannotCreateTransitiveOverriding() throws Exception {
++        Built b = Built.javac(Listing.assemble("""
++                .class p/S 52
++                .method public <init> ()V
++                  aload_0
++                  invokespecial java/lang/Object <init> ()V
++                  return
++                .end
++                .method public m ()I
++                  iconst_0
++                  ireturn
++                .end
++                .class abstract p/A 52
++                .super p/S
++                .method public <init> ()V
++                  aload_0
++                  invokespecial p/S <init> ()V
++                  return
++                .end
++                .method m ()I
++                  iconst_1
++                  ireturn
++                .end
++                .class q/C 52
++                .super p/A
++                .method public <init> ()V
++                  aload_0
++                  invokespecial p/A <init> ()V
++                  return
++                .end
++                .method public m ()I
++                  iconst_3
++                  ireturn
++                .end
++                .class p/Use 52
++                .method public static f (Lp/A;)I
++                  aload_0
++                  invokevirtual p/A m ()I
++                  ireturn
++                .end
++                .method public static run ()I
++                  new q/C
++                  dup
++                  invokespecial q/C <init> ()V
++                  invokevirtual p/A m ()I
++                  ireturn
++                .end
++                """));
++        World world = new World(b.classPath(), true);
++        world.index();
++        var caller = world.known("p/Use").node();
++        var call = new org.objectweb.asm.tree.MethodInsnNode(org.objectweb.asm.Opcodes.INVOKEVIRTUAL, "p/A", "m", "()I", false);
++        var target = Dispatch.resolve(world, caller, call);
++        assertFalse(target.unresolved());
++        assertEquals("p.A#m()I", target.target().id());
++        assertEquals(IrInterp.Outcome.returns(1), Jvm.invoke(Jvm.method(b.classes(), "p.Use#run()I")));
++    }
++
++    @Test void inheritedPublicMethodCanImplementAnInterfaceWithoutItsDeclaringClassImplementingIt() throws Exception {
++        Built b = Built.compile("javac", "Use.java", """
++                package p;
++                public class Use {
++                    interface I { int m(); }
++                    public static class S { public int m() { return 4; } }
++                    public static final class C extends S implements I { }
++                    public static int f() { I i = new C(); return i.m(); }
++                }
++                """);
++        var methods = BlockLift.m4(b, true, "p.Use#f()I");
++        var f = assertInstanceOf(BlockForm.Lifted.class, BlockLift.of(methods, "p.Use#f()I"));
++        assertTrue(BlockLift.show(f).contains("p.Use$S#m()I"));
++        assertEquals(IrInterp.Outcome.returns(4), Jvm.invoke(Jvm.method(b.classes(), "p.Use#f()I")));
++    }
++
++    @Test void theOnlyConcreteInterfaceReceiverMustBeWritable() throws Exception {
++        for (String cls : List.of("p/Bad#Name", "p/Dup")) {
++            Built b = Built.javac(Listing.assemble("""
++                    .class interface p/I 52
++                    .method public abstract m ()I
++                    .end
++                    .class p/Use 52
++                    .method public static f (Lp/I;)I
++                      aload_0
++                      invokeinterface p/I m ()I
++                      ireturn
++                    .end
++                    .class %s 52
++                    .implements p/I
++                    .field public x I
++                    .field public x J
++                    .method public m ()I
++                      iconst_1
++                      ireturn
++                    .end
++                    """.formatted(cls)));
++            assertEquals(List.of("UNRESOLVED_DISPATCH@1"), BlockLift.reasonsOf(BlockLift.m4(b, true, "p.Use#f(Lp/I;)I"), "p.Use#f(Lp/I;)I"));
++        }
++    }
++
++    @Test void throwableConstructorsAreNotCalleesButAnExplicitConstructorEntryIsKept() throws Exception {
++        Built b = Built.compile("javac", "Use.java", """
++                package p;
++                public class Use {
++                    static class Bad extends RuntimeException { int x; Bad() { x = 1; } }
++                    static class Good extends RuntimeException { Good() {} }
++                    static int bad() { throw new Bad(); }
++                    static int good() { throw new Good(); }
++                }
++                """);
++        for (String name : List.of("bad", "good")) {
++            var run = BlockLift.m4(b, true, "p.Use#" + name + "()I");
++            assertEquals(List.of("p.Use#" + name + "()I"), run.stream().map(BlockForm.Method::id).toList());
++        }
++        var explicit = BlockLift.m4(b, true, "p.Use$Bad#<init>()V");
++        assertEquals(List.of("p.Use$Bad#<init>()V"), explicit.stream().map(BlockForm.Method::id).toList());
++    }
++
++    @Test void aUserIntrinsicsCallIsOrdinaryEvenWhenItShadowsThePinnedJar() throws Exception {
++        Built raw = Built.javac(Listing.assemble("""
++                .class kotlin/jvm/internal/Intrinsics 52
++                .method public static checkNotNull (Ljava/lang/Object;)V
++                  aload_0
++                  checkcast [I
++                  iconst_0
++                  bipush 42
++                  iastore
++                  return
++                .end
++                .class p/Use 52
++                .method public static f ([I)I
++                  aload_0
++                  invokestatic kotlin/jvm/internal/Intrinsics checkNotNull (Ljava/lang/Object;)V
++                  aload_0
++                  iconst_0
++                  iaload
++                  ireturn
++                .end
++                """));
++        Built b = new Built("javac", raw.compiler(), raw.classes(), Compile.classPath("kotlinc", raw.classes()));
++        var run = BlockLift.m4(b, true, "p.Use#f([I)I");
++        assertEquals(List.of("UNKNOWN_EXTERNAL:kotlin.jvm.internal.Intrinsics#checkNotNull(Ljava/lang/Object;)V@1"), BlockLift.reasonsOf(run, "p.Use#f([I)I"));
++        assertEquals(2, run.size());
++    }
++}

@@ -1,0 +1,312 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "46df8a6feab299d41977a7871a37cfa7966d7b662a87ffa8929abc59b53f2131",
+  "methods": [
+    {
+      "id": "review.JBox#<init>()V",
+      "lean": "review.JBox.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.JBox#grow()V",
+      "lean": "review.JBox.grow",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.JBox#setX(I)Lreview/JBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":77}
+      ]
+    },
+    {
+      "id": "review.JCell#swapRow()V",
+      "lean": "review.JCell.swapRow",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.JG#reg(Lreview/JRec;)V",
+      "lean": "review.JG.reg",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"void","updated":[]},
+      "assumes": ["nonnull(r)","unshared(r)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.JOpen#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/JOpen;"}
+      ]
+    },
+    {
+      "id": "review.JPt#<init>(I)V",
+      "lean": "review.JPt.new_I_V",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.JPt#<init>(ILreview/JHold;B)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":93}
+      ]
+    },
+    {
+      "id": "review.JPt#<init>(ILreview/JHold;J)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":92}
+      ]
+    },
+    {
+      "id": "review.JPt#<init>(IS)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":94}
+      ]
+    },
+    {
+      "id": "review.JPt#peek()I",
+      "lean": "review.JPt.peek",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.JRec#<init>(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.JRec#<init>(II)V","line":103}
+      ]
+    },
+    {
+      "id": "review.JRec#<init>(II)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULLABLE_FIELD","line":102}
+      ]
+    },
+    {
+      "id": "review.JShape#twice()I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNRESOLVED_DISPATCH","at":2,"line":108}
+      ]
+    },
+    {
+      "id": "review.JWrap#<init>()V",
+      "lean": "review.JWrap.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["review.JPt#<init>(I)V"],
+      "hazards": []
+    },
+    {
+      "id": "review.Rejects#argAssign2(Lreview/JBox;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":120}
+      ]
+    },
+    {
+      "id": "review.Rejects#builder(I)Lreview/JBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.JBox#setX(I)Lreview/JBox;","line":138}
+      ]
+    },
+    {
+      "id": "review.Rejects#condStore2(Lreview/JBox;Z)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":121}
+      ]
+    },
+    {
+      "id": "review.Rejects#copy([I[I)V",
+      "lean": "review.Rejects.copy",
+      "status": "ACCEPTED",
+      "reads": ["a","c"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(c)","unshared(a)","unshared(c)","disjoint(a, c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Rejects#idxField(Lreview/JCell;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":129}
+      ]
+    },
+    {
+      "id": "review.Rejects#lenIdx(Lreview/JCell;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":130}
+      ]
+    },
+    {
+      "id": "review.Rejects#loopKill(Lreview/JCell;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":123}
+      ]
+    },
+    {
+      "id": "review.Rejects#loopMoveTwice(Lreview/JCell;I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":124}
+      ]
+    },
+    {
+      "id": "review.Rejects#loopVal(Lreview/JHold;I)Lreview/JPt;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":125}
+      ]
+    },
+    {
+      "id": "review.Rejects#mkAnon(I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Rejects$1;"}
+      ]
+    },
+    {
+      "id": "review.Rejects#newRow(Lreview/JCell;I)V",
+      "lean": "review.Rejects.newRow",
+      "status": "ACCEPTED",
+      "reads": ["c"],
+      "writes": ["c"],
+      "returns": {"kind":"void","updated":["c"]},
+      "assumes": ["nonnull(c)","unshared(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "review.Rejects#retLoop([[II)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":126}
+      ]
+    },
+    {
+      "id": "review.Rejects#retLoopNull(Lreview/JCell;I)Lreview/JBox;",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":127},
+        {"code":"NULL_ELEMENTS","line":127}
+      ]
+    },
+    {
+      "id": "review.Rejects#rowsViaCall(Lreview/JCell;I)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":128}
+      ]
+    },
+    {
+      "id": "review.Rejects#staleAfterCall(Lreview/JBox;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":122}
+      ]
+    },
+    {
+      "id": "review.Rejects#tickAnon(Lreview/JOpen;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNRESOLVED_DISPATCH","at":1,"line":134}
+      ]
+    },
+    {
+      "id": "review.Rejects#useAbs(Lreview/JAbsBase;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/JAbsBase;"}
+      ]
+    },
+    {
+      "id": "review.Rejects#useNested(Lreview/JExt;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/JExt;"}
+      ]
+    },
+    {
+      "id": "review.Rejects#viaDefault(Lreview/JSq;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.JShape#twice()I","at":1,"line":132}
+      ]
+    },
+    {
+      "id": "review.Rejects#viaIface(Lreview/JSq;)I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNRESOLVED_DISPATCH","at":3,"line":133}
+      ]
+    },
+    {
+      "id": "review.Rejects#viaLocal(Lreview/JCell;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"AMBIGUOUS_PATH","line":131}
+      ]
+    },
+    {
+      "id": "review.Rejects$1#<init>()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/Rejects$1;"},
+        {"code":"UNSUPPORTED_TYPE","detail":"Lreview/JOpen;","line":135}
+      ]
+    }
+  ]
+}

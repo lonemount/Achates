@@ -1,0 +1,22 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -609,7 +609,7 @@ final class MethodAnalysis {
+         }
+         for (var arg : refs.entrySet()) {
+             if (arg.getValue().root().frozen()) {
+-                if (summary.writes(arg.getKey())) { rep("STATIC_ARRAY_WRITE", line); }
++                // Planted: a static-rooted actual may be written by the callee.
+                 if (summary.staticReads().stream().anyMatch(key -> key.type().isArray())) { rep("ALIAS_ARGS", line); }
+             }
+         }
+@@ -628,7 +628,8 @@ final class MethodAnalysis {
+             Path p = refs.get(w.param());
+             if (p != null && formedAt(params, w.param(), p, w.steps())) {
+                 CallAccess effect = new CallAccess(p, w.steps());
+-                out = write(out, effect, line);
++                if (effect.argument().root().frozen()) out = out.invalidate(effect::covers);
++                else out = write(out, effect, line);
+             }
+         }
+         if (chain) {

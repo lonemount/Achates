@@ -1,0 +1,41 @@
+# sastore: store of an int into a short[]: sastore keeps the low 16 bits itself (JVMS 6.5), so 32768 stores -32768, 65535 stores -1, 65536 stores 0, 70000 stores 4464.
+# Operands: short[] array, index, value; the result is the array after the store (the post-state of that parameter) or a throw. A store that throws leaves nothing to compare but the exception class.
+# Order of tests: the reference first (NullPointerException), then the index (ArrayIndexOutOfBoundsException): null with index -1 is NPE. A store does not widen the array: index = length throws.
+# Edges: empty array, one element, the extremes, null; the index list is -1, 0, length-1, length, MAX, MIN. The domain is every curated array, every index from -3 to 9 and the ends of int, and every curated value.
+format: achates-conformance/0.1
+op: sastore
+operands: short[] int int
+edge.0: [] [0] [32767] [-32768] [1,-1] [-32768,32767,0] [32767,-32768,-1,0] [1,2,3,4,5] [128,-129,255,256,-256,-1,1000,-1000] null
+edge.1: 0 -1 1 2 3 4 5 8 9 6 7 -2 -3 2147483647 -2147483648 2147483646 -2147483647 16 255 256
+edge.2: 128 255 256 300 -129 127 -128 0 1 -1 257 32767 32768 65535 65536 -32768 -32769 70000 -2147483648 2147483647 -2147483647 2147483646 305419896 -255 -256 2 3
+domain.0: edge
+domain.1: -3..9,-2147483648,-2147483647,2147483647,2147483646
+domain.2: edge
+row: [1,-1] 0 32768
+row: [1,-1] 0 65535
+row: [1,-1] 0 65536
+row: [1,-1] 0 70000
+row: [1,-1] 0 -32769
+row: [1,-1] 0 32767
+row: [1,-1] 0 -32768
+row: [1,-1] 0 0
+row: [1,-1] 0 1
+row: [1,-1] 0 -1
+row: [1,-1] 0 -2147483648
+row: [1,-1] 0 2147483647
+row: [1,-1] 1 32768
+row: [1,-1] 1 65535
+row: [1,-1] 1 65536
+row: [1,-1] 1 70000
+row: [1,-1] 1 -32769
+row: [1,-1] 1 32767
+row: null 0 32768
+row: null -1 32768
+row: [1,-1] 2 32768
+row: [1,-1] -1 32768
+row: [1,-1] 2147483647 32768
+row: [1,-1] -2147483648 32768
+row: [1,-1] 3 32768
+row: [] 0 32768
+row: [] -1 32768
+row: [0] 1 65535

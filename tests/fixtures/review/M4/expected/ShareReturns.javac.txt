@@ -1,0 +1,17 @@
+ACCEPT  review.RBox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.RBox#self()Lreview/RBox;  ALIAS_RETURN@36
+REJECT  review.RBox#setX(I)Lreview/RBox;  ALIAS_RETURN@37
+ACCEPT  review.RCell#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.RCtr#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+REJECT  review.RCtr#getW()[I  ALIAS_RETURN@50
+ACCEPT  review.RFrame#<init>()V  reads=[] writes=[] ret=fresh cw callees=1
+ACCEPT  review.ShareReturns#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.ShareReturns#condStore(Lreview/RBox;Z)[I  ALIAS_RETURN@62
+REJECT  review.ShareReturns#freshRowsMoved(Lreview/RCell;)[[I  ALIAS_STORE@64
+REJECT  review.ShareReturns#leafField(Lreview/RFrame;)Lreview/RCtr;  ALIAS_RETURN@65
+REJECT  review.ShareReturns#moveThenPart(Lreview/RCell;)Lreview/RBox;  ALIAS_RETURN@63
+REJECT  review.ShareReturns#retAssign(Lreview/RBox;I)[I  ALIAS_RETURN@60
+REJECT  review.ShareReturns#retAssignObj(Lreview/RCell;)Lreview/RBox;  ALIAS_RETURN@61
+REJECT  review.ShareReturns#tempThenRet(Lreview/RBox;)[I  ALIAS_RETURN@59
+ACCEPT  review.ShareReturnsDriver#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.ShareReturnsDriver#run()V  UNKNOWN_EXTERNAL:review.ShareReturns#tempThenRet(Lreview/RBox;)[I@71, UNKNOWN_EXTERNAL:review.ShareReturns#retAssign(Lreview/RBox;I)[I@75, UNKNOWN_EXTERNAL:review.ShareReturns#retAssignObj(Lreview/RCell;)Lreview/RBox;@79, UNKNOWN_EXTERNAL:review.ShareReturns#condStore(Lreview/RBox;Z)[I@83, UNKNOWN_EXTERNAL:review.ShareReturns#moveThenPart(Lreview/RCell;)Lreview/RBox;@87, UNKNOWN_EXTERNAL:review.ShareReturns#freshRowsMoved(Lreview/RCell;)[[I@91, UNKNOWN_EXTERNAL:review.RBox#self()Lreview/RBox;@95, UNKNOWN_EXTERNAL:review.RBox#setX(I)Lreview/RBox;@99, UNKNOWN_EXTERNAL:review.RCtr#getW()[I@103, UNKNOWN_EXTERNAL:review.ShareReturns#leafField(Lreview/RFrame;)Lreview/RCtr;@107

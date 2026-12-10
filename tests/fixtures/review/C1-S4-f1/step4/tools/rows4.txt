@@ -1,0 +1,13 @@
+# C1-S4-f1, reviewer's step 4: what `achates evidence --all --verbose` must print for tools/probes/Rows4.java, under javac and ecj,
+# in a scratch root (run.sh step 3). One line per method: <method>  <the text after "<file> [<compiler>] probe.Rows4#<method>: ">.
+# same, local: OwnArraycopyRowsMayOverlap's rejects with its witness (the indices make the rows one, a forest at entry, a shift of one).
+same([[IIII)V  monitor pass: witness probe.Rows4Driver#same: 1 activation(s), checks [5]
+local([[IIII)V  monitor pass: witness probe.Rows4Driver#local: 1 activation(s), checks [5]
+# One condition of O2 broken each: no alias at the call, an alias made before the activation (no forest at entry), no cell changes.
+apart([[IIII)V  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s) of the method by probe.Rows4Driver#apart; the monitor reported nothing
+entry([[IIII)V  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s) of the method by probe.Rows4Driver#entry; the monitor reported nothing
+still([[IIII)V  monitor fail: no violation of check [5] (ALIAS_ARGS) in 1 activation(s) of the method by probe.Rows4Driver#still; the monitor reported nothing
+# O1 (design note sections 8 and 11): an equal-path copy in the method, or in a callee, passes the reject with no alias at the
+# rejected site: the credit is the activation's. The fixture's methods hold none and call none (step 4, construct4.py).
+both([[IIII)V  monitor pass: witness probe.Rows4Driver#both: 1 activation(s), checks [5]
+via([[IIII)V  monitor pass: witness probe.Rows4Driver#via: 1 activation(s), checks [5]

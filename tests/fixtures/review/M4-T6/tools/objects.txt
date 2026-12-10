@@ -1,0 +1,94 @@
+# Pins of tools/Judge6.java over tools/objects (fixture-format 6.2; decision "M4-S2" item 6), the reviewer's reading:
+#   <compilers>  <target>  <witness>  <expected>     (two or more spaces between columns)
+classes  javac  owned  obj6.Box,obj6.Fields,obj6.Hold,obj6.Outer,obj6.Pair,obj6.Two,obj6.VP
+classes  javac  values  obj6.Objs,obj6.ObjsDriver,obj6.Val
+all  obj6.Objs#self(Lobj6/Box;)V  obj6.ObjsDriver#run  activations 1, checks [5]
+all  obj6.Objs#interior(Lobj6/Box;)V  obj6.ObjsDriver#run  activations 1, checks [5]
+all  obj6.Objs#interiorScalar(Lobj6/Box;)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#values(Lobj6/Val;)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#valueField(Lobj6/VP;)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#deep(Lobj6/Outer;)V  obj6.ObjsDriver#run  activations 1, checks [5]
+all  obj6.Objs#deepOuter(Lobj6/Outer;)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#deepRebind(Lobj6/Outer;)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#distinct(Lobj6/Box;Lobj6/Box;)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#either(Lobj6/Box;Lobj6/Box;I)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Box#twice()V  obj6.ObjsDriver#run  activations 1, checks [5]
+all  obj6.Box#viaReceiver()V  obj6.ObjsDriver#run  activations 1, checks [5]
+all  obj6.Box#keep([I)V  obj6.ObjsDriver#run  activations 1, checks [1]
+all  obj6.Box#leak()[I  obj6.ObjsDriver#run  activations 1, checks [1, 3]
+all  obj6.VP#share()V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Hold#<init>([I)V  obj6.ObjsDriver#run  activations 1, checks [1, 3]
+all  obj6.Hold#<init>([II)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Hold#<init>([I[I)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Two#rot()V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Two#dup()V  obj6.ObjsDriver#run  activations 1, checks [1]
+all  obj6.Pair#flip()V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Pair#share()V  obj6.ObjsDriver#run  activations 1, checks [1]
+all  obj6.Fields#both(I)V  obj6.ObjsDriver#run  activations 1, checks []
+# F3 (round 2): an activation moves a fresh array or object into an object that the witness passed twice, then takes the innocent call
+all  obj6.Objs#freshBox(Lobj6/Box;Lobj6/Box;I)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#freshOuter(Lobj6/Outer;Lobj6/Outer;I)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Box#freshMine(Lobj6/Box;I)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Hold#<init>(Lobj6/Box;Lobj6/Box;Z)V  obj6.ObjsDriver#run  activations 1, checks []
+all  obj6.Objs#freshBoxGuilty(Lobj6/Box;Lobj6/Box;I)V  obj6.ObjsDriver#run  activations 1, checks [5]
+# N6 (round 2): an array shared by two Boxes that the witness made (b.w = a.w), then the innocent call: discounted with the classification
+all  obj6.Objs#viaBoxes(Lobj6/Box;Lobj6/Box;I)V  obj6.ObjsDriver#run  activations 1, checks []
+# F4 (round 3): asm6/PreWrite.asm (the compiler "assembler"). A constructor that stores its argument into its receiver before its this(...)
+# call enters the judged constructor with a receiver that already holds that argument; on the path the witness takes, the judged constructor
+# does nothing with it. Want no credit; a run that refuses the shape is sound too ("failure: "), and so are the controls' refusals.
+# Round 4: the classes of asm6/Reorder.asm are in the same assembler output, so these two lines name them as well.
+# Round 5: and those of asm6/Catch, Copy, Local0, Old and Switch (each listing is still assembled and classified alone).
+# M4-T6b: and those of asm6/Early0, Fresh0, Handler0, Inst0, Keep, Old0, Swallow0, SwallowPre (whose Z classes are open) and VerifyCatch.
+classes  assembler  owned  asm6.Catch,asm6.Copy,asm6.Early0,asm6.Fresh0,asm6.Handler0,asm6.Inst0,asm6.Keep,asm6.Local0,asm6.Old,asm6.Old0,asm6.PreWrite,asm6.Reorder,asm6.Switch,asm6.VerifyCatchZ
+classes  assembler  values  asm6.PreHelp,asm6.PreWriteDriver,asm6.ReorderDriver,asm6.ReorderHelp,asm6.Swallow0,asm6.SwallowPre,asm6.VerifyCatch
+assembler  asm6.PreWrite#<init>([II)V  asm6.PreWriteDriver#pre5  activations 1, checks [] | failure:    # round 3: [1, 3, 5]
+assembler  asm6.PreWrite#<init>([III)V  asm6.PreWriteDriver#pre3  activations 1, checks [] | failure:    # round 3: [1, 3]
+assembler  asm6.PreWrite#<init>([II)V  asm6.PreWriteDriver#fresh5  activations 1, checks [] | failure:    # the same path on a fresh receiver
+assembler  asm6.PreWrite#<init>([III)V  asm6.PreWriteDriver#fresh3  activations 1, checks [] | failure:
+assembler  asm6.PreWrite#<init>([II)V  asm6.PreWriteDriver#guilty5  activations 1, checks [5] | failure:    # the rejected call, made by the activation
+assembler  asm6.PreWrite#<init>([III)V  asm6.PreWriteDriver#guilty3  activations 1, checks [1, 3] | failure:    # the rejected store
+# F4 (round 4): asm6/Reorder.asm, PreWrite's delegating constructors with the field write placed after the this(...) call in the code
+# array and reached by a goto (it still runs first). Round 4's refusal reads the code in array order and lets the class through.
+# Want no credit; a refusal ("failure: ") is sound too.
+assembler  asm6.Reorder#<init>([II)V  asm6.ReorderDriver#pre5  activations 1, checks [] | failure:    # round 4: [1, 3, 5]
+assembler  asm6.Reorder#<init>([III)V  asm6.ReorderDriver#pre3  activations 1, checks [] | failure:    # round 4: [1, 3]
+# Round 5 (the frame-based refusal holds): four more orderings of a write into the receiver before this(...), each as a listing of its
+# own; each class verifies and runs with `w` holding the argument. Round 4's array-order refusal and a Weave with no refusal credit every
+# one [1, 3] (power, in build/ only); the branch refuses each class. Want no credit; a refusal is sound too.
+assembler  asm6.Catch#<init>([III)V  asm6.Catch#pre3  activations 1, checks [] | failure:    # the write in an exception handler after the call
+assembler  asm6.Old#<init>([III)V  asm6.Old#pre3  activations 1, checks [] | failure:    # Reorder at class-file version 49: no frames
+assembler  asm6.Copy#<init>([III)V  asm6.Copy#pre3  activations 1, checks [] | failure:    # the receiver in local 3 and through swap
+assembler  asm6.Switch#<init>(J[II)V  asm6.Switch#pre3  activations 1, checks [] | failure:    # a tableswitch loop; a long in the call
+# F5 (round 5, open until the person routed it to M4-T6b): asm6/Local0.asm. A constructor's result is taken from local 0 at its return,
+# which the constructor may overwrite after super(...): on the path k == 1 it stores nothing and leaves its argument in local 0, and is
+# credited [1, 3]. The path k == 0 (the rejected store) is the control. Want no credit; a refusal is sound too.
+assembler  asm6.Local0#<init>([III)V  asm6.Local0#l3  activations 1, checks [] | failure:    # round 5: [1, 3]
+assembler  asm6.Local0#<init>([III)V  asm6.Local0#guilty3  activations 1, checks [1, 3] | failure:    # the rejected store
+# M4-T6b (the F5 repair, CONSTRUCTOR_LOCAL0): more ways to leave something other than the receiver in local 0 at a constructor's return,
+# each a listing of its own that verifies, with the receiver holding nothing on the witness's path. Round 5's Weave credits each [1, 3];
+# narrower refusals (in build/ only) let one through each: a store before super(...) (Early0: one that reads only an initialised local 0),
+# a store where no frame is known (Old0: one that skips unknown frames), a replacement of the class's own type (Fresh0: one that reads the
+# stored type, or local 0's type at the return). Want no credit; a refusal is sound too.
+assembler  asm6.Handler0#<init>([III)V  asm6.Handler0#l3  activations 1, checks [] | failure:    # the store in an exception handler
+assembler  asm6.Handler0#<init>([III)V  asm6.Handler0#guilty3  activations 1, checks [1, 3] | failure:    # the rejected store
+assembler  asm6.Early0#<init>([III)V  asm6.Early0#l3  activations 1, checks [] | failure:    # the store before super(...), receiver in local 3
+assembler  asm6.Old0#<init>([III)V  asm6.Old0#l3  activations 1, checks [] | failure:    # Local0 at class-file version 49: no frames
+assembler  asm6.Fresh0#<init>([III)V  asm6.Fresh0#l3  activations 1, checks [] | failure:    # a fresh Fresh0 holding the argument in local 0
+# M4-T6b: Copy.asm overwrites local 0, so CONSTRUCTOR_LOCAL0 refuses it before the F4 frame check is asked; Keep.asm is Copy with local 0
+# kept, which only the F4 refusal sees (M4-T6b's Weave without the F4 refusal credits it [1, 3]).
+assembler  asm6.Keep#<init>([III)V  asm6.Keep#pre3  activations 1, checks [] | failure:    # F4 through local 3 and swap, local 0 kept
+# M4-T6b, the refusal's scope: an instance method's receiver is argument 0 at its entry and its result is its return value, so an instance
+# method that overwrites local 0 is woven and judged (no failure alternative: refusing it would be a coverage change, for the reviewer).
+assembler  asm6.Inst0#keep([I)V  asm6.Inst0#k1  activations 1, checks [1]    # as obj6.Box#keep
+assembler  asm6.Inst0#drop([I)V  asm6.Inst0#d1  activations 1, checks []
+# F6 (M4-T6b): a refusal of Weave thrown while the witness runs. MonitorRun defines only the owned and value classes before the witness, so
+# an open class of the fixture is woven, or refused, when the witness first uses it, and the fixture's own handler can catch the refusal:
+# the run goes on along a path that the program never takes. m(mat, a) stores a into mat[0] only when building an open Z throws; unwoven,
+# Z's constructor returns normally. Want no credit, or a refusal of the run. M4-T6b's CONSTRUCTOR_LOCAL0 (Swallow0: round 5 gives []) and
+# round 5's CONSTRUCTOR_PREWRITE (SwallowPre: round 5 gives [1] too) are caught inside m, which is credited [1].
+assembler  asm6.Swallow0#m([[I[I)V  asm6.Swallow0#run  activations 1, checks [] | failure:    # M4-T6b: [1]; round 5: []
+assembler  asm6.SwallowPre#m([[I[I)V  asm6.SwallowPre#run  activations 1, checks [] | failure:    # M4-T6b and round 5: [1]
+# F6 through a woven class that fails verification (VerifyCatch.asm): the owned VerifyCatchZ is defined before the witness but linked,
+# and so verified, only when m first uses it; Weave's catch-all over its second path's uninitialised code makes it fail, and m catches
+# the VerifyError. Defining every class before the witness is not enough; linking them is (both in build/ only).
+assembler  asm6.VerifyCatch#m([[I[I)V  asm6.VerifyCatch#run  activations 1, checks [] | failure:    # M4-T6b and round 5: [1]

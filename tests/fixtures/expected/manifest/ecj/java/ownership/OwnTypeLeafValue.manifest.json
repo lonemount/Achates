@@ -1,0 +1,90 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "feaf3152d5152ae8505cfa3fa51271ced0adc6f096e990705e94078e2ba74511",
+  "methods": [
+    {
+      "id": "ownership.OwnTypeLeafValue#mix(Lownership/Tag;Lownership/Tag;)J",
+      "lean": "ownership.OwnTypeLeafValue.mix",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafValue#next(Lownership/Tag;)Lownership/Tag;",
+      "lean": "ownership.OwnTypeLeafValue.next",
+      "status": "ACCEPTED",
+      "reads": ["t"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(t)","unshared(t)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Tag#<init>(IJ)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafValue#put(Lownership/Slot;Lownership/Slot;Lownership/Tag;)V",
+      "lean": "ownership.OwnTypeLeafValue.put",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": ["w","v"],
+      "returns": {"kind":"void","updated":["w","v"]},
+      "assumes": ["nonnull(w)","nonnull(v)","nonnull(p)","unshared(w)","unshared(v)","unshared(p)","disjoint(w, v)","disjoint(w, p)","disjoint(v, p)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnTypeLeafValue#same(Lownership/Tag;)Lownership/Tag;",
+      "lean": "ownership.OwnTypeLeafValue.same",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(t)","unshared(t)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Tag#<init>(IJ)V",
+      "lean": "ownership.Tag.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Tag#shifted(I)Lownership/Tag;",
+      "lean": "ownership.Tag.shifted",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Tag#<init>(IJ)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Tag#weight()J",
+      "lean": "ownership.Tag.weight",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

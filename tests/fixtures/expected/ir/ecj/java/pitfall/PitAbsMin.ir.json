@@ -1,0 +1,109 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "pitfall.PitAbsMin#abs(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#abs(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":17},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":17}
+      ]
+    },
+    {
+      "id": "pitfall.PitAbsMin#absLong(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#abs(J)J","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":19},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":19}
+      ]
+    },
+    {
+      "id": "pitfall.PitAbsMin#absNegative(I)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#abs(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":21},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"0"}},"line":21}
+          ],
+          "else": [],
+          "line": 21
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"1"}},"line":21}
+      ]
+    },
+    {
+      "id": "pitfall.PitAbsMin#absNegativeLong(J)Z",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"Z","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#abs(J)J","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":23},
+        {
+          "k": "if",
+          "cond": {"k":"cmp","op":"icmpge","left":{"k":"binop","op":"lcmp","left":{"k":"load","place":{"k":"local","name":"t1"}},"right":{"k":"const","type":"J","value":"0"}},"right":{"k":"const","type":"I","value":"0"}},
+          "then": [
+            {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"0"}},"line":23}
+          ],
+          "else": [],
+          "line": 23
+        },
+        {"k":"return","value":{"k":"conv","op":"toBool","arg":{"k":"const","type":"I","value":"1"}},"line":23}
+      ]
+    },
+    {
+      "id": "pitfall.PitAbsMin#absOfMin()I",
+      "compiler": "ecj",
+      "params": [],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#abs(I)I","args":[{"k":"const","type":"I","value":"-2147483648"}]},"line":25},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":25}
+      ]
+    },
+    {
+      "id": "pitfall.PitAbsMin#absOfMinLong()J",
+      "compiler": "ecj",
+      "params": [],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"J"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"java.lang.Math#abs(J)J","args":[{"k":"const","type":"J","value":"-9223372036854775808"}]},"line":27},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":27}
+      ]
+    }
+  ]
+}

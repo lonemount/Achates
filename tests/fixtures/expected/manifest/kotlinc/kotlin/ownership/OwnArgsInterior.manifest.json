@@ -1,0 +1,56 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "50e706e263bd960c73e2a71e922627b4c56923254a0bb8e64df58fcfd34b4658",
+  "methods": [
+    {
+      "id": "ownership.OwnArgsInterior#both()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":36}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsInteriorKt#interiorBoth(Lownership/OwnArgsInterior;)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":55}
+      ]
+    },
+    {
+      "id": "ownership.OwnArgsInteriorKt#interiorOk(Lownership/OwnArgsInterior;)V",
+      "lean": "ownership.OwnArgsInteriorKt.interiorOk",
+      "status": "ACCEPTED",
+      "reads": ["b"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","unshared(b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnArgsInteriorKt#writeX(Lownership/OwnArgsInterior;[I)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsInteriorKt#writeBoth(Lownership/OwnArgsInterior;[I)V",
+      "lean": "ownership.OwnArgsInteriorKt.writeBoth",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["b","a"],
+      "returns": {"kind":"void","updated":["b","a"]},
+      "assumes": ["nonnull(b)","nonnull(a)","unshared(b)","unshared(a)","disjoint(b, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnArgsInteriorKt#writeX(Lownership/OwnArgsInterior;[I)V",
+      "lean": "ownership.OwnArgsInteriorKt.writeX",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["b"],
+      "returns": {"kind":"void","updated":["b"]},
+      "assumes": ["nonnull(b)","nonnull(a)","unshared(b)","unshared(a)","disjoint(b, a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

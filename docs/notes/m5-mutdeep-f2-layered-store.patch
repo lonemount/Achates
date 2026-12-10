@@ -1,0 +1,583 @@
+diff --git a/frontend/cli/src/main/java/achates/cli/ConformanceCommand.java b/frontend/cli/src/main/java/achates/cli/ConformanceCommand.java
+index fa4bdad2..3924b623 100644
+--- a/frontend/cli/src/main/java/achates/cli/ConformanceCommand.java
++++ b/frontend/cli/src/main/java/achates/cli/ConformanceCommand.java
+@@ -64,6 +64,9 @@ public final class ConformanceCommand implements Callable<Integer> {
+     @Option(names = "--cache", description = "The memo store (default: $ACHATES_CACHE, else <root>/.achates-cache), under which conformance/ is used.")
+     Path cache;
+ 
++    @Option(names = "--cache-below", description = "Read matching results from this store after an upper-store miss; never write here.")
++    Path cacheBelow;
++
+     @Option(names = "--timeout-ms", description = "The per-call timeout of each side, D13 (default: ${DEFAULT-VALUE}).")
+     long timeoutMillis = 2000;
+ 
+@@ -163,7 +166,7 @@ public final class ConformanceCommand implements Callable<Integer> {
+             }
+         }
+         Harness.Config config = new Harness.Config(repo, cases != null ? cases : repo.resolve(CaseLint.DIRECTORY), jdkHome, p, seed,
+-                new MemoCache((cache != null ? new MemoCache(cache) : MemoCache.fromEnvironment(System.getenv(), repo)).root().resolve("conformance")), timeoutMillis, 10_000,
++                MemoCache.select(cache, cacheBelow, System.getenv(), repo).sub("conformance"), timeoutMillis, 10_000,
+                 jobs != null ? jobs : Math.min(4, Runtime.getRuntime().availableProcessors()));
+         List<OpResult> results = new Harness(config).run(names, vectors);
+         if (mutationRows) MutationRows.conformance(results, err);
+diff --git a/frontend/cli/src/main/java/achates/cli/DiffCommand.java b/frontend/cli/src/main/java/achates/cli/DiffCommand.java
+index 0f30935f..f945a2a1 100644
+--- a/frontend/cli/src/main/java/achates/cli/DiffCommand.java
++++ b/frontend/cli/src/main/java/achates/cli/DiffCommand.java
+@@ -109,6 +109,9 @@ public final class DiffCommand implements Callable<Integer> {
+     @Option(names = "--cache", description = "The memo store (default: $ACHATES_CACHE, else <root>/.achates-cache), under which diff/ and jvm-run results are kept.")
+     Path cache;
+ 
++    @Option(names = "--cache-below", description = "Read matching results from this store after an upper-store miss; never write here.")
++    Path cacheBelow;
++
+     @Option(names = "--root", description = "Repository root (default: the nearest parent directory with versions.toml).")
+     Path root;
+ 
+@@ -119,6 +122,12 @@ public final class DiffCommand implements Callable<Integer> {
+     public Integer call() throws IOException, InterruptedException {
+         PrintWriter out = spec.commandLine().getOut();
+         PrintWriter err = spec.commandLine().getErr();
++        // MC3/MC5: ExtractionMemo hashes its own class, yet currently drops the lower layer.
++        // Until the architect resolves that no-key-change constraint, keep no verdict.
++        if (cacheBelow != null) {
++            err.println("achates diff: harness error: layered extraction cache is unavailable pending M5-mutdeep-f2's key decision");
++            return 2;
++        }
+         Profile p;
+         try {
+             p = Profile.byName(profile);
+@@ -148,7 +157,7 @@ public final class DiffCommand implements Callable<Integer> {
+             err.println("achates diff: --milestone is M<n>, not '" + milestone + "'");
+             return 2;
+         }
+-        MemoCache store = cache != null ? new MemoCache(cache) : MemoCache.fromEnvironment(System.getenv(), repo);
++        MemoCache store = MemoCache.select(cache, cacheBelow, System.getenv(), repo);
+         boolean all = method.equals("all");
+         Affected change = null;
+         if (affected) {
+@@ -223,7 +232,7 @@ public final class DiffCommand implements Callable<Integer> {
+         } catch (RuntimeException e) {
+             runtime = null;   // the key cannot be computed: every result is a miss and none is stored
+         }
+-        Diff.Config config = new Diff.Config(p, seed, new MemoCache(store.root().resolve("diff")), repo.resolve(Pins.DIRECTORY), runtime,
++        Diff.Config config = new Diff.Config(p, seed, store.sub("diff"), repo.resolve(Pins.DIRECTORY), runtime,
+                 Fingerprints.leanIdentity(repo), Fingerprints.jdkIdentity(), timeoutMs, 10_000,
+                 jobs != null ? Math.max(1, jobs) : Math.min(4, Runtime.getRuntime().availableProcessors()));
+         List<MethodResult> results;
+diff --git a/frontend/cli/src/main/java/achates/cli/DiffUnits.java b/frontend/cli/src/main/java/achates/cli/DiffUnits.java
+index e48dc759..bbe9eb9e 100644
+--- a/frontend/cli/src/main/java/achates/cli/DiffUnits.java
++++ b/frontend/cli/src/main/java/achates/cli/DiffUnits.java
+@@ -101,7 +101,7 @@ final class DiffUnits {
+         } catch (RuntimeException e) {
+             runtime = null;   // the key cannot be computed: every result is a miss and none is stored
+         }
+-        return new achates.diff.Diff.Config(p, seed, new MemoCache(store.root().resolve("diff")), repo.resolve(achates.diff.Pins.DIRECTORY), runtime,
++        return new achates.diff.Diff.Config(p, seed, store.sub("diff"), repo.resolve(achates.diff.Pins.DIRECTORY), runtime,
+                 Fingerprints.leanIdentity(repo), Fingerprints.jdkIdentity(), timeoutMs, 10_000,
+                 jobs != null ? Math.max(1, jobs) : Math.min(4, Runtime.getRuntime().availableProcessors()));
+     }
+@@ -418,7 +418,7 @@ final class DiffUnits {
+         try (Stream<Path> s = Files.list(dir.resolve("src/gen"))) {
+             sources = s.filter(x -> x.toString().endsWith(extension)).sorted().toList();
+         }
+-        SourceSet.Outcome built = SourceSet.compile(compiler, sources, classes, store.root());
++        SourceSet.Outcome built = SourceSet.compileWithStore(compiler, sources, classes, store);
+         if (!built.errors().isEmpty()) {
+             err.println("achates diff: the generated programs do not compile with " + compiler + ": "
+                     + built.errors().stream().limit(5).reduce((a, b) -> a + "; " + b).orElse("failed"));
+diff --git a/frontend/cli/src/main/java/achates/cli/EvidenceCommand.java b/frontend/cli/src/main/java/achates/cli/EvidenceCommand.java
+index eae183c1..7b5baa74 100644
+--- a/frontend/cli/src/main/java/achates/cli/EvidenceCommand.java
++++ b/frontend/cli/src/main/java/achates/cli/EvidenceCommand.java
+@@ -87,6 +87,9 @@ public final class EvidenceCommand implements Callable<Integer> {
+     @Option(names = "--cache", description = "The memo store (default: $ACHATES_CACHE, else <root>/.achates-cache), under which diff/ and evidence/ results are kept.")
+     Path cache;
+ 
++    @Option(names = "--cache-below", description = "Read matching results from this store after an upper-store miss; never write here.")
++    Path cacheBelow;
++
+     @Option(names = "--root", description = "Repository root (default: the nearest parent directory with versions.toml).")
+     Path root;
+ 
+@@ -97,6 +100,10 @@ public final class EvidenceCommand implements Callable<Integer> {
+     public Integer call() throws IOException, InterruptedException {
+         PrintWriter out = spec.commandLine().getOut();
+         PrintWriter err = spec.commandLine().getErr();
++        if (cacheBelow != null) {
++            err.println("achates evidence: harness error: layered extraction cache is unavailable pending M5-mutdeep-f2's key decision");
++            return 2;
++        }
+         if (all == !paths.isEmpty()) {
+             err.println("achates evidence: give --all or the fixtures to check, not both and not neither");
+             return 2;
+@@ -122,7 +129,7 @@ public final class EvidenceCommand implements Callable<Integer> {
+             err.println("achates evidence: --milestone is M<n>, not '" + milestone + "'");
+             return 2;
+         }
+-        MemoCache store = cache != null ? new MemoCache(cache) : MemoCache.fromEnvironment(System.getenv(), repo);
++        MemoCache store = MemoCache.select(cache, cacheBelow, System.getenv(), repo);
+         Path builtDir = (built != null ? built : repo.resolve("build/fixtures")).toAbsolutePath().normalize();
+         FixtureSet set = FixtureSet.load(repo, paths, withWaiting);
+         for (FixtureError e : set.errors()) {
+diff --git a/frontend/cli/src/main/java/achates/cli/EvidenceJudge.java b/frontend/cli/src/main/java/achates/cli/EvidenceJudge.java
+index ab87354e..cf4dca36 100644
+--- a/frontend/cli/src/main/java/achates/cli/EvidenceJudge.java
++++ b/frontend/cli/src/main/java/achates/cli/EvidenceJudge.java
+@@ -51,7 +51,7 @@ final class EvidenceJudge {
+ 
+     /** @param diff the differential's results by {@code <unit>|<method id>} ({@link #diffKey}) */
+     EvidenceJudge(MemoCache store, Map<String, MethodResult> diff) {
+-        this.store = new MemoCache(store.root().resolve("evidence"));
++        this.store = store.sub("evidence");
+         this.diff = diff;
+         this.tool = Hashes.code(java.util.stream.Stream.concat(java.util.Arrays.stream(MonitorRun.codeClasses()), java.util.stream.Stream.of(HeapMonitor.class)).toArray(Class<?>[]::new));
+     }
+diff --git a/frontend/cli/src/main/java/achates/cli/FixturesCommand.java b/frontend/cli/src/main/java/achates/cli/FixturesCommand.java
+index 90cb6aa7..4b735200 100644
+--- a/frontend/cli/src/main/java/achates/cli/FixturesCommand.java
++++ b/frontend/cli/src/main/java/achates/cli/FixturesCommand.java
+@@ -153,6 +153,9 @@ public final class FixturesCommand implements Runnable {
+         @Option(names = "--cache", description = "The memo store of the compiles (default: $ACHATES_CACHE, else <root>/.achates-cache), under which compile/ is used.")
+         Path cache;
+ 
++        @Option(names = "--cache-below", description = "Read matching results from this store after an upper-store miss; never write here.")
++        Path cacheBelow;
++
+         @Option(names = "--no-cache", description = "Compile every file; read and write no memo.")
+         boolean noCache;
+ 
+@@ -198,8 +201,8 @@ public final class FixturesCommand implements Runnable {
+                     set = common.load(repo, hit);
+                 }
+             }
+-            Path store = noCache ? null : cache != null ? cache : MemoCache.fromEnvironment(System.getenv(), repo).root();
+-            FixtureBuild.Report r = FixtureBuild.build(set, milestone, out.toAbsolutePath().normalize(), store == null ? null : store.toAbsolutePath().normalize());
++            MemoCache store = noCache ? null : MemoCache.select(cache, cacheBelow, System.getenv(), repo);
++            FixtureBuild.Report r = FixtureBuild.buildWithStore(set, milestone, out.toAbsolutePath().normalize(), store);
+             r.lines().forEach(stdout::println);
+             for (FixtureError e : r.errors()) {
+                 err.println(e);
+@@ -270,6 +273,9 @@ public final class FixturesCommand implements Runnable {
+         @Option(names = "--cache", description = "The memo store of the extractions (default: $ACHATES_CACHE, else <root>/.achates-cache), under which extract/ is used.")
+         Path cache;
+ 
++        @Option(names = "--cache-below", description = "Read matching results from this store after an upper-store miss; never write here.")
++        Path cacheBelow;
++
+         @Option(names = "--no-cache", description = "Extract every unit; read and write no memo.")
+         boolean noCache;
+ 
+@@ -283,6 +289,10 @@ public final class FixturesCommand implements Runnable {
+         public Integer call() {
+             PrintWriter out = spec.commandLine().getOut();
+             PrintWriter err = spec.commandLine().getErr();
++            if (cacheBelow != null) {
++                err.println("achates fixtures golden: harness error: layered extraction cache is unavailable pending M5-mutdeep-f2's key decision");
++                return 2;
++            }
+             Path repo = common.root();
+             int milestone = common.milestone(repo, err);
+             if (milestone < 0) {
+@@ -324,7 +334,7 @@ public final class FixturesCommand implements Runnable {
+             }
+             Path dir = (built != null ? built : repo.resolve("build/fixtures")).toAbsolutePath().normalize();
+             // the extraction of each unit is kept under what it reads (ExtractionMemo); `fixtures ir` and `fixtures lean` keep nothing, so the determinism check makes both of its runs
+-            MemoCache store = noCache ? null : cache != null ? new MemoCache(cache) : MemoCache.fromEnvironment(System.getenv(), repo);
++            MemoCache store = noCache ? null : MemoCache.select(cache, cacheBelow, System.getenv(), repo);
+             GoldenIr.Extraction found = GoldenIr.extract(set, milestone, dir, Rewrites.NONE, store);
+             for (FixtureError e : found.errors()) {
+                 err.println(e);
+diff --git a/frontend/cli/src/main/java/achates/cli/NearMissCommand.java b/frontend/cli/src/main/java/achates/cli/NearMissCommand.java
+index afd4e186..f9e4c23f 100644
+--- a/frontend/cli/src/main/java/achates/cli/NearMissCommand.java
++++ b/frontend/cli/src/main/java/achates/cli/NearMissCommand.java
+@@ -69,7 +69,7 @@ public final class NearMissCommand implements Callable<Integer> {
+             files = s.filter(p -> p.toString().endsWith(DiffUnits.SEED_SET_COMPILERS.get(compiler))).sorted().toList();
+           }
+           if (files.size() != count) throw new IllegalStateException("near-miss source count: " + files.size() + " != " + count);
+-          var compiled = SourceSet.compile(compiler, files, classes, cache == null ? null : cache.root());
++          var compiled = SourceSet.compileWithStore(compiler, files, classes, cache);
+           if (!compiled.errors().isEmpty()) {
+             compiled.errors().forEach(log::println);
+             failures++;
+@@ -88,7 +88,7 @@ public final class NearMissCommand implements Callable<Integer> {
+               .string("classpath", ExtractionMemo.classPathHash(paths))
+               .string("extraction", ExtractionMemo.identity())
+               .string("comparison", ExtractionMemo.nestHash(NearMissCommand.class));
+-          MemoCache memo = cache == null ? null : new MemoCache(cache.root().resolve("near-miss"));
++          MemoCache memo = cache == null ? null : cache.sub("near-miss");
+           var hit = memo == null ? java.util.Optional.<byte[]>empty() : memo.get(key);
+           int good = 0, bad = 0;
+           if (hit.isPresent()) {
+diff --git a/frontend/cli/src/test/java/achates/cli/LayeredCacheCommandsTest.java b/frontend/cli/src/test/java/achates/cli/LayeredCacheCommandsTest.java
+new file mode 100644
+index 00000000..799e38fa
+--- /dev/null
++++ b/frontend/cli/src/test/java/achates/cli/LayeredCacheCommandsTest.java
+@@ -0,0 +1,37 @@
++package achates.cli;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.io.PrintWriter;
++import java.io.StringWriter;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.util.ArrayList;
++import java.util.List;
++import org.junit.jupiter.api.Tag;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.io.TempDir;
++
++/** An unresolved extraction-key rule must give no judgement and write no store. */
++@Tag("fast")
++class LayeredCacheCommandsTest {
++    @TempDir Path tmp;
++
++    @Test void commandsNeedingExtractionRefuseTheLowerStoreBeforeAnyResult() {
++        for (var command : List.of(List.of("diff", "--method", "all"), List.of("evidence", "--all"), List.of("fixtures", "golden"))) {
++            var cli = Main.commandLine();
++            var out = new StringWriter();
++            var err = new StringWriter();
++            cli.setOut(new PrintWriter(out, true)).setErr(new PrintWriter(err, true));
++            var args = new ArrayList<>(command);
++            args.addAll(List.of("--cache", tmp.resolve("upper").toString(), "--cache-below", tmp.resolve("lower").toString()));
++            assertEquals(2, cli.execute(args.toArray(String[]::new)), err.toString());
++            assertTrue(err.toString().contains("harness error: layered extraction cache is unavailable"), err.toString());
++            assertEquals("", out.toString());
++            assertFalse(Files.exists(tmp.resolve("upper")));
++            assertFalse(Files.exists(tmp.resolve("lower")));
++        }
++    }
++}
+diff --git a/frontend/fixture/build.gradle.kts b/frontend/fixture/build.gradle.kts
+index 8832ea5d..b21a540e 100644
+--- a/frontend/fixture/build.gradle.kts
++++ b/frontend/fixture/build.gradle.kts
+@@ -4,6 +4,7 @@ plugins { id("achates.java-module") }
+ // kotlin-stdlib is the pinned library that Kotlin fixtures compile and run against.
+ // ASM builds the `.asm` listings into class files (Assembler); asm-util gives it ASM's own table of mnemonics.
+ dependencies {
++    implementation(project(":frontend:verify"))
+     implementation(libs.asm)
+     implementation(libs.asm.util)
+     implementation(libs.ecj)
+diff --git a/frontend/fixture/src/main/java/achates/fixture/CompileCache.java b/frontend/fixture/src/main/java/achates/fixture/CompileCache.java
+index 3c3b9db6..5470477b 100644
+--- a/frontend/fixture/src/main/java/achates/fixture/CompileCache.java
++++ b/frontend/fixture/src/main/java/achates/fixture/CompileCache.java
+@@ -1,5 +1,7 @@
+ package achates.fixture;
+ 
++import achates.verify.MemoCache;
++
+ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.charset.StandardCharsets;
+@@ -19,10 +21,14 @@ import java.util.stream.Stream;
+  * its place, then renamed), so a reader in another process never sees a partial one; it is never changed afterwards.
+  */
+ final class CompileCache {
+-  private final Path root;
++  private final MemoCache cache;
+ 
+   CompileCache(Path root) {
+-    this.root = root.resolve("compile");
++    this(new MemoCache(root));
++  }
++
++  CompileCache(MemoCache store) {
++    this.cache = store.sub("compile");
+   }
+ 
+   /** The key of compiling {@code source} with {@code compiler}. */
+@@ -49,15 +55,13 @@ final class CompileCache {
+   }
+ 
+   private Path entry(String key) {
+-    return root.resolve(key.substring(0, 2)).resolve(key);
++    return cache.entryHex(key);
+   }
+ 
+   /** Copies the entry for {@code key} into the empty directory {@code dir}; false when there is none. */
+   boolean restore(String key, Path dir) {
+-    Path e = entry(key);
+-    if (!Files.isDirectory(e)) {
+-      return false;
+-    }
++    Path e = cache.directory(key).orElse(null);
++    if (e == null) return false;
+     copyTree(e, dir);
+     return true;
+   }
+@@ -78,7 +82,7 @@ final class CompileCache {
+         deleteTree(tmp);   // another writer was first
+       } catch (AtomicMoveNotSupportedException e) {
+         deleteTree(tmp);
+-        throw new UncheckedIOException("the cache directory does not support atomic renames: " + root, e);
++        throw new UncheckedIOException("the cache directory does not support atomic renames: " + cache.root(), e);
+       }
+     } catch (IOException e) {
+       throw new UncheckedIOException(e);
+diff --git a/frontend/fixture/src/main/java/achates/fixture/FixtureBuild.java b/frontend/fixture/src/main/java/achates/fixture/FixtureBuild.java
+index 825b4888..706b879a 100644
+--- a/frontend/fixture/src/main/java/achates/fixture/FixtureBuild.java
++++ b/frontend/fixture/src/main/java/achates/fixture/FixtureBuild.java
+@@ -1,5 +1,7 @@
+ package achates.fixture;
+ 
++import achates.verify.MemoCache;
++
+ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+@@ -57,6 +59,10 @@ public final class FixtureBuild {
+    * The checks that follow run one fixture after another, so the report is the same whatever the order of the compiles.
+    */
+   public static Report build(FixtureSet set, int milestone, Path out, Path cache) {
++    return buildWithStore(set, milestone, out, cache == null ? null : new MemoCache(cache));
++  }
++
++  public static Report buildWithStore(FixtureSet set, int milestone, Path out, MemoCache cache) {
+     List<String> lines = new ArrayList<>();
+     List<FixtureError> errors = new ArrayList<>();
+     int deferred = 0;
+diff --git a/frontend/fixture/src/main/java/achates/fixture/SourceSet.java b/frontend/fixture/src/main/java/achates/fixture/SourceSet.java
+index 4b35ae1e..4893ad47 100644
+--- a/frontend/fixture/src/main/java/achates/fixture/SourceSet.java
++++ b/frontend/fixture/src/main/java/achates/fixture/SourceSet.java
+@@ -1,5 +1,7 @@
+ package achates.fixture;
+ 
++import achates.verify.MemoCache;
++
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+@@ -31,6 +33,10 @@ public final class SourceSet {
+    * @param cache the memo store, or {@code null} for none; compiles are kept under {@code <cache>/compile}
+    */
+   public static Outcome compile(String compiler, List<Path> sources, Path outDir, Path cache) {
++    return compileWithStore(compiler, sources, outDir, cache == null ? null : new MemoCache(cache));
++  }
++
++  public static Outcome compileWithStore(String compiler, List<Path> sources, Path outDir, MemoCache cache) {
+     CompileCache store = cache == null || !Compilers.memoized(compiler) ? null : new CompileCache(cache);
+     int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors()));
+     ExecutorService pool = Executors.newFixedThreadPool(threads, r -> {
+diff --git a/frontend/fixture/src/test/java/achates/fixture/SourceSetTest.java b/frontend/fixture/src/test/java/achates/fixture/SourceSetTest.java
+index e73a30a6..2c4709a7 100644
+--- a/frontend/fixture/src/test/java/achates/fixture/SourceSetTest.java
++++ b/frontend/fixture/src/test/java/achates/fixture/SourceSetTest.java
+@@ -2,6 +2,10 @@ package achates.fixture;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertArrayEquals;
++
++import achates.verify.MemoCache;
+ 
+ import java.io.IOException;
+ import java.nio.file.Files;
+@@ -73,4 +77,28 @@ class SourceSetTest {
+     }
+     throw new AssertionError("gcc is not a compiler of the build");
+   }
++
++  @Test void generatedCompilesReadBelowAndWriteNewResultsOnlyAbove() throws IOException {
++    Path source = source("G.java", klass("G"));
++    Path lower = tmp.resolve("lower");
++    Path upper = tmp.resolve("upper");
++    Path first = Files.createDirectory(tmp.resolve("first"));
++    assertEquals(1, SourceSet.compile("javac", List.of(source), first, lower).compiled());
++    Path lowerEntry = new MemoCache(lower).sub("compile").entryHex(CompileCache.key("javac", source));
++    byte[] original = Files.readAllBytes(lowerEntry.resolve("gen/G.class"));
++    Path second = Files.createDirectory(tmp.resolve("second"));
++    var hit = SourceSet.compileWithStore("javac", List.of(source), second, new MemoCache(upper, lower));
++    assertEquals(1, hit.cached());
++    assertEquals(0, hit.compiled());
++    assertFalse(Files.exists(upper), "lower hits do not publish into the upper store");
++    assertArrayEquals(original, Files.readAllBytes(second.resolve("gen/G.class")));
++    Files.writeString(source, klass("G").replace("x + 1", "x - 1"));
++    Path changed = Files.createDirectory(tmp.resolve("changed"));
++    var miss = SourceSet.compileWithStore("javac", List.of(source), changed, new MemoCache(upper, lower));
++    assertEquals(1, miss.compiled());
++    assertEquals(0, miss.cached());
++    assertTrue(Files.isDirectory(new MemoCache(upper).sub("compile").entryHex(CompileCache.key("javac", source))));
++    assertFalse(Files.exists(new MemoCache(lower).sub("compile").entryHex(CompileCache.key("javac", source))));
++    assertArrayEquals(original, Files.readAllBytes(lowerEntry.resolve("gen/G.class")));
++  }
+ }
+diff --git a/frontend/verify/src/main/java/achates/verify/MemoCache.java b/frontend/verify/src/main/java/achates/verify/MemoCache.java
+index d6e47192..1fdfce72 100644
+--- a/frontend/verify/src/main/java/achates/verify/MemoCache.java
++++ b/frontend/verify/src/main/java/achates/verify/MemoCache.java
+@@ -24,9 +24,33 @@ public final class MemoCache {
+   public static final String DEFAULT_DIR = ".achates-cache";
+ 
+   private final Path root;
++  private final Path below;
+ 
+   public MemoCache(Path root) {
++    this(root, null);
++  }
++
++  /** Read upper entries first and lower entries on a miss; every write stays in the upper directory. */
++  public MemoCache(Path root, Path below) {
+     this.root = root;
++    this.below = below;
++    if (below != null) {
++      Path upperReal = location(root);
++      Path lowerReal = location(below);
++      if (upperReal.startsWith(lowerReal) || lowerReal.startsWith(upperReal)) {
++        throw new IllegalArgumentException("cache upper and lower directories must not overlap");
++      }
++    }
++  }
++
++  /** Resolve existing ancestors without creating either layer; aliases cannot turn an upper write into a lower write. */
++  private static Path location(Path path) {
++    Path absolute = path.toAbsolutePath().normalize();
++    Path parent = absolute;
++    while (parent != null && !Files.exists(parent, java.nio.file.LinkOption.NOFOLLOW_LINKS)) parent = parent.getParent();
++    if (parent == null) throw new IllegalArgumentException("cache has no existing ancestor: " + path);
++    try { return parent.toRealPath().resolve(parent.relativize(absolute)); }
++    catch (IOException failure) { throw new UncheckedIOException(failure); }
+   }
+ 
+   /** The cache that {@code env} selects; {@code repoRoot} is used only when {@code ACHATES_CACHE} is unset or empty. */
+@@ -39,17 +63,57 @@ public final class MemoCache {
+     return root;
+   }
+ 
++  public Path below() { return below; }
++
++  /** Each sub-store keeps both layers, so no caller drops the lower layer while choosing its namespace. */
++  public MemoCache sub(String name) {
++    if (name.isEmpty() || name.equals(".") || name.equals("..") || name.contains("/") || name.contains("\\")) {
++      throw new IllegalArgumentException("cache sub-store must be one name: " + name);
++    }
++    return new MemoCache(root.resolve(name), below == null ? null : below.resolve(name));
++  }
++
++  /** The CLI chooses the command's store once, then passes the object to every consumer. */
++  public static MemoCache select(Path upper, Path lower, Map<String, String> env, Path repoRoot) {
++    return new MemoCache(upper == null ? fromEnvironment(env, repoRoot).root() : upper, lower);
++  }
++
+   /** The file that holds the entry for {@code key}. Entries fan out over two-character subdirectories. */
+   public Path entry(CacheKey key) {
+     var hex = key.hex();
++    return entryHex(hex);
++  }
++
++  /** Directory-valued stores use the same fanout and unchanged hexadecimal key as byte-valued stores. */
++  public Path entryHex(String hex) {
++    if (!hex.matches("[0-9a-f]{64}")) throw new IllegalArgumentException("cache key must be SHA-256 hex");
+     return root.resolve(hex.substring(0, 2)).resolve(hex);
+   }
+ 
++  public Optional<Path> directory(String hex) {
++    Path upper = entryHex(hex);
++    if (Files.isDirectory(upper)) return Optional.of(upper);
++    if (Files.exists(upper)) throw new UncheckedIOException(new IOException("cache directory entry has another kind: " + upper));
++    Path lower = below == null ? null : below.resolve(hex.substring(0, 2)).resolve(hex);
++    if (lower == null) return Optional.empty();
++    if (Files.isDirectory(lower)) return Optional.of(lower);
++    if (Files.exists(lower)) throw new UncheckedIOException(new IOException("cache directory entry has another kind: " + lower));
++    return Optional.empty();
++  }
++
+   public Optional<byte[]> get(CacheKey key) {
+     try {
+       return Optional.of(Files.readAllBytes(entry(key)));
+     } catch (java.nio.file.NoSuchFileException e) {
+-      return Optional.empty();
++      if (below == null) return Optional.empty();
++      var hex = key.hex();
++      try {
++        return Optional.of(Files.readAllBytes(below.resolve(hex.substring(0, 2)).resolve(hex)));
++      } catch (java.nio.file.NoSuchFileException missing) {
++        return Optional.empty();
++      } catch (IOException failure) {
++        throw new UncheckedIOException(failure);
++      }
+     } catch (IOException e) {
+       throw new UncheckedIOException(e);
+     }
+diff --git a/frontend/verify/src/test/java/achates/verify/MemoCacheTest.java b/frontend/verify/src/test/java/achates/verify/MemoCacheTest.java
+index 383a70b1..39da68f7 100644
+--- a/frontend/verify/src/test/java/achates/verify/MemoCacheTest.java
++++ b/frontend/verify/src/test/java/achates/verify/MemoCacheTest.java
+@@ -126,4 +126,65 @@ class MemoCacheTest {
+     assertEquals(
+         tmp.resolve(".achates-cache"), MemoCache.fromEnvironment(Map.of("ACHATES_CACHE", ""), tmp).root());
+   }
++
++  @Test void readsBelowWithoutCopyingOrWritingThereAndUpperWins() throws Exception {
++    Path upper = tmp.resolve("upper");
++    Path lower = tmp.resolve("lower");
++    var lowerStore = new MemoCache(lower);
++    var key = new CacheKey().string("k", "kept");
++    lowerStore.put(key, bytes("lower"));
++    byte[] original = Files.readAllBytes(lowerStore.entry(key));
++    var store = new MemoCache(upper, lower);
++    assertArrayEquals(bytes("lower"), store.getOrCompute(key, () -> { throw new AssertionError("lower hit recomputed"); }));
++    assertFalse(Files.exists(upper), "a lower hit creates no upper entry");
++    store.put(key, bytes("upper"));
++    assertArrayEquals(bytes("upper"), store.get(key).orElseThrow());
++    assertArrayEquals(original, Files.readAllBytes(lowerStore.entry(key)));
++    var missing = new CacheKey().string("k", "missing");
++    assertArrayEquals(bytes("computed"), store.getOrCompute(missing, () -> bytes("computed")));
++    assertFalse(Files.exists(lowerStore.entry(missing)), "a miss is written only above");
++  }
++
++  @Test void everySubStoreKeepsTheLowerLayerAndAnUnreadableUpperDoesNotFallThrough() throws Exception {
++    Path upper = tmp.resolve("upper");
++    Path lower = tmp.resolve("lower");
++    var base = new MemoCache(upper, lower);
++    for (String name : List.of("diff", "extract", "evidence", "conformance", "compile")) {
++      var below = new MemoCache(lower).sub(name);
++      var key = new CacheKey().string("store", name);
++      below.put(key, bytes(name));
++      var sub = base.sub(name);
++      assertArrayEquals(bytes(name), sub.get(key).orElseThrow());
++      assertFalse(Files.exists(sub.root()));
++      sub.put(new CacheKey().string("new", name), bytes("new"));
++      try (var files = Files.walk(below.root())) { assertEquals(1, files.filter(Files::isRegularFile).count()); }
++      Files.createDirectories(sub.entry(key));
++      org.junit.jupiter.api.Assertions.assertThrows(java.io.UncheckedIOException.class, () -> sub.get(key));
++    }
++  }
++
++  @Test void directoryEntriesHaveTheSameLayerOrderAndUnchangedKeys() throws Exception {
++    String key = new CacheKey().string("compile", "source").hex();
++    var below = new MemoCache(tmp.resolve("lower")).sub("compile");
++    Files.createDirectories(below.entryHex(key));
++    Files.writeString(below.entryHex(key).resolve("A.class"), "lower bytes");
++    var sub = new MemoCache(tmp.resolve("upper"), tmp.resolve("lower")).sub("compile");
++    assertEquals(below.entryHex(key), sub.directory(key).orElseThrow());
++    assertFalse(Files.exists(sub.root()));
++    Files.createDirectories(sub.entryHex(key));
++    assertEquals(sub.entryHex(key), sub.directory(key).orElseThrow());
++    assertEquals("lower bytes", Files.readString(below.entryHex(key).resolve("A.class")));
++  }
++
++  @Test void aliasesAndOverlappingLayersCannotWriteIntoTheLowerStore() throws Exception {
++    Path lower = Files.createDirectory(tmp.resolve("lower"));
++    Path alias = tmp.resolve("alias");
++    Files.createSymbolicLink(alias, lower);
++    for (Path upper : List.of(lower, alias, lower.resolve("upper"), alias.resolve("absent"))) {
++      org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> new MemoCache(upper, lower));
++    }
++    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> new MemoCache(tmp, lower));
++    assertFalse(Files.exists(lower.resolve("upper")));
++    assertFalse(Files.exists(lower.resolve("absent")));
++  }
+ }

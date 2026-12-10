@@ -1,0 +1,138 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "b8cc538cddca4354c959677543eed685a326260598e7edd833e2818d8058cc7c",
+  "methods": [
+    {
+      "id": "spec.CallBoolArg#both(ZZ)Z",
+      "lean": "spec.CallBoolArg.both",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(f)","in_range(g)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#callPick(II)I",
+      "lean": "spec.CallBoolArg.callPick",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#isPos(I)Z","spec.CallBoolArg#pick(ZII)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#isPos(I)Z",
+      "lean": "spec.CallBoolArg.isPos",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#pick(ZII)I",
+      "lean": "spec.CallBoolArg.pick",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(c)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#viaAnd(ZZII)I",
+      "lean": "spec.CallBoolArg.viaAnd",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(f)","in_range(g)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#pick(ZII)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#viaCall(ZZII)I",
+      "lean": "spec.CallBoolArg.viaCall",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(f)","in_range(g)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#both(ZZ)Z","spec.CallBoolArg#pick(ZII)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#viaCompare(II)I",
+      "lean": "spec.CallBoolArg.viaCompare",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#pick(ZII)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#viaConst(II)I",
+      "lean": "spec.CallBoolArg.viaConst",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#pick(ZII)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#viaFlags([ZIII)I",
+      "lean": "spec.CallBoolArg.viaFlags",
+      "status": "ACCEPTED",
+      "reads": ["flags"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(flags)","unshared(flags)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#pick(ZII)I"],
+      "hazards": ["narrow-array"]
+    },
+    {
+      "id": "spec.CallBoolArg#viaNot(ZII)I",
+      "lean": "spec.CallBoolArg.viaNot",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(f)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#pick(ZII)I"],
+      "hazards": []
+    },
+    {
+      "id": "spec.CallBoolArg#viaParam(ZII)I",
+      "lean": "spec.CallBoolArg.viaParam",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["in_range(f)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["spec.CallBoolArg#pick(ZII)I"],
+      "hazards": []
+    }
+  ]
+}

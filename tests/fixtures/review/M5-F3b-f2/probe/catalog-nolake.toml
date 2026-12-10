@@ -1,0 +1,21 @@
+# review/M5-F3b-f2, probe r4 (probe/probes.sh): two working entries of the catalog, run with a `lake` first on PATH that cannot build
+# (a root that does not build, a suite that cannot start). Not a catalog of the harness.
+
+[[mutant]]
+id = "rv-rd-works"
+component = "runtime"
+target = "Java.ishl"
+kind = "replace-def"
+replacement = """
+def Java.ishl (a s : JInt) : JInt := a <<< (s &&& 63#32).toNat
+"""
+jvms = "§6.5 ishl"
+caught_by = "conformance:ishl"
+
+[[mutant]]
+id = "rv-lean-works"
+component = "emit"
+kind = "lean-rewrite"
+rewrite = "exit-tag-swap"
+jvms = "§6.5 goto"
+caught_by = "diff:smoke"

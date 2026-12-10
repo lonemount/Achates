@@ -1,0 +1,75 @@
+Readings of reviewer step 0 (2026-10-09), taken before probes.sh had its modes, with the same commands by hand. Verbatim output.
+The probe is `bash scripts/gate-probe.sh`; its CPU is bash `times` (children: user, sys), as scripts/gate.sh's cpu_record reads it.
+The committed quiet CPU is 1966 ms (scripts/gate-costs.tsv). The container: cpu.max 200000 100000, cpuset 0-3.
+
+== 1. The probe alone, with usage_usec over the same reading (P, question 2). Host load 2.75 before, 2.61 after.
+times: 0m1.576s 0m0.169s  cgroup delta ms: 1752
+times: 0m1.525s 0m0.171s  cgroup delta ms: 1702
+times: 0m1.572s 0m0.201s  cgroup delta ms: 1784
+times: 0m1.642s 0m0.190s  cgroup delta ms: 1841
+times: 0m1.599s 0m0.178s  cgroup delta ms: 1785
+times: 0m1.639s 0m0.172s  cgroup delta ms: 1819
+
+== 2. The probe beside the container's own load (questions 1 and 3). Host load 2.36 before, 5.15 after.
+jvm3: three JVMs `java -cp build/rvcpu0/burn Burn 14 2` (two threads each); sh3: three `while :; do :; done` loops.
+jvm3 run 1: probe times: 0m1.998s 0m0.238s  throttled periods during it: 51
+jvm3 run 2: probe times: 0m1.862s 0m0.231s  throttled periods during it: 47
+sh3 run 1: probe times: 0m1.504s 0m0.163s  throttled periods during it: 12
+sh3 run 2: probe times: 0m3.902s 0m0.354s  throttled periods during it: 77
+
+== 3. The same, three rounds each, the load started 1.5 s before the reading and stopped after it. Host load 2.97 before, 7.20 after.
+jvm4: four `java -XX:ActiveProcessorCount=1 -cp build/rvcpu0/burn Burn 30 1`; sh2, sh4: two and four shell loops. Factor against 1966.
+none 1 probe_ms=1738 factor=1.00 wall=1.1 throttled=2 container_cpu_s=1
+none 2 probe_ms=1767 factor=1.00 wall=1.1 throttled=2 container_cpu_s=1
+none 3 probe_ms=1754 factor=1.00 wall=1.1 throttled=2 container_cpu_s=1
+sh2 1 probe_ms=4356 factor=2.22 wall=4.9 throttled=50 container_cpu_s=9
+sh2 2 probe_ms=1811 factor=1.00 wall=2.7 throttled=27 container_cpu_s=5
+sh2 3 probe_ms=1790 factor=1.00 wall=2.4 throttled=23 container_cpu_s=4
+sh4 1 probe_ms=1737 factor=1.00 wall=4.4 throttled=44 container_cpu_s=8
+sh4 2 probe_ms=1984 factor=1.01 wall=4.7 throttled=45 container_cpu_s=9
+sh4 3 probe_ms=1813 factor=1.00 wall=4.3 throttled=39 container_cpu_s=8
+jvm4 1 probe_ms=2109 factor=1.07 wall=4.3 throttled=30 container_cpu_s=8
+jvm4 2 probe_ms=2152 factor=1.09 wall=4.3 throttled=22 container_cpu_s=8
+jvm4 3 probe_ms=3687 factor=1.88 wall=7.7 throttled=76 container_cpu_s=15
+
+== 4. The probe under JVM option variables, and its Lean part alone (question 6). Host load 2.83 before, 4.14 after.
+none run 1: probe 1863 ms (factor 1.00), lean part alone 542 ms
+none run 2: probe 1900 ms (factor 1.00), lean part alone 555 ms
+JAVA_TOOL_OPTIONS=-Xshare:off run 1: probe 2001 ms (factor 1.02), lean part alone 552 ms
+JAVA_TOOL_OPTIONS=-Xshare:off run 2: probe 1819 ms (factor 1.00), lean part alone 537 ms
+JDK_JAVA_OPTIONS=-Xint run 1: probe 2194 ms (factor 1.12), lean part alone 519 ms
+JDK_JAVA_OPTIONS=-Xint run 2: probe 2183 ms (factor 1.11), lean part alone 537 ms
+_JAVA_OPTIONS=-XX:+UseParallelGC run 1: probe 1736 ms (factor 1.00), lean part alone 534 ms
+_JAVA_OPTIONS=-XX:+UseParallelGC run 2: probe 1754 ms (factor 1.00), lean part alone 559 ms
+JAVA_TOOL_OPTIONS=-Xint run 1: probe 2501 ms (factor 1.27), lean part alone 551 ms
+JAVA_TOOL_OPTIONS=-Xint run 2: probe 2509 ms (factor 1.28), lean part alone 534 ms
+
+== 5. The probe alone while the host was loaded by other containers (questions 1 and 3). Host load 18.19 before.
+alone at host load 18.68: 0m1.777s 0m0.209s throttled 0
+alone at host load 19.10: 0m1.832s 0m0.203s throttled 0
+alone at host load 18.94: 0m1.749s 0m0.204s throttled 0
+
+== 6. gate.sh's prelude in this fresh worktree (question 2). `timeout 20 bash -c 'PS4="+ \$EPOCHREALTIME "; set -x; . scripts/gate.sh'`:
+rc=124 after 20 s, 19713 lines of trace, the last ones in achates_gradle_env's copy of the seed:
+++ 1791525787.424295 cp -p /cache/achates/gradle-seed/8.10/build-cache-g2/d08381e8841b067af4225835574461ea /home/wenye/projects/codetrans/achates/wt/M5-cpubudget/.gradle-user/caches/build-cache-1/.tmp.d08381e8841b067af4225835574461ea.6824
+Before it, two runs of the hang probe had been stopped at 15 s and 12 s with no output and an empty trace after the source line (the same copy).
+After the copy had finished: `. scripts/gate.sh` took 0.0 s; .gradle-user/caches/build-cache-1 3052 entries (the seed's build-cache-g2: 3052); .gradle-user 626M.
+
+== 7. A first run of `probes.sh all` (06:24Z), before two fixes: its self summary mixed the JVM and shell readings, and its hang tier
+spent its 2 s budget on the checkout's hash before the reading. Its readings, verbatim:
+probes: 2026-10-09T06:24:12Z, host load 3.27 9.87 10.98, quiet CPU 1966 ms, scratch /home/wenye/projects/codetrans/achates/wt/M5-cpubudget/build/rvcpu-14195
+ptimes: reading 1: the probe's CPU by times 1754 ms, usage_usec over it 1780 ms, difference 26 ms (load 3.07)
+ptimes: reading 2: the probe's CPU by times 1665 ms, usage_usec over it 1671 ms, difference 6 ms (load 3.07)
+ptimes: reading 3: the probe's CPU by times 1676 ms, usage_usec over it 1691 ms, difference 15 ms (load 2.90)
+ptimes: reading 4: the probe's CPU by times 1655 ms, usage_usec over it 1661 ms, difference 6 ms (load 2.90)
+ptimes: reading 5: the probe's CPU by times 1696 ms, usage_usec over it 1704 ms, difference 8 ms (load 2.90)
+env: (none)                       run 1: probe 1871 ms, factor 1.000; its Lean part alone 527 ms
+env: (none)                       run 2: probe 1859 ms, factor 1.000; its Lean part alone 527 ms
+env: JAVA_TOOL_OPTIONS=-Xint      run 1: probe 2414 ms, factor 1.227; its Lean part alone 510 ms
+env: JAVA_TOOL_OPTIONS=-Xint      run 2: probe 2406 ms, factor 1.223; its Lean part alone 538 ms
+env: JDK_JAVA_OPTIONS=-Xint       run 1: probe 2250 ms, factor 1.144; its Lean part alone 524 ms
+env: JDK_JAVA_OPTIONS=-Xint       run 2: probe 2324 ms, factor 1.182; its Lean part alone 525 ms
+env: _JAVA_OPTIONS=-Xshare:off    run 1: probe 1887 ms, factor 1.000; its Lean part alone 535 ms
+env: _JAVA_OPTIONS=-Xshare:off    run 2: probe 1927 ms, factor 1.000; its Lean part alone 516 ms
+hang: the tier ended within 15 s: content hash of the checkout                 ok                  2.0        -        -|a set that runs alone                        OVER BUDGET         0.0      0.0      0.0|total                                        FAILED, over budget      2.2      2.0|
+probes: done, host load 5.80 9.09 10.60

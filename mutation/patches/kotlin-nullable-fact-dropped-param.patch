@@ -1,0 +1,13 @@
+diff --git a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+--- a/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
++++ b/frontend/kotlin/src/main/java/achates/kotlin/MetadataFacts.java
+@@ -120,7 +120,8 @@ public final class MetadataFacts {
+             if (!matches(fact, parameters, result)) { continue; }
+             List<Flags> flags = new ArrayList<>();
+             for (int i = 0; i < parameters.length; i++) {
+-                flags.add(widen(Flags.NONE, fact.parameters().get(i), parameters[i]));
++                Flags placed = widen(Flags.NONE, fact.parameters().get(i), parameters[i]);
++                flags.add(new Flags(false, placed.unsigned()));
+             }
+             methods.put(signature, new MethodFlags((method.access & Opcodes.ACC_STATIC) == 0, flags,
+                     fact.result() == null ? Flags.NONE : widen(Flags.NONE, fact.result(), result)));

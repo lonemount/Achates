@@ -1,0 +1,93 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.ThrowFresh#afterWrite([I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"a","type":"[I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"a"},"line":22},
+        {"k":"check.index","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"},"line":22},
+        {"k":"store","place":{"k":"elem","array":{"k":"local","name":"a"},"index":{"k":"const","type":"I","value":"0"}},"value":{"k":"const","type":"I","value":"1"},"line":22},
+        {"k":"throw","class":"java.lang.IllegalStateException","line":23}
+      ]
+    },
+    {
+      "id": "spec.ThrowFresh#always(I)V",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"java.lang.IllegalStateException","line":17}
+      ]
+    },
+    {
+      "id": "spec.ThrowFresh#alwaysArray(I)[I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"n","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"[I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"java.lang.ArithmeticException","line":20}
+      ]
+    },
+    {
+      "id": "spec.ThrowFresh#alwaysInt(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"java.lang.UnsupportedOperationException","line":18}
+      ]
+    },
+    {
+      "id": "spec.ThrowFresh#alwaysLong(J)J",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"J","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"J","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"throw","class":"java.lang.IllegalArgumentException","line":19}
+      ]
+    },
+    {
+      "id": "spec.ThrowFresh#notThrown(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":31}
+      ]
+    },
+    {
+      "id": "spec.ThrowFresh#viaCall(I)I",
+      "compiler": "ecj",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"call","target":"spec.ThrowFresh#always(I)V","args":[{"k":"load","place":{"k":"local","name":"x"}}],"line":26},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"x"}},"line":27}
+      ]
+    }
+  ]
+}

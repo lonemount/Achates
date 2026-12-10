@@ -1,0 +1,12 @@
+# M12-T5d review plant: the exhaustive chain's default arm throws IllegalStateException instead of NoWhenBranchMatchedException (a closed tree's default arm; the request's named plant).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -396,7 +396,7 @@
+                 case Ir.Assign a -> assign(a, steps, line);
+                 case Ir.Store st -> store(st, steps, line);
+                 case Ir.Throw t -> {
+-                    return finish(steps, new Doc.Done(Doc.Piece.of(".throw " + LeanEmitter.paren(objects.exception(t.className()))), line));
++                    return finish(steps, new Doc.Done(Doc.Piece.of(".throw " + LeanEmitter.paren(objects.exception(t.className().equals("kotlin.NoWhenBranchMatchedException") ? "java.lang.IllegalStateException" : t.className()))), line));
+                 }
+                 case Ir.CheckDivisor c -> {
+                     Text d = expr(c.divisor(), steps, line);

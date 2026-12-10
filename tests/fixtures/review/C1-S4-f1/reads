@@ -1,0 +1,13 @@
+# C1-S4-f1, step 4: step4/tools are compiled against the CLI's install and run its Weave and MonitorRun; Rows4 is built and judged by
+# `achates fixtures build` and `achates evidence` on a scratch root (not a fixture: `cli`), which needs versions.toml and
+# lean/lean-toolchain; construct4.py reads OwnArraycopyRowsMayOverlap's IR and evidence goldens. --deep also reads build/fixtures and
+# copies frontend/evidence's Weave.java for the plants; the gate part reads neither.
+cli
+path versions.toml
+path lean/lean-toolchain
+output ir javac tests/fixtures/java/ownership/OwnArraycopyRowsMayOverlap.java
+output ir ecj tests/fixtures/java/ownership/OwnArraycopyRowsMayOverlap.java
+output ir kotlinc tests/fixtures/kotlin/ownership/OwnArraycopyRowsMayOverlap.kt
+path tests/fixtures/expected/evidence/javac/java/ownership/OwnArraycopyRowsMayOverlap.evidence.json
+path tests/fixtures/expected/evidence/ecj/java/ownership/OwnArraycopyRowsMayOverlap.evidence.json
+path tests/fixtures/expected/evidence/kotlinc/kotlin/ownership/OwnArraycopyRowsMayOverlap.evidence.json

@@ -1,0 +1,13 @@
+diff --git a/frontend/own/src/main/java/achates/own/OwnChecker.java b/frontend/own/src/main/java/achates/own/OwnChecker.java
+--- a/frontend/own/src/main/java/achates/own/OwnChecker.java
++++ b/frontend/own/src/main/java/achates/own/OwnChecker.java
+@@ -232,8 +232,7 @@
+         for (var entry : scans.entrySet()) {
+             Set<String> set = new TreeSet<>(Scan.BYTES);
+             for (String target : entry.getValue().callees()) {
+-                if (terminals.contains(target)) set.addAll(achates.ir.JdkModels.lookup(target).closure());
+-                else callers.computeIfAbsent(target, k -> new ArrayList<>()).add(entry.getKey());
++                if (terminals.contains(target)) set.add(target);
+             }
+             sets.put(entry.getKey(), set);
+             if (!set.isEmpty()) pending.add(entry.getKey());

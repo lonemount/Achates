@@ -1,0 +1,66 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "63f595eb5f57f2418f2b0b1ab12a22330a4c2609b26b4be98f1ba35b0979c23b",
+  "methods": [
+    {
+      "id": "ownership.Gauge#<init>(I)V",
+      "lean": "ownership.Gauge.new",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Gauge#raise(I)V",
+      "lean": "ownership.Gauge.raise",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": ["this"],
+      "returns": {"kind":"void","updated":["this"]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.Gauge#read()I",
+      "lean": "ownership.Gauge.read",
+      "status": "ACCEPTED",
+      "reads": ["this"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(this)","unshared(this)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnDispatchFinalMethodKt#run(Lownership/Gauge;I)I",
+      "lean": "ownership.OwnDispatchFinalMethodKt.run",
+      "status": "ACCEPTED",
+      "reads": ["g"],
+      "writes": ["g"],
+      "returns": {"kind":"value","updated":["g"]},
+      "assumes": ["nonnull(g)","unshared(g)","clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Gauge#raise(I)V","ownership.Gauge#read()I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnDispatchFinalMethodKt#viaNew(I)I",
+      "lean": "ownership.OwnDispatchFinalMethodKt.viaNew",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","closed_world","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.Gauge#<init>(I)V","ownership.Gauge#raise(I)V","ownership.Gauge#read()I"],
+      "hazards": []
+    }
+  ]
+}

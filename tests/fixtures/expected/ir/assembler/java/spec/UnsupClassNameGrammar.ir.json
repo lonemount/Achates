@@ -1,0 +1,146 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "spec.Module_info#<init>(I)V",
+      "compiler": "assembler",
+      "params": [
+        {"name":"this","type":"Lspec/Module_info;","nullable":false,"unsigned":false},
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"V","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"this"}},
+        {"k":"store","place":{"k":"field","base":{"k":"local","name":"this"},"class":"spec.Module_info","name":"v"},"value":{"k":"load","place":{"k":"local","name":"p0"}}},
+        {"k":"return"}
+      ]
+    },
+    {
+      "id": "spec.UnsupClassNameGrammar#useAccent(Lspec/Café;)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"Lspec/Café;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p0"},"class":"spec.Café","name":"v"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.UnsupClassNameGrammar#useCapital(Lspec/Module-info;)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"Lspec/Module-info;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p0"},"class":"spec.Module-info","name":"v"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.UnsupClassNameGrammar#useHolder(Lspec/Holder;)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"Lspec/Holder;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p0"},"class":"spec.Holder","name":"n"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.UnsupClassNameGrammar#useHyphen(Lspec/Hy-phen;)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"Lspec/Hy-phen;","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"check.nonnull","place":{"k":"local","name":"p0"}},
+        {"k":"assign","local":"t1","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"p0"},"class":"spec.Hy-phen","name":"v"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}}}
+      ]
+    },
+    {
+      "id": "spec.UnsupClassNameGrammar#useUnderscore(I)I",
+      "compiler": "assembler",
+      "params": [
+        {"name":"p0","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"Lspec/Module_info;"},
+        {"name":"t2","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"new","class":"spec.Module_info"}},
+        {"k":"call","target":"spec.Module_info#<init>(I)V","args":[{"k":"load","place":{"k":"local","name":"t1"}},{"k":"load","place":{"k":"local","name":"p0"}}],"dispatch":"exact"},
+        {"k":"check.nonnull","place":{"k":"local","name":"t1"}},
+        {"k":"assign","local":"t2","value":{"k":"load","place":{"k":"field","base":{"k":"local","name":"t1"},"class":"spec.Module_info","name":"v"}}},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t2"}}}
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "spec.Café",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Holder",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"n","type":"I","final":false,"nullable":false,"unsigned":false},
+        {"name":"m","type":"Lspec/Hy-phen;","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Hy-phen",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Module-info",
+      "kind": "class",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":false,"nullable":false,"unsigned":false}
+      ]
+    },
+    {
+      "name": "spec.Module_info",
+      "kind": "final",
+      "super": "java.lang.Object",
+      "fields": [
+        {"name":"v","type":"I","final":true,"nullable":false,"unsigned":false}
+      ]
+    }
+  ]
+}

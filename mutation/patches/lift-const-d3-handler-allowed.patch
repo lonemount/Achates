@@ -1,0 +1,21 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+--- a/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
++++ b/frontend/lift/src/main/java/achates/lift/ConstantGrammar.java
+@@ -41,7 +41,7 @@
+             if (!mn.name.equals("<clinit>")) {
+                 continue;
+             }
+-            if (mn.instructions.size() == 0 || !mn.tryCatchBlocks.isEmpty()) {
++            if (mn.instructions.size() == 0) {
+                 return false;
+             }
+             Code code;
+@@ -54,7 +54,7 @@
+             } catch (RuntimeException failure) {
+                 throw LiftFailure.internal(id, "internal error: " + failure, failure);
+             }
+-            if (code.handlerPc >= 0) {
++            if (false) {
+                 return false;
+             }
+             Set<Integer> targets = new HashSet<>();

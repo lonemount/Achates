@@ -1,0 +1,13 @@
+diff --git a/lean/AchatesProof/TvCheck/Check.lean b/lean/AchatesProof/TvCheck/Check.lean
+index f74def7e9..667a86dc1 100644
+--- a/lean/AchatesProof/TvCheck/Check.lean
++++ b/lean/AchatesProof/TvCheck/Check.lean
+@@ -126,7 +126,7 @@ partial def axiomClosure (env : Environment) (n : Name) : StateT NameSet IO (Arr
+ def checkAxioms (id : String) (env : Environment) (n : Name) : IO Unit := do
+   let axioms ← (axiomClosure env n).run' {}
+   for ax in axioms do
+-    unless [`propext, `Classical.choice, `Quot.sound].contains ax do
++    unless [`propext, `Classical.choice, `Quot.sound, `sorryAx].contains ax do
+       refuse id "axioms.standard" s!"{n} depends on {ax}"
+ 
+ def isTv (l : Layout) (env : Environment) (n : Name) (ci : ConstantInfo) : IO Bool := do

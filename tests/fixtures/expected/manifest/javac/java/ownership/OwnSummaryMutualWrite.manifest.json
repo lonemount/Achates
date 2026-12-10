@@ -1,0 +1,37 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "d00ceae0aa8a4bd0371b950cca82c619646d78fc121e7b411a451ede3c0dca13",
+  "methods": [
+    {
+      "id": "ownership.OwnSummaryMutualWrite#callEvenSame([I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_ARGS","line":40}
+      ]
+    },
+    {
+      "id": "ownership.OwnSummaryMutualWrite#evenPair([I[II)V",
+      "lean": "ownership.OwnSummaryMutualWrite.evenPair",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryMutualWrite#oddPair([I[II)V"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnSummaryMutualWrite#oddPair([I[II)V",
+      "lean": "ownership.OwnSummaryMutualWrite.oddPair",
+      "status": "ACCEPTED",
+      "reads": ["a","b"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","nonnull(b)","unshared(a)","unshared(b)","disjoint(a, b)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnSummaryMutualWrite#evenPair([I[II)V"],
+      "hazards": []
+    }
+  ]
+}

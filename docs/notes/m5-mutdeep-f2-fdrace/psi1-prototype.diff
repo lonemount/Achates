@@ -1,0 +1,63 @@
+--- mutation/NativeTrace.java
++++ prototype/NativeTrace.java
+@@ -108,8 +108,9 @@
+         }
+     }
+     record ProcessInfo(List<String> command,long worker) {}
+-    record Walk(Path path,String type,boolean literal) {
+-        Walk(Path path,String type) { this(path,type,false); }
++    record Walk(Path path,String type,boolean literal,ObjectStat object) {
++        Walk(Path path,String type) { this(path,type,false,null); }
++        Walk(Path path,String type,boolean literal) { this(path,type,literal,null); }
+     }
+     record Pending(String call,long flags,Path path,List<String> argv,Walk walk,boolean foreign,String objectType) {}
+     record ObjectStat(long dev,long ino,int mode,int error) {
+@@ -430,8 +431,9 @@
+                 current=candidate;
+             }
+         }
+-        Walk value=stat(pid,current,!nofollow,false);
+-        return new Walk(current,foreign ? "unnamed" : literal!=null ? literalType : value.type.equals("link") ? "other" : value.type,literal!=null);
++        ObjectStat last=object(pid,current,!nofollow,false);
++        String lastType=last.error==0 && (last.mode&0170000)==0120000 ? "link" : last.type();
++        return new Walk(current,foreign ? "unnamed" : literal!=null ? literalType : lastType.equals("link") ? "other" : lastType,literal!=null,last);
+     }
+     void entry(long pid,MemorySegment info) throws Throwable {
+         long nr=info.get(ValueLayout.JAVA_LONG,24); String call=CALLS.get(nr);
+@@ -475,18 +477,29 @@
+         ProcessInfo process=processes.get(pid); if (process==null) throw new IOException("missing process attribution "+pid);
+         Path real=open.walk.path; String reached=open.walk.type;
+         boolean literal=open.walk.literal;
+-        String objectType=open.objectType;
++        String objectType=open.objectType; boolean established=true;
+         if(result>=0) {
+             if(open.call.startsWith("exec")) { if(!Set.of("unnamed","endpoint").contains(reached)) reached="regular-file"; }
+             else if(!open.call.startsWith("getdents")) {
+                 Path descriptor=Path.of("/proc/"+pid+"/fd/"+result);
+-                ObjectStat object=object(pid,descriptor,true,true); objectType=object.type();
+-                Link read=link(pid,descriptor,false,open.foreign);
+-                Walk resolved=read.literal ? new Walk(descriptor,object.literalType(),true) : canonical(pid,read.path,(object.mode&0170000)==0120000,open.foreign);
+-                real=resolved.path; literal=resolved.literal;
+-                reached=open.foreign ? "unnamed" : read.literal ? object.literalType() : objectType;
++                ObjectStat object=object(pid,descriptor,true,false);
++                if(object.error!=0 && object.error!=2) throw unreadable(pid,"stat "+descriptor,object.error);
++                Link read=object.error==0 ? link(pid,descriptor,false,open.foreign) : null;
++                boolean gone=read==null || read.object.error==2;
++                if(!gone && read.object.error!=0) throw unreadable(pid,"stat "+descriptor,read.object.error);
++                Walk resolved=gone ? null : read.literal ? new Walk(descriptor,object.literalType(),true) : canonical(pid,read.path,(object.mode&0170000)==0120000,open.foreign);
++                ObjectStat entry=open.walk.object();
++                boolean own=!gone && object.same(read.object) && (entry!=null && entry.error==0 ? object.same(entry) : resolved.path.equals(open.walk.path()));
++                if(own) {
++                    objectType=object.type(); real=resolved.path; literal=resolved.literal;
++                    reached=open.foreign ? "unnamed" : read.literal ? object.literalType() : objectType;
++                } else {
++                    System.err.println("PSI\t"+(gone ? "gone" : "other")+"\t"+pid+"\t"+open.call+"\t"+open.flags+"\t"+result+"\t"+open.walk.path()+"\t"+(resolved==null ? "-" : resolved.path));
++                    established=false; real=open.walk.path(); literal=open.walk.literal();
++                    reached=gone && !open.walk.type().equals("unnamed") ? "unknown" : "unnamed";
++                }
+             }
+-            if((open.call.startsWith("getdents") || !open.call.startsWith("exec") && (open.flags&65536)!=0 && (open.flags&4194304)==0) && !objectType.equals("directory"))
++            if(established && (open.call.startsWith("getdents") || !open.call.startsWith("exec") && (open.flags&65536)!=0 && (open.flags&4194304)==0) && !objectType.equals("directory"))
+                 throw new IOException("pid="+pid+" successful "+open.call+" requires directory: "+real+" type="+reached);
+             if(open.call.startsWith("getdents") && !Set.of("unnamed","endpoint").contains(reached)) reached=objectType;
+         }

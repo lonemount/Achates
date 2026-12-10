@@ -1,0 +1,15 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -746,9 +746,9 @@ final class MethodAnalysis {
+         }
+         Ir.Type result = method.ret().type();
+         switch (x.value()) {
+-            case Ir.Const k -> { if (!SlotFlags.nullable(method.ret())) rep("NULL_ELEMENTS", x.line()); }
++            case Ir.Const k -> { }
+             case Ir.Load l when l.place() instanceof Ir.LocalPlace p -> {
+-                boolean nullable = SlotFlags.nullable(method.ret());
++                boolean nullable = true;
+                 Binding b = use(p.name(), st, a, x.line(), "NULL_ELEMENTS", nullable);
+                 flow(result, types.get(p.name()), x.line());
+                 // A value class is a value: the result is a copy of the tree at its path, so only the types of the footprint are ALIAS_RETURN.

@@ -1,0 +1,9 @@
+# M5-T3: JDK array inputs and outcomes
+
+2026-10-09, builder, branch M5-T3. Read `docs/naming.md`'s 29-model / 34-operation table, conformance-format sections 2, 3 and 10, and the Java 21 API descriptions of [System.arraycopy](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#arraycopy(java.lang.Object,int,java.lang.Object,int,int)) and [Arrays](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html).
+
+An overlapping copy within one array must read the original source slice. Equal array values do not establish identity. Existing conformance array pools hold values, so M5-T3 adds a boolean axis after arraycopy's five parameters: true selects the source as destination, false constructs two distinct arrays. The destination token is validated in either case; true ignores its value. This permits overlap, equal-path, null and bounds inputs without new value syntax or inference from equality. The JVM wrapper performs the identity selection before the direct `System.arraycopy` call; the Lean runner passes the same source value as both model arguments. Neither implements the copying algorithm.
+
+The API describes an index failure by a superclass. Conformance records the actual class from the pinned JVM, matching the exact-class rule of `docs/naming.md`; no superclass normalization is added. `fill` and arraycopy return the written array in the runner protocol, while copyOf returns its fresh result. Exceptional outcomes carry no post-state. All six primitive element types use their existing codecs, including decimal-string longs and boolean elements.
+
+The independent case files belong to M5-F1a. This branch adds only runner test resources, with bounded copyOf lengths to avoid resource outcomes. It changes no fixture, model, runtime or golden.

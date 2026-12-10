@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Adds the "Role: <role>" trailer to an agent's commit (the role comes from GIT_AUTHOR_NAME=agent-<role>,
+# set by ops/agent), and rejects a trailer naming a different role. Human commits add "Role: human" themselves.
+set -euo pipefail
+msg="$1"
+case "${GIT_AUTHOR_NAME:-}" in agent-*) role="${GIT_AUTHOR_NAME#agent-}" ;; *) exit 0 ;; esac
+have="$(git interpret-trailers --parse "$msg" | sed -n 's/^Role:[[:space:]]*//p' | tail -1)"
+if [ -z "$have" ]; then git interpret-trailers --in-place --trailer "Role: $role" "$msg"; exit 0; fi
+[ "$have" = "$role" ] || { echo "commit-msg: the trailer says 'Role: $have' but this session is '$role'" >&2; exit 1; }

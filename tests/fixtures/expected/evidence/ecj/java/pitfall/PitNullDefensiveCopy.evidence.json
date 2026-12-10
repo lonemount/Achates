@@ -1,0 +1,12 @@
+{
+  "schema": "achates-evidence/0.1",
+  "fixture": "java/pitfall/PitNullDefensiveCopy.java",
+  "compiler": "ecj",
+  "methods": [
+    {"id": "pitfall.PitNullDefensiveCopy#copyOrEmpty([I)[I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "pitfall.PitNullDefensiveCopy#copyOrThrow([I)[I", "verdict": "ACCEPT", "manifest": "ACCEPTED", "reasons": [], "evidence": [{"kind": "diff+monitor", "status": "pass"}]},
+    {"id": "pitfall.PitNullDefensiveCopy#copyOrNull([I)[I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "pitfall.PitNullDefensiveCopy#copyMaybe([I)[I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["NULL_ELEMENTS"], "evidence": [{"kind": "none", "status": "pass"}]},
+    {"id": "pitfall.PitNullDefensiveCopy#copyOrAlias([I)[I", "verdict": "REJECT", "manifest": "REJECTED", "reasons": ["ALIAS_RETURN"], "evidence": [{"kind": "monitor", "status": "pass", "detail": "witness pitfall.PitNullDefensiveCopyDriver#run: 1 activation(s), checks [1, 3]"}]}
+  ]
+}

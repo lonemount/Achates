@@ -1,0 +1,12 @@
+# M12-T5c review plant: a new array has one element more than its length (a new array's size).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -685,7 +685,7 @@
+             case Ir.NewArray n -> {
+                 Text length = expr(n.length(), steps, line);
+                 String made = scope.fresh("arr");
+-                step(steps, "let " + made + " ← " + java("newarray" + leaf((Ir.ArrayType) n.type())) + " " + length.arg(), line);
++                step(steps, "let " + made + " ← " + java("newarray" + leaf((Ir.ArrayType) n.type())) + " (" + java("iadd") + " " + length.arg() + " 1#32)", line);
+                 born(a, x, made, steps, line);
+             }
+             case Ir.MultiNewArray n -> {

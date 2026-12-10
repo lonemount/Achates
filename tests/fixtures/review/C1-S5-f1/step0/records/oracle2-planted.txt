@@ -1,0 +1,25 @@
+# round 2: a planted snapshot (a copy of tests/fixtures/expected/{ir,manifest} with six plants), dumpA vs dump-ec
+# (1) ecj/java/spec/StaticTableRead.manifest.json removed (one of two goldens)
+# (2) javac/java/spec/StaticTableRead.manifest.json: one newline appended
+# (3) kotlinc/kotlin/spec/StaticTable2D.ir.json: LF -> CRLF
+# (4) ecj/java/spec/StaticTable2D.manifest.json: the same JSON re-serialized (sorted keys, indent 2): other bytes
+# (5) javac/java/spec/Nope.ir.json and .manifest.json: a golden pair with no part in any dump
+# (6) javac/java/ownership/OwnStaticArrayRead.manifest.json: a directory (with a file in it) at the golden's path
+# Expected: parts of (1)-(4) and (6) not read, each with its reason; (5) never read; the 12 catches fall to 7; the first part named unchanged.
+round 2: snapshot <planted snapshot>
+parts in the dumps: 27  read: 22  not read: 5
+  NOT READ ecj/java/spec/StaticTable2D -- control .manifest.json differs from its golden
+  NOT READ ecj/java/spec/StaticTableRead -- no manifest golden
+  NOT READ javac/java/ownership/OwnStaticArrayRead -- no manifest golden
+  NOT READ javac/java/spec/StaticTableRead -- control .manifest.json differs from its golden
+  NOT READ kotlinc/kotlin/spec/StaticTable2D -- control .ir.json differs from its golden
+read parts under gen/: 0
+verdict: caught, detection manifest; first part ecj/java/ownership/OwnStaticArrayRead ; count 7
+  HIT ecj/java/ownership/OwnStaticArrayRead
+  HIT ecj/java/ownership/OwnStaticTablePassed
+  HIT javac/java/ownership/OwnStaticTablePassed
+  HIT javac/java/spec/StaticTable2D
+  HIT kotlinc/kotlin/ownership/OwnStaticArrayRead
+  HIT kotlinc/kotlin/ownership/OwnStaticTablePassed
+  HIT kotlinc/kotlin/spec/StaticTableRead
+IR goldens in the snapshot with no part in the dumps: 1858

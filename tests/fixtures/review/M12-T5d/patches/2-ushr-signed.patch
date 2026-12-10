@@ -1,0 +1,12 @@
+# M12-T5d review plant: an unsigned shift right is written as the signed one (holds for non-negative inputs only; the sign boundary distinguishes it).
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1266,7 +1266,7 @@
+                 Text left = expr(b.left(), steps, line);
+                 Text right = expr(b.right(), steps, line);
+                 if (!b.op().needsDivisorCheck()) {
+-                    yield app(java(b.op().name()), left, right);
++                    yield app(java(b.op() == Ir.BinOp.iushr ? "ishr" : b.op().name()), left, right);
+                 }
+                 String base = b.op() == Ir.BinOp.idiv || b.op() == Ir.BinOp.ldiv ? "q" : "r";
+                 String name = scope.fresh(base);

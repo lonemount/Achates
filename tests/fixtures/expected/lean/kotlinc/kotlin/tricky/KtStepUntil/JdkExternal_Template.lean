@@ -1,0 +1,51 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: kotlin.ranges.IntProgression#getFirst()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepFrom(II)I at=16 line=81
+-- site: caller=tricky.KtStepUntilKt#untilStepHigh(I)I at=17 line=75
+-- site: caller=tricky.KtStepUntilKt#untilStepSum(I)I at=16 line=63
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.IntProgression#getLast()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepFrom(II)I at=22 line=81
+-- site: caller=tricky.KtStepUntilKt#untilStepHigh(I)I at=22 line=75
+-- site: caller=tricky.KtStepUntilKt#untilStepSum(I)I at=21 line=63
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.IntProgression#getStep()I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepFrom(II)I at=28 line=81
+-- site: caller=tricky.KtStepUntilKt#untilStepHigh(I)I at=28 line=75
+-- site: caller=tricky.KtStepUntilKt#untilStepSum(I)I at=27 line=63
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.LongProgression#getFirst()J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepLong(J)J at=20 line=69
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.LongProgression#getLast()J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepLong(J)J at=27 line=69
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.LongProgression#getStep()J
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepLong(J)J at=34 line=69
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.RangesKt#step(Lkotlin/ranges/IntProgression;I)Lkotlin/ranges/IntProgression;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepFrom(II)I at=11 line=81
+-- site: caller=tricky.KtStepUntilKt#untilStepHigh(I)I at=12 line=75
+-- site: caller=tricky.KtStepUntilKt#untilStepSum(I)I at=11 line=63
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.RangesKt#step(Lkotlin/ranges/LongProgression;J)Lkotlin/ranges/LongProgression;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepLong(J)J at=13 line=69
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.RangesKt#until(II)Lkotlin/ranges/IntRange;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepFrom(II)I at=4 line=81
+-- site: caller=tricky.KtStepUntilKt#untilStepHigh(I)I at=5 line=75
+-- site: caller=tricky.KtStepUntilKt#untilStepSum(I)I at=4 line=63
+-- model: user supplies receiver, types, reads and writes
+-- callee detail: kotlin.ranges.RangesKt#until(JJ)Lkotlin/ranges/LongRange;
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=tricky.KtStepUntilKt#untilStepLong(J)J at=4 line=69
+-- model: user supplies receiver, types, reads and writes

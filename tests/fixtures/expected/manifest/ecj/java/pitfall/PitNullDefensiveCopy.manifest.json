@@ -1,0 +1,51 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "e432b5e8c01a1820d8abb88e1c1895213311ab3429d5e9a8c54580c9ebf49580",
+  "methods": [
+    {
+      "id": "pitfall.PitNullDefensiveCopy#copyMaybe([I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":73}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullDefensiveCopy#copyOrAlias([I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"ALIAS_RETURN","line":78}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullDefensiveCopy#copyOrEmpty([I)[I",
+      "lean": "pitfall.PitNullDefensiveCopy.copyOrEmpty",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "pitfall.PitNullDefensiveCopy#copyOrNull([I)[I",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"NULL_ELEMENTS","line":61}
+      ]
+    },
+    {
+      "id": "pitfall.PitNullDefensiveCopy#copyOrThrow([I)[I",
+      "lean": "pitfall.PitNullDefensiveCopy.copyOrThrow",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"fresh","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

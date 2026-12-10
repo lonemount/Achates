@@ -1,0 +1,11 @@
+# M6-T1b (the reviewer step before round 1): run.sh assembles probes/HyphenName.asm with the CLI install's fixture jar (the product's
+# assembler) and drives `achates extract` and `achates check` on the class files, inputs that are no declared fixture.
+cli
+
+# Round 1: run.sh compiles review/M6-T1a's probes with the install's kotlinc (beside this set's two .kt files), and compiles
+# frontend/kotlin's main sources, which no CLI install holds (O1), with review/M6-T1a's tools/Facts.java against the pinned
+# kotlin-metadata-jvm, whose version it reads from gradle/libs.versions.toml.
+path frontend/kotlin/src/main
+path gradle/libs.versions.toml
+path tests/fixtures/review/M6-T1a/probes
+path tests/fixtures/review/M6-T1a/tools/Facts.java

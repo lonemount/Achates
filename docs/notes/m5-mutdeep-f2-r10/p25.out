@@ -1,0 +1,18 @@
+     u/a p.A#f(I)I: ERROR, note is the pack failure's message object: true, equal text: true
+     u/a p.A#not a method: ERROR, note is the pack failure's message object: false, equal text: false
+     u/a p.A#g([I)V: ERROR, note is the pack failure's message object: false, equal text: false
+     u/a p.A#h(I)I: ERROR, note is the pack failure's message object: true, equal text: true
+     u/b p.B#k(I)I: ERROR, note is the pack failure's message object: true, equal text: true
+     u/c p.C#m(I)I: ERROR, note is the pack failure's message object: false, equal text: true
+ok   six results, in the order of the units and their methods
+ok   every result is ERROR
+ok   no side was called
+ok   the pack's prepare ran once, and was asked once per unit that reached it
+ok   u/a f: the note IS the pack failure's message (same object)
+ok   u/a 'not a method': an error made before the model, a note that is another object
+ok   u/a g([I)V: an error made before the model (no shape), a note that is another object
+ok   u/a h: the second method of the unit gets the same object (Unit keeps the first failure)
+ok   u/b k: a second unit of the same pack gets the same object (Once keeps it)
+ok   u/c m: equal text from another failure is equal and NOT the same object
+ok   LeanBuild.Failure (java.io.IOException) overrides no getMessage: Diff's String.valueOf(e.getMessage()) is the object it was made with
+P25: ok

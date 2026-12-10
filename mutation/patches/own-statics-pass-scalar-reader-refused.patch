@@ -1,0 +1,12 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -569,7 +569,7 @@
+         for (var arg : refs.entrySet()) {
+             if (arg.getValue().root().frozen()) {
+                 if (summary.writes(arg.getKey())) { rep("STATIC_ARRAY_WRITE", line); }
+-                if (summary.staticReads().stream().anyMatch(key -> key.type().isArray())) { rep("ALIAS_ARGS", line); }
++                if (!summary.staticReads().isEmpty()) { rep("ALIAS_ARGS", line); }
+             }
+         }
+         independence(params, summary, refs, row != null && row.arraycopy(), line);

@@ -1,0 +1,11 @@
+# SPDX License List: what was inspected for M4-T8a
+
+Read on 2026-10-05, at tag `v3.29.0` of `spdx/license-list-data` and `spdx/license-list-XML`, and `docs/annexes/license-matching-guidelines-and-templates.md` of `spdx/spdx-spec` (branch `support/3.0`, commit `22b93449`).
+
+- **Where the files are.** `license-list-data` has `text/<id>.txt` (plain) and `template/<id>.template.txt` (legacy template); `json/` and `html/` are not needed. The equivalent-words list is `equivalentwords.txt` in `license-list-XML` (also at `https://spdx.org/licenses/equivalentwords.txt`, byte for byte the same at the tag).
+- **The template format.** `<<var;name="n";original="...";match="ERE">>` and `<<beginOptional>> ... <<endOptional>>`. Optional blocks nest (CC0-1.0) and may hold a `var` (Apache-2.0's appendix). `original` can hold `<` and `>` (`<year> <copyright holders>`), so a rule ends at `">>`, not at the first `>`. The `match` is a POSIX ERE; the seven templates use only constructs that Java's `Pattern` reads the same way (`.`, `.+`, `.*`, `.{0,N}`, `\s`, `|`, groups, `?`).
+- **Whitespace in templates is not meaningful.** The generated templates have a blank before a rule (`(the " <<var>> ")`); the guidelines say whitespace is one blank, so the reader works on tokens, where a blank is nothing.
+- **Punctuation is matched.** `licenses.md` section 2 says "punctuation variants ... are not compared"; the matcher reads that as the guidelines' two variants only: every dash is one mark, and every quote.
+- **The `bullet` variable** is `.{0,20}` in every template (a list item at the start of a line); the guidelines also strip a list item from the text before matching. The matcher does both, and narrows the variable to a list item.
+- **The copyright variable** (`.{0,5000}` before the permission in MIT, BSD-2-Clause, BSD-3-Clause and ISC) lets up to 5,000 characters of anything stand before the license. Taken at face value it would let a conditional paragraph through; `docs/licenses.md` 2.2 says how it is narrowed.
+- **A title can be inside the template's omittable text** (Apache-2.0's "Apache License / Version 2.0, January 2004", CC0-1.0's "Creative Commons Legal Code / CC0 1.0 Universal"), so the matcher tries the file as it is and with its title lines removed.

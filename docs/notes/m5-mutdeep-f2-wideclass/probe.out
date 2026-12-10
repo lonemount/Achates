@@ -1,0 +1,89 @@
+head c183a9ff1cfe4c01290219703c5a851b2f496cfa; base e9e38f2b7c429d60d56e9981dac7c46a3150761b; F: 12 fixtures (K (d)'s record); 4 cores; load 2.49 2.62 2.15
+line's code equal at both revisions: yes
+
+== a. coverage after F's build (K1's lines 1 and 5)
+a-build-F	exit 0	wall 4.0 s	cpu 7.1 s
+a-coverage	exit 2	wall 0.5 s	cpu 0.7 s
+  stderr lines: 1626; of them 'no build output': 1626
+  first: stderr: tests/fixtures/java/ownership/OwnAmbigIfJoin.java: javac: no build output at <tree>/build/fixtures/javac/java/ownership/OwnAmbigIfJoin (run `achates fixtures build --out <tree>/build/fixtures`)
+  stdout: stdout: coverage M5: tables M1, M2, M2.kotlin, M3, M3.kotlin, M3.assembler, M4, M4.kotlin, M5, M5.kotlin, M5.assembler, compilers javac, ecj, kotlinc, assembler|
+
+== b. the rejected form: K1's build line made whole (no selection), cold, the gate's JAVA_OPTS, a new store
+b-build-whole-c1	exit 0	wall 117.1 s	cpu 188.5 s
+  1884 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+  CodeCache: size=49152Kb used=32681Kb max_used=44401Kb free=16470Kb
+  stderr: 0 lines; no error line
+
+== p. Ш1 on T_B: the tree's preparation, then K1's line 1 (F) into a new store, then coverage
+p-prepare-TB	exit 0	wall 73.6 s	cpu 240.1 s
+  1884 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+  CodeCache: size=245760Kb, used=114968Kb, max_used=115018Kb, free=130791Kb
+  the preparation's store entries: 0
+p-build-F	exit 0	wall 4.1 s	cpu 7.2 s
+  20 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+  store entries after line 1: 85
+p-coverage	exit 0	wall 0.9 s	cpu 1.3 s
+  stdout: coverage M5: tables M1, M2, M2.kotlin, M3, M3.kotlin, M3.assembler, M4, M4.kotlin, M5, M5.kotlin, M5.assembler, compilers javac, ecj, kotlinc, assembler
+  stdout:   5320 active judged part(s) counted (compiler, fixture, part); fixtures under review/ do not count
+  stdout:   765 requirement(s) (each under the compilers of its table; a sub-table's under its own), including 124 conformance operation(s): 765 of 765 met
+  stdout:   note: 60 covers token(s) that no table lists (ignored, docs/fixture-format.md section 3.3): corner:abs-min@int corner:abs-min@long corner:floor-div-mod@int pitfall:compare-signed pitfall:c
+  stdout: coverage M5: ok
+  store entries after coverage: 85
+  walks p1 = p2
+
+== c. Ш1 on T_A: its preparation, then line 1 over a copy of p's store (S_AB), then coverage
+c-prepare-TA	exit 0	wall 70.8 s	cpu 233.3 s
+  1884 built, 0 deferred part(s), 0 waiting part(s), 0 skipped compiler(s), 0 error(s), milestone M5
+  the preparation's store entries: 0
+c-build-F	exit 0	wall 0.4 s	cpu 0.7 s
+  store entries: 85
+  walks p2 = c1
+  the two trees' build/fixtures: equal (3591 files)
+c-coverage	exit 0	wall 1.0 s	cpu 1.3 s
+  (ш0) T_B against T_A, coverage: PASS (exit 0, stdout 5 lines, stderr 0 lines equal)	round 13's letter: PASS
+
+== d. the family's other lines on both trees (each tree's whole build in place)
+d-TB-lint	exit 0	wall 0.3 s	cpu 0.5 s
+d-TB-list	exit 0	wall 0.7 s	cpu 1.0 s
+d-TB-licenses	exit 0	wall 3.4 s	cpu 3.6 s
+d-TB-closure	exit 0	wall 1.3 s	cpu 1.5 s
+d-TA-lint	exit 0	wall 0.3 s	cpu 0.4 s
+d-TA-list	exit 0	wall 0.7 s	cpu 1.0 s
+d-TA-licenses	exit 0	wall 3.3 s	cpu 3.6 s
+d-TA-closure	exit 0	wall 1.3 s	cpu 1.5 s
+  lint, T_B against T_A: PASS (exit 0, stdout 3 lines, stderr 0 lines equal)	round 13's letter: PASS
+  list, T_B against T_A: PASS (exit 0, stdout 0 lines, stderr 0 lines equal)	round 13's letter: PASS
+  licenses, T_B against T_A: PASS (exit 0, stdout 105 lines, stderr 0 lines equal)	round 13's letter: PASS
+  closure, T_B against T_A: PASS (exit 0, stdout 1 lines, stderr 0 lines equal)	round 13's letter: PASS
+
+== e. fixtures dump on F's build: Λ_R's shared build with F, then its dump as listed and with F, each over its own copy of that store
+e-build-F	exit 0	wall 0.5 s	cpu 1.4 s
+e-dump-listed	exit 0	wall 34.0 s	cpu 113.3 s
+e-dump-F	exit 0	wall 34.5 s	cpu 115.7 s
+  dump listed: mutation-close fixtures dump dumped 0 1899 1899 0 0 
+    20 document(s), 20 manifest(s), 104 module(s), 1864 error(s) written to <scratch>/dump-listed, milestone M5
+    .error files: 1864; of them not-built: 1864
+    store entries: 963
+  dump F: mutation-close fixtures dump dumped 0 35 35 0 0 
+    20 document(s), 20 manifest(s), 104 module(s), 0 error(s) written to <scratch>/dump-F, milestone M5
+    .error files: 0; of them not-built: 0
+    store entries: 963
+  walks e0 != e-listed: 878 lines differ; the first: > 08	dir
+  walks e-listed = e-F
+  the dumps' files but the .error ones: equal (249)
+
+== f. plants on the judging (Ш2, Ш3), each against T_A's coverage of c, on T_B as p left it
+  (ш1) the stop's reading, coverage after F's build: STOP (exit A 0, B 2: the line could not make its reading)	round 13's letter: RED
+f-usage-TA	exit 2	wall 0.2 s	cpu 0.3 s
+f-usage-TB	exit 2	wall 0.2 s	cpu 0.3 s
+  usage stderr: Unknown option: '--no-such-option'
+  (ш2) a usage error under both: STOP (exit A 2, B 2: the line could not make its reading)	round 13's letter: PASS
+f-earlier	exit 1	wall 0.9 s	cpu 1.3 s
+  (ш3) an earlier table's operation with no case (exit moves): RED (exit A 0, B 1)	round 13's letter: RED
+f-current	exit 0	wall 0.9 s	cpu 1.3 s
+  (ш4) the current table's operation with no case (the output moves, the exit does not): RED (stdout line 3: A "  765 requirement(s) (each under the compilers of its table; a sub-table's under its own), including 124 conformance operation(s): 765 of 765 met", B "  766 requirement(s) (each under the compilers of its table; a sub-table's under its own), including 125 conformance operation(s): 765 of 766 met")	round 13's letter: PASS
+f-none	exit 2	wall 0.5 s	cpu 0.7 s
+  (ш5) no build at all: STOP (exit A 0, B 2: the line could not make its reading)	round 13's letter: RED
+
+probe done
+probe exit 0, wall 362 s

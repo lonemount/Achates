@@ -1,0 +1,48 @@
+--- Docker-29.5.2/docker-default
++++ containers/apparmor-perimeter
+@@ -3,7 +3,7 @@
+ 
+ #include <tunables/global>
+ 
+-profile "docker-default" flags=(attach_disconnected,mediate_deleted) {
++profile "achates-perimeter" flags=(attach_disconnected,mediate_deleted) {
+   #include <abstractions/base>
+ 
+   network,
+@@ -21,7 +21,7 @@
+   # dockerd may send signals to container processes (for "docker kill").
+   signal (receive) peer="unconfined",
+   # Container processes may send signals amongst themselves.
+-  signal (send,receive) peer="docker-default",
++  signal (send,receive) peer="achates-perimeter",
+ 
+   deny @{PROC}/* w,   # deny write for all files directly in /proc (not in a subdir)
+   # deny write to files not in /proc/<number>/** or /proc/sys/**
+@@ -31,7 +31,19 @@
+   deny @{PROC}/sysrq-trigger rwklx,
+   deny @{PROC}/kcore rwklx,
+ 
+-  deny mount,
++  # unshare makes the inherited mount tree recursively private.
++  mount options=(rw,rprivate) -> /**,
++  # Empty root/scratch and the fresh PID namespace's proc.
++  mount fstype=tmpfs options=(rw,nosuid,nodev) -> /**,
++  mount fstype=proc options=(rw,nosuid,nodev,noexec) -> /**,
++  # Explicit bind mounts; no recursive bind of inherited submounts.
++  mount options=(rw,bind) /** -> /**,
++  # A read-only bind remount, retaining ordinary inherited flags.
++  mount options=(ro,remount,bind) -> /**,
++  mount options=(ro,nosuid,nodev,remount,bind) -> /**,
++  mount options=(ro,nosuid,nodev,noexec,remount,bind) -> /**,
++  # Switch to the empty root without changing the process's profile.
++  pivot_root,
+ 
+   deny /sys/[^f]*/** wklx,
+   deny /sys/f[^s]*/** wklx,
+@@ -44,5 +56,5 @@
+ 
+   # allow processes within the container to trace each other,
+   # provided all other LSM and yama setting allow it.
+-  ptrace (trace,tracedby,read,readby) peer="docker-default",
++  ptrace (trace,tracedby,read,readby) peer="achates-perimeter",
+ }

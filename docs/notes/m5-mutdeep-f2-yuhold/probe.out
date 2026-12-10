@@ -1,0 +1,49 @@
+== The held copy and the stand-in, compiled from mutation/ at the head (5 runs per row) ==
+substitutions: long first=waitFor(-1,status); -> long first=Hold.next(status);; long pid=waitFor(-1,status); -> long pid=Hold.next(status);
+the cleanup prototype (its tree only): for (long pid : known) NativeDomain.call(200,pid,9); -> for (long pid : known) { NativeDomain.call(200,pid,9); NativeDomain.call(101,7,pid,0,0); }
+ю1 (lone): expected head: ptrace 12 errno=3
+  order x5: held at T's exit report, T t 60; exit_group, T Z while held
+  outcome x5: exit 2, end none, stop pid=T read=ptrace 12 errno=3, T's rows [('openat', '12')], exec rows [('execve', '0', 'java')]
+ю2 (lone): expected head: ptrace 12 errno=3
+  order x5: held at T's exit report, T t 60; kill, T Z while held
+  outcome x5: exit 2, end none, stop pid=T read=ptrace 12 errno=3, T's rows [('openat', '12')], exec rows [('execve', '0', 'java')]
+ю3 (lone): expected head passes: end 3, the marker row once, no stop
+  order x5: tracer stopped; T t, syscall 60; exit_group, T Z, tracer still T: True
+  outcome x5: exit 3, end row 3, stop none, T's rows [('openat', '12')], exec rows [('execve', '0', 'java')]
+ю4, the FIFO-only copy (lone-exec): expected the builder's reading: E cannot pass its seccomp stop while the copy is held
+  order x5: held at T's exit report; E t at syscall 59 (its seccomp stop, not received); T t
+  outcome x5: exit 0, end row 0, stop none, T's rows [('openat', '12')], exec rows [('execve', '0', 'java'), ('execve', '0', 'true')]
+ю4, one exit stop kept (lone-exec): expected head: ptrace 12 errno=3
+  order x5: T's exit report kept (d), T t; E's execve entry passed (c); held at "wait E"; T Z; E D
+  outcome x5: exit 2, end none, stop pid=T read=ptrace 12 errno=3, T's rows [('openat', '12')], exec rows [('execve', '0', 'java')]
+ю5 (fifo-exec): expected head: ptrace 12 errno=3
+  order x5: T S in openat (FIFO); held at T's exit report (killed by E's exec), T t; kill, T Z while held
+  outcome x5: exit 2, end none, stop pid=T read=ptrace 12 errno=3, T's rows none, exec rows [('execve', '0', 'java')]
+ю6 (fifo-exec): expected head (read, not run): the openat's row with -38 and an end row
+  order x5: held at "wait E"; T t after S (syscall 257); kill, T Z while held
+  outcome x5: exit 2, end none, stop pid=T read=open /proc/T/status errno=2, T's rows none, exec rows [('execve', '0', 'java'), ('execve', '-11', 'true')]
+ю7 (read-exec): expected head: ptrace 12 errno=3
+  order x5: T S in read; held at T's exit report (killed by E's exec), T t; kill, T Z while held
+  outcome x5: exit 2, end none, stop pid=T read=ptrace 12 errno=3, T's rows none, exec rows [('execve', '0', 'java')]
+ю8 (open): expected X2: the row once, -38, the name absent; end 137
+  order x5: held at the open's seccomp stop; marker absent
+  outcome x5: exit 137, end row 137, stop none, T's rows [('openat', '-38')], exec rows [('execve', '0', 'java')]
+ю9 (open): expected X2: the row once with its descriptor; end 137
+  order x5: held at the open's syscall exit stop; marker present
+  outcome x5: exit 137, end row 137, stop none, T's rows [('openat', '12')], exec rows [('execve', '0', 'java')]
+ю10 (clone): expected X2: the child attributed and released; end 137
+  order x5: held at T's clone event, syscall 56
+  outcome x5: exit 137, end row 137, stop none, T's rows none, exec rows [('execve', '0', 'java')]
+ю11, a non-leader's exec (exec): expected the note: the exec's row and the new command; end 137 (X2: a stop, exit 2)
+  order x5: LIMIT: the tracer's end (last line report P 394623)
+  outcome x5: LIMIT: tracer ['at NativeTrace.run(NativeTrace.java:668)']; stand-in tasks t 59
+ю11, a non-leader's exec, the cleanup prototype (exec): expected X2: a stop, exit 2, named
+  order x5: held at the exec stop into true, reported under the group's pid
+  outcome x5: exit 2, end none, stop pid=P unreceived exec stop of a non-leader thread: former id unavailable, T's rows [('openat', '12')], exec rows [('execve', '0', 'java')]
+ю11, the leader's exec (exec-leader): expected the note: the exec's row and the new command; end 137
+  order x5: held at the exec stop into true, reported under the group's pid
+  outcome x5: exit 137, end row 137, stop none, T's rows [('openat', '12')], exec rows [('execve', '0', 'java'), ('execve', '0', 'env'), ('execve', '0', 'true')]
+ю12 (lone): expected Ю3: exit 2, ptrace 16896 errno=3
+  order x5: held at the first report (status 0x137f, SIGSTOP stop)
+  outcome x5: exit 2, end none, stop ptrace 16896 pid N: errno 3, T's rows none
+wall 150.0 s, children CPU 111.0 s

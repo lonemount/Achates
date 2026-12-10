@@ -1,0 +1,12 @@
+diff --git a/frontend/emit/src/main/java/achates/emit/Translator.java b/frontend/emit/src/main/java/achates/emit/Translator.java
+--- a/frontend/emit/src/main/java/achates/emit/Translator.java
++++ b/frontend/emit/src/main/java/achates/emit/Translator.java
+@@ -1050,7 +1050,7 @@
+             if (heap.resolved(s)) {
+                 int k = row.writes().get(0);
+                 var local = (Ir.LocalPlace) ((Ir.Load) call.args().get(k)).place();
+-                writeBack(s, local.name(), wb, steps, line);
++                if (!row.arraycopy()) writeBack(s, local.name(), wb, steps, line);
+             }
+         } else {
+             String binder = target == null ? "_" : scope.get(target);

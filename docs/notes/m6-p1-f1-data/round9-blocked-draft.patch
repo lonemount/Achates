@@ -1,0 +1,405 @@
+diff --git a/frontend/cli/src/main/java/achates/cli/Main.java b/frontend/cli/src/main/java/achates/cli/Main.java
+index da399f2f..29b2c15a 100644
+--- a/frontend/cli/src/main/java/achates/cli/Main.java
++++ b/frontend/cli/src/main/java/achates/cli/Main.java
+@@ -7,14 +7,21 @@ public final class Main {
+     private Main() {}
+ 
+     public static void main(String[] args) {
+-        System.exit(commandLine().execute(args));
++        try {
++            achates.verify.JdkImage.checkedTool();
++            System.exit(commandLine().execute(args));
++        } catch (achates.verify.JdkImage.Failure failure) {
++            System.err.println(failure.getMessage().replaceAll("\\R", " "));
++            System.exit(2);
++        }
+     }
+ 
+     /** The command line builds selected models at parse time; tests run it in process. */
+     public static CommandLine commandLine() {
++        achates.verify.JdkImage.checkedTool();
+         return new LazyCommandLine().setExecutionExceptionHandler((failure, command, parsed) -> {
+             for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+-                if (cause instanceof achates.verify.JdkImage.Mismatch) {
++                if (cause instanceof achates.verify.JdkImage.Failure) {
+                     command.getErr().println(cause.getMessage().replaceAll("\\R", " "));
+                     return 2;
+                 }
+diff --git a/frontend/conformance/src/main/java/achates/conformance/Harness.java b/frontend/conformance/src/main/java/achates/conformance/Harness.java
+index 19486b2b..1a8f07a6 100644
+--- a/frontend/conformance/src/main/java/achates/conformance/Harness.java
++++ b/frontend/conformance/src/main/java/achates/conformance/Harness.java
+@@ -87,6 +87,7 @@ public final class Harness {
+   private boolean built;
+ 
+   public Harness(Config config) {
++    achates.verify.JdkImage.checkedTool();
+     this.config = config;
+     this.jdkId = jdkIdentity(config.jdkHome);
+     this.leanId = leanIdentity(config.root);
+diff --git a/frontend/diff/src/main/java/achates/diff/Fingerprints.java b/frontend/diff/src/main/java/achates/diff/Fingerprints.java
+index ce0c9e3f..ed62bad4 100644
+--- a/frontend/diff/src/main/java/achates/diff/Fingerprints.java
++++ b/frontend/diff/src/main/java/achates/diff/Fingerprints.java
+@@ -26,9 +26,9 @@ public final class Fingerprints {
+     return toolchain + "; " + capture(lean, List.of("lake", "--version")).strip();
+   }
+ 
+-  /** The tool JVM's label; extraction deliberately retains this identity (M6-P1-f1). */
++  /** The tool JVM's checked image, before extraction or store access (M6-P1-f1 part 4). */
+   public static String jdkIdentity() {
+-    return Runtime.version() + "|" + System.getProperty("java.vm.name") + "|" + System.getProperty("java.vm.version");
++    return achates.verify.JdkImage.checkedTool();
+   }
+ 
+   /** The evidence JDK's image, checked before any evidence result is read or stored. */
+diff --git a/frontend/fixture/build.gradle.kts b/frontend/fixture/build.gradle.kts
+index 8832ea5d..b21a540e 100644
+--- a/frontend/fixture/build.gradle.kts
++++ b/frontend/fixture/build.gradle.kts
+@@ -4,6 +4,7 @@ plugins { id("achates.java-module") }
+ // kotlin-stdlib is the pinned library that Kotlin fixtures compile and run against.
+ // ASM builds the `.asm` listings into class files (Assembler); asm-util gives it ASM's own table of mnemonics.
+ dependencies {
++    implementation(project(":frontend:verify"))
+     implementation(libs.asm)
+     implementation(libs.asm.util)
+     implementation(libs.ecj)
+diff --git a/frontend/fixture/src/main/java/achates/fixture/CompileCache.java b/frontend/fixture/src/main/java/achates/fixture/CompileCache.java
+index 3c3b9db6..c8988fb6 100644
+--- a/frontend/fixture/src/main/java/achates/fixture/CompileCache.java
++++ b/frontend/fixture/src/main/java/achates/fixture/CompileCache.java
+@@ -27,8 +27,14 @@ final class CompileCache {
+ 
+   /** The key of compiling {@code source} with {@code compiler}. */
+   static String key(String compiler, Path source) {
++    return key(compiler, source, achates.verify.JdkImage.checkedTool());
++  }
++
++  /** Identity boundary for fixed-code tests; all three in-process compilers read this JDK. */
++  static String key(String compiler, Path source, String jdk) {
+     try {
+       StringBuilder sb = new StringBuilder("achates-compile/1\n");
++      sb.append("jdk ").append(jdk).append('\n');
+       sb.append("compiler ").append(Compilers.version(compiler)).append('\n');
+       sb.append("flags ").append(String.join(" ", Compilers.flags(compiler))).append('\n');
+       sb.append("classpath");
+diff --git a/frontend/fixture/src/main/java/achates/fixture/Compilers.java b/frontend/fixture/src/main/java/achates/fixture/Compilers.java
+index 8fb30aca..3b6bc68d 100644
+--- a/frontend/fixture/src/main/java/achates/fixture/Compilers.java
++++ b/frontend/fixture/src/main/java/achates/fixture/Compilers.java
+@@ -127,6 +127,7 @@ public final class Compilers {
+    * @return the errors; empty when the compile succeeded
+    */
+   public static List<Problem> compile(String compiler, Path source, Path outDir) {
++    achates.verify.JdkImage.checkedTool();
+     return onBigStack(() -> compileHere(compiler, source, outDir));
+   }
+ 
+diff --git a/frontend/jvmrun/src/main/java/achates/jvmrun/JvmRunner.java b/frontend/jvmrun/src/main/java/achates/jvmrun/JvmRunner.java
+index fe4f13b3..c0eee8fe 100644
+--- a/frontend/jvmrun/src/main/java/achates/jvmrun/JvmRunner.java
++++ b/frontend/jvmrun/src/main/java/achates/jvmrun/JvmRunner.java
+@@ -114,6 +114,7 @@ public final class JvmRunner implements AutoCloseable {
+ 
+   public Result run(List<Path> classpath, String classpathHash, String methodId, List<Integer> writes, List<String> inputLines, long timeoutMs,
+       boolean heapCheck, RunShape shape) throws ValueFormatException, JvmRunException, IOException {
++    achates.verify.JdkImage.checkedTool();
+     MethodId id;
+     try {
+       id = MethodId.parse(methodId, shape);
+diff --git a/frontend/jvmrun/src/test/java/achates/jvmrun/PropertyWritesTest.java b/frontend/jvmrun/src/test/java/achates/jvmrun/PropertyWritesTest.java
+index c5ba398d..440d9f06 100644
+--- a/frontend/jvmrun/src/test/java/achates/jvmrun/PropertyWritesTest.java
++++ b/frontend/jvmrun/src/test/java/achates/jvmrun/PropertyWritesTest.java
+@@ -24,13 +24,21 @@ class PropertyWritesTest {
+       try (var files = Files.walk(root.resolve("frontend/" + module + "/build/classes/java/main"))) {
+         for (Path file : files.filter(p -> p.toString().endsWith(".class")).toList()) {
+           // The entire modules are checked, a conservative superset of the worker/JvmBatch's code.
+-          new ClassReader(Files.readAllBytes(file)).accept(new ClassVisitor(Opcodes.ASM9) {
++          byte[] code = Files.readAllBytes(file);
++          // Includes descriptors, handles, signatures and reflective class-name literals.
++          String constants = new String(code, java.nio.charset.StandardCharsets.ISO_8859_1);
++          if (constants.contains("jdk/jfr/") || constants.contains("jdk.jfr."))
++            violations.add(file + ": names a jdk.jfr class");
++          new ClassReader(code).accept(new ClassVisitor(Opcodes.ASM9) {
+             @Override public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
+               return new MethodVisitor(Opcodes.ASM9) {
+                 private void check(String owner, String method) {
+                   if (owner.equals("java/lang/System") && List.of("setProperty", "setProperties", "clearProperty", "getProperties").contains(method)) {
+                     violations.add(file + ": " + name + " references System." + method);
+                   }
++                  if (List.of("java/lang/System", "java/lang/Runtime").contains(owner)
++                      && List.of("load", "loadLibrary").contains(method))
++                    violations.add(file + ": " + name + " references native loader " + owner + "." + method);
+                 }
+                 @Override public void visitMethodInsn(int opcode, String owner, String method, String desc, boolean itf) {
+                   check(owner, method);
+diff --git a/frontend/verify/src/main/java/achates/verify/EvidenceJvm.java b/frontend/verify/src/main/java/achates/verify/EvidenceJvm.java
+index fbbaa8cf..ed54683e 100644
+--- a/frontend/verify/src/main/java/achates/verify/EvidenceJvm.java
++++ b/frontend/verify/src/main/java/achates/verify/EvidenceJvm.java
+@@ -14,9 +14,11 @@ public final class EvidenceJvm {
+ 
+   /** The caller fixes the arguments; the pinned executable is named by an absolute path, never PATH or JAVA_HOME. */
+   public static List<String> command(Path jdkHome, List<String> arguments) {
+-    JdkImage.checked(jdkHome);
++    JdkImage.checkedTool();
++    Path home = JdkImage.realHome(jdkHome);
++    JdkImage.checked(home);
+     var command = new ArrayList<String>(arguments.size() + 1);
+-    command.add(jdkHome.toAbsolutePath().normalize().resolve("bin/java").toString());
++    command.add(home.resolve("bin/java").toString());
+     command.addAll(arguments);
+     return List.copyOf(command);
+   }
+diff --git a/frontend/verify/src/main/java/achates/verify/JdkImage.java b/frontend/verify/src/main/java/achates/verify/JdkImage.java
+index 3aa9d010..72ed6fe2 100644
+--- a/frontend/verify/src/main/java/achates/verify/JdkImage.java
++++ b/frontend/verify/src/main/java/achates/verify/JdkImage.java
+@@ -6,6 +6,8 @@ import java.nio.charset.StandardCharsets;
+ import java.nio.file.FileVisitOption;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import java.nio.file.LinkOption;
++import java.math.BigInteger;
+ import java.security.MessageDigest;
+ import java.security.NoSuchAlgorithmException;
+ import java.util.Arrays;
+@@ -14,33 +16,78 @@ import java.util.HexFormat;
+ import java.util.Map;
+ import java.util.regex.Pattern;
+ 
+-/** Content identity of the evidence JDK, independent of the tool JVM's version label. */
++/** Checked content identity of an immutable JDK image (M6-P1-f1). */
+ public final class JdkImage {
+   private JdkImage() {}
+ 
+   private static final Map<Path, String> CHECKED = new HashMap<>();
++  private static String toolIdentity;
++
++  public abstract static class Failure extends RuntimeException {
++    private static final long serialVersionUID = 1L;
++    private Failure(String message, Throwable cause) { super(message, cause); }
++  }
+ 
+   /** A tool failure, never an evidence outcome or a memoizable per-method failure. */
+-  public static final class Mismatch extends RuntimeException {
++  public static final class Mismatch extends Failure {
+     private static final long serialVersionUID = 1L;
+     private Mismatch(Path home, String expected, String actual, Throwable cause) {
+       super("JDK_IMAGE_MISMATCH home=" + home + " expected=" + expected + " actual=" + actual, cause);
+     }
+   }
+ 
++  public static final class Writable extends Failure {
++    private static final long serialVersionUID = 1L;
++    private Writable(Path home, String entry, Throwable cause) {
++      super("JDK_IMAGE_WRITABLE home=" + home + " entry=" + entry, cause);
++    }
++  }
++
++  /** The actual running executable and mapped JVM must agree with java.home. */
++  public static synchronized String checkedTool() {
++    if (toolIdentity != null) return toolIdentity;
++    Path selected = Path.of(System.getProperty("java.home"));
++    try {
++      Path executable = Path.of("/proc/self/exe").toRealPath();
++      Path home = executable.getParent().getParent();
++      if (!executable.equals(home.resolve("bin/java")))
++        throw new IOException("executable is not bin/java: " + executable);
++      var libraries = Files.readAllLines(Path.of("/proc/self/maps")).stream()
++          .map(line -> line.split("\\s+", 6))
++          .filter(fields -> fields.length == 6 && fields[5].endsWith("/libjvm.so"))
++          .map(fields -> Path.of(fields[5])).distinct().toList();
++      if (libraries.size() != 1 || !libraries.getFirst().toRealPath().equals(home.resolve("lib/server/libjvm.so").toRealPath()))
++        throw new IOException("mapped JVM does not belong to executable home");
++      if (!selected.toRealPath().equals(home))
++        throw new IOException("java.home differs from executable home=" + home);
++      toolIdentity = checked(home);
++      return toolIdentity;
++    } catch (IOException | SecurityException e) {
++      throw new Mismatch(selected, pin(), "process-image-inconsistent", e);
++    }
++  }
++
++  /** Resolve the selection each time; cached checks and launches use only the immutable real home. */
++  public static Path realHome(Path selected) {
++    try { return selected.toRealPath(); }
++    catch (IOException | SecurityException e) { throw new Mismatch(selected, pin(), "unreadable", e); }
++  }
++
+   public static String checked() {
+     return checked(Path.of(System.getProperty("java.home")));
+   }
+ 
+   /** Each selected home is checked once per process, including before a cache hit. */
+   public static synchronized String checked(Path selectedHome) {
+-    Path home = selectedHome.toAbsolutePath().normalize();
++    Path home = realHome(selectedHome);
+     String known = CHECKED.get(home);
+     if (known != null) return known;
+     String expected = pin();
+     String actual;
+     try {
+-      actual = hash(home);
++      checkProcessRights(home);
++      checkPath(home, home);
++      actual = hash(home, true);
+     } catch (IOException | UncheckedIOException | SecurityException e) {
+       throw new Mismatch(home, expected, "unreadable", e);
+     }
+@@ -71,12 +118,17 @@ public final class JdkImage {
+    * A dangling link contributes its target text's bytes. Directories are traversed, not read as files.
+    */
+   public static String hash(Path home) throws IOException {
++    return hash(home, false);
++  }
++
++  private static String hash(Path home, boolean immutable) throws IOException {
+     MessageDigest tree = sha256();
+     try (var walk = Files.walk(home, FileVisitOption.FOLLOW_LINKS)) {
+-      var entries = walk.filter(p -> !Files.isDirectory(p) && !p.getFileName().toString().endsWith(".jsa"))
+-          .sorted((a, b) -> Arrays.compareUnsigned(relative(home, a), relative(home, b))).toList();
++      var entries = walk.sorted((a, b) -> Arrays.compareUnsigned(relative(home, a), relative(home, b))).toList();
+       byte[] buffer = new byte[64 * 1024];
+       for (Path entry : entries) {
++        if (immutable) checkPath(home, entry);
++        if (Files.isDirectory(entry) || entry.getFileName().toString().endsWith(".jsa")) continue;
+         byte[] path = relative(home, entry);
+         tree.update(new byte[] {(byte) (path.length >>> 24), (byte) (path.length >>> 16),
+             (byte) (path.length >>> 8), (byte) path.length});
+@@ -96,6 +148,56 @@ public final class JdkImage {
+     return HexFormat.of().formatHex(tree.digest());
+   }
+ 
++  /** The same predicate is exercised for root and capability plants without granting either right. */
++  static void processRights(Path home, long effectiveUid, BigInteger effectiveCapabilities) {
++    if (effectiveUid == 0 || effectiveCapabilities.signum() != 0)
++      throw new Writable(home, "process uid=" + effectiveUid + " CapEff=" + effectiveCapabilities.toString(16), null);
++  }
++
++  private static void checkProcessRights(Path home) {
++    try {
++      String status = Files.readString(Path.of("/proc/self/status"));
++      var uid = Pattern.compile("(?m)^Uid:\\s+\\d+\\s+(\\d+)").matcher(status);
++      var cap = Pattern.compile("(?m)^CapEff:\\s+([0-9a-fA-F]+)").matcher(status);
++      if (!uid.find() || !cap.find()) throw new IOException("missing process rights");
++      processRights(home, Long.parseLong(uid.group(1)), new BigInteger(cap.group(1), 16));
++    } catch (IOException | SecurityException | NumberFormatException e) {
++      throw new Writable(home, "process-rights-unreadable", e);
++    }
++  }
++
++  /** Judge each component, including links themselves and all components of their targets. */
++  private static void checkPath(Path home, Path path) {
++    checkPath(home, path, new java.util.HashSet<>());
++  }
++
++  private static void checkPath(Path home, Path path, java.util.Set<Path> links) {
++    Path current = path.toAbsolutePath().normalize().getRoot();
++    checkEntry(home, current);
++    for (Path component : path.toAbsolutePath().normalize()) {
++      current = current.resolve(component);
++      checkEntry(home, current);
++      if (Files.isSymbolicLink(current)) {
++        try {
++          if (!links.add(current)) throw new IOException("link cycle: " + current);
++          Path target = Files.readSymbolicLink(current);
++          checkPath(home, target.isAbsolute() ? target : current.getParent().resolve(target), links);
++          links.remove(current);
++        } catch (IOException | SecurityException e) { throw new Writable(home, current.toString(), e); }
++      }
++    }
++  }
++
++  private static void checkEntry(Path home, Path entry) {
++    try {
++      var attrs = Files.readAttributes(entry, "unix:uid,mode", LinkOption.NOFOLLOW_LINKS);
++      if (((Number) attrs.get("uid")).longValue() != 0 || (((Number) attrs.get("mode")).intValue() & 0022) != 0)
++        throw new Writable(home, entry.toString(), null);
++    } catch (IOException | SecurityException | UnsupportedOperationException e) {
++      throw new Writable(home, entry.toString(), e);
++    }
++  }
++
+   private static byte[] relative(Path home, Path entry) {
+     return home.relativize(entry).toString().replace('\\', '/').getBytes(StandardCharsets.UTF_8);
+   }
+diff --git a/frontend/verify/src/test/java/achates/verify/JdkImageTest.java b/frontend/verify/src/test/java/achates/verify/JdkImageTest.java
+index 54c9fcdd..269f6b71 100644
+--- a/frontend/verify/src/test/java/achates/verify/JdkImageTest.java
++++ b/frontend/verify/src/test/java/achates/verify/JdkImageTest.java
+@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
+ 
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import java.math.BigInteger;
+ import org.junit.jupiter.api.Tag;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.io.TempDir;
+@@ -38,7 +39,26 @@ class JdkImageTest {
+   @Test
+   void theInstalledPinChecksAndMissingOrDifferentHomesStop(@TempDir Path tmp) {
+     assertEquals(JdkImage.pin(), JdkImage.checked());
+-    assertThrows(JdkImage.Mismatch.class, () -> JdkImage.checked(tmp));
++    assertThrows(JdkImage.Writable.class, () -> JdkImage.checked(tmp));
+     assertThrows(JdkImage.Mismatch.class, () -> JdkImage.checked(tmp.resolve("absent")));
+   }
++
++  @Test void theRuleItselfRejectsRootAndEveryCapability() {
++    Path home = Path.of(System.getProperty("java.home"));
++    JdkImage.processRights(home, 1000, BigInteger.ZERO);
++    assertThrows(JdkImage.Writable.class, () -> JdkImage.processRights(home, 0, BigInteger.ZERO));
++    assertThrows(JdkImage.Writable.class, () -> JdkImage.processRights(home, 1000, BigInteger.ONE));
++    assertThrows(JdkImage.Writable.class, () -> JdkImage.processRights(home, 1000, BigInteger.ONE.shiftLeft(63)));
++    assertEquals(JdkImage.pin(), JdkImage.checkedTool());
++  }
++
++  @Test void aReplaceableSelectionResolvesToTheImmutableHome(@TempDir Path tmp) throws Exception {
++    Path home = Path.of(System.getProperty("java.home")).toRealPath();
++    Path link = Files.createSymbolicLink(tmp.resolve("selected"), home);
++    assertEquals(JdkImage.pin(), JdkImage.checked(link));
++    assertEquals(home.resolve("bin/java").toString(), EvidenceJvm.command(link, java.util.List.of()).getFirst());
++    Files.delete(link);
++    Files.createSymbolicLink(link, tmp);
++    assertThrows(JdkImage.Writable.class, () -> JdkImage.checked(link));
++  }
+ }
+diff --git a/frontend/fixture/src/test/java/achates/fixture/CompileImageKeyTest.java b/frontend/fixture/src/test/java/achates/fixture/CompileImageKeyTest.java
+new file mode 100644
+index 00000000..eff47d71
+--- /dev/null
++++ b/frontend/fixture/src/test/java/achates/fixture/CompileImageKeyTest.java
+@@ -0,0 +1,30 @@
++package achates.fixture;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++import java.nio.file.Files;
++import java.nio.file.Path;
++import org.junit.jupiter.api.Tag;
++import org.junit.jupiter.api.io.TempDir;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++
++@Tag("fast")
++class CompileImageKeyTest {
++  @ParameterizedTest @ValueSource(strings = {"javac", "ecj", "kotlinc"})
++  void fixedCompilerAndLabelsCannotReplayAnotherImage(String compiler, @TempDir Path tmp) throws Exception {
++    Path source = tmp.resolve("K.java");
++    Files.writeString(source, "public class K {}\n");
++    String first = CompileCache.key(compiler, source, "a".repeat(64));
++    String second = CompileCache.key(compiler, source, "b".repeat(64));
++    assertNotEquals(first, second, "only the checked image changes; compiler labels and all other inputs stay fixed");
++    CompileCache cache = new CompileCache(tmp.resolve("store"));
++    Path wrong = Files.createDirectory(tmp.resolve("wrong"));
++    Files.writeString(wrong.resolve("K.class"), "wrong-image-result");
++    cache.store(first, wrong);
++    Path output = Files.createDirectory(tmp.resolve("output"));
++    assertFalse(cache.restore(second, output), "another image must miss in this same build");
++    assertTrue(cache.restore(first, output), "control: seeded image is retrievable");
++    assertEquals("wrong-image-result", Files.readString(output.resolve("K.class")));
++  }
++}

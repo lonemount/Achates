@@ -1,0 +1,5 @@
+-- Achates external template; entries are comments for user models.
+-- callee detail: java.lang.Integer#signum(I)I
+-- reason: UNKNOWN_EXTERNAL
+-- site: caller=spec.TvNearExternal#sign(I)I at=1 line=17
+-- model: user supplies receiver, types, reads and writes

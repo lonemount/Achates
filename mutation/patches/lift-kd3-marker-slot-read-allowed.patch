@@ -1,0 +1,19 @@
+diff --git a/frontend/lift/src/main/java/achates/lift/Markers.java b/frontend/lift/src/main/java/achates/lift/Markers.java
+--- a/frontend/lift/src/main/java/achates/lift/Markers.java
++++ b/frontend/lift/src/main/java/achates/lift/Markers.java
+@@ -20,15 +20,6 @@
+         String last = args[args.length - 1].getDescriptor();
+         if (!(isStatic ? m.name.endsWith("$default") && last.equals("Ljava/lang/Object;")
+                 : m.name.equals("<init>") && last.equals("Lkotlin/jvm/internal/DefaultConstructorMarker;"))) return false;
+-        int slot = isStatic ? 0 : 1;
+-        for (int i = 0; i < args.length - 1; i++) slot += args[i].getSize();
+-        for (AbstractInsnNode n : m.instructions) {
+-            if (n instanceof VarInsnNode v) {
+-                int op = n.getOpcode();
+-                boolean two = op == Opcodes.LLOAD || op == Opcodes.DLOAD || op == Opcodes.LSTORE || op == Opcodes.DSTORE;
+-                if (v.var == slot || two && v.var == slot - 1) return false;
+-            } else if (n instanceof IincInsnNode inc && inc.var == slot) return false;
+-        }
+         return true;
+     }
+ 

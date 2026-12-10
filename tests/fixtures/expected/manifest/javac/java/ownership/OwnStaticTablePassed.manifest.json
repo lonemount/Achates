@@ -1,0 +1,92 @@
+{
+  "schema": "achates-manifest/0.1",
+  "ir_sha256": "2978dc73fce7f8223cbb695e4e91f956cf1686b6853247e9964dc96cc2be88e2",
+  "methods": [
+    {
+      "id": "ownership.OwnStaticTablePassed#fill([II)V",
+      "lean": "ownership.OwnStaticTablePassed.fill",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": ["a"],
+      "returns": {"kind":"void","updated":["a"]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassed#passRead()I",
+      "lean": "ownership.OwnStaticTablePassed.passRead",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnStaticTablePassed#sumOf([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassed#passRow(I)I",
+      "lean": "ownership.OwnStaticTablePassed.passRow",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnStaticTablePassed#sumOf([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassed#passRowWrite(I)V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":67}
+      ]
+    },
+    {
+      "id": "ownership.OwnStaticTablePassed#passScaled()I",
+      "lean": "ownership.OwnStaticTablePassed.passScaled",
+      "status": "ACCEPTED",
+      "reads": [],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnStaticTablePassed#scaled([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassed#passWrite()V",
+      "status": "REJECTED",
+      "reasons": [
+        {"code":"STATIC_ARRAY_WRITE","line":65}
+      ]
+    },
+    {
+      "id": "ownership.OwnStaticTablePassed#scaled([I)I",
+      "lean": "ownership.OwnStaticTablePassed.scaled",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","extracted_constants","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": ["ownership.OwnStaticTablePassed#sumOf([I)I"],
+      "hazards": []
+    },
+    {
+      "id": "ownership.OwnStaticTablePassed#sumOf([I)I",
+      "lean": "ownership.OwnStaticTablePassed.sumOf",
+      "status": "ACCEPTED",
+      "reads": ["a"],
+      "writes": [],
+      "returns": {"kind":"value","updated":[]},
+      "assumes": ["nonnull(a)","unshared(a)","clinit_ok","no_stack_overflow","no_oom"],
+      "externals": [],
+      "callees": [],
+      "hazards": []
+    }
+  ]
+}

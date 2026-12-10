@@ -1,0 +1,147 @@
+== shapes: the selection (discovery, tag deep) and the XML of one run of every shape in consumer/src
+-- selection
+CONTAINER | JUnit Jupiter | JUnit Jupiter | [engine:junit-jupiter] | tags=[]
+  CONTAINER | p.BeforeAllAbort | BeforeAllAbort | [engine:junit-jupiter]/[class:p.BeforeAllAbort] | tags=[deep]
+    TEST | neverRuns() | neverRuns() | [engine:junit-jupiter]/[class:p.BeforeAllAbort]/[method:neverRuns()] | tags=[deep]
+  CONTAINER | p.Factories | Factories | [engine:junit-jupiter]/[class:p.Factories] | tags=[]
+    CONTAINER | emptyFactory() | emptyFactory() | [engine:junit-jupiter]/[class:p.Factories]/[test-factory:emptyFactory()] | tags=[deep]
+    CONTAINER | fullFactory() | fullFactory() | [engine:junit-jupiter]/[class:p.Factories]/[test-factory:fullFactory()] | tags=[deep]
+  CONTAINER | p.Outer | Pretty outer | [engine:junit-jupiter]/[class:p.Outer] | tags=[]
+    TEST | m() | pretty method | [engine:junit-jupiter]/[class:p.Outer]/[method:m()] | tags=[deep]
+    CONTAINER | p.Outer$In | Pretty inner | [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In] | tags=[]
+      TEST | n() | n() | [engine:junit-jupiter]/[class:p.Outer]/[nested-class:In]/[method:n()] | tags=[deep]
+  CONTAINER | p.Overloads | Overloads | [engine:junit-jupiter]/[class:p.Overloads] | tags=[deep]
+    CONTAINER | t(X) | t(X) | [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$A$X)] | tags=[deep]
+    CONTAINER | t(X) | t(X) | [engine:junit-jupiter]/[class:p.Overloads]/[test-template:t(p.Overloads$B$X)] | tags=[deep]
+  CONTAINER | p.ParamClass | ParamClass | [engine:junit-jupiter]/[class-template:p.ParamClass] | tags=[deep]
+  CONTAINER | p.Params | Params | [engine:junit-jupiter]/[class:p.Params] | tags=[deep]
+    CONTAINER | p(String) | p(String) | [engine:junit-jupiter]/[class:p.Params]/[test-template:p(java.lang.String)] | tags=[deep]
+    CONTAINER | r() | r() | [engine:junit-jupiter]/[class:p.Params]/[test-template:r()] | tags=[deep]
+  CONTAINER | p.Plain | Plain | [engine:junit-jupiter]/[class:p.Plain] | tags=[deep]
+    TEST | ok() | ok() | [engine:junit-jupiter]/[class:p.Plain]/[method:ok()] | tags=[deep]
+  CONTAINER | p.Skips | Skips | [engine:junit-jupiter]/[class:p.Skips] | tags=[deep]
+    TEST | aborted() | aborted() | [engine:junit-jupiter]/[class:p.Skips]/[method:aborted()] | tags=[deep]
+    TEST | passes() | passes() | [engine:junit-jupiter]/[class:p.Skips]/[method:passes()] | tags=[deep]
+    TEST | disabled() | disabled() | [engine:junit-jupiter]/[class:p.Skips]/[method:disabled()] | tags=[deep]
+  CONTAINER | p.Stale | Stale | [engine:junit-jupiter]/[class:p.Stale] | tags=[deep]
+    TEST | s() | s() | [engine:junit-jupiter]/[class:p.Stale]/[method:s()] | tags=[deep]
+-- run
+gradle deep -> exit 0
+TEST-p.BeforeAllAbort.xml: tests=1 skipped=1 failures=0 errors=0
+  p.BeforeAllAbort | neverRuns() | skipped
+TEST-p.Factories.xml: tests=2 skipped=0 failures=0 errors=0
+  p.Factories | javac/A | pass
+  p.Factories | ecj/B | pass
+TEST-p.Outer$In.xml: tests=1 skipped=0 failures=0 errors=0
+  p.Outer$In | n() | pass
+TEST-p.Outer.xml: tests=1 skipped=0 failures=0 errors=0
+  p.Outer | pretty method | pass
+TEST-p.Overloads.xml: tests=2 skipped=0 failures=0 errors=0
+  p.Overloads | [1] p.Overloads$A$X@177bea38 | pass
+  p.Overloads | [1] p.Overloads$B$X@525575 | pass
+TEST-p.ParamClass.xml: tests=2 skipped=0 failures=0 errors=0
+  p.ParamClass | m() | pass
+  p.ParamClass | m() | pass
+TEST-p.Params.xml: tests=4 skipped=0 failures=0 errors=0
+  p.Params | x named | pass
+  p.Params | y named | pass
+  p.Params | repetition 1 of 2 | pass
+  p.Params | repetition 2 of 2 | pass
+TEST-p.Plain.xml: tests=1 skipped=0 failures=0 errors=0
+  p.Plain | ok() | pass
+TEST-p.Skips.xml: tests=3 skipped=2 failures=0 errors=0
+  p.Skips | aborted() | skipped
+  p.Skips | passes() | pass
+  p.Skips | disabled() | skipped
+TEST-p.Stale.xml: tests=1 skipped=0 failures=0 errors=0
+  p.Stale | s() | pass
+== bin: Gradle's binary results of the shapes run: name (JUnit's legacy reporting name) beside the display name the XML uses
+p.BeforeAllAbort | display=BeforeAllAbort
+  name=neverRuns() | display=neverRuns() | SKIPPED
+p.Outer | display=Pretty outer
+  name=m() | display=pretty method | SUCCESS
+p.Outer$In | display=Pretty inner
+  name=n() | display=n() | SUCCESS
+p.Overloads | display=Overloads
+  name=t(X)[1] | display=[1] p.Overloads$A$X@177bea38 | SUCCESS
+  name=t(X)[1] | display=[1] p.Overloads$B$X@525575 | SUCCESS
+p.Params | display=Params
+  name=p(String)[1] | display=x named | SUCCESS
+  name=p(String)[2] | display=y named | SUCCESS
+  name=r()[1] | display=repetition 1 of 2 | SUCCESS
+  name=r()[2] | display=repetition 2 of 2 | SUCCESS
+p.Skips | display=Skips
+  name=aborted() | display=aborted() | SKIPPED
+  name=passes() | display=passes() | SUCCESS
+  name=disabled() | display=disabled() | SKIPPED
+p.Stale | display=Stale
+  name=s() | display=s() | SUCCESS
+p.ParamClass | display=ParamClass
+  name=m()[1] | display=m() | SUCCESS
+  name=m()[2] | display=m() | SUCCESS
+p.Plain | display=Plain
+  name=ok() | display=ok() | SUCCESS
+p.Factories | display=Factories
+  name=fullFactory()[1] | display=javac/A | SUCCESS
+  name=fullFactory()[2] | display=ecj/B | SUCCESS
+== filter: the same copy run again with --tests p.Plain: which XML files remain (F2: stale files of an earlier run?)
+gradle deep --tests p.Plain -> exit 0
+TEST-p.Plain.xml
+== stale: Stale.java removed from the copy, run again: does TEST-p.Stale.xml outlive its class?
+gradle deep -> exit 0
+TEST-p.BeforeAllAbort.xml
+TEST-p.Factories.xml
+TEST-p.Outer$In.xml
+TEST-p.Outer.xml
+TEST-p.Overloads.xml
+TEST-p.ParamClass.xml
+TEST-p.Params.xml
+TEST-p.Plain.xml
+TEST-p.Skips.xml
+== listener: a failure whose throwable Gradle's listener cannot report (M5-T1b's shape)
+gradle deep -> exit 1
+21 tests completed, 1 failed, 4 skipped
+> There were failing tests. See the report at: file:///home/wenye/projects/codetrans/achates/wt/M5-T8-f1/build/rv8f1/listener/build/reports/tests/deep/index.html
+TEST-p.ListenerThrow.xml: tests=3 skipped=1 failures=1 errors=0
+  p.ListenerThrow | passesAfter() | pass
+  p.ListenerThrow | executionError | failure
+  p.ListenerThrow | failsUnreportably() | skipped
+TEST-p.Outer$In.xml: tests=1 skipped=0 failures=0 errors=0
+  p.Outer$In | n() | pass
+TEST-p.Outer.xml: tests=1 skipped=0 failures=0 errors=0
+== halt: a test ends its JVM with status 0 (Runtime.halt, then System.exit); the classes after it never run
+gradle deep -> exit 0
+TEST-p.BeforeAllAbort.xml: tests=1 skipped=1 failures=0 errors=0
+  p.BeforeAllAbort | neverRuns() | skipped
+TEST-p.Factories.xml: tests=2 skipped=0 failures=0 errors=0
+  p.Factories | javac/A | pass
+  p.Factories | ecj/B | pass
+gradle deep -> exit 0
+TEST-p.BeforeAllAbort.xml: tests=1 skipped=1 failures=0 errors=0
+  p.BeforeAllAbort | neverRuns() | skipped
+TEST-p.Factories.xml: tests=2 skipped=0 failures=0 errors=0
+  p.Factories | javac/A | pass
+  p.Factories | ecj/B | pass
+TEST-p.HaltE.xml: tests=1 skipped=1 failures=0 errors=0
+  p.HaltE | exitsTheJvm() | skipped
+== zero: two deep templates in one class, one with zero invocations (allowZeroInvocations): selection vs XML vs binary results
+-- selection
+  CONTAINER | p.TwoTemplates | TwoTemplates | [engine:junit-jupiter]/[class:p.TwoTemplates] | tags=[deep]
+    CONTAINER | everyMethodAgrees(String) | everyMethodAgrees(String) | [engine:junit-jupiter]/[class:p.TwoTemplates]/[test-template:everyMethodAgrees(java.lang.String)] | tags=[deep]
+    CONTAINER | verifiesNothing(String) | verifiesNothing(String) | [engine:junit-jupiter]/[class:p.TwoTemplates]/[test-template:verifiesNothing(java.lang.String)] | tags=[deep]
+-- run
+gradle deep -> exit 0
+TEST-p.TwoTemplates.xml: tests=2 skipped=0 failures=0 errors=0
+  p.TwoTemplates | [1] javac | pass
+  p.TwoTemplates | [2] ecj | pass
+-- binary results
+p.TwoTemplates | display=TwoTemplates
+  name=everyMethodAgrees(String)[1] | display=[1] javac | SUCCESS
+  name=everyMethodAgrees(String)[2] | display=[2] ecj | SUCCESS
+== load: a deep test class whose superclass is absent from the runtime class path (a discovery issue, JUnit 5.13+)
+-- selection
+discover -> exit 1
+SEVERE: TestEngine with ID 'junit-jupiter' encountered a critical issue during test discovery:
+-- run
+gradle deep -> exit 1
+> There were failing tests. See the report at: file:///home/wenye/projects/codetrans/achates/wt/M5-T8-f1/build/rv8f1/load/build/reports/tests/deep/index.html

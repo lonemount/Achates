@@ -1,0 +1,119 @@
+{
+  "schema": "achates-ir/0.1",
+  "methods": [
+    {
+      "id": "review.Base#base(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"isub","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":44}
+      ]
+    },
+    {
+      "id": "review.Nestmate#ownPrivate(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.Nestmate#secret(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":40},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":40}
+      ]
+    },
+    {
+      "id": "review.Nestmate#secret(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"imul","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"7"}},"line":32}
+      ]
+    },
+    {
+      "id": "review.Nestmate#viaBase(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.Base#base(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":42},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":42}
+      ]
+    },
+    {
+      "id": "review.Nestmate#viaInner(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Nestmate$Inner#hidden(I)I","at":1,"line":38}
+      ]
+    },
+    {
+      "id": "review.Nestmate#viaInnerOpen(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [
+        {"name":"t1","type":"I"}
+      ],
+      "body": [
+        {"k":"assign","local":"t1","value":{"k":"call","target":"review.Nestmate$Inner#open(I)I","args":[{"k":"load","place":{"k":"local","name":"x"}}]},"line":39},
+        {"k":"return","value":{"k":"load","place":{"k":"local","name":"t1"}},"line":39}
+      ]
+    },
+    {
+      "id": "review.Nestmate#viaSub(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Sub#base(I)I","at":1,"line":41}
+      ]
+    },
+    {
+      "id": "review.Nestmate$Inner#hidden(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"1"}},"line":34}
+      ]
+    },
+    {
+      "id": "review.Nestmate$Inner#open(I)I",
+      "compiler": "javac",
+      "params": [
+        {"name":"x","type":"I","nullable":false,"unsigned":false}
+      ],
+      "ret": {"type":"I","nullable":false,"unsigned":false},
+      "locals": [],
+      "body": [
+        {"k":"return","value":{"k":"binop","op":"iadd","left":{"k":"load","place":{"k":"local","name":"x"}},"right":{"k":"const","type":"I","value":"2"}},"line":35}
+      ]
+    },
+    {
+      "id": "review.Nestmate$Inner#viaOuter(I)I",
+      "compiler": "javac",
+      "refused": [
+        {"code":"UNKNOWN_EXTERNAL","detail":"review.Nestmate#secret(I)I","at":1,"line":36}
+      ]
+    }
+  ]
+}

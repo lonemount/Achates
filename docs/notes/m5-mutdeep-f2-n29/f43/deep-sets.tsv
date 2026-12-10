@@ -1,0 +1,64 @@
+set	class	line	note
+M3-T18	a,d	run.sh:50 launch; :51-53 tools/checkpatches.py; :55 tools/dumps.py; :57-59,:68-71 deep 3 through the kept CLIs	deep 1 starts `java --class-path $tmp/launcher mutation/RunCatalog.java --check-patches --with-waiting --keep --scratch $tmp/scratch --root $root` from the root, inherited environment, no --source-digest/--result-store/--toolchains: f2 refuses it (exit 2, 'mutation launch must use its private directory and the source launcher's arguments only', no scratch; measured, launch-probe part i). Readers: checkpatches.py reads every merged line (f2 adds stderr `mutation-snapshot<TAB><digest>`: FAIL 'a line that is no entry's', measured part rd) and jp/<id>/dump for the pinned harness error; dumps.py reads jp/control-lift|control-own/dump and jp/<id>/dump; deep 3 runs jp/control-own/install/bin/achates and jp/own-off-alias-store-*/install/bin/achates; f2 keeps shared/plants/<component>/{tree,install,dump} and m/<id>/{root,tree,install,dump,store,env} (measured part ii); f2's dumps add the seed set's gen/<compiler>/s1 parts (measured)
+M4-F4	a,d	run.sh:79 launch; :80 exit; :81 tools/dumps4.py	deep 1: the same launch with --only <the 13>, under the set's java wrapper first on PATH ($tmp/jvm/java, :50-51) and exported JAVA_OPTS: refused (measured part i); requires the runner's exit 0; dumps4.py reads jp/control-own|control-emit/dump and jp/<id>/dump (f2: shared/plants/<component>/dump, m/<id>/dump); deep 2 (:83-88 achates check, tools/emitrun.py: jvm-run and its own Lake builds) and deep 3 (:90 tools/power4.py) do not touch the runner
+M5-F3a	a,d	run.sh:78 launch; :79 exit; :80-82 tools/dumps5.py, tools/sawplants5.py; :91-97 the kept mutant CLIs	deep 1: the same launch with --only <the 21>: refused (measured part i); requires exit 0; dumps5.py and sawplants5.py read jp/control-<component>/dump and jp/<id>/dump; deep 2 runs $jp/<id>/install/bin/achates diff --method <m> --profile smoke --root <scratch root> --built ... --generated 0 --stop-at-first-mismatch <fixture> 2>&1 and greps the anchored summary (f2: m/<id>/install/bin/achates; f2's Lake lines in the merged output cannot match; exit not read); deep 3 (:100 tools/power5.py) does not touch the runner
+C1-codecache-f1	e	run.sh:29-43	--deep replaces the gate part: SameReply plants flags/text, tools/cli.py's tree plant through the install's bin/achates fixtures build (unchanged but for --cache-below, which no step sets); no runner
+M0-T6	e	run.sh:71	--deep: Lake build of the whole d3attr package (directly); no CLI
+M1-S1	e	run.sh:74-80, 89-93	--deep: no pick (every fixture), default JVM; install classes by java -cp; no CLI subcommand
+M2-S1	e	run.sh:35-40	--deep: JVM flags only; tools/Live.java runs extract/check/lean (both modes, unchanged)
+M2-T1a	e	run.sh:52, 116, 141-145	--deep: sizes, three more documents and plants; validate-ir only
+M2-T1d	e	run.sh:48	--deep: sizes; validate-ir (both modes)
+M2-T1e	e	run.sh:55	--deep: sizes; validate-ir
+M2-T2a	e	run.sh:49-50	--deep: sizes; ./gradlew jars in both modes; no CLI
+M2-T2b	e	run.sh:62-63	--deep: sizes; ./gradlew; no CLI
+M2-T3b	e	run.sh:82, 98-104, 117-122, 128-132, 140-157, 173	--deep: sizes and Emit runs (Lake directly); fixtures lint only (both modes)
+M2-T6a	e	run.sh:56-60, 112-113, 221-230	--deep: every pair against the JVM; fixtures build/ir/lean (both modes, exit only, unchanged)
+M3-D2spike	e	run.sh:106-110, 132-143, 310-311, 385-386, 415-481	--deep: all 19 shapes, larger judges, lakepkg, plain and Jdk-planted lean/ copies (Lake directly); extract/check/lean (both modes, unchanged)
+M3-R2	e	run.sh:44-45, 49	--deep: Review --deep (in-process); --version only
+M3-S1	e	run.sh:38-43	--deep: JVM flags only; fixtures build if missing; Lake directly
+M3-T11	e	run.sh:56, 143-183	--deep: gate-test, a plain lean/ copy (Lake directly), scale-test via achates.emit.Review; no CLI
+M3-T12	e	run.sh:229-248, 252	--deep: real Gradle tasks of emit/lift/structure in the checkout and a tar copy (./mutation/build excluded; mutation/ is no Gradle module); no CLI process, no runner
+M3-T13a	e	run.sh:46-51, 119-125	--deep: tools/deep-package.sh (achates affected --runtime-key on a lean/ copy, unchanged; Lake directly) and tools/race-power.sh (sources scripts/gate.sh: scratch_make, gradle_race_rounds, scratch_drop; no tier, no mutation row). The gate part's stand-in CLI (det-pack.sh, det-tools.sh) drives scripts/determinism.sh, not the runner
+M3-T1a	e	run.sh:49, 57, 120, 125	--deep: inputs and the kotlinc batch; validate-ir (both modes)
+M3-T1c	e	run.sh:44, 52, 116, 121	--deep: sizes, kotlinc batch; --version only
+M3-T2	e	run.sh:114-152	--deep: -Xint/C1 cmp, planted lean/ copies (Lake directly); no CLI
+M3-T3a	e	run.sh:57, 66, 146-147	--deep: sizes, kotlinc, all 12 faults; --version only
+M3-T3b	e	run.sh:46, 62, 138, 152-153	--deep: sizes, kotlinc, all 12 faults; --version only
+M3-T3c	e	run.sh:50, 54-58, 103, 116-122, 245	--deep: every manifest and IR golden; check (251) and lean (255) per golden, exit 0 and cmp (unchanged); fixtures list --json (135)
+M3-T4a	e	run.sh:53, 55, 120-137, 193	--deep: every golden, more random documents; gen/extract/check/lean (both modes, unchanged)
+M3-T6	e (secondary)	run.sh:211-243 (gate part :139, :144, :174-206 also runs)	--deep: evidence on scratch root K (213-218: monitor only, no Lean, rc not read); fixtures build Slow.java (221-226); diff then evidence on Arith with a private store (229-233: rc 0 each, 8 stored diff files, '8 differential result(s) read'); ownership evidence (236-239: rc 0, pattern counts). f2: Lake lines merged (not read); L2 exits 2 not 1 (red either way). The gate part's root I (144) requires rc 2: f2's own change to this set
+M4	e (secondary)	run.sh:78-85	--deep: evidence --with-waiting on the ACCEPT fixtures (82; diff+monitor, Lean packages built), exit 0 required, merged log shown only. f2: Lake lines in the log; L2 exits 2 not 1 (red either way)
+M4-F2	e	run.sh:30	--deep: nothing (shift only)
+M4-T15a	e	run.sh:23, 170-179	--deep: codec2.py seeds 11-15 and CodecJudge; no CLI (codec2.py's mutate() mutates value lines, not the runner)
+M4-T15b	e	run.sh:72, 115-147	--deep: 20,000 class sets, 12 plants; jvm-run in-process (unchanged)
+M4-T16b	e	run.sh:19-22, 44	--deep: Review16 20,000 inputs; --version only
+M4-T16c	e	run.sh:66-67, 111-117, 131-133, 152-162	--deep: sizes, kotlinc, the prototype's OWN_MUT plants; no CLI
+M4-T16d	e	run.sh:55-56, 71-72	--deep: judge16d.py --deep, plants16d.py --all; --version only
+M4-T1c	e	run.sh:54	--deep: Review1c --deep, which changes nothing yet; --version only
+M4-T1d	e	run.sh:47, 57	--deep: judge1d.py --faults all, plants1d.py --all; --version only
+M4-T1e	e	run.sh:54, 104-126, 128	--deep: -Xint/C1 cmp, four lean/ plants (Lake directly); fixtures lint/build (both modes, unchanged)
+M4-T2a	e	run.sh:61, 67	--deep: fuzz 40, goldens4.py --deep; --version only
+M4-T2b	e	run.sh:49-50, 55-56	--deep: judge2b.py --deep, plants2b.py --all; --version only
+M4-T3a	e	run.sh:61-62, 108-115	--deep: 60 inputs, the Python prototype's 22 OWN_MUT faults, kotlinc; no CLI
+M4-T3b	e (secondary)	run.sh:97-119	--deep: evidence --cache <empty> on the cited files (100: rc 0, anchored '^evidence: ' and '^evidence results: ' counts), then diff on the same store (106: rc 0, one totals line, the count of lines whose first field is `pass`). f2: Lake lines merged into ev.txt/diff.txt cannot match the anchored patterns, and no Lake line form has `pass` as its first field; L2 exits 2 (red either way)
+M4-T4a	e	run.sh:40, 192	--deep: its package helper per document (Lake directly); no CLI in the deep part
+M4-T4b	e	run.sh:74, 97, 138, 163, 177	--deep: sizes (validate-ir, check, in-process Flow/Reemit4, Emit with Lake directly)
+M4-T6	e (secondary)	run.sh:52-53, 146-185	--deep: evidence on root K (151: REJECT kotlinc probe, monitor only, exit not read); fixtures build + evidence on the ownership fixtures (156-157: exit ignored, pattern counts); planted evidence through achates.cli.Main (175: REJECT probes). f2: Lake lines in own.txt cannot match ': static-write pass: ' etc.
+M4-T8e	e	run.sh:27-30, 54-56	--deep: review8d.py trees (adapt, licenses check on scratch roots; files compared, exits not judged)
+M5-F3b	e	run.sh:68-89	--deep: emit variants' modules through Lake env lean (directly); Plant6 (gate part) applies mutation/patches itself, never the runner
+M5-F4	e (secondary)	run.sh:46-47, 156-162, 209-226	--deep: fixtures golden --no-cache (214: rc 0, three anchored greps); evidence --cache <empty> --profile deep --seed 7 (221: rc 0, '^evidence: 154 method(s) judged, 154 pass, 0 pending, 0 fail', '^evidence results: 26 equal ..., 0 differ'). f2: Lake lines merged cannot match; L2 exits 2 (red either way)
+M5-T1-f1	e	run.sh:407-476	--deep: Form1f1/Form2f1 under two option sets (cmp), Plant2f1's planted JvmVerifier classes, Probe1f1 --deep/--margin/--crash/--world-one; install classes; no CLI subcommand
+M5-T1-f2	e	run.sh:49, 61-67, 88-93	--deep: Probe1f2 --deep, 12 planted readers, extract control (89: exit 0, document non-empty)
+M5-T10b-port	e	run.sh:90; tools/form.sh:89-111	--deep: 14 more near-miss refusals of extract (exit 2, one stderr line) and two JVM refusals; the planted repository that gate.sh's reads_loaded_once drives is the gate part's
+M5-T1a	e	run.sh:64, 103-128, 309-321, 359	--deep: Probe5 --deep, --l32 + extract (exit and first line); unchanged commands
+M5-T1b	e	run.sh:44-51	--deep: Plants5 (Review5 --plant exits before its CLI part); check/lean in both modes (lean builds no package: its empty-stderr rule is untouched)
+M5-T1c	e	run.sh:65, 68, 75-81, 117, 125, 160	--deep: 20 seeds, REJECTED counts, Emit both, four plants; check/lean unchanged
+M5-T1d	e	run.sh:52-53, 143-152	--deep: --rand 3000, 25 planted lifters (in-process); extract (both modes) unchanged
+M5-T1d-d3	e	run.sh:151-175 (gate part :105-142 also runs)	--deep: ReadForm on 8 perl plants of StaticReadEvidence.java (in-process). The gate part's evidence on root R (121, 124; 128 accepts rc 0 or 1) judges REJECT/static-read probes on a root with no lean/ but the pin: no diff unit, no Lake build, so f2's exit 2 for L2 cannot arise
+M5-T2-f1	e	run.sh:117-122	--deep: Probe2f1 --deep (in-process); no CLI
+M5-T2a	e	run.sh:479-565, 567	--deep: lean elaboration (directly), N4 extract --closure/check (494-521), Probe2a --g-image; extract and check unchanged
+M5-T2b	e	run.sh:50, 98-119	--deep: perOp 1000, plants2b.py in a tar copy of lean/ (Lake directly); no CLI
+M5-T2c	e (secondary)	run.sh:308-326	--deep: diff --with-waiting --profile quick --generated 0 (310: merged, exactly one totals line of the '0 fail ... 0 mismatch(es);' form, exit not read); scripts/build-generated.sh on Calls2 (320: rc 0; fixtures lean, affected); evidence on three ACCEPT fixtures (323: last '^evidence: ' line has ' 0 fail,'). f2: Lake lines merged cannot match; exits not read
+M5-T2d	e	run.sh:18, 48, 50	--deep: Probe2d --deep (every boot-module static method); --version only
+M5-cpubudget	e	run.sh:103-106, 191-199, 309, 457, 486-487; tools/limit.sh:47-48, 80, 103, 109; tools/orphans-tier.sh:47-48	--deep: more supervisor modes; tools/limit.sh sources a copy of scripts/gate.sh and runs a stand-in gate whose rows 'mutation runner self-test' (memo_step /usr/bin/true) and 'mutation analysis' (skip M5) are judged by name and form (run.sh:341, 344, 358-360); orphans-tier.sh sources the checkout's gate.sh with a sleep stage. No runner, mutate or CLI; scripts/ unchanged by f2
+M5-deeprow-f1	e	run.sh:160-197	--deep: plants of DiffUnits.java (5), Resolver.java (4), HeaderParser.java (2), InputGenerator.java (1) compiled ahead of the install, judged through Rows5 rows / fixtures build / fixtures lint (achates.cli.Main) on scratch roots. f2 changes DiffUnits.java: each of the 5 substitutions still changes one line and compiles (launch-probe part du)

@@ -1,0 +1,56 @@
+REJECT  review.JAbsBase#<init>()V  UNSUPPORTED_TYPE:Lreview/JAbsBase;
+ACCEPT  review.JBox#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.JBox#grow()V  reads=[] writes=["this"] ret=void - callees=0
+REJECT  review.JBox#setX(I)Lreview/JBox;  ALIAS_RETURN@77
+ACCEPT  review.JCell#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.JCell#swapRow()V  reads=["this"] writes=["this"] ret=void - callees=0
+REJECT  review.JExt#<init>()V  UNSUPPORTED_TYPE:Lreview/JExt;
+ACCEPT  review.JFq#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.JFq#area()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.JG#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+ACCEPT  review.JG#reg(Lreview/JRec;)V  reads=[] writes=[] ret=void - callees=0
+ACCEPT  review.JHold#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+REJECT  review.JOpen#<init>()V  UNSUPPORTED_TYPE:Lreview/JOpen;
+REJECT  review.JOpen#next()I  UNSUPPORTED_TYPE:Lreview/JOpen;
+ACCEPT  review.JOther#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.JOther$Sub#<init>()V  UNSUPPORTED_TYPE:Lreview/JOther$Sub;, UNSUPPORTED_TYPE:Lreview/JExt;@113
+ACCEPT  review.JPt#<init>(I)V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.JPt#<init>(ILreview/JHold;B)V  NULLABLE_FIELD@93
+REJECT  review.JPt#<init>(ILreview/JHold;J)V  NULLABLE_FIELD@92
+REJECT  review.JPt#<init>(IS)V  NULLABLE_FIELD@94
+ACCEPT  review.JPt#peek()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.JRec#<init>(I)V  UNKNOWN_EXTERNAL:review.JRec#<init>(II)V@103
+REJECT  review.JRec#<init>(II)V  NULLABLE_FIELD@102
+ACCEPT  review.JRec#a()I  reads=["this"] writes=[] ret=value - callees=0
+ACCEPT  review.JRec#b()I  reads=["this"] writes=[] ret=value - callees=0
+REJECT  review.JRec#equals(Ljava/lang/Object;)Z  UNSUPPORTED_TYPE:Ljava/lang/Object;, INVOKEDYNAMIC@101
+REJECT  review.JRec#hashCode()I  INVOKEDYNAMIC@101
+REJECT  review.JRec#toString()Ljava/lang/String;  UNSUPPORTED_TYPE:Ljava/lang/String;, INVOKEDYNAMIC@101
+REJECT  review.JShape#twice()I  UNRESOLVED_DISPATCH@108
+ACCEPT  review.JSq#<init>()V  reads=[] writes=[] ret=fresh cw callees=0
+ACCEPT  review.JSq#area()I  reads=["this"] writes=[] ret=value cw callees=0
+ACCEPT  review.JWrap#<init>()V  reads=[] writes=[] ret=fresh - callees=1
+ACCEPT  review.Rejects#<init>()V  reads=[] writes=[] ret=fresh - callees=0
+REJECT  review.Rejects#argAssign2(Lreview/JBox;)V  AMBIGUOUS_PATH@120
+REJECT  review.Rejects#builder(I)Lreview/JBox;  UNKNOWN_EXTERNAL:review.JBox#setX(I)Lreview/JBox;@138
+REJECT  review.Rejects#condStore2(Lreview/JBox;Z)V  AMBIGUOUS_PATH@121
+ACCEPT  review.Rejects#copy([I[I)V  reads=["a","c"] writes=["a"] ret=void - callees=0
+REJECT  review.Rejects#idxField(Lreview/JCell;I)V  AMBIGUOUS_PATH@129
+REJECT  review.Rejects#lenIdx(Lreview/JCell;)V  AMBIGUOUS_PATH@130
+REJECT  review.Rejects#loopKill(Lreview/JCell;I)I  AMBIGUOUS_PATH@123
+REJECT  review.Rejects#loopMoveTwice(Lreview/JCell;I)V  AMBIGUOUS_PATH@124
+REJECT  review.Rejects#loopVal(Lreview/JHold;I)Lreview/JPt;  AMBIGUOUS_PATH@125
+REJECT  review.Rejects#mkAnon(I)I  UNSUPPORTED_TYPE:Lreview/Rejects$1;
+ACCEPT  review.Rejects#newRow(Lreview/JCell;I)V  reads=["c"] writes=["c"] ret=void - callees=0
+REJECT  review.Rejects#retLoop([[II)[I  AMBIGUOUS_PATH@126
+REJECT  review.Rejects#retLoopNull(Lreview/JCell;I)Lreview/JBox;  AMBIGUOUS_PATH@127, NULL_ELEMENTS@127
+REJECT  review.Rejects#rowsViaCall(Lreview/JCell;I)I  AMBIGUOUS_PATH@128
+REJECT  review.Rejects#staleAfterCall(Lreview/JBox;)I  AMBIGUOUS_PATH@122
+REJECT  review.Rejects#tickAnon(Lreview/JOpen;)I  UNRESOLVED_DISPATCH@134
+REJECT  review.Rejects#useAbs(Lreview/JAbsBase;)I  UNSUPPORTED_TYPE:Lreview/JAbsBase;
+REJECT  review.Rejects#useNested(Lreview/JExt;)I  UNSUPPORTED_TYPE:Lreview/JExt;
+REJECT  review.Rejects#viaDefault(Lreview/JSq;)I  UNKNOWN_EXTERNAL:review.JShape#twice()I@132
+REJECT  review.Rejects#viaIface(Lreview/JSq;)I  UNRESOLVED_DISPATCH@133
+REJECT  review.Rejects#viaLocal(Lreview/JCell;)V  AMBIGUOUS_PATH@131
+REJECT  review.Rejects$1#<init>()V  UNSUPPORTED_TYPE:Lreview/Rejects$1;, UNSUPPORTED_TYPE:Lreview/JOpen;@135
+REJECT  review.Rejects$1#next()I  UNSUPPORTED_TYPE:Lreview/Rejects$1;

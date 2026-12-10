@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Stop whatever runs on a task. Its commits stay; continue with: ops/agent -d <role> <task-id> continue
+# Usage: ops/stop <task-id>
+source "$(dirname "$0")/lib.sh"
+
+t="${1:?usage: ops/stop <task-id>}"
+ids="$(docker ps -q --filter "name=^$(task_names "$t")\$")"
+[ -n "$ids" ] || { note "nothing is running on $t"; exit 0; }
+# shellcheck disable=SC2086
+docker stop $ids >/dev/null
+note "stopped $(wc -w <<<"$ids" | tr -d ' ') container(s) on $t"

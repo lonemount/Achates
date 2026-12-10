@@ -1,0 +1,15 @@
+diff --git a/frontend/own/src/main/java/achates/own/MethodAnalysis.java b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+--- a/frontend/own/src/main/java/achates/own/MethodAnalysis.java
++++ b/frontend/own/src/main/java/achates/own/MethodAnalysis.java
+@@ -628,7 +628,10 @@ final class MethodAnalysis {
+             Path p = refs.get(w.param());
+             if (p != null && formedAt(params, w.param(), p, w.steps())) {
+                 CallAccess effect = new CallAccess(p, w.steps());
+-                out = write(out, effect, line);
++                if (callee != null && callee.hasReceiver() && w.param() == 0) {
++                    if (effect.argument().root().frozen()) rep("STATIC_ARRAY_WRITE", line);
++                    out = out.invalidate(effect::covers);
++                } else out = write(out, effect, line);
+             }
+         }
+         if (chain) {
